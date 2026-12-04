@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Proj
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.FlatBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 
+/-!
+# Upper shriek and scheme fibers
+
+This module re-exports fibers of morphisms between separated finite type
+schemes, together with dualizing complexes and their locality. It also
+exposes the projection formula and flat base change for upper shriek.
+-/
+
 @[expose] public section
 
 open CategoryTheory

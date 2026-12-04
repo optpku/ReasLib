@@ -14,6 +14,22 @@ public import Mathlib.CategoryTheory.Limits.Final
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Category
 
+/-!
+# Compactifications with a fixed interior
+
+`Compactification.Of S X` fixes the interior `X` over `S`, so its morphisms are
+maps of proper ambient schemes that commute with the two interior immersions.
+`Compactification.DenseOf S X` requires the interior to be both topologically and
+scheme-theoretically dense. Over a quasi-compact, quasi-separated base, the
+category of compactifications is cofiltered when nonempty, and the inclusion of
+the dense subcategory is initial.
+
+The scheme-theoretic image of the interior in the fiber product of two ambient
+schemes gives a canonical dense common refinement. The construction supplies
+proper maps to both compactifications, comparison maps induced by maps of pairs,
+and compatibility of the interior maps with open restriction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

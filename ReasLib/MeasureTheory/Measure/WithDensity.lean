@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
@@ -7,6 +13,24 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Measure.Map
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Measures defined by densities
+
+Two measurable densities with respect to the same base measure agree almost
+everywhere if they define the same σ-finite measure. Under a measure-preserving
+measurable equivalence the density is composed with the inverse map.
+The first marginal of a weighted product of s-finite measures has density
+obtained by integrating out the second coordinate.
+
+`Measure.withRealDensity` uses `ENNReal.ofReal` to turn a real weight into
+a nonnegative density. Pointwise lower and upper bounds on the weight
+give comparisons with the base measure on null-measurable sets.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 2, 5, 6, 7, and 8.
+-/
 
 public section
 

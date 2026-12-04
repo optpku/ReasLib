@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Constrained
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.InnerProductSpace.StrongDual
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.MetricSpace.Basic
+
+/-!
+# Conditional gradient on the closed unit ball
+
+Minimizers of the linearized objective over the closed unit ball are the points at
+which the negative gradient functional attains its maximum. A nonzero gradient gives
+the normalized negative gradient as the unique minimizer. When the gradient vanishes,
+every point of the ball minimizes the linearization. At a feasible point, the gap is
+the gradient paired with the point plus the gradient norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 noncomputable section

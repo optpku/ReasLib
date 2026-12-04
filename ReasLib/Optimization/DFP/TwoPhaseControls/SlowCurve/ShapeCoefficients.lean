@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -10,6 +11,15 @@ module
 public import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Cubic and quartic coefficients of the DFP slow graph
+
+The four scalar coefficient equations determine the cubic pair
+`(198 / 5, 8)` and the quartic pair `(-9 / 5, 0)` for the shape and
+high coordinates. Substituting these pairs into the coordinate expansions
+gives the prescribed slow-graph polynomials with fifth-order remainders.
+-/
 
 public section
 

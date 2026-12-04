@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.WeaklyEtale
 
+/-!
+# Étale morphisms and Frobenius
+
+This module re-exports the scheme Frobenius API and results on weakly étale morphisms
+and universal homeomorphisms through `Scheme.Frobenius.WeaklyEtale`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

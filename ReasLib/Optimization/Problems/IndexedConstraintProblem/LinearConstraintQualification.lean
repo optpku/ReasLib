@@ -1,9 +1,35 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.EuclideanKKT
 public import ReasLib.Optimization.Constraints.LFCQ
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+
+/-!
+# Linear constraint qualification
+
+At a feasible point, linearity of the active constraints makes their
+linearizations exact along rays. If the inactive inequalities are continuous
+there, their positive slack keeps them feasible for sufficiently small steps.
+Thus every nonzero linearized feasible direction gives a short feasible ray,
+and the positive tangent cone equals the linearized cone. This is Abadie's
+constraint qualification.
+
+For a feasible local minimizer in real coordinate space with differentiable
+objective and constraints, linearity of the active constraints therefore
+gives a Karush–Kuhn–Tucker multiplier.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 8.2.
+-/
 
 @[expose] public noncomputable section
 namespace ReasLib.IndexedConstraintProblem

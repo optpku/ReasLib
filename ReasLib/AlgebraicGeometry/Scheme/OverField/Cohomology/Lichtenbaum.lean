@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleCompon
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Cohomology.Dimension
 
+/-!
+# Imports for cohomology over a field
+
+This module gathers coherent modules and their cohomology on schemes over a field,
+together with results on cohomological dimension. It also re-exports algebraic
+schemes, closed subschemes associated to irreducible components, properness of
+projective morphisms, and the interface for lists of equivalent propositions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 public import Mathlib.Data.Real.Basic
 
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib
+
+/-!
+# Cramer determinants under integer-to-real coercion
+
+For an integer square matrix and an integer right-hand side, casting the vector
+of Cramer determinants to the reals agrees with casting the matrix and vector
+first. Each component is the determinant obtained by replacing the corresponding
+column with the right-hand side.
+-/
 
 
 

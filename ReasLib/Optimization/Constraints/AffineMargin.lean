@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Farkas
 import ReasLib.LinearAlgebra.Matrix.Dual
+
+/-!
+# Infeasibility certificates for affine inequalities
+
+For an infeasible finite system of real affine inequalities `a j x ≤ 0`,
+Farkas' lemma gives nonnegative weights that cancel the linear parts. The
+resulting weighted sum is a strictly positive constant for every `x`, giving
+a uniform certificate of infeasibility.
+-/
 
 public section
 

@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Concave.Biconjugate
+
+/-!
+# Sign changes and closure in Fenchel conjugation
+
+Negating the concave conjugate gives the convex Fenchel conjugate of the
+negated function evaluated at the opposite covector. For a convex extended-real
+function, biconjugation also identifies the closure defined by epigraph closure
+with the closure defined by affine minorants.
+-/
 
 public section
 

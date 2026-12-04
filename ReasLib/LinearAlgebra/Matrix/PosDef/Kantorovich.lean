@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.PosDef.SpectralForms
 import ReasLib.Analysis.MeanInequalities
+
+/-!
+# The Kantorovich inequality for positive definite matrices
+
+For a real positive definite matrix `G` and a nonzero vector `x`, the ratio
+`(xᵀ x)^2 / ((xᵀ G x) * (xᵀ G⁻¹ x))` is bounded below by
+`4 * lambdaMax * lambdaMin / (lambdaMax + lambdaMin)^2`, where `lambdaMax` and
+`lambdaMin` are the greatest and least eigenvalues of `G`. The proof uses the
+normalized squared coordinates of `x` in an orthonormal eigenbasis as weights
+for the eigenvalues and their reciprocals.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.InfiniteRelaxation.Scalar
@@ -10,6 +16,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A discontinuous two-slope group function
+
+The two branches on `[0, 1)` are `u / (1 - f)` up to and including `1 - f`
+and `u / (2 - f)` after that breakpoint. Their period-one extension has
+a jump at the breakpoint when it is interior.
+
+For `0 < 1 - f < 1 / 2` the function is minimal valid for the scalar pure
+integer infinite relaxation. If also `1 - f ≤ 1 / 3`, it is extreme.
+The extremality proof uses additivity to force any two valid midpoint
+components to agree with the function on both branches.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.1.
+-/
 
 public section
 

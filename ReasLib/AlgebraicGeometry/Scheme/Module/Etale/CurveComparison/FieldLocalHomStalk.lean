@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomCoefficient
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearHomStalk
 
+/-!
+# The geometric point for local Hom over a field
+
+The canonical point used in étale descent over a field is given by the spectrum
+of its algebraic closure mapping to the spectrum of the field. This module
+bundles it as a `GeometricPoint` for the local Hom stalk comparison with a
+central coefficient map to a possibly noncommutative ring.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

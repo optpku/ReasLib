@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.VertexRay
@@ -8,6 +13,24 @@ import ReasLib.Optimization.Constraints.ExposedFace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Dual cones of vertex and ray presentations
+
+A linear inequality is valid on a vertex and ray presentation when its normal
+satisfies the bound on each vertex and has nonpositive pairing with every ray.
+For a full-dimensional pointed polyhedron with its vertices and representative
+recession rays, the cone of these inequality pairs is pointed.
+
+Appending the negative intercept to the normal gives homogeneous coordinates.
+In these coordinates, tight vertices and rays are active matrix rows, and an
+extreme ray of the inequality cone yields a full-rank selection of active rows.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.18.
+-/
 
 public section
 

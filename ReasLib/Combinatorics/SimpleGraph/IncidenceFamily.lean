@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Incidence
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import Mathlib.Data.Set.Card
 public import Mathlib.SetTheory.Cardinal.Finite
+
+/-!
+# Incidence matrices of chosen edge families
+
+A set of edges of a simple graph generates a spanning subgraph. The
+module identifies its edges with the chosen family and gives equality
+of their cardinalities. Restricting the ambient incidence matrix to
+those edges and their incident vertices gives the incidence matrix of
+the generated graph on its support, after reindexing the columns. Rows
+of the spanning graph outside that support are zero.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

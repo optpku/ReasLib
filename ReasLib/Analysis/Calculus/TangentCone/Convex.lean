@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Geometry.Convex.Cone.Pointed
+
+/-!
+# Tangent cones to convex sets
+
+At a feasible point of a convex set in a real normed space, the positive
+tangent cone is the closure of the pointed conical hull of the feasible
+displacements from that point. Convexity makes each displacement a
+tangent direction by providing the line segment from the base point.
+Conversely, the scaled feasible increments defining tangent directions
+lie in the conical hull.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 1.3.1.
+-/
 
 public section
 

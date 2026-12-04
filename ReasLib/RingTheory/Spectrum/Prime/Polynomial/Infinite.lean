@@ -11,6 +11,14 @@ public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Data.Finite.Defs
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 
+/-!
+# Polynomial spectra and infinitude
+
+This module reexports field definitions, the basic algebra of univariate
+polynomials, and the notions of finite and infinite types. It also reexports
+the prime spectrum as the type of prime ideals ordered by inclusion.
+-/
+
 @[expose] public section
 
 universe u

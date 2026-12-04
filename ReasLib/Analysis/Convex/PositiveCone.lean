@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
@@ -9,6 +15,24 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Positive cones and conical hulls
+
+A positive cone is a set stable under multiplication by strictly positive
+real scalars. The conical hull consists of all such multiples of points in
+the original set. The closed conical hull is the smallest closed positive
+cone containing that set.
+
+When multiplication by each fixed scalar is continuous, taking the closure
+of the conical hull gives the closed conical hull. A nonempty closed positive
+cone contains zero when scalar multiplication is continuous.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

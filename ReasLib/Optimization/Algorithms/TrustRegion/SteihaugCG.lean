@@ -1,8 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# The Steihaug conjugate-gradient trust-region method
+
+A Steihaug-CG run uses a positive-definite weight matrix for both the
+trust-region norm and preconditioning. The run records the conjugate-gradient
+updates of the trial step, model gradient, preconditioned gradient, and
+search direction. The residual test compares the preconditioned residual
+norm with a tolerance times its initial value.
+
+Nonpositive curvature and trial steps that reach or cross the trust-region
+boundary both return a point on the weighted sphere. A residual stop
+returns the current interior step, or the zero step if the initial test
+already succeeds.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

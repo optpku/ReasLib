@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.SelfScaling
 public import ReasLib.Optimization.Broyden.CorrectionDirection
 import Mathlib.Tactic.Ring
+
+/-!
+# Coordinate formulas for self-scaling inverse updates
+
+The correction direction subtracts the normalized action of the inverse
+Hessian approximation on the gradient difference from the normalized
+displacement. The module expands the self-scaling update in outer
+products and relates this direction to the Broyden direction through
+the square root of the metric curvature. With nonnegative metric
+curvature, the resulting formula at unit scale recovers the inverse
+Broyden family.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

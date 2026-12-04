@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Locality
 public import ReasLib.Algebra.Category.CommAlgCat.FilteredColimit.Unramified
 
+/-!
+# Inverse-limit tools for unramified morphisms
+
+This module collects the stage and limit pullbacks for systems with affine
+transition maps and the local theory of unramified and G-unramified scheme
+morphisms. It also re-exports the algebraic setting for unramifiedness under
+base change along filtered colimits of commutative algebras.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

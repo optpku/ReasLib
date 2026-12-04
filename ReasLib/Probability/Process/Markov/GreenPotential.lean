@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Recurrence
@@ -5,6 +11,20 @@ public import ReasLib.Probability.Kernel.Harmonic
 
 import Mathlib.Probability.Kernel.Composition.Comp
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+
+/-!
+# Harmonicity of Green potentials
+
+The expected number of visits to a target at positive times is the
+one-step integral of the full Green column at that target. When this
+column is finite everywhere, the identity also holds for the real
+integral. For a transient target, the resulting real Green potential
+is harmonic away from the target.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 public import Mathlib.Data.Sign.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
+
+/-!
+# Unimodular integer matrices
+
+A rectangular integer matrix is unimodular if it has full row rank
+and every square minor formed using all rows has determinant in
+`{0, 1, -1}`. Full row rank forces the number of columns to be at
+least the number of rows. In the square case, unimodularity is
+equivalent to the determinant being an integer unit.
+-/
 
 @[expose] public section
 

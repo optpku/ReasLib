@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Functor
 public import ReasLib.CategoryTheory.Sites.Topos.InternalCommRing
 public import Mathlib.Algebra.Category.Ring.Colimits
 
+/-!
+# Auxiliary constructions for inverse image of the naive cotangent complex
+
+For a sheaf of commutative rings, the free algebra construction is left adjoint
+to the functor taking an algebra to its underlying sheaf of sets. The file also
+constructs the factorization of a linear map out of an ideal `I` through its
+cotangent module `I/I²` when the map kills products of elements of `I`.
+These are auxiliary constructions for the inverse-image comparison.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

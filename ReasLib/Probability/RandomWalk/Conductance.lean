@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
@@ -5,6 +11,22 @@ public import Mathlib.Data.ENNReal.Inv
 public import ReasLib.Probability.TransitionMatrix
 
 public import Mathlib.Combinatorics.SimpleGraph.Maps
+
+/-!
+# Conductances for weighted random walks
+
+A weighted random walk has symmetric conductances and transitions obtained
+by dividing each edge weight by the total conductance out of its starting
+state. Stochasticity forces every total conductance to be finite and nonzero.
+
+For a simple graph, the weights are one on adjacent pairs and zero elsewhere.
+The module relates these weights to induced graphs and subgraphs and shows
+that reindexing by a finite equivalence preserves total conductance.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

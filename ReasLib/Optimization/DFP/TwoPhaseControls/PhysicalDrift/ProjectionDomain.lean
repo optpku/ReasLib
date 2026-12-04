@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion
@@ -6,6 +11,17 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Domain for the normalized raw projections
+
+`mixedRawProjectionDomain` requires a nonzero radius, control magnitude below
+one quarter, positive physical input and first-leg spectral factors, and a
+nonzero first-leg low-gradient factor. Continuity at radius zero gives these
+conditions on punctured neighborhoods, and compactness makes the radius bound
+uniform over `parameterSet β B`. The first displacement denominator is also
+positive on the projection domain.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Bregman
@@ -9,6 +15,23 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Bregman estimate sequences for accelerated minimization
+
+The one-step invariant bounds the objective value times the cumulative
+weight by the infimum of a regularized sum of first-order models. The
+proof propagates the bound using a scaled Bregman proximal minimization,
+a lower bound on the old model, and an upper bound on the next objective
+value.
+
+The modified run uses weights `(i + 1) / 2` in the model and interpolation
+coefficient `2 / (k + 3)` for both the trial point and the new iterate.
+
+## References
+
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions*, Section 5.
+-/
 
 public section
 

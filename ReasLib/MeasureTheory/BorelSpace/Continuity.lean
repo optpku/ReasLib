@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
@@ -6,6 +11,15 @@ public import ReasLib.Topology.Cover.OpenClosed
 
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+/-!
+# Borel measurability and continuity on covers
+
+The discontinuity set of an arbitrary function between metric spaces is Borel.
+In the other direction, continuity on each member of a countable measurable
+cover suffices for Borel measurability. In particular, this applies to a finite
+cover whose members are each open or closed.
+-/
 
 public section
 

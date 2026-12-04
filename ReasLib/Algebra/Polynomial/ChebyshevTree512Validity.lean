@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.ChebyshevTree512
@@ -17,6 +22,19 @@ import ReasLib.Algebra.Polynomial.ChebyshevTree512Recurrence447To462
 import ReasLib.Algebra.Polynomial.ChebyshevTree512Recurrence463To478
 import ReasLib.Algebra.Polynomial.ChebyshevTree512Recurrence479To494
 import ReasLib.Algebra.Polynomial.ChebyshevTree512Recurrence495To510
+
+/-!
+# Validity of the first-kind Chebyshev lookup through degree 512
+
+`Polynomial.Chebyshev.tree512_cache_valid` uses the degree-256 cache for the
+initial rows and combines the finite recurrence checks for starting degrees
+255 through 510. Together these verify the seeds `[1]` and `[0, 1]` and the
+coefficient form of `T_(n+2) = 2 * X * T_(n+1) - T_n` through degree 512.
+
+`Polynomial.Chebyshev.tree512_eval` identifies real Horner evaluation of each
+stored coefficient list cast to rationals with evaluation of the corresponding
+first-kind Chebyshev polynomial.
+-/
 
 public section
 

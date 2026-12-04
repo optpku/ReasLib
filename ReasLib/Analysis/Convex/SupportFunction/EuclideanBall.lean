@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
@@ -5,6 +10,20 @@ import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Support functions of Euclidean balls
+
+The real support function of the closed unit ball is the Euclidean norm of
+the direction, and the supremum is attained. For a ball centered at `a` with
+radius `r ≥ 0`, the support is the dot product with `a` plus `r` times the norm
+of the direction. A nonnegative sublevel `β` of half the squared norm is the
+closed ball of radius `√(2 * β)`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 13.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
@@ -10,6 +16,23 @@ import ReasLib.Optimization.IntegerProgramming.MixedInfiniteRelaxation.Minimalit
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The scalar split lifting
+
+For a rational shift `0 < f < 1`, the continuous Gomory coefficient is the
+gauge of `[-f, 1 - f]`. Its minimum over integer translates is attained and
+has a floor-and-ceiling formula that agrees with the integer Gomory coefficient.
+
+The resulting periodic coefficient is subadditive and satisfies the group
+symmetry identity. It is minimal valid for the pure integer infinite relaxation
+and is the unique minimal lifting of the continuous coefficient.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.4.
+-/
 
 public section
 

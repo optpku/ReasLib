@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Topology.Algebra.Order.Field
+
+/-!
+# Orthogonal perturbations of projection cycles
+
+Pairing the original phase data with an auxiliary family in an orthogonal
+summand adds the auxiliary support margins multiplied by the square of the
+scale. Strict auxiliary supports make weak original supports strict at any
+nonzero scale. On a finite cycle, a sufficiently small scale preserves all
+original strict supports for arbitrary auxiliary data.
+
+The pairing commutes with the residual, vertices, and supporting normals.
+It preserves a nonzero original residual and combines common cyclic
+symmetries by taking the product of the two rotations.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Recurrence
@@ -9,6 +15,24 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Order.UpperLower.LocallyFinite
 import Mathlib.Topology.Order.MonotoneConvergence
 import ReasLib.Probability.Kernel.Period
+
+/-!
+# Effective resistance to infinity
+
+The effective resistance to infinity is the reciprocal of the effective
+conductance to infinity. For a realized weighted random walk, the escape
+probability is the effective conductance divided by the conductance at the
+starting vertex. Recurrence is equivalent to zero effective conductance and
+to infinite effective resistance.
+
+The proof exhausts the countable set reachable from the starting vertex by
+finite sets. On paths that never return, the walk almost surely leaves every
+such finite set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

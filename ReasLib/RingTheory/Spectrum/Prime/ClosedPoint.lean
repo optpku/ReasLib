@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.JacobsonSpace
 
+/-!
+# Closed points and the prime spectrum
+
+This module reexports the Zariski topology on prime spectra, where closed points
+correspond to maximal ideals, together with the theory of closed points and
+Jacobson spaces. In a Jacobson space, closed points are dense in every closed subspace.
+-/
+
 @[expose] public section
 
 universe u

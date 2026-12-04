@@ -11,6 +11,21 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
+/-!
+# Finite quotient actions and tensor balancing
+
+An open invariant submodule of a compact representation gives a finite
+coefficient quotient. The action on this quotient has open normal kernel,
+since the kernel is the intersection of the stabilizers of its finitely many
+elements. The action therefore extends linearly from the quotient group to
+its group algebra.
+
+The relations identifying each group translate with the original element
+imply balancing over the entire group algebra, with scalars acting through
+the augmentation on the trivial factor. The map given by tensoring with the
+unit is invariant under the group action.
+-/
+
 @[expose] public section
 
 open CategoryTheory

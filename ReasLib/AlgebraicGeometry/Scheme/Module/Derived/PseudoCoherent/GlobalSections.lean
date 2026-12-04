@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
+/-!
+# Derived global sections and pseudo-coherence
+
+This module reexports pseudo-coherent and perfect complexes, approximation by perfect
+complexes on quasi-compact quasi-separated schemes, and bounded derived categories with
+quasi-coherent cohomology. It brings these together with the derived tensor and Künneth
+framework for global sections and cohomological dimension bounds for derived pushforward.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

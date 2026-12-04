@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
@@ -11,6 +17,24 @@ public import ReasLib.Analysis.Convex.Separation
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Subdifferentials of scalar compositions and finite maxima
+
+For real-valued convex functions on a finite-dimensional space, composition with a
+convex nondecreasing scalar function differentiable at the inner value multiplies
+the subdifferential by the scalar derivative. This gives the rule for nonnegative
+constant multiples. The proofs use one-sided directional derivatives and their
+identification with support functions of subdifferentials.
+
+For a finite nonempty family of extended-real convex functions that avoid `⊥`,
+the subdifferential of the pointwise maximum at a common interior point is the
+convex hull of the union of the subdifferentials of the active branches.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

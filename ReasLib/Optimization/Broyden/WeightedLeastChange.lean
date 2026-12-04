@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.SymmetricSecant
@@ -8,6 +14,23 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Ring
+
+/-!
+# Weighted least-change characterization of the Broyden update
+
+The symmetrized Broyden update uniquely minimizes the weighted Frobenius
+change from a symmetric base matrix among symmetric matrices satisfying
+the secant equation. A compatible invertible symmetric weight transforms
+the increment problem into a Frobenius-norm minimization with a
+transformed secant pair. A positive-definite weight factor also gives a
+formulation in which the increment is symmetric and the base matrix is
+arbitrary.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

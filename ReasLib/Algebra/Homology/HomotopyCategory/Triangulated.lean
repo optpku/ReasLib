@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 
+/-!
+# Triangulated structure on the homotopy category
+
+For an additive category with a zero object and binary biproducts, the homotopy
+category of integer-indexed cochain complexes carries mathlib's triangulated
+structure. This module makes that structure available as the instance
+`HomotopyCategory.isTriangulated`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

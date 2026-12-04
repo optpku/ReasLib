@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -18,6 +19,27 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Supporting inequalities on the affine-feasible slice
+
+For an ordinary convex program, the affine-feasible slice consists of points in the constraint
+set that satisfy the affine inequalities and the equalities. The objective gap and inequality
+functions extend by positive infinity outside the constraint set. These extensions are proper
+convex when the constraint set is nonempty.
+
+If the optimal value is finite and there is a point on the slice satisfying every nonaffine
+inequality strictly, a convex theorem of alternatives yields a weighted sum that is nonnegative
+on the slice. The objective gap has positive weight and the nonaffine inequalities have
+nonnegative weights. Given a relative-interior witness for the affine constraints, the mixed
+alternative supplies a certificate that also includes the affine inequalities and both signs of
+the equalities. On the slice the equality terms vanish, and the certificate can be written using
+the original inequality functions with nonnegative weights.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 21.
+-/
 
 public section
 

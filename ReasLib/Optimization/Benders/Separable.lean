@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Benders.Linear
@@ -5,6 +11,22 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Benders decomposition for separable linear subproblems
+
+Fixing the common master variable leaves one independent nonnegative
+linear subproblem per block. The master uses one objective variable per
+block. Representative extreme points of each dual polyhedron give
+optimality cuts, and representative extreme rays of each dual cone give
+feasibility cuts. Comparing objective values blockwise proves equality
+of the real suprema of the original and master problems.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.5.
+-/
 
 public section
 

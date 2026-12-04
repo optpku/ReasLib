@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.CentralLimit.Lindeberg
@@ -6,6 +12,23 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import ReasLib.MeasureTheory.Measure.DiracConvergence
+
+/-!
+# Variance-weighted row measures
+
+The measure of a row sums the laws of its entries weighted by the squares
+of those entries. For centered normed arrays the measure has total mass
+one. With independent entries and unit row-sum variance, its mass on
+`{x | ε < |x|}` is the Lindeberg quantity at threshold `ε`.
+
+The Lindeberg condition makes these tail masses vanish at every positive
+threshold, giving weak convergence of the weighted row laws to the Dirac
+law at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Module.SectionsWithSupport
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections
 
+/-!
+# Global sections with support on a scheme
+
+For a fixed closed subset of a scheme, `Support.globalSectionsFunctor` sends a
+sheaf of modules to its global sections that vanish on the open complement. It
+first takes the subsheaf of sections with support in the closed subset and then
+takes global sections, valued in modules over the scheme's global section ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

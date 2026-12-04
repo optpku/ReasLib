@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.GenericPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.FinitePointSequence
 
+/-!
+# Birational morphisms and point blowups of surfaces
+
+This module re-exports the theory of birational morphisms, including their
+description through generic points and stalks, together with proper morphisms,
+regular schemes, and Krull dimension. It also re-exports the ingredients for
+forming sequences of blowups at points.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

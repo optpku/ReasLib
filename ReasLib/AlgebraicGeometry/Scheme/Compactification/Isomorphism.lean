@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
 
+/-!
+# Isomorphisms of compactifications with a fixed interior
+
+An isomorphism between the ambient schemes induces an isomorphism of
+compactifications when it commutes with the embeddings of the fixed interior and
+with the structure maps to the base. Conversely, `ambientIso` extracts the ambient
+isomorphism from an isomorphism of compactifications, and its forward map
+satisfies these two compatibility equations.
+-/
+
 @[expose] public section
 
 section

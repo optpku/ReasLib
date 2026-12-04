@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil
 
+/-!
+# Pre-Weil imports for Poincaré duality
+
+This module re-exports the pre-Weil data for formulating duality. For a
+smooth projective object of pure dimension `d`, these data include the
+diagonal class, the Künneth isomorphism, and a normalized trace supported
+in cohomological degree `2d`.
+-/
+
 @[expose] public section
 
 noncomputable section

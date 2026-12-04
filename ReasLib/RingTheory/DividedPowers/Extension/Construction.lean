@@ -7,6 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.RingTheory.DividedPowers.Extension.Criteria
 
+/-!
+# Transporting divided powers along an equality of ideals
+
+Given ideals `J` and `K` of a commutative semiring, a proof that `J = K`
+identifies the types of divided-power structures on them.
+`DividedPowers.dividedPowers_ofIdealEq` transports a structure on `J` to one
+on `K` using that equality.
+-/
+
 @[expose] public section
 noncomputable section
 universe u v

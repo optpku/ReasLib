@@ -13,6 +13,15 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Foundations for module systems over directed ring approximations
+
+This module brings together directed approximations of commutative-ring homomorphisms
+and the tensor product tools for extending scalars along the stage maps. It also
+re-exports finite presentation for modules and the canonical comparison maps for
+base change of the ring approximation.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

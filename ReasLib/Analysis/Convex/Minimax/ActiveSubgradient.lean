@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Combination
@@ -7,6 +12,23 @@ public import ReasLib.Analysis.Convex.ClosedWithTopFunction.Supremum
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Minimax from active subgradients
+
+Consider a real objective given on a feasible set by the upper envelope of
+a kernel with values in `WithTop ℝ`. At a feasible point, a convex combination
+of relative subgradients of active slices that is orthogonal to all feasible
+displacements gives a lower bound on the weighted slice. An admissible
+parameter whose slice dominates this weighted slice gives a saddle point.
+In particular, concavity of the kernel in its parameter gives minimax equality
+under the stated active-subgradient representation at a minimizer.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

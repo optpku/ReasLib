@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -13,6 +14,21 @@ import ReasLib.Dynamics.BirkhoffSum.Convergence
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Occupation frequencies of Markov chains
+
+For an irreducible countable-state Markov chain under its stationary
+law, the empirical fraction of visits to a state converges almost surely
+to the invariant probability of that state. The theorem uses a
+realization whose coordinates are iterates of the time shift. The proof
+applies the ergodic theorem to the time-zero singleton indicator on path
+space and transfers the resulting Birkhoff averages to the realization.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

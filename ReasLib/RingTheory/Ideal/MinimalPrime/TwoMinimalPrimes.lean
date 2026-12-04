@@ -13,6 +13,17 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import ReasLib.RingTheory.Depth
 
+/-!
+# Quotient maps for two ideals
+
+For ideals `p` and `q` of a commutative ring `R`, `Ideal.quotientProdMk`
+sends an element of `R` to its pair of residue classes in `R ⧸ p` and
+`R ⧸ q`. The map `Ideal.quotientSupSub` takes the difference of those
+classes after passing to `R ⧸ (p + q)`. Its kernel consists of the pairs
+whose images agree in this common quotient. These maps apply in particular
+when `p` and `q` are minimal primes.
+-/
+
 @[expose] public section
 
 universe u

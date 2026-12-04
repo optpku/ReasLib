@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope
@@ -9,6 +15,24 @@ import Mathlib.Tactic.Choose
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Linear constraints for matchings
+
+The matching constraints require nonnegative edge weights, incident weight at
+most one at each vertex, and an upper bound of `(|U| - 1) / 2` on the weight
+inside each odd vertex set `U`. Their feasible set is compact and convex, and
+its integral points are matching incidence vectors.
+
+For perfect matchings, the constraints require incident weight one at each
+vertex and weight at least one across every odd cut. The odd-cut bounds allow
+the degree equations to be replaced by a single total-weight equation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.4 and 4.12.
+-/
 
 public section
 

@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
+
+/-!
+# Lexicographic products of simple graphs
+
+The lexicographic product of two simple graphs places a copy of the second
+graph over every vertex of the first. Within a fiber, adjacency comes from
+the second graph. Between fibers over adjacent vertices of the first graph,
+every pair is joined. The module gives the adjacency criterion on pairs.
+Taking both factors to be paths gives the crossed ladder used in the
+electrical network application.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 @[expose] public section
 

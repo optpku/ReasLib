@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+
+/-!
+# Perturbation bounds for diagonal multilinear evaluations
+
+For a continuous `n`-linear map, replacing every diagonal input `x` by
+`x + y` changes the value by `O(α^(n-1) β)` along a filter, provided
+`x = O(α)` and `y` is both `O(α)` and `O(β)`. The multilinear norm
+bound uses one factor of the input difference and `n - 1` factors
+of the larger input norm.
+-/
 
 public section
 

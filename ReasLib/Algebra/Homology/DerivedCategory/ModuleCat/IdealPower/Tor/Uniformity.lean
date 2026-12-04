@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Tor
 public import ReasLib.Algebra.Category.ModuleCat.ProjectiveResolution.Uniformity
 
+/-!
+# Ideal-power Tor towers and projective resolutions
+
+This module re-exports the inverse system with stages `Tor_p^A(M, A / I^(n+1))`
+and the homological tools for studying Tor via projective resolutions. These tools
+include the Ext classes associated to images of resolution differentials and
+derived-category criteria for pseudo-coherence.
+-/
+
 @[expose] public section
 
 noncomputable section

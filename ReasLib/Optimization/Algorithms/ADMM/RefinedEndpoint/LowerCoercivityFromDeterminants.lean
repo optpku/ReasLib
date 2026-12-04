@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.LowerCoercivity
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalPositivity
+
+/-!
+# A determinant criterion for the refined lower ADMM bound
+
+The shared first diagonal entry of the quotient matrices stays positive on
+the unit circle after subtracting the prescribed margin. Positivity of the
+two shifted endpoint determinants then gives coercivity with that margin
+from the classical factor through a positive extension of the refined lower
+factor, below two.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset.Derived.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Affine
 
+/-!
+# Closed support on affine schemes
+
+For an ideal `I` of a commutative ring `A`, `affineZeroLocus I` packages
+the primes of `A` containing `I` as a closed subset of `Spec A`. This
+supplies a closed support for the derived sections with support interface
+on affine schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

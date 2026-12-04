@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.ProjectiveBundle.ChernClassCap
 public import ReasLib.AlgebraicGeometry.ChowCohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 
+/-!
+# Imports for Chern class operations on Chow groups
+
+This module re-exports material on Chern class cap products in connection
+with flat pullback, Gysin maps, proper pushforward, and rational
+equivalence. It also re-exports the Chow cohomology import module and
+rank conditions for finite locally free scheme modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

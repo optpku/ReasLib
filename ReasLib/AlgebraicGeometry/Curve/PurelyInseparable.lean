@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.FieldTheory.PurelyInseparable.FiniteTower
 
+/-!
+# Imports for purely inseparable maps of curves
+
+This module collects nonconstant curve morphisms, function-field degrees,
+and regularity of schemes. It also exports purely inseparable ring maps
+and finite purely inseparable field-extension towers whose successive
+steps adjoin a `p`th root and have degree `p`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

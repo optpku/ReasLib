@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+/-!
+# Convexity of real-valued affine maps
+
+A real-valued affine map is convex on every convex subset of its domain.
+Equality at the midpoint of two distinct points rules out strict convexity
+on any set containing such a pair. The module also gives convexity for an
+inner product with a fixed vector plus a constant.
+-/
 
 public section
 

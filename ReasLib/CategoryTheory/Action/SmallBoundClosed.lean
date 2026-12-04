@@ -17,6 +17,19 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
+/-!
+# Small families of group actions closed under a cardinal bound
+
+`Action.IsSmallBoundClosed` packages conditions on a family of `G`-sets.
+The family must be small and contain the left regular `G`-set. For each
+member `S`, every `G`-set of size at most `bound S.size` must be isomorphic
+to a member of the family.
+
+The full subcategory on the family must also admit limits and colimits
+of countable diagrams. Whenever the corresponding ambient limit or colimit
+exists, the canonical comparison for the inclusion must be an isomorphism.
+-/
+
 @[expose] public section
 
 noncomputable section

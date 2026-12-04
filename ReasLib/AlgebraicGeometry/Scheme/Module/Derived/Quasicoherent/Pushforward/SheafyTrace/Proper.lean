@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Noe
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.CohomologicalDimension
 
+/-!
+# Sheaf-level trace and proper pushforward
+
+This module collects finiteness tools for the sheaf-level trace and
+coherence and cohomological dimension interfaces for derived direct image.
+It also reexports the characterization of pseudo-coherent complexes on
+Noetherian schemes by bounded-above coherent cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

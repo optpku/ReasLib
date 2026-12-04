@@ -10,6 +10,16 @@ public import Mathlib.RingTheory.FiniteType
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 
+/-!
+# Polynomial presentations for upper shriek
+
+A finite polynomial presentation of a ring homomorphism `R →+* A` consists of a
+surjection from a polynomial ring in finitely many variables over `R` to `A`.
+The surjection agrees with the given homomorphism on coefficients.
+`CategoryTheory.ModuleCat.UpperShriek.Presentation` packages these data for the
+construction of upper shriek.
+-/
+
 @[expose] public section
 
 open CategoryTheory

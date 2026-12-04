@@ -18,6 +18,14 @@ public import ReasLib.Algebra.Category.ModuleCat.PureExt
 public import ReasLib.Algebra.Category.ModuleCat.PureInjective.Resolution.PureExt
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy.TensorExtension
 
+/-!
+# Augmentation of pure injective coresolutions
+
+The initial map from a module to degree zero of its pure injective coresolution
+is killed by the first differential. This gives the augmentation as a cochain map
+from the complex concentrated in degree zero to the coresolution.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 import Mathlib.Data.NNRat.Encodable
@@ -5,6 +11,24 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Probability.Martingale.BorelCantelli
 public import Mathlib.Topology.MetricSpace.Polish
 public import ReasLib.Probability.Process.PathRegularity
+
+/-!
+# Measurability of hitting times and hitting events
+
+For an adapted process on a countable well-founded time order, the event of
+ever visiting a measurable target is measurable at the hitting time of a
+measurable subset of that target. In particular, hitting a real upper threshold
+is a stopping time.
+
+In continuous time, the strict hitting time takes the infimum of all positive
+visit times, with value `⊤` if there are none. For an open target in a Polish
+Borel space, right-continuous paths with strongly measurable time slices give
+a stopping time in the right-continuous natural filtration.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 9 and 21.
+-/
 
 public section
 

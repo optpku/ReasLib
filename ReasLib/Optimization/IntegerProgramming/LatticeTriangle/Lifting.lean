@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LatticeTriangle.Gauge
@@ -7,6 +13,24 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lifting the gauge of the axis triangle
+
+For an interior center of the axis triangle, each edge midpoint defines
+a spindle by requiring the gauge values of two complementary directions
+to sum to one. The three spindles make up the lifting region. Its integer
+translates cover the plane, as can be checked on a half-open unit square.
+
+The covering property gives a unique minimal lifting of the gauge.
+It is the trivial lifting obtained by minimizing the gauge over integer
+translates, and the minimum is attained at a translate in the lifting
+region.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.3.4.
+-/
 
 open scoped Matrix
 

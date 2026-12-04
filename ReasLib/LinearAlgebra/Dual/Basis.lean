@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu,
+  Wentao Long
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Duality pairing in basis coordinates
+
+For a module over a commutative semiring with a finite basis, evaluating a linear
+functional on a vector is the dot product of the functional's values on the basis
+vectors with the coordinates of the vector.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Section 4.2.
+-/
 
 open Module
 open scoped Matrix

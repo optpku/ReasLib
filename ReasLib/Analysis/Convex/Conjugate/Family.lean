@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 public import ReasLib.Analysis.Convex.EpigraphHull
 import ReasLib.Analysis.Convex.AffineFunction
 public import ReasLib.Analysis.Convex.ProperFunctionOn
+
+/-!
+# Conjugates of convex hulls of function families
+
+An affine function minorizes the convex hull of a family exactly when it minorizes
+every member. For a family of proper convex functions on real coordinate space,
+the Fenchel conjugate of the hull is the pointwise supremum of the member
+conjugates. For the empty family, this supremum is constantly negative infinity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

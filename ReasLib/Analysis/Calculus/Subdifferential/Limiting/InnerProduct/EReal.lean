@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.EReal
@@ -7,6 +12,21 @@ public import Mathlib.Topology.Semicontinuity.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Topology.Sequences
+
+/-!
+# Limiting vector subgradients of extended-real objectives
+
+The limiting subdifferential is defined by closing the graph of Fréchet
+subgradients with the objective value included as a coordinate. It
+therefore admits a sequential characterization in which points,
+objective values, and subgradients converge together.
+
+The module proves closedness of the fibers and stability under limits
+with convergent objective values. It also gives a finite-domain version
+for `WithTop ℝ` objectives and studies criticality through membership of
+the zero vector, including the local minimum rule and a uniform positive
+lower bound on subgradient norms near a noncritical point and its value.
+-/
 
 open Filter
 open scoped RealInnerProductSpace Topology

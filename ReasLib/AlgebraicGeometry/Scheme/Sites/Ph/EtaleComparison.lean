@@ -20,6 +20,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Basic
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Situation
 
+/-!
+# Slice functors for comparing the ph and étale sites
+
+For a scheme `X` over `S`, the functor `piSiteFunctor` sends an étale scheme
+over the domain of `X` to its corresponding object in the slice of `Over S`
+over `X`. The module also equips the property of being a proper morphism
+in `Over S` with the pullback instance.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

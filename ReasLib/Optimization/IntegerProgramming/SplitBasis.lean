@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+
+/-!
+# Row supports for split normals
+
+A multiplier supported on a row set `B` represents a split normal `π` when its
+linear combination of the matrix rows equals `π` and its entries vanish off `B`.
+The split-basis family consists of the row sets that admit a unique such
+multiplier. The module also defines the family of linearly independent row sets.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.1.
+-/
 
 public section
 

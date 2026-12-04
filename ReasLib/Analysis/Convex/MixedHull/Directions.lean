@@ -9,6 +9,19 @@ module
 public import ReasLib.Analysis.Convex.MixedHull
 import Mathlib.Tactic
 
+/-!
+# Direction generators of mixed convex hulls
+
+The mixed convex hull combines a set of points with a set of directions.
+Enlarging the direction set by nonnegative multiples of its members
+preserves the hull. Every generating direction belongs to the ray
+recession cone of the hull.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise Topology

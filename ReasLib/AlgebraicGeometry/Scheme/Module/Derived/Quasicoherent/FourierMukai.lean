@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coho
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FourierMukai
 
+/-!
+# Fourier–Mukai operations and quasi-coherent cohomology
+
+This module re-exports the operations underlying a Fourier–Mukai transform.
+On a fiber product, the transform pulls a complex back along one projection,
+tensors it with the kernel using the derived tensor product, and applies derived
+pushforward along the other projection. The module also exports the full
+subcategory of complexes with quasi-coherent cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

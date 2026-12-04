@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Indicator
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.InfimalConvolution
 import ReasLib.Analysis.Convex.Conjugate.Sum
 import ReasLib.Analysis.Convex.Conjugate.Envelope
 import Mathlib.Tactic.FinCases
+
+/-!
+# Fenchel conjugacy and orthant restrictions
+
+The polar of the nonnegative coordinate orthant is the nonpositive orthant,
+and their extended indicators are related by Fenchel conjugation. Infimal
+convolution with the nonpositive orthant indicator takes the infimum over
+coordinatewise upper bounds. For a closed proper convex function, the
+conjugate of its restriction to the nonnegative orthant is the convex closure
+of this infimum applied to its conjugate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

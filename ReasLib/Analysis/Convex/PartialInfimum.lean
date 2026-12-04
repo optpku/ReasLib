@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
@@ -13,6 +18,29 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+/-!
+# Partial infima and convexity
+
+Taking the infimum over one coordinate of a jointly convex extended-real
+function preserves convexity under the stated hypotheses. The constrained
+construction `partialInfProjection` takes the infimum over fibers of a
+feasible set. For the unconstrained construction, sublevel membership is
+characterized by the existence of a slice value within every positive
+tolerance of the level.
+
+The module also treats real-valued infima of vertical sections, positive
+homogeneity for conic sets, and convexity of infima over translates of a
+fixed convex set. The latter construction yields a continuous function in
+finite dimensions when the objective is convex everywhere and the
+translate-wise infima are finite.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 5 and 10.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapters 3 and 5.
+-/
 
 @[expose] public section
 

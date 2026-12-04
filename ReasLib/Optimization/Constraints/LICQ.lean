@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ActiveSet
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+
+/-!
+# Linear independence constraint qualification
+
+In a real Hilbert space, the linear independence constraint qualification at a point
+requires the gradients of the selected active constraints to be linearly independent.
+The module shows that this implies differentiability of each selected constraint at
+the point. A regular point is the specialization in which the active indices are
+exactly those with zero constraint value.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 8.
+-/
 
 public section
 

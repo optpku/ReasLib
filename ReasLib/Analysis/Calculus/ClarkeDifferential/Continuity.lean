@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
@@ -9,6 +14,16 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Upper hemicontinuity of the Clarke differential
+
+At a point where a function is locally Lipschitz, its Clarke differential in the
+weak dual is the intersection over positive radii of the weak-* closed convex
+hulls of all Clarke subgradients at points in the corresponding closed balls.
+In finite dimension the Clarke differential is upper hemicontinuous on the
+locally Lipschitz locus, in both the weak and strong dual formulations.
+-/
 
 public section
 

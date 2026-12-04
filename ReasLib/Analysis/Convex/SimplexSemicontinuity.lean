@@ -16,6 +16,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Upper semicontinuity on simplices
+
+An extended-real convex function is upper semicontinuous within any simplex
+contained in its effective domain. Barycentric coordinates give the
+vertex bound and extend it to arbitrary points of a simplex. The result
+passes to locally simplicial subsets of the effective domain by using
+finite simplex covers near each point. A closed convex function is
+continuous on those subsets.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
+
 public section
 
 noncomputable section

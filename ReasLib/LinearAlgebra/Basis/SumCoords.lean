@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.StdBasis
+
+/-!
+# Kernel of the coordinate-sum functional
+
+In a finite real coordinate space, the vectors whose coordinates sum to zero
+are spanned by the differences between the standard basis vectors and one
+fixed standard basis vector. When the index type is nonempty, this kernel
+has codimension one.
+-/
 
 open scoped BigOperators
 

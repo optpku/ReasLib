@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -7,6 +13,20 @@ public import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.Order.Pi
 import Mathlib.Data.Set.Image
 import Mathlib.LinearAlgebra.Matrix.RowCol
+
+/-!
+# Set covering for flight schedules
+
+A binary vector selects the schedules, and the incidence matrix counts how
+many selected schedules cover each flight. Feasibility requires every count
+to be at least one. The cardinality objective counts the selected schedules,
+and the module defines the set of objective values attained by feasible selections.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.4.5.
+-/
 
 open scoped BigOperators Matrix
 

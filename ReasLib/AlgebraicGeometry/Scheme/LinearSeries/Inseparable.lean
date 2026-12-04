@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.LinearSeries.Morphism
 public import ReasLib.AlgebraicGeometry.Curve.GenericallyEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.Twist
 
+/-!
+# Linear series and inseparability in characteristic p
+
+This module brings together the setting for maps from curves to projective
+space, the theory of étale morphisms, and separability of field extensions.
+It also re-exports the setting for Frobenius twists, which are formed by
+base change along iterates of absolute Frobenius on the base scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

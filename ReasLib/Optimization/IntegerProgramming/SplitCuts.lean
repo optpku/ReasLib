@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -7,6 +13,24 @@ import ReasLib.Optimization.FourierMotzkin
 import ReasLib.Optimization.LinearProgramming.Duality
 import ReasLib.Optimization.LinearProgramming.ObjectiveThreshold
 import all ReasLib.Optimization.LinearProgramming
+
+/-!
+# Split hulls from basic row multipliers
+
+A basic row multiplier represents the split normal as a linear combination of
+linearly independent rows. When its evaluation on the right-hand side lies
+strictly between the split bounds, its positive and negative parts weight the
+constraint slacks, scaled by the gaps to the two bounds.
+
+The split hull is exactly the original feasible region intersected with all
+such cut halfspaces. Every feasible point outside the split hull violates a
+cut from a basic multiplier.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.1.
+-/
 
 open scoped BigOperators Matrix
 

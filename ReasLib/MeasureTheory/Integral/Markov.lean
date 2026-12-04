@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Real
@@ -6,6 +11,20 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.MeasureTheory.Measure.Real
+
+/-!
+# Markov bounds for absolute-value and distance tails
+
+Applying a monotone nonnegative transform to the absolute value
+of a measurable real function bounds its tail measure by the
+transformed lower integral divided by the value at the threshold.
+The square transform gives the second-moment bound.
+
+For two maps into a pseudometric space, a bound `M` on the lower
+integral of the `α`-th power of their extended distance gives
+the bound `M / δ ^ α` for the real measure of either the strict
+or the weak distance tail at `δ > 0`, with `α > 0`.
+-/
 
 public section
 

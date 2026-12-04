@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 import Mathlib
@@ -8,6 +14,23 @@ public import ReasLib.LinearAlgebra.Matrix.IntegerUnimodular
 public import ReasLib.LinearAlgebra.Matrix.TotalUnimodular
 public import ReasLib.LinearAlgebra.Matrix.Cramer
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.Vertex
+
+/-!
+# Total unimodularity and integral polyhedra
+
+The Hoffman–Kruskal theorem characterizes total unimodularity of an integer
+matrix `A` by integrality of `{x | A x ≤ b, x ≥ 0}` for every integral right-hand
+side `b`. A totally unimodular matrix forces vertices to be integral, while a
+violating minor gives an integral right-hand side with a fractional vertex.
+
+For a real right-hand side, flooring each entry yields a polyhedron equal to
+the convex hull of the original nonnegative integer feasible points.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.2 and 4.12.
+-/
 
 public section
 

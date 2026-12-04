@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.Ohmic
@@ -7,6 +13,21 @@ public import ReasLib.Probability.Kernel.Matrix.Integral
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Electrical potentials and harmonicity
+
+On a finite conductance network, zero net current at each interior vertex implies
+that its potential is the one-step average under the conductance-weighted random walk.
+Thus an electrical potential is harmonic outside the boundary.
+
+If the walk is irreducible with respect to counting measure, the potential is uniquely
+determined by its values on a nonempty boundary.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

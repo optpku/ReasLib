@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -10,6 +15,18 @@ import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.Tactic.Finiteness
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Weak and vague convergence of signed measures
+
+Test integrals are defined by subtracting the integrals against the two
+Jordan parts. Bounded continuous tests define the weak topology on signed
+measures, and compactly supported continuous tests define vague convergence
+for sequences of Radon signed measures. Setwise convergence together with
+a uniform bound on total variation implies weak convergence. The file also
+computes the Jordan decomposition and test integrals for differences of
+Dirac masses.
+-/
 
 @[expose] public section
 

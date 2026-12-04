@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Exchangeability
 public import ReasLib.Probability.Moments.Variance
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Fin.Tuple.Embedding
+
+/-!
+# Covariance of exchangeable families
+
+In a square-integrable exchangeable family, all distinct pairs have the
+same covariance. For a family of size `n` with at least two members, the
+variance of the sum is `n` times the common variance plus `n * (n - 1)`
+times the common covariance. Nonnegativity of the variance of the sum
+therefore bounds the covariance below by the negative common variance
+divided by `n - 1`. Applying the bound to arbitrarily long prefixes gives
+nonnegative covariance for the first two terms of an infinite sequence.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

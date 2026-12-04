@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Optimization.LineSearch.DescentDirection
+
+/-!
+# Descent runs and the gradient-norm stopping test
+
+A descent run records the iterates, directions, and step sizes for a real objective
+on a complete real inner-product space. While the gradient norm exceeds a positive
+tolerance, a positive step along a descent direction strictly decreases the objective.
+The run laws give a negative inner product between the gradient and each direction
+used before the stopping test holds.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 public section
 

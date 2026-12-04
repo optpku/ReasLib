@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.List.TFAE
@@ -11,6 +17,24 @@ import ReasLib.Analysis.Convex.Abs
 import ReasLib.MeasureTheory.Function.UniformIntegrable
 import ReasLib.Probability.Martingale.Basic
 import ReasLib.MeasureTheory.Integral.Scheffe
+
+/-!
+# Discrete-time martingale convergence
+
+A real submartingale with bounded positive-part expectations and a nonnegative
+supermartingale each converge almost surely to an integrable limit. Under uniform
+integrability, the module gives conditional expectation comparisons with these limits
+and extensions to a terminal time at infinity. For nonnegative martingales, preservation
+of expectation in the limit characterizes uniform integrability.
+
+For `p > 1`, a martingale bounded in `Lᵖ` converges almost surely and in `Lᵖ` to its
+canonical limit. If the pathwise supremum of the absolute increments is integrable,
+almost-sure finite convergence is characterized pathwise by boundedness above or below.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 open Filter ProbabilityTheory
 open scoped ENNReal MeasureTheory ProbabilityTheory Topology

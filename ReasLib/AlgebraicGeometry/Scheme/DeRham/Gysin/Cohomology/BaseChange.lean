@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Adjunction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Pushforward.Cohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.LocalCohomology.BaseChange
 
+/-!
+# Base change imports for Gysin maps on cohomology
+
+This module collects the cohomological Gysin imports and the base-change imports
+for local cohomology with support in a closed subscheme. It also re-exports derived
+adjunction and cohomology maps obtained by applying derived global sections to
+maps into direct images.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

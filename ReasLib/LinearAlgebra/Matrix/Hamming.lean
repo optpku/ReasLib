@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Prod
@@ -5,6 +10,14 @@ public import Mathlib.InformationTheory.Hamming
 public import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
+
+/-!
+# Hamming norm of a matrix
+
+The Hamming norm of a finite matrix counts the nonzero entries, using row–column
+pairs as indices. `Matrix.hammingNorm_eq_sum_col` groups this count by the
+column index and expresses it as the sum of the column Hamming norms.
+-/
 
 public section
 

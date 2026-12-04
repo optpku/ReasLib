@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Algebra.Order.Field.Basic
+
+/-!
+# Closed-ball formulas for neighborhood limits
+
+For a complete-lattice-valued function on a normed additive group, the
+neighborhood limsup is the infimum of the suprema over positive-radius closed
+balls centered at the point. Dually, the liminf is the supremum of the ball
+infima. The radii in either formula may be restricted to lie below any
+positive cap.
+
+The union of the concentric closed balls of positive radius below a cap is the
+open ball of that radius. Taking suprema or infima over this family therefore
+gives the corresponding open-ball extremum, and applying this in each variable
+gives open-ball formulas for the closed-ball minimax and maximin.
+-/
 
 public section
 

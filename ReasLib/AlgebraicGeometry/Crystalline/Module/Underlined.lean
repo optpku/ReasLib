@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import ReasLib.AlgebraicGeometry.Crystalline.Module
 
+/-!
+# Scheme module imports for crystalline module families
+
+This module re-exports sheaves of modules on schemes and their use in
+crystalline module data. Such a family assigns a scheme module to each
+thickening and carries comparison maps along thickening morphisms. The
+crystal condition requires those comparison maps to be isomorphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

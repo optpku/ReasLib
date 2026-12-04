@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# The finite-dimensional Fredholm alternative
+
+For a finite real matrix `A`, the system `A *ᵥ x = b` is unsolvable exactly
+when a row vector annihilates `A` but pairs nontrivially with `b`. The witness
+comes from a linear functional that vanishes on the range of `A` and is
+represented by a dot product.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Section 1.5.
+-/
 
 open scoped Matrix
 

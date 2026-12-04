@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Rat.Cast.CharZero
 public import ReasLib.Optimization.MixedInteger
+
+/-!
+# Rational supporting hyperplanes in mixed space
+
+A rational supporting hyperplane is defined by a valid rational linear inequality on
+the two blocks of real coordinates. The normal must be nonzero, the hyperplane is the
+full equality level set, and at least one point of the supported set attains equality.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

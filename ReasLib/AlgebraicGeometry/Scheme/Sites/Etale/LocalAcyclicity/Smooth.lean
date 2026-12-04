@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LocalAcyclicity
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Étale local acyclicity and smooth morphisms
+
+This module reexports the smooth morphism API together with the local acyclicity
+setup for abelian étale sheaves. The latter includes constant `ℤ/nℤ` coefficients
+and the construction that places an étale sheaf in degree zero.
+-/
+
 open CategoryTheory AlgebraicGeometry
 
 @[expose] public section

@@ -12,6 +12,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Attainment in finitely generated convex functions
+
+In a finitely generated representation of a convex function, every finite
+function value is attained by a feasible coefficient vector. The objective
+values form a closed set in the real line, which puts a finite infimum in
+that set.
+
+The module combines attainment with the equivalence between polyhedrality
+and finite generation and with closedness of proper polyhedral convex
+functions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 public section
 
 open scoped BigOperators Matrix

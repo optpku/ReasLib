@@ -13,6 +13,20 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.Data.List.TFAE
 public import ReasLib.CategoryTheory.ObjectProperty.FiniteCoproductClosure
 
+/-!
+# Diagrams of exact functors between Galois categories
+
+`CategoryTheory.GaloisFunctorDiagram` packages two composable exact functors
+between Galois categories with chosen fiber functors. Each exact functor comes
+with a continuous homomorphism of fiber functor automorphism groups in the
+opposite direction. The two 2-commutative squares identify the actions obtained
+by applying the exact functors with the actions obtained by restriction along
+these homomorphisms.
+
+The file also shows that the first exact functor sends the chosen terminal
+object to a terminal object.
+-/
+
 @[expose] public section
 
 open CategoryTheory

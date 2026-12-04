@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.GradedModuleCat.Category
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Grading on quotients by ideal powers
+
+For a homogeneous ideal `I` and a graded module `N`,
+`AdicCompletion.Graded.idealPowerQuotientGrading` gives the degree pieces of
+`N / I^n N`. Each piece is the image of the corresponding degree piece of
+`N` under the quotient map.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

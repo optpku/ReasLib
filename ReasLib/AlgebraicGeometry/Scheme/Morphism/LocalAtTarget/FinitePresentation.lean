@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalAtTarget.QuasiCompa
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalAtTarget.QuasiSeparated
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalAtTarget.LocallyOfFinitePresentation
 
+/-!
+# Finite presentation of scheme morphisms
+
+This module reexports the condition that a morphism is of finite presentation
+when it is locally of finite presentation, quasi-compact, and quasi-separated.
+It also exposes the pointwise condition given by a finitely presented map of
+coordinate rings on affine neighborhoods of a point and its image.
+-/
+
 @[expose] public section
 
 universe u

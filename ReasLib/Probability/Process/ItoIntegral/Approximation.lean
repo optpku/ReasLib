@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.ItoIntegral.Bracket
 public import ReasLib.Probability.Process.ItoIntegral.Dyadic
 public import ReasLib.Probability.Process.Modification
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+
+/-!
+# Approximation in measure for Itô integrals
+
+For a continuous local martingale with absolutely continuous square
+variation, the approximation specification uses predictable simple
+integrands along a localizing sequence. At each fixed time it asks for
+convergence in measure within each row and then convergence in measure of
+the row limits. The module relates agreement with the dyadic realization
+to indistinguishability and packages the approximation, local martingale,
+and square-variation properties of a candidate integral.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 @[expose] public section
 

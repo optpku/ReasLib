@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
@@ -12,6 +17,19 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.GCongr
+
+/-!
+# Second-order Taylor expansions on Hilbert spaces
+
+The Taylor formula for a real-valued function uses the gradient for the
+linear term and half the Hessian quadratic form for the second-order term,
+with a remainder that is little-o of the squared displacement.
+`HasSecondOrderExpansionAt` also packages expansions with prescribed
+coefficients. Its linear coefficient gives the gradient, its quadratic
+coefficient can be replaced by its self-adjoint part, and restriction to a
+line gives a scalar expansion. A continuous gradient near the base point
+with a Fréchet derivative there supplies such an expansion.
+-/
 
 open Asymptotics
 open scoped Topology

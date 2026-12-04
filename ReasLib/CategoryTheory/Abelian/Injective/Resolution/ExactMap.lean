@@ -10,6 +10,16 @@ public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
+/-!
+# Degree-zero comparison for injective resolutions
+
+Let `L` be an additive exact functor between abelian categories. Given an injective
+resolution of `X` and one of `L.obj X`, the image under `L` of the first augmentation
+is a monomorphism. Injectivity of the target resolution's degree-zero object extends
+its augmentation along this monomorphism. The resulting private map is the
+degree-zero step of a comparison between the mapped and target resolutions.
+-/
+
 @[expose] public section
 
 noncomputable section

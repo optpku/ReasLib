@@ -14,6 +14,16 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.Basic
 
+
+/-!
+# Ext over local rings
+
+This module collects the Ext groups for modules, module torsion, and the residue
+field of a local ring. It also re-exports finite-dimensional linear algebra
+and the associated graded ring and module constructions for ideal-adic
+filtrations.
+-/
+
 @[expose] public section
 
 noncomputable section

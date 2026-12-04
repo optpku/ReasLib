@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -6,6 +12,24 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Convex.SupportingHyperplane
+
+/-!
+# Coordinate lift-and-project closures
+
+The lift-and-project hull for a coordinate is the convex hull of the two
+sections where that coordinate is zero or one. Intersecting the hulls for
+a chosen set of coordinates gives the lift-and-project closure. This module
+also defines the iterates of the closure over a prefix of coordinates.
+
+Coordinate hulls and their finite intersections preserve polyhedrality. When
+the selected coordinates lie in the unit interval, the split closure is
+contained in the lift-and-project closure.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 5.
+-/
 
 open scoped Matrix
 

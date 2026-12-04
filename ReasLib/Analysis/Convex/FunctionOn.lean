@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen, Yifan Bai, Shu Miao, Zhiyan Wang
+-/
+
 module
 
 public import ReasLib.Topology.Semicontinuity.EReal
@@ -10,6 +16,25 @@ public import ReasLib.Data.EReal.RealBounds
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+
+/-!
+# Extended-real convex functions on coordinate spaces
+
+A function is convex on a set when its epigraph with real heights is convex.
+Its effective domain is the projection of that epigraph and is therefore convex
+whenever the function is convex. For functions that avoid negative infinity,
+the module characterizes convexity by segment inequalities on convex sets and
+by finite Jensen inequalities on the whole coordinate space.
+
+The epigraph of a pointwise supremum is the intersection of the component
+epigraphs. The module also relates the extended-real definition to real-valued
+convexity on sets where the function is finite and defines affine functions
+through finiteness, convexity, and concavity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 4, 5, 8, and 12.
+-/
 
 @[expose] public section
 

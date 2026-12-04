@@ -9,6 +9,15 @@ module
 public import Mathlib.Topology.KrullDimension
 public import Mathlib.Topology.NoetherianSpace
 
+/-!
+# Irreducible components and Krull dimension
+
+This module re-exports Mathlib's results on Noetherian spaces and topological Krull dimension.
+In a Noetherian space every closed subset is a finite union of irreducible closed subsets, and
+there are finitely many irreducible components. In a sober space the irreducible components
+correspond to the points of coheight zero in the specialization order.
+-/
+
 @[expose] public section
 
 open TopologicalSpace

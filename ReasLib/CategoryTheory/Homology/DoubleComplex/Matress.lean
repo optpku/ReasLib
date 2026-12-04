@@ -11,6 +11,19 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.BidegreeShift
 
+/-!
+# Signs and period transport for double complexes
+
+For unsigned maps between shifted triangles, the signs on the third arrows multiply to
+`(-1)^(p + q)` at bidegree `(p, q)`. This is the sign used for the TR3 filler.
+
+For a double complex of abelian groups with a `(3, -3)` period isomorphism,
+`Matress.periodComponent` removes the bidegree sign from the induced map on components,
+producing an isomorphism from the component at `(p, q)` to the one at `(p + 3, q - 3)`.
+`Matress.dualPeriod` negates both maps of the period isomorphism for use after
+opposite-index duality.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape HomologicalComplex₂

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.VagueConvergence
@@ -9,6 +14,20 @@ import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Topology.Order.Compact
+
+/-!
+# Vague and weak convergence of Dirac measures
+
+On a Polish metric space, Dirac masses at points escaping every compact
+set converge vaguely to zero. On the real line, the point masses at
+natural numbers illustrate this behavior, while the bounded continuous
+test function `x ↦ cos (π * x)` rules out a weak limit. The module also
+rules out a weak limit for real-indexed point masses as the index tends
+to positive infinity.
+
+Real probability measures converge weakly to the point mass at zero if
+the mass of `{x | ε < |x|}` tends to zero for each positive `ε`.
+-/
 
 public section
 

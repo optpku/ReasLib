@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Sign
@@ -5,6 +11,22 @@ public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Proximal.Seminorm
 public import ReasLib.Analysis.Normed.Lp.Dual
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
+
+/-!
+# Proximal mapping and subdifferential of the coordinate sup norm
+
+On a finite Euclidean product, the dual unit ball of the coordinate sup norm
+is the closed ℓ¹ unit ball. The proximal mapping of the sup norm weighted by
+`λ > 0` subtracts `λ` times the Euclidean projection of `x / λ` onto that ball
+from `x`. At zero the subdifferential is the full ℓ¹ unit ball. At a nonzero
+point it is the signed face supported by the coordinates of maximal absolute
+value. The final lemmas identify this face with the corresponding set of
+norming vectors for the ℓ¹–ℓ∞ pairing.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

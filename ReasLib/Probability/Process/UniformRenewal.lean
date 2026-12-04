@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -20,6 +21,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Renewal counts with uniform interarrival times
+
+For independent interarrival times uniformly distributed on `[0, 1]`, the
+expected number of renewals by time `t` is the sum of the probabilities that
+each successive arrival has occurred by `t`. The arrival times have Irwin–Hall
+laws. Summing their distribution functions yields a finite alternating
+exponential sum indexed by the integers from zero through `⌊t⌋`, minus one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk.Big
 public import ReasLib.CategoryTheory.Sites.Point.Universe
 public import Mathlib.CategoryTheory.Sites.Point.Conservative
 
+/-!
+# The geometric-point family of the small étale site
+
+For a scheme, each geometric point gives a point of its small étale site.
+The property `geometricPointFamily` specifies the site points in this
+family, which is the family used to formulate detection of isomorphisms
+by geometric stalks.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 import Mathlib.Tactic.FunProp
@@ -6,6 +12,26 @@ public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Homotopy.Lifting
 public import ReasLib.AlgebraicTopology.FundamentalGroup
 public import ReasLib.Topology.Covering.PathConnected
+
+/-!
+# Morphisms of covering spaces
+
+A map over the base restricts to a map on each fiber. For path-connected
+coverings with path-connected, locally path-connected total spaces, a specified
+pair of points over the same basepoint determines a unique covering morphism
+exactly when the source fundamental-group image lies in the target image.
+Equality of the images characterizes when the point-preserving morphism is an
+isomorphism.
+
+Over a locally path-connected base, a morphism between path-connected covering
+maps is itself a covering map, using common evenly covered neighborhoods to
+describe its sheets. Surjectivity follows by path lifting when the source is
+nonempty and the target is path connected.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 7.
+-/
 
 public section
 

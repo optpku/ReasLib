@@ -9,6 +9,18 @@ public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Equivalence
 
+/-!
+# Slice equivalence for a category fibred in groupoids
+
+For a functor `p : D ⥤ C` fibred in groupoids and an object `x : D`,
+postcomposition with `p` induces an equivalence `Over x ≌ Over (p.obj x)`.
+Every arrow of `D` is strongly Cartesian, so the Cartesian universal property
+lifts each morphism in the base slice uniquely between the given objects of
+`Over x`. Cartesian lifts of arrows with codomain `p.obj x` give essential
+surjectivity. `FiberedSliceEquivalence.equivalence` packages the resulting
+fullness, faithfulness, and essential surjectivity as an equivalence of categories.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Functor
 noncomputable section

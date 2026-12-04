@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ConstructibleTorFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Derived
 
+/-!
+# Pullback setup for constructible étale complexes of finite Tor dimension
+
+This module sets up inverse image along a scheme morphism for étale module
+sheaves with commutative Noetherian coefficients. It assumes inverse image is
+additive and preserves finite limits and colimits, so it is exact. It also
+specifies derived categories and monoidal sheafification on the slice sites
+used to formulate local Tor-dimension conditions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

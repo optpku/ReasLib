@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
+/-!
+# Group schemes
+
+A group scheme over `S` is an internal group in the category of schemes over `S`.
+Its multiplication is defined on the fiber product over `S`, and its unit is a
+section of the structure morphism. Pullback along a morphism `T ⟶ S` transports the
+group structure to a group scheme over `T`.
+-/
+
 universe u
 
 namespace AlgebraicGeometry

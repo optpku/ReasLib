@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
 
 import Mathlib.MeasureTheory.Constructions.Pi
+
+/-!
+# Measurability and independence
+
+Functions measurable with respect to their respective independent sigma-algebras
+form an independent family. Taking coordinatewise preimages of measurable sets
+under independent measurable functions gives independent events. Two independent
+families with almost everywhere measurable coordinates also form an independent
+family of pairs when their full product-valued maps are independent of one another.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 2, 5, and 8.
+-/
 
 public section
 

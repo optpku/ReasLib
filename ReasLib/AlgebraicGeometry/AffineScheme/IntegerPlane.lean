@@ -10,6 +10,15 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
+/-!
+# The affine plane over the integers
+
+`AlgebraicGeometry.AffinePlaneInt.affinePlaneInt` is the spectrum of the
+polynomial ring in two variables over `ℤ`. The section `coordX` is the global
+regular function obtained from the first polynomial variable via the canonical
+identification of the global sections of the spectrum with its coordinate ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial

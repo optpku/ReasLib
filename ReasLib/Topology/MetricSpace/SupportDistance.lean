@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,21 @@ public import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Distances to a target along shrinking supports
+
+When the distance from each center to a target is asymptotic to a positive
+multiple of a scale, and the support radii are negligible relative to that
+distance, the distances from points on the supports to the target are
+eventually bounded above and below by positive multiples of the scale.
+
+In a proper space, if both the radii and the center distances to a nonempty
+closed target tend to zero, the closed balls eventually lie in every positive
+closed thickening of the target. A lower bound on target distance by a positive
+multiple of a scale also gives a uniform upper bound tending to zero near the
+target for any quantity bounded above by a fixed multiple of that scale.
+-/
 
 public section
 

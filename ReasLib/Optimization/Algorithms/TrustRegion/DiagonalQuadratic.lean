@@ -10,9 +10,25 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
+-/
+
+/-!
+# Dogleg steps for a diagonal quadratic
+
+For the objective `x₀² / 2 + x₁²` starting at `(1, 1)`, radius `1` gives
+the same gradient boundary step for both dogleg methods. With radius `5 / 4`,
+the dogleg and double-dogleg paths give distinct explicit boundary steps.
+At either first double-dogleg iterate, the next Newton step is feasible
+and reaches the minimizer at the origin.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
 -/
 
 @[expose] public section

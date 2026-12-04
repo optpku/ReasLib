@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
@@ -23,6 +28,17 @@ public import ReasLib.Analysis.Polynomial.SignSpecialization
 import ReasLib.Data.Sign.Certificate
 import ReasLib.Order.CutProfile
 import ReasLib.Topology.Order.Connected
+
+/-!
+# Sign control under real polynomial specialization
+
+For a finite family of univariate polynomials with multivariate parameter coefficients,
+finitely many polynomial tests on the parameters determine the ordered sign pattern.
+Two parameter values with matching test signs give specialized families whose sign
+vectors agree under an increasing order isomorphism of the real line. A coefficient-ring
+formulation shows that matching signs on finitely many coefficients suffice for two
+ring homomorphisms to the reals to realize the same sign vectors.
+-/
 
 public section
 

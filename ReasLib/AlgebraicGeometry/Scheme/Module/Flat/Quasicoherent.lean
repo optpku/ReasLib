@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 
+/-!
+# Relative flatness and quasi-coherent pullback
+
+This module re-exports the base-change setting for relatively flat
+quasi-coherent module sheaves, where pullback takes a sheaf flat over the
+original base to one flat over the new base. It also exposes quasi-coherence
+as an object property in the fibres of the module-sheaf descent pseudofunctor.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Triangle
@@ -22,6 +28,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# The axis triangle and empty lattice triangles
+
+The convex hull of `(0, 0)`, `(2, 0)`, and `(0, 2)` is the part of the
+nonnegative quadrant where the coordinate sum is at most two. It has
+no interior lattice points, and the three edge midpoints certify
+maximal lattice-freeness.
+
+For a nondegenerate triangle with integer vertices, if its closed
+convex hull contains only those three lattice points, the absolute
+determinant of its two edge vectors from a common vertex is one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.2.
+-/
 
 open scoped BigOperators Matrix
 

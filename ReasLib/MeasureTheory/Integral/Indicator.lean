@@ -9,6 +9,20 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.Analysis.Normed.Group.Real
 
+/-!
+# Lower integrals of indicator functions
+
+`indicatorLIntegral` integrates an extended nonnegative function
+after setting it to zero off a given set. On measurable sets it
+agrees with the lower integral against the restricted measure.
+The module proves monotonicity in the integrand and the set,
+scaling by constants, and the almost-everywhere vanishing criterion
+for a zero integral on a measurable set.
+
+It also defines extension by zero for functions on a set viewed
+as a subtype.
+-/
+
 @[expose] public section
 
 namespace MeasureTheory

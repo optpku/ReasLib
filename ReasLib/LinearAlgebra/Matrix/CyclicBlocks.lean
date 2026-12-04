@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Circulant
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Circulant blocks of a two-family Gram matrix
+
+`Matrix.phaseBlock` fixes the family index of the row and column of a matrix
+indexed by `Fin 2 × Fin N`. Invariance under a common cyclic shift of the
+phase indices is equivalent to each of the four blocks being circulant. When
+the phase set is nonempty, the column at phase zero generates each block.
+
+For a positive semidefinite real matrix with at least two phases, symmetry
+determines one mixed block as the transpose of the other, so three circulant
+generators suffice.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen, *The multiplier step size in classical
+  two-block ADMM: convergence and counterexamples*, Section 4.
+-/
 
 @[expose] public section
 

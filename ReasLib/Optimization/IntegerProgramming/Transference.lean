@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.RationalBasisReduction
@@ -6,6 +12,20 @@ import ReasLib.LinearAlgebra.Matrix.GeneratedLattice
 import ReasLib.LinearAlgebra.Matrix.HadamardBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# A transference bound for rational lattices
+
+If the column lattice of a nonsingular rational `n × n` matrix `C` misses a
+closed unit ball and `n > 0`, its dual lattice contains a short nonzero vector.
+The vector is obtained by applying the inverse transpose of `C` to an integer
+vector. Twice its Euclidean norm is at most `n · 2^(n(n - 1)/4)`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.1.2.
+-/
 
 public section
 

@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+/-!
+# Spanning trees and edge counts
+
+A subgraph is a spanning tree when its graph on the ambient vertex type is a
+tree. The ambient graph is connected exactly when it has such a subgraph.
+
+A finite spanning tree has one fewer edge than the ambient graph has vertices.
+An acyclic graph, including an induced subgraph of a spanning tree, has at most
+its vertex count minus one edges, with subtraction in the natural numbers.
+-/
 
 public section
 

@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch
 public import Mathlib.Analysis.Convex.Function
 import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Rescaling and uniqueness of exact line-search steps
+
+Multiplying a search direction by a positive scalar divides its exact
+line-search parameter by that scalar. When the objective is strictly convex
+and the direction is nonzero, the affine ray parametrization is injective
+and the minimizing parameter is unique.
+-/
 
 public section
 

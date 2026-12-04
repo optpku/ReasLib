@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Operators.MatrixHardThresholding
 import ReasLib.Data.List.MedianOfMedians
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Matrix hard thresholding by selection
+
+The algorithm selects the magnitude cutoff for a budget of `s` matrix entries,
+keeps every entry above it, and keeps just enough ties in row-major order to
+fill the budget. All remaining entries are set to zero. For a feasible budget,
+the result minimizes the squared Frobenius error among matrices with at most
+`s` nonzero entries. The charged input reads, magnitude comparisons, and
+output writes are bounded linearly in the number of entries.
+-/
 
 public section
 

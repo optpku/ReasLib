@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,15 @@ module
 public import ReasLib.Optimization.LineSearch.Taylor
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 import ReasLib.Analysis.Calculus.LineMap
+
+/-!
+# Hessian sign from shrinking comparison steps
+
+At a stationary point of a twice continuously differentiable objective, consider
+positive step lengths tending to zero and directions tending to a limit. If every
+trial value is at most the value at the base point, Taylor expansion implies that
+the Hessian quadratic form in the limiting direction is nonpositive.
+-/
 
 public section
 

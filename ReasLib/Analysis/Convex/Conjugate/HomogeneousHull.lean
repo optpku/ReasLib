@@ -12,6 +12,21 @@ public import ReasLib.Analysis.Convex.RecessionFunction
 import Mathlib.Tactic.Linarith
 import ReasLib.Topology.Semicontinuity.EReal
 
+/-!
+# Biconjugates of positively homogeneous hulls
+
+For a proper lower semicontinuous convex function with positive finite value at
+the origin, the biconjugate of its positively homogeneous hull under the
+evaluation pairing is proper and convex. In finite dimension, if the function
+also has negative infimum, the biconjugate's zero sublevel lies in the closed
+conic hull of the original zero sublevel. Its recession directions lie in the
+closure of the recession cone of the homogeneous hull.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 14.
+-/
+
 public section
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]

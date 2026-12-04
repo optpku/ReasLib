@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealShe
 
 @[expose] public section
 
+/-!
+# Cartier twists on blowups
+
+This module brings together the twisting sheaves of a blowup and the
+ideal-sheaf description of effective Cartier divisors. It also re-exports
+the module theory for Cartier twists and coherent sheaves.
+-/
+
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry
 open SheafOfModules.RingedSite.IdealSheaf
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -10,6 +11,15 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Sums of adjacent terms
+
+For a nonnegative real sequence, sum each term from index one through the end
+of a finite prefix together with its predecessor. The resulting sum is bounded
+by the initial term plus twice the sum over the remaining indices, and hence
+by twice the full prefix sum.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Range
 
+/-!
+# Essential surjections of modules
+
+A linear map is an essential surjection if its range is the whole codomain and
+the only submodule of its domain with full image is the whole domain.
+`LinearMap.IsEssentialSurjection.of` packages these two conditions.
+-/
+
 @[expose] public section
 
 universe u v w

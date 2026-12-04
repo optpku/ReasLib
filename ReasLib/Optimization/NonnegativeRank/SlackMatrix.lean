@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NonnegativeRank
 public import ReasLib.Optimization.LinearProgramming
+
+/-!
+# Nonnegative rank of slack matrices
+
+Positive row and column scalings and permutations preserve the nonnegative rank of
+a slack matrix. If a polytope is described both as the convex hull of a list of
+vertices and by a system of linear inequalities, each listed vertex satisfies
+the system.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.10.
+-/
 
 public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Tactic.NormNum
+
+/-!
+# The scalar coordinate of one-dimensional Euclidean space
+
+The unique coordinate gives a norm- and distance-preserving continuous linear
+equivalence between one-dimensional real Euclidean space and `ℝ`. Extracting
+the coordinate is the same as pairing with the coordinate unit vector, and
+multiplying that unit vector by the coordinate reconstructs the input.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16
+  (transport between the real line and one-dimensional Euclidean space).
+-/
 
 public section
 

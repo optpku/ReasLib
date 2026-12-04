@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
 public import ReasLib.Analysis.InnerProductSpace.Monotone.Adjoint
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Products of monotone operators on the Euclidean plane
+
+The all-ones matrix and the first-coordinate projection are monotone
+because their quadratic forms are `(x₀ + x₁)²` and `x₀²`. Their product
+has a negative quadratic form at `(1, -2)`. Both quarter-turn rotations
+have zero quadratic form, while squaring a quarter-turn gives minus the
+identity, whose quadratic form is negative on every nonzero vector.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 public section
 

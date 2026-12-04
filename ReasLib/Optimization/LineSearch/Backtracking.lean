@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Minimal
+
+/-!
+# Backtracking trial sequences
+
+A backtracking trial sequence starts at the unit step and then strictly
+decreases through positive lengths. An acceptance predicate selects its
+least acceptable trial index, equivalently a trial that passes after all
+earlier trials fail. The module gives geometric trial sequences and
+sequences formed from recorded shrink factors, with the lower shrink
+bound used after the list is exhausted.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

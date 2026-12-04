@@ -13,6 +13,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Monotone conjugacy on the extended nonnegative ray
+
+The scalar monotone conjugate takes the supremum of `t * s - g t` over
+nonnegative extended-real `t`, including positive infinity. When `g` takes
+the value positive infinity at infinity and is finite at some positive real
+argument, bounded nonempty sublevels on the nonnegative real ray include
+their supremum. The sublevel cutoffs above the value at zero are either all
+zero or all positive under the stated finiteness and boundedness hypotheses.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 /-- The monotone conjugate `g⁺` of an extended-real-valued function `g` is

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.FiniteState
@@ -8,6 +14,21 @@ public import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The discrete Moran model
+
+At frequency `x = i / N`, the type count moves up or down by one with
+probability `x * (1 - x)` in each direction. The frequency process is a
+martingale whose predictable quadratic variation accumulates the conditional
+one-step variances `2 * x * (1 - x) / N²`. Among stochastic matrices with
+nearest-neighbor support, zero drift and this variance formula characterize
+the Moran transition matrix.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

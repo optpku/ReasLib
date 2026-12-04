@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Nat.Basic
+
+/-!
+# Zero-filled delays of sequences
+
+`ADMM.UnitCircle.Supply.zeroDelay` shifts a sequence indexed by
+natural numbers by a natural lag `j`. For indices below `j` the
+shifted sequence is zero, and evaluation at `k + j` recovers the
+original value at `k`.
+-/
 
 /-
 Authors: Qiming Dai

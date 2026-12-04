@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.WeightedSubproblem
 public import ReasLib.Optimization.Algorithms.TrustRegion.Optimality
+
+/-!
+# Optimality for weighted trust-region subproblems
+
+A step minimizes the quadratic model on the ellipsoid `‖D s‖₂ ≤ Δ` exactly
+when it admits a nonnegative multiplier `λ` with stationarity, feasibility,
+complementarity, and positive semidefiniteness of `B + λ Dᵀ D`.
+The change of variables `y = D s` transfers these conditions to the
+Euclidean-ball problem, with the two shifted Hessians related by congruence.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

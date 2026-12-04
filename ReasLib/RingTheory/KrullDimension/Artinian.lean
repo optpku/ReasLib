@@ -8,6 +8,14 @@ module
 
 public import Mathlib.RingTheory.HopkinsLevitzki
 
+/-!
+# Artinian rings and Krull dimension
+
+A commutative ring is Artinian exactly when it is Noetherian and has Krull
+dimension at most zero. This module makes Mathlib's characterization
+available in the `Ring.KrullDimension` namespace.
+-/
+
 @[expose] public section
 
 universe u

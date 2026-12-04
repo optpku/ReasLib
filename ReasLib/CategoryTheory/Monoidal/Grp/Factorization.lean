@@ -8,6 +8,20 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Grp
 
+/-!
+# Restricting group objects along monomorphisms
+
+Let `j : H ⟶ G` be a monomorphism into a group object in a cartesian monoidal category.
+A `GrpObj.Factorization j` gives lifts to `H` of the unit of `G`, the multiplication
+after precomposition with `j ⊗ₘ j`, and the inverse after precomposition with `j`.
+Cancelling `j` reduces the group axioms for these lifted operations to the group axioms
+on `G`. The resulting structure on `H` makes `j` a morphism of group objects.
+
+`GrpObj.Factorization.equivRestriction` identifies the data of these lifts with a
+group-object structure on `H` equipped with a group-object morphism whose underlying
+map is `j`.
+-/
+
 @[expose] public section
 
 universe v u

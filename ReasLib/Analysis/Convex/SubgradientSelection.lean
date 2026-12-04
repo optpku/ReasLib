@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -12,6 +18,24 @@ public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.Continuous
 public import ReasLib.Analysis.Convex.SubdifferentialGradient
+
+/-!
+# Subgradient selections on intervals
+
+A subgradient selection is an interval-integrable function whose value
+at each interior point is a supporting slope. For a lower semicontinuous
+convex extended-real function that avoids `⊥` and is finite on the
+interval, the right derivative gives such a selection, and its integral
+is the difference of the endpoint values.
+
+The module also restricts subgradients to affine lines and integrates
+affine lower bounds on the right derivative to bound the endpoint
+difference.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+-/
 
 open InnerProductSpace (toDual)
 open scoped Interval Gradient

@@ -18,6 +18,22 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.IntrinsicInterior
 import ReasLib.Analysis.Convex.Supremum
 
+/-!
+# Bounds for families of convex functions
+
+A common absolute bound on a positive closed thickening gives uniform boundedness
+and a common Lipschitz constant on the original set. In finite dimensions, a
+family of real-valued convex functions on a relatively open convex domain has
+both properties on every closed bounded subset of the domain if it is pointwise
+bounded above on a subset whose closure has a convex hull containing the domain,
+and bounded below at a single point. The module also gives the separate upper
+and lower bounds on compact subsets of an open domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
+
 public section
 
 open Set

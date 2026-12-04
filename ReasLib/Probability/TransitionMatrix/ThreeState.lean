@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -13,6 +19,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A three-state Markov chain
+
+We compute an invariant distribution and the real spectrum for a fixed transition
+matrix on `Fin 3`. The column balance equations give invariant weights
+`18 / 61`, `27 / 61`, and `16 / 61`. Factoring the characteristic polynomial
+gives eigenvalues `1` and `(1 ± √41) / 24`. The larger modulus of the two
+nontrivial eigenvalues is recorded as `ProbabilityTheory.ThreeStateExample.spectralRate`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

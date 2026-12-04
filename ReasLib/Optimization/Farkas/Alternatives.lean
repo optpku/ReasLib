@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
@@ -5,6 +10,17 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
 import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 import ReasLib.Optimization.Farkas.Rows
+
+/-!
+# Matrix forms of Farkas' lemma
+
+For a finite real matrix, this file gives three theorems of alternatives. A system
+`A x ≤ a` with free variables is infeasible exactly when a nonnegative row
+multiplier annihilates `A` and has strictly negative pairing with `a`.
+For the system `A x = a` with `x ≥ 0`, the certificate pairs positively with
+`a` and nonpositively with every column of `A`. Adding nonnegative slack
+variables gives the alternative for `A x ≤ a` with `x ≥ 0`.
+-/
 
 public section
 

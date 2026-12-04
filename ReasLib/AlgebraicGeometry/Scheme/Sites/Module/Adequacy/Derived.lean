@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Adjunction.Additive
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Adequacy.AffineEquivalence
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Characterization
 
+/-!
+# Derived functors and affine adequacy
+
+This module brings together affine comparison for adequate modules, additivity of
+adjoints, and criteria for acyclicity for bounded derived functors. The latter
+express right-derived acyclicity as vanishing in strictly positive degrees and
+include the dual criteria for left derived functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor.RightDerived CategoryTheory.Limits

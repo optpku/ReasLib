@@ -10,6 +10,15 @@ public import Mathlib.RingTheory.TensorProduct.Quotient
 public import ReasLib.Algebra.Category.CommAlgCat.IndEtale.Presentation
 public import ReasLib.RingTheory.RingHom.IndEtale.BaseChange
 
+/-!
+# Base change of stages in ind-étale presentations
+
+For an ind-étale `R`-algebra `D` and an `R`-algebra `S`, this module defines the
+diagram of presented étale factorizations into `S ⊗[R] D` over a universe lift of
+`S`. It also tensors each stage of a supplied presentation of `D` with `S`
+and proves that the resulting stage is étale over the lifted scalar ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct

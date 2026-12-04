@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactFiniteInput
 
+/-!
+# Finite-coefficient inputs for compact representation duality
+
+This module re-exports `CompactFiniteInput`, which provides the compact homology
+pairing interface for continuous representations over finite commutative
+coefficient rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Action.ModuleCat

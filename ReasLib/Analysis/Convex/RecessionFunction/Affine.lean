@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
@@ -7,6 +13,25 @@ import Mathlib.Tactic.NormNum
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Affine constraints along recession directions
+
+An affine function varies along a ray with slope given by its linear part.
+Nonpositivity along a whole ray forces the slope to be nonpositive, so
+the function is nonincreasing along that direction at every base point.
+A zero slope gives constancy.
+
+For a family of constraints with a finite affine subfamily, a feasible ray
+gives this monotonicity on the affine constraints. If common nonincrease
+implies constancy on the remaining constraints, their weighted sums are
+constant along recession directions of the affine feasible set on which
+the remaining constraints are nonincreasing.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 21.
+-/
 
 public section
 

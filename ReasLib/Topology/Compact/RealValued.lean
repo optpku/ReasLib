@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.Normed.Group.Real
 public import ReasLib.Topology.Compactness.FiberCover
+
+/-!
+# Real-valued functions on compact spaces
+
+A continuous real-valued function on a compact space is bounded in absolute value
+and attains its minimum and maximum if the space is nonempty. The extrema also
+exist for a function continuous on a nonempty compact subset.
+
+If open sets cover the zero fiber of a continuous real-valued function inside a
+compact set, finitely many of them cover all points of that compact set where the
+absolute value of the function is sufficiently small.
+
+## References
+
+* Jiri Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 7.5.
+-/
 
 namespace Continuous
 

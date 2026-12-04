@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.CohenMacaulay.Module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
+/-!
+# Cohen-Macaulay modules of fixed depth
+
+For a Noetherian local ring and a natural number `d`,
+`ModuleCat.cohenMacaulayOfDepth` singles out the finite Cohen-Macaulay modules
+of depth `d`. This object property specifies a full subcategory of the module
+category.
+-/
+
 @[expose] public section
 
 open CategoryTheory

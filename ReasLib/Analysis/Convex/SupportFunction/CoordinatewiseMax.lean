@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction
@@ -7,6 +13,24 @@ public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Coordinatewis
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Tactic
+
+/-!
+# Support functions of the simplex and the ℓ¹ unit ball
+
+The support function of the standard simplex is the maximum coordinate.
+The module gives this identity for the coordinate pairing and for the
+Euclidean inner product, including a pointwise scalar multiple of the
+Euclidean identity.
+
+The support of the closed ℓ¹ unit ball is the maximum absolute
+coordinate, in both real and extended-real form. The formulas use
+single-coordinate vectors to attain the bounds.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 4 and 6.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 5.
+-/
 
 @[expose] public section
 open Matrix

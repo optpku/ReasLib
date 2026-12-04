@@ -3,9 +3,24 @@ module
 public import ReasLib.Probability.Kernel.Trajectory
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
+-/
+
+/-!
+# The Pólya urn trajectory law
+
+Starting with `n` balls, of which `k` are red, the urn returns each drawn ball
+along with one additional ball of the same color. The state is the red count.
+At step `i`, it increases by one with probability equal to the red count divided
+by `n + i`, and otherwise stays fixed. The transition kernels define a path
+probability measure whose finite restrictions agree with the iterated kernels.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
 -/
 
 public section

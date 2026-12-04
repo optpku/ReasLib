@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -8,6 +13,16 @@ public import ReasLib.Optimization.Proximal.WithTop
 import ReasLib.Order.Minimizer
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Projection onto nonnegative sparse matrices
+
+The proximal set of the sum of the nonnegativity and sparsity indicators
+consists of the nearest feasible matrices in Frobenius distance. It is
+computed by projecting the input entrywise onto the nonnegative ray and then
+hard thresholding with the given sparsity budget, retaining every minimizer
+when entries tie. A nonnegative real budget is replaced by its natural floor.
+-/
 
 public section
 

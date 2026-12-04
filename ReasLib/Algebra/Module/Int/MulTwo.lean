@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+/-!
+# The multiplication-by-two complex over the integers
+
+`Int.MulTwo.shortComplex` consists of multiplication by two on `ℤ` followed by
+the quotient map onto its cokernel `ℤ / 2ℤ`. The composite is zero because the
+quotient kills the image of multiplication by two.
+-/
+
 @[expose] public section
 
 noncomputable section

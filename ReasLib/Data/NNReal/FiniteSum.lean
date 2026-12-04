@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Sums and maxima of nonnegative reals
+
+The sum of a nonempty finite family of nonnegative reals lies between its
+maximum and its cardinality times the maximum. If the maximum is positive,
+the ratio of the sum to the maximum lies in the closed interval from one
+to the cardinality.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
+
+/-!
+# Diagonal metrics on the standard simplex
+
+A positive-definite diagonal matrix defines a norm bound cutting out a
+localization set in the standard simplex. The module also constructs
+the simplex point whose coordinates are proportional to the reciprocals
+of the diagonal entries. It proves that the normalization constant
+is positive and that the normalized coordinates sum to one.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import Mathlib.Algebra.Module.Injective
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.Topology.Sheaves.Flasque
 
+/-!
+# Affine module sheaves and flasque sheaves
+
+This module re-exports the construction of the sheaf associated to a module on an affine
+scheme, the theory of injective modules, and the theory of flasque sheaves. These exports
+include Baer's criterion and results on sections of short exact sequences with flasque kernel.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Series.Dissipation
@@ -7,6 +13,19 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Storage and dissipation for finite-memory ADMM
+
+Summing the scalar matrix inequalities over coordinates gives bounds for
+vector histories. The interpolation weights and telescoping lag terms
+combine the quadratic storage with signed objective values. Convex
+support inequalities give a coercive lower bound for this storage
+and a descent estimate that controls the merit and squared residual.
+
+For a sequence of overlapping histories, the descent inequalities
+telescope and imply summability of the merit values and squared residuals.
+-/
 
 @[expose] public section
 

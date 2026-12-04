@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Asymptotics.ContinuousMultilinearMap
 public import Mathlib.Analysis.Analytic.IteratedFDeriv
+
+/-!
+# Mixed Taylor terms along linear and cubic paths
+
+For a linear displacement `ε • u` and a transverse displacement
+`ε ^ 3 • v₃ + ε ^ 4 • v₄`, the mixed difference of a degree-four power
+series truncation has a single fourth-order contribution from the quadratic
+coefficient evaluated in both argument orders. For an analytic map into a
+complete space, this contribution is the Hessian evaluated on `u` and `v₃`,
+times `ε ^ 4`. After its subtraction the mixed difference is of order five.
+-/
 
 public section
 

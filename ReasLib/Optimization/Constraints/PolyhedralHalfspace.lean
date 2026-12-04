@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
@@ -5,6 +11,19 @@ public import ReasLib.Analysis.InnerProductSpace.HalfspaceProjection
 public import ReasLib.Optimization.Constraints.FeasibleSet
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Row halfspaces and polyhedral projection
+
+Each row of the system `A *ᵥ x ≤ b` defines a closed convex halfspace with the row as its
+normal. For a nonzero normal, the projection onto that halfspace subtracts a correction
+in the normal direction, with coefficient given by the positive part of the row
+violation divided by the squared norm of the normal.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

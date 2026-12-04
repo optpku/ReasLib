@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import ReasLib.Probability.Process.PartialSum
+
+/-!
+# Partial sums with eventually zero increments
+
+An eventually zero real sequence has eventually constant partial sums,
+so division by the square root of the number of terms gives a sequence
+tending to zero. Under a finite measure, summability of the masses of
+the nonzero-increment events gives this pathwise behavior almost surely
+by Borel–Cantelli. For measurable increments the normalized partial
+sums therefore converge to zero in measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 7 and 15
+  (applications to almost sure convergence and central limit examples).
+-/
 
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Order.Filter.AtTopBot.Archimedean

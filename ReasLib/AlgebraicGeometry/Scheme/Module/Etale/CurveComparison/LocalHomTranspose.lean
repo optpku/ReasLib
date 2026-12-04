@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomEvaluation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomCoefficient
 
+/-!
+# Local Hom evaluation and opposite-ring coefficients
+
+This module re-exports the local Hom evaluation and coefficient setups for
+module sheaves on the small étale site. It brings together tensor products
+over a commutative base ring and scalar restriction along its central maps
+to the coefficient ring and its opposite.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

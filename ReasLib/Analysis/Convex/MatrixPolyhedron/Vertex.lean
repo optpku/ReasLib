@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Extreme
@@ -5,6 +10,18 @@ public import ReasLib.Analysis.Convex.MatrixPolyhedron
 import Mathlib.Algebra.CharP.Invertible
 import ReasLib.Analysis.Convex.MatrixPolyhedron.FaceDimension
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
+
+/-!
+# Existence of vertices of polyhedra
+
+A nonempty real polyhedron has a vertex, in the sense of an extreme point,
+exactly when it is pointed. Equivalently, its lineality space is trivial.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.10.
+-/
 
 public section
 

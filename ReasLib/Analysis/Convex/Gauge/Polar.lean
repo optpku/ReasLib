@@ -15,6 +15,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Polar gauges and pairing bounds
+
+The polar gauge at a dual vector is the infimum of the nonnegative
+multipliers that bound every coordinate pairing by the corresponding
+multiple of the original function. This construction yields a gauge.
+For a finite gauge positive away from zero on a space with a nonzero
+vector, the polar is also the supremum of the pairing-to-gauge ratios
+over nonzero vectors.
+
+The product of the gauge and its polar bounds the pairing. With the
+additional norm-like symmetry assumptions, it bounds the absolute
+value of the pairing.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped BigOperators

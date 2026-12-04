@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -16,6 +17,21 @@ import ReasLib.Geometry.Convex.Cone.Hull
 import ReasLib.Optimization.IntegerProgramming.MixedIntegerHull
 import ReasLib.Optimization.IntegerProgramming.Representability
 public import ReasLib.Optimization.MixedInteger.Flattening
+
+/-!
+# Polyhedral structure of the integer hull
+
+The integer points of a rational polyhedron decompose as a Minkowski sum of a
+finite union of rational polytopes and a finitely generated integer cone.
+The integer hull, their convex hull, is a rational polyhedron. When the integer
+hull is nonempty, its recession cone equals that of the original polyhedron.
+These results specialize the mixed-integer theory to zero continuous coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.2.
+-/
 
 public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Tactic.Linarith
+
+/-!
+# Relaxed regularized Newton trajectories
+
+A trajectory records iterates `x_k` and regularization parameters `M_k` for a
+parameterized trial map `T_M`. Each update is `x_{k+1} = T_{M_k}(x_k)` with
+`0 < M_k ≤ 2L`. The iteration can be evaluated as its iterate sequence, and
+the interval bounds imply positivity of the scale `L`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 4.
+-/
 
 @[expose] public section
 

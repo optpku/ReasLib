@@ -13,6 +13,16 @@ public import Mathlib.Topology.QuasiSeparated
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsPullback
 
+/-!
+# Global sections and pullback on the small étale site
+
+Global sections of a sheaf of sets on the small Zariski site are its values at the
+whole scheme. The pullback constructions identify the terminal objects of the
+small Zariski and small étale sites after base change. On the small étale site
+this gives a canonical map from global sections of a sheaf to global sections
+of its inverse image along a scheme morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

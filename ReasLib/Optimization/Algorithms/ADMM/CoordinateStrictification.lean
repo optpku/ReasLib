@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -9,6 +10,25 @@ module
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+/-!
+# Strict supports from cyclic coordinates
+
+An auxiliary projection cycle uses cyclic shifts of coordinate basis vectors.
+The first-block vertices are obtained by applying a linear map built from a
+predecessor shift and a resolvent. For a positive factor this map is injective
+and commutes with the cyclic shift.
+
+In both blocks the corresponding normals coincide with the auxiliary vertices.
+The equal norms and distinct vertices give strict support against the origin
+and every other phase, with the additional upper bound of two on the factor
+in the second block.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 @[expose] public section
 

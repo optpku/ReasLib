@@ -10,6 +10,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Etale.StalkGaloisAction
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import Mathlib.FieldTheory.AbsoluteGaloisGroup
 
+/-!
+# Galois action on additive étale stalks
+
+A chosen separable closure `Ksep` of a field `K` determines a geometric point of
+`Spec K` and hence a point of its small étale site. Each element of
+`Gal(Ksep / K)` induces an automorphism over `Spec K` and an endomorphism of the
+geometric stalk of every sheaf of abelian groups on the site.
+
+The stalk maps are `ℤ`-linear and satisfy the identity and composition laws
+for a Galois action.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint
@@ -6,6 +12,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.RefinedEndpointWei
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.Quotient
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientNormalization
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentDivision
+
+/-!
+# Coercivity at the refined lower ADMM factor
+
+The lower certificate requires a common positive coercivity margin for the fixed
+lag weights from `377 / 200` through a positive extension of the refined lower
+factor, with the extended factor below two. Positivity of the shared first minor
+and both endpoint determinants of the margin-shifted quotient matrix on the
+unit circle yields this certificate, including at zero frequency.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -18,6 +19,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Gauss–Newton dynamics for a quadratic residual
+
+For residuals `x` and `λ x² + x - 1`, the scalar Gauss–Newton update fixes zero
+and has derivative `λ` there, with a quadratic remainder. When `|λ| < 1 / 4`
+and `|x₀| < 1`, the orbit converges to zero with a geometric bound of
+`(7 / 8)^k |x₀|`. When `|λ| > 1`, some nonzero starting value gives an orbit
+that fails to converge to zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 7.2.
+-/
 
 @[expose] public section
 

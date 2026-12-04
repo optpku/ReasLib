@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Cohomology.FiniteFreeLocus
 
+/-!
+# Finite locally free cohomology and perfectness
+
+This module re-exports the API for finite locally free cohomology sheaves of
+derived modules. It also re-exports the perfectness API for derived modules on
+ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

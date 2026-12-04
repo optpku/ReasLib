@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 
+/-!
+# Cohomology and dimension for schemes over a field
+
+This module reexports sheaf cohomology and coherence for scheme modules. It also
+provides dimension results for schemes and products over a field, along with the
+affine, projective, quasi-projective, proper, and smooth variants of varieties.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

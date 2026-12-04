@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.TotalVariation
 public import ReasLib.Optimization.Proximal.Operators.SoftThresholding
+
+/-!
+# Dual proximal gradient for one-dimensional total variation
+
+Each dual iterate `y` yields a primal point `Dᵀ y + d`, where `D` is the
+one-dimensional difference operator and `d` is the data vector. The dual update
+uses a step of size `1 / 4` and evaluates soft thresholding at `D x - 4 y`
+with threshold `4 λ`.
+
+The module defines the dual recursion from a prescribed initial point and proves
+the formulas for its successor and the associated primal sequence.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

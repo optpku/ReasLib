@@ -20,6 +20,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.BoundedBel
 
 @[expose] public section
 
+/-!
+# Composition of direct images on the small étale site
+
+For scheme morphisms `q : C ⟶ B` and `p : B ⟶ A`,
+`abelianPushforwardAlong_comp` identifies the iterated direct image of
+abelian sheaves on the small étale sites with direct image along `q ≫ p`.
+The isomorphism is obtained from the corresponding inverse-image
+isomorphism by adjunction and supplies the composition comparison used
+in étale blowup diagrams.
+-/
+
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open CategoryTheory.Functor.RightDerived.Composition.BoundedBelow
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Hom

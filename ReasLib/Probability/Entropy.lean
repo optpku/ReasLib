@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Shannon entropy of probability mass functions
+
+The entropy of a probability mass function is an extended-real sum of
+logarithmic contributions, with zero-mass outcomes contributing zero. It is
+defined for any positive logarithmic base other than one, with the natural
+logarithm and base two giving entropy in nats and bits, respectively. On a
+finite alphabet the sum is real and finite. Natural-logarithm entropy is
+nonnegative and vanishes on point masses.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 @[expose] public section
 

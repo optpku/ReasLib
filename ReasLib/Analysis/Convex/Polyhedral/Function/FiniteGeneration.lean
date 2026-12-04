@@ -9,6 +9,20 @@ module
 public import ReasLib.Analysis.Convex.Polyhedral.Function
 import Mathlib.Tactic
 
+/-!
+# Coefficient lemmas for finitely generated convex functions
+
+The finite-generation representation uses nonnegative coefficients for point
+and direction generators, with the point coefficients summing to one.
+The lemmas relate those coefficients to epigraph height bounds. A nonnegative
+coefficient on the vertical direction supplies the slack between the
+generator objective and the epigraph height.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

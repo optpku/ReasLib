@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Set.Lattice
+
+/-!
+# Splitting a set into two pieces
+
+A set `E` splits `T` into the disjoint sets `T ∩ E` and `T \ E`. The
+natural-number-indexed family places these pieces at indices zero and one and
+is empty thereafter. Its indexed union is `T`. The `Fin 2` version contains
+just the two pieces and is also pairwise disjoint.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 7.3.
+-/
 
 public section
 

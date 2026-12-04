@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Perturbation
 public import ReasLib.Optimization.LeastSquares.NormalEquation
+
+/-!
+# Local matrix estimates for nonlinear least squares
+
+A neighborhood Lipschitz bound on the residual Jacobian gives a fixed-base
+max-entry bound for the difference in Gauss–Newton Gram matrices. A
+neighborhood Lipschitz bound on the residual-weighted Hessian correction
+likewise controls its difference from its value at the base point. The Gram
+estimate extends to the inverse normal matrix when the Gram matrix is
+positive definite throughout a ball about the base point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

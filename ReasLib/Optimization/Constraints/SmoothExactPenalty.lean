@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -7,6 +13,25 @@ public import ReasLib.Optimization.EqualityConstrained.FletcherPenalty
 public import ReasLib.Order.Minimizer
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Smooth exact penalties from quadratic subproblems
+
+At each base point, a regularized quadratic model minimizes the linearized
+objective plus a squared step norm subject to the linearized constraints.
+The module records primal and dual feasibility, stationarity, and
+complementarity for this subproblem. Under positive regularization and the
+stated derivative hypotheses, a subproblem multiplier also minimizes the
+dual quadratic objective over the dual feasible set.
+
+A pointwise choice of these multipliers defines the penalty
+`f(x) - π(x)ᵀ c(x)`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.5.
+-/
 
 @[expose] public section
 

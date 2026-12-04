@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Nullstellensatz
+
+/-!
+# Nullstellensatz certificates
+
+A finite family of multivariate polynomials over a field has no common zero in
+the algebraic closure exactly when a polynomial linear combination of the
+family is equal to one. The module first identifies the existence of such a
+certificate with the family generating the unit ideal, then applies Hilbert's
+Nullstellensatz to relate that ideal to the common zero locus.
+-/
 
 open scoped BigOperators
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
@@ -12,6 +18,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Calculus.Deriv.Rpow
 import ReasLib.Algebra.BigOperators.CauchySchwarz
+
+/-!
+# Geometric means and their curvature
+
+The weighted geometric mean of two nonnegative numbers is concave for weights
+in `[0, 1]` summing to one. A finite Hölder inequality bounds the sum of
+weighted geometric means by the weighted geometric mean of the two sums. For
+positive values, including values along an iterate sequence, the geometric mean
+is the exponential of the average logarithm. The module also proves continuity
+of the negative coordinate geometric mean on the nonnegative orthant and
+computes its nonnegative directional curvature on the positive orthant.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 4.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapters 6 and 7.
+-/
 
 open scoped BigOperators
 

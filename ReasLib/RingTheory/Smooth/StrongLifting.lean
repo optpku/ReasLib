@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Smooth.Basic
 public import ReasLib.RingTheory.RingHom.QuotientLift.LocallyNilpotent
 
+/-!
+# Strong lifting for algebras
+
+An algebra has strong lifting if every algebra map from it into a quotient by a
+locally nilpotent ideal factors through the quotient map. The class
+`Algebra.HasStrongLifting` packages the existence of such lifts for all target
+algebras and all locally nilpotent ideals in them.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.Discrete
 public import ReasLib.Topology.Connected
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Order.IntermediateValue
+
+/-!
+# Connectedness in metric spaces
+
+The module defines disconnectedness by a separation into two disjoint nonempty open
+sets. Connectedness requires nonemptiness and the absence of such a separation.
+For subsets with the induced metric, this definition agrees with `IsConnected`.
+
+Continuous images of connected sets are connected, so real-valued continuous maps
+on connected sets take every intermediate value. Every subset with at least two
+points in a space with the zero-or-one discrete metric is disconnected. A map
+from a connected metric space to such a discrete space is continuous exactly when
+it is constant. Nonempty path-connected sets and closures of connected sets are
+also connected.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 2, Section 2.4.
+-/
 
 @[expose] public section
 

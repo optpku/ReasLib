@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Convolution.IndependentSum
 public import ReasLib.Probability.InfiniteDivisibility
 public import Mathlib.Probability.HasLawExists
 public import Mathlib.Probability.IdentDistrib
+
+/-!
+# Infinite divisibility of random variables
+
+A random variable with values in a measurable additive commutative monoid is
+infinitely divisible if, for every positive integer `n`, it has the same law
+as a sum of `n` independent identically distributed variables on some probability
+space. For measurable random variables, this condition is equivalent to the
+existence of a convolution root of every positive integer order for the law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

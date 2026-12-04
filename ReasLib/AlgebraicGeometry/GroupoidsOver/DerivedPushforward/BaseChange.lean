@@ -17,6 +17,17 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.C
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Right
 
+/-!
+# Base change for derived pushforward on categories fibred in groupoids
+
+This module re-exports the ingredients for comparing pullback after derived pushforward
+with derived pushforward after pullback around a base-change square. It brings together
+the ordinary sheaf base-change setup, 2-fibre products of algebraic stacks, and
+pushforward for abelian sheaves and sheaves of modules. It also exports the construction
+of total right derived functors on cochain complexes and their compatibility with
+composition and natural transformations.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor ComplexShape

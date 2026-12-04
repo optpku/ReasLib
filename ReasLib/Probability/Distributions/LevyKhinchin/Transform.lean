@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.LevyKhinchin
@@ -6,6 +12,21 @@ public import ReasLib.Probability.InfiniteDivisibility.CharacteristicFunction
 
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import Mathlib.Tactic.Ring
+
+/-!
+# Transformations of Lévy–Khinchin triples
+
+A positive integer convolution power multiplies all three components of
+the triple by that integer. Under the affine map `x ↦ a * x + d` with
+`a > 0`, the Gaussian coefficient is multiplied by `a²` and the jump
+measure is pushed forward by dilation by `a`. The drift is scaled and
+translated, with an integral correction for the change in the centering
+cutoff.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 16.
+-/
 
 public section
 

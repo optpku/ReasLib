@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Translation
 public import ReasLib.Data.EReal.Infimum
+
+/-!
+# The convex bifunction adjoint
+
+`Bifunction.adjoint` takes the extended-real infimum of a bifunction
+after subtracting the decision-variable pairing and adding the
+parameter pairing. Both pairings use the algebraic duals.
+
+Translating the parameter by `u` subtracts its pairing with the
+parameter dual variable from the adjoint value. Subtracting a
+linear tilt in the decision variable adds the tilt to the
+decision dual argument of the adjoint.
+-/
 
 @[expose] public section
 

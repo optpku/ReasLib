@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Contraction for a quadratic recurrence
+
+A nonnegative step `b ≤ (1 - q + a) * a` with `0 ≤ a < q` contracts the
+transformed error `t / (q - t)` by the factor `1 / (1 + q)`. The proof
+derives `b ≤ a` from the recurrence and uses positivity of the denominators
+to compare the transformed errors.
+-/
 
 public section
 

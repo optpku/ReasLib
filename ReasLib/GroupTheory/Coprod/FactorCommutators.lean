@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.Commutator.Basic
 public import ReasLib.Algebra.Group.FreeGroup.ClosureBasis
 import Mathlib.Algebra.Group.End
+
+/-!
+# Factor commutators in a free product
+
+For groups `A` and `B`, the commutators of nonidentity elements of
+`A` with nonidentity elements of `B` form a free basis of the subgroup
+commutator of the two factor images in `A ∗ B`. The proof constructs a
+permutation action in which these commutators act on a distinguished
+fiber by right multiplication by the corresponding free generators.
+-/
 
 public section
 

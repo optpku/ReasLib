@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polar
 public import ReasLib.Analysis.Convex.RecessionCone.Halfspace
 public import Mathlib.LinearAlgebra.Dual.Defs
+
+/-!
+# Recession cones and lineality of unit polars
+
+For a set containing the origin and described by unit upper bounds on
+linear functionals, a direction is a recession direction exactly when
+every defining functional is nonpositive on it. The two-sided recession
+directions are the common kernel of the defining functionals, equivalently
+the coannihilator of their span.
+
+The recession directions of the unit polar of a set are the functionals
+nonpositive on the original set. The span of the two-sided recession
+directions of the polar is the dual annihilator of the original set's span.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
 
 public section
 

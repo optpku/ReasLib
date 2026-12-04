@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompletedTensorDerived
 
+/-!
+# Completed group ring actions on compact module quotients
+
+This module re-exports the action of the completed group ring on a finite
+quotient of a compact representation by an open invariant submodule.
+The action factors through the group algebra of the finite quotient by the
+kernel of the action on that module quotient.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

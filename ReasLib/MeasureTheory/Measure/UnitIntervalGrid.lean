@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -5,6 +10,16 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import ReasLib.Analysis.OneVariable.RiemannSum
 public import ReasLib.Probability.EmpiricalDistribution
+
+/-!
+# Riemann sums as measures on the unit interval
+
+The uniform empirical probability measure on the mesh `k / (n + 1)` includes
+both endpoints. Rescaling it to give each point weight `1 / (n + 1)` yields a
+finite measure whose integrals against bounded continuous functions are
+endpoint-inclusive Riemann sums. These finite measures converge weakly to
+Lebesgue measure restricted to the unit interval.
+-/
 
 public section
 

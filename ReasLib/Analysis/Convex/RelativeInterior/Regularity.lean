@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RelativeInterior.Image
@@ -6,6 +12,22 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import ReasLib.Analysis.Convex.Cone.Span
 import ReasLib.Analysis.InnerProductSpace.ClosedSum
 import Mathlib.Topology.Algebra.Group.Pointwise
+
+/-!
+# Regularity conditions for convex set differences
+
+For nonempty convex sets `C` and `D` in real Hilbert spaces and a continuous
+linear map `L`, the module gives ten sufficient conditions for the origin to
+lie in the strong relative interior of `D - L '' C`. The conditions use
+closed subspaces and cones, membership in the core or interior of the
+difference, and intersections involving ordinary, relative, or quasirelative
+interiors.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 public section
 

@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# The ℓ² norm on a product of two spaces
+
+For a pair of real differences from the same center, the `WithLp 2` norm is the
+square root of the sum of their squares. For pairs in normed additive groups, a
+gap tending to zero in the ℓ² norm also tends to zero in the usual product metric.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 12, for the centered
+  pair of differences.
+-/
 
 @[expose] public section
 

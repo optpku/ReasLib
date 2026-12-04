@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Defs
 public import ReasLib.Probability.Process.Markov.QMatrix
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
+
+/-!
+# Q-matrix of the Poisson process
+
+For rate `α`, the generator on the natural numbers assigns rate `α` to the
+jump from `x` to `x + 1`, has diagonal entry `-α`, and vanishes at all other
+entries. The off-diagonal rates are nonnegative and every row sums to zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

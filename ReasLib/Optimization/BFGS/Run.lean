@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.Run
 public import ReasLib.Optimization.BFGS.InverseUpdate.Compact
+
+/-!
+# Inverse BFGS run conditions
+
+An inverse BFGS run uses zero stopping tolerance. At each nonterminal
+stage the displacement and gradient difference have positive curvature
+pairing, and the inverse Hessian approximation in coordinates advances by
+the compact inverse BFGS update. The run conditions also let an existing
+quasi-Newton run on the same sequences be viewed at zero tolerance.
+-/
 
 public section
 

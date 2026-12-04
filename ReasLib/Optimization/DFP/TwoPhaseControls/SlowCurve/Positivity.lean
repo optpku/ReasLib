@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.RadiusJet
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Positive forward orbits on invariant slow curves
+
+For shape and height functions with the prescribed slow-graph expansions and
+fifth-order remainders, the signed two-leg update takes each sufficiently small
+positive scale to a strictly smaller positive scale. The negative quartic term
+in the recurrence dominates the higher-order corrections on this interval.
+
+If the graph is locally invariant, every forward iterate starting on this part
+of the graph stays there. The shape and height tend to two and one at zero,
+respectively, so a sufficiently small starting scale ensures all three
+coordinates stay positive along the orbit.
+-/
 
 public section
 

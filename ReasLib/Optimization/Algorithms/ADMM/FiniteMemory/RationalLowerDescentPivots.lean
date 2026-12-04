@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.LowerDescentEntries
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# LDL pivots for lower-endpoint descent
+
+At the lower endpoint of each of the four finite-memory cases, the rational
+descent matrix comes with candidate LDL factors. The recurrence identities
+verify those factors entry by entry and establish the pivot bound
+`1 / 10000000` in every case.
+-/
 
 public section
 

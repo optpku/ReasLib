@@ -20,6 +20,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.R
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Koszul.PrincipalOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Reflexive.Determinant
 
+/-!
+# Imports for dualizing modules of point blowup sequences
+
+This module gathers the imports for finite point blowup sequences, relative
+Kähler differentials, reflexive determinants, and dualizing modules and
+complexes. It also re-exports derived-category tools for sheaves of modules,
+including Koszul comparisons on principal opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory

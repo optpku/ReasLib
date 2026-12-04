@@ -17,6 +17,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 
+/-!
+# Derived module tools for the diagonal of a regular variety
+
+This module gathers regularity and variety interfaces over a field, coherent
+sheaves, external tensor products on fiber products, and sheaf Tor. It also
+re-exports derived pullback and tensor for complexes with quasi-coherent
+cohomology, derived modules over a pushed-forward structure sheaf, and the
+comparison with the derived category of quasi-coherent modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Convex
@@ -9,6 +14,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.MetricSpace.Sequences
 public import ReasLib.Topology.MetricSpace.Projection
+
+/-!
+# Chebyshev sets and nearest-point projections
+
+Every nonempty closed convex subset of a real Hilbert space is Chebyshev, so each
+point has a unique nearest point in the set. A point of a convex set is a best
+approximation exactly when the projection residual has nonpositive inner product
+with every displacement from that point into the set.
+
+The projection is constant along the ray from the projected point through the
+input and commutes with translation of the set and input. The file also gives
+continuity for Chebyshev projections in finite dimensions, a squared-distance
+inequality for convex projections, and a limit form of that inequality.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapters 3, 5, and 7.
+-/
 
 universe u
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Composition
 public import ReasLib.Analysis.Convex.Bifunction.Domain.CoordinateAdjoint
 import ReasLib.Data.EReal.WeightedExtrema
+
+/-!
+# Coordinate adjoints of bifunction compositions
+
+The signed dot-product pairing identifies each real coordinate vector with the
+algebraic dual functional given by pairing against its negative. This identification
+expresses the supremal composition of two bifunction adjoints as a supremum over
+middle coordinate vectors. Equality with the adjoint of the primal composition and
+attainment at a middle dual functional then transfer to signed coordinates.
+
+If the two primal middle domains have intersecting intrinsic interiors, the adjoint
+of the convex composition never takes the value `⊤`. The module also bounds the
+infimal composition of the inverse adjoints above by the inverse of their supremal
+composition, including for infinite summands.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Completion
 public import ReasLib.Algebra.Module.IdealPower.Quotient
 
+/-!
+# Adic quotient towers and local cohomology
+
+This module reexports the ideal-power quotients `M / I ^ n M` and their sequential inverse
+system. It also exposes the tower obtained by placing each positive quotient in degree zero
+and applying local cohomology with support in a second ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits DerivedCategory

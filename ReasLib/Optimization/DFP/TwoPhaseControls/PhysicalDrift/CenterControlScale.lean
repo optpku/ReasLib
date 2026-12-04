@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterTelescoping
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
 import Mathlib.Tactic.Ring
+
+/-!
+# Control-scale factorization of center displacement
+
+In an orthogonal intermediate frame, the two gradient updates express the
+full center displacement as the control scale times a sum of coordinate
+exchanges. The first exchange has weight minus one, and the second has
+weight two and is transported back to the incoming frame. Factoring a
+common radius out of the leg displacements yields the scaled center
+bracket and its first-coordinate identity for raw observable steps.
+-/
 
 public section
 

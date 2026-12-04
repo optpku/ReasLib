@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
+
+/-!
+# Unit lower triangular matrices
+
+A unit lower triangular matrix has zeros above the diagonal and ones on the
+diagonal. The lower triangular condition is expressed by block triangularity
+for the dual order on the indices. With a finite linearly ordered index type
+and coefficients in a commutative ring, the determinant of such a matrix is one.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 @[expose] public section
 

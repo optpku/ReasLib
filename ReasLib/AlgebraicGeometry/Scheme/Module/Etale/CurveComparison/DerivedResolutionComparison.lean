@@ -12,6 +12,16 @@ public import ReasLib.Algebra.Homology.CochainComplex.Bounded.ExtendNat.Homology
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 
+/-!
+# Bounded-below right-derived functor comparisons
+
+This module reexports the construction of maps into right-derived values from
+maps of bounded-below cochain complexes, and the comparison from the right
+derived functor of a composite to the composite of the right derived functors.
+It also exposes the homology comparison for extending natural-number-indexed
+cochain complexes to integer degrees.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

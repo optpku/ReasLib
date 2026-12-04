@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.BoltzmannEntropy
 public import ReasLib.Analysis.Convex.IntegralFunctional
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+
+/-!
+# The Boltzmann entropy integral on L²
+
+On a finite measure space, the integral functional induced by the
+Boltzmann entropy integrand belongs to the class of proper lower
+semicontinuous convex functions on real L². In particular, this holds
+on every probability space.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, second edition (2017), Chapter 9.
+-/
 
 public section
 

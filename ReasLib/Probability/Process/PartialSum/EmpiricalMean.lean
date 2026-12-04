@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Map
 public import ReasLib.Probability.Process.PartialSum
+
+/-!
+# Laws of empirical means
+
+For a positive sample size `n`, the normalized partial-sum law is
+the pushforward of the underlying measure by the sum of the first
+`n` real observations divided by `n`. The observations are indexed
+from zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 @[expose] public section
 

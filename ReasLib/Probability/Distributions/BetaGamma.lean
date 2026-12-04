@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -15,6 +16,21 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+
+/-!
+# The beta–gamma relationship
+
+Splitting an independent unit-rate gamma variable of shape `a + b` in the
+proportions `U` and `1 - U`, where `U` has beta law with shapes `a` and
+`b`, gives independent unit-rate gamma variables of shapes `a` and `b`.
+Conversely, the sum of such a gamma pair is independent of the ratio of
+its first component to the sum. These laws follow from a change of variables
+between the beta–gamma product law and the gamma product law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 15 and 24.
+-/
 
 public section
 

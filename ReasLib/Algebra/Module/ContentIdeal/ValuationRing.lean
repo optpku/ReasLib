@@ -12,6 +12,15 @@ public import ReasLib.RingTheory.Flatness.MittagLeffler.Henselian
 public import ReasLib.RingTheory.Valuation.Characterization
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Content ideals and valuation rings
+
+This module reexports the theory of finitely generated content ideals and of content
+ideals in flat Mittag-Leffler modules. It also brings together the treatment of
+Mittag-Leffler modules over henselian local rings and characterizations of valuation
+rings, including the local Bézout domain criterion.
+-/
+
 @[expose] public section
 
 universe u v w

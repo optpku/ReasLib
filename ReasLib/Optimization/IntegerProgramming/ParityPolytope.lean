@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
@@ -16,6 +22,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import all ReasLib.Optimization.IntegerProgramming.ZeroOne
 import all ReasLib.Optimization.MixedInteger
+
+/-!
+# Parity polytope
+
+The convex hull of binary vectors with even coordinate sum is the region in the
+unit cube cut out by the odd-set inequalities. Each such inequality excludes
+the binary indicator of an odd subset. The module also gives an explicit
+even-parity maximizer for a linear objective and a dual certificate of
+optimality, and proves integrality of the odd-set polyhedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.9.
+-/
 
 @[expose] public section
 

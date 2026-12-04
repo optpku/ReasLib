@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Analysis.Calculus.Deriv.GlobalInverse
 public import Mathlib.Geometry.Manifold.Diffeomorph
+
+/-!
+# Global diffeomorphisms of the real line
+
+A real function of class `C^ν` with `ν ≥ 1` and a uniform positive
+lower bound on its derivative is a bijection with a `C^ν` inverse.
+`Real.diffeomorphOfPosLEDeriv` bundles the map and its inverse as a
+diffeomorphism. The evaluation lemmas identify the forward map with
+the original function and the inverse with `Function.invFun`.
+-/
 
 public section
 

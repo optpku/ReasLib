@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Limiting
@@ -16,6 +21,20 @@ public import ReasLib.Analysis.InnerProductSpace.CoordinateVariation
 import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.Curves
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Topology.Semicontinuity.Defs
+
+/-!
+# The Kurdyka–Łojasiewicz inequality for semialgebraic objectives
+
+An extended-real objective on finite-dimensional Euclidean space whose
+finite graph is semialgebraic satisfies the Kurdyka–Łojasiewicz inequality
+where its limiting subdifferential is nonempty. The module also gives the
+inequality at every point of the effective domain for proper lower
+semicontinuous semialgebraic objectives.
+
+The construction uses semialgebraic selection of near-minimal Fréchet
+subgradients along objective levels. Bounds on coordinate variation of
+the selected curves yield a desingularizer.
+-/
 
 public section
 

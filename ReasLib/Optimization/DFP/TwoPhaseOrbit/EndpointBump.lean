@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,18 @@ public import ReasLib.Analysis.Calculus.EuclideanPlaneSmoothCutoff
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumSummable
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointCorrection
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointIsolation
+
+/-!
+# Smooth cutoff bumps at DFP orbit endpoints
+
+At each endpoint, multiply the linear form given by its correction vector
+by a smooth planar cutoff rescaled to the interpolation radius. The resulting
+bump is smooth, with explicit first and second Fréchet derivatives for positive
+radii. Its support lies in the interpolation closed ball, so disjoint balls
+ensure that at most one bump is active at each point. In this case the
+pointwise finite-support sum defining the correction agrees with the
+convergent series of bumps.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
@@ -5,6 +11,23 @@ public import ReasLib.Data.Set.MonotoneSequence
 public import ReasLib.Probability.Process.Escape
 public import ReasLib.Probability.RandomWalk.Conductance
 import Mathlib.Topology.Order.MonotoneConvergence
+
+/-!
+# Effective conductance to infinity
+
+The effective conductance from a starting vertex to infinity is its total outgoing
+conductance times the infimum of the escape probabilities over cofinite targets that
+avoid it. Each escape probability measures hitting the target before returning to the
+start.
+
+For a decreasing sequence of such targets with empty intersection, the corresponding
+conductance-weighted probabilities converge to the effective conductance to infinity
+when the outgoing conductance at the start is finite.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

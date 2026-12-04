@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IntersectionCut
@@ -7,6 +13,21 @@ import Mathlib.Data.ENNReal.Operations
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Intersection cuts from centered facet normals
+
+For a lattice-free polyhedron with a specified interior point, each facet
+inequality can be centered at that point and normalized to have right-hand side
+one. This presentation is unique up to reindexing. For the cylinder over the
+polyhedron, the cut coefficient of a ray is the maximum dot product of the facet
+normals with the ray's projection onto the integer-coordinate block.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.2.
+-/
 
 public section
 

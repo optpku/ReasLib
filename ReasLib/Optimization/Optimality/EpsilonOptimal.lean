@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# ε-optimality for extended-real objectives
+
+A point is ε-optimal relative to a real reference value if it belongs
+to the feasible set and its extended-real objective value is at most
+the reference value plus ε. The characterization as a feasible sublevel
+set makes both conditions available as membership lemmas.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*
+  (2017), Chapter 8.
+-/
 
 universe u
 

@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.BrauerGroup
 
+/-!
+# Imports for the exponent of a Brauer class
+
+This module re-exports the scheme Brauer group imports, where classes of
+Azumaya algebras are taken up to tensoring with endomorphism algebras of
+positive-rank locally free modules. The exponent is the order of a class
+under the group law induced by tensor product.
+-/
+
 @[expose] public section
 
 open CategoryTheory

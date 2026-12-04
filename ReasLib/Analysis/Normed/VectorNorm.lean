@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Seminorm
 public import Mathlib.Analysis.Normed.Group.Seminorm
+
+/-!
+# Vector norms on real coordinate spaces
+
+`IsVectorNorm` expresses the norm axioms for a real-valued function on finite
+real coordinate vectors. A function satisfying these axioms can be bundled
+as a real seminorm or as an additive group norm. `EquivalentVectorNorms`
+expresses two-sided comparison by positive constants uniform over all vectors.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 1.
+-/
 
 @[expose] public section
 

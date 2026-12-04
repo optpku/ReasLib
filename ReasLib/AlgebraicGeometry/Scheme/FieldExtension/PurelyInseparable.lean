@@ -10,6 +10,15 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
 
+
+/-!
+# Purely inseparable extensions and universal homeomorphisms
+
+This module re-exports Mathlib's basic theory of purely inseparable field extensions
+together with the APIs for changing the base field of a scheme and for universal
+homeomorphisms of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

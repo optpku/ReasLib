@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.QRate
@@ -14,6 +20,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local convergence of forward finite-difference Newton iteration
+
+Near a root with invertible derivative and a local Lipschitz bound on the
+derivative, sufficiently small nonzero sampling steps keep the forward
+Jacobian invertible and give a linearly convergent Newton run. The one-step
+error bound has a quadratic term in the current error and a term proportional
+to the product of that error and the sampling step magnitude. The rate is
+superlinear when the sampling steps tend to zero, and quadratic when their
+magnitudes are bounded by a fixed multiple of the error or residual norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 3
+-/
 
 public section
 

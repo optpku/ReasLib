@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.TotalVariation
+
+/-!
+# Functions of bounded variation
+
+For an open Euclidean domain `Ω`, the space `BV(Ω)` consists of `L¹(Ω)`
+elements whose `L¹` norm plus distributional total variation is finite.
+The module provides a constructor and a projection to the underlying
+`L¹` element. The norm on `BV(Ω)` is the real value of that finite sum.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

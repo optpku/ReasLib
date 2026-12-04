@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.FractionFree
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.PivotData
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TailElimination
 import ReasLib.Data.List.OfFn
+
+/-!
+# The midpoint of the period-48 fraction-free elimination
+
+The first 48 rows of the matrix after 48 elimination steps are checked
+against literal integer data in three blocks of 16 rows.
+
+For a trailing row, the leading columns follow from symmetry and the
+certified leading rows. Agreement with the tail recurrence in the
+remaining columns then certifies the whole row against the recorded
+midpoint matrix.
+-/
 
 @[expose] public section
 

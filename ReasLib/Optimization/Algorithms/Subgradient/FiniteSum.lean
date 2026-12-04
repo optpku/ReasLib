@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.Stochastic
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Projected subgradient methods for finite sums
+
+The deterministic update sums the selected component subgradients, scales
+the sum by an inverse-norm and inverse-square-root stepsize, and projects
+onto the closed convex feasible set. The admissibility predicate records
+component subgradient membership and a nonzero aggregate.
+
+The stochastic update uses one sampled component direction and an
+inverse-square-root stepsize whose normalization combines the component
+norm bounds. Both updates are given by their initial point and successor
+equations.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

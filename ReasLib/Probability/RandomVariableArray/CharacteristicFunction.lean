@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.CharacteristicFunction.QuadraticBound
 public import ReasLib.Probability.RandomVariableArray
+
+/-!
+# Characteristic-function bounds for random-variable arrays
+
+For a centered real random-variable array whose variances sum to one in each
+row, the sum of the distances of the entry characteristic functions from
+one is at most `t ^ 2 / 2` at frequency `t`. The proof sums the
+single-variable quadratic bounds, each weighted by the variance of its
+entry.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

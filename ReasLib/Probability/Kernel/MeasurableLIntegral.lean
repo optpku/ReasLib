@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.MeasurableLIntegral
 public import ReasLib.Probability.Kernel.RowwiseFinite
+
+/-!
+# Measurable integrals against rowwise finite kernels
+
+Integrating a jointly measurable, extended nonnegative function against the
+kernel row at its first coordinate gives a measurable function of that coordinate
+when every row measure is finite. The proof starts with constant multiples of
+indicators of measurable sets in the product and extends to nonnegative functions
+by approximation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,18 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointCorrection
 public import ReasLib.Analysis.Calculus.ContDiff.AffineCutoffBump
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointBump
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointBumpBounds
+
+/-!
+# Uniform interpolation bounds for endpoint bumps
+
+Under the invariance and jet hypotheses for a slow curve, each endpoint
+bump and its first two Fréchet derivatives satisfy uniform bounds on the
+bump's topological support. With cycle scale `ε` and endpoint radius `r`,
+the bounds are constant multiples of `ε * r ^ 2`, `ε * r`, and `ε`,
+respectively. Each estimate holds at every endpoint for all sufficiently
+small positive initial scales under the stated center and amplitude limits.
+-/
+
 public section
 
 noncomputable section

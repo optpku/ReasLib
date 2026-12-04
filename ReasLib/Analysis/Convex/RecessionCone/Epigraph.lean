@@ -20,6 +20,21 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Real.FiniteSum
 import ReasLib.Data.EReal.FiniteSum
 
+/-!
+# Recession cones of real-height epigraphs
+
+When the component functions avoid `⊥`, have convex real-height epigraphs, and
+their epigraph recession cones are represented by bottom-free functions, the
+recession cone of a finite separable sum epigraph is represented by the sum of
+those functions. For the extended indicator of a nonempty set, the recession
+cone is the epigraph of the indicator of the set's recession cone. A proper
+convex function's epigraph admits only nonnegative vertical recession directions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
+
 public section
 
 /-- A direction outside the real-height epigraph recession cone has an epigraph point

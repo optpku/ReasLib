@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor
 public import ReasLib.CategoryTheory.Monoidal.Invertible
 
+/-!
+# Uniqueness of dualizing complexes
+
+This module collects the local theory of dualizing complexes, derived tensor
+products, and tensor-invertible objects. This is the setting for comparing
+choices of dualizing complex by tensoring with an invertible complex.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

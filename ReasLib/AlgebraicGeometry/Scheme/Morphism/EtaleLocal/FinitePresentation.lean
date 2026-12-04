@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Locality
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalAtTarget.LocallyOfFinitePresentation
 
+/-!
+# Étale locality and local finite presentation
+
+This module re-exports the framework for testing morphism properties on
+étale neighborhoods of the source and target. It brings that framework
+together with Zariski locality and affine descent for morphisms locally
+of finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

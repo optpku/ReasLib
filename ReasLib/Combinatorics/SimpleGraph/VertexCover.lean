@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.VertexCover
 public import ReasLib.Combinatorics.SimpleGraph.MatchingDigraph
 import Mathlib.Tactic.NormNum
+
+/-!
+# Matchings and vertex covers
+
+Every vertex cover has extended cardinality at least the number of edges
+in any matching. For a maximum matching of a finite bipartite graph,
+alternating reachability from unmatched vertices on the first side yields
+a cover consisting of the unreachable vertices on the first side and
+the reachable vertices on the second. This gives König's theorem, which
+equates the maximum matching size and the minimum vertex-cover size.
+The triangle exhibits a strict gap.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Real.Sequence
@@ -10,6 +16,20 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+
+/-!
+# Newton iteration for the square root of two
+
+Starting at two, `sqrtTwoNewtonSequence` applies the Newton update for
+`x^2 - 2`. Its terms are positive, their squares are at least two, and
+the sequence is nonincreasing. Passing to the limit in the recurrence
+identifies the limit as `√2`. Convergence is stated both with filters and
+with the real-sequence predicate.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 2.2.
+-/
 
 @[expose] public section
 

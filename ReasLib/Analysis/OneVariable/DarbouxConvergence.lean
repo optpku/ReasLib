@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.OneVariable.Darboux
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Uniform convergence of Darboux integrals
+
+A uniform limit of Riemann integrable functions on a closed interval is
+Riemann integrable, and the integrals converge to the integral of the limit.
+A uniform error bound changes the upper and lower Darboux sums by at most
+that bound times the interval length. This estimate controls both the
+Darboux gap of the limit and the error in its integral.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 6, Section 6.2.
+-/
 
 @[expose] public section
 

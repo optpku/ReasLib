@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Optimization.LineSearch.FeasibleStep
+
+/-!
+# Feasible runs for constrained minimization
+
+A feasible run starts at a feasible point in Euclidean space and uses a
+positive step along a feasible gradient descent direction at each continuing
+stage. The affine update preserves feasibility, and the next stage continues
+exactly when the new iterate admits another feasible gradient descent direction.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 11.
+-/
 
 @[expose] public section
 

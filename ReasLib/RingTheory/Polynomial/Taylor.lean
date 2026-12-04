@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Liang Xiao, Haochen Ju, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Tactic.Abel
+
+/-!
+# First-order Taylor expansion for polynomial composition
+
+Over a field, the expansion of `P.comp (U + Q)` has constant term `P.comp U`,
+linear term `(P.derivative.comp U) * Q`, and a remainder divisible by `Q ^ 2`.
+The module also gives the expansion at `U = X` and the binomial specialization
+for `(U + Q) ^ n`.
+
+## References
+
+* Mohamad Maassarani, [*On Some Local Rings*](https://arxiv.org/abs/2512.19197),
+  Section 1.
+-/
 
 public section
 

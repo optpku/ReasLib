@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Etale
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
+/-!
+# Quasi-compact separated étale schemes
+
+For a base scheme `S`, `Scheme.Etale.qcSeparatedProperty S` selects
+the objects of `S.Etale` whose structure morphism to `S` is both
+quasi-compact and separated. It expresses these two conditions as an
+object property on the category of étale schemes over `S`.
+-/
+
 @[expose] public section
 
 noncomputable section

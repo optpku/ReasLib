@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic
 
+/-!
+# Syntomic morphisms and base change in inverse systems
+
+This module re-exports the stage and limit pullbacks of morphisms in inverse
+systems with affine transition maps. It also re-exports the syntomic
+condition for scheme morphisms, defined locally by syntomic maps on affine
+coordinate rings, and its pointwise formulation.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

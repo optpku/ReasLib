@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.CategoryTheory.Subobject.FactorThru
 
+/-!
+# Composition of pullback and direct image on the small étale site
+
+`smallEtalePullbackCompIso` identifies successive base changes of étale
+objects with base change along the composite scheme morphism.
+`etaleAbelianPushforwardCompIso` uses this identification to compare
+iterated ordinary direct image of abelian étale sheaves with direct image
+along the composite. These isomorphisms provide the ordinary direct image
+comparison for the compact-support setup.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor Opposite

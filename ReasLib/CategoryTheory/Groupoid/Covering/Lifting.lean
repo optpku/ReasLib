@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Groupoid.FiberTranslation
 import ReasLib.CategoryTheory.Functor.VertexGroup
+
+/-!
+# Lifting functors through groupoid coverings
+
+A functor from a connected groupoid admits a unique lift through a covering with a
+prescribed lift of its base object exactly when the image of the source vertex group
+is contained in the covering's vertex-group image at the prescribed point. Both
+images are compared in the vertex group of the same base object.
+
+The subgroup condition makes the endpoint of a lifted arrow from the base object
+independent of the chosen arrow. Unique lifting in each outgoing star then defines
+the lift on morphisms.
+-/
 
 /- Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE. -/

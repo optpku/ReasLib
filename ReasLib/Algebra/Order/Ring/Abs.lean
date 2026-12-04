@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Ring.Abs
@@ -5,6 +10,22 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Real.Sign
 public import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+
+/-!
+# Absolute differences and one-sided slopes
+
+Consecutive powers of `-1` in a linearly ordered ring have absolute difference
+`2`. Over the reals, the triangle inequality combines two half-error bounds
+and bounds the absolute value of a point within distance one of a given center.
+Factoring a difference of squares then bounds it by `(2 * |c| + 1) * |x - c|`
+when `|x - c| < 1`.
+
+The real absolute-value function is affine along each one-sided step that stays
+on the same side of zero. The two slopes agree with `Real.sign` away from zero
+and take the values `-1` on the left and `1` on the right at zero. Multiplying
+a difference by its sign gives its absolute value, and any multiplier of
+absolute value at most one gives a product bounded above by that value.
+-/
 
 @[expose] public section
 

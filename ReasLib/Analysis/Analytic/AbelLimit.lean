@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.AbelLimit
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Abel limits of centered real power series
+
+If the series at an endpoint of `(a - R, a + R)` is summable, the sum of the
+power series centered at `a` tends to that endpoint sum from inside the
+interval. The theorem `Real.abel_tendsto_tsum_centered` gives this conclusion
+at either endpoint for `R > 0`.
+
+The affine changes of variable `(x - a) / R` and `(a - x) / R` send the
+respective one-sided limits to a limit at one from below, where Abel's theorem
+applies.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.3.
+-/
 
 open scoped BigOperators
 

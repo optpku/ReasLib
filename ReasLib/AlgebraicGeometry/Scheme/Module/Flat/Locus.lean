@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.RingTheory.Flat.Locus
 
+/-!
+# Flatness loci and finite presentation
+
+This module re-exports relative flatness for scheme modules and finite
+presentation for scheme morphisms. It also exposes the algebraic flatness
+locus of a module over an algebra, the set of primes where its localization
+is flat over the base ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

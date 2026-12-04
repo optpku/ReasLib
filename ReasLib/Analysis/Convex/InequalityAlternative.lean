@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
@@ -12,6 +17,25 @@ import ReasLib.Analysis.Convex.UpperImage
 import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Alternatives for convex inequality systems
+
+For a nonempty finite family of proper convex functions finite on the relative
+interior of a convex constraint set, either all the inequalities are strictly
+feasible at a common point or a nonzero nonnegative multiplier vector gives a
+weighted sum that is nonnegative on the entire constraint set. The certificate
+comes from separating the upper image from the open negative orthant.
+
+The module also treats systems with strict and weak blocks. It relates
+certificates for shifted inequalities to certificates with a positive
+multiplier in the strict block, and constructs certificates from affine
+support functions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 21.
+-/
 
 public section
 

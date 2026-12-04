@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Finiteness.Descent
 import ReasLib.RingTheory.RingHom.FaithfullyFlat.Approximation
 
+
+/-!
+# Faithfully flat descent of finiteness
+
+This module re-exports faithfully flat descent for finite type and finitely presented algebras
+and for finitely generated modules. For example, if `T` is faithfully flat over `R` and
+`T ⊗[R] A` is of finite type over `T`, then `A` is of finite type over `R`.
+-/
+
 @[expose] public section
 
 universe u v w

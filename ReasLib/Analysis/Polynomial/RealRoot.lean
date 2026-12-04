@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Polynomial.Basic
@@ -9,6 +14,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Instances.Sign
 import ReasLib.Topology.Order.Connected
+
+/-!
+# Real roots of polynomials
+
+A real polynomial of odd degree and nonzero leading coefficient has a real root.
+The odd degree gives opposite signs on the two tails, so the intermediate value
+theorem gives a zero. On a bounded open interval where the derivative never
+vanishes, the polynomial has exactly one root if and only if its values at
+the endpoints have opposite signs.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 3, Section 3.3.
+-/
 
 @[expose] public section
 

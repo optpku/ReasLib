@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
@@ -10,6 +16,25 @@ public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
+
+/-!
+# Lipschitz regularity of convex functions
+
+Finite-dimensional convex functions are locally Lipschitz on the relative interior
+of their domain, with a uniform Lipschitz bound on compact subsets there. Estimates
+on balls bound the Lipschitz constant on a smaller ball by the oscillation on the
+larger one. For extended-real convex functions, the local criteria relate a finite
+supremum on a ball, boundedness of the real restriction there, continuity, and local
+Lipschitz continuity. The class `ConvexLipschitzOn` records convexity together with a
+specified Lipschitz constant on a set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapter 8.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 10.
+-/
 
 @[expose] public section
 

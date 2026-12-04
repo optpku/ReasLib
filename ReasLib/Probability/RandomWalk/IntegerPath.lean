@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
@@ -6,6 +12,20 @@ public import Mathlib.Order.LiminfLimsup
 import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.Cases
 import Mathlib.Tactic.Positivity
+
+/-!
+# Extremal behavior of integer paths
+
+An integer-valued path that visits every integer has extended-real limit
+inferior `⊥` and limit superior `⊤`. A nearest-neighbor path that visits each
+state only finitely often tends to one of the two ends of the integer line.
+The nearest-neighbor condition forces the path to cross zero whenever it
+moves between the positive and negative half-lines.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -11,6 +12,24 @@ public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Data.EReal.IndependentSum
 import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import Mathlib.Tactic.Linarith
+
+/-!
+# Conjugates and subgradients of separable sums
+
+For a finite family of proper convex extended-real functions of one real
+variable, the Fenchel conjugate of their separable sum is the sum of their
+individual conjugates evaluated at the corresponding dual coordinates.
+The scalar functions are lifted to one-dimensional coordinate spaces to use
+the coordinate Fenchel conjugate.
+
+When the separable sum and its summands are proper convex functions, a vector
+is a Euclidean subgradient of the sum exactly when each of its coordinates
+belongs to the scalar subdifferential at the corresponding primal coordinate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970).
+-/
 
 @[expose] public section
 

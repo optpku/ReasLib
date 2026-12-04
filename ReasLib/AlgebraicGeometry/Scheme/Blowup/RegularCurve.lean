@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.LocalRing
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.PointIntersection
 public import ReasLib.AlgebraicGeometry.Scheme.StrictTransform.Ideal
 
+/-!
+# Imports for strict transforms of regular curves
+
+This module gathers the imports for strict transforms under blowups, reduced
+point closures, and intersections at a point. It also re-exports Noetherian
+schemes, regular local rings, and the local ring of a closed subscheme at a
+point of its support.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

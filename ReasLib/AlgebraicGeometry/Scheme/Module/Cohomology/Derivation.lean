@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.Algebra.Module.DifferentialOperator.Derivation
 
+/-!
+# Module derivations and scheme cohomology
+
+This module re-exports étale and quasi-separated morphisms, the module
+structure on scheme cohomology, and module derivations. A derivation on a
+module differentiates scalar multiplication by the Leibniz rule, using a
+derivation of the scalar ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

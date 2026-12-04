@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.InducedNorm
@@ -6,6 +12,25 @@ public import ReasLib.Analysis.Matrix.OperatorNorm
 import ReasLib.Analysis.Matrix.Positive
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+
+/-!
+# Induced ℓᵖ matrix norms
+
+The induced ℓᵖ norm of a real rectangular matrix is the supremum of the ratio
+of the output and input ℓᵖ norms over nonzero inputs. In positive input
+dimension the maximum is attained on the unit sphere. For an invertible square
+matrix, the norm of its inverse is the reciprocal of the minimum on that sphere.
+
+The module proves the maximum absolute column-sum and row-sum formulas for
+`p = 1` and `p = ∞`. For `p = 2`, it identifies the norm with the Euclidean
+operator norm and, in positive input dimension, with the square root of the
+largest eigenvalue of `Aᵀ * A`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 @[expose] public section
 

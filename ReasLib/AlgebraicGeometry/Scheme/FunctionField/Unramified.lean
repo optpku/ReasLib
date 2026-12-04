@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Henselization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.GeometricallyUnibranch
 
+/-!
+# Unramified extensions of function fields
+
+This module re-exports normalization in function-field extensions and the
+construction that lifts function-field automorphisms to the normalization.
+It also brings together the APIs for étale fibre degrees, henselization and
+normalization, and geometrically unibranch schemes in the study of étale and
+unramified morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

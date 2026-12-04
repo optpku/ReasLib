@@ -9,6 +9,22 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.ContractionNeighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.StructureSheafFlatBaseChange
 
+/-!
+# Universal contraction neighborhoods
+
+For a morphism `f : X ⟶ Y` and a point `s` of the base `S`,
+`UniversalContractionNeighborhood` packages an open `U ⊆ Y` containing
+the fiber over `s`. It records flatness of `U` and its inverse image over
+`S`, the fiber dimension bound of one for the restricted morphism,
+vanishing of the degree-one higher direct image of the structure sheaf,
+and the structure sheaf isomorphism. The same conditions are required
+after arbitrary base change over `S`.
+
+`UniversalContractionNeighborhood.ofContractionNeighborhood` uses the
+fiber dimension and vanishing data of a contraction neighborhood and adds
+the required flatness and structure sheaf isomorphism data.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

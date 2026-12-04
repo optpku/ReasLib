@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Ade
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Restriction
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.TensorExtension
 
+/-!
+# Imports for tensor extension and adequacy
+
+This module re-exports the adequacy predicates and restriction of
+module-valued functors to finitely presented algebras. It also gathers the
+tensor-extension and abelian-category imports and the categorical notion
+of an additive functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory

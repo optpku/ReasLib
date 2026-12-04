@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 
+/-!
+# Base change of scheme-theoretic images
+
+For a morphism of schemes over `S`, `ImageCommutesWithBaseChange` says that
+after any base change to `S'`, the scheme-theoretic image is the closed
+subscheme of the new target cut out by the pullback of the original kernel
+ideal sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

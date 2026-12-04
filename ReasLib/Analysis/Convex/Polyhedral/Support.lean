@@ -11,6 +11,20 @@ public import ReasLib.Analysis.Convex.Polyhedral.Function.Conjugate
 public import ReasLib.Analysis.Convex.Conjugate.Indicator
 import Mathlib.Tactic
 
+/-!
+# Support functions and polars of polyhedra
+
+A closed convex set in a finite real coordinate space is polyhedral exactly
+when its extended-real support function is polyhedral. The equivalence uses
+Fenchel conjugation between the support function and the set's extended
+indicator. In particular, the height-one sublevel set of a polyhedron's
+support function is a polyhedron and is its polar.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 public section
 
 open scoped BigOperators

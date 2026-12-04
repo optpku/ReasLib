@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Exponential
@@ -8,6 +14,21 @@ public import ReasLib.Analysis.Matrix.EuclideanSeminorm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Exponential bounds for the relative-scale objective
+
+An exponential lower bound on the accumulated weights gives an explicit
+upper bound on the quadratic remainder from the initial distance to the
+reference point. The distance is measured in the norm of the initial
+positive-definite metric. The same remainder bound yields estimates for
+the half-square objective at both the best iterate and the weighted
+average, given their respective inequalities in terms of the weights.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

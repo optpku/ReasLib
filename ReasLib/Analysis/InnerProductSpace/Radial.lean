@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+
+/-!
+# Rotational symmetry and the Euclidean norm
+
+A function on real Euclidean coordinates is invariant under all linear
+isometries exactly when it factors through the Euclidean norm. The norm
+is encoded as a one-coordinate vector, and the module proves convexity of
+the nonnegative ray in that coordinate space. The factorization includes
+the zero-dimensional case.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 @[expose] public section
 

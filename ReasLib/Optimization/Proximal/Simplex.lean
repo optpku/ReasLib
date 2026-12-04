@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StdSimplexMax
@@ -13,6 +18,22 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# An ℓ¹-quadratic proximal value on the simplex
+
+The proximal value minimizes a linear displacement plus a squared
+`ℓ¹` displacement penalty over the standard simplex. When the base point
+is feasible, the linear coefficients can be shifted by a common constant
+without changing the value. For positive penalty scale, a dual formulation
+uses a squared supremum-norm penalty. After normalizing the smallest linear
+coefficient to zero, the negative proximal value is the attained minimum
+of a scalar objective involving positive parts over nonnegative thresholds.
+
+## References
+
+* Yurii Nesterov, *Smooth Minimization of Non-smooth Functions*, Section 5.
+-/
 
 @[expose] public section
 

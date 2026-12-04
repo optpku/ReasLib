@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Caratheodory
@@ -8,6 +14,23 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Tactic.Choose
 import ReasLib.Analysis.Convex.FiniteCombination
+
+/-!
+# Carathéodory's theorem and sparse convex combinations
+
+Every point in a finite-dimensional convex hull lies in the hull of an
+affinely independent subset with at most one more point than the affine
+dimension. In the hull of a union of convex sets, a sparse representation
+can use points taken from distinct labeled sets. For a finite family in
+`ℝⁿ` with real costs, a convex combination can be reduced to at most `n + 1`
+indices while preserving its barycenter and keeping the weighted cost at
+most its original value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 3.14.
+-/
 
 public section
 

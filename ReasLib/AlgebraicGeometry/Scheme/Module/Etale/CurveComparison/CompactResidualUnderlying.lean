@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricResidualHomology
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactLeftComposition
 
+/-!
+# Geometric residual homology and exact functors
+
+This module re-exports geometric residual homology for schemes over a field and
+the comparison between left-derived functors and postcomposition by an exact functor.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

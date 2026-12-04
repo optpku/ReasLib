@@ -18,6 +18,19 @@ public import ReasLib.Optimization.Constraints.FeasibleSet
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
 
+/-!
+# Lagrangian duality for inequality constraints
+
+The Lagrangian adds the pairing of the multiplier and the constraint vector
+to the objective. Taking its extended-real infimum over the primal set
+defines the dual objective. The module also treats the dual function extended
+by `-∞` outside the nonnegative orthant.
+
+A Lagrangian minimizer with vanishing constraints is primal optimal for a
+nonnegative multiplier. An attained finite dual value supplies a subgradient
+of the negated dual function through the negative constraint vector.
+-/
+
 noncomputable section
 
 universe u

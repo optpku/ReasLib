@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGr
 public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
+/-!
+# Imports for differential graded algebras in de Rham theory
+
+This module collects the cup product and derived pushforward setting for
+relative de Rham theory. It re-exports the presentation of differential graded
+algebra sheaves as monoid objects in cochain complexes, together with the
+symmetric monoidal structure on their homotopy categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.MonObj ComplexShape

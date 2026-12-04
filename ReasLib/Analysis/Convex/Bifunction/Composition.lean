@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Sections
 public import ReasLib.Analysis.Convex.Bifunction
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Composition of bifunctions
+
+`bifunctionCompose G F` composes two fiberwise proper convex bifunctions by taking the
+infimum of `F u x + G x y` over the intermediate variable `x`. The corresponding
+supremal composition `bifunctionComposeSup` takes the supremum of the same sum for
+extended-real-valued bifunctions on finite-dimensional real coordinate spaces.
+`bifunctionComposeSupGeneric` allows the input, intermediate, and output types to be arbitrary.
+
+The inverse operation swaps the two arguments and negates the value. The inverse of an
+infimal composition is the supremal composition of the inverses in reverse order,
+using the fact that extended-real negation exchanges infima and suprema.
+-/
 
 @[expose] public section
 

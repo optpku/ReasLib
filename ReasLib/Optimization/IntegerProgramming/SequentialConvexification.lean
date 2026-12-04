@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LiftProject
 public import ReasLib.Optimization.IntegerProgramming.ZeroOnePoints
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
+
+/-!
+# Sequential convexification of binary coordinates
+
+At each step, take the convex hull of the zero and one slices of the next
+coordinate. For a convex set bounded by the unit box on the coordinates being
+processed, the iterate after `t` steps is the hull of the original points whose
+first `t` coordinates are binary. For a polyhedron different from its full
+binary-coordinate hull, the one-step lift-and-project closure on those
+coordinates is a strict subset of the original polyhedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 5.4.1 and 5.6.
+-/
 
 public section
 

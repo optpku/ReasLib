@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.NormalizedGaps
@@ -13,6 +18,18 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A convex function without the Kurdyka–Łojasiewicz property
+
+An everywhere finite convex function on the Euclidean plane can fail the
+limiting-subdifferential Kurdyka–Łojasiewicz inequality at a global minimizer.
+The construction takes a supremum of affine functions with prescribed
+contacts on concentric circles. The contact values decrease to the minimum,
+while their normalized gaps have divergent sum in every neighborhood of
+a suitable cluster point. A desingularizer there would force that sum to
+converge.
+-/
 
 open Filter Set
 open scoped RealInnerProductSpace Topology BigOperators

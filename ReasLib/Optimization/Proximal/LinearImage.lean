@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
@@ -8,6 +14,21 @@ public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import ReasLib.Optimization.Proximal.Norm
 public import ReasLib.Optimization.Proximal.Optimality
+
+/-!
+# Proximal mapping of a norm composed with a linear map
+
+For a continuous linear map `A` between real Hilbert spaces, write
+`G = A A†`. The proximal point of `λ ‖A ·‖` is obtained by subtracting
+`A† y` from the base point `x`. If `G` is invertible and
+`‖G⁻¹ (A x)‖ ≤ λ`, take `y = G⁻¹ (A x)`. The shifted formula uses
+`y = (G + α I)⁻¹ (A x)` with `α > 0` chosen so that `‖y‖ = λ`. For
+invertible `G` and `0 < λ < ‖G⁻¹ (A x)‖`, this shift exists and is unique.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 noncomputable section
 public section

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Nat.ModEq
 public import ReasLib.Probability.Kernel.Reachability
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Periods of irreducible Markov kernels
+
+For a discrete Markov kernel irreducible with respect to counting measure,
+all states have the same positive period. For each ordered pair of states,
+the positive transition times eventually form a single residue class modulo
+that period, and residues along a cycle sum to zero modulo the period.
+Aperiodicity makes every sufficiently long transition positive. A single
+positive self-loop suffices for aperiodicity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

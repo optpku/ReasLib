@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Order.Hom.CompleteLattice
 import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Concave Fenchel conjugation
+
+The concave Fenchel conjugate of an extended-real function is the infimum of
+the dual pairing minus the function value. The definition works on a real module
+and specializes to the dot product in finite coordinates. At the zero covector
+the conjugate is the negative of the supremum of the original function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

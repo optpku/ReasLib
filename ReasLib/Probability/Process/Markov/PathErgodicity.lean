@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -20,6 +21,22 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Ergodicity and mixing of stationary Markov paths
+
+An irreducible countable-state Markov chain with an invariant probability
+measure has an ergodic one-sided shift under its stationary path law.
+The proof studies the harmonic function assigning to each starting
+state the probability of a shift-invariant event. The shift is strongly
+mixing exactly when the transition kernel is aperiodic. In the aperiodic
+case, a successful coupling gives convergence of shifted path-event
+probabilities from each start to their stationary values.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Suwan Wu, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -6,6 +12,20 @@ import Mathlib.Analysis.Normed.Group.Bounded
 public import ReasLib.Analysis.Convex.Cone
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Linarith
+
+/-!
+# Bounded cones and linear functionals
+
+A bounded cone of real coordinate vectors is the singleton containing zero. If a dot
+product functional is bounded above on a cone, it is nonpositive throughout the cone,
+and its supremum on a nonempty cone is zero.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 11.
+-/
 
 public section
 

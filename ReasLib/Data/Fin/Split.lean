@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Ziyu Wang, Zaiwen Wen, Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Weiran Shi, Xinyi Guo, Xuran Sun, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Splittings of finite index types
+
+A family on `Fin (2 * m)` can be split into two contiguous halves or
+into its even and odd subsequences. A sum over this type can be reindexed
+as a sum of adjacent even–odd pairs. The file also splits a piecewise
+sum at a threshold, combines permutations on consecutive blocks, and
+embeds finite subsets by shifting their indices and adjoining zero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.7.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 20.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Cofinite
@@ -7,6 +13,20 @@ import ReasLib.Analysis.Convex.Separation
 import ReasLib.Analysis.Convex.SubdifferentialBounded
 import ReasLib.Analysis.Convex.SubdifferentialExistence
 import Mathlib.Topology.MetricSpace.Sequences
+
+/-!
+# Cofiniteness and growth of the gradient
+
+For an everywhere differentiable convex function on a finite-dimensional
+Euclidean space, the Fenchel conjugate is finite everywhere exactly when the
+gradient norm tends to infinity along every sequence whose norm tends to
+infinity. The proof uses the coordinate form of the reciprocal subgradient
+relation between the function and its conjugate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.Algebra.Module.End.FiniteLength
 
+/-!
+# Invariants of finite-length module endomorphisms
+
+This module re-exports the determinant, trace, and characteristic polynomial of endomorphisms
+of finite-length modules over local rings. These invariants are computed from the induced maps
+on the residue-field base changes of the factors of an endomorphism-stable composition series.
+-/
+
 @[expose] public section
 
 noncomputable section

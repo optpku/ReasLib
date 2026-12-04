@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.TernaryConvexification
@@ -8,6 +14,21 @@ import Mathlib.Algebra.CharP.Invertible
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Order dependence of ternary convexification
+
+A two-dimensional polyhedron exhibits two failures of sequential ternary
+convexification. Its only feasible point in `{0, 1, 2}²` is the origin, but
+convexifying the coordinate slices at `0`, `1`, and `2` first in coordinate
+`0` and then in coordinate `1` retains the point `(1 / 2, 1)`. Convexifying in
+reverse order excludes that point.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 open scoped Matrix
 

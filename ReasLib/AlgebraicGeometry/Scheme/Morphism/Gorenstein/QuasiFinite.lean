@@ -10,6 +10,14 @@ public import Mathlib.Data.List.TFAE
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Gorenstein
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Invertible
 
+/-!
+# Gorenstein morphisms and relative dualizing modules
+
+This module re-exports pointwise and global Gorenstein conditions for scheme
+morphisms, the theory of invertible relative dualizing modules, and Mathlib's
+framework for lists of equivalent propositions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

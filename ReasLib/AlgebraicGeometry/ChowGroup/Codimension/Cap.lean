@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Reindex
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.ChernCharacter
 public import Mathlib.Algebra.Group.Pi.Lemmas
 
+/-!
+# Cap product imports for codimension-graded Chow groups
+
+This module brings together the codimension grading and its fundamental
+class with open restriction of bivariant classes and reindexing of relative
+Chow groups. It also re-exports the Chern character setting for applying
+operational classes to Chow groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

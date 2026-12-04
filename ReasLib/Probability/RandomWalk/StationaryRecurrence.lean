@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Range
@@ -5,6 +11,21 @@ public import ReasLib.Probability.RandomWalk.Range
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Recurrence for centered stationary integer increments
+
+The partial sums of a stationary integer-valued process return to zero infinitely
+often almost surely if the zeroth increment is integrable and its conditional
+expectation given the shift-invariant `σ`-algebra on path space vanishes. The
+ergodic theorem gives sublinear growth of the sums, so the normalized range tends
+to zero. The stationary range limit then forces the no-return event to have
+probability zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

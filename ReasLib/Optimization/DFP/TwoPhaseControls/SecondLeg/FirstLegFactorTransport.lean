@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import Mathlib.Tactic.Ring
+
+/-!
+# First-leg factor identities on the mixed path
+
+At shape `2 + p * ε^3` and height `1 + h * ε^3`, the canceled first-leg spectral
+and oriented-gradient factors equal their independent-radius counterparts at
+base scale `ε` and radius `ε^2`. For fixed `p` and `h`, the pointwise identities
+give equalities of functions of `ε`, so derivatives and germs can be transported
+between the two representations.
+-/
 
 public section
 

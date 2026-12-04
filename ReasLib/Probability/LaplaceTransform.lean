@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -12,6 +18,25 @@ import Mathlib.MeasureTheory.Measure.FiniteMeasureExt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.MeasureTheory.Measure.MultiplicativeTests
+
+/-!
+# Uniqueness of Laplace transforms on the nonnegative orthant
+
+Finite measures supported on the nonnegative orthant are determined by their
+Laplace transforms at nonnegative parameters. The proof applies the coordinatewise
+map `x ↦ exp (-x)` to work on a compact cube, where integer Laplace parameters
+give monomial moments. These moments determine the image measure, and applying
+`-log` coordinatewise recovers the original measure.
+
+In one dimension the module gives the corresponding uniqueness criterion for
+finite measures on the nonnegative reals. It also shows that their Laplace
+integrals are positive for probability measures and multiply under additive
+convolution.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 15, 16 and 24.
+-/
 
 open scoped Pointwise
 open MeasureTheory ProbabilityTheory

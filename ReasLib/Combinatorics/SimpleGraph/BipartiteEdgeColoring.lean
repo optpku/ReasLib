@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.EdgeCover
@@ -5,6 +10,20 @@ public import ReasLib.Combinatorics.SimpleGraph.IncidenceUnimodular
 public import ReasLib.LinearAlgebra.Matrix.ColumnColoring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Edge colorings and edge cover packings of bipartite graphs
+
+The edge incidence matrix of a bipartite graph is totally unimodular.
+Equitable colorings of its columns balance the incident color counts at
+each vertex. With as many colors as the maximum degree, each color class
+is a matching. With as many colors as the minimum degree, each color
+class covers every vertex in the positive-degree case.
+
+It follows that the chromatic number of the line graph equals the maximum
+degree. For a nonempty vertex set, the maximum number of pairwise
+edge-disjoint edge covers equals the minimum degree.
+-/
 
 public section
 

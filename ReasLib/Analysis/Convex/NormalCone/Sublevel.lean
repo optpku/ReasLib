@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.NormalCone.Inward
 public import ReasLib.Analysis.Convex.EffectiveDomain
+
+/-!
+# Inward normal cones to finite-value sublevels
+
+For an extended-real function, consider the points at which the function
+is finite and its value is at most the value at a base point. A vector
+`-g` belongs to the inward normal cone of this sublevel at the base
+point exactly when `g` pairs nonnegatively with the displacement from
+each point of the sublevel back to the base point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.AbstractSecantStep
+
+/-!
+# Decrease and curvature identities for inverse DFP
+
+The predicted decrease is the step length times the inverse-Hessian
+quadratic form at the gradient. The secant curvature is the squared
+step length times the secant-matrix quadratic form at the preconditioned
+gradient. Their ratio is the prescribed line ratio.
+-/
 
 public section
 

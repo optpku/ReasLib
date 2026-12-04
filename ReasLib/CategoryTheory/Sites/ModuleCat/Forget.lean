@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
+/-!
+# Underlying abelian sheaves of module sheaves
+
+For a fixed ring `R`, `moduleSheafToAddCommGrp` sends a sheaf of `R`-modules on a
+Grothendieck site to its underlying sheaf of abelian groups. The construction uses
+the fact that postcomposition with the forgetful functor preserves the sheaf
+condition. On underlying presheaves, it is given by that same postcomposition.
+-/
+
 @[expose] public section
 
 universe v u r w

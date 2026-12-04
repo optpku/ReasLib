@@ -12,6 +12,17 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+/-!
+# Étale extension by zero and finite pushforward
+
+This module collects the setting for comparing extension by zero with finite
+direct image. It fixes four scheme morphisms with two étale maps, assumes
+left Kan extensions of abelian presheaves along the opposite restriction
+functors of those two maps, and assumes weak abelian sheafification on their
+target sites. The imports supply the finite morphism and pullback APIs and
+étale cohomological acyclicity.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

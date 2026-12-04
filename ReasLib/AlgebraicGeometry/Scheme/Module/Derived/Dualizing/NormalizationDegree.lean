@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 
+/-!
+# Normalization degrees of dualizing complexes
+
+This module collects local normalization of dualizing complexes, derived
+coextension of scalars, and stalkwise Tor dimension. Together with the
+scheme-local dualizing interface, these imports give the setting for tracking
+the cohomological shift needed to normalize a dualizing complex at a point.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

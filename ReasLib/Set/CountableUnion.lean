@@ -1,10 +1,20 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
 public import Mathlib.Logic.Encodable.Lattice
+
+/-!
+# Reindexing disjoint unions by the natural numbers
+
+An encodable index type lets us turn a pairwise disjoint family of sets into a
+sequence with the same union. The sequence uses the empty set at unused codes.
+If the original sets and the empty set belong to a prescribed collection, every
+term of the sequence also belongs to that collection.
+-/
 
 public section
 

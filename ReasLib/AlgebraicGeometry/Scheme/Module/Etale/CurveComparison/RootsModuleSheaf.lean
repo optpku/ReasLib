@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Norm
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.Algebra.Ring.ULift
 
+/-!
+# Coefficient ring for the étale sheaf of roots of unity
+
+`ActualRootsModule.Coeff` is a universe lift of `ZMod n`, the ring of
+integers modulo `n`. It places the coefficient ring in the universe used
+for modules on the small étale site in the roots of unity construction.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme.AssociatedModule
 noncomputable section

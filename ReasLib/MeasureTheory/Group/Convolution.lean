@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.LConvolution
 public import Mathlib.MeasureTheory.Group.Convolution
+
+/-!
+# Lower integral formulas for additive convolution
+
+On an additive commutative group, the convolution of extended nonnegative functions
+at x integrates the product of the first function at y and the second at x − y.
+For measures on an additive monoid with measurable addition and an s-finite inner
+measure, the convolution mass of a measurable set is the iterated lower integral
+of the indicator that the sum belongs to the set.
+-/
 
 public section
 

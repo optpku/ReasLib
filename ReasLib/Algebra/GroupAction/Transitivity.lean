@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.GroupAction.Transitive
 public import Mathlib.GroupTheory.GroupAction.Basic
+
+/-!
+# Transitive group actions
+
+A transitive action is a pretransitive action on a nonempty carrier. For a group
+action this is equivalent to the existence of a point whose orbit is the whole
+carrier. Transitivity is preserved by compatible equivalences of the acting
+groups and their carriers. In a pretransitive group action, freeness is
+equivalent to triviality of the stabilizer of a chosen point.
+-/
 
 namespace MulAction
 

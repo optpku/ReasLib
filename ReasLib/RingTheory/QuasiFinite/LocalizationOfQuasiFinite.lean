@@ -12,6 +12,19 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.QuasiFinite.Basic
 
+/-!
+# Localizations of quasi-finite algebras
+
+`Algebra.IsLocalizationOfQuasiFinite R S` says that `R → S` factors through a
+finite-type `R`-algebra `C` with finite fibers and that `S` is a localization of
+`C` at a submonoid. The finite-type and finite-fiber conditions together give
+quasi-finiteness in the sense of the [Stacks Project,
+Quasi-finite maps](https://stacks.math.columbia.edu/tag/00PL).
+
+`RingHom.IsLocalizationOfQuasiFinite` expresses the same condition for a ring
+homomorphism via its associated algebra structure.
+-/
+
 @[expose] public section
 
 universe u

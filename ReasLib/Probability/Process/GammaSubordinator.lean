@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -10,6 +11,20 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.Distributions.Dirichlet
 import ReasLib.Probability.Distributions.GammaSum
 import Mathlib.Tactic.FunProp
+
+/-!
+# Dirichlet laws from gamma process increments
+
+On a nonempty grid with interval lengths `θ i`, suppose a process starts at zero
+and has independent unit-rate Gamma increments with shapes `θ i`. Dividing the
+increments by the terminal value gives a vector with Dirichlet law of parameter
+`θ`. The terminal value has unit-rate Gamma law of shape `∑ i, θ i` and is
+independent of the normalized vector.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -6,6 +12,20 @@ public import Mathlib.Data.Int.NatAbs
 public import Mathlib.Data.Nat.Size
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
+
+/-!
+# Binary encoding sizes of rational data
+
+An integer uses the binary length of its absolute value plus one sign
+bit. A rational number also includes the binary length of its positive
+denominator. The encoding sizes of finite vectors and rational matrices
+are sums over their entries. For a rational linear system, the total is
+the size of its coefficient matrix plus the size of its right-hand side.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Chapter 1.
+-/
 
 @[expose] public section
 

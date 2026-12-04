@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.EtaleNeighbo
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.NoetherNormalization
 public import ReasLib.FieldTheory.Transcendence.PurelyTranscendental
 
+/-!
+# Imports for smooth factorization of finite-type morphisms
+
+This module re-exports finite and smooth morphisms, residue fields of schemes,
+and cancellation for finite presentation. It also brings together the modules on
+quasi-finite morphisms in étale neighborhoods, Noether normalization, and purely
+transcendental field extensions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

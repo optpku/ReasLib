@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.PeriodicModes
+
+/-!
+# Comparing periodic `L²` and uniform norms
+
+The `L^∞` norm of a continuous one-periodic complex function is the
+supremum of its pointwise norm on `[0, 1]`. Every nonzero function has
+positive `L²` norm bounded above by this supremum. Every pair
+`0 < A ≤ B` is attained as the `L²` and `L^∞` norms of a continuous
+one-periodic function, using finite combinations of Fourier modes.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 5.2.
+-/
 
 @[expose] public section
 

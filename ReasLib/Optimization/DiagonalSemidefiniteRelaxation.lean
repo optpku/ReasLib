@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosSemidefCone
+
+/-!
+# Diagonal semidefinite relaxation
+
+For a real symmetric matrix `A`, a diagonal majorant is specified by a vector
+`y` whose slack matrix `diagonal y - A` is positive semidefinite. This cone
+constraint is equivalent to `A ≤ diagonal y` in the Loewner order. The
+relaxation value is the infimum of the coordinate sum of `y` over all such
+majorants.
+-/
 
 open Matrix
 open scoped BigOperators MatrixOrder RealSymmetricMatrixSpace

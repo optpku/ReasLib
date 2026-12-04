@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Real.Basic
 public import ReasLib.NumberTheory.Rational.Denominator
+
+/-!
+# Support cuts for rational equality rows
+
+Consider the nonnegative integer solutions of a rational equality row with a
+positive, nonintegral right-hand side. At least one variable with a nonintegral
+coefficient must be positive, since the other terms contribute an integer.
+This yields the valid cut requiring the sum on the nonintegral coefficient
+support to be at least one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

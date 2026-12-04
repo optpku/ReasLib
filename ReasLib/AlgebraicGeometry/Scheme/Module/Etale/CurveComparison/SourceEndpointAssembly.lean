@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LambdaEndpointAssembly
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactRootsPullback
 
+/-!
+# Geometric base change for the source of curve duality
+
+`ActualSourceAssembly.Xgeom` abbreviates the geometric base change
+of a curve over a field, viewed over the algebraic closure. The module
+brings together the étale cohomology inputs for finite commutative
+coefficients, including base change for extension by zero and transport of
+the normalized roots-of-unity trace along compactification isomorphisms.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

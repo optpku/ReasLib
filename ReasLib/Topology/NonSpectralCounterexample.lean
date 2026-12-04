@@ -13,6 +13,16 @@ public import Mathlib.Topology.Sheaves.Functors
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import ReasLib.Topology.Category.TopCat.Subset
 
+/-!
+# Data for a non-spectral space counterexample
+
+Starting with a topological space and a chosen point, this module adjoins
+one extra point. It specifies the intended closed sets as the empty set,
+the singleton of the chosen point, and every closed subset of the original
+space with the extra point adjoined. It also defines the distinguished
+two-point subset and a two-element type in the universe of the space.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite Set TopCat TopologicalSpace

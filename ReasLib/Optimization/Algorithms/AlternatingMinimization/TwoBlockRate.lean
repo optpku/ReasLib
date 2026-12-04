@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.TwoBlockConvexRate
@@ -8,6 +14,24 @@ public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Objective convergence rate for exact two-block minimization
+
+For a convex two-block composite problem, affine support for the inactive
+marginal and smooth upper bounds along segments to an optimizer give a
+quadratic recurrence for the objective gap across a full sweep.
+
+If the initial sublevel set lies within radius `R` of each optimizer, the
+gap at iteration `k ≥ 2` is bounded by the maximum of a geometric multiple
+of the initial gap and `8 * min L1 L2 * R^2 / (k - 1)`, where `L1` and
+`L2` are the block smoothness moduli. The convex rate assumptions supply
+one radius valid for all iterations.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import ReasLib.Analysis.Convex.Process.Closure
 public import ReasLib.Analysis.Convex.Process.IndicatorAdjoint
+
+/-!
+# Adjoints of sums of convex processes
+
+If the intrinsic interiors of two convex process domains intersect, the adjoint of
+their sum is the pointwise Minkowski sum of the adjoint fibers. This sum rule holds
+for both the supremum and infimum orientations.
+
+If the primal processes are closed and the intrinsic interiors of their adjoint
+domains intersect, their primal sum is closed. Its adjoint graph is the closure of
+the graph of the pointwise sum of the adjoints.
+-/
 
 @[expose] public section
 

@@ -15,6 +15,26 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.Trace
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SmoothProjective
 public import ReasLib.Topology.KrullDimension.Equidimensional
 
+/-!
+# Pre-Weil cohomology and the diagonal
+
+`PreWeilTheory` packages graded, graded-commutative cohomology with pullback,
+first Chern classes, cycle classes, and a Künneth isomorphism on smooth
+projective objects. A cycle of codimension `i` has class in cohomological
+degree `2 * i` with external Tate twist `i`.
+
+For a nonempty equidimensional smooth projective object of dimension `d`,
+the inverse Künneth map gives the tensor representing its diagonal class.
+A normalized trace in degree `2 * d` contracts that tensor to the unit.
+`HasDiagonalClassRelation` records the compatibility of the diagonal class
+with pullback along the two projections and its normalization at the point.
+
+## References
+
+* Johan de Jong and the Stacks Project contributors, *The Stacks Project*,
+  [Section 45.14, Weil cohomology theories, III](https://stacks.math.columbia.edu/tag/0FID).
+-/
+
 @[expose] public section
 
 noncomputable section

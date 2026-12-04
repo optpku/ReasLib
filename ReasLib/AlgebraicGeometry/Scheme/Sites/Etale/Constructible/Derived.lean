@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Pullbac
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 
+/-!
+# Derived inverse image of étale module sheaves
+
+`smallEtaleInverseImageDerived` sends complexes of module sheaves on the target's small
+étale site to the derived category on the source. It is induced by the ordinary étale
+inverse-image functor under the additivity and finite limit and colimit preservation
+assumptions. The module also re-exports the language of constructibility and of
+cohomology objects satisfying a prescribed property.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

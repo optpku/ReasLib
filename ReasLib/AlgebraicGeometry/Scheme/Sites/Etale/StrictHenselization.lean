@@ -12,6 +12,14 @@ public import ReasLib.RingTheory.Henselian.StrictHenselization
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# Strict henselization and the étale site
+
+This module re-exports geometric points of schemes, structure sheaves on the standard
+scheme sites, and the local algebra of strict henselization. The imports also provide
+points of the étale site and the theory of separably closed fields.
+-/
+
 open CategoryTheory Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Etale.Small

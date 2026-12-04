@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Profile
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.LineSearch.Wolfe
 public import ReasLib.Optimization.LineSearch.Wolfe.StepLowerBound
 public import ReasLib.Optimization.LineSearch.GradientAngle
 public import Mathlib.Topology.MetricSpace.Lipschitz
+
+/-!
+# Decrease bounds for weak Wolfe steps
+
+A Lipschitz bound on the gradient controls the change in directional slope
+between the endpoints of a trial step. For a descent direction, weak
+Wolfe curvature then bounds the accepted length from below. Combining
+this bound with Armijo sufficient decrease gives an objective decrease
+proportional to the squared gradient norm and the squared cosine of the
+angle between the direction and the negative gradient.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

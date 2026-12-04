@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Exterior
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.CohomologyProduct
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Regularity
 
+/-!
+# Derived internal Hom and ideal quotients on ringed spaces
+
+This module re-exports functoriality of derived internal Hom and products on derived cohomology.
+It also brings together second-order ideal quotients, regularity of modules on ringed spaces,
+and the passage from tensor powers to exterior powers for module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

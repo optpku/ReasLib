@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,21 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumC2
 public import ReasLib.Analysis.Calculus.ContDiff.ZeroExtensionJets.EqOn
+
+/-!
+# Twice continuously differentiable zero extensions with vanishing jets
+
+For summands supported in disjoint shrinking balls, the pointwise finite sum
+extends by zero to a global `C²` map across a closed set containing the cluster
+points of the centers. The hypotheses are uniform decay on the supports as
+the distance to that set tends to zero. The values are little-o of the squared
+distance, the first derivatives are little-o of the distance and the second
+derivatives tend to zero.
+
+The value and first two Fréchet derivatives vanish on the closed set. For a
+scalar field on the Euclidean plane, the module also gives vanishing of the
+gradient and the operator-valued Hessian.
+-/
 
 public section
 

@@ -11,6 +11,17 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.Algebra.Module.TransferInstance
 
+/-!
+# Scalar extension for connection coefficients
+
+For a ring map `B → B'`, this file gives `M ⊗[B] B'` its `B'`-module structure,
+with scalars acting by multiplication on the second tensor factor. The map
+`Connection.coeffInclude` sends `m` to `m ⊗ 1`.
+
+The scalar-tower instances let exterior forms over `B'` and their tensors with the
+extended coefficient module be viewed as `B`-modules.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

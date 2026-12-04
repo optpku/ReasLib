@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -7,6 +12,20 @@ public import ReasLib.Set.Indicator
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 import Mathlib.Order.Hom.WithTopBot
 import Mathlib.Tactic.Ring
+
+/-!
+# Proximal sets and Moreau envelopes for WithTop objectives
+
+For a `WithTop ℝ` objective, `Moreau.prox` takes the global minimizers
+after adding the squared distance to the center with coefficient `t / 2`.
+`Moreau.envelope` takes the infimum in `EReal` using coefficient
+`1 / (2 * t)`. At positive `t`, a proximal minimizer at reciprocal
+parameter attains the envelope value.
+
+For the sum of two set indicators, the module identifies the proximal
+problem with quadratic minimization on their nonempty intersection and
+proves invariance of the proximal set under positive rescaling.
+-/
 
 public section
 

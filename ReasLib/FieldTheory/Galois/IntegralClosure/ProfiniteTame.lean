@@ -20,6 +20,20 @@ public import ReasLib.RingTheory.Invariant.ResidueField.RootsOfUnity
 public import ReasLib.RingTheory.RootsOfUnity.Limit
 public import ReasLib.Topology.Algebra.OpenNormalSubgroup
 
+/-!
+# Profinite tame inertia in an integral closure
+
+Let `A` be a discrete valuation ring with fraction field `K`, and fix a maximal
+ideal of its integral closure in a Galois extension `L / K`. The ideal contracts
+to each finite Galois intermediate field, giving a restriction map on inertia
+groups and an order for the finite tame inertia quotient.
+
+Profinite wild inertia is the intersection of the inverse images of wild inertia
+under these restriction maps. Profinite tame inertia is the quotient of the
+original inertia group by this intersection. The module also records the set of
+orders of the finite tame quotients.
+-/
+
 @[expose] public section
 
 open scoped Pointwise

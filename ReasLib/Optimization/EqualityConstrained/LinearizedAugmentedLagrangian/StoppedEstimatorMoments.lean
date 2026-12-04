@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 /-
@@ -12,6 +18,21 @@ import ReasLib.Probability.Independence.IntegralBound
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Positivity
+
+/-!
+# SPIDER estimator moments for finite stopped attempts
+
+The squared raw gradient error vanishes on inactive states. Independence of
+the pre-batch state and its fresh sample row lets statewise moment bounds
+control its mean square. At a refresh the bound is the oracle variance
+divided by the refresh batch size. At a recursive update the mean square is
+bounded by the preceding error moment plus the preceding displacement moment
+times the squared mean-square Lipschitz constant divided by the update batch
+size.
+
+These refresh and update bounds give integrability throughout a stopped
+prefix and supply the estimator recursion used in the energy estimates.
+-/
 
 public section
 

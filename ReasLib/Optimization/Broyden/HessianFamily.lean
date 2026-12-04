@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.CoordinateFamily
 
 import Mathlib.Tactic
+
+/-!
+# The Hessian-form Broyden family
+
+The Hessian-form family combines the BFGS and dual DFP Hessian updates, with
+BFGS at parameter zero and DFP at parameter one. For symmetric inputs and
+suitable secant denominators, this combination is the BFGS update plus a
+parameter times the outer product of a correction vector orthogonal to the step.
+
+The family satisfies the Hessian secant equation for every real parameter
+when the two secant denominators are nonzero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 open Matrix

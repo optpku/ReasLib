@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Dynamics.OmegaLimit
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import ReasLib.Analysis.MetricSpace.Sequence
+
+/-!
+# ω-limit sets of sequences
+
+In a first-countable space, the ω-limit set of an orbit from a single
+starting point consists of its subsequential limits. These limits can also
+be reached along successor indices tending to infinity.
+
+If a sequence stays in a compact subset of a Hausdorff space, it eventually
+lies in every open neighborhood of its ω-limit set. In a metric space,
+compactness of the closure of the range makes the ω-limit set compact and
+the distance to it tend to zero. If successive terms also get arbitrarily
+close, the ω-limit set is nonempty and connected.
+-/
 
 public section
 

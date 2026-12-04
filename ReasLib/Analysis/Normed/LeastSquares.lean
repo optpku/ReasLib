@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Topology.MetricSpace.Projection
+
+/-!
+# Least squares for continuous linear maps
+
+A least-squares solution of `K f = g` minimizes the residual norm, or
+equivalently its square. This holds exactly when `K f` is a best
+approximation to `g` from the range of `K`. A minimum-norm least-squares
+solution further minimizes the norm among the residual minimizers.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 public section
 

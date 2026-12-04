@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.CategoryTheory.FintypeCat
 
+/-!
+# Geometric fibers of finite étale covers
+
+The forgetful functor views a finite étale cover of `X` as an object of the small
+étale site of `X`. Composing with the fiber functor of a geometric point
+`Spec K ⟶ X`, for `K` algebraically closed, gives the set-valued functor `fiber`
+on finite étale covers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Exchangeability
@@ -5,6 +11,24 @@ public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
 import Mathlib.Probability.Process.FiniteDimensionalLaws
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Data.Fintype.EquivFin
+
+/-!
+# Reindexing exchangeable families
+
+Under a finite measure, the law on the product space of a countably
+indexed exchangeable family is invariant under injective reindexing
+into the same index type. For sequences this includes finite prefix
+permutations and strictly increasing subsequences. Conversely, invariance
+of the full sequence law under every injective reindexing implies
+exchangeability.
+
+The coordinate process on sequence space is exchangeable under the
+pushforward of the original measure by the sample map.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

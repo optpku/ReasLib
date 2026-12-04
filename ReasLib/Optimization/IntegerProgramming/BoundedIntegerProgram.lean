@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Int.Basic
@@ -5,6 +10,17 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Image
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Bounded integer programs with equality constraints
+
+A bounded integer program minimizes an integral linear objective over
+integer vectors satisfying a system of equalities and coordinatewise
+bounds. A feasible vector is optimal when its objective value is the
+least attained value. An improving direction keeps the translated
+point feasible and strictly decreases the objective, thereby certifying
+that the original point is suboptimal.
+-/
 
 open scoped Matrix
 

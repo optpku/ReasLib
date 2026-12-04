@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Cech
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.ScalarExtension
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Base change and local cohomology
+
+This module reexports the extended Čech complex framework for local cohomology alongside
+derived scalar extension for ideal-power torsion. It also makes available the objectwise
+right mate of a square of left adjoints, the categorical construction for base-change maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

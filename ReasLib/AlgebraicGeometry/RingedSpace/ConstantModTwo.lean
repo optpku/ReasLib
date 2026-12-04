@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.IdealSubobject.Kernel
 public import ReasLib.Topology.Category.TopCat.Subset
 public import ReasLib.Topology.Sheaves.Skyscraper
 
+/-!
+# Constant mod-two ringed spaces
+
+Equip the real line and its origin with the constant sheaf of rings
+`ZMod 2`. The constant-sheaf adjunction gives a map from the structure sheaf
+on the line to the pushforward of the structure sheaf on the origin. Together
+with the inclusion of the origin, this defines a morphism of ringed spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace

@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.RealGradient
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Tactic
+
+/-!
+# Almost-everywhere differentiability of real concave-convex bifunctions
+
+A real-valued bifunction that is concave in the first variable and convex in the
+second is jointly differentiable almost everywhere on a product of open convex
+sets in finite-dimensional coordinate spaces. Its differentiability locus is
+dense in the product, and its gradient in concatenated coordinates is continuous
+on that locus.
+
+Local Lipschitz bounds allow Rademacher's theorem to be applied on balls. A
+countable cover then gives a Lebesgue-null exceptional set in the product.
+-/
 
 public section
 

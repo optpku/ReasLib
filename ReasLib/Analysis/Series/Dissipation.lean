@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai, Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Series.SummationByParts
@@ -8,6 +14,24 @@ import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Dissipation and summable errors
+
+A one-step storage inequality bounds the accumulated dissipation by telescoping.
+For nonnegative storage this yields summability of nonnegative dissipation. The
+results also cover two positively weighted dissipation terms and summable
+additive forcing.
+
+A nonnegative energy with summable additive or affine errors has a finite limit.
+A subsequence tending to zero then forces the full sequence to tend to zero.
+A coercive lower bound on storage transfers convergence to the quantity it controls.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 open scoped BigOperators
 open Filter

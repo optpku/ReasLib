@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.PeriodicExtension
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+/-!
+# Periodic extensions of four-piece affine functions
+
+Two affine formulas on `[0, 1)` define period-one functions by evaluation at
+the fractional part of the input. Both rise on the first and third pieces and
+fall on the second and fourth pieces for positive denominators. The formulas
+use different interior breakpoints and third branches, with the half-shifted
+form using `(u - 1 / 2) / (1 - f)` and the other using `u / (2 - f)`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.1.
+-/
 
 @[expose] public section
 

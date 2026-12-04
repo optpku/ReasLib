@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -10,6 +11,19 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Residual
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Iteration budgets for corrected LALM
+
+The deterministic residual-complexity constant multiplies the residual comparison
+constant by a sum of the squared step radius and a scaled initial Lyapunov gap.
+The deterministic and direct stochastic budgets both round up the corresponding
+complexity constant times the inverse squared tolerance and add two iterations.
+
+The safeguarded budget first divides the stochastic threshold by
+`1 - confidence`. For positive tolerance and confidence in `(0, 1)`, the
+stochastic threshold is at most the budget minus one times this success factor.
+-/
 
 public section
 

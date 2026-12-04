@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.BaseChange.TorIndependence
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Adjunction
 
+/-!
+# Derived base change and quasicoherent cohomology
+
+This module reexports the scheme-theoretic Tor-independent base change interface
+and the restriction of the derived pullback–pushforward adjunction to complexes
+with quasicoherent cohomology.
+-/
+
 public section
 
 open AlgebraicGeometry CategoryTheory

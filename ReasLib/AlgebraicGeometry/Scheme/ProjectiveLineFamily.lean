@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.MorphismProperties
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DeltaDimension
 
+/-!
+# Families in the relative projective line
+
+For a scheme `X` over `S`, a family is given by ideal sheaf data defining a
+closed subscheme `W` of `X ×ₛ ℙ¹ₛ`. The zero and infinity fibers are cut out
+on `W` by pulling back the corresponding divisor ideals from the relative
+projective line. The module defines their projections to `X` and takes the
+kernels of those morphisms to obtain the ideal sheaf data of their
+scheme-theoretic images.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

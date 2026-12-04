@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Edge counts by connected component
+
+The vertices and edges of a finite graph can be counted by summing over its
+connected components. A connected bipartite graph on `n` vertices has at
+least `n - 1` edges, while a connected nonbipartite graph has at least `n`.
+
+The global lower bound is the vertex count minus the number of bipartite
+components. Equality holds exactly when every component is a tree or is
+odd unicyclic. The latter case is expressed by connectedness, nonbipartiteness,
+and equality of the edge and vertex counts.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 public section
 

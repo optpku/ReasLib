@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.ZeroScheme
 public import ReasLib.AlgebraicGeometry.ChowCohomology
 public import ReasLib.AlgebraicGeometry.BivariantClass.Cospan.ProperPushforward
 
+/-!
+# The boundary at infinity in a relative projective line
+
+For a scheme `X` over `S`, `ambientInfinityDivisor` pulls back the infinity
+divisor on the relative projective line along
+`X ×ₛ ℙ¹ₛ ⟶ ℙ¹ₛ`. Its open complement `affinePart` is the relative affine
+line over `X`. The abbreviation `compactification` regards a scheme mapping
+to the projective-line family as an object over `S` by composition.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.AdmissibleSpan.Existence
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.IndQuasiAffine.LocallyQuasiFinite
 
+/-!
+# Pullback diagrams for admissible spans
+
+This module sets up the comparison of a span of schemes with an admissible span over a
+base. The squares on the two legs of the span are pullbacks, and the three comparison
+morphisms are separated, locally of finite type, and locally quasi-finite.
+
+The public imports provide pushout existence for admissible spans and results relating
+locally quasi-finite morphisms to ind-quasi-affine morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -10,6 +10,18 @@ public import ReasLib.Analysis.Convex.Gauge.PolarSupport
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 
+/-!
+# The Euclidean norm as a self-polar gauge
+
+The Euclidean norm on a finite real coordinate space, viewed as an extended-real
+function, is both the gauge and the support function of the Euclidean unit ball.
+These two descriptions show that its polar gauge is the Euclidean norm itself.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
+
 public section
 
 /-- The Euclidean norm of a real coordinate vector, coerced to `EReal`,

@@ -12,6 +12,17 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+/-!
+# A diagonal cubic hypersurface over the complex affine plane
+
+Over the base ring `ℂ[s, t]`, this module forms a diagonal cubic in eight
+variables. Its constant term is `1`, and its cubic coefficients are the
+monomials `s^i * t^j` with `0 ≤ i, j ≤ 2` and `(i, j) ≠ (0, 0)`.
+The spectrum of the polynomial ring modulo this cubic is the total space.
+The inclusion of base coordinates induces the projection `π` to
+`Spec ℂ[s, t]`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MvPolynomial

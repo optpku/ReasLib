@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.LevyKhinchin
@@ -6,6 +12,21 @@ public import ReasLib.Probability.Distributions.Gaussian.InfiniteDivisibility
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Ring
+
+/-!
+# The Lévy–Khinchin formula for finite jump measures
+
+A canonical Lévy–Khinchin triple with finite jump measure is realized by
+convolving a Gaussian law with a compound Poisson law. The Gaussian mean
+is the drift minus the integral of the canonical centering cutoff against
+the jump measure. This compensates for the linear term in the jump
+exponent. Both factors are infinitely divisible, so any law with the given
+representation is infinitely divisible.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 16.
+-/
 
 public section
 

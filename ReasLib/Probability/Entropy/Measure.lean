@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+/-!
+# Shannon entropy of finite discrete probability measures
+
+`MeasureTheory.ProbabilityMeasure.shannonEntropy` takes the natural-log
+entropy of the probability mass function induced by a finite discrete
+probability measure. Its finite-sum formula is the negative sum of each
+singleton mass times its logarithm, viewed in the extended reals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 @[expose] public section
 

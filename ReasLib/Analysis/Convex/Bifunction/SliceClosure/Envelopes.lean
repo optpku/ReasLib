@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
@@ -8,6 +13,21 @@ import ReasLib.Analysis.Convex.FunctionClosure.LowerSemicontinuous
 import ReasLib.Analysis.Convex.FunctionClosure.Segment
 import ReasLib.Topology.Semicontinuity.BallEnvelope.FixedPoint
 import Mathlib.Topology.Order.DenselyOrdered
+
+/-!
+# Ball envelopes for mixed closures of bifunctions
+
+The lower mixed closure first takes the concave closure in the first variable
+and then the convex closure in the second. When both pairing representations
+hold and the closed translated and tilted program has equal primal and dual
+optimal values, the negated mixed closure value is the primal lower limit and
+the dual upper limit at zero perturbation. The same value is recovered by the
+corresponding closed-ball envelopes with radii below any positive cap.
+
+At fixed positive radii, the open-ball minimax bounds the infimum of the upper
+mixed closure from above. The open-ball maximin is bounded above by the
+supremum of the lower mixed closure.
+-/
 
 public section
 

@@ -20,6 +20,15 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
+/-!
+# Finite étale neighborhoods and local algebra
+
+This module re-exports the open-neighborhood indexing for finite étale covers near a closed
+subscheme, along with Noetherian open subschemes and the principal-quotient module for
+punctured spectra. Its algebraic imports include intrinsic dualizing complexes, Serre
+conditions, local cohomology, adic completion, and localization away from an element.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

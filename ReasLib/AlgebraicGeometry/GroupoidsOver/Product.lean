@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPul
 public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Bilimit
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Bilimit.Lift
 
+/-!
+# Imports for products of categories fibred in groupoids over schemes
+
+This module re-exports categories fibred in groupoids over schemes, their
+base projections, and naturality of those projections. For two-fibre products,
+it re-exports closure under pseudo-pullbacks, the bilimit formulation in full
+subbicategories, and the universal lifts for bilimit pseudo-pullback cones.
+-/
+
 @[expose] public section
 
 universe u

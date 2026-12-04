@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.AddCircle
 public import ReasLib.Analysis.Convolution.AddCircle
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Analysis.Complex.Trigonometric
+
+/-!
+# Fejér polynomials on the unit circle
+
+The Fejér polynomial is the sum of the Fourier characters at frequencies
+`-N` through `N`, with weights `(N + 1 - |k|) / (N + 1)`. Its values
+are nonnegative real numbers by a squared geometric-sum formula, and its
+integral over one period is one. A uniform decay bound away from zero
+gives periodic approximations to the identity.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 5.4.
+-/
 
 public section
 

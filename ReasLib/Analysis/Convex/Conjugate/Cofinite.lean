@@ -12,6 +12,19 @@ import ReasLib.Analysis.Convex.FunctionClosure
 import ReasLib.Analysis.Convex.HyperplaneSeparation
 import Mathlib.Analysis.Normed.Module.Basic
 
+/-!
+# Co-finiteness and finiteness of the conjugate
+
+A closed proper convex function on a finite real coordinate space is co-finite
+when its recession function is positive infinity in every nonzero direction.
+A bounded effective domain implies co-finiteness, and a closed convex function
+is co-finite exactly when its Fenchel conjugate is finite everywhere.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 13.
+-/
+
 public section
 
 namespace ERealConvex

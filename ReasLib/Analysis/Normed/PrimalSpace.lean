@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Seminorm.BilinearForm
 public import Mathlib.Analysis.Normed.Group.Defs
+
+/-!
+# The normed space induced by a bilinear form
+
+`LinearMap.BilinForm.PrimalSpace B` gives a real module a carrier indexed
+by a bilinear form `B). When the associated quadratic map is positive
+definite, the carrier inherits a real normed-space structure with norm
+`x ↦ √(B x x)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 4.
+-/
 
 public section
 

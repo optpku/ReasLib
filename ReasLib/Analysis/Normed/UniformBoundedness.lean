@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+
+/-!
+# Uniform boundedness for real-linear maps
+
+The Banach–Steinhaus theorem is specialized to continuous real-linear maps from a Banach
+space to a normed space. If the norms of the images of each fixed vector are bounded
+over the family, then a single bound controls the operator norms of all its members.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapter 2.
+-/
 
 public section
 

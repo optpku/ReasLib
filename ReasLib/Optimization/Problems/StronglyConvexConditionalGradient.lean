@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Basic
@@ -9,6 +15,24 @@ public import ReasLib.Analysis.Convex.Distance
 public import ReasLib.Order.Minimizer
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Analysis.Calculus.LSmooth
+
+/-!
+# Conditional gradient on strongly convex sets
+
+The standing assumptions combine a nonempty compact strongly convex feasible
+set with a convex objective that is smooth on its open effective domain. The
+gradient norm is uniformly bounded below by a positive constant on the feasible
+set.
+
+The assumptions give an ordinary conditional-gradient problem for the finite
+objective and a generalized conditional-gradient problem using the feasible
+set's indicator. The constrained objective attains its minimum by lower
+semicontinuity and compactness.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

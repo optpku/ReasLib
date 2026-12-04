@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Geom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricResidualHomology
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+/-!
+# Roots-of-unity values for finite coefficient characters
+
+For a finite coefficient ring `Λ` and a field `k`, `ActualCharacterRoots.RootValues`
+is the additive form of the group of roots of unity of order dividing the
+cardinality of `Λ` in an algebraic closure of `k`. The additive convention
+allows these roots to serve as the target of additive characters.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

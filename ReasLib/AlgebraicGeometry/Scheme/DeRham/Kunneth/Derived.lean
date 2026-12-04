@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.DerivedPushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.Derived.GlobalCupProduct.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Kunneth.Comparison
 
+/-!
+# Derived de Rham Künneth imports
+
+This module collects the de Rham direct-image and Künneth comparison imports,
+together with derived restriction of scalars and cup products of derived global
+sections over affine bases. These are the constructions used to compare tensor
+products of de Rham complexes with the complex of a fiber product.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape

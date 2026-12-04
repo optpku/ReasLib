@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion.C
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper.Henselian
 import ReasLib.RingTheory.Henselian.InverseLimit
 
+/-!
+# Formal completion and proper support
+
+This module re-exports the concentration module for formal completion, whose imports
+concern pseudo-coherent complexes and sections on opens of completion systems. It uses
+additional imports on proper morphisms over henselian bases and on inverse limits of
+henselian pairs.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

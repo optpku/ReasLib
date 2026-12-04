@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -11,6 +12,18 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Estimator and step energies of a finite stopped attempt
+
+The error integrands measure the squared raw and clipped estimator errors on
+active transitions and vanish elsewhere. Clipping contracts the error on the
+activity event. The stopped endpoint displacement equals the base step, so their
+squared norms and mean squares agree.
+
+The module supplies measurability and integrability estimates for these quantities
+and relates finite sums of pathwise energies to sums of their mean squares.
+-/
 
 public section
 

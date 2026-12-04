@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomMeasure.Poisson.Laplace
@@ -6,6 +12,24 @@ import ReasLib.MeasureTheory.Measure.BoundedlyFiniteVague
 import ReasLib.MeasureTheory.Function.TestFunction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Poisson Laplace functionals on compactly supported tests
+
+For a measurable image of a Poisson point process, the Laplace functional
+on nonnegative continuous compactly supported tests is the exponential of
+the integral of `exp (-f) - 1` against the image intensity, provided the
+image samples are almost surely locally finite and the intensity is finite
+on bounded measurable sets.
+
+A boundedly finite random measure with this functional has the law of any
+Poisson point process with that intensity. Compact support and local
+finiteness allow the test integrals to be taken over the real numbers.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

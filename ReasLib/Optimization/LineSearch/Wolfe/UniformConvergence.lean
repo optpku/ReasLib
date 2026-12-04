@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.GradientAngle
@@ -7,6 +12,16 @@ public import ReasLib.Optimization.SublevelSet
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.NNReal.Lemmas
+
+/-!
+# Convergence of normalized slopes under Wolfe–Powell steps
+
+The sufficient-decrease inequality keeps descent iterates in the initial
+sublevel set. If the objective is bounded below and has a uniformly continuous
+gradient on that set, the directional derivative divided by the search-direction
+norm tends to zero. Equivalently, the gradient norm times the cosine of the angle
+between the search direction and the negative gradient tends to zero.
+-/
 
 public section
 

@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Fintype.Basic
+
+/-!
+# Products with two indices erased
+
+For a finite vector of nonzero real numbers, the product after removing two
+distinct indices equals the full product divided by both removed coordinates.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4. The identity
+  is used in the ReasBook formalization of this section.
+-/
 
 public section
 

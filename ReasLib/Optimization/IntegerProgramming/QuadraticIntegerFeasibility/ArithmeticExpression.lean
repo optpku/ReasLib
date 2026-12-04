@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.QuadraticIntegerFeasibility.StraightLine
 import Mathlib.Data.List.GetD
+
+/-!
+# Arithmetic expressions for quadratic feasibility
+
+Integer expressions built from source slots, constants, addition, and
+multiplication compile to straight-line gate equations using fresh slots for
+intermediate values. When all source slots precede the fresh slots, any
+assignment satisfying the gate equations gives the expression value in the
+output slot. Executing the gates extends the source assignment to a satisfying
+assignment.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 @[expose] public section
 

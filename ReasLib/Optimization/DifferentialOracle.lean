@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
+
+/-!
+# First- and second-order differential oracles
+
+For a real-valued objective on a real Hilbert space, the first-order oracle
+returns the objective value and gradient at a query point. The second-order
+oracle also returns the Hessian as a continuous linear operator. The oracle
+interfaces take global derivative hypotheses identifying the gradient and, at
+second order, identifying its Fréchet derivative with the Hessian.
+-/
 
 public section
 

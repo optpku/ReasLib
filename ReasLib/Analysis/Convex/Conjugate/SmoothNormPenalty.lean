@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SmoothNormPenalty
@@ -5,6 +10,20 @@ public import ReasLib.Analysis.Convex.Conjugate.Restricted
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel conjugate of the smooth norm penalty
+
+For a positive parameter β, the penalty √(‖x‖² + β²) has Fenchel conjugate
+−β √(1 − ‖y‖²) on the closed unit ball and value +∞ outside it. The conjugate
+formula uses an explicit maximizer in the open unit ball and a limiting
+argument on the unit sphere. The penalty itself is recovered as an attained
+supremum of the dual payoff over the closed unit ball.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

@@ -16,6 +16,15 @@ import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Cohomology
 import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Comparison.AffineDiagonal
 import ReasLib.AlgebraicGeometry.Scheme.Module.ResolutionProperty.AffineDiagonal
 
+/-!
+# Perfect complexes and the resolution property
+
+This module re-exports perfectness for derived modules and bounded cochain
+complexes with finite free or finite locally free terms. It also exposes the
+resolution property of a scheme, which asks that every finite-type
+quasi-coherent module be a quotient of a finite locally free module.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.Depth
 public import ReasLib.RingTheory.Ideal.Localization
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
 
+/-!
+# Adic completion and depth
+
+This module brings together the algebra structure on adic completions,
+localization at prime ideals, and Krull dimension. It re-exports depth
+defined via regular sequences, extension of ideals to prime localizations,
+and dualizing complexes over Noetherian rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

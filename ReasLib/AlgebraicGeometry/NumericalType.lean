@@ -8,6 +8,19 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 
+/-!
+# Numerical types of intersection configurations
+
+A numerical type assigns positive multiplicities, positive weights, and nonnegative
+component genera to a finite nonempty index set. Its symmetric integral intersection
+matrix has nonnegative off-diagonal entries, and the graph of nonzero off-diagonal
+intersections is connected.
+
+The matrix annihilates the multiplicity vector, and the weight at each index divides
+every entry in the corresponding row. The file bundles these data and conditions in
+`NumericalType`.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

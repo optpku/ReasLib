@@ -10,6 +10,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Henselization.Comparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.StrictHenselianSections
 
+/-!
+# Specialization maps on geometric stalks
+
+A morphism from the strict henselization at `tbar` to the strict
+henselization at `sbar`, over the base scheme, gives a map from the stalk
+at `sbar` to the stalk at `tbar` of an étale sheaf of sets. The construction
+uses supplied identifications of the stalks with global sections on the
+strict henselizations and a supplied comparison for the iterated inverse
+image. The map is obtained by pulling back sections and transporting
+along those identifications.
+-/
+
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
 open AlgebraicGeometry
 

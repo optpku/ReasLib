@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Operations
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Comparing real-valued distance functions
+
+Open sets, closed sets, and Cauchy sequences can be defined by distance inequalities
+for any real-valued function of two points. If two such functions bound each other
+up to positive constants, they give the same open sets, closed sets, and Cauchy
+sequences. Rescaling ball radii and Cauchy tolerances gives the equivalences.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 @[expose] public section
 

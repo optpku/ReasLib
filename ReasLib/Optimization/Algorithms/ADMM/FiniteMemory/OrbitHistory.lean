@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.History
@@ -6,6 +12,18 @@ import Mathlib.Data.Fin.Rev
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite histories of reduced ADMM trajectories
+
+Moving windows store the reduced ADMM states newest first, using the
+negated second constraint image and the scaled multiplier. Consecutive
+multiplier differences recover the feasibility residual, and the windows
+recover the positions and normals of both subgradient graphs at the
+corresponding steps. The module also records how these data translate
+under recentering and how consecutive state and objective-value histories
+overlap.
+-/
 
 public section
 

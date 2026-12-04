@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Resolution
 public import ReasLib.RingTheory.Completion.LocalRing
 public import ReasLib.RingTheory.Normal.Local
 
+/-!
+# Resolution and complete local rings
+
+This module re-exports scheme resolutions, defined as modifications with regular source over
+Noetherian integral schemes. It also re-exports Krull dimension and the local ring notions of
+normality and completeness with respect to the maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

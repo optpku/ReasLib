@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver.LiftProject
@@ -9,6 +15,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A gap between linear Lovász–Schrijver and coordinate lift-and-project
+
+For the part of the three-dimensional unit cube satisfying
+`x₀ + 2 x₁ + 2 x₂ ≥ 3`, the point `(1 / 3, 2 / 3, 2 / 3)` belongs
+to every coordinate lift-and-project hull. A single symmetric
+Lovász–Schrijver matrix would have to satisfy incompatible column
+constraints for this point. Thus the linear Lovász–Schrijver
+relaxation is a proper subset of the full coordinate closure.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.6.
+-/
 
 public section
 

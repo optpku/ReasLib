@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+/-!
+# Finite sets of incident edge coordinates
+
+For a vertex of a finite simple graph, `SimpleGraph.incidentEdgeFinset`
+selects its incident edges as a finset of the graph's edge subtype. An
+edge coordinate belongs to this finset exactly when the vertex belongs
+to its unordered pair of endpoints. This is the index set for summing
+edge weights at a vertex.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 7.
+-/
 
 open SimpleGraph
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -7,6 +8,19 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Instances.NNReal.Lemmas
+
+/-!
+# Decreasing mass partitions
+
+A mass partition is a nonincreasing sequence of nonnegative weights with sum
+one. Ranked jump sequences carry nonincreasing jump sizes and a positive total
+mass. Dividing their jump sizes by the total gives a mass partition, as used
+in the construction of Poisson–Dirichlet laws.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 24.
+-/
 
 public section
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import ReasLib.Optimization.Problems.ADMM.Optimality
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProductAffine
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.Subdifferential.Optimality
+
+/-!
+# Euclidean subgradient conditions for ADMM
+
+Each linearly perturbed block objective is minimized exactly where the
+negative adjoint image of the multiplier belongs to the block's Euclidean
+subdifferential. For a proper convex objective pair, ADMM dual optimality
+is equivalent to finding two such block points with the new multiplier
+equal to the old multiplier plus the penalty-scaled affine residual.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 noncomputable section
 universe u v w

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Order.Defs.LinearOrder
 import Mathlib.Data.List.Count
 import Mathlib.Data.List.Sort
 import Mathlib.Tactic.Ring
+
+/-!
+# Median-of-medians selection
+
+`List.MedianOfMedians.selectDescending` selects a zero-based descending
+rank from a list. It takes medians of complete groups of five, recursively
+chooses a pivot from those medians, and partitions the input into values
+above, equal to, and below the pivot.
+
+For a valid rank and fuel at least the input length, the returned value
+occurs in the list and its tie block contains the requested rank. The
+algorithm also returns the exact number of occurrences strictly above
+that value and performs at most 60 comparisons per input element in total,
+in the sense of a bound of `60 * xs.length` on the comparison counter increase.
+-/
 
 public section
 

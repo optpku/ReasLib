@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Fenchel conjugate of the negative logarithm
+
+For `x ↦ -log x - c` on the positive ray, extended by positive infinity
+elsewhere, the conjugate at a negative slope `s` is `-log (-s) - 1 + c`.
+At nonnegative slopes the conjugate is positive infinity. The module also
+gives the singleton-coordinate formula for `c = 1/2`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 public section
 

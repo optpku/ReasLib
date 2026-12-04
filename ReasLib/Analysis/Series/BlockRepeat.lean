@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Summability under block repetition
+
+Repeating each term of a nonnegative summable real sequence in a block of
+fixed positive length preserves summability. Division and remainder by the
+block length identify the repeated series with a sum over block indices and
+a finite set of positions. Each block sum is the original term multiplied
+by the block length.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 13.
+-/
 
 public section
 

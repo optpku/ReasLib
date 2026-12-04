@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.DyadicStopping
@@ -13,6 +19,25 @@ import ReasLib.Probability.Process.Progressive
 import ReasLib.Probability.Process.Stopping
 import Mathlib.Probability.Martingale.Centering
 import Mathlib.Probability.Martingale.OptionalSampling
+
+/-!
+# Optional sampling in continuous time
+
+In a right-continuous filtration, a real supermartingale with right-continuous paths
+satisfies the optional sampling inequality at ordered bounded stopping times.
+Uniform integrability extends the inequality to finite stopping times. For an adapted,
+integrable process with right-continuous paths, preservation of the initial expectation
+at every bounded stopping time characterizes martingales.
+
+Dyadic ceilings approximate bounded stopping times from above. The module proves almost
+sure and `L¹` convergence for the resulting stopped values and for conditional
+expectations along the approximating stopping-time sigma-algebras. It also shows that
+stopping preserves the supermartingale property and right-continuous paths.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

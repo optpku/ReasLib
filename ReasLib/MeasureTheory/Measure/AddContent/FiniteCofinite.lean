@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.AddContent.Continuity
 public import ReasLib.MeasureTheory.SetAlgebra.FiniteCofinite
 import Mathlib.Tactic.Push
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+/-!
+# An additive content on finite and cofinite sets
+
+The content assigns zero to finite sets and infinity to infinite sets. On a
+countably infinite carrier it is continuous at the empty set, since a
+decreasing sequence with empty intersection and a finite-mass stage is
+eventually empty. Countable subadditivity fails on the cover of the carrier
+by its singletons, each of which has mass zero.
+-/
 
 public section
 

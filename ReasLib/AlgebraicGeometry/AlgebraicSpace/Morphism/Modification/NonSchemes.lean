@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Modification
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PuncturedSpectrum
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Modifications and scheme representability of algebraic spaces
+
+This module re-exports material on scheme representability and on modifications,
+which are proper birational morphisms of integral algebraic spaces. It also
+re-exports the coordinate ring of the cubic-quartic surface and the open immersion
+of a local ring's punctured spectrum into its spectrum, viewed as algebraic spaces.
+-/
+
 @[expose] public section
 
 noncomputable section

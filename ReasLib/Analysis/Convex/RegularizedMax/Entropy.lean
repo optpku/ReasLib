@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RegularizedMax
 public import ReasLib.Analysis.Convex.EntropyRegularization
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Ring
+
+/-!
+# Entropy regularization on the simplex
+
+On the standard simplex, its mass-one constraint absorbs the entropy
+normalization into a common shift of the dual scores. For positive
+temperature `μ`, the resulting regularized maximum is `μ` times the
+logarithm of the mean of the exponentiated scores divided by `μ`,
+plus the primal linear offset. In dimension zero the simplex
+contribution is zero under the real supremum and logarithm conventions.
+
+## References
+
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions* (2005), Section 4.
+-/
 
 public section
 

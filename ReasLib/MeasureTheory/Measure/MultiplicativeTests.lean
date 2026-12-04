@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureExt
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+
+/-!
+# Multiplicative tests for finite measures
+
+On a compact metric Borel space, a point-separating family of bounded
+continuous functions determines finite measures by integration if it
+contains the constant one and is closed under multiplication and
+conjugation. Integral agreement extends by linearity to the generated
+star subalgebra, and Stone–Weierstrass gives density. The module
+specializes the criterion to real and complex test functions.
+-/
 
 public section
 

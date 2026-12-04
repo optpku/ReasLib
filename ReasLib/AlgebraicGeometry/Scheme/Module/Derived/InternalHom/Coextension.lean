@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 
+/-!
+# Derived coextension and internal Hom
+
+This module gathers derived coextension for a change of ring sheaves on a fixed
+site, derived tensor products of modules on ringed spaces, and internal Hom in
+closed monoidal categories. The closed monoidal exports include the tensor–Hom
+adjunction and functoriality in the two arguments of internal Hom.
+-/
+
 @[expose] public section
 
 open CategoryTheory

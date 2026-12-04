@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
+
+/-!
+# Spectral coordinates for positive definite matrices
+
+In an orthonormal eigenbasis of a real positive definite matrix, its
+inverse is diagonal with reciprocal eigenvalues. In the same coordinates,
+the squared Euclidean norm and the quadratic forms of the matrix and
+its inverse are sums of squared coordinates with weights `1`, the
+eigenvalues, and their reciprocals, respectively.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.FinitePresentation
 
+
+/-!
+# Finite presentation with a module over a localization
+
+For a homomorphism `f : A →+* B` of commutative rings, a submonoid `S` of `B`, and a
+`Localization S`-module `N`, `RingHom.FinitePresentation.withModuleOverLocalization f S N`
+asserts that `B` is finitely presented as an `A`-algebra via `f` and that `N` is finitely
+presented as a module over `Localization S`.
+-/
+
 @[expose] public section
 
 universe u v w

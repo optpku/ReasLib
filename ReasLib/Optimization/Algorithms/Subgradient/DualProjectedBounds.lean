@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.DualProjectedAverages
@@ -5,6 +11,24 @@ public import ReasLib.Optimization.Constraints.StrictFeasibilityMargin
 public import ReasLib.Optimization.Duality.DualSuperlevelSet
 public import ReasLib.Optimization.Duality.StrongDuality
 public import Mathlib.Tactic
+
+/-!
+# Uniform multiplier bounds for dual projected subgradient
+
+A strictly feasible point gives a positive Slater margin and hence a bound
+on the norm of an optimal multiplier. When the current dual value is
+sufficiently below the optimum, the projected step cannot increase the
+distance to an optimal multiplier. At higher dual values, the same margin
+bounds the norm through a dual superlevel set.
+
+With bounded constraint vectors and bounded positive stepsizes, these
+estimates give an explicit uniform bound on the norms of the multiplier
+iterates.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

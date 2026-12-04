@@ -12,6 +12,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.KrullDimension.Basic
 
+/-!
+# Imports for affine opens in dimension one
+
+This module re-exports the Mathlib definitions and results for affine
+schemes, affine open subschemes, and ring Krull dimension, which measures
+lengths of chains of prime ideals. It also brings together the imports for
+Noetherian schemes and quasi-compact and separated morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

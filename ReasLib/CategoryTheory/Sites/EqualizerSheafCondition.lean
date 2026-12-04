@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
 
+/-!
+# The restriction fork for a family of arrows
+
+For a type-valued presheaf and a family of arrows into a common object, the pairwise
+pullbacks give two maps from families of sections to families of sections on the overlaps.
+Restricting a section on the common object gives a family whose two restrictions to each
+overlap agree. This module packages that restriction map and the agreement equation as a
+fork over the two maps in the equalizer sheaf condition.
+-/
+
 @[expose] public section
 
 noncomputable section

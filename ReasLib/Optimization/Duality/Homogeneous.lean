@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.Subgradient
 public import ReasLib.LinearAlgebra.Matrix.Dual.Adjoint
+
+/-!
+# Support-function optimality conditions for homogeneous programs
+
+For nonempty closed convex coordinate sets `C` and `D` and a linear map `A`, the
+paired support-function subgradient conditions at `A.coordinateAdjoint u` and `-u`
+are equivalent to two extrema. The point `x` maximizes the pairing with
+`A.coordinateAdjoint u` over `C`, and `A x` minimizes the pairing with `u` over `D`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 31.
+-/
 
 public section
 

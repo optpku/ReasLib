@@ -17,6 +17,20 @@ public import Mathlib.CategoryTheory.Sites.Pretopology
 public import Mathlib.SetTheory.Cardinal.Basic
 public import ReasLib.CategoryTheory.Sites.Precoverage.Combinatorial
 
+/-!
+# Bounded presentations of the big pro-étale site
+
+A bounded presentation consists of a small category with pullbacks, a fully
+faithful functor to schemes, and a pretopology containing specified seed
+coverings. Its coverings represent the pro-étale coverings on the carrier up
+to combinatorial equivalence. Its essential image contains all schemes up to
+the cardinal bound associated to each represented scheme.
+
+The presentation compares the existence and computation of countable limits
+and colimits with those in schemes. In particular, the empty limit represents
+the terminal scheme `Spec ℤ`.
+-/
+
 @[expose] public section
 
 noncomputable section

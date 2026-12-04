@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections.Com
 public import ReasLib.Algebra.Category.ModuleCat.Topology.Limit
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
+/-!
+# Ideal-power quotients of formal sections
+
+For a coherent formal module on the affine algebraization open `U`, let `L` be the
+inverse limit of its stagewise global sections. The system `sectionsQuotientSystem`
+forms the quotients `L / I^n L` with the canonical transition maps.
+`restrictedSectionsQuotientSystem` takes the associated quasicoherent sheaf on
+`Spec A` at each stage and restricts it to `U`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

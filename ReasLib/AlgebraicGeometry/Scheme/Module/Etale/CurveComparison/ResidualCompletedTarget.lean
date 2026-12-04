@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Comp
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ArithmeticDualSheafComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactDegreePlacement
 
+/-!
+# Completed group-ring target for residual cohomology
+
+This module sets up the target category for residual comparisons over a finite
+field with finite commutative coefficients `Λ`. The target is the derived
+category of modules over the completed group ring of the profinite integers
+with coefficients in `Λ`. The geometric data include a geometric point of
+the connected geometric base change of the scheme.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

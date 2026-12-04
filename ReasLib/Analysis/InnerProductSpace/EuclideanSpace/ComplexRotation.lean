@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Isometry
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Coordinate rotations in complex Euclidean space
+
+Multiplication by a complex number of norm one is a real linear isometry
+of the complex plane. Applying such a rotation independently in each
+coordinate gives a real linear isometry equivalence of complex Euclidean
+space, acting at coordinate `h` by multiplication by `c h`.
+-/
 
 @[expose] public section
 

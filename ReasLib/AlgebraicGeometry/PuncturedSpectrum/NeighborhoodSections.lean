@@ -13,6 +13,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
+/-!
+# Sections near a closed subset of a punctured spectrum
+
+For an ideal `I` of a Noetherian local ring `A`, this module considers open
+neighborhoods of the intersection of `V(I)` with the punctured spectrum.
+`neighborhoodSectionsModule` equips the sections of a sheaf of modules on
+each such open with their natural `A`-module structure via the map to
+`Spec A`. `neighborhoodSectionRestrict` gives the restriction function on
+the underlying sections for an inclusion of neighborhoods.
+-/
+
 public section
 
 open CategoryTheory CategoryTheory.Limits

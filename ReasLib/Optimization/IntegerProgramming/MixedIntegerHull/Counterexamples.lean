@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -13,6 +19,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Counterexamples for mixed-integer hulls
+
+An irrational matrix coefficient can give a mixed-integer hull that fails to
+be polyhedral. Even with rational matrices, an irrational right-hand side
+can force an irrational singleton, which has no rational polyhedral
+description.
+
+A rational triangle gives a separate counterexample. Every rational supporting
+line meets the mixed-integer lattice, while the mixed-integer hull is confined
+to the base of the triangle.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.8 and 4.12.
+-/
 
 public section
 

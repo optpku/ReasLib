@@ -10,6 +10,20 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.Algebra.Colimit.Ring
 public import Mathlib.CategoryTheory.Category.Preorder
 
+/-!
+# Directed systems of commutative rings
+
+For a family of commutative rings indexed by a preorder,
+`CommRingCat.IsCompatibleSystem` requires the transition maps along
+`i ≤ j ≤ k` to compose to the transition map from `i` to `k`. Transitions
+from an index to itself are idempotent and may differ from the identity.
+
+For a compatible system over a nonempty directed preorder,
+`CommRingCat.directLimit` bundles Mathlib's `Ring.DirectLimit` as an object of
+`CommRingCat`. The construction identifies each element with its image under
+every transition map out of its component.
+-/
+
 @[expose] public section
 
 universe u v

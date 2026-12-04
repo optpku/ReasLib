@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Complexity.Hardness
 public import ReasLib.Complexity.AnswerReduction
+
+/-!
+# NP-hardness and NP-completeness for decision problems
+
+A decision problem is NP-hard if every problem in NP admits a polynomial-time
+many-one reduction to it. It is NP-complete if it also belongs to NP. The module
+packages the two conditions and gives equivalent ways to state them.
+
+Each many-one reduction induces an answer reduction to the corresponding
+computational problem, so NP-completeness of a decision problem implies
+NP-hardness of its computational formulation.
+-/
 
 @[expose] public section
 

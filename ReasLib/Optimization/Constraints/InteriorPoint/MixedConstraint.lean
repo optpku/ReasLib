@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.InteriorPoint
 public import ReasLib.Optimization.Constraints.MixedConstraint
+
+/-!
+# Mixed-constraint problems from interior-point problems
+
+A Euclidean interior-point problem determines a mixed-constraint problem
+with zero equality constraints and the same objective and inequality
+functions. Its feasible set is the weak feasible set of the interior-point
+problem, where each constraint slack is nonnegative.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.3.
+-/
 
 @[expose] public section
 

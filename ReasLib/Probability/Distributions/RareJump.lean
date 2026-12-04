@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Moments.Variance
 
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L2Space
+
+/-!
+# A three-point rare-jump law
+
+At index `n`, the law puts total mass `1 / (n + 1)²` equally on the two
+jumps `±(n + 1)`, with the remaining mass at zero. The jumps become rarer as
+their size increases. The law is square-integrable and centered, and its
+variance is one at every index.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

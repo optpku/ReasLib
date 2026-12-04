@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.PositiveDefinite
 public import ReasLib.Optimization.BFGS.HessianUpdate.Coordinates
 
 import Mathlib.Tactic
+
+/-!
+# The inverse Broyden family in coordinates
+
+An affine combination of the DFP and BFGS inverse updates admits a
+rank-one correction formula relative to either endpoint. For symmetric
+input the update remains symmetric, and with nonzero secant denominators
+it sends the gradient difference to the displacement. Positive
+definiteness is preserved for a positive-definite input, positive
+curvature, and a parameter in the unit interval.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 open Matrix

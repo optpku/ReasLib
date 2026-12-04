@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LeastSquares
+
+/-!
+# Gauss–Newton iteration with a stopping tolerance
+
+An active Gauss–Newton iteration adds a step solving the normal equation
+with Gram matrix `Jᵀ J` and right-hand side `-Jᵀ r`. The stopping test
+compares the norm of `Jᵀ r` with a tolerance. Once the test holds, all later
+iterates equal the current one, and the first index satisfying the test is
+a terminal index.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 7.2.
+-/
 
 @[expose] public section
 

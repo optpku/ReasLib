@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -19,6 +20,17 @@ module
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionMasterIdentity
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionSecantKernel
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricFiberFaaDiBruno
+
+/-!
+# Solving the metric fixed graph's top derivative equation
+
+For a `Cᵐ` fixed graph with a `C¹` center map induced by a `C¹` graph, the
+center derivative is nonzero. Dividing the differentiated invariance
+identity by its `m`-th power expresses the order-`m` derivative at the
+image point in terms of the stable linear action on the order-`m` derivative
+at the source, the order-`m` fiber remainder derivative, and the
+non-atomic Faà di Bruno terms from the graph composed with the center map.
+-/
 
 public section
 noncomputable section

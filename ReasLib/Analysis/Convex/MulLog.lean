@@ -15,6 +15,23 @@ import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# The function `x log x` and entropy inequalities
+
+The module describes the epigraph of `x log x` on the nonnegative half-line
+and proves that subtracting `x² / 2` leaves a convex function on the unit
+interval. This gives a lower bound on the Jensen gap in terms of a weighted
+squared difference. Scalar logarithmic inequalities also give a comparison
+of weighted log sums for equal-mass families and nonnegativity of the
+Kullback–Leibler divergence on the simplex against a positive reference
+distribution.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002),
+  Chapter 4.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

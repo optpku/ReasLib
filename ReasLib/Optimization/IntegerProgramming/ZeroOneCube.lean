@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Set.Defs
@@ -12,6 +18,21 @@ public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 public import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-!
+# Binary vertices of the unit cube
+
+The binary vectors are exactly the extreme points of the real unit box, and
+every subset of binary vectors is the extreme-point set of its convex hull.
+For two binary vertices, the sum of the absolute coordinate differences
+counts the coordinates in which they disagree. In particular, cube adjacency
+corresponds to distance one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.18.
+-/
 
 open scoped BigOperators
 

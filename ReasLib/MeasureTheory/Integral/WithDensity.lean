@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Stieltjes
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+/-!
+# Integration against a density
+
+For a measurable nonnegative density, integrability against the weighted measure is
+equivalent to integrability of the product with the density against the original
+measure. The two Bochner integrals agree.
+
+On the real line, a continuous nonnegative density gives a measure whose mass on
+`(a, b]` is the interval integral of the density when the endpoints are ordered.
+This measure is the Lebesgue–Stieltjes measure of the primitive anchored at zero.
+-/
 
 public section
 

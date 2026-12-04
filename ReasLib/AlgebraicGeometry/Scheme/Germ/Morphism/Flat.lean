@@ -10,6 +10,14 @@ public import Mathlib.RingTheory.RingHom.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.EtaleLocal
 public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.StalkMap
 
+/-!
+# Scheme germ stalk maps and flatness
+
+This module re-exports flatness of ring homomorphisms and the scheme germ APIs for étaleness and
+stalk maps. A representative of a scheme germ morphism induces a map from the stalk at the target
+point to the stalk at the source point.
+-/
+
 @[expose] public section
 
 universe u

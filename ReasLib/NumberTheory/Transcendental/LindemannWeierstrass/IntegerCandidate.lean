@@ -9,6 +9,15 @@ module
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import Mathlib.RingTheory.Int.Basic
 
+/-!
+# Nonvanishing of the integer candidate modulo a prime
+
+The integer candidate in the Lindemann–Weierstrass argument is a product
+of three integer factors plus a multiple of a prime. If the prime divides
+none of the factors, the candidate has nonzero residue modulo the prime
+and is therefore nonzero.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

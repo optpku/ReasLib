@@ -10,6 +10,15 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
+/-!
+# Pro-p groups and maximal pro-p subgroups
+
+A pro-`p` group is a compact Hausdorff totally disconnected topological
+group whose quotients by open normal subgroups are `p`-groups. A subgroup
+is maximal pro-`p` when it is closed, is pro-`p` in the induced topology,
+and equals every closed pro-`p` subgroup that contains it.
+-/
+
 @[expose] public section
 
 universe u

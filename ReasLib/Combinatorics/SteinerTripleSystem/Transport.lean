@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SteinerTripleSystem
+
+/-!
+# Relabeling Steiner triple systems
+
+An embedding of point types transports a Steiner triple system by mapping its
+ground set and every block. The images are still triples and every pair in the
+image ground set lies in a unique image block. An equivalence of finite types
+transports systems on the entire ground type, so a system on any finite type
+of cardinality `n` can be relabeled onto `Fin n`.
+-/
 
 public section
 

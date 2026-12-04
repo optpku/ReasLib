@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumBounds
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumHessianBound
+
+/-!
+# Weighted derivative bounds for disjoint sums
+
+For summands supported in pairwise disjoint shrinking balls, a bound
+`C * w k` on the derivative norm over the support of summand `k` gives the
+uniform bound `C * W` for the derivative of the sum off the closed set
+containing the cluster points, provided every weight is bounded by `W`.
+With the required value and first derivative decay near the closed set, the
+same estimate bounds the second derivative of the zero extension everywhere.
+-/
 
 public section
 

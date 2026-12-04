@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -5,6 +11,26 @@ public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
 public import ReasLib.Analysis.Convex.Cone
+
+/-!
+# Polar cones in the algebraic dual
+
+The polar cone of a set consists of the linear functionals that are
+nonpositive on it. It is the negative of the dual cone for the evaluation
+pairing, and is the intersection of the corresponding homogeneous
+half-spaces. Inclusion is reversed, and taking the convex cone hull of
+the original set leaves its polar cone unchanged.
+
+For a submodule the polar cone is its dual annihilator. The polar cone is
+the whole algebraic dual exactly when the original set is contained in
+the origin singleton. The pointwise inequalities also describe the
+polar in the reverse direction using the flipped evaluation pairing.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
 
 @[expose] public section
 

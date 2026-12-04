@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Fredholm
@@ -6,6 +12,19 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# Gaussian Fredholm blur on L²(0, 1)
+
+Using Lebesgue measure restricted to the open unit interval, this module realizes the
+Gaussian blur as a continuous linear operator on real L². Its values agree almost
+everywhere with the Fredholm integral for the Gaussian difference kernel. Symmetry of
+the kernel gives self-adjointness for every amplitude and width parameter.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 1.
+-/
 
 public section
 

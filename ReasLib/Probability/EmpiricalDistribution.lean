@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.PNat.Defs
@@ -8,6 +14,23 @@ public import Mathlib.Probability.Distributions.Uniform
 public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
 public import ReasLib.Combinatorics.Multinomial
 import Mathlib.SetTheory.Cardinal.NatCard
+
+/-!
+# Empirical distributions of finite samples
+
+The empirical distribution of a nonempty sample is the average of the Dirac
+measures at its observations, counting repeated values with multiplicity.
+It is invariant under coordinate permutations. On a measurable space whose
+measurable sets separate points, it determines the tuple up to permutation,
+so symmetric real-valued functions factor through the empirical distribution.
+
+For words over a countable alphabet with measurable singletons, the module
+describes events of prescribed empirical distribution by their symbol counts.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

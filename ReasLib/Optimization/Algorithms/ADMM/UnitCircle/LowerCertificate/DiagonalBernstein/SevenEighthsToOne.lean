@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.PolynomialData
@@ -6,6 +12,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.F
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
 import Mathlib.Tactic.Linarith
+
+/-!
+# Diagonal positivity on `[7/8, 1]`
+
+The substitution `x = (7 + t) / 8` reduces this interval to a degree-256 Bernstein
+certificate on `[0, 1]`. A power cache for the affine numerator supports the
+blockwise coefficient identities. The strictly positive Bernstein weights imply
+strict positivity of the rational diagonal polynomial throughout the interval.
+-/
 
 @[expose] public section
 

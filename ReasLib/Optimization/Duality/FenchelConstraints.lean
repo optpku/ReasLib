@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.AffineSpace.Hyperplane
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Optimization.Duality.FenchelCone
 import Mathlib.Tactic.Linarith
+
+/-!
+# Fenchel duality for orthant and subspace constraints
+
+For a closed proper convex function on a finite-dimensional coordinate space,
+the primal problem minimizes the function over the nonnegative orthant or
+over a linear subspace. The dual problem minimizes the Fenchel conjugate over
+the same orthant or over the orthogonal complement of the subspace,
+respectively.
+
+If either feasible set meets the relative interior of its objective's
+effective domain, the two infima are negatives of each other and the opposite
+problem attains its infimum. A feasible pair is optimal with zero duality gap
+exactly when the dual vector is a subgradient at the primal point and the
+pair satisfies complementarity. In the orthant this means that every
+coordinate product is zero. In the subspace case orthogonality supplies
+complementarity directly.
+-/
 
 @[expose] public section
 

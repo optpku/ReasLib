@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.Degree
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Determinant
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for degree and determinant on curves
+
+This module re-exports vector bundle degree on proper curves, determinant
+sheaves on schemes, and exterior powers of module sheaves on ringed spaces.
+It also exports local properties of exterior powers on ringed sites.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

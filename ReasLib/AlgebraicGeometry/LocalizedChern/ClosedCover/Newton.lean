@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Cutoff.Basic
 public import ReasLib.AlgebraicGeometry.BivariantClass.FiniteSum
 public import ReasLib.AlgebraicGeometry.BivariantClass.Intersection
 
+/-!
+# Newton polynomials for localized Chern classes on closed covers
+
+This module re-exports the Newton polynomial interface for derived Chern classes
+and the Chow-theoretic setting of a cover by two closed subschemes. It also gathers
+bivariant intersection, finite sums, and the homogeneous cutoff interface, which
+uses ambient classes below the cutoff and relative classes at and above it.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

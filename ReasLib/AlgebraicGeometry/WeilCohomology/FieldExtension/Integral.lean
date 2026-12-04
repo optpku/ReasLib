@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 import Mathlib.FieldTheory.Galois.Basic
 
+/-!
+# Field extension imports for pre-Weil cohomology
+
+This module re-exports the pre-Weil theory interface and the field-extension
+base change of schemes over a field. The base change is the pullback along
+`Spec K ⟶ Spec k` for an extension `K/k`.
+-/
+
 @[expose] public section
 
 noncomputable section

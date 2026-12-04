@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Norm
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Étale pullback for a change of compactification
+
+The abbreviation `ActualCompactificationChange.pullbackFunctor` gives pullback
+of sheaves of abelian groups on the small étale sites along a morphism
+`f : D ⟶ C`. It is the inverse-image functor induced by base change of étale
+schemes along `f`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

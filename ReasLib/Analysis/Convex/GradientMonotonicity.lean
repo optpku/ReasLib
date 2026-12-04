@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FirstOrder
@@ -9,6 +15,22 @@ public import ReasLib.Analysis.Convex.UniformConvexity
 public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+/-!
+# Convexity and monotonicity of the gradient
+
+A differentiable real-valued function on a convex set is convex exactly when
+its gradient is monotone. Strict convexity corresponds to strictly positive
+pairings of gradient differences with displacements between distinct points.
+These criteria give lower tangent bounds and monotonicity of derivatives along
+segments. The module also proves a convexity criterion for within-set gradients
+and a power-type uniform convexity bound from a quantitative pairing inequality.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Section 1.3.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapters 2 and 4.
+-/
 
 public section
 

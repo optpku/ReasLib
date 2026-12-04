@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Ordered
 
+/-!
+# Maps on ordered Čech terms
+
+For a finite linearly ordered family of opens, a morphism of scheme modules
+induces a map on the Čech summand of each ordered index tuple.
+`summandMap` is the map on that intersection, and `termMap` assembles these
+maps diagonally on the finite biproduct in each degree.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

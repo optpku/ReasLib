@@ -13,6 +13,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 
+/-!
+# Pullback of abelian étale sheaves via the affine site
+
+The affine étale presentation supplies the colimits for the left Kan extensions
+used to construct inverse image on abelian sheaves. The equivalence with sheaves
+on the small étale site identifies the resulting right adjoint with the direct
+image induced by base change.
+
+For an open immersion, restriction at the level of sites, given by composing
+étale morphisms with the immersion, is left adjoint to base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

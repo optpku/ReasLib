@@ -12,6 +12,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# A nonclosed convex hull of polyhedra
+
+The affine line with second coordinate one and the singleton origin are both
+polyhedral. The convex hull of their union contains every point whose second
+coordinate is strictly between zero and one, but meets the axis at height
+zero only at the origin. This hull is nonclosed and therefore fails to be
+polyhedral.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 public section
 
 open scoped Matrix

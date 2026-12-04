@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
 public import ReasLib.CategoryTheory.Pro.Presentation
 
+/-!
+# Crystalline completion and pro-objects
+
+This module re-exports the theory of `p`-adically complete divided-power thickenings, whose
+surjections onto the target ring have the distinguished divided-power ideal as their kernel.
+It also re-exports the presentation of pro-objects by cofiltered diagrams, including the
+limit-colimit formula for morphisms between such presentations.
+-/
+
 @[expose] public section
 
 noncomputable section

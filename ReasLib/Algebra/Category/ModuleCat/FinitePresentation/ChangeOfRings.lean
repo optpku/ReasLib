@@ -18,6 +18,16 @@ public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Monoidal
 public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation
 public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation.Monoidal
 
+/-!
+# The tensor unit under extension of scalars
+
+For a homomorphism `A →+* B` of commutative rings, `fpExtendScalars.εLinearEquiv`
+identifies the tensor unit over `B` with the result of extending scalars on
+the tensor unit over `A`. It uses the right unit isomorphism
+`B ⊗[A] A ≃ₗ[B] B`, with universe lifts to accommodate rings in different
+universes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

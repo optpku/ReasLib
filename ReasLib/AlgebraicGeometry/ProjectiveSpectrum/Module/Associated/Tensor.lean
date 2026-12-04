@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.Localization.TensorProduct
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Tensor products and associated sheaves on `Proj`
+
+This module brings together the total-degree grading on tensor products of integer-graded
+modules and the construction of their associated sheaves on the projective spectrum.
+It also imports tensor products of module sheaves, their stalk comparisons, and the
+compatibility of localization with tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace

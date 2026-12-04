@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionParameters
@@ -9,6 +14,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# One-step bounds for corrected LALM with an explicit gradient
+
+At a regular point, bounds on the supplied gradient and effective multiplier put
+the model step within the correction radius. Along admissible segments, the
+penalty-scaled constraint-gradient image of the nonlinear correction error is
+bounded by the step norm times a prescribed constant. The perturbed stationarity
+identity then gives control of the corrected next multiplier and preserves its
+norm bound under the stated gradient and radius hypotheses.
+-/
 
 public section
 

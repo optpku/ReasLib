@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Ambi
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.SiteExtComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactDerivedUnit
 
+/-!
+# Derived and Ext comparisons on the small étale site
+
+This module re-exports the derived comparison for geometric sections, the
+site Ext comparison obtained by passing from module sheaves to additive
+sheaves, and the setup for the unit of an exact derived functor. Together
+these imports provide the comparison constructions for higher cohomology
+on the geometric fibre of a smooth curve.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

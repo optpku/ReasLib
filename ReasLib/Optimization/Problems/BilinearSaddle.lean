@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.StructuredObjective
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Bilinear saddle-point problems
+
+A primal point `x` and dual point `w` range over closed convex sets, with
+payoff `⟪A x, w⟫ + ⟪c, x⟫ + ⟪b, w⟫`. The coupling can be viewed as a linear map
+from the primal space into the strong dual of the dual space. For bounded
+feasible sets and a finite-dimensional primal space, the same payoff is
+realized by a structured objective model.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 7.
+-/
 
 @[expose] public section
 

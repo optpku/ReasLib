@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Nat.ChooseCache
+
+/-!
+# Factorial cache for Bernstein coefficient checks
+
+A validated lookup tree stores the factorials from `0!` through `512!`. The
+binomial coefficient evaluator built from this cache agrees with `Nat.fast_choose`
+at every pair of natural arguments.
+-/
 
 @[expose] public section
 

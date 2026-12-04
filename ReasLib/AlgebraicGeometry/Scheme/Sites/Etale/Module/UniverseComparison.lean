@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.UniverseComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.LiftedStructureSheaf
 
+/-!
+# Universe comparison for modules on the small étale site
+
+This module reexports universe lifting for structure sheaves and ringed sites,
+including the small étale site. It also exports the ringed-site module comparison
+setup, including the equivalence of module categories induced by an isomorphism
+of coefficient sheaves on a fixed site.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

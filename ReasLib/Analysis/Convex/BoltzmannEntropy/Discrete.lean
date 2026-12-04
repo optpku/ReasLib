@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.BoltzmannEntropy
 public import ReasLib.Analysis.Convex.HilbertSum.Finite
 public import ReasLib.Analysis.Normed.Lp.CoordinateEquiv
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Discrete Boltzmann entropy
+
+The discrete Boltzmann entropy on real `N`-tuples is the sum of the scalar
+Boltzmann entropies in each coordinate. On the nonnegative orthant it is the
+sum of `xᵢ log xᵢ - xᵢ`, with zero contributing zero. A negative coordinate
+gives positive infinity. Pullback from the finite Hilbert direct sum gives
+membership in `Γ₀`, the class of proper lower semicontinuous convex functions.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces* (2nd ed., 2017), Chapter 9.
+-/
 
 @[expose] public section
 

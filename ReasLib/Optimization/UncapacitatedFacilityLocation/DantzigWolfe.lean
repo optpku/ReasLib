@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.UncapacitatedFacilityLocation
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Fintype.Sets
+
+/-!
+# Dantzig–Wolfe reformulation for simple plant location
+
+Each column specifies a facility and a nonempty subset of customers. Summing the weights
+of columns containing a customer recovers that customer's assignment at the facility.
+The master constraints require binary column weights and bound each facility's total
+column weight by its opening variable.
+
+For fixed openings, every feasible binary assignment has a representation using one
+column at each facility that serves customers. Conversely, feasible columns project to
+a feasible assignment.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 8.5.
+-/
 
 public section
 

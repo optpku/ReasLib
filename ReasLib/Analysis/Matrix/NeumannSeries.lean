@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -12,6 +13,22 @@ import Mathlib.Algebra.Ring.TransferInstance
 import Mathlib.Analysis.Normed.Group.Seminorm
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecificLimits.Normed
+
+/-!
+# Matrix Neumann series and inverse perturbations
+
+If a submultiplicative matrix norm `N` satisfies `N 1 = 1` and `N E < 1`,
+the inverse of `1 - E` is the sum of the geometric series in `E` and has
+norm at most `1 / (1 - N E)`. For an invertible matrix `A`, applying the series
+to `1 - A⁻¹ * B` gives an invertibility criterion, a series for `B⁻¹`, and
+an upper bound on its norm. The criterion also has a version using bounds on
+`N A⁻¹` and `N (B - A)`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 public section
 

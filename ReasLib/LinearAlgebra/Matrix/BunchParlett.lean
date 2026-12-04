@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +10,19 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import ReasLib.LinearAlgebra.Matrix.UnitLowerTriangular
+
+/-!
+# Bunch–Parlett spectral regularization
+
+A spectral setup supplies a factorization `G = L D Lᵀ` with unit lower triangular
+`L` and symmetric `D` made up of contiguous blocks of size one or two. In the
+orthogonal diagonalization of `D`, the regularization replaces each eigenvalue by
+its absolute value raised to a common positive floor if needed.
+
+The module specifies the linear system for the regularized step and two direction
+equations. One uses a scaled eigenvector for the smallest eigenvalue, and the
+other sums the eigenvectors for nonpositive eigenvalues.
+-/
 
 @[expose] public section
 

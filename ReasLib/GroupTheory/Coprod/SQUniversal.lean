@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.Coprod.Basic
@@ -7,6 +13,18 @@ import ReasLib.Algebra.Group.FreeGroup.CountableRank
 import Mathlib.Algebra.Group.ULift
 import Mathlib.GroupTheory.CoprodI
 import ReasLib.GroupTheory.Coprod.FactorCommutators
+
+/-!
+# SQ-universality of free products
+
+The free product of two nontrivial groups is SQ-universal when at least one
+factor has order different from two. In the formulation here, every countable
+group embeds in a quotient of a subgroup of the free product.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 5.
+-/
 
 public section
 

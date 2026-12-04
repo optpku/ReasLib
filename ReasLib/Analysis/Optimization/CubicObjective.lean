@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Tactic.Positivity
+
+/-!
+# Cubically regularized objectives
+
+Cubic regularization adds the penalty `(δ / 3) * ‖x - x₀‖ ^ 3` to a real-valued
+objective, where `x₀` is the reference point. For a nonnegative parameter `δ`,
+the regularized objective pointwise bounds the original objective from above.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 4.
+-/
 
 @[expose] public section
 

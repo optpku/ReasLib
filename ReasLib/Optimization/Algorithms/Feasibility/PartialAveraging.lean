@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Average
@@ -6,6 +12,19 @@ public import ReasLib.Analysis.Real.Sqrt
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Iteration bound for feasible partial averages
+
+Suppose the weighted average over the latter half of the iterate history is
+feasible and has objective gap at most `M / √(k + 1)`. For `M ≥ 0` and
+`ε > 0`, the bound `k ≥ M² / ε² - 1` puts that average in the feasible
+sublevel set at height `fOpt + ε`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

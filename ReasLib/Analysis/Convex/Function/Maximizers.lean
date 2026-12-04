@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Jensen
 public import ReasLib.Analysis.Convex.Face
 public import ReasLib.Analysis.Convex.IntrinsicInterior
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Maximizers of convex functions
+
+A real-valued convex function that attains its maximum at a point of the
+intrinsic interior is constant on its entire constraint set. In general,
+the maximizers form an extreme subset. If an open segment between feasible
+points contains a maximizer, both endpoints are maximizers.
+
+A function convex on the convex hull of a set has the same supremum in
+`WithTop ℝ` on the hull as on the generating set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 32.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Support
 public import ReasLib.RingTheory.CohenMacaulay.Module
 
+/-!
+# The Cohen-Macaulay locus of a module
+
+For a module over a Noetherian ring, `Module.cohenMacaulayLocus` is the set of
+primes at which the localized module is zero or is Cohen-Macaulay over the
+localized ring. In particular, the locus contains every prime outside the
+support of the module.
+-/
+
 @[expose] public section
 
 universe u v

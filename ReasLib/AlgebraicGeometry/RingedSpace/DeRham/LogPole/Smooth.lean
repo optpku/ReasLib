@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.LogPole
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Logarithmic poles and smooth morphisms
+
+This module re-exports the stalkwise spans of the relative differentials
+of local equations together with the theory of smooth morphisms of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

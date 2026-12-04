@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
+/-!
+# Imports for the Euler sequence on projective space
+
+This module re-exports the theory of twisting sheaves on standard projective
+space and relative differentials of morphisms of ringed spaces. It also exposes
+the short exactness API for short complexes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

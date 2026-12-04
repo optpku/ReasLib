@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Thickening
 public import Mathlib.Topology.Sheaves.Functors
 
+/-!
+# Sheaves on crystalline thickenings
+
+Given a functor from a crystalline category to schemes that sends each object
+to its thickening, a `CrystallineSheaf` assigns a sheaf of sets on the Zariski
+space of each thickening. For a morphism of thickenings, the comparison map
+goes from the inverse image of the target sheaf to the source sheaf. The
+definition allows arbitrary comparison maps, with no coherence or invertibility
+conditions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

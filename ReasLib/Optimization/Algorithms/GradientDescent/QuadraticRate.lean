@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.CenteredQuadratic
@@ -10,6 +16,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exact steepest descent on positive-definite quadratics
+
+For a centered quadratic with a positive-definite matrix, exact line
+search gives an objective contraction bounded by the square of
+`(λmax - λmin) / (λmax + λmin)`. The proof compares with the
+closed-form step and applies the Kantorovich inequality. The resulting
+energy-norm bound is geometric, and norm comparison yields Euclidean
+convergence to zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

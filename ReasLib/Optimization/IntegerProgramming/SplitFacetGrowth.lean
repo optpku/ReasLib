@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -8,6 +14,20 @@ import ReasLib.Analysis.Convex.CrossPolytopeGeometry
 import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Facet growth under a single split
+
+This module constructs polyhedra with `m` rows and a split for each member of the
+family. For `m = 2r + 2`, a selector split on an affine copy of a cross-polytope
+produces a hull with at least `2^r` facets. Consequently, no constant multiple
+of the input row count bounds the number of split-hull facets uniformly.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

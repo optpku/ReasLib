@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.Relative
 public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
+/-!
+# Affine base endomorphisms for crystalline Frobenius
+
+An endomorphism `σ : A →+* A` induces a map of the divided-power scheme
+setup when the map on `Spec A` preserves the defining ideal sheaf and lies
+over the prime-local base. The construction `specSigmaHom` uses ideal
+preservation to induce the map on the closed fibre and records its
+compatibility with the closed immersion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

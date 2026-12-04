@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Stalk
 
+/-!
+# Ramification index of a scheme morphism at a point
+
+A morphism `f : X ⟶ Y` makes the stalk at a point `x` of `X` an algebra over the
+stalk at `f x` of `Y`. The definition `Scheme.Hom.ramificationIndexAt` applies the
+ideal-theoretic ramification index to the maximal ideal of the source stalk in
+this algebra.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

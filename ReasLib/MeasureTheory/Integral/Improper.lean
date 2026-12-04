@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -5,6 +10,25 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Improper integrals on real intervals
+
+Improper integrals are limits of interval integrals taken toward a finite endpoint
+or toward infinity. The module defines one-sided and joint endpoint limits and
+proves that changing the finite starting point of an integral to infinity changes
+its value by the integral over the intervening segment.
+
+For nonnegative functions, convergence is characterized by partial integrals along
+any sequence of endpoints tending to infinity, and the limit is their supremum
+over all upper endpoints. A comparison theorem uses an integrable majorant in the
+improper sense. On the whole real line, the module relates the joint limit to
+iterated limits and symmetric truncations.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 5.5.
+-/
 
 @[expose] public section
 

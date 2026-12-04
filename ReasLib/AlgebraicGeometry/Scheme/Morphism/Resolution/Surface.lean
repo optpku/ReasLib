@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Topology.RegularLocus
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import ReasLib.RingTheory.Normal.Local
 
+/-!
+# Imports for resolution of surfaces
+
+This module re-exports resolutions and alterations of integral schemes,
+together with the material for sequences of normalized blowups, normalization
+of locally Noetherian schemes, and the regular and singular loci. It also
+re-exports adic completion and normality for local rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

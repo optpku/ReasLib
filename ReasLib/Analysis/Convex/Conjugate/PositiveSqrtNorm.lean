@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -8,6 +13,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel conjugate of the square-root norm profile
+
+For positive `α`, the Fenchel conjugate of `x ↦ √(α² + ‖x‖²)` on a
+finite-dimensional real normed space is `-α * √(1 - dualNorm y ^ 2)` on the
+closed dual unit ball and positive infinity outside it. The proof reduces
+to the unit parameter by scaling and solves the resulting scalar radial
+optimization.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

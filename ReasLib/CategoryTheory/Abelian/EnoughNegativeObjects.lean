@@ -8,6 +8,19 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Basic
 
+/-!
+# Enough negative objects
+
+An abelian category has enough negative objects when every object `M`
+admits an epimorphism from an object `N` such that every morphism from
+`M` to `N` is zero. This condition is formalized as
+`CategoryTheory.HasEnoughNegativeObjects`.
+
+## References
+
+* The Stacks Project, Chapter 57.
+-/
+
 @[expose] public section
 
 universe v u

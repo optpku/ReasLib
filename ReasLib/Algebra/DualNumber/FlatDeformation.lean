@@ -10,6 +10,16 @@ public import Mathlib.Algebra.DualNumber
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.RingHom.Flat
 
+/-!
+# Dual numbers and the special fibre
+
+For a commutative `k`-algebra `A`, `DualNumber.algebraMapOfAlgebra` extends the
+coefficient map from `k` to `A` to a `k`-algebra map of dual numbers. It sends the
+square-zero generator to the square-zero generator. `DualNumber.quotEps A` is the
+special fibre, formed by quotienting the dual numbers over `A` by the ideal generated
+by that element.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.LevelMethod.IterationBound
 public import Mathlib.Topology.MetricSpace.Bounded
+
+/-!
+# Diameter-based stopping bound for the level method
+
+On a bounded feasible set of diameter `D`, suppose lower estimates are valid
+and intervals over which the positive gap stays above a prescribed fraction
+of its initial value obey the assumed length bound. The level method then has
+a stopping index by `⌊M_f² D² / (ε² α (1 - α)² (2 - α))⌋ + 1`. At any stopping
+index, the best recorded value is within the tolerance `ε` of the optimum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 3.
+-/
 
 public section
 

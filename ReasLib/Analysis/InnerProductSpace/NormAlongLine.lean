@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -7,6 +12,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
+
+/-!
+# Norms along lines and rays
+
+In a real inner product space, the norm of `x - t • y` is minimized at
+`t = 0` on the nonnegative ray exactly when `⟪x, y⟫_ℝ ≤ 0`.
+It suffices to check `t ∈ [0, 1]`. Orthogonality is equivalent to the
+same minimality over all real scalars, or just on `[-1, 1]`.
+
+For the ray `x + t • d`, a nonnegative pairing `⟪x, d⟫_ℝ` makes the norm
+nondecreasing for `t ≥ 0`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 /-
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen

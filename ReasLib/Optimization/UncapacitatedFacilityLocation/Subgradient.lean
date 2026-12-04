@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.UncapacitatedFacilityLocation.Integer
 public import ReasLib.Optimization.UncapacitatedFacilityLocation.Lagrangian
 public import ReasLib.Optimization.Algorithms.Subgradient.Iteration
+
+/-!
+# Assignment subgradients for facility location
+
+Dualizing each customer's assignment equation gives a subgradient component
+equal to one minus that customer's total Lagrangian assignment. A multiplier
+step subtracts the step size times this residual vector.
+
+A greedy feasible assignment at the resulting Lagrangian openings gives a
+lower bound on the binary optimum. The module gives an optimality criterion
+when a feasible value reaches a Lagrangian upper bound.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 8.5.
+-/
 
 public section
 

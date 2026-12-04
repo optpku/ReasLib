@@ -15,6 +15,18 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import Mathlib.Data.List.TFAE
 public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+/-!
+# Scheme-theoretic density of open subspaces
+
+An open immersion into an algebraic space is scheme-theoretically dense if every
+pullback to an étale scheme chart is scheme-theoretically dominant, so the resulting
+open subscheme has the whole chart as its scheme-theoretic closure.
+
+The module also defines `SchemeTheoreticDensity.forallEtale`, the condition that the
+inverse-image inclusion is scheme-theoretically dominant after pullback along every
+étale morphism of algebraic spaces into the ambient space.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

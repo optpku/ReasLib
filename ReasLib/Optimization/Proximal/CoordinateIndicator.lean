@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.CoordinateProx
@@ -10,6 +15,21 @@ import ReasLib.Analysis.Convex.PolarCone.Coordinate
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Coordinate proximal operators of indicator functions
+
+The proximal operator of the extended-real indicator of a nonempty closed convex
+set returns a point of the set that minimizes Euclidean distance to the input.
+For a closed convex cone, the Fenchel conjugate of its indicator is the
+indicator of the polar cone. The Moreau decomposition then expresses the input
+as a sum of orthogonal vectors in the cone and its polar. For a linear subspace,
+this gives the decomposition into the subspace and its orthogonal complement.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 31.
+-/
 
 @[expose] public section
 

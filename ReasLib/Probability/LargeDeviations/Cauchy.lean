@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Cauchy.MGF
 public import ReasLib.Probability.LargeDeviations.CgfRate
+
+/-!
+# The cumulant conjugate of a Cauchy law
+
+For a Cauchy law with positive scale, the exponential moment is finite only
+at tilt zero. Consequently the Fenchel conjugate of the extended cumulant
+generating function is identically zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

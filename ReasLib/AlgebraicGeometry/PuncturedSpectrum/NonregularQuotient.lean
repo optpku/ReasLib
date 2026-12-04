@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard
 public import ReasLib.RingTheory.Depth
 
+/-!
+# Quotients of formal power series rings
+
+This module defines three quotients of formal power series rings over a field. The
+five-variable quotient uses the relations `a³`, `b³`, and `xa² + yab + zb²`.
+The seven-variable quotient uses the same relations with two extra variables, and the
+eight-variable quotient adds a variable `w` and the relation `w²`. The module also
+names the coordinate classes and the class of `a²b²` in the five-variable quotient.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

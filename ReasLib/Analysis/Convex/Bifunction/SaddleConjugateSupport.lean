@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction
@@ -5,6 +11,23 @@ public import ReasLib.Analysis.Convex.Bifunction.SaddleConjugate
 public import ReasLib.Analysis.Convex.Bifunction.SaddleInverse
 public import ReasLib.Analysis.Convex.Bifunction.SaddleRepresentation
 public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
+
+/-!
+# Support of saddle conjugate domains
+
+Under the kernel and adjoint recovery identities, the second coordinate domain
+of the lower saddle conjugate is the union of the effective domains of the
+representative's decision sections. Its support function is therefore the
+pointwise supremum of the section-domain support functions.
+
+The boundary generation hypothesis restricts this supremum to parameters in
+the relative interior of the first coordinate domain. With a sectionwise
+increment formula, this expresses the support in terms of second-coordinate
+increments of the saddle kernel. Inverting the kernel swaps the coordinates
+and changes the sign. When the upper and lower conjugates share a first
+domain, this gives the first-coordinate formula as an infimum of increments
+with the support evaluated in the reflected direction.
+-/
 
 @[expose] public section
 

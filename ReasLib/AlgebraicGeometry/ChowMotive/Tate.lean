@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
 public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 public import ReasLib.CategoryTheory.Idempotents.Karoubi.Monoidal
 
+/-!
+# Imports for Tate motives
+
+This module brings together tensor-invertible objects, monoidal Karoubi
+envelopes, and the imports for graph correspondences. It also re-exports the
+degree identities used for evaluation and coevaluation in Chow-motive duality.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Idempotents

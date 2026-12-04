@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Uniform
@@ -7,6 +13,19 @@ public import ReasLib.Probability.Process.Stationary
 
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Equal marginals without stationarity
+
+A process built from a uniformly distributed Boolean uses its negation at time
+zero and the original Boolean at every positive time. All one-time marginals
+are uniform. The pair at times one and two always agrees, while the pair at
+times zero and one always differs, so shifting time changes the joint law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 20.
+-/
 
 public section
 

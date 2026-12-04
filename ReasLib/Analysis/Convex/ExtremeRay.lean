@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Edge
@@ -10,6 +15,26 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 import Mathlib.Analysis.Convex.Extreme
 import Mathlib.LinearAlgebra.AffineSpace.Midpoint
+
+/-!
+# Extreme rays of cones and polyhedra
+
+A vector generates an extreme ray when its ray is a one-dimensional
+face. For a nonzero vector in a cone, this is equivalent to excluding a
+proper conic decomposition into two distinct rays. The criterion also
+applies to cones with lineality, and changing the nonzero generator
+along the same ray preserves extremality.
+
+For a polyhedron the definition uses its recession cone. A finite
+representative family lists each extreme ray once up to positive
+scaling. The module also gives conditions under which a one-dimensional
+convex set is a ray translated to an extreme point.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Chapter 3 and Section 5.6.
+-/
 
 public section
 

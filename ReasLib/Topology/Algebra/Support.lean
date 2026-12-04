@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Support
+
+/-!
+# Scalar multiplication on topological support
+
+Pointwise multiplication by a real scalar function that is one on the topological
+support of a function into a real normed space leaves that function unchanged.
+Outside its topological support, the function already vanishes.
+-/
 
 public section
 

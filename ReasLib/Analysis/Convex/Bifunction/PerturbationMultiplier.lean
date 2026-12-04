@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
+
+/-!
+# Supporting multipliers for perturbation values
+
+The marginal value of a bifunction is the infimum over decisions for
+each fixed perturbation. A supporting multiplier is a linear functional
+whose addition to the marginal makes zero a global minimizer with
+finite value. With this sign convention, the negative of the multiplier
+satisfies the subgradient inequality at zero.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 29.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ChvatalClosure
 public import ReasLib.Optimization.IntegerProgramming.IntegerHull
+
+/-!
+# The integer hull under Chvátal closure
+
+The convex hull of a set's integer points is a fixed point of the pure-integer
+Chvátal closure. An integer-coefficient linear form takes integer values on
+those points, so rounding a valid upper bound down preserves validity there
+and hence on their convex hull. Every closure iterate of a rational polyhedron
+therefore contains its integer hull.
+-/
 
 open scoped Matrix
 

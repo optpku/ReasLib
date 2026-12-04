@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
@@ -5,6 +11,21 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Sudoku feasible sets
+
+A binary encoding of a nine-by-nine Sudoku grid selects one digit per cell
+and requires each digit to appear once in each row, column, and three-by-three
+block. The module also defines grid-valued constraints using injectivity
+within rows, columns, and blocks. Both formulations require agreement with
+the supplied clues.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.6.
+-/
 
 open scoped BigOperators
 

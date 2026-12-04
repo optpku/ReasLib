@@ -10,6 +10,13 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.IsIntegral
 public import Mathlib.RingTheory.Algebraic.Integral
 
+/-!
+# Algebraicity of the complex imaginary unit
+
+The complex imaginary unit `Complex.I` is algebraic over `ℚ`. The proof
+uses its integrality over `ℚ`, which implies algebraicity.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

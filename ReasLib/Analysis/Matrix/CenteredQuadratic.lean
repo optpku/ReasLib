@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Matrix.PosDef
 import Mathlib.Tactic.Linarith
+
+/-!
+# Centered positive-definite quadratic objectives
+
+For a positive-definite matrix `G`, the centered quadratic
+`x ↦ (1 / 2) * xᵀ G x` is strictly positive away from its minimizer
+at zero. It equals half the squared ellipsoid norm induced by `G`.
+It can also be written as half the quadratic form of `G⁻¹` evaluated
+at the gradient `G x`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

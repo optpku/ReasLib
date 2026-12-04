@@ -8,6 +8,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Polyhedral coordinate norms
+
+The sum of absolute coordinate values is the maximum of all signed sums
+of the coordinates. The supremum of the absolute coordinate values is
+the supremum of the signed individual coordinates, with value zero in
+dimension zero. These finite representations prove polyhedral convexity
+of the coordinate ℓ¹ and ℓ∞ norms.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 public section
 
 open scoped BigOperators

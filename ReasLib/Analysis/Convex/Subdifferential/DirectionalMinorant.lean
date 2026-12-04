@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.DirectionalDerivative.EReal
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
 public import ReasLib.LinearAlgebra.Matrix.Dual
+
+/-!
+# Supporting slopes as directional minorants
+
+A supporting functional at a finite point bounds every positive-step directional
+difference quotient from below. For a convex function on a Euclidean coordinate
+space, the supporting functionals are precisely the linear minorants of the upper
+directional derivative. The dot-product identification gives the same criterion
+for vectors. At zero, a negative supporting slope is equivalent to a linear
+penalty that makes zero a global minimizer.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 @[expose] public section
 

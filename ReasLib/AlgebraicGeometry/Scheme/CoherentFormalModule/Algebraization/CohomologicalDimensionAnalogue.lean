@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Restriction
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
+/-!
+# Cohomological dimension and formal algebraization
+
+This module gathers imports for cohomological dimension in formal algebraization.
+Its public imports bring the restriction and completion of coherent formal modules
+together with completion inequalities, dualizing complexes, and the cohomological
+dimension of local cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

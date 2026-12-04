@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen, Yifan Bai
+-/
+
 module
 
 public import Mathlib.Data.EReal.Operations
@@ -7,6 +13,36 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import ReasLib.Data.Real.Positive
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Arithmetic of extended real numbers
+
+The arithmetic conventions describe addition, subtraction, and
+multiplication at the two infinities. The file proves distributivity
+under hypotheses excluding sums of opposite infinities, and cancellation
+identities involving finite real terms. It also defines an addition that
+assigns `⊤` to either sum of opposite infinities.
+
+Functions into `]-∞, +∞]` form an additive commutative monoid under
+pointwise addition. The module provides finite and separable sum
+evaluation formulas, positive-real scaling, and a strict upper bound
+for a convex combination from a strict bound on one of its terms.
+The other term must satisfy the same upper bound weakly.
+
+The module also defines `EReal.concaveAdd` by negating both arguments,
+adding them, and negating the result. Negative infinity is absorbing
+for this operation when the other argument is below positive infinity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4,
+  for extended-real arithmetic.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapters 1, 8, and 9,
+  for arithmetic on values and functions.
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12,
+  for the finite-term cancellation identities in the duality application.
+-/
 
 @[expose] public section
 

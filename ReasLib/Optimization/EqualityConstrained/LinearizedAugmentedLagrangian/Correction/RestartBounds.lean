@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -10,6 +11,20 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionRestart
 public import ReasLib.MeasureTheory.Integral.Countable
 public import Mathlib.Probability.Independence.Integration
+
+/-!
+# Geometric bounds for corrected safeguarded restarts
+
+An attempt fails when its path violates a localization test through
+the horizon. The failure event is pulled back from a measurable set
+of attempt records, so independence of those records gives independence
+of the failure events.
+
+If each failure probability is at most `confidence` with
+`0 < confidence < 1`, the probability of needing more than `t` attempts
+is at most `confidence ^ t`. The restart terminates almost surely and
+the expected number of attempts is at most `1 / (1 - confidence)`.
+-/
 
 public section
 

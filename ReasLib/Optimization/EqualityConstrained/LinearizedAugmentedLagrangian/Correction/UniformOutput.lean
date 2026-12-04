@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -19,6 +20,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Uniform output for stochastic correction runs
+
+An independent uniform successor index selects a corrected primal point and its
+multiplier. The squared KKT residual under the product law averages the fixed-index
+residual mean squares, each controlled by neighboring base-step and estimator-error
+moments. Almost-sure prefix admissibility supplies regularity at the selectable
+points and yields the inverse-iteration residual rate for a scheduled SPIDER run.
+Measurability and this rate give a stochastic ε-KKT pair at the stated iteration threshold.
+-/
 
 public section
 

@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Groupoid.Covering.Lifting
 public import Mathlib.CategoryTheory.Category.Cat
 import ReasLib.Algebra.Group.Action.Stabilizer
 import ReasLib.CategoryTheory.Functor.VertexGroup
+
+/-!
+# Morphisms of groupoid coverings
+
+A morphism over the base restricts to maps on fibers that commute with
+translation along base arrows. When the source covering has connected total
+groupoid, restriction to a single fiber gives a bijection between covering
+morphisms and maps equivariant for the base vertex group.
+
+For a connected source over the base and a covering as target, a morphism
+sending one chosen fiber point to another exists uniquely exactly when the
+source vertex-group image is contained in the target image. For connected
+coverings, equality of these subgroups characterizes isomorphisms. A connected
+universal covering has trivial vertex-group image, so it admits a unique
+point-preserving map to any covering with a chosen point over the same base
+object.
+-/
 
 /- Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE. -/

@@ -13,6 +13,15 @@ public import Mathlib.Topology.Sheaves.Abelian
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
+/-!
+# Imports for sheaf cohomology on finite spaces
+
+This module re-exports the basic theory of sheaf cohomology on sites and the existence of
+`Ext` in Grothendieck abelian categories. It also re-exports the abelian category structure
+on sheaves of abelian groups on a topological space, sheafification on the site of opens,
+and facts about finite cardinals.
+-/
+
 @[expose] public section
 
 universe u

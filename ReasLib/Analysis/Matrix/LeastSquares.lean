@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosDef
@@ -6,6 +12,22 @@ import ReasLib.Analysis.InnerProductSpace.LeastSquares
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Matrix least squares
+
+A positive definite weight defines a weighted residual norm and the
+associated minimization problem. The ordinary reconstruction is the
+action of the inverse-Gram operator `(Kᵀ K)⁻¹ Kᵀ`. For complex matrices,
+least-squares solutions are precisely the vectors whose image is the
+orthogonal projection of the data onto the matrix range. The
+pseudoinverse picks the unique solution of smallest Euclidean norm.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4 (real residual objectives and reconstruction).
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 1 (minimal least squares).
+-/
 
 public section
 

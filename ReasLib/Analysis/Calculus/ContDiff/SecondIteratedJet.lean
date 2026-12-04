@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
@@ -6,6 +11,17 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+/-!
+# Second derivatives of linear-map-valued curves
+
+For a twice continuously differentiable family of continuous linear functionals
+parametrized by a real variable, vanishing of the second derivative at zero
+after evaluation on each vector implies that the bundled second Fréchet
+derivative vanishes. One formulation uses the first Fréchet derivative of
+the family evaluated in the unit scale direction. The other uses ordinary
+derivatives of the scalar curves.
+-/
 
 public section
 

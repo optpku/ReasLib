@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.Lipschitz
+
+/-!
+# Local difference estimates
+
+`LocalDifferenceEstimateAt` bounds the change from a fixed base point by a
+constant times the distance to that point. `NeighborhoodLipschitzEstimateAt`
+requires the bound for every pair of points in an open ball. The pairwise
+bound implies the estimate at the base point and is equivalent to local
+Lipschitz continuity there.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 7.
+-/
 
 @[expose] public section
 

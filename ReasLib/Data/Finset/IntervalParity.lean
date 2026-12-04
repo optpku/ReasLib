@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Sign.Basic
 public import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Ring
+
+/-!
+# Parity counts on finite intervals
+
+On a nonempty closed natural interval, the sum of `(-1)^j` equals the
+number of even positions minus the number of odd positions. This is zero
+for even length and the sign of the starting parity for odd length.
+The file defines the even and odd positions of `Fin k` and transports
+the interval count to show that their difference on a closed interval
+belongs to `{-1, 0, 1}`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.12.
+-/
 
 open scoped BigOperators
 

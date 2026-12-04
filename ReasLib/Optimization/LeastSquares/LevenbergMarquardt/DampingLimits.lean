@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.EuclideanAction
@@ -6,6 +12,22 @@ public import ReasLib.Optimization.Algorithms.TrustRegion.LeastSquares
 public import ReasLib.Optimization.LeastSquares.NormalEquation
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Algebra.Order.Field
+
+/-!
+# Limits of Levenberg–Marquardt steps as damping varies
+
+For a fixed full-column-rank Jacobian and residual, the damped step tends to
+the undamped Gauss–Newton step as positive damping tends to zero. As damping
+tends to infinity, multiplying the step by the damping parameter gives a
+vector tending to the negative normal-equation gradient. For a nonzero
+gradient the normalized steps therefore approach the unit steepest-descent
+direction. For a zero gradient the positive-damping steps are zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceDerivative
 public import ReasLib.Analysis.Convex.ERealHalfspace
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Subdifferentials of saddle kernels
+
+The subdifferential of an extended-real saddle kernel at a point is the product
+of the supergradient set in the first variable and the subgradient set in the
+second variable. The second-slice supporting inequality agrees with the usual
+subgradient inequality under the dot-product identification of vectors and
+linear functionals.
+
+Both supporting sets are intersections of closed convex affine halfspaces.
+Their product is therefore closed and convex at every point, including when
+one of the supporting sets is empty.
+-/
 
 @[expose] public section
 

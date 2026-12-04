@@ -1,7 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.DualActiveSet.State
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# One-step transitions for the dual active-set method
+
+The method starts at the unconstrained quadratic minimizer with empty
+working set and zero multipliers. It stops when all residuals are
+nonpositive or selects a constraint with maximal positive residual,
+allowing ties.
+
+With an entering constraint selected, the primal direction and dual
+blocking ratios determine the transition. A zero primal direction leads
+to infeasibility or a working-set deletion. A short step drops a blocking
+constraint and retains the entering index. A full step reaches the
+entering constraint, adds it to the working set and clears the index.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Process.Adjoint
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 import ReasLib.Analysis.Convex.PolarCone.Topology
+
+/-!
+# Closure and recession of convex processes
+
+The closure of a convex process is taken on its graph. Taking the inverse
+commutes with closure because swapping graph coordinates is a
+homeomorphism. Every nonempty fiber of a closed convex process is closed
+and has recession cone equal to the fiber at zero.
+
+Taking a coordinate adjoint and then the opposite coordinate adjoint recovers
+the graph closure by the bipolar theorem. For a closed process this recovers
+the process itself.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 39.
+-/
 
 @[expose] public section
 

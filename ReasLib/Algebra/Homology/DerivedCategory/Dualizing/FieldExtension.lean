@@ -9,6 +9,13 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek.RelativeDualizing
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Uniqueness
 
+/-!
+# Imports for dualizing complexes over field extensions
+
+This module makes the relative dualizing and upper shriek constructions available
+alongside the uniqueness API for dualizing complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

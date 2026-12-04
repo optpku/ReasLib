@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian
 
+/-!
+# Objects and morphisms of the locally Noetherian subcategory
+
+A scheme over `S` with locally Noetherian domain gives an object of the full
+subcategory of locally Noetherian schemes over `S`. A morphism over `S`
+between two such schemes gives a morphism in the full subcategory. The
+subcategory's defining property supplies the locally Noetherian instance
+for the underlying scheme of each object.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace TypeCat

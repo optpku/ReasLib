@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Matrix.Basic
+
+/-!
+# Toeplitz matrices and Toeplitz blocks
+
+A finite Toeplitz matrix has entries given by a function of the integer
+row index minus the column index. For a block Toeplitz matrix with
+Toeplitz blocks, a kernel takes two such differences, for the index
+within each block and for the block index itself.
+
+Two integer bidiagonal matrices of size two show that Toeplitz
+matrices need not be closed under multiplication. Their product has
+different entries on the main diagonal.
+-/
 
 public section
 

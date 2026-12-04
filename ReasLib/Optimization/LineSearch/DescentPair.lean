@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Sign
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Curvature
 public import ReasLib.Optimization.LineSearch.DescentDirection
+
+/-!
+# Descent pairs and negative curvature
+
+A descent pair combines two directions with nonpositive gradient pairings.
+At a point of negative curvature, the second direction has a strictly
+negative Hessian quadratic form. With a positive semidefinite Hessian,
+the first direction gives strict descent and the second has zero
+quadratic form. Where the gradient is differentiable, the absence of
+descent pairs is equivalent to a zero gradient and a positive semidefinite
+Hessian.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

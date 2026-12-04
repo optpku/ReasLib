@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.Subproblem
+
+/-!
+# Weighted trust-region subproblems
+
+A symmetric quadratic model with gradient `g` and Hessian approximation `B`
+is minimized over the ellipsoid `‖D s‖ ≤ Δ`, where `D` has a stored inverse.
+Under `y = D s` the feasible set becomes the Euclidean ball of radius `Δ`,
+the gradient becomes `D⁻ᵀ g`, and the Hessian approximation becomes
+`D⁻ᵀ B D⁻¹`. The change of variables preserves model values and transports
+minimizers in both directions.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

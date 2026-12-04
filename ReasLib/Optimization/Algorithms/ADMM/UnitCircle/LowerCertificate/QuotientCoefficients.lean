@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -6,6 +7,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurent
+
+/-!
+# Laurent coefficients of the lower certificate quotients
+
+These exact rational Laurent lists store the entry quotients obtained by
+factoring the squared delay out of the unit-circle supply symbol. Both
+endpoints share the first diagonal quotient. Each endpoint has its own
+second diagonal and cross-entry quotients. The lists are assembled from
+chunks in exponent order.
+-/
 
 @[expose] public section
 

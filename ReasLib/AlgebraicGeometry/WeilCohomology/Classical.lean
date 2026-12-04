@@ -11,6 +11,15 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SmoothProjective
 
+/-!
+# The setting for classical Weil cohomology
+
+This module collects the smooth projective setting for Chow theory and the
+linear algebra of finite-dimensional vector spaces and tensor products. The
+classical setting uses an algebraically closed base field, a characteristic-zero
+coefficient field, and graded Chow and cohomology rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

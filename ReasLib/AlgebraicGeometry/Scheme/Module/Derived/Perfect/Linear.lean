@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 
+/-!
+# Linearity for perfect complexes on schemes
+
+This module gathers categorical and derived linearity, perfectness on ringed
+spaces, and the action of global functions on module sheaves. It also
+re-exports the algebra on a scheme's global functions induced by a structure
+morphism to an affine base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

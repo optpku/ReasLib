@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FlatLift.Conormal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.NaiveCotangent.ExtZero
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.Hom
+
+/-!
+# Tools for studying automorphisms of flat lifts
+
+This module collects the conormal and degree-zero derived Ext interfaces used
+to study flat lifts of algebraic spaces. It also re-exports the structure
+sheaf description of morphisms between thickenings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf

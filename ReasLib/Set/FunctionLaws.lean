@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Set.Function
+
+/-!
+# Images and preimages of sets
+
+Preimages preserve unions, intersections, and complements. Direct images preserve
+unions, and the image of an intersection is contained in the intersection of the
+images. For a subset of a product, membership in the first-coordinate projection
+means that some second coordinate gives a pair in the subset.
+-/
 
 @[expose] public section
 

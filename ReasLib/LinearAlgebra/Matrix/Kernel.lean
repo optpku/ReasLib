@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Rank
@@ -12,6 +18,26 @@ import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import ReasLib.Analysis.Normed.CoordinateDual
+
+/-!
+# Kernels of matrices with independent rows
+
+In real dimension `n`, the common kernel of `n - 1` independent rows is
+spanned by any nonzero vector it contains. Every row annihilating that
+vector lies in the span of the selected rows. The selected rows can attain
+arbitrary prescribed values, and those values determine the evaluation
+of every row in their span.
+
+A full-row-rank real matrix with one more column than rows has an invertible
+square block obtained by deleting one column. For an integer matrix and such
+a block, the determinant and Cramer's rule give an explicit nonzero integer
+kernel vector.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Sections 3.12 and 3.18.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Stalk
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Rational
 public import Mathlib.Algebra.Module.Torsion.Basic
 
+/-!
+# Stalk context for ℓ-adic torsion
+
+This module brings together stalks and rationalization of integral ℓ-adic
+sheaves with the theory of torsion modules. The local stalk context assumes
+a Noetherian scheme, a prime ℓ, and the abelian sheafification hypotheses for
+the small étale site and its slices.
+-/
+
 @[expose] public section
 
 open CategoryTheory

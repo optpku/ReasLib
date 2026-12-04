@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.BorelCantelli
+
+/-!
+# Conditional Borel–Cantelli
+
+For events measurable at their respective times, the sum of their conditional
+probabilities given the preceding filtration levels diverges almost surely exactly
+where infinitely many events occur. On a finite measure space this is also stated
+as a null symmetric difference between the divergence event and the event limsup.
+The event at time zero can be arbitrary.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CompletionAlong
 
+/-!
+# Completion along a closed subset
+
+This module reexports the completion-along module, which brings together the
+topology on points of algebraic spaces, representability, the Yoneda embedding,
+and pullbacks. The completion construction is described by the subfunctor of
+the functor of points consisting of maps from schemes whose point images lie in
+the chosen closed subset.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace TypeCat

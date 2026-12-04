@@ -19,6 +19,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
+/-!
+# Imports for projective bundle compactification
+
+This module brings together projective bundle sections, vector bundles of
+quasi-coherent modules, and relative spectra. It also gathers the universal
+maps from symmetric algebras and the theory of relative dimension, flatness,
+affineness, and separatedness of morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

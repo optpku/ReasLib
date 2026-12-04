@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Real.Support
@@ -6,6 +11,16 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
 import Mathlib.Order.Filter.AtTopBot.Archimedean
+
+/-!
+# Symmetric truncations of Lebesgue measure
+
+The restrictions of Lebesgue measure to `[-n, n]` converge vaguely to
+Lebesgue measure on the real line. Each compactly supported continuous
+test function has its full Lebesgue integral once the interval contains
+its support. The truncations have no weak limit among finite measures
+because their total masses are `2n` and diverge.
+-/
 
 @[expose] public section
 

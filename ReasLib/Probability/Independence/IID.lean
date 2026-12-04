@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
@@ -5,6 +11,19 @@ public import Mathlib.Probability.IdentDistrib
 
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.Probability.IdentDistribIndep
+
+/-!
+# Independent and identically distributed families
+
+`IsIID` combines independence of a family with pairwise equality in distribution.
+An i.i.d. family admits coordinatewise almost everywhere equal measurable
+representatives that are still i.i.d. For a finite real-valued i.i.d. family,
+pairing any coordinate with the sum of the family gives the same joint law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 2, 5, and 8.
+-/
 
 @[expose] public section
 

@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ProjectionFormula.KFlatModel
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Dualizable
 
+/-!
+# Adjunction and tensor tools for derived pushforward
+
+This module reexports the derived pullback–pushforward adjunction on
+complexes with quasicoherent cohomology, the projection formula and its
+K-flat model, and tensoring with a fixed right factor. It also collects the
+degree-zero structure sheaf and tensor unit, and the characterization of
+perfect complexes by right dualizability for the derived tensor product.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

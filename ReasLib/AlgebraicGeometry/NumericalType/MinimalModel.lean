@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.NumericalType.Minimality
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.MinimalModel
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular
 
+/-!
+# Numerical types and minimal models
+
+This module brings together numerical minimality, the numerical invariants
+used for special fibers, and the scheme-theoretic setting of regular and
+minimal models of curves over discrete valuation rings. On the numerical
+side, minimality means absence of a `(-1)`-index.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

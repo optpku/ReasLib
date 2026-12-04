@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Galois.Equivalence
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.FintypeCat
 
+/-!
+# Geometric points and finite étale covers
+
+This module re-exports postcomposition of geometric points and the theory
+of fibres of finite étale covers, including their preservation of finite
+limits and colimits and reflection of isomorphisms. It also exports the
+Galois category equivalence between a category equipped with a fibre functor
+and finite continuous actions of the functor's automorphism group.
+-/
+
 @[expose] public section
 
 open CategoryTheory

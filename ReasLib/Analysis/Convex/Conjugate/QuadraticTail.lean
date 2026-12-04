@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/BFGSMinimumQOrder_Liu_2026/README.md (formalization contributor).
@@ -15,6 +16,20 @@ public import ReasLib.Analysis.Matrix.InverseBounds
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Order.Filter.Extr
+
+/-!
+# Fenchel conjugates of perturbations of a quadratic
+
+A smooth Euclidean potential whose Hessian stays within operator-norm
+distance `θ < 1` of the identity has a globally invertible gradient. The
+conjugate gradient is the inverse map, and the conjugate Hessian at each
+dual point is the inverse primal Hessian at the corresponding primal point.
+The reciprocal Hessian bounds give strong convexity of modulus
+`1 / (1 + θ)`. If the primal potential agrees with the standard quadratic
+outside a compact set, the conjugate agrees with it off the support of the
+primal perturbation. The module also records the minimizer and Hessian
+normalizations at the origin.
+-/
 
 public section
 

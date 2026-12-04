@@ -17,6 +17,22 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Topology.Sequences
 import Mathlib.Tactic.Linarith
 
+/-!
+# Convergence of sequences of convex functions
+
+For real-valued convex functions on a relatively open convex domain in a
+finite-dimensional space, pointwise convergence on a dense subset gives a
+convex limit on the whole domain and uniform convergence on each closed bounded
+subset. Pointwise boundedness on a dense subset gives a subsequence with the
+same convergence properties. A pointwise extended-real limsup bound by a
+real-valued convex function also gives an eventual uniform upper bound by that
+function plus any positive tolerance on each closed bounded subset.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
+
 public section
 
 open Set Filter

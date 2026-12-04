@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.SpreadingOut
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
+/-!
+# Spreading out and finite type for scheme morphisms
+
+This module reexports spreading-out results relating morphisms on open neighborhoods
+to maps on stalks. It also reexports the pointwise affine-neighborhood condition for
+finite type and the finite-type property for scheme morphisms, which combines local
+finite type with quasi-compactness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

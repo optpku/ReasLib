@@ -18,6 +18,15 @@ public import ReasLib.FieldTheory.PurelyInseparable.HigherTrace
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.RingTheory.RingHom.PurelyInseparable
 
+/-!
+# Higher traces and differentials in positive characteristic
+
+This module re-exports higher trace constructions for purely inseparable extensions,
+relative differentials, and exterior powers of module sheaves. It also brings together
+function-field degrees of morphisms of integral schemes, coherent modules under finite
+morphisms, and the height-one criterion for extending generic-fiber maps to reflexive hulls.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Polynomial

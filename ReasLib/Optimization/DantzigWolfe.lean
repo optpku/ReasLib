@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Dantzig–Wolfe decomposition for generalized assignment
+
+The columns of each block are the binary patterns satisfying its knapsack capacity.
+Master weights sum to one in each block, so their convex combinations project to
+assignment variables in `[0, 1]` that satisfy the block capacities and the master
+linking inequalities. For identical blocks, summing the weights of each pattern
+across blocks preserves the linear objective and coupling constraints, and the
+total weight is the number of blocks.
+-/
 
 open scoped BigOperators
 

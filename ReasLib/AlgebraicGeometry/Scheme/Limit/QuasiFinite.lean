@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
+/-!
+# Inverse-limit tools for quasi-finite morphisms
+
+This module re-exports base change of a morphism to the stages and limit of a
+directed inverse system with affine transition maps. It also collects the
+theory of quasi-finite scheme morphisms, including the pointwise criterion
+combining finite type and quasi-finiteness on stalks.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

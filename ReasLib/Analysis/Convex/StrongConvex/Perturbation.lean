@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import ReasLib.Analysis.Convex.StrongConvex.Seminorm
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Convex.StrongConvex
+
+/-!
+# Quadratic growth after a linear perturbation
+
+Adding a linear functional to a strongly convex objective preserves its
+modulus. At a minimizer `v` of the perturbed objective on the feasible set,
+the original difference `f x - f v` plus the perturbation on `x - v`
+is bounded below by `(μ / 2) * ‖x - v‖²`. The module gives the bound for
+a real linear functional and for an inner product with a fixed vector.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 6.
+-/
 
 public section
 

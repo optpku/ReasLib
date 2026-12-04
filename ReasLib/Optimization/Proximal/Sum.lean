@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.PiL2
@@ -7,6 +13,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ext
+
+/-!
+# Proximal mappings of functions of a coordinate sum
+
+For a proper extended-real-valued function `g` on a real inner product space,
+this module computes the proximal mapping of `y ↦ g (∑ i, y i)` on a finite
+ℓ² product. With `n` coordinates, it takes each proximal minimizer `z` of
+`n g` at `∑ i, x i` and adds the same correction `(z - ∑ i, x i) / n`
+to every coordinate of `x`. This is the point nearest to `x` among vectors
+with sum `z`. The empty product has a unique point and is covered by the
+set-valued formula.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

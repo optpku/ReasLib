@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Computability.RE
 public import Mathlib.GroupTheory.FreeGroup.Basic
+
+/-!
+# The generating problem for a product of two free groups
+
+An input is a finite list of pairs of signed words in `n` generators.
+Evaluating each pair coordinatewise gives elements of the direct
+product of two rank-`n` free groups. The generating problem asks
+whether their subgroup closure is the whole product.
+`FreeGroupProduct.HasSolvableGeneratingProblem` expresses the
+existence of a computable test for this property.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,36 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Liang Xiao, Haochen Ju, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.Roots
 public import ReasLib.RingTheory.Polynomial.LocalRing
 public import ReasLib.RingTheory.Polynomial.Quotient
 public import Mathlib.FieldTheory.AlgebraicClosure
+
+/-!
+# Lifting isomorphisms of polynomial quotients by substitution
+
+A residue field isomorphism between quotients by irreducible polynomials `P₁`
+and `P₂` can be represented by an automorphism on coefficients followed by
+substitution by a reduced polynomial `Q`. For exponents greater than one, the
+induced map on the power quotients is an isomorphism precisely when the cofactor
+of `P₂` in the substituted image of `P₁` is coprime to `P₂`. Comparing root
+multiplicities along the bijection induced by `Q` in the algebraic closure
+identifies this condition with `Q.derivative ≠ 0`.
+
+The same derivative test, applied to the reduction of the image of `X` modulo
+`P₂`, gives isomorphisms at every positive exponent from an isomorphism at one
+positive exponent that stabilizes the base field.
+
+## References
+
+* Mohamad Maassarani, [*On Some Local Rings*](https://arxiv.org/abs/2512.19197),
+  Section 2.
+-/
 
 public section
 

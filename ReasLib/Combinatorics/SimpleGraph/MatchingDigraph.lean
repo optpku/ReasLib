@@ -1,8 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.Digraph.Basic
 public import ReasLib.Combinatorics.Quiver.Path
 public import ReasLib.Combinatorics.SimpleGraph.Matching
+
+/-!
+# Auxiliary digraphs for bipartite matchings
+
+The auxiliary digraph orients unmatched edges from the first side of the
+bipartition to the second, and matched edges in the reverse direction. In
+a bipartite graph, a path from an unmatched vertex on the first side to
+an unmatched vertex on the second is augmenting exactly when it follows
+these orientations.
+
+For a minimum-weight matching of fixed cardinality, an auxiliary circuit
+has nonnegative length whenever exchanging along it produces a matching
+of the same size whose weight changes by the circuit length.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.4.
+-/
 
 public section
 

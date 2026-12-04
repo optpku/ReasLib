@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteTensorAction
 public import ReasLib.RepresentationTheory.CompletedGroupRing.Basic
 
+/-!
+# Completed group ring action on finite quotients
+
+For a compact representation over a finite commutative ring, the quotient by an
+open invariant submodule carries an action through a finite quotient of the
+group. The map `CompactRepresentation.finiteCompletedAction` projects the
+completed group ring to the group algebra indexed by the kernel of that finite
+action and then acts on the quotient module.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat

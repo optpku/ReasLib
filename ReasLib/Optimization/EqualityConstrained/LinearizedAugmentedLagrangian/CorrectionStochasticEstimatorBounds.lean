@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -14,6 +15,20 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# SPIDER estimator bounds for corrected LALM
+
+On a pathwise admissible prefix, the corrected displacement has a square
+integrable norm bounded by the displacement factor times the base-step norm
+in mean square. Independence of the fresh batches bounds the raw SPIDER
+error by the refresh variance and the mean-square displacements since the
+last refresh. Clipping preserves the resulting upper bound.
+
+Summing over refresh blocks bounds the accumulated clipped gradient error
+by a term proportional to the horizon and a term proportional to the
+accumulated base-step mean squares.
+-/
 
 public section
 

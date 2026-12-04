@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.EvenFunction
+
+/-!
+# Even functions
+
+`Function.even_iff_forall_eq_neg` characterizes evenness by the pointwise
+identity `f x = f (-x)`. The domain only needs a negation operation, and
+the codomain is arbitrary.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver
 public import ReasLib.Optimization.LinearProgramming.Homogenization
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Tactic.Linarith
+
+/-!
+# Semidefinite Lovász–Schrijver relaxations of linear systems
+
+For a feasible region given by a real matrix inequality, the semidefinite
+Lovász–Schrijver relaxation has an equivalent presentation by normalized
+matrix witnesses. The successor columns and their complements satisfy the
+original inequalities with the right-hand side scaled by their heights.
+Positive semidefiniteness forces the relevant column to vanish when its
+height is zero.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 open scoped Matrix LovaszSchrijverNotation
 

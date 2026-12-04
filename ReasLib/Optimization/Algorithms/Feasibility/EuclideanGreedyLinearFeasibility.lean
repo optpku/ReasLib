@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Finset.Max
 public import ReasLib.Optimization.Algorithms.Feasibility.GreedyProjectionConvergence
+
+/-!
+# Greedy projection for nonnegative linear feasibility
+
+The constraint family consists of the row hyperplanes and the nonnegative
+orthant. Each step projects in the Euclidean norm onto a farthest member
+of this family. For a selected nonzero row, the projection subtracts
+the row normal scaled by the signed residual divided by the squared
+Euclidean norm of that normal.
+
+If the system has a nonnegative solution, the iterates converge to one
+from every initial point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

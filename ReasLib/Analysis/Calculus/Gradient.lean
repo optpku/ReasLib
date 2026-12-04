@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
+
+/-!
+# Product rule and vanishing gradients
+
+For real-valued functions on a complete real inner-product space, the gradient of
+a product is the sum of the two gradients weighted by the other factor's value.
+On finite-dimensional Euclidean spaces the module packages this identity with
+pointwise and global differentiability of the product. For a function differentiable
+at a point, it also identifies `HasGradientAt f 0 x` with `gradient f x = 0`.
+-/
 
 @[expose] public section
 

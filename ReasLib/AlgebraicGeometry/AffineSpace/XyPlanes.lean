@@ -11,6 +11,15 @@ public import Mathlib.Data.Complex.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import ReasLib.RingTheory.Ideal.PrimeContainment
 
+/-!
+# The union of two coordinate planes
+
+This module defines the coordinate ring `ℂ[x, y, z] / (xy)` of the union
+of the planes `x = 0` and `y = 0` in complex affine three-space. It names
+the three coordinate classes and the ideals of the points `(0, 1, 5)` and
+`(1, 0, 7)`, one on each plane.
+-/
+
 @[expose] public section
 
 noncomputable section

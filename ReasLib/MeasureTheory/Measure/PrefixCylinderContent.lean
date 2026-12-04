@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.MeasurableSpace.PrefixCylinders
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+/-!
+# Bernoulli content on prefix cylinders
+
+A probability mass function on an alphabet with measurable singletons
+defines an additive content on prefix cylinders of infinite sequences.
+This is the product content with the same coordinate measure at every
+index. The cylinder fixed by a finite word has content equal to the
+product of the probability masses of its letters.
+-/
 
 @[expose] public section
 

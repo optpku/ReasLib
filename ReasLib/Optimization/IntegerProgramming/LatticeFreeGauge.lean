@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Gauge
@@ -7,6 +13,21 @@ import ReasLib.Optimization.IntegerProgramming.LatticeFree.Maximal
 public import ReasLib.Optimization.MaxLinearRepresentation
 public import ReasLib.Topology.Algebra.Translation
 import Mathlib.Analysis.Convex.Topology
+
+/-!
+# Gauges of lattice-free convex sets
+
+Translate a convex lattice-free set by the negative of an interior point
+`f`. The resulting gauge has value at least one at every displacement
+`z - f` to an integer point `z`. For a maximal lattice-free set in
+dimension `q`, the gauge is the pointwise maximum of at most `2 ^ q`
+linear functionals obtained from a normalized facet presentation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.2.
+-/
 
 public section
 

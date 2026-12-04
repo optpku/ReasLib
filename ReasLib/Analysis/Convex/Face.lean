@@ -10,6 +10,23 @@ public import ReasLib.Analysis.Convex.ExtremePoints
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+/-!
+# Faces of convex sets
+
+A face is an extreme subset of a convex set. If it contains an interior
+point of a segment between two ambient points, it contains both endpoints.
+The empty set and the whole set are faces, and singleton faces correspond
+to extreme points. The face relation is transitive and restricts to
+intermediate convex sets that contain the face.
+
+Faces ordered by inclusion form a complete lattice. Its infimum consists
+of the points of the ambient set that belong to every face in the family.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 18.
+-/
+
 @[expose] public section
 
 section

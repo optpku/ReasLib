@@ -12,6 +12,16 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
+/-!
+# Complements of monomorphisms of finite étale covers
+
+A monomorphism of finite étale covers over a fixed base is an open immersion
+with closed image. The complementary open subscheme is again finite étale
+over the base. Gluing morphisms on these two disjoint open subschemes shows
+that the target is their binary coproduct in the category of finite étale
+covers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

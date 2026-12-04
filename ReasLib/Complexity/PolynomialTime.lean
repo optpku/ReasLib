@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+/-!
+# Polynomial-time maps
+
+A `PolynomialTimeMap` packages a function with a specified runtime and
+natural-coefficient polynomial bounds on that runtime and the output encoding
+size, both in terms of the input encoding size.
+
+Under composition, the recorded runtimes add. Substituting the first map's
+output-size bound into the second map's time and output-size bounds yields
+polynomial bounds in the original input size.
+-/
 
 @[expose] public section
 

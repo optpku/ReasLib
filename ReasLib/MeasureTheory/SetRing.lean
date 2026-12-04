@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.BooleanRing
@@ -7,6 +12,16 @@ public import Mathlib.Data.Set.Countable
 public import Mathlib.MeasureTheory.SetSemiring
 public import Mathlib.RingTheory.NonUnitalSubring.Defs
 public import ReasLib.Set.FamilyClosure
+
+/-!
+# Rings and σ-rings of sets
+
+A ring of sets is closed under symmetric difference and carries a commutative
+nonunital ring structure with symmetric difference as addition and intersection
+as multiplication. A σ-ring is a set ring closed under countable unions.
+Measurable sets and countable subsets each form a σ-ring, and both set rings
+and σ-rings are preserved by taking traces on subsets.
+-/
 
 @[expose] public section
 

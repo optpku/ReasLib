@@ -15,6 +15,16 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 
+/-!
+# Module sheaves for derived global sections
+
+For a commutative ring `A` and a scheme `Y`, this module identifies
+topological sheaves of `A`-modules on `Y` with their presentation on the
+site of opens via an additive functor. It then lifts the universe of the
+module values and equips the resulting category of sheaves with its
+canonical derived category for the study of derived global sections.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 universe u

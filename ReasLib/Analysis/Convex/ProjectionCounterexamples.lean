@@ -18,6 +18,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+/-!
+# Counterexamples for projections of closed convex sets
+
+The epigraph of the reciprocal on the positive ray is closed and convex, but its
+first-coordinate projection is the open positive ray. A second example extends
+`exp(-√(x₀ x₁))` from the nonnegative orthant by positive infinity. The extension
+is closed, proper, and convex, and its height-preserving epigraph projection
+fails to be closed. Its first-coordinate fiber infimum is zero on positive
+inputs, one at zero, and positive infinity on negative inputs, so it fails to be
+lower semicontinuous at zero.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
+
 public section
 
 open scoped BigOperators Topology

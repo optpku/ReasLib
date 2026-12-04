@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Imports for generic étaleness of curve morphisms
+
+This module collects étale and unramified morphisms, separable field
+extensions, and function-field degrees for use with smooth curves over a
+field. It also exports the transitivity sequence for relative differentials
+and the support of scheme module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

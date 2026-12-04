@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem
@@ -5,6 +11,25 @@ public import ReasLib.Optimization.Optimality.FeasibleDirection
 public import ReasLib.Analysis.Calculus.TangentCone.LocalMin
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+/-!
+# Linearized feasible directions for indexed constraints
+
+At a feasible point, a linearized feasible direction has zero directional derivative
+for every equality constraint and nonnegative directional derivative for every tight
+inequality. With differentiable active constraints, the positive tangent cone is
+contained in the set of these directions. Abadie's constraint qualification asserts
+equality of the two sets.
+
+Under Abadie's qualification, a differentiable objective has nonnegative derivative
+on every linearized feasible direction at a local minimum. In a proper normed space,
+strict positivity on all nonzero linearized feasible directions suffices for a strict
+local minimum.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 8.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,20 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradient
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointSet
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ExactCycle
 import ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
+
+/-!
+# Orthogonal transport of exact DFP cycle data
+
+The incoming and middle frames carry each phase's abstract gradient and
+secant displacement into physical coordinates. The phase frames are special
+orthogonal, so transport preserves the displacement norm and the pairing
+that defines the predicted decrease.
+
+The flattened endpoint sequence selects a cycle and phase by quotient and
+remainder modulo two. The transport identities therefore identify adjacent
+endpoint gradients, distances, and predicted decreases with the corresponding
+exact secant step data.
+-/
 
 public section
 

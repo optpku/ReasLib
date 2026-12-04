@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Permutahedron
@@ -8,6 +14,20 @@ import Mathlib.Algebra.Order.Rearrangement
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Fintype.Perm
+
+/-!
+# Face counts for the permutahedron
+
+Each permutation of the ascending vector `(1, …, n)` exposes its own singleton
+face of the permutahedron. This yields at least `n!` nonempty exposed faces and
+a lower bound of `(n / 2) log₂(n / 2)` on the number of facets of any polytope
+that projects onto the permutahedron in its first coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 open Set
 open scoped BigOperators Matrix

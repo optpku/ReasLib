@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.EuclideanTuple
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Pi
+
+/-!
+# Derivative of a coordinate replacement slice
+
+Consider a differentiable scalar function on a finite dependent product of real inner-product
+spaces with the ℓ² norm and pairing. Hold all blocks of a tuple fixed except one. The Fréchet
+derivative of the resulting slice at the original block is the Riesz functional of the
+corresponding block of the ambient gradient. The derivative of the coordinate replacement map
+inserts the variation into that block and is zero in the other blocks.
+-/
 
 public section
 

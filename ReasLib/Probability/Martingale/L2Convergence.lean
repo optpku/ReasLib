@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.LpConvergence
@@ -7,6 +13,20 @@ import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Topology.Order.MonotoneConvergence
 import ReasLib.MeasureTheory.Function.L2
 import ReasLib.Probability.Martingale.Convergence
+
+/-!
+# Second moments and martingale convergence in L²
+
+For a square-integrable real discrete-time martingale, the second moment increases by
+the expected squared increment at each step. Uniform boundedness of the second moments
+is equivalent to convergence of the expected predictable square variation to a finite
+limit. These conditions are also equivalent to `L²` convergence to the canonical
+martingale limit, and imply almost-sure convergence to the same limit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 open Filter ProbabilityTheory
 open scoped ENNReal ProbabilityTheory Topology

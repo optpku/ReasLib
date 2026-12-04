@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.QuarteringSearch
@@ -13,6 +18,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Projected gradient with quartering line search
+
+Each trial projects an unconstrained gradient step onto the affine feasible
+set. Its displacement equals the step size times the negative gradient
+projected onto the constraint kernel. Under the sufficient-decrease test,
+a lower bound on the objective and uniform continuity of its gradient on the
+feasible set yield convergence of the displacement divided by the accepted
+step size to zero, in norm. With differentiability at feasible points and
+continuity of the gradient there, each accumulation point is feasible and
+satisfies the KKT stationarity equation.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 11.5.
+-/
 
 public section
 

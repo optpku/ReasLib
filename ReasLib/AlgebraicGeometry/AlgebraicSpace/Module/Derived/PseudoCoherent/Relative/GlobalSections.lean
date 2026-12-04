@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 
+/-!
+# Relative pseudo-coherence and global sections over an affine base
+
+This module brings together pseudo-coherent, relatively pseudo-coherent, and
+perfect complexes on algebraic spaces with derived tensor products. It also
+exports derived global sections over an affine base, which land in the derived
+category of the base ring by restriction of scalars, and the realization of
+schemes as algebraic spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

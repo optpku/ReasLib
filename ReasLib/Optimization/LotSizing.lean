@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -5,6 +11,23 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Finite-horizon lot sizing
+
+Inventory starts at a prescribed level and changes each period by
+production minus demand. A binary setup variable activates an upper
+bound on production, and end-of-period inventory must be nonnegative.
+
+The objective sums setup, production, and inventory holding costs across
+periods. The module also describes the set of costs attained by feasible
+schedules.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 2.14.
+-/
 
 open scoped BigOperators
 

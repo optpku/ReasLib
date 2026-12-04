@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+
+/-!
+# The gradient span condition for first-order methods
+
+The search space at stage `k` is the affine subspace obtained by translating
+the span of the first `k` gradients by the initial point. A method satisfies
+the span condition if its iterate lies in this subspace for every
+continuously differentiable objective and every stage. The module derives
+the initial iterate and characterizes the condition using the displacement
+from that point.
+-/
 
 @[expose] public section
 

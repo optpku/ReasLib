@@ -11,6 +11,17 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.CommSq
 
+/-!
+# Properties étale local on source and target
+
+`IsEtaleLocalAtSourceAndTarget` packages preservation under étale
+precomposition and étale base change with a pointwise criterion. For each
+source point, the criterion asks for a point above it in an étale
+neighborhood and a morphism to an étale neighborhood of the target. This
+morphism must have the given property and give a commutative square with
+the original morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

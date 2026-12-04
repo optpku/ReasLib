@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.Presentation
 public import ReasLib.CategoryTheory.Sites.Sheafification.Map
 
+/-!
+# The h-topology for relative cycle representability
+
+For a base scheme `S`, this module equips the category of schemes locally of finite
+type over `S` with a Grothendieck topology for studying relative cycle functors.
+The definition `locallyOfFiniteTypeOverHTopology` restricts the big h-topology over
+`S` along the forgetful functor to all schemes over `S`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

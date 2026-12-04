@@ -15,6 +15,16 @@ public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 
+/-!
+# An ultrafilter construction for a scheme size counterexample
+
+For each ultrafilter on the natural numbers, a sequence in the two-element field has
+a unique value on a set belonging to the ultrafilter. Taking that value defines a
+residue homomorphism from the countable product of the field to the field itself.
+The induced maps on spectra assemble into a morphism from the coproduct of field
+spectra indexed by ultrafilters to the spectrum of the product ring.
+-/
+
 @[expose] public section
 
 noncomputable section

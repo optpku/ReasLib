@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -10,6 +16,22 @@ public import Mathlib.Order.Bounds.Defs
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Oracle iteration and complexity
+
+A deterministic oracle scheme chooses its next query, stopping decision, and output
+from the set of query–reply pairs accumulated so far. Its analytical complexity is the
+first positive oracle-call count at which the stopping test holds. Its arithmetical
+complexity sums the work of the oracle and of the method up to that count.
+
+The comparison lemmas transfer analytical complexity between schemes with identical
+halting predicates and bound arithmetical complexity under a per-step work bound.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapters 1 and 6.
+-/
 
 @[expose] public section
 

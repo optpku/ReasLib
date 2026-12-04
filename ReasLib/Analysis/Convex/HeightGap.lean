@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Data.Set.Prod
+
+/-!
+# Height gaps at a prescribed displacement
+
+The restricted lower cylinder of an extended-real function over a set
+has all real heights at most the infimum of the function on that set.
+For two subsets of a base space times the real line, `Set.heightGap`
+takes the infimum of the height differences with a prescribed base
+displacement. Every admissible pair gives an upper bound. The gap at
+zero displacement is zero if the sets meet and their heights are
+ordered on each shared base fiber.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 27.
+-/
 
 @[expose] public section
 

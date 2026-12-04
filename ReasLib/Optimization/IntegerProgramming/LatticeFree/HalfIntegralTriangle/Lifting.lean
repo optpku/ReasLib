@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ContinuousRelaxationGauge
@@ -7,6 +13,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The unique minimal lifting for a half-integral triangle
+
+The gauge of the shifted triangle gives a valid function for the continuous
+relaxation. The four boundary lattice points determine spindles whose union
+is exactly the set where a minimal lifting agrees with the gauge.
+
+Integer translates of this union cover the plane. It follows that the
+lattice-periodic function obtained by taking the infimum of gauge values
+over integer translates is the unique minimal lifting.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

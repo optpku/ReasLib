@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Quasi-coherent modules and closed immersions
+
+This module brings together the full subcategory of quasi-coherent module sheaves,
+the restriction of module pushforward to that subcategory when it preserves
+quasi-coherence, and the scheme-theoretic API for closed immersions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

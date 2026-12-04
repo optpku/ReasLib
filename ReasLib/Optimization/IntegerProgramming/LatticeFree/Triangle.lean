@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Triangle
@@ -15,6 +21,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Classification of maximal lattice-free triangles
+
+A maximal lattice-free triangle in the plane falls into three cases.
+It has integral vertices and one lattice point in the relative interior
+of each edge, or it has a nonintegral vertex whose opposite edge has
+at least two relative interior lattice points, or it contains exactly
+three lattice points with one in the relative interior of each edge.
+
+In the integral-vertex case, an integer translation and a unimodular
+integer matrix take the triangle to the convex hull of `(0, 0)`,
+`(2, 0)`, and `(0, 2)`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.5.
+-/
 
 public section
 

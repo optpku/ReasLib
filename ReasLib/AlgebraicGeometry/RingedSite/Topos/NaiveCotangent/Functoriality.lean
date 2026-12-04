@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.NaiveCotangent.InverseI
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Pullback.Ext
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.CotangentComplex.NaiveComparison
 
+/-!
+# Functoriality of the naive cotangent complex on ringed topoi
+
+This module re-exports the inverse-image constructions for naive cotangent complexes,
+along with derived pullback and extension groups for module complexes. It also exposes
+the comparison with the cotangent complex, which becomes a quasi-isomorphism after
+good truncation in degrees at least `-1`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open scoped DerivedExt RingedSite.ToposHom

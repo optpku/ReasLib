@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Differentials.ExteriorPower.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Differentials
 
+/-!
+# Relative differential forms and étale morphisms
+
+This module re-exports base change for relative differential forms, the exterior powers
+of the sheaf of relative Kähler differentials. It also exports the affine comparison
+of relative differentials in commutative squares with étale horizontal maps.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

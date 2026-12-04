@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.PrimalUpdate
 public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Optimization.Proximal.Separable
+
+/-!
+# ADMM for linear-composite objectives
+
+For the constraint `A x = z`, the alternating updates take the form of a
+linear-composite minimization in `x`, a proximal step in `z`, and a multiplier
+step proportional to the residual. For a finite sum of penalties `gᵢ (Aᵢ x)`,
+the stacked operator has normal map `∑ i, Aᵢᵀ Aᵢ`. Full column rank gives
+the explicit linear solve in the first update, and separability gives one
+proximal update per block.
+-/
 
 @[expose] public section
 

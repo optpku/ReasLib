@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Matrix
 public import ReasLib.Data.Fin.Split
+
+/-!
+# Radix-two discrete Fourier transforms
+
+A transform of length `2m` splits into transforms of the even and odd
+subsequences. The two output halves add and subtract the same
+Fourier-root-weighted odd coordinates. Recursing on this split computes
+the unnormalized discrete Fourier transform at length `2^k` and uses
+`(2^k * k) / 2` twiddle multiplications, counting one per butterfly.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

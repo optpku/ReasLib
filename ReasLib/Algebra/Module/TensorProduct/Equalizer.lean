@@ -12,6 +12,18 @@ public import Mathlib.LinearAlgebra.TensorProduct.Defs
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+/-!
+# Equalizers of products of tensor extensions
+
+For a family of commutative algebras over a ring `A`, `TensorProduct.piUnit`
+sends an element of an `A`-module to its tensor with one in each extension.
+Two maps compare these components over the tensor product of each pair of
+algebras, using the left and right algebra inclusions.
+
+`Module.IsPiTensorEqualizer` says that every family whose two images agree comes
+from a unique element of the original module.
+-/
+
 @[expose] public section
 
 universe u

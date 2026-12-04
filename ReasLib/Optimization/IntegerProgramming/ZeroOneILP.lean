@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.InformationTheory.EncodingSize
 public import ReasLib.Optimization.Problems.Computational
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Binary integer linear feasibility
+
+An instance consists of an integer matrix `A` and a right-hand side `b`.
+Feasibility asks for a vector in `{0, 1}ⁿ` satisfying `A x ≤ b`. The module
+relates Boolean assignments to integer feasible vectors and packages the
+feasibility predicate as a decision problem whose encoding size is the sum
+of the encoded row sizes and right-hand-side size.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 @[expose] public section
 

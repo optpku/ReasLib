@@ -9,6 +9,19 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 
+/-!
+# Colimit witnesses for reflective adjunctions
+
+For an adjunction `L ⊣ R`, the induced adjunction on cocones transports the
+universal property of a colimit cocone to its image under `L`.
+
+When `R ⋙ L ≅ 𝟭 D`, a colimit of `K ⋙ R` in `C` gives a colimit of
+`K : J ⥤ D` after applying `L` and identifying the diagram with `K`.
+Given endofunctors `S` on `C` and `T` on `D` with `S ⋙ L ≅ L ⋙ T`,
+an explicit colimit witness for the cocone mapped by `S` transfers to a
+colimit witness for the image under `T` of any colimit cocone over `K`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# An exponential product that fails convexity
+
+For the function `(x₁, x₂) ↦ x₁ exp (-(x₁ + x₂))` on the Euclidean plane, the value at
+the midpoint of `(1, 0)` and `(0, 0)` exceeds the mean of the endpoint values.
+This violates the midpoint inequality for convex functions.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 namespace ReasLib.Analysis.Convex
 

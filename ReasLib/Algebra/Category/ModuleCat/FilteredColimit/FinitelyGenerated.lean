@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Colimit.Finiteness
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
+/-!
+# A module as a filtered colimit of finitely generated submodules
+
+The finitely generated submodules of a module form a directed system under inclusion.
+Every element lies in the cyclic submodule it generates, and the sum of two finitely
+generated submodules is finitely generated. The isomorphism
+`ModuleCat.fgSystemColimitIso` identifies the direct limit of this system with the
+original module in the category of modules.
+-/
+
 @[expose] public section
 
 universe u v

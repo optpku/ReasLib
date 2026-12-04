@@ -9,6 +9,20 @@ module
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+/-!
+# Monoidal structure on the Karoubi envelope
+
+The Karoubi envelope of a monoidal category is monoidal. It tensors formal images
+by tensoring their underlying objects and idempotents, and it tensors their
+morphisms using the original tensor product. Its unit is the original tensor unit
+with the identity idempotent.
+
+The associator and unitors are induced by those of the original category by
+composing with the source and target idempotents. In a symmetric monoidal category,
+the braiding descends in the same way and gives the envelope a symmetric monoidal
+structure.
+-/
+
 @[expose] public section
 
 open CategoryTheory

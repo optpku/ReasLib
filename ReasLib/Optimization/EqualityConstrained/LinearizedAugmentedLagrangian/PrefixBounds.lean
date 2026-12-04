@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Run
@@ -6,6 +11,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# Admissible prefix bounds for fixed-penalty LALM
+
+Bounds on the initial multiplier and penalty-scaled constraint residual control
+the effective multiplier in the primal normal equation. The scalar comparison
+inequality then bounds the primal step at a regular point. When the step segment
+stays in the regularity region, the perturbed multiplier estimate propagates
+the multiplier bound. Induction bounds every completed step and every
+multiplier through the endpoint of an admissible prefix.
+-/
 
 public section
 

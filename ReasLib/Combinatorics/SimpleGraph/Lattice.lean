@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import ReasLib.Data.Int.LatticePoint
+
+/-!
+# The nearest-neighbor graph on the integer lattice
+
+`latticeGraph d` has the points of the integer lattice ℤ^d as its vertices.
+A single step changes exactly one coordinate by one unit in either
+direction and leaves the other coordinates fixed. This symmetric, loopless
+relation gives the underlying graph for bond percolation on ℤ^d.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 2.
+-/
 
 @[expose] public section
 

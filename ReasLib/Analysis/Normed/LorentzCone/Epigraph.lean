@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -13,6 +19,22 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The Lorentz cone as a norm epigraph
+
+The second-order cone consists of pairs `(x, t)` with `‖x‖ ≤ t`, and its
+interior is given by the strict inequality. The norm epigraph is convex
+and stable under addition and positive scaling. In a real inner product
+space the Lorentz discriminant for an interior point and any direction
+is nonnegative.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 5.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Hypersurface.FieldPoint
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Nonconstant
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# A common-zero condition for coordinate projection
+
+For polynomials `G` and `H` in four variables over a field, `NoCommonZero G H`
+expresses that their zero loci and those of the first two coordinate variables
+have empty intersection in projective three-space.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ProjectiveSpectrum

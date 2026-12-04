@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Etale.FiniteGaloisEquivalence
 public import ReasLib.CategoryTheory.Action.Discrete.Orbits
 public import ReasLib.AlgebraicGeometry.Scheme.FieldValuedPoint.Coproduct
 
+/-!
+# Tools for realizing Galois actions by étale schemes
+
+This module collects the finite Galois constructions for étale schemes over a field,
+the orbit decomposition for discrete continuous actions of compact groups, and
+the description of field-valued points of a scheme coproduct in terms of its
+summands.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

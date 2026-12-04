@@ -14,6 +14,16 @@ public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Derived direct images in the torsion setting
+
+This module brings together abelian étale direct images, local torsion, and the
+bounded-below derived category. The imported cohomology-in construction expresses
+the condition that every cohomology sheaf is torsion, and the other imports provide
+the right-derived functor framework and the quasi-compact and quasi-separated
+morphism classes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

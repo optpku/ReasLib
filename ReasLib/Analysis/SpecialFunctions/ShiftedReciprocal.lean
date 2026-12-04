@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -6,6 +12,22 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Monotonicity of a quotient of shifted reciprocal sums
+
+For finitely many nonnegative spectral values, let `Sₖ(μ)` be the sum of
+the reciprocals of their shifts by `μ` to power `k`, weighted by squared
+coordinates. If the coordinate array is nonzero, `S₁(μ) / √S₂(μ)` is
+nondecreasing for positive `μ`. Its derivative has a positive denominator
+and numerator `S₁(μ) * S₃(μ) - S₂(μ)^2`, which is nonnegative by
+Cauchy–Schwarz. This quotient occurs in the Levenberg–Marquardt analysis.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 7.
+-/
 
 public section
 

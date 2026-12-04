@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Nonexpansive
@@ -9,6 +15,24 @@ import Mathlib.Analysis.Real.Sqrt
 import ReasLib.Analysis.Series.Dissipation
 import ReasLib.Analysis.Series.PerturbedDescent
 import ReasLib.Topology.MetricSpace.InfDist
+
+/-!
+# Fejér and quasi-Fejér monotonicity
+
+Iterating a quasinonexpansive map gives a Fejér-monotone sequence relative to
+its fixed points under the stated invariance assumptions. Quasi-Fejér
+monotonicity allows summable errors in the one-step distance bounds while
+still giving convergence of the distances to each comparison point.
+
+A uniform summable error for the squared distances also controls the
+squared infimum distance to the comparison set. The infimum distances
+converge, and the sequence is bounded when the comparison set is nonempty.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 5.
+-/
 
 public section
 

@@ -13,6 +13,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.C
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ProperLowerShriek.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero.LowerShriek
 
+/-!
+# Base change setup for compactifications on the small étale site
+
+For a cartesian square of schemes with separated finite-type vertical morphisms,
+this file sets up two compactifications of the original vertical morphism and a
+transition morphism between them. Pulling back their proper ambient schemes gives
+the corresponding compactifications over the new base. The section records the
+sheafification, Kan extension, and derived pushforward hypotheses for comparing
+extension by zero followed by proper pushforward across the square.
+-/
+
 @[expose] public section
 
 open CategoryTheory

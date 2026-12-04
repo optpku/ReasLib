@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Root
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AcyclicAugmentedComparison
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 
+/-!
+# Inputs for Hom cohomology with roots of unity
+
+This module reexports the coefficient setup for sheaves of roots of unity,
+comparison inputs for augmented cochain complexes and injective resolutions,
+and finite locally constant sheaves. The étale setup uses a positive integer
+`n` invertible in the base field and finite-type locally constant sheaves
+of modules over the lifted ring `ℤ/nℤ`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

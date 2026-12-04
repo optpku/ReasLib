@@ -23,6 +23,18 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Equivalence
 public import ReasLib.CategoryTheory.NatTrans.IsIso
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 
+/-!
+# Composing polynomial maps for upper shriek
+
+Given polynomial presentations of successive ring maps $A → B → C$, the two blocks of
+variables give an iterated polynomial ring over $A$. Extending its coefficients along the
+first presentation gives the polynomial ring over $B$ used in the second presentation.
+The second presentation then yields a map from the iterated polynomial ring to $C$.
+
+The equivalence between the iterated ring and the polynomial ring in the combined block
+of variables gives a single polynomial map over $A$ with target $C$.
+-/
+
 @[expose] public section
 
 open CategoryTheory

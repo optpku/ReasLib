@@ -8,6 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
+/-!
+# Inclusion of closed subschemes over a base
+
+Given a morphism `f : Y ⟶ S` and ideal sheaf data `D₁` and `D₂` on
+`Y`, `Scheme.IdealSheafData.inclusionIdeal` takes the infimum of the ideals
+`J` on `S` for which `D₂ ≤ D₁ ⊔ J.comap f`. This inequality says that
+the closed subscheme cut out by `D₁` after restriction to the closed
+base defined by `J` lies in the closed subscheme cut out by `D₂`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

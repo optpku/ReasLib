@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring.RingNF
+
+/-!
+# Redundancy depends on the retained inequalities
+
+Two opposite difference inequalities force the two coordinates to agree.
+With both coordinate upper bounds present, either upper bound follows from
+the other and is individually redundant. After removing the second upper
+bound, the first is necessary, as witnessed by a point with equal positive
+coordinates.
+-/
 
 open scoped Matrix
 

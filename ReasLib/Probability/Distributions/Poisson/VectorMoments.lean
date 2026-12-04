@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Poisson.Moments
 public import ReasLib.Probability.Moments.CovarianceMatrix
 
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+
+/-!
+# Moments of Poisson vectors
+
+A random vector with Poisson coordinate laws has mean equal to its vector of
+rates. If the coordinates are independent, the covariance matrix is diagonal
+with those same rates on the diagonal. The statements use the real-valued
+coordinates obtained by casting the counts.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

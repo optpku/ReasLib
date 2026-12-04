@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Uniform bounds for equality-constrained quadratic models
+
+`SatisfiesModelBounds` expresses two uniform estimates along an iterate
+sequence. A positive constant bounds the operator norms of the model
+operators above, and a second positive constant bounds their quadratic
+forms below by a multiple of the squared norm on each constraint adjoint
+kernel. `HasUniformModelBounds` packages the existence of such constants.
+-/
 
 @[expose] public section
 

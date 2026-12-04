@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 
 import ReasLib.MeasureTheory.Measure.Portmanteau
 import Mathlib.Topology.GDelta.MetrizableSpace
+
+/-!
+# Convergence in distribution
+
+Convergence in distribution is expressed as weak convergence of probability
+laws. Bounded nonnegative continuous tests have convergent lower integrals,
+and general nonnegative continuous real tests give a lower limit inequality.
+
+The continuous mapping theorem applies when the limit law gives zero mass
+to the discontinuity set of the map. Slutsky's theorem on metric spaces
+preserves a distributional limit when the distance between two sequences
+tends to zero in probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

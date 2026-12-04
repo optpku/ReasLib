@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib
 public import ReasLib.Analysis.MetricSpace.LimitAlongSet
+
+/-!
+# Limits within subsets of the real line
+
+The epsilon–delta limit within a set is defined at a cluster point, using
+punctured neighborhoods. Cluster points are characterized by closure and
+convergent sequences, and limits are characterized by sequences or Mathlib's
+`Tendsto` on the punctured neighborhood filter.
+
+The module gives uniqueness, order and squeeze results, arithmetic rules,
+and invariance under local agreement of the domain. At a cluster point from
+both sides, a two-sided limit is equivalent to left and right limits with
+the same value.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 3.1.
+-/
 
 open Filter Topology
 

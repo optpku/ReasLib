@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.SuperlinearErrorBound
@@ -11,6 +17,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Decrement bounds for cubic regularization
+
+The decrement along a relaxed regularized Newton trajectory is the Hessian
+Lipschitz constant times the gradient norm divided by the square of the least
+Hessian eigenvalue. Starting with a positive least eigenvalue and decrement at
+most one quarter, the step and model-error estimates preserve both bounds.
+The decrement satisfies a quadratic recurrence and a geometric bound with
+ratio two thirds, which gives summability.
+
+With the upper Hessian comparison as well, finite products of `1 ± δ_k` bound
+the least eigenvalue. This yields uniform lower and upper factors of
+`exp (-1)` and `exp (3 / 4)` relative to its initial value.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 4.
+-/
 
 public section
 

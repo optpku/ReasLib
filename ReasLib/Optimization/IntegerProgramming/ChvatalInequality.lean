@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
 
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Chvátal inequalities from empty split branches
+
+A split gives a Chvátal inequality when its upper branch is empty on the
+original feasible region. The lower split inequality then holds on the convex
+hull of the mixed-integer feasible points and is valid as a split inequality.
+For an integral normal with an attained maximum, rounding the maximum down
+strictly cuts the original polyhedron exactly when the maximum is nonintegral.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.
+-/
 
 public section
 

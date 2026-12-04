@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Sublinear.TranslatedSublevel
 public import ReasLib.Optimization.IntegerProgramming.ContinuousInfiniteRelaxation
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree.Nonnegative
 import ReasLib.Analysis.Convex.Sublinear.Finsupp
+
+/-!
+# Nonnegative infinite relaxation
+
+Feasible assignments are finitely supported nonnegative weights on directions in
+`ℝ^q` whose weighted sum, translated by `f`, is a nonnegative integer vector.
+These assignments are feasible for the continuous infinite relaxation with integer
+balance. A sublinear function gives a valid cut with right-hand side one if the
+interior of its translated unit sublevel set contains no nonnegative integer vector.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

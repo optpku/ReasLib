@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -7,6 +12,16 @@ public import ReasLib.Analysis.Matrix.Symmetric
 public import ReasLib.LinearAlgebra.Matrix.Trace
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 import Mathlib.Tactic.Ring
+
+/-!
+# The correlation polytope
+
+The correlation polytope is the convex hull of the matrices `bbᵀ` for
+binary vectors `b` in the space of real symmetric matrices. For each real
+vector `a`, the trace pairing with `2 Diag(a) - aaᵀ` is at most one
+throughout the polytope. At a binary generator the inequality has slack
+`(1 - a · b)²`.
+-/
 
 open scoped Matrix
 

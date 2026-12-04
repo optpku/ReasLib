@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# One step of Fourier–Motzkin elimination
+
+To eliminate the last variable from a finite system of weak linear inequalities,
+the construction retains the rows with zero last coefficient and combines every
+positive-coefficient row with every negative-coefficient row. Each pair expresses
+that its lower bound on the last variable is at most its upper bound. The
+resulting system characterizes exactly the vectors that extend to feasible
+points of the original system.
+
+The file counts the generated rows and constructs nonnegative multipliers that
+recover each new row and right-hand side from the original system.
+-/
 
 open scoped BigOperators Matrix
 

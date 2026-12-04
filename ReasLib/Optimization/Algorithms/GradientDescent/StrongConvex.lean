@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -9,6 +14,16 @@ public import ReasLib.Analysis.Calculus.LSmooth.StrongConvex
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Convex.StrongConvex
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
+
+/-!
+# Fixed-step gradient descent for strongly convex objectives
+
+For an `m`-strongly convex, globally `L`-smooth objective, a fixed step of
+size `0 < a ≤ 2 / (m + L)` contracts squared distances by the factor
+`1 - 2 a m L / (m + L)`. Iterating the bound proves convergence to a
+stationary point when one is given. At a minimizer, smoothness also bounds
+the objective gap by `L / 2` times the geometric squared-distance bound.
+-/
 
 @[expose] public section
 

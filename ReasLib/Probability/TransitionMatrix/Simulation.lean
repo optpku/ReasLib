@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.TransitionMatrix
@@ -7,6 +13,21 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Probability.HasLaw
+
+/-!
+# Simulation from a finite transition matrix
+
+Cumulative row sums cut the unit interval into half-open intervals with lengths
+equal to the corresponding transition probabilities. The deterministic update
+takes the current state and a uniform draw and returns the label of its interval.
+At the endpoint 1 it returns the last state, an assignment on a set of measure
+zero. The module proves that this update realizes the one-step law of the matrix
+kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

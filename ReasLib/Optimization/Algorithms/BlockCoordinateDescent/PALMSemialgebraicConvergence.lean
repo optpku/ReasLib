@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.BlockCoordinateDescent.PALMConvergence
 public import ReasLib.Optimization.Problems.TwoBlockObjective.Semialgebraic
+
+/-!
+# Convergence of semialgebraic PALM runs
+
+Semialgebraicity of the finite graphs of the two block costs and the
+coupling gives the Kurdyka–Łojasiewicz property for the composite objective.
+For a bounded PALM run under the stated lower-boundedness, smoothness and
+step assumptions, this yields convergence of the full sequence to a
+limiting critical point on the Hilbert product.
+-/
 
 public section
 

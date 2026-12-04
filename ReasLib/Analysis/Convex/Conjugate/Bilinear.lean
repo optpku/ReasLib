@@ -10,6 +10,20 @@ public import Mathlib.Data.EReal.Operations
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import ReasLib.Analysis.Convex.ProperFunction
 
+/-!
+# Fenchel conjugation under a bilinear pairing
+
+`fenchelConjugateBilin` takes the supremum of `p x y - f x` over `x`
+for a real bilinear pairing `p` and an extended-real-valued function `f`.
+Pointwise upper bounds on this supremum give affine minorants of `f`.
+Conjugation reverses order and, for proper functions, the biconjugate lies
+below the original function and the triconjugate equals the conjugate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
+
 @[expose] public section
 
 section

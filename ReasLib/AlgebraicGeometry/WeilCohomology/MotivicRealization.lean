@@ -25,6 +25,16 @@ public import ReasLib.CategoryTheory.GradedObject.KoszulBraiding
 public import ReasLib.CategoryTheory.Idempotents.Karoubi.Linear
 public import ReasLib.CategoryTheory.Monoidal.Duality.Functor
 
+/-!
+# Ingredients for motivic realization
+
+This module collects Chow motives, Tate objects, and the graded categories
+of correspondences used on the motivic side of realization. On the target
+side it exports tools for graded modules, including duality and the Koszul
+braiding, which contributes a sign of `(-1)^(p * q)` when swapping elements
+of degrees `p` and `q`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits

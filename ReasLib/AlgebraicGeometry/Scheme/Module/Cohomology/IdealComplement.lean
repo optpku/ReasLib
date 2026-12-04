@@ -14,6 +14,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.OpenImmersion
 
+/-!
+# Local cohomology supported on an ideal's zero locus
+
+For an ideal `I` in a commutative ring `A`, `supportedCohomology` takes an
+`A`-module `M` and an integer degree `n`. It places `M` in degree zero,
+applies the supplied derived local cohomology functor with values in
+`IdealPowerTorsion I`, and takes degree-`n` homology of the underlying derived
+object. The resulting `A`-module is local cohomology supported on the zero
+locus of `I` in `Spec A`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

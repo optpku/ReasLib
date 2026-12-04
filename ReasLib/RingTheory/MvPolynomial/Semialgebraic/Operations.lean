@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Projection
@@ -8,6 +13,20 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Algebra.MvPolynomial.Rename
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Tactic.Linarith
+
+/-!
+# Operations on semialgebraic functions
+
+Real polynomial evaluations and extended-real indicators of semialgebraic sets
+are semialgebraic. Functions valued in `WithTop ℝ` are closed under finite
+pointwise sums and products, and under composition with coordinatewise
+semialgebraic real-valued maps.
+
+The graph constructions impose polynomial equations on intermediate real values
+and project away those coordinates. A zero factor gives a finite product of zero
+even when the other factor is `⊤`. The locus with value `⊤` is semialgebraic
+because it is the complement of the projection of the finite graph.
+-/
 
 public section
 

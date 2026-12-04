@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 
+/-!
+# Geometrically integral fibers
+
+This module re-exports Mathlib's theory of geometrically integral morphisms of schemes. A morphism
+is geometrically integral if its pullback along every field-valued point of the target is integral.
+The exported results include stability under base change and the characterization by geometric
+integrality of the fibers over the residue fields of the target.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CommRingCat

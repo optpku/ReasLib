@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -10,6 +11,22 @@ public import Mathlib.NumberTheory.FrobeniusNumber
 public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Probability.Kernel.Composition.Comp
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Periods of discrete-state transitions
+
+The period of a state is the greatest common divisor of the times at which its
+return probability is positive. The convention gives period zero if no strictly
+positive time permits a return. A kernel has period `d` if all states have that
+period and is aperiodic if that common period is one.
+
+Positive transition times compose by addition along a path. In particular, all
+sufficiently large multiples of a state's period have positive return probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

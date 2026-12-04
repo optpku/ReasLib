@@ -12,6 +12,14 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for algebraic independence and dimension
+
+This module re-exports algebraic independence and transcendence bases, finite-type
+algebras, Krull dimension of commutative rings, and fraction rings. It also exports
+the cross-reference attributes used to record sources.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

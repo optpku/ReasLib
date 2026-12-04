@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -6,6 +12,21 @@ public import ReasLib.Optimization.Optimality.RelativeAccuracy
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Relative accuracy from inverse-quadratic gap bounds
+
+An objective gap bounded by a multiple of a nonnegative reference value can
+yield a multiplicative upper bound. For a gap decaying as `1 / (n (n + 1))`,
+the module gives an explicit iteration threshold in terms of the tolerance
+and logarithmic scale factor. If the reference value is positive and also
+bounds the iterate value from below, this yields two-sided relative accuracy.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 public section
 

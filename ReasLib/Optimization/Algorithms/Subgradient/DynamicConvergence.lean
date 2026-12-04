@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.Stepsize
@@ -8,6 +14,23 @@ import ReasLib.Optimization.Algorithms.Subgradient.Convergence
 import ReasLib.Optimization.Algorithms.Subgradient.ProjectedBounds
 import ReasLib.Analysis.SpecialFunctions.HarmonicTail
 import Mathlib.Analysis.Convex.Jensen
+
+/-!
+# Projected subgradient rates with dynamic stepsizes
+
+For bounded selected subgradients and the dynamic stepsize rule, the sum
+of squared step lengths is bounded by a harmonic sum. The sum of stepsizes
+has a lower bound proportional to a sum of inverse square roots. Together
+these estimates bound the weighted objective gap.
+
+At each index `k ≥ 1`, both the best objective value through that index and
+the objective at the stepsize-weighted average have gap at most
+`(L_f / 2) * (‖x₀ - xStar‖² + 1 + log (k + 1)) / √(k + 1)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -12,6 +13,23 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import ReasLib.LinearAlgebra.AffineMap
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Affine feasibility in convex programs
+
+Global affine representatives agree with the affine inequalities and equalities
+on the constraint set. Their feasible set is convex, and a feasible point that
+is strict on the nonaffine inequalities guarantees a point in its relative
+interior.
+
+Each equality is also represented by two opposite affine inequalities. Together
+with the original affine inequalities they form a family that is nonpositive
+throughout the affine-feasible set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970).
+-/
 
 public section
 

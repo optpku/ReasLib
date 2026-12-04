@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
@@ -8,6 +14,24 @@ public import ReasLib.Optimization.MaxLinearRepresentation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Tactic.FinCases
+
+/-!
+# Intersection cuts from a lattice-free triangle
+
+Translate the triangle with vertices `(0, 0)`, `(2, 0)`, and `(0, 2)` so that
+the interior point `(1 / 2, 1 / 2)` becomes the origin. The gauge of the
+translated triangle is the maximum of three normalized facet forms, each
+linear on its cone of maximizing directions.
+
+Lattice-freeness gives a valid intersection cut for nonnegative ray weights
+whose tableau point has integer coordinates. Evaluating the gauge on four
+specified rays gives the cut coefficients `1`, `3 / 2`, `1 / 2`, and `3 / 2`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.4.
+-/
 
 public section
 

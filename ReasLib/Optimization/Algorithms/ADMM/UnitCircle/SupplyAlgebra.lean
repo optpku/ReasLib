@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.PosSemidef.LowerBound
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
+
+/-!
+# Quadratic forms of the ADMM supply symbol
+
+Taking the Hermitian part preserves the real quadratic form on a
+two-coordinate Fourier state. The supply symbol therefore evaluates to the
+negative sum of the two lag-weighted normal–point pairings minus the weighted
+squared delay residual. A positive-semidefinite lower bound on the matrix
+gives a scalar lower bound proportional to the squared state norm.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -5,6 +10,20 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import ReasLib.Optimization.Algorithms.SPIDER
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionParameters
+
+/-!
+# Stochastic corrected LALM runs
+
+A corrected stochastic run uses a clipped SPIDER estimate in the base
+model and evaluates the multiplier update at the corrected primal point.
+It records the oracle sample laws and independence of each fresh batch
+from the state used to form the estimate. The module defines the
+gradient-error and base-step mean squares.
+
+An almost surely admissible finite prefix has a pathwise admissible
+version at the same horizon. Its iterates, base steps, and gradient errors
+agree almost everywhere with those of the original run.
+-/
 
 public section
 

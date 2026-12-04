@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ConsensusCoordinates
@@ -6,6 +12,21 @@ public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycleTrajectory
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle.Strictification
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle.Stability
 import Mathlib.Analysis.Convex.Topology
+
+/-!
+# Projection cycles as ADMM counterexamples
+
+A Euclidean projection cycle with at least two phases and a nonzero phase
+residual gives a consensus ADMM trajectory whose residual does not tend to
+zero. The two convex hulls defining the projections give indicator objectives,
+and the origin gives a KKT point for the consensus problem.
+
+For relaxation in `(0, 2)`, a cycle with one strict block can be made strict
+in both blocks and continued to a smaller relaxation. This places the original
+relaxation strictly above the uniform convergence endpoint. With orthogonal
+cyclic symmetry, strict supports and a positive squared residual at phase zero
+suffice for the same bound, including in the scaled multiplier coordinates.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Category
 
+/-!
+# Componentwise equality of module-valued functor morphisms
+
+A morphism of module-valued functors is determined by its linear component at each
+algebra. This module proves that fact as a private extensionality lemma and
+re-exports the module-valued functor interfaces and the computation of `Ext`
+by injective resolutions in Mathlib.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

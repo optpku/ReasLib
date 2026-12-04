@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GaltonWatson
@@ -25,6 +31,25 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
+
+/-!
+# The normalized Galton–Watson population
+
+With positive offspring variance, dividing the population in generation
+`n` by the `n`th power of the offspring mean gives a martingale for the
+natural filtration. It converges almost surely to its canonical limit.
+In the supercritical case the martingale is bounded in `L²` and the limit
+has expectation one. In the critical and subcritical cases extinction
+gives a limit of zero almost surely.
+
+Under the positive variance and supercriticality hypotheses, expectation
+one, positive expectation, and finiteness of the offspring `x log⁺ x`
+moment are equivalent.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

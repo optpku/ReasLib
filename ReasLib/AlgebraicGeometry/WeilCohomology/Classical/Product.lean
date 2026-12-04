@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical.Degree
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Trace
 
+/-!
+# Imports for products in classical Weil cohomology
+
+This module re-exports the classical degree context and the linear algebra of
+external Tate twists. The trace interface extends a functional on the top
+graded piece to the whole graded module by projection to that piece.
+-/
+
 @[expose] public section
 
 open CategoryTheory

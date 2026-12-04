@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.RelativeFamily
 import Mathlib.Tactic
+
+/-!
+# Families of real concave-convex bifunctions
+
+This module treats real-valued bifunctions on products of open convex sets in finite-dimensional
+real coordinate spaces. Each bifunction is concave in its first variable and convex in its second.
+
+A pointwise bounded family has a common Lipschitz constant on each closed bounded subset of the
+product. If a sequence converges pointwise to a prescribed concave-convex bifunction on a product
+of dense subsets of the two factors, it converges pointwise to the same bifunction throughout
+the product.
+
+The proofs transfer the coordinate spaces to Euclidean spaces by continuous linear equivalences
+and apply the corresponding results on relatively open convex sets.
+-/
 
 public section
 

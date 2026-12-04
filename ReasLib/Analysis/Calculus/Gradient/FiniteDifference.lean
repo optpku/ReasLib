@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Euclidean
@@ -10,6 +15,18 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Centered finite differences for gradients
+
+`ReasLib.centeredGradient` forms a Euclidean gradient approximation from symmetric
+difference quotients along the standard coordinate axes. On an open convex domain,
+a `C²` function with `γ`-Lipschitz Hessian has a cubic remainder in the symmetric
+difference, obtained by canceling the quadratic Taylor terms at opposite shifts.
+For a nonzero step `h` with the required shifted points in the domain, the resulting
+gradient error is at most `γ * h² / 6` in each coordinate and in the coordinate
+`ℓ∞` norm.
+-/
 
 public section
 

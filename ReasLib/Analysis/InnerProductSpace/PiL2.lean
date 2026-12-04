@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -6,6 +11,24 @@ public import ReasLib.Analysis.Normed.Lp.PiLp
 import Mathlib.Tactic.Ext
 import Mathlib.Tactic.FinCases
 public import ReasLib.Algebra.Group.BlockUpdate
+
+/-!
+# Coordinate sums and squared distances in finite ℓ² products
+
+In a finite product of real inner product spaces, the adjoint of diagonal
+duplication sums the coordinates. For a nonempty product, a tuple difference
+splits orthogonally into a constant average correction and a zero-sum
+remainder.
+
+In real Euclidean coordinate space, squared distance splits into the
+contributions of the leading coordinates and the squared distance between
+the tails. The module also describes how a single block update changes
+the sum of the blocks' dual representatives.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 12.
+-/
 
 @[expose] public section
 

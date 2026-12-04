@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.PushoutI
@@ -7,6 +13,20 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import ReasLib.GroupTheory.TreeProduct
+
+/-!
+# Subgroup intersections with conjugates of amalgamated factors
+
+For a subgroup of an indexed amalgamated free product, the intersection
+with a conjugate of a factor image is realized by pulling that conjugate back
+along the subgroup inclusion. The module also defines the normal closure
+inside the subgroup of all such intersections, taken over every factor and
+every conjugating element of the ambient product.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 universe u v w x
 

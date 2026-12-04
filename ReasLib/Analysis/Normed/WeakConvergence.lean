@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Norm approximation of weak limits
+
+Mazur's lemma gives norm-convergent approximations to the weak limit of a sequence in a real
+normed space. For each index, the approximation belongs to the convex hull of the sequence
+through that index. The coefficient formulation expresses each approximation as a finite
+weighted sum with nonnegative weights summing to one.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapter 3.
+-/
 
 open Filter
 open scoped BigOperators Topology

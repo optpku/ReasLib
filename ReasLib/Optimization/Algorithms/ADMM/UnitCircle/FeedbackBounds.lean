@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.CausalSeparation
@@ -6,6 +11,19 @@ public import ReasLib.Optimization.Algorithms.ADMM.DiscountedFeedback
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A priori bounds for discounted ADMM feedback
+
+Nonnegative total supply and strict separation for the linear feedback operator
+bound the square-summable forced input by an explicit constant times the
+disturbance norm. The constant combines the feedback-operator bound with the
+ratio of the lag-operator bound to the separation margin.
+
+For closed proper convex objectives with zero subgradients at the origin, a
+unit-circle coercivity bound and control of the discount correction give one
+such constant for every homotopy parameter in `[0, 1]` at a fixed strict discount.
+-/
 
 public section
 

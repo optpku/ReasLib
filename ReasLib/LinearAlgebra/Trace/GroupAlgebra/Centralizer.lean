@@ -9,6 +9,15 @@ module
 public import ReasLib.LinearAlgebra.Trace.GroupAlgebra
 public import ReasLib.RepresentationTheory.MonoidAlgebra.Restriction
 
+/-!
+# Group-algebra traces and centralizer actions
+
+This module re-exports the finite-projective group-algebra trace, which uses the
+coefficient at the group identity modulo commutators. It also re-exports scalar
+restriction along monoid extensions and to subgroup algebras, including the
+resulting action by elements of the centralizer.
+-/
+
 @[expose] public section
 
 open Ring

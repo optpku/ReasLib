@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import ReasLib.Algebra.Module.MatlisDuality.Artinian
 public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.Bidual
 
+/-!
+# Imports for Matlis duality on finitely generated modules
+
+This module brings together the abelian category of finitely generated
+modules, the imports for the Artinian case of Matlis duality, and the
+canonical map to the bidual for a right internal Hom. The local setup uses
+an injective hull of the residue field of an Artinian local ring.
+-/
+
 @[expose] public section
 
 noncomputable section

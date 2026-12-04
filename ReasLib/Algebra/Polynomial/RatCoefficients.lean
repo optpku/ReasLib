@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -7,6 +12,19 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Rat.BigOperators
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.Ring
+
+/-!
+# Arithmetic on rational polynomial coefficient lists
+
+`Polynomial.Rat.Coefficients` represents a polynomial by rational coefficients
+in ascending order. The file defines zero-padded addition, scaling, convolution,
+natural powers, and composition, and proves that real Horner evaluation respects
+these operations.
+
+`Polynomial.Rat.affineCoefficients` computes the coefficients after substituting
+`a + b * X` by summing binomial contributions from the original coefficients.
+Evaluating the resulting list at `x` gives the original value at `a + b * x`.
+-/
 
 @[expose] public section
 

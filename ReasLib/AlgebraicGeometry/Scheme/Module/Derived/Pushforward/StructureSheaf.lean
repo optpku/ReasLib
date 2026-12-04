@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfect.FlatCoefficients
 
+/-!
+# Structure sheaves and derived pushforward
+
+This module re-exports the interfaces for Tor-amplitude, derived
+restriction to opens, and perfect pushforward with flat coefficients.
+It also makes available global sections of proper schemes over fields
+and fiber degrees, measured by the rank of the fiber's global-sections
+algebra over the residue field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

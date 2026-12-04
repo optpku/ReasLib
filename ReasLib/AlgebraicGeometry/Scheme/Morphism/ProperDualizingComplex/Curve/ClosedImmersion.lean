@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.C
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ClosedImmersion.InternalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Immersion
 
+/-!
+# Curve duality and closed immersions
+
+This module brings together the curve duality imports and the theory of
+immersions of schemes. It also re-exports the scheme version of the derived
+internal Hom comparison for a closed immersion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import ReasLib.Analysis.Calculus.SmoothCutoff
 public import ReasLib.Analysis.Calculus.ContDiff.AffineBounds
 public import ReasLib.Analysis.Calculus.ContDiff.ProductRule
+
+/-!
+# Linear functions localized by smooth cutoffs
+
+A scaled linear bump is the product of a translated and rescaled cutoff with
+the linear functional `z ↦ inner ℝ a (z - x)`. A smooth cutoff gives a smooth
+bump vanishing at the center `x`. When the cutoff is supported in the open
+unit ball, the positive scale `ρ` bounds the support radius about `x`.
+
+The first and second Fréchet derivative formulas yield bounds on the support.
+The value, first derivative and Hessian bounds scale respectively as
+`‖a‖ * ρ`, `‖a‖` and `‖a‖ / ρ`, with constants from the cutoff bounds.
+-/
 
 public section
 

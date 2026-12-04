@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+/-!
+# Imports for the Kähler different and ramification
+
+This module re-exports the zeroth Fitting ideal of relative differentials, which
+defines the Kähler different, together with the differential constructions used
+in ramification. It also brings together zero schemes of sections, associated
+points, pointwise étaleness, and the theory of locally Noetherian schemes and
+quasi-finite morphisms.
+-/
+
 @[expose] public section
 
 noncomputable section

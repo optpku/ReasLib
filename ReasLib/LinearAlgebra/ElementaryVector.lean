@@ -1,3 +1,11 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao,
+  Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang,
+  Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Algebra.Field.Basic
@@ -7,6 +15,23 @@ public import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Set.Card
+
+/-!
+# Elementary vectors of a subspace
+
+An elementary vector is a nonzero vector in a coordinate subspace whose support is
+minimal under inclusion among the supports of nonzero vectors in the subspace.
+Nonzero scaling preserves elementarity, and two elementary vectors with the same
+support are nonzero scalar multiples of one another.
+
+With finitely many coordinates there are finitely many possible supports, so one can
+choose a finite set of elementary representatives up to scaling. The elementary
+vectors also span the subspace, by cancelling a coordinate to reduce support.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 22.
+-/
 
 public section
 

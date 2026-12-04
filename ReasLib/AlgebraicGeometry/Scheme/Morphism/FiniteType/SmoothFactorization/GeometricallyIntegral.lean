@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.GeometricallyIntegralFiber.EtaleNeighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.SmoothFactorization
 
+/-!
+# Imports for smooth factorization and geometrically integral fibers
+
+This module brings together the imports for smooth factorization of finite-type
+morphisms and the study of geometrically integral fibers of finitely presented
+morphisms in étale neighborhoods.
+-/
+
 @[expose] public section
 
 open CategoryTheory

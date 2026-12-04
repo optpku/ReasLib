@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Optimization.LineSearch.Step
+
+/-!
+# Newton iteration with exact line search
+
+When the gradient norm exceeds the stopping tolerance, the direction
+solves the Hessian equation with the negative gradient as right-hand side.
+The step size minimizes the objective along the resulting ray over
+nonnegative step sizes, so every active step weakly decreases the
+objective. The trajectory records the gradient-norm stopping test and
+characterizes finite runs by a terminal index with a constant tail.
+Stopping at zero tolerance implies stationarity.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 3
+-/
 
 @[expose] public section
 

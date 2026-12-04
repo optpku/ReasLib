@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Lagrangians for finite indexed constraints
+
+The Lagrangian subtracts the sum of multiplier-weighted constraints from the
+objective. At a feasible point this gives a lower bound on the objective when
+inequality multipliers are nonnegative. Minimizing the Lagrangian over a set
+therefore gives a lower bound on every feasible objective value in that set.
+Multipliers extended by zero give a sum over equalities and tight inequalities.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 8.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Proximal.Operators.SoftThresholding
 public import ReasLib.Optimization.Proximal.Optimality
+
+/-!
+# Proximal mapping of the squared ℓ¹ norm
+
+For a positive coefficient `ρ`, the proximal mapping of the squared
+`ℓ¹` norm penalty fixes zero. At a nonzero input, a positive root `μ`
+of the scalar normalization equation makes the coordinate weights
+`λ_i = [√ρ |x_i| / √μ - 2ρ]_+` sum to one. The unique proximal point
+then has coordinates `λ_i x_i / (λ_i + 2ρ)`, equivalently obtained
+by soft thresholding with the common threshold `2 √ρ √μ`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 open WithLp (toLp)
 open scoped BigOperators

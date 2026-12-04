@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.QuadraticProgram
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# State and invariants of the dual active-set method
+
+The method treats an inequality-constrained quadratic program with a supplied
+Hessian inverse. Its state records the primal iterate, multipliers, working set,
+and matrices used to keep working-set constraints tight during a pivot. Residuals
+identify violated constraints and certify termination once they are all nonpositive.
+An optional entering constraint persists across pivots, and a minimum ratio of
+multiplier to positive dual-search component determines a leaving constraint.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

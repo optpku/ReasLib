@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.Majorant
@@ -11,6 +17,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local linear error bounds for exact line search
+
+Suppose exact line-search iterates converge to a local minimizer, the
+directions at nonstationary iterates stay uniformly acute relative to the
+negative gradient, and the local Hessian has a positive lower bound and
+finite upper bound. The norm errors then admit a nonnegative scalar
+majorant that converges Q-linearly to zero, giving at least R-linear
+convergence of the iterates.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.RingHom.Perfect.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.FiniteCohomology
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 
+/-!
+# Finiteness imports for upper shriek
+
+This module re-exports finite polynomial presentations, perfect ring maps, and
+derived coextension over commutative rings. It also collects the theory of finitely
+generated modules and the full subcategories of derived categories defined by imposing
+an object property on cohomology in every degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

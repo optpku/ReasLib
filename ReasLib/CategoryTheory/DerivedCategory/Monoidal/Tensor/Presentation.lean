@@ -10,6 +10,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor
 public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Functor
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
+/-!
+# Presentations of the derived tensor product
+
+This module re-exports the two-variable derived tensor product, the monoidal comparison maps on
+cochain complexes, and the functors on derived categories induced by exact functors. The
+two-variable construction derives the tensor bifunctor by localizing at quasi-isomorphisms in both
+variables. The cochain comparison relates tensoring after applying an additive monoidal functor
+termwise to applying that functor to the totalized tensor product.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

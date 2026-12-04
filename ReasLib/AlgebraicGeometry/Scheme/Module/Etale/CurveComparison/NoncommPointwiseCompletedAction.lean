@@ -10,6 +10,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 
+/-!
+# Pointwise evaluation of completed group ring scalars
+
+In a discrete representation of a compact group, each vector has an open
+stabilizer whose normal core is open. To evaluate a completed group ring
+element on a vector, project to the group algebra of the quotient by that
+core and take the left-coefficient sum over the vector's orbit.
+
+The kernel of this projection annihilates the vector, giving the pointwise
+continuity condition for discrete coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Action.ModuleCat

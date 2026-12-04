@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.GradientModel
 public import ReasLib.Analysis.Convex.StrongConvex.FirstOrder
 public import ReasLib.Optimization.EstimatingSequence
+
+/-!
+# Estimating sequences from strongly convex lower models
+
+Each update interpolates the preceding model with a first-order Taylor
+model plus a centered quadratic of curvature `μ`. Strong convexity makes
+that regularized Taylor model a lower bound for the objective. With
+interpolation coefficients in `[0, 1]`, the resulting model satisfies the
+affine upper estimate at each stage. If the associated weights tend to
+zero, the models and weights form an estimating sequence.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 public section
 

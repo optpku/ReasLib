@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -18,6 +19,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Strictly convex functions of one real variable
+
+This module treats the exponential, absolute powers, reciprocal and negative
+powers on the positive half-line, two square-root profiles on the unit
+interval centered at zero, negative binary entropy, and the negative
+logarithm. For functions with restricted domains, one-sided limits determine
+the endpoint values of the extended-real functions and hence their effective
+domains. Under the relevant exponent conditions, the functions are strictly
+convex and belong to `Γ₀(ℝ)`, the class of proper lower semicontinuous convex
+functions.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 public section
 

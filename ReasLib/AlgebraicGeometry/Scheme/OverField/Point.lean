@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Limits
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# The terminal scheme over a field
+
+The identity on the spectrum of a field is terminal in the slice category
+of schemes over that spectrum. `SchemeOverField.point` uses the chosen
+terminal object to represent this scheme and supplies its terminality
+and the canonical isomorphism to the chosen terminal object.
+-/
+
 @[expose] public section
 
 open CategoryTheory

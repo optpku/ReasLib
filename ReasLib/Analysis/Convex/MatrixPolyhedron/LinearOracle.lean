@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.WellDescribed
@@ -5,6 +11,25 @@ public import ReasLib.Complexity.QuerySolver
 public import ReasLib.InformationTheory.EncodingSize
 import ReasLib.Analysis.Convex.FiniteCombination
 import ReasLib.Geometry.Convex.Cone.Hull
+
+/-!
+# Linear optimization and separation for well-described polyhedra
+
+A rational separation query certifies membership or supplies a valid inequality
+strictly violated by the query point. A rational linear optimization query
+certifies emptiness, unboundedness, or attainment at a rational optimizer with its
+exact objective value.
+
+For well-described polyhedra, rational inequality and vertex–ray presentations
+supply separation and optimization answers, respectively. The equivalence of
+polynomial-time solver existence uses the recorded-runtime model, in which the
+constructed solvers record zero runtime.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 7.5.
+-/
 
 @[expose] public section
 

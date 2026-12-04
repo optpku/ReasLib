@@ -12,6 +12,18 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.CategoryTheory.Sites.Subsheaf
 
+/-!
+# Reduction of presheaves on schemes
+
+For a presheaf on schemes over a base, the images of maps from presheaves
+represented by reduced schemes generate a subpresheaf. Its fppf sheafification
+defines the reduction as a subfunctor of the original presheaf.
+
+The file also defines what it means to admit a reduced étale atlas. Such an atlas
+is a representably étale map from a reduced scheme that is locally surjective
+for the étale topology.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

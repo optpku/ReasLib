@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.BaseChange.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint.Coproduct
 
+/-!
+# Support and right adjoints to derived pushforward
+
+This module reexports base change tools for derived modules supported on
+closed subsets and tools for studying coproducts and right adjoints to
+derived pushforward. It also exposes flatness, properness, and finite
+presentation for scheme morphisms, together with Noetherian schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

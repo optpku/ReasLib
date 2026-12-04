@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Complex.RatBox
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Rational enclosures for trigonometric half-angles
+
+For an angle in `[0, π]`, both half-angle coordinates are nonnegative.
+A rational interval enclosing the original cosine gives intervals for
+the radicands `(1 + cos t) / 2` and `(1 - cos t) / 2`. A decidable
+square-root check certifies that a proposed rational rectangle encloses
+the cosine and sine of the half-angle.
+-/
 
 @[expose] public section
 

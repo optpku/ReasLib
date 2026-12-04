@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Analysis.Convex.Subgradient
 import Mathlib.Tactic.Abel
+
+/-!
+# Subgradient iterations
+
+The recursive iteration subtracts the stepsize times the selected direction
+at the current point. Admissibility requires the direction to satisfy the
+subgradient inequality and the stepsize to be positive.
+
+For sequences of real coordinate vectors, the module also gives a
+stagewise subgradient trajectory predicate and expresses any iterate
+satisfying the update as the initial point plus the sum of its increments.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

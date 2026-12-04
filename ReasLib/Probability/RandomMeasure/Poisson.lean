@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomMeasure
@@ -8,6 +14,22 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 import ReasLib.Probability.Distributions.Poisson.Moments
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
+
+/-!
+# Poisson point processes
+
+A Poisson point process is a random measure with independent increments whose counts on
+bounded measurable sets of finite intensity have Poisson laws. This module defines the
+law of the process and computes the joint Laplace transform of counts on finitely many
+disjoint cells by factoring the expectation into one-cell terms.
+
+The module also defines the void probabilities and formulates the void characterization
+for count-valued random measures with an intensity that vanishes on singletons.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Cancellation
 public import ReasLib.RingTheory.Flatness.LocalCriterion.ClosedFiber.FinitePresentation
 
+/-!
+# Scheme fibers and the finitely presented flatness criterion
+
+This module re-exports flatness loci, supports of scheme modules, fibers of
+composite morphisms, and flatness for scheme morphisms. It also exposes
+cancellation for finite presentation and the local algebra interface for the
+closed-fiber criterion under essential finite presentation hypotheses.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

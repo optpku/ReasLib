@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -11,6 +16,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Lipschitz
 import ReasLib.Analysis.InnerProductSpace.Cocoercive.Residual
 import ReasLib.Analysis.InnerProductSpace.WeakConvergence
+
+/-!
+# Demiclosedness of nonexpansive residuals
+
+`Function.DemiclosedAt` expresses a sequential graph condition for weak convergence
+of inputs and norm convergence of outputs. Browder's principle gives this condition
+for the residual `Id - T` of a nonexpansive map on a subset of a real Hilbert
+space whenever the weak limit belongs to the subset.
+
+In particular, a weak limit in the domain is a fixed point when the residuals
+converge to zero in norm. A weakly sequentially closed domain ensures membership
+of the limit.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 @[expose] public section
 

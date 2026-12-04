@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived.Canonical
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import Mathlib.CategoryTheory.IsomorphismClasses
 
+/-!
+# Higher direct image imports for completed crystalline sites
+
+This module brings together the completed crystalline site and pushforward
+imports with right derived functors and the Milnor construction for sequential
+inverse systems. The latter forms a cokernel of the difference map on the
+product of the terms in the system.
+-/
+
 @[expose] public section
 
 noncomputable section

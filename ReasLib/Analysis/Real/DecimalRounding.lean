@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Three-decimal rounding tolerance
+
+`Rat.roundsToThreeDecimals exact displayed` expresses that two rational
+values differ by strictly less than `1 / 2000`. The strict inequality
+excludes ties at half a thousandth.
+-/
 
 public section
 

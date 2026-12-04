@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Restricting local deformations of scheme morphisms
+
+Given a candidate lift from an open subscheme of a thickened source to a thickened
+target, `restrictHom` restricts the map to a smaller open by precomposing with
+the open immersion. These restrictions are used to compare local lifts on overlaps.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

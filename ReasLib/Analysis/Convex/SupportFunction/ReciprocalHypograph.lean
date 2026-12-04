@@ -12,6 +12,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Support function of the negative reciprocal hypograph
+
+For the planar region given by `x₀ < 0` and `x₁ ≤ 1 / x₀`, the support value
+in direction `y` is `-2 √(y₀ y₁)` when both coordinates of `y` are nonnegative
+and is positive infinity if either coordinate is negative. The finite bound is
+attained in strictly positive directions and vanishes on the nonnegative axes.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 13.
+-/
+
 public section
 
 namespace SupportFunction

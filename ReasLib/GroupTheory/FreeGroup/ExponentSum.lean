@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.End
@@ -6,6 +11,17 @@ public import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Tactic.Ring
 import ReasLib.GroupTheory.FreeGroup.ElementaryNielsen
+
+/-!
+# Exponent sums in free groups
+
+The exponent sum at a generator is the integer-valued homomorphism
+that takes that generator to one and every other generator to zero.
+For any two distinct generators, an automorphism can make the
+exponent sum of a given word vanish at one of them. Elementary
+Nielsen transvections act by integer shears on the two exponent
+sums, so the proof reduces them by Euclidean division.
+-/
 
 public section
 

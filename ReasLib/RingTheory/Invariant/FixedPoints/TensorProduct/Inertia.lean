@@ -14,6 +14,15 @@ public import Mathlib.RingTheory.Ideal.Over
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAction
 
+/-!
+# Right-factor actions on tensor products and ideals lying over ideals
+
+This module re-exports the scoped algebra structure on a tensor product over its right
+factor and the algebra endomorphisms induced by a monoid acting on that factor.
+It also re-exports the relation that one ideal lies over another when its contraction
+along the algebra map is the given ideal.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct Algebra.TensorProduct.Right Algebra.TensorProduct.RightAction

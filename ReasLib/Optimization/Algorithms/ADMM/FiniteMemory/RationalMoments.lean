@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.List.GetD
@@ -5,6 +10,17 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalComputat
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrices
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Rational tables of interpolation moments
+
+The tables give interpolation moments in the two function blocks at the
+memory-six lower endpoint, the fourth certificate's upper endpoint, and the
+third certificate's lower endpoint. Rows index interpolation sites with the
+origin first, and columns index paired history coordinates in scalar order.
+For the memory-six lower endpoint, the tabulated values are verified against
+the weighted sums of position differences.
+-/
 
 @[expose] public section
 

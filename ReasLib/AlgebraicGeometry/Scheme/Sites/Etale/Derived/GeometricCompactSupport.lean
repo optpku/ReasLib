@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupportTrace
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 
+/-!
+# Geometric compactly supported étale cohomology setup
+
+This module sets up the operations for compactly supported cohomology after
+extending the base field in positive characteristic. The coefficients form a
+finite Noetherian ring. The setup assumes exact inverse image for the change of
+base and right-derived global sections, and imports the cohomology sequences
+associated with triangles in a derived category.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

@@ -13,6 +13,23 @@ import ReasLib.LinearAlgebra.AffineSubspace.Direction
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Linarith
 
+/-!
+# Support functions and affine subspaces
+
+The finite support of an affine subspace in a direction is the negative
+of the support in the opposite direction. For a nonempty convex set,
+this identity in every finite support direction characterizes affine
+subspaces.
+
+On any nonempty set, the identity in a single direction makes the pairing
+constant in that direction. The origin belongs to the affine span
+exactly when all such constant pairings vanish.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 13.
+-/
+
 public section
 
 open scoped Matrix

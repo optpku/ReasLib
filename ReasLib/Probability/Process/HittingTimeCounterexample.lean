@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.HittingTime
+
+/-!
+# A measurability counterexample at a first entrance time
+
+The process `delayedJump` starts at zero, then takes the value ten on positive
+samples and zero elsewhere. Its first entrance into the nonnegative half-line
+is time zero, so the natural filtration gives a trivial stopping-time
+σ-algebra. The event of ever exceeding five is the positive half-line in the
+sample space, and hence is not measurable at that stopping time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

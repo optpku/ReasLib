@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -19,6 +24,24 @@ public import ReasLib.Analysis.Calculus.LSmooth
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import ReasLib.Analysis.Convex.InfimalConvolution.Smooth
+
+/-!
+# Proximal mappings and gradients of Moreau envelopes
+
+For a proper lower semicontinuous convex function, the proximal point of a
+positively scaled Moreau envelope lies on the segment from the input to a
+proximal point of the original function at a combined scale. The formula
+follows by completing the square in the two nested minimizations.
+
+The real-valued envelope with parameter `μ > 0` has gradient `(x - u) / μ`,
+where `u` is the proximal point of `μ • f` at `x`. The module bounds the
+first-order remainder by a quadratic and proves global `1 / μ`-smoothness
+on proper real inner-product spaces.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

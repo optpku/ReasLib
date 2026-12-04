@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.Excellent
 public import ReasLib.RingTheory.Ideal.MinimalPrime.TopDimension
 public import ReasLib.RingTheory.Normal.Ring
 
+/-!
+# Ingredients for Hartshorne–Lichtenbaum vanishing
+
+This module brings together local cohomological dimension, Krull dimension for
+maximal-ideal completions, and the ring-theoretic notions of excellence and normality.
+It also reexports the set of minimal primes whose quotients have the same Krull
+dimension as the original ring.
+-/
+
 @[expose] public section
 
 open IsLocalRing

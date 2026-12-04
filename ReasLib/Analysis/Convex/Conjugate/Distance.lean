@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Distance
@@ -9,6 +15,21 @@ import ReasLib.Analysis.Convex.Conjugate.Envelope
 import ReasLib.Analysis.Convex.AffineMinorant.Proper
 import ReasLib.Analysis.Normed.Lp.Dual
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+/-!
+# Fenchel conjugates of sup-norm distances
+
+The conjugate of the sup-norm distance to a nonempty convex set equals the
+set's support function on the closed ℓ¹ unit ball and is positive infinity
+outside. For a subspace it becomes the indicator of the intersection of that
+ball with the orthogonal complement. The support function of this intersection
+gives the best sup-norm approximation error by vectors in the span of a finite
+family.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

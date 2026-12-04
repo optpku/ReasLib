@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+/-!
+# Polynomial bounds for dependent query solvers
+
+A query solver assigns each query an answer in a type that may depend on
+the query. It also records a runtime bounded by a natural-coefficient
+polynomial in the query's encoding size. The runtime is supplied
+independently of evaluation of the answer map, and any dependent answer
+map can be packaged with zero recorded runtime. This interface is used
+for separation and optimization queries.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
 
 @[expose] public section
 

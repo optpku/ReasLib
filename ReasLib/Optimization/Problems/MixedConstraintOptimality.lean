@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.StandardConstraintProblem
@@ -6,6 +12,22 @@ public import ReasLib.Optimization.Problems.IndexedConstraintProblem.LinearizedF
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Optimality conditions for mixed constraints
+
+The Euclidean mixed-constraint formulation inherits its Lagrangian, linearized
+feasible directions, and Karush–Kuhn–Tucker conditions from the indexed problem.
+The module packages a second-order sufficient condition using pointwise `C²`
+data and positivity of the Lagrangian Hessian on every nonzero linearized
+feasible direction. It also bounds the multiplier-weighted constraint sum below
+by the negative product of the multiplier ℓ∞ norm and the violation ℓ₁ norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.6.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,21 @@ public import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.NormalCone
 public import ReasLib.Analysis.Convex.ConstrainedOptimality
 
+/-!
+# Optimality on the standard simplex
+
+The normal cone to the standard simplex is described in coordinates by a
+scalar multiplier. With the sign convention for a minimizing subgradient,
+its coordinates equal the multiplier on the positive support and are at
+least the multiplier at zero coordinates. Under a relative interior
+qualification, a feasible point minimizes a proper convex function exactly
+when it admits a subgradient satisfying this condition.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

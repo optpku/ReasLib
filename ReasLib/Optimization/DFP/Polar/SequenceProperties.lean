@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.Polar.PlanarCounterexample
 public import ReasLib.Optimization.DFP.Polar.SequenceAsymptotics
+
+/-!
+# Sequence properties of the planar strong-Wolfe counterexample
+
+The prescribed DFP trajectory has alternating decreases and increases in gradient
+norm, step lengths comparable to the squared cycle scale, and infinite total
+length. The normalized secant curvature tends to one, while the inverse-Hessian
+determinant, the free coefficient, and Xu's scalar have quartic asymptotics.
+The free coefficient is eventually comparable to the product of consecutive
+step lengths, and the ratio from the odd Xu scalar to the next even one tends
+to a value greater than four.
+
+The counterexample family realizes these estimates in canonical strong-Wolfe
+runs with the same prescribed points, gradients, and matrices.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Matrix.Order
+
+/-!
+# A sparse quasi-Newton matrix
+
+A sparsity pattern masks a secant displacement separately in each row. The
+resulting matrix is multiplied entrywise by its transpose, and the squared row
+norms are added to the diagonal. A sum-of-squares identity for the quadratic
+form gives positive semidefiniteness and shows that positive definiteness is
+equivalent to a nonzero determinant.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 public section
 

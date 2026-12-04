@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Exponential
@@ -8,6 +14,21 @@ public import Mathlib.Data.Sign.Defs
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The Ising model on a finite graph
+
+An Ising configuration assigns a spin in `{-1, 1}` to each vertex. The
+Hamiltonian counts edges whose endpoint spins disagree, and normalizing the
+Boltzmann weights gives positive mass to every configuration. The module defines
+a proposal that flips the spin at a uniformly chosen site, expresses the resulting
+energy change in terms of its neighbors, and gives the logistic formula for
+the single-site conditional probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

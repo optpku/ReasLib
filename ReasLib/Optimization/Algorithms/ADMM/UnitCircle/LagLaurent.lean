@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurent
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.LagReindexing
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.RefinedEndpointWeights
 
 import Mathlib.Tactic.LinearCombination
+
+/-!
+# Rational Laurent form of the undiscounted lag multiplier
+
+Each signed lag contributes its rational weight times `1 - z ^ lag` to
+the multiplier for its block. Adding the common origin weight gives a
+Laurent list whose evaluation agrees with the analytic lag multiplier at
+discount one. Collecting the constant terms into a single coefficient
+preserves the evaluation at every complex point.
+-/
 
 @[expose] public section
 

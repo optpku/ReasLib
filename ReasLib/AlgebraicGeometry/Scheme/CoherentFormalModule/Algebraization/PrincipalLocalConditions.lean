@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 
+/-!
+# Local conditions for formal completion
+
+This module re-exports coherent completion and the extension of the defining
+ideal to stalks. It collects associated primes and Serre's regularity and depth
+conditions, together with dualizing complexes and the Noetherian property of
+open subschemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

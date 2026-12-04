@@ -10,6 +10,20 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Weighted paths on four vertices
+
+`NumericalType.IsLinearFourConfiguration` specifies four weight patterns
+on an ordered path of four vertices. The weights can be constant, change
+by a factor of two at the last vertex, or double after the second vertex.
+In every pattern the restricted intersection matrix has diagonal entries
+equal to minus twice the corresponding weights. Consecutive vertices
+intersect with the larger of their weights, and nonconsecutive vertices
+have zero intersection. The predicate also imposes the multiplicity
+inequalities that make the product of this matrix with the restricted
+multiplicity vector componentwise nonpositive.
+-/
+
 @[expose] public section
 
 /-- The four possible weighted linear configurations obtained by restricting a

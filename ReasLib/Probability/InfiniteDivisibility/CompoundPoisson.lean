@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.CompoundPoisson
 import ReasLib.Probability.InfiniteDivisibility.PowerLimits
 import Mathlib.MeasureTheory.Measure.LevyConvergence
+
+/-!
+# Compound Poisson approximation of infinitely divisible laws
+
+A probability law on the real line is infinitely divisible exactly when it
+is a weak limit of compound Poisson laws with finite jump measures on the
+punctured real line. The approximation uses convolution roots and
+convergence of characteristic functions. An atom at zero can be removed
+from the jump measure without changing the compound Poisson law. The
+converse uses closure of infinite divisibility under weak limits.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

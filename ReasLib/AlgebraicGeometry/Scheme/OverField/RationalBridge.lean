@@ -16,6 +16,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Compleme
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
 
+/-!
+# Component intersections for rational bridges
+
+For an irreducible component of a scheme over a field, this module constructs the
+component with its reduced closed subscheme structure and the scheme-theoretic
+closure of its open complement. It forms their scheme-theoretic intersection
+from the sum of their ideal sheaves and gives the two canonical inclusions.
+
+The predicate `SectionDegreeTwo` expresses that the target's global sections
+form a field and that the induced algebra on the source's global sections has
+rank two over that field.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

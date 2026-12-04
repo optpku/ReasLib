@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvexity
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.Data.EReal.Operations
+
+/-!
+# Removing the quadratic term from a strongly convex function
+
+For a positive modulus `σ`, strong convexity is equivalent to convexity
+after subtracting `x ↦ (σ / 2) * ‖x‖²`. The module states this for extended-real
+functions that avoid `-∞` and for their real parts on the effective domain.
+It also converts a quadratic subgradient lower bound at `x` into an affine
+support of the shifted function by replacing the subgradient `u` with
+`u - σ • x`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+-/
 
 @[expose] public section
 

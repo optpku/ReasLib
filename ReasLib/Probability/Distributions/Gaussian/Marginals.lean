@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+
+/-!
+# Gaussian marginals without joint Gaussianity
+
+A standard Gaussian variable and its product with an independent fair sign
+each have standard Gaussian law. Their pair fails to have a Gaussian law
+because the difference has an atom at zero and also has positive mass away
+from zero. The construction uses a probability measure on `ℝ × Bool`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

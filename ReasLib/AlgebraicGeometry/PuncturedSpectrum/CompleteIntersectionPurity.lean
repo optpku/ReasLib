@@ -10,6 +10,15 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import ReasLib.RingTheory.CompleteIntersection.Local
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.Purity
 
+/-!
+# Complete intersections and purity of the punctured spectrum
+
+This module brings together Krull dimension, the local complete intersection condition, and
+purity for the punctured spectrum. The complete intersection condition on a Noetherian local ring
+is defined using its maximal-ideal completion. Purity asks whether every finite étale cover of the
+punctured spectrum extends, up to isomorphism, over the whole spectrum.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

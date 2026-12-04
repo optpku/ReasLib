@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.KTheory.Milnor.Basic
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
+/-!
+# Degree-one Milnor K-theory
+
+For a field `F`, the square-zero truncation of the tensor algebra retains the scalar
+and degree-one components. Products of two degree-one generators vanish under this
+truncation, so it kills the Steinberg ideal and descends to the Milnor K-ring.
+Projecting onto the degree-one component gives the additive homomorphism
+`MilnorK.degreeOneInverse` from `K₁ᴹ(F)` to `Additive Fˣ`.
+-/
+
 @[expose] public section
 
 noncomputable section

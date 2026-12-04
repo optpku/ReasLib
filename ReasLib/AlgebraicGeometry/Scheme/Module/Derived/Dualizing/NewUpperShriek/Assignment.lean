@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.Relative
 
+/-!
+# Bounded-below coherent complexes for exceptional inverse image
+
+For a scheme `X`, `DerivedCoh.Plus X` denotes the bounded-below derived category of
+modules with coherent cohomology. For a scheme of finite type over a Noetherian
+base, `coherentOfPlus` views such a complex in the derived category with coherent
+cohomology by forgetting its lower bound. The module also supplies the identity
+comparison for the induced functor on homotopy categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

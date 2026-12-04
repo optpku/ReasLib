@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pushout.Gluing
 
+/-!
+# Pushout gluing of algebraic spaces
+
+This module re-exports the setup for gluing algebraic spaces over a thickening–affine
+pushout `Y ⨿_X X'`. The gluing problem relates spaces over the pushout to pairs of spaces
+over `Y` and `X'` whose pullbacks to `X` are identified.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDifferentiability
@@ -11,6 +17,21 @@ public import Mathlib.Tactic.FunProp
 public import ReasLib.Analysis.Convex.Subdifferential.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.Gradient
 public import ReasLib.Lean.PrivateAccess
+
+/-!
+# Stationary points of composite objectives
+
+For an extended-real objective `f + g`, stationarity means that the negative
+gradient functional of the differentiable term `f` belongs to the subdifferential
+of `g`. For proper summands with convex `g`, local minimality implies stationarity
+at a differentiability point in the effective domain of `g`, provided that domain
+lies in the interior of the finite domain of `f`. If `f` is also convex,
+stationarity characterizes global minimizers.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

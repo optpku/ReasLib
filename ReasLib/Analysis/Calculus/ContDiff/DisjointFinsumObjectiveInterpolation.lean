@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumCenterInterpolation
 public import ReasLib.Analysis.Calculus.ContDiff.ZeroExtensionJets.Outside
 public import ReasLib.Analysis.Convex.HessianPerturbation.Interpolation
+
+/-!
+# Objective interpolation by disjoint sums
+
+A pointwise finite sum of smooth perturbations supported in disjoint shrinking
+balls transfers the value and gradient of each summand to the sum at its center
+outside the closed set containing the cluster points. The same formulas hold
+for the sum extended by zero on that set.
+
+Adding either perturbation to a translated half squared norm retains the
+quadratic's value at centers where the summand vanishes. The gradient is the
+displacement from the quadratic's center plus the centered summand's gradient.
+-/
 
 public section
 

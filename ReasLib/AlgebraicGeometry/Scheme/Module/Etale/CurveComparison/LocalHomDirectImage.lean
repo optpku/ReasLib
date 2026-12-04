@@ -8,6 +8,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricSource
 
+/-!
+# Small étale pullback and direct image for local Hom
+
+For a scheme morphism `f : X ⟶ Y`, base change of étale objects induces
+pullback of sheaves of `R`-modules from `Y` to `X`. Precomposition along
+the same site functor gives direct image from `X` to `Y` for sheaves of
+modules over a ring `S`. These are the sheaf functors used in the local
+Hom comparison.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -17,6 +18,25 @@ public import ReasLib.LinearAlgebra.Matrix.ModifiedCholesky
 public import ReasLib.LinearAlgebra.Matrix.UnitLowerTriangular
 public import ReasLib.Optimization.Algorithms.NegativeCurvaturePivot
 public import ReasLib.Optimization.LineSearch.Step
+
+/-!
+# The negative-curvature direction method
+
+A modified Cholesky factorization supplies a linear-system direction when the
+gradient norm exceeds the tolerance. For a small gradient, a negative pivot
+score yields a direction from a transposed triangular solve. The sign is
+chosen so that the direction has nonpositive pairing with the gradient.
+The file proves that a negative pivot score gives negative Hessian curvature.
+
+The finite run records decrease up to termination by a small-gradient pivot
+test or a step that fails to decrease the objective. The infinite
+zero-tolerance formulation also admits a uniform descent condition.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 3
+-/
 
 @[expose] public section
 

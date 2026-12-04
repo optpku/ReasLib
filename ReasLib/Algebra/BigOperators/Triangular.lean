@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -7,6 +12,18 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Sort
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Triangular numbers and sums of distinct indices
+
+The sum of the first `k` positive integers, taken in the reals, is
+`Nat.choose (k + 1) 2`. The formula is available for sums over `Finset.range k`
+and over `Fin k`.
+
+For any finite set of distinct natural indices, the sum of the indices increased
+by one is bounded below by the triangular number for the set's cardinality.
+The same bound applies to subsets of `Fin n`.
+-/
 
 open scoped BigOperators
 

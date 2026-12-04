@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal
 
+/-!
+# Instances for Artinian local algebras
+
+The carrier of an object of `ArtinianLocalAlgCat Λ k` comes with a
+`Λ`-algebra structure and is a local Artinian ring. This module registers
+these stored structures as typeclass instances. It also registers that each
+morphism is a local ring homomorphism, so an element of the source is a unit
+whenever its image is a unit.
+-/
+
 @[expose] public section
 
 universe u

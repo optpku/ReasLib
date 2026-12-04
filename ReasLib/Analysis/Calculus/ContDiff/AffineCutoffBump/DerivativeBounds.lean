@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.AffineCutoffBump
+
+/-!
+# Higher derivative bounds for scaled linear bumps
+
+For a smooth compactly supported cutoff with support in the open unit ball,
+the order-`m` Fréchet derivative of the associated scaled linear bump is
+bounded everywhere by `K * ‖a‖ * ρ * (ρ⁻¹) ^ m`. The constant `K` depends only
+on the cutoff and the derivative order. The estimate holds uniformly over
+centers, linear coefficients `a` and positive scales `ρ`.
+-/
 
 public section
 

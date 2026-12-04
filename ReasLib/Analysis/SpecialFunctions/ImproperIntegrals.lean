@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Integral.Improper
@@ -8,6 +14,24 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Continuity
 public import Mathlib.Tactic.GCongr
+
+/-!
+# Improper integrals of elementary functions
+
+The power integral test gives the convergence thresholds and values of
+the integrals of `x^(-p)` at zero and at infinity. A comparison
+with `3 / x²` proves convergence of an oscillatory integral. The
+integral of `2 / (x² - 1)` from two to infinity equals `log 3`,
+although each partial fraction has a divergent integral there.
+
+On the real line, `1 / (1 + x²)` integrates to `π`. The sign
+function has zero integrals on symmetric intervals and a divergent
+improper integral on each right-hand ray starting at a negative point.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 5, Section 5.5.
+-/
 
 public section
 

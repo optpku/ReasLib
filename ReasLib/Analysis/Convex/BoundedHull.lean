@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
 public import ReasLib.Analysis.MetricSpace.Bounded
+
+/-!
+# Boundedness from convex hulls of sequence prefixes
+
+The convex hull of each finite prefix of a sequence lies in the convex hull
+of its full range. If the original sequence is bounded, any two sequences
+whose terms lie in the corresponding prefix hulls have bounded joint range
+with the original sequence. A uniform squared-distance bound from a fixed
+point is sufficient for the original sequence to be bounded.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2nd ed., 2018), Chapter 6.
+-/
 
 public section
 

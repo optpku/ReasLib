@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.InverseUpdate
+
+/-!
+# Residual form of the inverse BFGS update
+
+The inverse BFGS correction for a step `s` and a gradient difference `y` can be
+written in terms of the column residual `s - H y` and the row residual
+`sᵀ - yᵀ H`. This identity holds for an arbitrary real matrix `H`. When the
+curvature pairing `sᵀ y` vanishes, totalized inversion makes the correction zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 6, for the inverse BFGS update used in collinear scaling.
+-/
 
 public section
 

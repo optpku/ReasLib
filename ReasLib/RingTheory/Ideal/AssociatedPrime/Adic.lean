@@ -10,6 +10,14 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Defs
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 
+/-!
+# Associated primes of modules and adic completion
+
+This module re-exports the basic theory of adic completion and the definition of
+the tensor product of modules. It also re-exports the theory of associated primes
+witnessed by a module element whose annihilator is the prime ideal itself.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

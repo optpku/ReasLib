@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.TransitionMatrix
@@ -5,6 +11,20 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Moments of stochastic rows
+
+On a countable state space, the real-valued entries of a stochastic row sum to one.
+If two rows are supported on the same set of at most three states, their first and
+second moments under an injective real-valued observable determine whether they agree.
+The proof reduces the row sums to finite sums and separates the masses with polynomials
+that vanish at the other support values.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

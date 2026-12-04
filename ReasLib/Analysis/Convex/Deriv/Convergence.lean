@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Deriv
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Convergence of derivatives of convex functions
+
+Pointwise convergence of convex functions on a real neighborhood implies
+convergence of their derivatives at its center when the limit and the
+approximants are differentiable there. For a sequence of differentiable
+convex functions on an open interval with differentiable convex limit,
+the derivatives converge uniformly on each compact subinterval. The
+uniform convergence uses monotonicity of the approximating derivatives
+and continuity of the limiting derivative.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 25.
+-/
 
 public section
 

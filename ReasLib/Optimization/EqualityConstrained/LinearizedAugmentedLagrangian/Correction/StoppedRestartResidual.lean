@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Integration
 public import ReasLib.MeasureTheory.MeasurableSpace.CountableCover
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedSelection
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.CertifiedStoppedRestart
+
+/-!
+# Residual of the first successful stopped correction attempt
+
+Each fixed attempt contributes a success-restricted integral of its selected squared KKT
+residual. The event that this attempt is the first success intersects its success event
+with all earlier failures. Independence factors out the earlier failures, so a uniform
+success-restricted bound controls the residual mean square of the returned pair.
+
+The returned primal point and multiplier are almost everywhere measurable under
+almost-sure termination. The certified restart's residual rate gives a sufficient
+iteration bound for a stochastic ε-KKT pair.
+-/
 
 public section
 

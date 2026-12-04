@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.ContinuousOn
+
+/-!
+# Continuity on neighborhoods and subspaces
+
+Continuity at a point between pseudometric spaces is equivalent to the existence
+of an open neighborhood of the point mapping into each open neighborhood of its
+image. For real-valued maps on a subset, it suffices to check relative openness
+of preimages of intervals with rational endpoints.
+
+Continuity at an ambient point passes to a domain restriction. A continuous
+left inverse of a map also lets one deduce continuity on the image of a set
+from continuity of the composite on the set.
+
+## References
+
+* Jiri Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 7.5.
+-/
 
 @[expose] public section
 

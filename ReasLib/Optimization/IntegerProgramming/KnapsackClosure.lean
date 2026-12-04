@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
@@ -5,6 +11,21 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Set.Basic
+
+/-!
+# The binary minimal-cover closure
+
+For a finite knapsack with natural weights and capacity, a binary vector is
+feasible exactly when it satisfies every minimal-cover inequality. A feasible
+selection omits at least one item from each cover. Conversely, an overweight
+selection contains an inclusion-minimal overweight subset, whose inequality it
+violates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.2.
+-/
 
 open scoped BigOperators
 

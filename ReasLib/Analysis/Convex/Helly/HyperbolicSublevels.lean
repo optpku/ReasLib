@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -10,6 +16,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Hyperbolic sublevels and an infinite Helly counterexample
+
+The two planar profiles `√(x₀² + 1) - x₁` and `√(x₁² + 1) - x₀` have
+disjoint zero sublevels with a common diagonal recession direction. Their
+positive sublevels are closed and convex. Every finite subfamily intersects,
+while the full intersection is empty. The module also refutes a universal
+zero-infimum claim for nonnegative combinations of the profiles, since the
+first profile alone is unbounded below along the vertical ray.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 21.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism.Relative
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.BaseChange
 
+/-!
+# Base change imports for relative crystalline sites
+
+This module re-exports the relative crystalline ringed topos imports and the
+derived base change imports for modules on ringed topoi. These bring together
+crystalline coefficients, derived pullback and pushforward, and comparison of
+the actions of base scalars on derived sections.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

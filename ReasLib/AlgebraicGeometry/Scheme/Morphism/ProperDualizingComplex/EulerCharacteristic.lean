@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.EulerCharacteri
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.CohenMacaulay
 
+/-!
+# Euler characteristics and curve duality
+
+This module brings together curve duality, the Cohen–Macaulay condition,
+and Euler characteristics. The imports cover both the homological Euler
+characteristic and the alternating sum of cohomology dimensions for a
+coherent sheaf on a scheme proper over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

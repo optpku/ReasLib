@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -7,6 +13,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Conditional convergence of the decaying sine integral
+
+The improper integral of `sin x / (1 + x)` on the nonnegative real axis
+converges. Integration by parts reduces the finite-interval integral to a
+boundary term and an absolutely integrable cosine remainder with denominator
+`(1 + x)^2`.
+
+The absolute value has divergent integral on the same ray. Its integrals over
+successive intervals of length `π` admit a lower bound whose sum diverges
+by comparison with the harmonic series.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 4.
+-/
 
 public section
 

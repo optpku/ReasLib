@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.DualProjected
@@ -14,6 +20,23 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Primal averages for the dual projected subgradient method
+
+The full-history and suffix averages normalize the weights
+`γ_n / ‖g(x^n)‖₂` over their respective windows. If any constraint vector
+vanishes in the window, the average is defined to be the current iterate.
+
+A squared-distance estimate for the multiplier update telescopes over each
+window. Convexity then bounds the objective gap plus a positive multiple of
+the constraint violation at the averaged point. A complementary bound from
+strict feasibility controls how negative the objective gap can be.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

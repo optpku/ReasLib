@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.ChernCharacter
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Dual
 
+/-!
+# Imports for the Chow Chern character of dual bundles
+
+This module re-exports the Chow cohomology Chern character module
+together with the Chern class module for duals of finite locally free
+scheme modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

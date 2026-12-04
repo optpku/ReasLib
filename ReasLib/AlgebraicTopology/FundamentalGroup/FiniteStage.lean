@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup.OpenCover
 import ReasLib.Topology.Homotopy.FiniteCover
 public import Mathlib.CategoryTheory.Limits.IsLimit
+
+/-!
+# Fundamental groups of finite unions in an open cover
+
+Let `O` be an open cover closed under nonempty finite intersections, and let `x`
+lie in every member. A finite stage is a nonempty finite subcollection closed
+under nonempty finite intersections. `finiteStageDiagram` assigns to each stage
+the fundamental group of its union at `x`, with maps induced by inclusions.
+`finiteStageIsColimit` identifies the ambient fundamental group `π₁(X, x)` as
+the colimit of this diagram via the maps induced by inclusion into `X`.
+
+Compactness places each loop and each homotopy of loops in a finite stage
+union. Common refinements let a compatible family of homomorphisms on the
+stages assign a value to each loop class independently of the stage and the
+representative.
+-/
 
 public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Geometry.Euclidean.Projection
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
+
+/-!
+# Metric projection onto closed affine subspaces
+
+For a nonempty closed affine subspace of a real Hilbert space, the closest-point
+projection agrees with orthogonal projection. A point `p` is the projection of
+`x` exactly when `p` lies in the subspace and `x - p` is orthogonal to every
+difference of two points in it. The projection preserves affine combinations
+of two input points for every real parameter.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 universe u
 

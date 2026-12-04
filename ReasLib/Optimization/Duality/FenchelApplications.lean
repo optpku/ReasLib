@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -12,6 +13,27 @@ public import ReasLib.Combinatorics.Digraph.Flow
 public import ReasLib.Optimization.Duality.FenchelConstraints
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Applications of constrained Fenchel duality
+
+This module gives the Fenchel conjugate of a translated and linearly tilted
+objective. It also applies orthant Fenchel duality to partial affine and
+partial quadratic objectives with Tucker representations of the objective
+and its conjugate. These representations encode feasibility by coordinatewise
+nonnegativity of an affine map.
+
+For a finite directed graph, minimizing a proper closed convex function on
+the cycle space is dual to minimizing its conjugate on the tension space.
+A feasible point in the relative interior of either effective domain makes
+the two infima negatives of each other and gives attainment on the opposite
+side.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), the source for the
+  credited ReasBook project.
+-/
 
 @[expose] public section
 

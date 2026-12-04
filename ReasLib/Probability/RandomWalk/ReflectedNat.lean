@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MatrixAction
@@ -5,6 +11,22 @@ public import ReasLib.Probability.Process.Markov.IrreducibleRecurrence
 public import ReasLib.Probability.Process.Markov.Restart
 public import ReasLib.Probability.Process.Markov.ReturnCycle
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
+
+/-!
+# The reflected nearest-neighbor walk on the natural numbers
+
+The walk moves from zero to one with certainty. At a positive state it
+moves right with probability `r` and left with probability `1 - r`.
+
+For `0 < r < 1 / 2`, the geometric invariant weights normalize to a
+stationary probability distribution and every state is positive recurrent.
+At `r = 1 / 2` all states are null recurrent. For `1 / 2 < r ≤ 1` all
+states are transient.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

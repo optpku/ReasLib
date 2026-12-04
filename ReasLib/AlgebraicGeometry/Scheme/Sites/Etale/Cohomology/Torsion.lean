@@ -15,6 +15,14 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import Mathlib.GroupTheory.Torsion
 
+/-!
+# Torsion coefficients in étale cohomology
+
+This module re-exports locally torsion abelian sheaves, étale cohomology tools for
+filtered colimits, and the right-derived global sections functor. It also brings
+together bounded-below derived categories and bounds on cohomology degrees.
+-/
+
 @[expose] public section
 
 open CategoryTheory

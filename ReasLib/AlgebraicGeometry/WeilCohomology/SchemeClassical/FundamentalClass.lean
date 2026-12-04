@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Nontriviality
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Fundamental classes and closed subschemes
+
+A closed immersion allows the fundamental cycle of a subscheme to be
+pushed forward to the Chow ring of the ambient scheme. This module brings
+closed immersions into the classical cohomology setting with graded Chow
+rings and cycle pullback and pushforward.
+-/
+
 @[expose] public section
 
 noncomputable section

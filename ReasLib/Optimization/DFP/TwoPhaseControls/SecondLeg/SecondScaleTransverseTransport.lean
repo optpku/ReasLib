@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Analysis.Calculus.ContDiff.ThirdMixedJet
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseCubicJet
 public import ReasLib.Analysis.Calculus.ContDiff.PartialFDerivStationarity
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseCubicJet
+
+/-!
+# Second scale derivatives of the transverse low-gradient factor
+
+Suppose the low second-leg gradient factor has zero second derivative in signed
+scale at scale zero for all transverse parameters near `(2, 1)`. Differentiating
+this vanishing identity in the transverse variables and commuting derivatives
+shows that the transverse Fréchet derivative also has zero second scale derivative
+at zero when evaluated in any transverse direction.
+-/
 
 public section
 

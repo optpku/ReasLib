@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Real points in closed balls over `RCLike` fields
+
+If a real point belongs to a closed ball centered at `z` with radius `r`,
+it lies in the interval from `re z - r` to `re z + r`. This follows from
+the bound on the absolute value of the real part by the norm and gives
+an interval estimate for real eigenvalues in Gershgorin disks.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1, Section 1.2.
+-/
 
 public section
 

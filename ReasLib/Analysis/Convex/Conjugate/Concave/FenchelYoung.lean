@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 public import ReasLib.Analysis.Convex.Conjugate.Concave.Biconjugate
+
+/-!
+# The concave Fenchel–Young inequality
+
+For an extended-real function `g` on a finite-dimensional real coordinate space
+whose negative is proper convex, the sum of `g y` and its concave conjugate at a
+dual vector `uStar` is bounded above by the dot product of `y` and `uStar`.
+Equality holds exactly when the linear functional represented by `-uStar`
+is a subgradient of `-g` at `y`.
+-/
 
 @[expose] public section
 

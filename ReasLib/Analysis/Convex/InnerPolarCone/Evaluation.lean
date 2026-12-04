@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Cone.InnerDual
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import ReasLib.Analysis.Convex.PolarCone
+
+/-!
+# Evaluating polar cone membership by inner products
+
+In a real Hilbert space, the linear functional associated to a vector `y`
+by `InnerProductSpace.toDual` belongs to the polar cone of a set exactly
+when the inner product of `y` with every point of the set is nonpositive.
+Equivalently, `-y` belongs to the inner dual cone, which uses nonnegative
+inner products.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
 
 public section
 

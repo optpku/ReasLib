@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,18 @@ public import ReasLib.Optimization.DFP.Polar.InterpolationSum
 public import ReasLib.Optimization.DFP.Polar.RadiusProducts
 public import ReasLib.Optimization.DFP.Polar.PointGeometry
 public import ReasLib.Analysis.Convex.HessianPerturbation.Bounds
+
+/-!
+# The interpolating objective for a polar DFP orbit
+
+The objective adds disjointly supported affine corrections with smooth cutoffs
+to the quadratic `‖x‖² / 2`. These corrections realize the prescribed values,
+gradients, and identity Hessians at the polar orbit points. The cubic feedback
+bounds the correction coefficients strongly enough to give a globally
+one-half-Hölder Hessian across the limiting unit circle. Starting sufficiently
+far along the recurrence makes the Hessian uniformly close to the identity,
+giving uniform convexity and a unique minimizer at the origin.
+-/
 
 public section
 

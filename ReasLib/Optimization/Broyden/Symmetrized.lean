@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -8,6 +14,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Symmetrized Broyden updates
+
+Starting from a symmetric matrix, alternating a rank-one secant
+correction in a fixed direction with averaging with the transpose
+converges to an explicit symmetric secant update. The direction must
+have nonzero pairing with the displacement. Taking the direction to
+be the displacement gives the Powell symmetric Broyden update, and
+interchanging the secant data gives the Greenstadt inverse form.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

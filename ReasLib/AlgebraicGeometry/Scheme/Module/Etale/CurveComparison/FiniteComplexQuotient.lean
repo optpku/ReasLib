@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteCurveComplexModel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedRing
 
+/-!
+# Finite curve complexes and completed group rings
+
+This module reexports three-term cochain models of discrete representations
+and completed group rings for possibly noncommutative coefficients. These
+imports provide the finite terms and the group-ring setting for studying
+actions that factor through finite group quotients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

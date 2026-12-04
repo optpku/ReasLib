@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.TSVD.Benchmark
@@ -6,6 +11,22 @@ public import ReasLib.Order.Minimizer.FiniteDifference
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Bounds on an optimal TSVD truncation index
+
+Under exact power laws for the squared singular values and squared signal
+coefficients, and the stated noise moment assumptions, an interior
+minimizer of the expected squared estimation error has a nonpositive
+backward difference and a nonnegative forward difference. The balance
+point at which the risk increment vanishes lies between the minimizing
+index and its successor. Taking the natural floor gives the corresponding
+two adjacent candidate indices.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

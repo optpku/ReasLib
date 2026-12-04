@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Functions on a three-element finset
+
+An enumeration of a three-element finset by `Fin 3` identifies functions on
+that finset with triples of values. `Finset.arrowEquivTriple_apply` gives the
+three evaluations in enumeration order.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 14.
+-/
 
 @[expose] public section
 

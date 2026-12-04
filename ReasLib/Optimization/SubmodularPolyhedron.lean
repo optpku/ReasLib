@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -9,6 +15,23 @@ import Mathlib.Data.Fin.Embedding
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Submodular polyhedra and greedy optimization
+
+A submodular polyhedron constrains the sum of the coordinates in each subset
+by the value of a set function. For a submodular function, the tight subsets
+at a feasible point are closed under intersection and union.
+
+When the set function vanishes on the empty set, successive differences along
+the prefix chain give a feasible greedy vector. For integer-valued data and
+nonnegative objective coefficients in decreasing order, the module proves
+that this vector maximizes the linear objective.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 4.7.
+-/
 
 open scoped BigOperators
 

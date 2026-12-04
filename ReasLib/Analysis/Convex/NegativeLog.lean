@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -6,6 +12,19 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+
+/-!
+# The scalar negative logarithm and its Fenchel conjugate
+
+The scalar barrier equals `-log x` for positive `x` and takes the value
+`+∞` elsewhere. Its Fenchel conjugate is the supremum of `xy + log x`
+over positive `x`. For negative `y` this supremum is attained at `-1/y`
+and equals `-1 - log (-y)`. For nonnegative `y` it is `+∞`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 4.
+-/
 
 @[expose] public section
 

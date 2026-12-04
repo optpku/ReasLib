@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.Proximal.Scalar.Linear
 public import ReasLib.Optimization.Proximal.Radial
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Proximal mappings of signed norm penalties
+
+For `λ > 0`, the proximal mapping of `λ ‖·‖` in a real inner product
+space is radial shrinkage. It sends the closed ball of radius `λ` to zero
+and reduces the norm of every point outside that ball by `λ`. The negative
+penalty `-λ ‖·‖` increases the norm of each nonzero point by `λ` along its
+ray and has the whole sphere of radius `λ` as its proximal set at zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

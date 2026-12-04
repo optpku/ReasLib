@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -14,6 +15,19 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Deterministic KKT residual bounds for corrected LALM
+
+On an admissible prefix, perturbed stationarity and the corrected displacement
+bound the stationarity norm at a successor by a constant times the current
+base step norm. Squared feasibility equals the squared multiplier increment
+divided by the squared penalty parameter.
+
+For any transition with a predecessor, these estimates bound the squared KKT
+residual at the successor by a constant times the sum of the squared norms of
+the current and preceding base steps.
+-/
 
 public section
 

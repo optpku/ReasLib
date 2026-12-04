@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Constraints
@@ -9,6 +15,21 @@ import ReasLib.Optimization.IntegerProgramming.TotalUnimodularity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Matching polytopes of bipartite graphs
+
+On a finite bipartite graph, the matching polytope is described by nonnegative
+edge weights whose incident sum at each vertex is at most one. Requiring each
+sum to equal one gives the perfect matching polytope. Total unimodularity of
+the bipartite incidence matrix makes the degree relaxation integral, and its
+integer points are exactly matching incidence vectors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.4.
+-/
 
 public section
 

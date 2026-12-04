@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.AlmostBlowup.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.ClosedSubscheme
 
+/-!
+# Almost blowup squares and closed subscheme approximation
+
+This module re-exports imports for restricting almost blowup squares along
+open complements and studying closed subschemes under base change in inverse
+systems of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

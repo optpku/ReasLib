@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import ReasLib.Analysis.Convex.Conjugate.CoordinateSubgradient
 import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Fenchel–Young equality for finite sums
+
+Suppose a finite sum of proper convex functions satisfies Fenchel–Young equality
+at a primal point and a dual vector, and the dual vector splits into parts that
+attain the conjugate of the sum as the sum of the individual conjugates.
+Then each summand satisfies Fenchel–Young equality at the same primal point and
+its corresponding dual part. The individual Fenchel–Young gaps are nonnegative
+and sum to zero.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 public section
 

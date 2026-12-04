@@ -12,6 +12,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.DedekindDomain.Basic
 
+/-!
+# Imports for permanence properties of excellent schemes
+
+This module re-exports excellence and quasi-excellence, defined by the
+corresponding ring properties on affine neighbourhoods, alongside the theory of
+Japanese and Nagata schemes. It also brings together finite-type morphisms,
+adic completions, and Dedekind domains.
+-/
+
 @[expose] public section
 
 open CategoryTheory

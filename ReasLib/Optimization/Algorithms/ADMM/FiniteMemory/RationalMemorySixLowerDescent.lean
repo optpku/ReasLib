@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -15,6 +16,16 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerDescentPiv
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Memory-six descent at the lower endpoint
+
+The rational descent table is the difference of the symmetrized previous
+and current storage embeddings minus the supply matrix. When the
+reconstructed storage equals the tabulated storage, the descent matrix
+annihilates the two constant modes and its leading principal block has
+LDL pivots greater than `1 / 10000000`.
+-/
 
 public section
 

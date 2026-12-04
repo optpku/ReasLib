@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.MkIffOfInductiveProp
+
+/-!
+# Strong distance functions
+
+A strong distance function on a real Euclidean coordinate space is convex,
+vanishes at the origin, and dominates a fixed positive multiple of the
+coordinate ℓ₁ norm. The coordinate ℓ₁ norm itself is an instance. The lower
+bound forces the origin to be the unique zero and gives divergence to
+`+∞` along the cocompact filter, also after positive scaling.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 10.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import ReasLib.Topology.Order.StrictLocalMin
+
+/-!
+# Local minima on open balls
+
+The neighborhood definition of a local minimum is equivalent to minimizing
+on some open norm ball about the point. For a strict local minimum the
+value is strictly smaller than at every other point of the ball. The
+strict characterization also applies to open balls in pseudometric spaces.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 public section
 

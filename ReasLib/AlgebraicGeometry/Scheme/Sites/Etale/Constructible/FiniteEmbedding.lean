@@ -15,6 +15,15 @@ public import Mathlib.Topology.QuasiSeparated
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ConstantDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 
+/-!
+# Morphisms finite étale over an open of their image
+
+`CategoryTheory.Sheaf.mapsOntoClosedFiniteEtaleOverOpen` describes a morphism from
+a reduced irreducible scheme that factors through a reduced irreducible closed
+subscheme of the target. The induced map onto that subscheme is surjective and
+becomes finite étale after base change to a nonempty open of the subscheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

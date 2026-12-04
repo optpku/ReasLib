@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Depth.ExtensionAlong
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Coherent
 
+/-!
+# Depth improvement for scheme modules
+
+This module collects results and definitions used to study depth improvement
+for coherent scheme modules. Its public imports cover depth-one quotients,
+depth conditions for extension, dimension functions on specialization orders,
+Cohen–Macaulay morphisms, and pullback of coherent modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Finset.Slice
 public import Mathlib.Data.Fintype.Card
 public import ReasLib.Combinatorics.Clutter
+
+/-!
+# Steiner triple systems
+
+A Steiner triple system is a family of three-element subsets of a finite
+ground set such that every pair of points belongs to exactly one triple.
+Its order is the size of the ground set. Uniformity makes the family a
+clutter, since containment between triples forces equality. On the full
+ground set of `Fin n`, the Steiner condition already determines the order.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.6.
+-/
 
 public section
 

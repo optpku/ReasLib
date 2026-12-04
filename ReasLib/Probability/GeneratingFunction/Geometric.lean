@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Geometric
@@ -11,6 +17,23 @@ public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic.Positivity
+
+/-!
+# Generating functions of geometric laws
+
+For the number of failures before the first success with probability `p`, the
+generating function is `p / (1 - (1 - p) * s)` on the domain of convergence of
+the geometric series. At `p = 1 / 2`, the generating function is `1 / (2 - s)`
+on `[0, 1]` and admits an explicit fractional-linear formula for every positive
+iterate. The `n`th iterate at zero is `n / (n + 1)`.
+
+The fractional-linear formula also holds near one, where the iterates are
+analytic, fix one, and have derivative one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

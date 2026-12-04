@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Seminorm.OperatorNorm
 public import ReasLib.Analysis.Seminorm.CoordinateDualNorm
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Data.PNat.Defs
+
+/-!
+# Matrix operator norms and duality
+
+Under the Riesz identification of a Euclidean space with its dual, the
+primal-to-dual norm of a matrix action equals its Euclidean operator norm.
+For real matrices with positive row and column counts, the operator norm
+from ℓ¹ to ℓ∞ equals the maximum absolute entry. The latter formula is
+obtained by maximizing the absolute row pairings on the ℓ¹ unit ball.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapters 2 and 6.
+-/
 
 public section
 

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Projection
 public import ReasLib.Analysis.InnerProductSpace.Hyperplane
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Metric projections under shifts normal to a hyperplane
+
+Shifting a point along the normal of an affine hyperplane preserves the ordering of
+its distances to points on the hyperplane. Consequently the set of nearest points
+in any subset of the hyperplane is unchanged by such a shift.
+
+If the shifted point has nearest points in a set and all of them lie in the
+hyperplane, they are exactly the nearest points to the original point in the
+intersection. A coordinate version uses the Euclidean norm on real tuples.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

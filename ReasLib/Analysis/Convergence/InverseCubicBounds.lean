@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Defs
@@ -5,6 +11,15 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
+
+/-!
+# Inverse-cubic bounds at a two-thirds index
+
+An upper bound `C / k^3` valid at every positive index yields the bound
+`27 * C / N^3` at a natural index equal to `2 * N / 3), for `N > 0` and
+`C = L3 * R^3` with nonnegative parameters. The result also applies to
+objective gaps relative to a reference point.
+-/
 
 public section
 

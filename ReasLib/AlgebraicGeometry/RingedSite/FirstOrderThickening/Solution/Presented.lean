@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.ExtPres
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Translate
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Difference
 
+/-!
+# Presented solutions of first-order thickenings
+
+This module reexports polynomial presentation witnesses for the Ext^1 action of the naive
+cotangent complex, together with graph-quotient translations and the difference module for
+square-zero extensions of sheaves of rings.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Sheaf
 open SheafOfModules.RingedSite SheafOfModules.RingedSite.NaiveCotangent

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -11,6 +12,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.RationalData
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+
+/-!
+# Integer Gram intervals for the period-1024 Fourier data
+
+For each pair of vertex types and each lag, the Gram numerator interval sums the
+real and imaginary contributions of the Fourier modes using rectangles for the
+roots of unity. The Nyquist mode contributes once and the other modes contribute
+twice. All entries use the same positive denominator.
+
+Sparse signed integer coefficients express the two support normals at the
+rational upper test factor, the comparisons with the origin and other phases,
+and the scaled multiplier displacement. Bilinear interval sums evaluate the
+support pairings and the squared norm of the displacement.
+-/
 
 @[expose] public section
 

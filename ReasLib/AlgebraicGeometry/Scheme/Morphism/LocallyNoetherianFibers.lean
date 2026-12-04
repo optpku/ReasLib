@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Fppf
 
+/-!
+# Morphisms with locally Noetherian fibres
+
+The morphism property `LocallyNoetherianFibers` requires the scheme-theoretic
+fibre over each point of the target to be locally Noetherian. Each fibre is
+taken over the spectrum of the residue field at that point.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.Stopping
+
+/-!
+# Last visit times
+
+The last visit time of a discrete-time process to a set is the supremum of
+its visit times in `WithTop ℕ`. It is at most `n` exactly when every visit
+occurs by time `n`. A two-point example gives an adapted process whose
+last visit time to a measurable set fails the stopping-time criterion
+at time zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompactCharacters
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualNormalizedRootsTrace
 
+/-!
+# Finite Galois modules for local Hom and characters
+
+The definition `finiteInput` regards a discrete representation of the Galois
+group of an algebraic closure as an object of the full subcategory of finite
+type modules when its underlying module is finite. The module also imports the
+local Hom stalk and character-duality constructions used with such inputs.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme

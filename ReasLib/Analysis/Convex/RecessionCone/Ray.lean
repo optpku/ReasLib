@@ -15,6 +15,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Changyu Zou, Yunxi Duan, Zaiwen Wen
 -/
 
+/-!
+# Recession cones of affine rays
+
+The half-line parametrized by `t ↦ x + t • d` for `t ≥ 0` is nonempty and
+convex. In real coordinate space its recession cone is the ray of nonnegative
+multiples of `d`. In a real normed space a nonzero direction makes the
+half-line unbounded.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 18.
+-/
+
 public section
 
 /-- A half-line `{x + t • d | t ≥ 0}` is convex. -/

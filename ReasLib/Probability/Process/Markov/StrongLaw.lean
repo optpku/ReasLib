@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Strong
@@ -9,6 +15,22 @@ import ReasLib.Probability.Kernel.MeasureComp
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Analysis.Normed.Group.Bounded
+
+/-!
+# Conditional laws after a stopping time
+
+On countable time sets, the deterministic future-path formula extends
+to stopping times by applying it on each time slice. In particular,
+a homogeneous Markov process indexed by a countable additive submonoid
+of nonnegative reals closed under ordered differences has the strong
+Markov property. In discrete time the property is equivalent to a test
+on measurable events of the whole shifted path. Their conditional
+probabilities are the path-kernel masses at the stopped state.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

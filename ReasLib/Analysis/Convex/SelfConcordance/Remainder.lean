@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
@@ -10,6 +16,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Self-concordance from a lower Taylor remainder bound
+
+For a positive constant `M`, a global lower bound on the gap from the
+tangent plane by `ω(M * r) / M^2`, where `ω(t) = t - log (1 + t)` and
+`r` is the Hessian local norm of the displacement, controls the third
+directional derivative. The bound follows by comparison with the cubic
+Taylor coefficient in each direction and its reverse. On an open
+convex domain this gives self-concordance with constant `M` for a
+`C³` function.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 5.
+-/
 
 public section
 

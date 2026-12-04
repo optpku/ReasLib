@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -22,6 +23,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Stationarity for negative-curvature direction methods
+
+A finite run with zero tolerance and a small-gradient stop ends at a
+critical point. For an infinite zero-tolerance run, descent keeps the
+iterates in the initial relative sublevel set. If that set is closed and
+bounded, compactness gives a convergent subsequence.
+
+For a twice continuously differentiable objective on an open domain, every
+subsequential limit in the closed relative sublevel set is critical. The
+argument uses an angle bound for the directions obtained from the modified
+Cholesky systems.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

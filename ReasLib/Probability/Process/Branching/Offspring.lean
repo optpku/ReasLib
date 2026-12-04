@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Branching
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Function.AEMeasurableSequence
+
+/-!
+# Offspring arrays for branching processes
+
+The population recursion with one ancestor determines the branching process
+pointwise. If measurable generations are realized by an independent
+offspring array with a common law, the array admits a coordinatewise
+measurable modification that preserves the recursion everywhere. The
+modified array agrees with the original simultaneously at all coordinates
+almost surely, and retains independence and the offspring law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

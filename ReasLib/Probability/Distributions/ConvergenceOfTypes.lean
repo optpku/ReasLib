@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.PNat.Defs
@@ -17,6 +23,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of types for real probability laws
+
+Suppose two sequences of real probability laws converge weakly to
+non-Dirac limits and each law in the second sequence is a positive affine
+image of the corresponding law in the first. The second limiting law is
+a positive affine image of the first. The proof bounds the shifts and
+keeps the scales in a compact interval away from zero before passing to
+a subsequence.
+-/
 
 public section
 

@@ -8,6 +8,15 @@ module
 
 public import ReasLib.CategoryTheory.InverseSystem.Positive
 
+/-!
+# Inverse systems indexed by positive natural numbers
+
+This module re-exports inverse systems in a category indexed by `OrderDual ℕ+`. For `i ≤ j`,
+the transition morphism goes from stage `j` to stage `i`. The exported API includes stage
+objects, maps between successive stages, and transitions indexed by a shift in natural-number
+degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

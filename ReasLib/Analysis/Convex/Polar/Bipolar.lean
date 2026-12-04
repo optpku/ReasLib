@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polar
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 public import Mathlib.Analysis.LocallyConvex.Separation
 import ReasLib.LinearAlgebra.Matrix.Dual
+
+/-!
+# The bipolar theorem for convex sets
+
+The polar of a set in a real vector space is closed in the weak topology
+on the algebraic dual induced by point evaluation. In a locally convex
+space, separation gives the bipolar identity for closed convex sets
+containing the origin.
+
+The module also gives coordinate versions for the dot-product pairing.
+Every set is contained in its coordinate bipolar, with equality for
+closed convex sets containing the origin.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 14 and 15.
+-/
 
 @[expose] public section
 

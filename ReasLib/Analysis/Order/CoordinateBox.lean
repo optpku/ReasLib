@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -9,6 +14,20 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.Real
+
+/-!
+# Coordinate boxes with extended-real bounds
+
+`Box[ℓ,u]` consists of real vectors whose coordinates lie between the
+corresponding extended-real endpoints. Every such box is closed, and real
+endpoints recover the pointwise closed interval. In Euclidean coordinates,
+symmetric boxes can be described by absolute-value bounds with extended
+nonnegative half-widths. This description gives closedness and convexity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 1 and 6.
+-/
 
 @[expose] public section
 

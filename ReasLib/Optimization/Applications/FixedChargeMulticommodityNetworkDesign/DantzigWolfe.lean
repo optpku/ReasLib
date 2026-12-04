@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 public import ReasLib.Optimization.LinearProgramming.ShortestPath
 public import ReasLib.Optimization.NetworkFlow
+
+/-!
+# Dantzig–Wolfe formulations for fixed-charge multicommodity network design
+
+The arc-block formulation takes convex combinations of binary opening and
+commodity-use patterns that respect each arc's capacity. Flow conservation
+couples the resulting arc blocks, and pricing minimizes reduced cost over
+the feasible patterns in a binary knapsack-type problem.
+
+The commodity-block formulation takes convex combinations of source-to-sink
+paths for each commodity, with shared capacity constraints linked to the arc
+openings. Its reduced path cost is a sum of adjusted arc lengths plus a
+constant, so pricing reduces to a shortest-path problem.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.5.
+-/
 
 public section
 

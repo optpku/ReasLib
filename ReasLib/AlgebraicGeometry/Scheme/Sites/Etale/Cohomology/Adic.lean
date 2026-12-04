@@ -12,6 +12,19 @@ public import ReasLib.CategoryTheory.Sites.Cohomology.Map
 public import ReasLib.CategoryTheory.Sites.Cohomology.Objectwise
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf
 
+/-!
+# ℓ-adic étale cohomology
+
+For a noetherian scheme, `ZEllSheaf.cohomology` is the inverse limit of the
+degreewise global étale cohomology groups of the stages of an ℓ-adic sheaf.
+The transition maps come from the sheaf's transition maps.
+
+The group at stage `n` is killed by ℓ to the power `n + 1`, so an ℓ-adic integer
+acts there through its residue modulo that power. These actions are compatible
+with the transition maps and give `ZEllSheaf.cohomologyModule` its module
+structure over the ℓ-adic integers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite

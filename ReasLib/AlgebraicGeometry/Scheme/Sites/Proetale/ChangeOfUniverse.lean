@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Refinement
 public import ReasLib.CategoryTheory.Sites.Topos.Retraction
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Over
 
+/-!
+# Inclusions between bounded big pro-étale sites
+
+A functor between bounded big pro-étale sites is fully faithful if its composite
+with the target site's functor to schemes is naturally isomorphic to the source
+site's functor to schemes. Full faithfulness follows from the full faithfulness
+of the two functors to schemes.
+-/
+
 @[expose] public section
 
 noncomputable section

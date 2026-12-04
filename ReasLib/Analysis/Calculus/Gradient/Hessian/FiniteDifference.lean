@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
@@ -13,6 +18,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Forward finite differences for Hessian matrices
+
+`ReasLib.forwardHessian` approximates each Hessian entry by a four-sample mixed
+difference in two standard basis directions, divided by the square of the common step.
+
+For a `C²` function on an open convex domain, assume that the second derivative varies
+from its value at the base point by at most `γ` times the distance. If all forward samples
+stay in the domain and the step `h` is positive, the entrywise error is at most
+`(5 / 3) * γ * h`. The induced ℓ¹ and ℓ∞ matrix norms and the Frobenius norm of the
+error satisfy the same bound multiplied by the dimension.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Completion.Unit
 
+/-!
+# Formal deformation completion
+
+This module re-exports the API for completion over complete local algebras and
+restriction to Artinian local algebras. The exports include formal objects and
+pushforward for cofibered categories in groupoids.
+-/
+
 @[expose] public section
 
 open CategoryTheory ArtinianLocalAlgCat

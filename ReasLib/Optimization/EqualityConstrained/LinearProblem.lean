@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.LinearEquality
+
+/-!
+# Optimization problems with affine equality constraints
+
+A linearly equality-constrained problem consists of a real objective on
+Euclidean space, a constraint matrix `A`, and a target `b`. Its feasible
+set consists of the solutions of `Aᵀx = b`. Membership in the problem
+uses this same feasible set.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 11.
+-/
 
 @[expose] public section
 

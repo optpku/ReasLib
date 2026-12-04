@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.CompleteField
 public import Mathlib.Data.Real.Sqrt
+
+/-!
+# The positive square root of two
+
+There is exactly one positive real number whose square is two.
+`sqrtTwo` is this number, defined as `Real.sqrt 2`. The specification
+and uniqueness lemmas identify any positive solution of the equation
+with `sqrtTwo`.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 1, Section 1.2.
+-/
 
 @[expose] public section SqrtTwo
 

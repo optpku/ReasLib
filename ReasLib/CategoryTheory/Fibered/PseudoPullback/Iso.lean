@@ -8,6 +8,15 @@ module
 
 public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Basic
 
+/-!
+# Pseudo-pullbacks of categories over a base
+
+This module reexports the explicit pseudo-pullback construction for functors over a common base.
+The construction pairs objects from the two source categories with an isomorphism between their
+images in the target category. The exported API includes formulas for the projections on objects
+and morphisms, naturality under transport in the base, and extensionality lemmas.
+-/
+
 @[expose] public section
 
 open CategoryTheory

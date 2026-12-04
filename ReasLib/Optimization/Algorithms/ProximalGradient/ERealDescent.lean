@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import Mathlib
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
@@ -10,6 +16,24 @@ public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Optimization.Proximal.MoreauEnvelope
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Optimization.Optimality.CompositeObjective
+
+/-!
+# Descent for extended-real proximal gradient
+
+The proximal-gradient step enters the effective domain of the penalty
+and stays in the interior of the smooth term's domain under the domain
+inclusion assumption. Proximal support and a quadratic upper model give
+a comparison inequality for the extended-real objective, with real
+gap estimates at finite objective values.
+
+For constant curvature above half the smoothness bound or B1
+backtracking, the objective is nonincreasing. Strict decrease at a
+feasible iterate is equivalent to a nonzero gradient mapping.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 noncomputable section
 

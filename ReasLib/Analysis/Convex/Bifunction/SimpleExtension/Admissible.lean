@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SimpleExtension.SaddlePoint
+
+/-!
+# Admissible extensions of saddle functions
+
+An admissible concave-convex extension agrees with the real kernel on
+the constraint product and takes the prescribed infinite values where
+exactly one coordinate lies outside its constraint set. These
+conditions place it in the pointwise interval between the lower and
+upper simple extensions. For continuous concave-convex data on a
+product of nonempty closed convex sets, the lower extension is the
+least admissible member, has nonempty effective domain, and is fixed
+by both partial closures.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 34.
+-/
 
 @[expose] public noncomputable section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polar
@@ -7,6 +12,22 @@ import ReasLib.LinearAlgebra.Matrix.Dual
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic.Ring
+
+/-!
+# Unit polars on a product with the real line
+
+The product polar uses the dot product on the vector coordinates plus
+the product of the heights, with upper bound one. It is closed and
+convex, is invariant under closure of the input set, and commutes with
+height reflection.
+
+Taking the product polar twice agrees with the algebraic bipolar. For a
+convex set containing the origin, this recovers the closure of the set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
 
 public section
 

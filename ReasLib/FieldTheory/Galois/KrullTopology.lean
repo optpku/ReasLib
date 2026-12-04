@@ -10,6 +10,19 @@ public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Continuity for the Krull topology
+
+The Galois group of an integral field extension acts continuously on the
+extension field with its discrete topology. A map into a Galois group with
+the Krull topology is continuous if its evaluation at each field element is
+continuous. Agreement on a finite basis gives agreement on the corresponding
+finite intermediate field, which controls the Krull neighborhoods.
+
+In particular, continuity of the joint action on the parameter space times
+the discrete field implies continuity of the map into the Galois group.
+-/
+
 @[expose] public section
 
 open scoped Topology

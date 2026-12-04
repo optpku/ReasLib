@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle.Pullback
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+/-!
+# Rational coefficients in vector bundle K-theory
+
+This module re-exports the pullback infrastructure for the Grothendieck ring
+of vector bundles and the tensor product of algebras. Tensoring that
+Grothendieck ring over the integers with the rationals gives vector bundle
+K-theory with rational coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

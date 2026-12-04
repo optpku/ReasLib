@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientTree
 public import ReasLib.Algebra.Polynomial.ChebyshevRows.Degrees240To255
+
+/-!
+# Cached Chebyshev coefficient rows for degrees 240 through 255
+
+This module stores the monomial coefficients of the first-kind Chebyshev
+polynomials `T_240` through `T_255` in integer lookup trees. The leaves
+are ordered by ascending exponent. For each row, a representation theorem
+checks the tree splits, identifies its flattened leaves with the corresponding
+coefficient list, and verifies that the declared size is the list length.
+-/
 
 @[expose] public section
 

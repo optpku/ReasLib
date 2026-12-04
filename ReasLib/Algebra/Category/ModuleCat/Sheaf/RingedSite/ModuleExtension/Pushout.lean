@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension.Pushout
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension
 
+/-!
+# Additive pushouts of module extensions on ringed sites
+
+This module re-exports the constructions for pushing out the underlying
+additive sheaf of a mixed-scalar extension along a map of its kernel
+coefficients, including the canonical maps and their pushout square. It
+also re-exports the change-of-scalars and infinitesimal map theory for
+first-order thickenings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

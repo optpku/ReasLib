@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
 
+/-!
+# Bounded-below étale hypercohomology
+
+The degree-`p` hypercohomology functor sends a bounded-below complex of
+abelian sheaves on the small étale site to the degree-`p` homology of its
+derived global sections. On morphisms it takes the homology map induced by
+the map of derived global sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory

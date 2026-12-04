@@ -19,6 +19,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Equivalence
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.LocalCohomology
 
+/-!
+# Base-change imports for principal-open Čech cohomology
+
+This module collects the principal-open local cohomology interface and the
+base-change maps for modules on ringed spaces. It also exposes derived
+pullback and its composition comparisons, pullback of closed subschemes,
+and the quasi-coherent module and exact-functor infrastructure used with
+these constructions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace

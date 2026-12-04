@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.CompositionPotential
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.BetaCompatibility
 public import Mathlib.Analysis.Convex.Cone.InnerDual
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.Linarith
+
+/-!
+# Third derivative of a composition potential
+
+For a standard self-concordant outer potential and a β-compatible inner map, this
+module bounds the third directional derivative of the composition with its second
+coordinate fixed. The bound combines the outer cubic term, a mixed Hessian term
+controlled by the Hessian local norm, and a gradient pairing controlled by membership
+of the negative partial gradient in the inner dual cone.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

@@ -9,6 +9,20 @@ module
 public import ReasLib.Analysis.Convex.Polyhedral.Function.MaxAffine
 public import ReasLib.Analysis.Convex.Polyhedral.CoordinateHalfspaces
 
+/-!
+# Polyhedral sets and their indicator functions
+
+A set in real coordinate space is polyhedral exactly when its extended-real
+indicator function is polyhedral convex. The indicator is zero on the set
+and plus infinity outside it. In a representation of the function as a
+finite maximum of affine functions plus an indicator, the finite-valued
+domain recovers the original set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 public section
 
 open scoped BigOperators

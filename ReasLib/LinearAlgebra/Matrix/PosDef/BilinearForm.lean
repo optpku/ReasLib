@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Star
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Bilinear forms of positive definite matrices
+
+For a real positive definite matrix `G`, the associated coordinate bilinear form
+`G.toBilin'` is strictly positive on the pair `(x, x)` whenever `x` is nonzero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 4.
+-/
 
 public section
 

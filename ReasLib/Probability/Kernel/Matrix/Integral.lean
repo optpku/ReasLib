@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
 public import ReasLib.Probability.TransitionMatrix
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+/-!
+# Integration against stochastic matrix rows
+
+On a countable discrete state space, a real function with summable absolute
+values weighted by a stochastic matrix row is integrable against the
+corresponding kernel measure. Its integral is the sum of the function values
+weighted by that row.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Comparison
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Coreflective
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 
+/-!
+# Adjunction imports for modules with prescribed support
+
+This module gathers the comparison imports for modules with prescribed support
+together with the categorical machinery for restricting adjunctions and constructing
+right adjoints to full subcategory inclusions from lifted equivalences.
+-/
+
 @[expose] public section
 
 open CategoryTheory

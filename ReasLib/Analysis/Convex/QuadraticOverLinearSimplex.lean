@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -14,6 +19,21 @@ public import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.QuadraticOverLinear
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Analysis.Real.ExtendedSupInf
+
+/-!
+# A simplex formula for the squared ℓ¹ norm
+
+The squared ℓ¹ norm of a vector with a finite nonempty index type is the
+minimum of the sum of quadratic-over-linear terms `xᵢ² / λᵢ` over the
+standard simplex. The extended-real perspective sets the term to zero
+when both coordinates vanish. The minimum is attained by weights
+proportional to the absolute coordinates of the vector, or by the
+uniform weights when the vector is zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.VectorBundle
 
+/-!
+# Closed covers and localized Chern class constructions
+
+This module re-exports the Chow group interface for covers by two closed subschemes,
+together with the bivariant theory of localized extensions and vanishing. It also
+exports perfect derived modules, derived pullback, and the single-degree vector
+bundle conditions with prescribed fiber rank or a pointwise rank bound.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

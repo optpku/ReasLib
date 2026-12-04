@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Algebra.BigOperators.Binary
@@ -5,6 +11,24 @@ public import ReasLib.Data.Finset.IntervalParity
 public import ReasLib.LinearAlgebra.Matrix.ConsecutiveOnes
 public import ReasLib.LinearAlgebra.Matrix.RowSupport
 public import ReasLib.LinearAlgebra.Matrix.TotalUnimodularBicoloring
+
+/-!
+# Total unimodularity from consecutive ones
+
+A zero-one matrix with consecutive ones in every row is totally unimodular.
+For any selection of columns, order them by their original positions and
+color them alternately. Each row's ones still form an interval, so the two
+color counts differ by at most one. The Ghouila–Houri criterion then gives
+total unimodularity.
+
+In particular, every square submatrix has determinant in `{-1, 0, 1}`,
+including when row or column selections repeat indices.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.12.
+-/
 
 public section
 

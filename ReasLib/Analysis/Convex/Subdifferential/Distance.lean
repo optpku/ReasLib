@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
@@ -9,6 +14,20 @@ public import ReasLib.Analysis.Convex.NormalCone
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Tactic
+
+/-!
+# Subdifferential of the distance to a convex set
+
+In a finite-dimensional real inner-product space, the distance to a nonempty closed convex
+set has a singleton subdifferential outside the set. Its element is the displacement from
+the metric projection to the point, divided by the distance. At points of the set the
+subdifferential is the normal cone, represented by inner products with feasible
+displacements, intersected with the closed unit ball.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 namespace ReasLib.Analysis.Convex.Subdifferential
 

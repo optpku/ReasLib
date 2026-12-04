@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
@@ -6,6 +11,16 @@ public import ReasLib.Data.Set.Trace
 public import Mathlib.Order.SupClosed
 import Mathlib.Data.Set.Finite.Lattice
 import ReasLib.Set.FamilyClosure
+
+/-!
+# Algebras of sets
+
+A set algebra is a set ring containing the whole space. Equivalently, it
+contains the whole space and is closed under complements and binary
+intersections. Measurable sets form a set algebra, and traces of set algebras
+are set algebras on the corresponding subtypes. On a finite ambient type,
+every set algebra is closed under countable unions.
+-/
 
 public section
 

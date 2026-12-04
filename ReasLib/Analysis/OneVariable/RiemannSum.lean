@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Xuanzhi Ren
+-/
+
 module
 
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
@@ -12,6 +18,21 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Uniform-grid Riemann sums on the unit interval
+
+For a function with Lipschitz constant `L` on `[0, 1]`, the right-endpoint sum on `N`
+equal cells differs from the integral by at most `L / (2 * N)`. On an individual cell,
+the rectangle error can also be bounded by the cell width times the integral of the
+norm of the derivative. For bounded continuous functions, the uniform-grid sums that
+include both endpoints converge to the integral over `[0, 1]`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 1.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

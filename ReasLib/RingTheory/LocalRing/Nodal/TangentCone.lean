@@ -11,6 +11,16 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import ReasLib.RingTheory.LocalRing.Nodal
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.DegreeZero
 
+/-!
+# Quadratic coordinates for the tangent cone of a node
+
+The map `NodalLocalRing.symmetricQuadraticEvaluation` evaluates the symmetric algebra
+of the cotangent space in a chosen basis over the residue field. It sends the first
+basis vector to the adjoined root of `a * X^2 + b * X + c` and the second to `1`,
+as in dehomogenizing a binary quadratic in the chart where the second coordinate
+is nonzero.
+-/
+
 @[expose] public section
 
 noncomputable section

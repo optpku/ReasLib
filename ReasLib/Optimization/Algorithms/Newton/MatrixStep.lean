@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -8,6 +14,22 @@ import Mathlib.Order.Filter.Extr
 import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The Newton step for a supplied matrix field
+
+The model adds the linear gradient term and the quadratic form of the
+supplied matrix to the objective value at the base point. An invertible
+matrix gives a unique Newton direction by applying its negative inverse
+to the gradient. With a positive-definite matrix, this direction uniquely
+minimizes the model and is a descent direction when the gradient is
+nonzero. The full update adds the direction to the base point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 3
+-/
 
 public section
 

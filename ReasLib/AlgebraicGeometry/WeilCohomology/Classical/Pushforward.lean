@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical.Product
 
+/-!
+# The classical Weil cohomology setting for pushforward
+
+This module re-exports the classical product setting, which includes products
+of varieties and their projection maps. The cycle data include contravariant
+graded Chow pullback and covariant additive Chow pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory

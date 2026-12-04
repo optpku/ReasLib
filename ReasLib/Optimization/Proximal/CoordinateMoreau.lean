@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -22,6 +23,23 @@ import ReasLib.Analysis.Convex.FunctionClosure.RelativeInterior
 import ReasLib.Data.EReal.RealTranslation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Moreau envelopes and decomposition in real coordinates
+
+The Moreau envelope is the infimal convolution with the quadratic
+`w(z) = ‖z‖² / 2`. For a closed proper convex function and its Fenchel
+conjugate, the two envelopes sum to this quadratic. Both envelopes are finite
+and differentiable, and each defining infimum is attained at a unique point.
+
+At a common input `z`, the two minimizers `x` and `xStar` sum to `z`, and
+`xStar` is a subgradient of the original function at `x`. Each envelope's
+gradient equals the minimizer of the other envelope.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970).
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Perfect
@@ -7,6 +13,21 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Perfect matchings in bridgeless cubic graphs
+
+In a finite bridgeless cubic graph, assigning weight one third to every edge
+satisfies the degree equalities and odd-cut inequalities for the perfect
+matching polytope. A convex decomposition of this point shows that every
+edge belongs to some perfect matching and is omitted by at least two
+distinct perfect matchings.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

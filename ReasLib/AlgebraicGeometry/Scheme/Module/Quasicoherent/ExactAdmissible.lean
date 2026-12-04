@@ -9,6 +9,14 @@ module
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Admissible
 
+/-!
+# Exact functors in the quasi-coherent setting
+
+This module re-exports the quasi-coherent module setting for linear functors
+alongside the categorical interfaces for left and right exact functors. It also
+makes available the underlying API for products and full subcategories.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -9,6 +15,16 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Sylvester's criterion for two-by-two Hermitian matrices
+
+A complex Hermitian matrix of size two is determined by its two real diagonal entries
+and its upper-right entry. For a nonzero first diagonal entry, a unit upper triangular
+congruence gives a diagonal factorization. The determinant is the product of the
+diagonal entries minus the squared norm of the upper-right entry. Positivity of the
+first diagonal entry and of the determinant implies positive definiteness.
+-/
 
 @[expose] public section
 

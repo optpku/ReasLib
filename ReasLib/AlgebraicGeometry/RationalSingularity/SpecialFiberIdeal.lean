@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealShe
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 
+/-!
+# Ideal sheaves for special fibers
+
+This module brings together affine ideal-sheaf data and its pullback along
+scheme morphisms, as used to describe the special fiber over a closed point.
+It re-exports ideal sheaves of effective Cartier divisors, sections of
+subobjects of module sheaves, scheme global sections, and cohomological tools
+for rational singularities.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

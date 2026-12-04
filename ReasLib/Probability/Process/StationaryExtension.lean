@@ -8,8 +8,24 @@ import Mathlib.Probability.Process.FiniteDimensionalLaws
 import ReasLib.MeasureTheory.Measure.ProjectiveLimit
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-!
+# Two-sided extensions of stationary processes
+
+A stationary process indexed by the natural numbers with values in a standard
+Borel space extends in law to a stationary process indexed by the integers.
+The construction shifts finite sets of integer times into nonnegative time.
+Stationarity makes the resulting finite-dimensional laws consistent, so their
+projective limit defines a two-sided path law whose restriction recovers the
+original one-sided path law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 20.
 -/
 
 public section

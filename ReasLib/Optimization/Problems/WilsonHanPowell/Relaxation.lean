@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.WilsonHanPowell
@@ -7,6 +13,22 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Relaxed Wilson–Han–Powell subproblems
+
+The relaxed SQP model scales the constraint residual by a scalar θ in
+the unit interval and adds the penalty σ (1 − θ)² to the quadratic
+objective. Appending θ as one more direction coordinate gives a
+Wilson–Han–Powell subproblem with the same feasibility and minimizers.
+
+For solutions of the relaxed subproblem, increasing the penalty weight
+weakly increases θ.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 12.
+-/
 
 @[expose] public section
 

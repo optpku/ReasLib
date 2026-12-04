@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Set.Finite.Lattice
 public import ReasLib.Optimization.Algorithms.CuttingPlane.LiftProject
+
+/-!
+# Finite termination of lift-and-project executions
+
+A lift-and-project execution stops when its basic solution takes binary values in
+all designated coordinates. Each nonstopping stage is associated with its selected
+coordinate and generated cut. If each coordinate can generate only finitely many
+cuts and the execution never repeats an active cut, the nonstopping stages inject
+into a finite set of coordinate-cut pairs, so a stopping stage exists.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.4.2.
+-/
 
 open scoped BigOperators Matrix
 

@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoids
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.CategoryTheory.Subobject.Invariant
 
+/-!
+# Invariant subspaces of algebraic space groupoids
+
+This module collects groupoid objects in algebraic spaces, the groupoid fibrations
+associated to algebraic spaces, open, closed, and locally closed subspaces, and
+factorization through substacks. It also exports the categorical invariance
+predicates used to express when a subobject has equal pullbacks along the source
+and target maps of a groupoid.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

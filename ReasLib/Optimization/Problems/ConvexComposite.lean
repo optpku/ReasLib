@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Convex.Function
+
+/-!
+# Convex functions composed with smooth maps
+
+`ReasLib.ConvexComposite` represents a real-valued objective as the composition
+of a convex outer function with a continuously differentiable inner map between
+real normed spaces. Changing coordinates by continuous linear equivalences in
+both spaces pulls the resulting objective back along the domain equivalence.
+-/
 
 @[expose] public section
 

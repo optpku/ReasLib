@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.AsymmetricTravelingSalesman
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
+
+/-!
+# Leg-indexed asymmetric traveling salesman formulation
+
+A binary variable records whether an arc is used on a given leg.
+The constraints choose one arc per leg, require one incoming and one
+outgoing use at every vertex, and match the arrival vertex of each leg
+to the departure vertex of the next. The first departure and final
+arrival both use the distinguished vertex `0`.
+
+The objective sums the selected arc costs over all legs, and the
+attained values are those of feasible binary selections.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.7.
+-/
 
 open scoped BigOperators
 

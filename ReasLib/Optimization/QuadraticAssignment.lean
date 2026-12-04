@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Set.Image
 public import ReasLib.Optimization.Assignment
+
+/-!
+# Quadratic assignment problems
+
+A quadratic assignment problem consists of a distance matrix and a flow
+matrix. Feasible assignments are binary matrices with each row and column
+summing to one. The objective sums distance times flow over pairs of
+assignments, with products of two assignment entries selecting the pairs
+that contribute. The module also characterizes the set of attained
+objective values by feasible witnesses.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 2.12.
+-/
 
 public section
 

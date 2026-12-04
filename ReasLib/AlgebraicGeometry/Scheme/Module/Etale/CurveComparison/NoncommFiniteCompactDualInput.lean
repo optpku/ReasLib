@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommArithmeticDualCoefficient
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommRepresentationDuality
 
+/-!
+# Finite coefficient inputs for compact duality
+
+Brings together the arithmetic dual coefficient and representation duality
+interfaces for finite rings. These exports connect opposite-ring character
+sheaves on the étale side with compact duality and the cohomology of discrete
+representations on the group side.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

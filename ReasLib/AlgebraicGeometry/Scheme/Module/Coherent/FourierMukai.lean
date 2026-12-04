@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.Linearity
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.FourierMukai.Kernel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Naturality
 
+/-!
+# Imports for coherent Fourier–Mukai transforms
+
+This module brings together the coherent kernel and linearity interfaces
+and naturality for quasicoherent Fourier–Mukai transforms. It also
+reexports the pro-realization of coherent formal modules, finite type
+morphisms, separatedness and quasi-separatedness, and Noetherian schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

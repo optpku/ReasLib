@@ -15,6 +15,15 @@ public import ReasLib.CategoryTheory.Pretriangulated.Homological.Opposite
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Cohomology and duality for representability on perfect complexes
+
+This module re-exports perfect derived categories over a field, coherent
+modules, and regular and proper scheme theory. It also exposes degreewise
+cohomology conditions on bounded derived categories, dual pairings of graded
+vector spaces, and opposite-category formulations of homological functors.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

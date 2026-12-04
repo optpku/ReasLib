@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.Secant
@@ -6,6 +11,22 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Analysis.Matrix.Hermitian
 import ReasLib.Analysis.InnerProductSpace.RelativeError
 import Mathlib.Tactic.Linarith
+
+/-!
+# Relative error in the inverse secant equation
+
+For symmetric invertible `M`, a relative bound on the discrepancy between
+`M y` and `M⁻¹ s` gives two-sided bounds on the secant pairing `sᵀ y`.
+This yields positive curvature when the relative error is less than one and
+`M⁻¹ s` is nonzero. A stronger residual bound controls the Frobenius norm
+after right multiplication by either a symmetric or a mixed rank-one correction
+to the identity.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 public section
 

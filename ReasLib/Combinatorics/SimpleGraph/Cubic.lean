@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.IncidenceSums
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+
+/-!
+# Cut parity in cubic graphs
+
+In a finite cubic graph, the degree sum over a vertex subset counts each
+internal edge twice and each cut edge once. Thus an odd vertex subset has an
+odd cut. In a bridgeless cubic graph the cut has at least three edges, since
+a cut consisting of one edge would make that edge a bridge.
+
+The global degree sum also gives `2 |E| = 3 |V|`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 public section
 

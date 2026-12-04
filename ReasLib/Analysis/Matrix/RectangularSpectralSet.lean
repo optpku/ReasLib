@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.SpectralFunction
 public import ReasLib.Analysis.Matrix.SingularValueConvexity
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 import ReasLib.Analysis.Convex.Distance
+
+/-!
+# Spectral sets of rectangular matrices
+
+A rectangular spectral set is the preimage of a set of profiles under
+the ordered singular-value map. A closed convex profile set whose
+indicator is invariant under sign changes and permutations gives a
+convex matrix preimage. Symmetric spectral sets are characterized by
+factoring their extended indicators through a proper, absolutely
+permutation-symmetric profile indicator.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 @[expose] public section
 

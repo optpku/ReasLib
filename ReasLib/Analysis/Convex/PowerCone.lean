@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -7,6 +13,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.DenselyOrdered
+
+/-!
+# The scalar power cone
+
+The power cone bounds the absolute value of the third coordinate by
+the weighted geometric mean of two nonnegative coordinates. Its
+interior is given by positive base coordinates and a strict
+geometric-mean bound.
+
+For positive bases this strict bound is equivalent to positivity of
+the squared geometric mean minus the squared third coordinate. The
+logarithmic barrier subtracts the logarithms of this slack and the two
+base coordinates.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Section 5.4.
+-/
 
 @[expose] public section
 

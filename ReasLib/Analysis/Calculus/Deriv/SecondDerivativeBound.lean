@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.TangentCone.Real
+
+/-!
+# Second derivative bounds on real intervals
+
+For a function that is twice continuously differentiable within a closed
+interval and differentiable at its endpoints, an upper bound on the
+second derivative in the interior bounds the increase of the first
+derivative by that bound times the interval length. On an interval
+starting at zero, if the initial derivative is negative and the second
+derivative is bounded above by a positive `M`, every interior minimizer
+lies at least `-deriv φ 0 / M` from zero.
+-/
 
 public section
 

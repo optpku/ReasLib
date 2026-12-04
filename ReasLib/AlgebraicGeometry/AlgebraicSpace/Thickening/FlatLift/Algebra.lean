@@ -8,6 +8,16 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FlatLift.Conormal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.SquareZeroRealization
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Solution
+
+/-!
+# Square-zero algebras for flat lifts of algebraic spaces
+
+This module reexports the conormal setup for flat lifts and the ringed-site
+formulation of the first-order deformation equation. It also reexports the
+realization of locally surjective square-zero extensions of the small étale
+structure sheaf with quasi-coherent kernel by first-order thickenings.
+-/
+
 public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

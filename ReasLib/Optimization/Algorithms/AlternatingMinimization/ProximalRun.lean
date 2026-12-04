@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Proximal
 public import ReasLib.Optimization.Problems.TwoBlockObjective
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Order.MonotoneConvergence
+
+/-!
+# Objective convergence for proximal Gauss–Seidel runs
+
+A two-block run on Euclidean spaces with proper lower semicontinuous
+block terms and a continuously differentiable coupling can be described
+by successive exact minimizations of quadratically penalized slices.
+The objective values are nonincreasing and bounded below by the global
+infimum. When this lower bound is finite from below and some iterate
+has finite objective value, the values converge to a real limit.
+-/
 
 public section
 

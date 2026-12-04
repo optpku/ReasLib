@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CardinalGenera
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.CardinalGeneration
 
+/-!
+# Cardinal generation for quasi-coherent modules on groupoid schemes
+
+This module re-exports flatness of scheme morphisms and the theory of equivariant
+quasi-coherent modules on groupoid schemes. It also brings together the smallness
+theory for module sheaves with cardinal-bounded local generation and the
+definition of the quasi-coherent, cardinal-generated subobjects of a module on
+a scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

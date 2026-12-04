@@ -8,6 +8,19 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Free
 
+/-!
+# Relations for presheaves of Kähler differentials
+
+For a presheaf of rings `R`, the free `R`-module presheaf on its local sections has a generator
+for each section. This module defines maps into that free presheaf encoding the additivity and
+Leibniz relations. The relations are indexed by pairs of local sections, are compatible with
+restriction, and extend linearly from the free `R`-module presheaf on those pairs.
+
+For a morphism `φ : S ⟶ R`, the relative relation map sends the generator indexed by a local
+section `h` of `S` to the generator indexed by `φ(h)`. Imposing this relation makes the
+relative differential vanish on the image of `S`.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

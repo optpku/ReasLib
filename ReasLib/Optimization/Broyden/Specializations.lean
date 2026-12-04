@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.Symmetrized
@@ -7,6 +13,22 @@ public import Mathlib.Analysis.Real.Sqrt
 import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Specializations of the symmetrized Broyden limit
+
+Choosing the secant residual as the direction in the symmetrized Broyden limit
+gives the SR1 Hessian update, including when the residual pairing vanishes.
+Further choices recover the DFP and BFGS Hessian updates. The BFGS identification
+uses a square-root-scaled combination of the gradient difference and the current
+Hessian applied to the step, with a denominator condition implied by the
+positive curvature hypotheses.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

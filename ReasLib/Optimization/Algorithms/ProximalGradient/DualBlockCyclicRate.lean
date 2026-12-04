@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.DualBlockConvergence
@@ -16,6 +22,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence rates for cyclic dual block proximal gradient
+
+Sampling after each full sweep identifies the cyclic dual trajectory with a cyclic
+proximal-gradient iteration for the minimization form of the dual objective. A radius
+bound on the initial dual superlevel set and the residual estimate at the end of a sweep
+give a bound on the dual gap by the maximum of a geometric term and an inverse-iteration
+term.
+
+If the primal term has strong convexity modulus `σ`, the same bound multiplied by
+`2 / σ` controls the squared distance from the recovered primal point to a minimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

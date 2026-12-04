@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfec
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.InternalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.HomotopyLimit.Thickenings
 
+/-!
+# Ingredients for comparison in formal completion
+
+This module gathers derived extension and restriction of scalars, sequential homotopy
+limits, and derived global sections of a direct image. It also brings together imports
+on perfect complexes under flat pullback and pushforward, and homotopy limits of
+thickenings in the quasi-coherent derived category.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

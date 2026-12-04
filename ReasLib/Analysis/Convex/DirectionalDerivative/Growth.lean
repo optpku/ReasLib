@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDirectionalDerivative.Convex
 import ReasLib.Analysis.Normed.Normalize
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Linear growth from positive directional derivatives
+
+For a convex real function on a finite-dimensional normed space that is
+locally Lipschitz at the base point, strict positivity of the right directional
+derivative in every nonzero direction gives a global lower bound of the
+form `δ * ‖x - xStar‖ ≤ f x - f xStar` with `δ > 0`. The uniform
+constant comes from minimizing the directional derivative on the unit sphere.
+The module also gives local formulations in terms of two-sided line derivatives.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 14.
+-/
 
 public section
 

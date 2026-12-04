@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -12,6 +13,22 @@ public import ReasLib.Optimization.IntegerProgramming.Gomory
 public import ReasLib.Optimization.IntegerProgramming.GomoryMixedInteger
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Dominance of the Gomory mixed-integer cut
+
+For a rational tableau row with a fractional right-hand side, treating every
+supported variable as integer gives mixed-integer cut coefficients at most
+the corresponding normalized fractional cut coefficients. The comparison is
+strict at coefficients whose fractional part exceeds that of the right-hand
+side. Summing over nonnegative supported coordinates shows that the
+mixed-integer cut implies the Gomory fractional cut.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.3.
+-/
 
 open scoped BigOperators
 

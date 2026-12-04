@@ -22,6 +22,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Imports for the projective line as a curve
+
+This module reexports the standard projective line and its two affine charts,
+along with the definition of a curve over a field. It brings together
+properness, smoothness, geometric integrality and irreducibility, normality,
+and the Gorenstein condition. It also exposes closed points and their local
+algebra, cohomology of sheaves of modules, and degree theory for curves.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace

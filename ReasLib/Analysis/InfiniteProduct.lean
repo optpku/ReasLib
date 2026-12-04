@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -9,6 +15,20 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic.Linarith
+
+/-!
+# Infinite products of complementary factors
+
+For a real sequence with `0 ≤ bₙ < 1`, the partial products of
+`1 - bₙ` tend to zero exactly when the series of the `bₙ` diverges.
+An exponential bound in terms of the negated partial sums gives the
+vanishing limit in the divergent case. For a summable sequence, the
+partial products converge to a nonzero infinite product.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 13.
+-/
 
 @[expose] public section
 

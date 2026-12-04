@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Orientation
 public import ReasLib.Topology.Semicontinuity.BallEnvelope
 import ReasLib.Topology.Semicontinuity.BallEnvelope.FixedPoint
 public import ReasLib.Analysis.Convex.FunctionClosure
+
+/-!
+# Coordinatewise closures of saddle functions
+
+The lower and upper ball envelopes act on sections in either coordinate. The
+module also defines closures using the scalar convex closure and its concave
+counterpart. Lower and upper saddle closedness are fixed-point conditions for
+opposite orders of the coordinate envelopes, with the coordinates chosen by
+the saddle orientation. Two concave-convex kernels related by these envelopes
+are lower and upper closed respectively and satisfy the corresponding
+pointwise ordering.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

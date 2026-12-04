@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.SeparatingClosedPoints
 
+/-!
+# Setting for the Weil axioms on schemes
+
+This module sets up the notation for classical Weil cohomology on schemes,
+with graded cohomology and Chow rings and pullback and pushforward on
+cycles. It re-exports the action of degree-zero cohomology on each
+homogeneous piece by graded multiplication.
+-/
+
 @[expose] public section
 
 noncomputable section

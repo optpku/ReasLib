@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Logic.Function.Iterate
@@ -5,6 +11,21 @@ public import Mathlib.Order.Bounds.Defs
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.IntegerProgramming.IntegerHull
 import Mathlib.Data.Nat.Find
+
+/-!
+# Ranks under iterated closures
+
+Relative to a closure operator, the rank of an inequality valid on the integer
+hull is the first iterate on which the inequality is valid. The rank of the
+polyhedron is the first iterate that equals the integer hull. These definitions
+use an arbitrary set operator, and whenever an iterate reaches the integer hull,
+the least such index gives a polyhedron rank.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.2.
+-/
 
 public section
 

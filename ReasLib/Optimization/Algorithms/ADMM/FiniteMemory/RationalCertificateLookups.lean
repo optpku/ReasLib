@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateData
+
+/-!
+# Exact entry lookups for the pilot ADMM certificate
+
+The simplification lemmas evaluate the pilot candidate matrix, its triangular
+factor and its diagonal pivots on the eighteen paired coordinates. They also
+normalize concrete coordinate expressions produced by expanding finite sums
+and enumerating finite indices.
+-/
 
 @[expose] public section
 

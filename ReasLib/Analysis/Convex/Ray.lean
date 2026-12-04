@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
+
+/-!
+# Short steps along reflected rays
+
+In real normed spaces, sufficiently small positive steps in both signs of a
+direction stay in a neighborhood of the base point. For two base points and
+directions, the lemmas give a common radius and allow steps in `(0, 1]` to be
+chosen jointly or separately.
+
+If a convex set contains a base point and a point reached by a nonnegative
+step along a ray, it contains every point reached by a shorter nonnegative
+step along that ray.
+-/
 
 public section
 

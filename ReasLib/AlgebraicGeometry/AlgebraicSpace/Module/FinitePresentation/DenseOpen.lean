@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.InverseImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.SchemeTheoreticDensity
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 
+/-!
+# Module sheaves and dense opens in algebraic spaces
+
+This module re-exports the small étale module framework for finite presentation questions
+on dense open subspaces. Its imports cover module properties, restriction and relative
+flatness, together with inverse images of opens, scheme-theoretic density and morphisms
+locally of finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

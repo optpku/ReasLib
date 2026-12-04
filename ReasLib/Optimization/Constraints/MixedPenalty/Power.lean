@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,26 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 public import ReasLib.Optimization.Constraints.MixedPenalty
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import ReasLib.Optimization.Problems.WeightedSum
+
+/-!
+# Power penalties for mixed constraints
+
+A power penalty adds a weighted real power of the signed violation norm
+to the objective. Positive weights and exponents give a penalty that
+vanishes at zero violation and grows without bound with the violation norm.
+Exponent two recovers the quadratic penalty.
+
+As the positive weight grows, the attained penalty and original objective
+values are nondecreasing along global minimizers, and the violation norm
+is nonincreasing for a positive exponent. With nonnegative weight and
+exponent, a global penalty minimizer also minimizes the original objective
+over the points whose violation norm is at most its own.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.2.
+-/
 
 @[expose] public section
 

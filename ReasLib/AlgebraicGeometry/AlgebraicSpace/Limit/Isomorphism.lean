@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Isomorphisms and inverse limits of algebraic spaces
+
+This module sets up notation for studying isomorphisms under base change along
+an inverse system of algebraic spaces. The system has affine transition maps,
+and the setup fixes a quasi-compact stage and two quasi-compact spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

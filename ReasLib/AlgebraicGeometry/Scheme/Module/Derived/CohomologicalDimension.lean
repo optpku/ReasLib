@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Limit.Truncation
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Grothendieck
 public import Mathlib.Order.WithBotTop
 
+/-!
+# Cohomological dimension and derived modules on schemes
+
+This module collects cohomological dimension for additive functors and
+cohomological bounds for unbounded right derived functors. Its public imports
+also cover limit preservation in derived categories, limits of truncations
+for scheme modules, and the Grothendieck abelian structure of module
+categories on ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

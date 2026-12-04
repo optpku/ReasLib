@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int.Dete
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
 
+/-!
+# Imports for complexes on divisor charts
+
+This module re-exports the determinantal ideals of Berthelot–Ogus eta presentations and the
+derived section functors for open subsets of ringed spaces. It also exposes the affine-local
+nonzerodivisor generator condition for ideal sheaves of effective Cartier divisors.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.DividedPowers.Basic
 public import ReasLib.RingTheory.DividedPowers.Polynomial
 public import ReasLib.RingTheory.Kaehler.DeRham
 
+/-!
+# Imports for differentials of divided-power polynomials
+
+This module re-exports divided-power ideals and polynomial algebras with formal
+divided powers of their variables. It also re-exports the category of modules
+and the algebraic de Rham construction, including relative differential forms
+and the differential that makes them a cochain complex.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 
+/-!
+# Objects of a structured arrow category
+
+For an object `V` of `D` and a functor `u : C ⥤ D`, `StructuredArrow.objEquiv`
+identifies the object type of `StructuredArrow V u` with the dependent sum of
+objects `U` of `C` and arrows `V ⟶ u.obj U` in `D`. The simplification lemmas
+describe the projections in the forward direction and the structured arrow
+constructor in the reverse direction.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory

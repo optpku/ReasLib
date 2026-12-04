@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,18 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointCertificate
 import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingCoefficients
+
+/-!
+# Midpoint certificate for row 49
+
+The trailing 48 entries of row 49 are tracked through the first 48
+fraction-free elimination steps. Each step checks an integer row
+against the update using the corresponding pivot, divisor, and
+elimination multiplier.
+
+The computed trailing half agrees with the recorded midpoint. Symmetry
+supplies the leading half, giving equality across all 96 columns.
+-/
 
 namespace ConsensusADMM.Period48.FractionFree
 

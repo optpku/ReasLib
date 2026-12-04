@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -16,6 +21,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.PotentialDescent
 public import ReasLib.Optimization.Algorithms.ADMM.Scheme
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Context
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Estimates
+
+/-!
+# Energy descent for a two-block ADMM orbit
+
+For a convex ADMM orbit and a fixed KKT point, the descent inequalities bound
+the squared feasibility residual and the squared change in the second block's
+image by a drop in the potential. The estimates treat multiplier steps up to
+one and steps above one within the golden-ratio range. The potential controls
+the multiplier and second-image errors, and its successive drops are summable.
+-/
 
 noncomputable section
 

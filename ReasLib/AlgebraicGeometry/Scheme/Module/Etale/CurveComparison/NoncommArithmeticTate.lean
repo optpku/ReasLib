@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommFiniteCoefficient
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommDerivedTensor
 
+/-!
+# Inputs for arithmetic Tate comparison over finite rings
+
+Re-exports finite coefficient restriction and the positivity of the cardinality of a
+finite ring. It also exposes the derived tensor setup, which brings together residual
+coinvariants, completed group-ring actions, and placement of compact modules in
+cohomological degrees.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

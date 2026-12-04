@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Map
 public import ReasLib.CategoryTheory.Adjunction.BaseChange.HorizontalComposition
 
+/-!
+# Horizontal composition for étale base change
+
+This module re-exports the small étale base-change interface and the categorical
+constructions for horizontally pasting squares of adjunctions. The latter give the
+outer square and the corresponding objectwise composite of base-change morphisms,
+using the specified isomorphisms with the composite functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

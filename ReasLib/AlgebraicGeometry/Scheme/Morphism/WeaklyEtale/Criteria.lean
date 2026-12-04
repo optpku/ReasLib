@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 
+/-!
+# Sufficient conditions for weak étaleness
+
+A morphism of schemes is weakly étale if both the morphism and its diagonal
+are flat. This module gives named lemmas for two sufficient conditions: being
+an open immersion or being étale. The open immersion case uses the fact that
+open immersions are étale.
+-/
+
 @[expose] public section
 
 open CategoryTheory

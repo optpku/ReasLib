@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 
 @[expose] public section
 
+/-!
+# Cohomology tools for blowups of regular surfaces
+
+This module brings together exceptional twists on blowups, global generation
+of module sheaves, and the module structure on sheaf cohomology over the ring
+of global sections. It also re-exports the ring theory of module length and
+regular local rings.
+-/
+
 open CategoryTheory CategoryTheory.Limits
 open scoped MonoidalCategory
 

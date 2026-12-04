@@ -12,6 +12,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.Derived.GlobalCupProduct
 
+/-!
+# Affine inputs for derived global cup products
+
+This module re-exports the global cup product for complexes of differential
+operators, along with affine morphisms, bounded cochain complexes, derived
+tensor products of modules, and relative flatness for modules on ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace

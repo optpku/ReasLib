@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Init
+
+/-!
+# Decision and computational problems
+
+A decision problem assigns a Boolean answer and an encoding size to each
+instance. A computational problem instead assigns a nonempty type of admissible
+solutions with their own encoding sizes. A decision problem embeds into this
+framework by taking the correct Boolean answers as solutions. The encoding size
+of an instance paired with a solution is the sum of their sizes.
+-/
 
 @[expose] public section
 

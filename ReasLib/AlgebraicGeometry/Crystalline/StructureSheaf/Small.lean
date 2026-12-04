@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 
+/-!
+# The small crystalline structure sheaf setup
+
+The small crystalline structure sheaf uses functions on the thickening
+schemes. This module brings together the thickening functor and the
+structure sheaf on scheme sites for a base over the `p`-local integers.
+The base divided powers commute with restriction to basic opens, and
+`p` is nilpotent on the affine sections of the source scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

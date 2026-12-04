@@ -14,6 +14,14 @@ public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Affine
 
+/-!
+# Changing a factor of a Fourier–Mukai fiber product
+
+For schemes over `Spec R`, `pullbackMapFst` is the map
+`X' ×_{R} Y ⟶ X ×_{R} Y` induced by a morphism `X' ⟶ X`.
+The map `pullbackMapSnd` changes the second factor and keeps the first fixed.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver.SubsetRank
 public import ReasLib.Optimization.MixedInteger.Flattening
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
+
+/-!
+# Linear Lovász–Schrijver rounds on mixed polytopes
+
+For a polytope in `[0,1]^n × ℝ^n`, flatten the two blocks before
+applying the linear Lovász–Schrijver operator. After `t` rounds,
+transporting the result back to the product space puts it inside the
+convex hull of feasible points that are binary on any chosen subset
+of at most `t` first-block coordinates. The proof applies the
+prefix-coordinate result through the flattening equivalence.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.6.
+-/
 
 public section
 

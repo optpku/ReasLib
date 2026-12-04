@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -6,6 +12,21 @@ import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Continuity along lines within a set
+
+The line tests restrict a map to lines through a given point and keep only
+parameters for which the line stays in the domain. Tests can apply to the
+whole map or to each coordinate of a Euclidean-valued map. The module gives
+epsilon-delta characterizations for directional hemicontinuity and coordinate
+semicontinuity, and derives the continuity tests from ordinary continuity.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 1.
+-/
 
 @[expose] public section
 

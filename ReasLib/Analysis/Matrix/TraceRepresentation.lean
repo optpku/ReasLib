@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Frobenius
 public import ReasLib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+
+/-!
+# Trace representations of linear maps and their adjoints
+
+A family of real matrices `Aᵢ` defines a linear map from matrices to
+Euclidean space with coordinates `trace (Aᵢᵀ X)`. With the Frobenius inner
+product on matrices, the adjoint sends a vector `y` to the linear
+combination of the matrices with coefficients `yᵢ`. The same adjoint
+formula applies to any linear map with those coordinate pairings.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 1.
+-/
 
 open scoped BigOperators Matrix Matrix.Norms.Frobenius RealInnerProductSpace
 

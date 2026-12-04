@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.Subdifferential
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+
+/-!
+# Negative square root and the subdifferential at zero
+
+Extending `-√x` by `+∞` for negative inputs gives a convex extended-real
+function with effective domain `[0, ∞)`. Its subdifferential at zero is
+empty. For every proposed finite supporting slope, a positive input
+violates the affine lower bound through zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

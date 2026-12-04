@@ -12,6 +12,15 @@ public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section
 
+/-!
+# The canonical t-structure and countable categories
+
+This module re-exports the canonical t-structure on the derived category of an abelian
+category, including its characterization by cohomology vanishing above or below a given
+degree. It also re-exports countable categories, whose object type and each hom-set are
+countable, together with their equivalent small models.
+-/
+
 open CategoryTheory
 
 universe w v u

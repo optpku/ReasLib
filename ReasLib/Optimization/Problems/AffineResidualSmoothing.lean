@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.BoxSmoothing
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.Compact
+
+/-!
+# Smoothing absolute affine residuals
+
+The maximum and sum of absolute affine residuals define two optimization
+objectives, with values given by infima over a prescribed set. The simplex
+construction records an entropy expression as a scaled log-mean of paired
+exponentials. On a box, a row-norm-weighted quadratic penalty gives a separable
+sum of scalar suprema with arguments `|a j x - b j| / ‖a j‖`. The sum of the row
+norms also bounds the signed unit-sphere coupling.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 6.
+-/
 
 @[expose] public section
 

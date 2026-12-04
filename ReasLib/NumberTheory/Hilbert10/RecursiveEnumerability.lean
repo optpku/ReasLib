@@ -10,6 +10,15 @@ public import ReasLib.NumberTheory.Hilbert10.PolynomialCodeComputability
 public import ReasLib.NumberTheory.Hilbert10.NormalForm
 import ReasLib.NumberTheory.Hilbert10.PolynomialCodeRepresents
 
+/-!
+# Recursive enumerability of Diophantine predicates
+
+A Diophantine predicate on finite tuples of natural numbers has a polynomial normal
+form with finitely many witness variables. Encoding that polynomial makes the zero
+test computable for each input and candidate witness tuple. Searching over witness
+tuples proves that the predicate is recursively enumerable.
+-/
+
 public section
 
 namespace Hilbert10

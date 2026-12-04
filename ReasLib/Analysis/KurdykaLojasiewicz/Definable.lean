@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.ModelTheory.FixedRealPower
@@ -12,6 +17,19 @@ public import Mathlib.Analysis.Calculus.Deriv.Pi
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 public import Mathlib.Order.Filter.EventuallyConst
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Power Kurdyka–Łojasiewicz inequalities for definable objectives
+
+In the fixed-real-power language, an extended-real objective with definable
+finite graph in a Euclidean chart admits a power desingularizer under unary
+stabilization, regularity and power decay assumptions. The proof selects
+points and nearly minimal Fréchet subgradients on positive value levels.
+The decay of the ratio of the level gap to the selected subgradient norm
+gives a power lower bound on the slope, which passes to limiting
+subgradients. Positive monomial asymptotics furnish the required unary
+power decay.
+-/
 
 public section
 

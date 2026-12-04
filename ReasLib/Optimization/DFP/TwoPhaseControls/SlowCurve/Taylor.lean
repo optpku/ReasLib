@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -8,6 +9,16 @@ Upstream source: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930b
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.Taylor
+
+/-!
+# Taylor expansion of the DFP slow graph
+
+A real graph `ε ↦ (p ε, h ε)` that is five times continuously differentiable
+at zero and takes the value `(2, 1)` there has a particularly simple expansion
+when both coordinates have vanishing first and second derivatives. The two
+coordinates each have cubic and quartic Taylor terms, with a remainder bounded
+in absolute value by a constant times `|ε| ^ 5` near zero.
+-/
 
 public section
 

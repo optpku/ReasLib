@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.QuadraticProgram
@@ -8,6 +14,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A quadratic program on a planar simplex
+
+The objective is `(x - y - 1)² + (y - 4)² - 17`, and the four
+linear inequalities include nonnegativity and `x + y ≤ 2`.
+The feasible point `(4 / 5, 6 / 5)` attains the minimum value
+`-36 / 5`. The proof writes the objective gap as two squares plus a
+nonnegative multiple of the slack in `x + y ≤ 2`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

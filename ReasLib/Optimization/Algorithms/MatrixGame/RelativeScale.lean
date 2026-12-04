@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -10,6 +16,22 @@ public import ReasLib.Optimization.Algorithms.Subgradient.Restart
 public import ReasLib.Optimization.Optimality.RelativeAccuracy
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Relative-scale smoothing for nonnegative matrix games
+
+Each outer iteration sets the smoothing parameter from the previous
+objective value and runs a fixed-length solver block on a localized
+simplex. The method accepts the first step whose new value is at least
+`1 / e` times the previous value. Earlier steps therefore give geometric
+decrease, which bounds the stopping time and total inner work under the
+feasibility and initial-value assumptions. A terminal relative-gap
+estimate gives the output bound `f(x) ≤ (1 + δ) f⋆`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

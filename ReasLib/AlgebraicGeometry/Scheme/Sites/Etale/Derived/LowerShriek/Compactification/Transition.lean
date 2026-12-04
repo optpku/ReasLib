@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Compactification.Composition
 
+/-!
+# Hypotheses for comparing compactification composition diagrams
+
+For composable separated finite-type morphisms, this file records the
+hypotheses on two compactification diagrams for their composite. These include
+derived categories of étale module sheaves on the interiors and proper ambient
+schemes, and the Kan extension hypotheses for extension by zero along the open
+immersions in each diagram.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

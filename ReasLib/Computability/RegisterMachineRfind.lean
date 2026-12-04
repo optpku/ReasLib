@@ -12,6 +12,20 @@ public import Mathlib.Data.Nat.Pairing
 public import ReasLib.Computability.RegisterMachinePair
 public import ReasLib.Computability.RegisterMachineUnpair
 
+/-!
+# Offset minimization on register machines
+
+For input `Nat.pair a m`, the search tests candidates starting at `m`,
+keeping the parameter `a` fixed. It returns the first candidate where the
+partial function returns zero, provided every earlier test converges to a
+nonzero value. This is the semantics of `Nat.Partrec.Code.rfind'`.
+
+A machine that cleanly computes the test function can be used in a
+controller that advances the candidate after each nonzero result. The
+controller halts exactly when the search has a value and returns that
+candidate with the scratch registers zero.
+-/
+
 @[expose] public section
 
 namespace Hilbert10.RegisterMachine

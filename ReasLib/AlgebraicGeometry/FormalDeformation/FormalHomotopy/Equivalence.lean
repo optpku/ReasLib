@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalHomotopy
 public import Mathlib.Order.Defs.Unbundled
 
+/-!
+# Formal homotopy and relation properties
+
+This module re-exports the formal homotopy framework for complete local algebras, based on
+cylinders formed from power series in finitely many variables. It also exposes Mathlib's
+unbundled relation properties, including reflexivity, symmetry, and transitivity.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HilbertSum.Finite
@@ -5,6 +11,24 @@ public import ReasLib.Analysis.Convex.Perspective.Closed
 public import ReasLib.Analysis.Normed.Lp.CoordinatePair
 import ReasLib.Analysis.Convex.RecessionFunction.Supercoercive
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Coordinatewise φ-divergence
+
+The finite-dimensional `φ`-divergence sums the closed perspective of the
+scalar generator `φ` over pairs of coordinates, using the second coordinate
+in each pair as the scale. Positive scales give terms `yᵢ * φ (xᵢ / yᵢ)`,
+zero scales give recession terms, and any negative scale forces the value
+`⊤`. For a supercoercive generator, the zero-scale terms are zero precisely
+when the corresponding first coordinates vanish and are `⊤` otherwise.
+
+A proper lower semicontinuous convex generator gives a divergence that
+is itself proper, lower semicontinuous, and jointly convex.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

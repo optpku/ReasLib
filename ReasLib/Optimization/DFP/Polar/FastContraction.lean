@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import ReasLib.Optimization.DFP.Polar.TwoCycle
 public import ReasLib.Optimization.DFP.Polar.Normalized.Regularity
 public import Mathlib.Analysis.Calculus.MeanValue
+
+/-!
+# Contraction transverse to the polar DFP two-cycle
+
+At fixed slow coordinate, composing the two leading stages gives a map of the
+two fast coordinates that fixes their reference values on the even two-cycle
+curve. Conjugating its derivative at the reference point supplies a fixed norm
+in which the map contracts uniformly nearby. The module also bounds the error
+between the positive-scale stages and their leading maps.
+-/
 
 public section
 

@@ -16,6 +16,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Obverse, function polarity, and Fenchel conjugacy
+
+For nonnegative closed convex functions vanishing at the origin, the
+obverse is the polar of the Fenchel conjugate. It preserves these
+properties and applying it twice recovers the original function. Polarity
+and Fenchel conjugacy commute on this class, and either operation on an
+obverse gives the other operation on the original function.
+
+For a positive scalar `α`, the `α⁻¹` sublevel set of the polar is the
+`α⁻¹` dilation of the `α` sublevel set of the Fenchel conjugate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
+
 public section
 
 open scoped Matrix Pointwise

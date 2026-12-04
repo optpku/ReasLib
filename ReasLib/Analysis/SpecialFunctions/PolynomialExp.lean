@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Exponential growth and polynomial approximation
+
+The ratio of a real polynomial to `exp (c * x)` tends to zero as
+`x → +∞` for every positive rate `c`. In particular, the exponential
+eventually exceeds the absolute value of the polynomial.
+
+The difference between `exp x` and any polynomial eventually has absolute
+value at least `exp x / 2`. Its supremum over the real line is infinite, so
+no sequence of polynomials converges uniformly to the exponential on all of
+`ℝ`.
+
+## References
+
+* Terence Tao, *Analysis II*, Sections 3.8 and 4.5.
+-/
 
 public section
 

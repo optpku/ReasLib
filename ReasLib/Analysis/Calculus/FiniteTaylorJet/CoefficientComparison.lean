@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet
 public import Mathlib.Analysis.Asymptotics.Lemmas
+
+/-!
+# Comparing coefficients of one-variable Taylor jets
+
+For two finite Taylor jets in a real scalar variable, if their evaluations
+differ by `o(h ^ m)` at zero, their coefficients of every degree through
+`m` agree. The argument proceeds by degree. Once the lower coefficients
+agree, the higher terms are little-o of the power under consideration, and
+a fixed vector times that power can be little-o of it only if the vector
+vanishes.
+-/
 
 public section
 

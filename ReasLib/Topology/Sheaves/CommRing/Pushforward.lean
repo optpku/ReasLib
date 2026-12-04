@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.Algebra.Category.Ring.Colimits
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
 
+/-!
+# Direct image of sheaves of commutative rings
+
+For a continuous map `f : X ⟶ Y`, the direct image of a sheaf of commutative
+rings on `X` takes sections over an open subset of `Y` to sections over its
+inverse image in `X`. This module registers the resulting functor on the sites
+of opens as a right adjoint, using the sheaf pullback–pushforward adjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

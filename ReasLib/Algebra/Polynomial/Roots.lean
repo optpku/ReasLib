@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+
+/-!
+# Roots of polynomial compositions
+
+If a polynomial composition `p.comp q` factors as `r * s`, applying `q` to a root
+of `s` in a field extension gives a root of `p` there. Over an algebraically closed
+field, the multiplicity at `a` of a composition with nonzero outer polynomial `p`
+is the multiplicity of `q(a)` in `p` times the multiplicity of `a` in `q - C (q(a))`.
+
+The latter multiplicity is one exactly when `q'` is nonzero at `a`. The module also
+shows that a nonzero derivative of a lower-degree polynomial cannot vanish at a
+root of an irreducible polynomial in the algebraic closure.
+-/
 
 public section
 

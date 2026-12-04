@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Quadrilateral
@@ -10,6 +16,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Tauto
+
+/-!
+# Boundary lattice points of maximal lattice-free quadrilaterals
+
+A maximal lattice-free quadrilateral in the plane has exactly four
+boundary lattice points, one in the relative interior of each edge.
+The four points represent distinct parity classes and form the vertices
+of a unit-area parallelogram.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.5.
+-/
 
 public section
 

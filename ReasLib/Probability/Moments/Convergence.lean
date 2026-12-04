@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.ConvergenceInDistribution
@@ -9,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Absolute moments under convergence in distribution
+
+Positive absolute moments are lower semicontinuous under convergence in
+distribution. A uniform bound on absolute moments of order `r` gives uniform
+integrability of absolute powers of lower positive order and convergence of
+those moments. For weakly converging subsequences of real probability measures,
+the module also gives convergence of signed raw moments of positive integer
+order below `r`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 13 and 15.
+-/
 
 public section
 

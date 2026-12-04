@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Approximate
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 import ReasLib.Analysis.Convex.SubdifferentialExistence
+
+/-!
+# Linear minorants from subgradients at the origin
+
+For a function on a real coordinate space that vanishes at the origin, a subgradient
+there gives a linear minorant. An approximate subgradient of a convex function gives
+an affine minorant with intercept minus the approximation tolerance. A fixed slope
+valid at every positive tolerance gives an exact linear minorant. Such a minorant
+exists for a proper convex function when the origin lies in the relative interior of
+its effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 27.
+-/
 
 public section
 

@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Gradients in the standard Euclidean basis
+
+The coordinates of the gradient of a real-valued function are the values of its Fréchet
+derivative on the standard unit vectors. The Riesz dual of a vector supported at one
+coordinate is the corresponding coordinate projection scaled by that entry. In particular,
+the gradient of a coordinate projection is the associated unit vector.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -16,6 +22,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.SplitIfs
 import ReasLib.Analysis.Convex.FiniteCombination
+
+/-!
+# Simplex weights for successive vertex updates
+
+`simplex_vertex_weight_recursion` updates a weight vector by taking an affine
+combination with a coordinate vertex. Stepsizes in `[0, 1]` preserve simplex
+membership, and the resulting weights represent iterates that take the same
+steps toward a prescribed family of vertices.
+
+Each weight is bounded below by its initial value times the product of the
+retained fractions. With positive initial weights and summable stepsizes
+in `[0, 1)`, there is a subsequential limit with positive coordinates. If the
+convex hull of the vertices has nonempty interior, convergence of the weighted
+iterates to its frontier therefore forces the stepsizes to be nonsummable.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 13.
+-/
 
 @[expose] public section
 

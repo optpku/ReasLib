@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.OneVariable.PiecewiseAffine
@@ -10,6 +16,22 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The two-slope theorem
+
+For a shift `0 < f < 1`, a minimal valid function for the one-dimensional pure
+integer infinite relaxation is extreme if it is continuous and piecewise affine
+with at most two slopes on `[0, 1]`. Tight additivity equations force any two
+valid midpoint components to be affine on the intervals of the refined breakpoint
+partition. The values at `0`, `1 - f`, and `1` then determine their slopes, and
+periodicity extends their agreement to the real line.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.1.
+-/
 
 public section
 

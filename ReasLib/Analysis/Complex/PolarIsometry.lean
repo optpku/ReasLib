@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Complex.PolarPerturbation
+
+/-!
+# Polar distance bounds under real linear isometries
+
+A real linear isometric equivalence transports the perturbed polar
+distance estimate from `ℂ` to a real normed space. For two points
+approximated by images of polar representatives, the distance is bounded
+below by the larger of the radial separation and a scaled principal
+angular separation, minus the two approximation errors.
+-/
 
 public section
 

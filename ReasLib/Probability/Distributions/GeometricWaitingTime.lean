@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.PMFProduct
@@ -5,6 +11,24 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Probability.Distributions.Geometric
 public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+/-!
+# Geometric waiting times in Bernoulli rows
+
+The first-success waiting time counts initial failures in a row of Boolean
+trials, taking the value `⊤` if no trial succeeds. For independent Bernoulli
+trials of parameter `p ∈ (0, 1)`, the probability of exactly `n` initial
+failures is `(1 - p)^n * p`, and infinite waiting has probability zero.
+
+In a countable matrix of independent Bernoulli trials with this common
+parameter, the row processes are independent. The resulting first-success
+waiting times are independent and have the geometric law transported to
+the extended natural numbers.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

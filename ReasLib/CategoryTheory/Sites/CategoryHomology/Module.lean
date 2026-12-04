@@ -12,6 +12,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
 
+/-!
+# Category homology with module coefficients
+
+For a ring `B` and a presheaf `F` of `B`-modules on `C`, `moduleHomology F n`
+is the `n`th left derived functor of colimit over the opposite category of `C`,
+evaluated at `F`. It is a `B`-module obtained by taking degree-`n` homology after
+applying colimit to a projective resolution in the category of presheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -11,6 +11,24 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone
 public import ReasLib.CategoryTheory.ConnectedComponents
 public import ReasLib.CategoryTheory.Filtered.CommonSuccessors
 
+
+/-!
+# Cocones on spans
+
+A category has span cocones if each span `y ⟵ x ⟶ z` extends to a commuting square.
+The two maps to the apex need only make the square commute. Filtered-or-empty categories
+and categories with pushouts have this property.
+
+In a preconnected category with span cocones, any two objects admit maps to a common
+successor. Each connected component inherits span cocones from the ambient category.
+Consequently, a category with span cocones is empty or is equivalent to a nonempty
+disjoint union of connected categories with span cocones.
+
+## References
+
+* [The Stacks Project, Filtered colimits](https://stacks.math.columbia.edu/tag/09WS)
+-/
+
 @[expose] public section
 
 open CategoryTheory

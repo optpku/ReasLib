@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.Mul
+
+/-!
+# The square as an extended-real convex function
+
+`ERealFunction.square` lifts the real square to the interval `(-∞, +∞]`.
+Coercing its values to `EReal` recovers the finite values `x²`, so its effective
+domain is the whole real line. The lifted square satisfies the Jensen
+inequality on that domain.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 8.
+-/
 
 @[expose] public section
 

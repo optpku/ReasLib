@@ -9,6 +9,18 @@ module
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
 public import ReasLib.CategoryTheory.Bicategory.Square
 
+/-!
+# Postcomposition of pseudo-pullback cones
+
+A pseudo-pullback cone is a square in a bicategory whose two composites are related by an
+invertible 2-cell. Pasting another such square on the right gives a cone over the cospan
+formed by the composite along the bottom and the right edge of the new square.
+
+The outer cone keeps the original vertex and first projection, composes the second
+projection with the top edge of the new square, and uses the pasted isomorphism as its
+commutativity witness.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Admissible
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Naturality
 
+/-!
+# Affine projections in Fourier–Mukai constructions
+
+If `X` is affine, the projection `X ×_{R} Y ⟶ Y` of schemes over
+`Spec R` is affine. The instance `isAffineHom_pullback_snd` obtains this
+by base-changing the affine structure morphism of `X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Algebra.BigOperators.SummationByParts
 public import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.Linarith
+
+/-!
+# Summation by parts for real series
+
+For two convergent real sequences, the discrete product rule relates the sums
+of their weighted forward differences. Summability of one weighted difference
+determines the limit of the ordered partial sums of the other, with a boundary
+term given by the limiting product minus the initial product.
+
+A nonnegative sequence dominated by the successive decreases of a bounded-below
+potential is summable. A modified potential gives the same conclusion for a
+one-step lag inequality, including when the inequality holds only eventually.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.3.
+-/
 
 open scoped BigOperators
 

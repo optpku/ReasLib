@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ConvexComposite
@@ -15,6 +21,22 @@ import ReasLib.Analysis.Convex.Subdifferential.Composition
 import ReasLib.Analysis.InnerProductSpace.CoordinateLipschitz
 import ReasLib.Analysis.InnerProductSpace.Congruence
 import ReasLib.Optimization.Optimality.NonsmoothStationarity
+
+/-!
+# Stationarity of convex composite objectives
+
+For a convex real-valued outer function composed with a continuously
+differentiable inner map, a local minimizer admits an outer subgradient
+whose Riesz representative is annihilated by the adjoint of the inner
+derivative. The Euclidean result extends to finite-dimensional real
+inner-product spaces by transporting the composition through
+orthonormal coordinates.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 public section
 

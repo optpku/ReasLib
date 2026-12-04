@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.Conjugate.InnerProduct
 public import ReasLib.Analysis.InnerProductSpace.ProdL2
 import all ReasLib.Analysis.InnerProductSpace.ProdL2
+
+/-!
+# Fenchel conjugation and transposition on product spaces
+
+The conjugate on a product of two copies of a real inner product space uses
+the sum of the component inner products. Swapping the coordinates commutes
+with conjugation. A function is autoconjugate when its conjugate equals its
+transpose. A proper autoconjugate function bounds the pairing of its two
+arguments from below.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2nd ed., 2017), Chapter 13.
+-/
 
 @[expose] public section
 

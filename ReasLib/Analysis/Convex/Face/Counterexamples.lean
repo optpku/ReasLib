@@ -21,6 +21,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Counterexamples for extreme and exposed faces
+
+The origin of the epigraph of `t ↦ (max t 0)²`, embedded in a plane, is extreme and
+admits no exposing functional. The upward direction of the parabolic epigraph is extreme
+and exposed in its recession cone, while the epigraph has no vertical half-line face.
+The convex hull of a disk and a vertical segment is compact, but its extreme points
+accumulate at a nonextreme point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 18.
+-/
+
 @[expose] public section
 
 /-- The epigraph of `r ↦ (max r 0)^2` in the coordinate plane `x 2 = 0` in `ℝ³`. -/

@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.Order.Group.PosPart
+
+/-!
+# Constraint residuals
+
+This module bundles affine equality residuals and multiplier families as Euclidean
+vectors. For extended-real inequalities, it takes the positive part after conversion
+to real values and proves that this operation cannot increase the Euclidean norm.
+
+It also defines the affine linearized residual `c + Aᵀ d` and shows how it scales
+when the base residual and step are rescaled together.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

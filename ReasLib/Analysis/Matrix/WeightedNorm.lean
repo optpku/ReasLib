@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Norm
 import ReasLib.Analysis.Matrix.FrobeniusCoordinates
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Weighted matrix norms
+
+Multiplying a real square matrix on both sides by a weight matrix defines a pullback
+of either the Frobenius norm or the Euclidean operator norm. A positive definite weight
+gives a matrix norm in either case. An invertible weight also preserves the strict
+midpoint inequality for distinct matrices at the same weighted Frobenius distance
+from a fixed center.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapters 1 and 5.
+-/
 
 @[expose] public section
 

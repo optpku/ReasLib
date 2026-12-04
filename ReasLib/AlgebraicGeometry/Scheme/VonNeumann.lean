@@ -9,6 +9,19 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.SmallBoundClosed
 public import Mathlib.SetTheory.ZFC.VonNeumann
 
+/-!
+# Schemes in the von Neumann hierarchy
+
+A `Scheme.SetPresentation` realizes the points of a scheme and the elements
+of each section ring as elements of specified ZFC sets. Its set code records
+the point set, the opens with their section rings, and the restriction maps.
+Ring operations and restriction maps are encoded by their graphs.
+
+`Scheme.vonNeumannStage α` is the object property defining the full
+subcategory of schemes that admit a presentation with code in the von
+Neumann stage `V_ α`.
+-/
+
 @[expose] public section
 
 noncomputable section

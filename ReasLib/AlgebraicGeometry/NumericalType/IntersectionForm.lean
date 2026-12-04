@@ -9,6 +9,15 @@ module
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import ReasLib.AlgebraicGeometry.NumericalType
 
+/-!
+# The bilinear form of a numerical type
+
+`NumericalType.intersectionForm` interprets the intersection matrix as an
+integral bilinear form on vectors indexed by the components. Its value on
+the two coordinate vectors at indices `i` and `j` is the corresponding
+intersection number.
+-/
+
 @[expose] public section
 
 namespace NumericalType

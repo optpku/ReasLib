@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SteinerTripleSystem
@@ -5,6 +11,20 @@ public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Tactic.NormNum
+
+/-!
+# Counting in Steiner triple systems
+
+Counting all pairs by their unique blocks gives three pairs per block.
+Counting the points other than a fixed point gives two points per block
+through that point. For a system on `Fin n`, these counts imply that six
+divides `n * (n - 1)` and that `n - 1` is even when the order is positive.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.6.
+-/
 
 public section
 

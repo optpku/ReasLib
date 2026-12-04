@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Domain
 public import ReasLib.Analysis.Convex.Bifunction.PowerSaddle
 public import ReasLib.Analysis.Convex.Bifunction.SimpleExtension.Domain
 public import ReasLib.Analysis.Convex.Bifunction.SaddleEquivalence
+
+/-!
+# Counterexamples for simple extensions of saddle functions
+
+The power kernel on the open unit square is finite and concave in its first variable
+and convex in its second. Its lower and upper simple extensions are proper and retain the
+two open unit intervals as coordinate domains and their product as effective domain.
+
+The upper simple extension fails to be a saddle function in either orientation on the
+whole product space. It also fails the joint requirements for saddle equivalence with
+the lower extension, since that equivalence requires global concave-convexity of the
+upper extension.
+-/
 
 @[expose] public section
 

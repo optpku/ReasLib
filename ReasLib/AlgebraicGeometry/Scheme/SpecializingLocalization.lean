@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import ReasLib.RingTheory.Localization.Specializing
 
+/-!
+# Specializing localizations and closed immersions
+
+This module re-exports the localization of a ring `A` at elements that become
+units in `(A ⧸ I)_f`, the coordinate ring of the affine stratum
+`D(f) ∩ V(I)`. It also re-exports the theory of closed immersions of schemes,
+which are closed embeddings on points with surjective maps on stalks.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry Localization

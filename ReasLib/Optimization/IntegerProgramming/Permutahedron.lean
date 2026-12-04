@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Extreme
@@ -15,6 +21,20 @@ public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Tactic
 public import Mathlib.Tactic.SetNotationForOrder
 public import ReasLib.Algebra.BigOperators.Triangular
+
+/-!
+# The permutahedron
+
+The permutahedron is the convex hull of the coordinate permutations of
+`(1, 2, …, n)`, and every extreme point is one of these permutations.
+The direction of its affine span is the kernel of the coordinate-sum map,
+so its affine dimension is `n - 1`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.7.
+-/
 
 open scoped BigOperators
 

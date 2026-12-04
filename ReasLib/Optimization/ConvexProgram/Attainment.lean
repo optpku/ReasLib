@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.ConvexProgram.KuhnTucker
@@ -10,6 +16,23 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Attainment in ordinary convex programs
+
+For a Kuhn–Tucker vector, the primal infimum and the infimum of the weighted
+objective agree and are finite. If the extended weighted objective is closed,
+proper, and has a unique global minimizer, that minimizer is the limit of a
+feasible sequence whose primal objective values are bounded above by the
+optimal value plus `1 / (k + 1)`.
+
+Lower semicontinuity of the objective and inequality constraints, together with
+the affine equality constraints, turns a limit in the ambient constraint set
+of such a sequence into a primal minimizer. Conversely, any primal minimizer
+gives a constant sequence with the required bound. The module also gives
+conditions on the program data for the extended objective to be closed and
+proper and deduces unique primal optimality from its unique global minimizer.
+-/
 
 public section
 

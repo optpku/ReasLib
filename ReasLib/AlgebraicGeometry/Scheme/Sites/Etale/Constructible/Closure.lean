@@ -12,6 +12,15 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
 public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 
+/-!
+# Categorical closure and constructible étale sheaves
+
+This module re-exports the constructibility predicates for sheaves of sets,
+abelian groups, and modules, together with closure results for finite locally
+constant sheaves. It also exposes categorical predicates for closure under
+limits and colimits of a specified shape, and the Noetherian scheme condition.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

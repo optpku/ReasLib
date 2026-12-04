@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.HigherSiteComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.GeometricCohomology
 
+/-!
+# Higher étale site comparisons for curves with finite coefficients
+
+This module re-exports the higher site comparison for curves and the geometric
+étale cohomology of modules. The geometric site is the small étale site after
+base change to an algebraic closure. The comparison concerns sheaves of modules
+over a finite commutative ring and their underlying abelian sheaves.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

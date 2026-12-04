@@ -8,6 +8,16 @@ module
 
 public import ReasLib.RingTheory.MvPolynomial.AlgebraicSet
 
+/-!
+# Constructible sets in affine space
+
+For a field `k`, `MvPolynomial.nonvanishingSet` consists of the points of
+`σ → k` where a given polynomial evaluates to a nonzero value.
+`MvPolynomial.IsBasicConstructible` describes the intersection of an algebraic
+set with such a locus, and `MvPolynomial.IsConstructible` describes a finite
+union of these intersections.
+-/
+
 @[expose] public section
 
 universe u v

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.CoordinateUpdate
@@ -8,6 +14,21 @@ public import ReasLib.Optimization.Algorithms.ProximalGradient.BlockStationarity
 import ReasLib.Optimization.Algorithms.AlternatingMinimization.CompositeDecomposition
 import ReasLib.Analysis.Convex.CompositeObjective
 import Mathlib.Analysis.Calculus.FDeriv.Pi
+
+/-!
+# Stationarity of composite alternating minimization
+
+At a coordinatewise minimum of a smooth term plus separable penalties,
+each negative block gradient lies in the corresponding penalty
+subdifferential under the composite model assumptions. Combining the
+block inclusions gives stationarity in the product space. The
+cluster-point theorem applies this criterion to feasible composite
+alternating-minimization trajectories under its convergence hypotheses.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 public section
 

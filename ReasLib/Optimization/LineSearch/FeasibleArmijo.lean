@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Order.WithBot
 public import ReasLib.Optimization.LineSearch.FeasibleStep
+
+/-!
+# Feasible-direction Armijo search
+
+The search starts at step length one with an infinite upper bound. An
+accepted trial doubles the step while the bound is infinite and ends the
+search once the bound is finite. A rejected trial becomes the new upper
+bound, and the next trial uses half its step length.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 11.
+-/
 
 public section
 

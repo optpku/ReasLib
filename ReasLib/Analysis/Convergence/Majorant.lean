@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Real
@@ -12,6 +17,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Scalar error majorants and R-convergence
+
+A nonnegative scalar sequence that bounds each norm error forces
+convergence if it tends to zero, and bounds the corresponding root rates.
+At-least-linear and at-least-quadratic R-convergence are characterized by
+majorants with the corresponding Q-rate. Exact linear and quadratic
+R-convergence also require a positive root rate of the corresponding
+order. R-superlinear convergence is characterized by a majorant with
+first-order error ratios tending to zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 1.5.
+-/
 
 public section
 

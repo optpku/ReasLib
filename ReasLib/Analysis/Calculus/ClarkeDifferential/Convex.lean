@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
 public import ReasLib.Analysis.Calculus.ClarkeDirectionalDerivative.Convex
 public import ReasLib.Analysis.Convex.Subdifferential.RightDirectionalDerivative
+
+/-!
+# Clarke and convex subdifferentials
+
+For a real-valued function convex on the whole space and locally Lipschitz
+at the point, the Clarke differential equals the convex subdifferential in
+the continuous dual. Both membership conditions reduce to domination by
+the one-sided directional derivative in every direction.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Section 14.1.
+-/
 
 public section
 

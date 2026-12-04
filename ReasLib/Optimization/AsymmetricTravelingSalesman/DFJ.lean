@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.AsymmetricTravelingSalesman
 public import ReasLib.Optimization.NetworkFlow.STFlow
+
+/-!
+# The DFJ formulation of asymmetric traveling salesman
+
+The Dantzig–Fulkerson–Johnson formulation uses binary arc variables
+with unit incoming and outgoing degree at each vertex. It rules out
+subtours by requiring at least one selected arc leaving each nonempty
+proper vertex set. The objective is total selected arc cost, and its
+image on feasible arc vectors gives the attainable costs.
+-/
 
 open scoped BigOperators
 

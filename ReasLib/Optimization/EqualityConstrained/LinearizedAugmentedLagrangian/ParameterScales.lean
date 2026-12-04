@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Run
@@ -6,6 +11,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Admissible parameter scales for fixed-penalty LALM
+
+Given equality-constrained regularity data, one can choose a positive step radius,
+penalty ratio, multiplier coefficient, and proximal threshold. Above this
+threshold, the penalty is proportional to the proximal coefficient and the
+multiplier bound is proportional to the product of that coefficient and the
+step radius. These choices satisfy the four scalar inequalities that control
+the multiplier, bound the step, limit the model remainder, and absorb the
+multiplier-increment term in the descent estimate.
+-/
 
 public section
 

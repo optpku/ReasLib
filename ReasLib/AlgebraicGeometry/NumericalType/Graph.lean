@@ -10,6 +10,15 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Intersection graphs of numerical types
+
+The vertices of `NumericalType.intersectionGraph` index the components. Two
+distinct vertices are adjacent when their intersection number is positive.
+`NumericalType.edgeCount` counts these pairs once by requiring the first index
+to be smaller than the second.
+-/
+
 @[expose] public section
 
 namespace NumericalType

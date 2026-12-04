@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.DivisorSequence
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
+/-!
+# Divisors and cohomology for curves over fields
+
+This module re-exports material on effective Cartier divisors and special fibres
+through `SpecialFiber.DivisorSequence`. Through `Variety.Curve.ArithmeticGenus`,
+it also makes available scheme cohomology with its action by global functions,
+properness, and Krull dimension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LSmooth.Cocoercive
@@ -11,6 +16,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Smooth infimal convolution
+
+An everywhere-finite infimal convolution of a proper lower semicontinuous
+convex function on Euclidean space with a convex, globally `L`-smooth real
+kernel is itself globally `L`-smooth. If `u` attains the infimum at `x`, the
+gradient of the convolution at `x` is the kernel gradient at `x - u`.
+
+The smoothness argument also treats approximate minimizers. Their kernel
+gradients give quadratic upper estimates with an additive error, and that
+error controls the distance to any subgradient of the convolution.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+-/
 
 public section
 

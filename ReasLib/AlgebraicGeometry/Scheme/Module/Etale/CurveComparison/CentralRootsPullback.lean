@@ -9,6 +9,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Root
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricSource
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.EtaleRootsPullback
 
+/-!
+# Roots of unity and pullback on small étale sites
+
+This module re-exports the étale Kummer and roots-of-unity interfaces together
+with the coefficient ring `ℤ/nℤ` for the roots sheaf. It also exposes global
+sections and inverse image for étale sheaves of modules over a potentially
+noncommutative coefficient ring, including the composition isomorphism for
+inverse image.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme
 noncomputable section

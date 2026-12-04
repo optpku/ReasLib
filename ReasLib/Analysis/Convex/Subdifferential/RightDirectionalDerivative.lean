@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.DirectionalDerivative.Right
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Tactic.Linarith
+
+/-!
+# Subgradients and right directional derivatives
+
+For a real-valued convex function on a whole normed space, a continuous linear
+functional is a subgradient at a point exactly when its evaluation in each direction
+is bounded above by the right directional derivative there. The forward implication
+passes the supporting inequality to the limit of positive-step slopes. The reverse
+implication uses the direction from the base point to an arbitrary test point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 public section
 

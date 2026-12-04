@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Legendre
@@ -9,6 +14,20 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Subdifferentials of Legendre functions
+
+For a lower semicontinuous proper convex function on a finite real coordinate space,
+essential smoothness is equivalent to each subdifferential having at most one element.
+Under essential smoothness, the subdifferential is empty off the interior of the
+effective domain, and its unique selection is continuous on that interior. Uniqueness
+in both directions of the subgradient relation characterizes Legendre type there.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 26.
+-/
 
 public section
 

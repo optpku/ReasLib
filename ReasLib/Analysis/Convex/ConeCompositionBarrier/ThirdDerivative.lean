@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.CompositionPotential.SelfConcordance
@@ -8,6 +14,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Third derivatives of the cone composition barrier
+
+For a slice with the second coordinate fixed, the third directional derivative
+splits into the derivative of the composed potential and `β³` times that of the
+inner barrier. Standard self-concordance of the outer potential and
+`β`-compatibility of the inner map, together with the local norm and dual cone
+conditions, give the one-sided estimate `D₃ ≤ 2 (√D₂)³` on that slice.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 5.
+-/
 
 public section
 

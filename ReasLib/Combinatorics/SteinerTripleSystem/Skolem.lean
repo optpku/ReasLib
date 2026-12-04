@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Tactic
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.ZMod.Basic
 public import ReasLib.Combinatorics.SteinerTripleSystem
+
+/-!
+# Skolem's construction of Steiner triple systems
+
+The ground set consists of an infinity point and three colors of points
+with cyclic coordinate modulo `2 * (k + 1)`. The construction forms
+vertical triples across the three colors, triples containing infinity
+using a half-turn of the cyclic coordinate, and slanted triples whose
+third coordinate is a relabeling of the cyclic sum of the first two.
+
+The block family covers each pair of distinct points exactly once. This
+yields a Steiner triple system of order `6 * (k + 1) + 1` for every
+natural number `k`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.6.
+-/
 
 public section
 

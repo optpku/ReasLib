@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.BinaryModel
 public import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
+
+/-!
+# The Cox–Ross–Rubinstein price process
+
+On a finite time horizon, each sign innovation multiplies the current price
+by `1 + b` in the up state or `1 + a` in the down state. The price at each
+time is the initial price times the product of the preceding factors.
+Measurable innovations make this family a stochastic process with the
+recursive structure of a binary model.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

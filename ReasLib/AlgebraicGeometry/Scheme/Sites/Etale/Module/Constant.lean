@@ -10,6 +10,17 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pullback
 
+/-!
+# Pullback of the constant étale coefficient module
+
+For a morphism of schemes `f : X ⟶ Y` and a coefficient ring `Λ`,
+`etaleConstantModulePullbackIso` identifies the inverse image of the
+constant sheaf associated to the regular `Λ`-module on `Y` with the
+corresponding constant sheaf on `X`. The comparison comes from uniqueness
+of left adjoints, using the constant-sheaf and inverse-image adjunctions.
+The module also records its forward map and the map's invertibility.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme

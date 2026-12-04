@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Pairing
+
+/-!
+# Primal and dual optimal values of bifunctions
+
+The infimum of a primal section and the supremum of an adjoint section are
+the negatives of the corresponding conjugate pairings at zero. Translating and
+tilting the bifunction gives formulas for the tilted primal and dual values at
+arbitrary parameter and dual coordinates. Equality of those values is
+equivalent to equality of the Fenchel and adjoint pairings.
+-/
 
 @[expose] public section
 

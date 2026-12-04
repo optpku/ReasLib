@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Barrier
@@ -6,6 +11,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Barrier functions for inequality constraints
+
+For a finite family of continuous inequalities, the positive slacks on the
+strict feasible set define three barrier formulas. They use reciprocal
+powers with exponent at least one, negative logarithms, or exponentials of
+reciprocal slacks. If the feasible interior is nonempty and all its points
+satisfy the inequalities strictly, each formula restricts to a continuous
+barrier there. Along any interior sequence converging to the feasible
+frontier, some slack tends to zero and the barrier tends to positive infinity.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 1.
+-/
 
 public section
 

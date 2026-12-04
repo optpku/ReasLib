@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticEnergy
@@ -10,6 +15,17 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Pathwise energy bounds for stochastic correction runs
+
+A bounded admissible path records the localization and norm bounds for one sample
+path through a finite horizon. Its Lyapunov function adds a multiple of the preceding
+squared base step to the augmented Lagrangian. The one-step inequality controls
+base-step descent up to adjacent estimator errors. Telescoping from the initial
+potential to the uniform terminal lower bound controls the total squared base-step
+energy by the initial allowance and accumulated estimator-error energy.
+-/
 
 public section
 

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Cardinality
 public import ReasLib.Optimization.IntegerProgramming.Representability
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Tactic.FinCases
+
+/-!
+# Mixed-integer representability of support restrictions
+
+In a nonnegative rational polytope, points with at most `k` positive coordinates
+form a finite union of rational polytopes indexed by allowed supports. This
+gives a mixed-integer linear representation. A lower bound on the number of
+positive coordinates can instead give the half-open interval `(0, 1]`, which
+fails the closedness property of bounded mixed-integer linear representable sets.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 open scoped BigOperators
 

@@ -10,6 +10,16 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.Topology.UniformSpace.Pi
 
+/-!
+# The inverse-limit topology on adic completion
+
+Elements of the `I`-adic completion of `A` are compatible families in the
+quotients `A / I^n`. `AdicCompletion.WithLimitTopology` equips the completed
+`A`-algebra with the topology induced by its inclusion in the product of these
+discrete quotients. `AdicCompletion.limitUniformSpace` pulls back the product
+of the discrete uniformities along the same inclusion.
+-/
+
 @[expose] public section
 
 noncomputable section

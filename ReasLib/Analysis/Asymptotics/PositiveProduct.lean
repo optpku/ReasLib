@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 public import ReasLib.Analysis.Asymptotics.SequenceTail
+
+/-!
+# Positive products and first-order tail asymptotics
+
+If a positive sequence has successive ratios of the form
+`1 - c * u j + o(u j)` for a nonnegative summable sequence `u`, then
+it converges to a positive limit `L`. If the shifted sum of `u` is
+asymptotic to `v j`, summing the forward differences gives
+`a j - L = c * L * v j + o(v j)`. For nonzero `c`, the leading term
+is an asymptotic equivalent of the difference from the limit.
+-/
 
 public section
 

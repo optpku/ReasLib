@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.QuadraticOverLinear
@@ -13,6 +18,19 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The gradient image of a quadratic-over-linear function
+
+On the open upper half-plane, the function `(s, t) ↦ s² / (4t)` is
+differentiable and convex. Its gradient image is exactly the nonconvex
+parabola `v = -u²`. Along the positive vertical axis the gradient stays
+zero as the argument tends to the boundary point at the origin.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 @[expose] public section
 

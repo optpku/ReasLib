@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Aff
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Standard
 public import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.Descent
 
+/-!
+# Standard syntomic morphisms and finite-type approximation
+
+This module re-exports the affine finite-type approximation interface, the
+standard syntomic condition on morphisms of affine schemes, and the interface
+for descent of relative global complete intersections. A standard syntomic
+morphism is characterized by the relative global complete intersection
+condition on its map of global sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.FirstChern
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Tensor
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+/-!
+# Tensor product imports for Chern classes
+
+This module re-exports the operational first Chern class interface and the
+Chern class interfaces for fixed and varying rank. It also brings in tensor
+products of finite locally free scheme modules, including the setting in
+which the rank of a tensor product is the product of the ranks.
+-/
+
 @[expose] public section
 
 open CategoryTheory

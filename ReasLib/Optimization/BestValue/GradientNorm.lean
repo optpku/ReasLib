@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.Interval.Finset.Basic
 public import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Minimum sampled gradient norm
+
+For an iterate sequence in a complete real inner product space, take the minimum
+of the gradient norms over a nonempty inclusive index interval. This quantity is
+nonnegative, is attained at a sampled index, and is bounded above by every gradient
+norm in the interval. The definition uses Lean's total gradient.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapters 2 and 4.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,17 @@ module
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Defs
 public import Mathlib.Topology.Sequences
 
+/-!
+# Norm-sequential limiting subgradients
+
+A strong limiting subgradient of a real-valued function is the norm limit
+of Fréchet subgradients at points tending to the base point with objective
+values tending to the base value. The definition is equivalent to membership
+in the closure of the Fréchet subgradient graph augmented with its
+function-value coordinate. Constant sequences show that each Fréchet
+subgradient is a strong limiting subgradient.
+-/
+
 @[expose] public section
 
 open Set Filter Topology

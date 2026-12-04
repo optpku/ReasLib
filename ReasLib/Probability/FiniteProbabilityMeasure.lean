@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+/-!
+# Weak convergence on finite discrete spaces
+
+On a finite discrete space, evaluation of a probability measure at a
+singleton is continuous for the weak topology. Conversely, convergence of
+every singleton mass implies weak convergence, since integration reduces
+to a finite sum. Closed sets of probability measures on such a space are
+Borel measurable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

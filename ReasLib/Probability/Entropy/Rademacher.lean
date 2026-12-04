@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Rademacher
 public import ReasLib.Probability.Entropy.DiscreteKL
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Relative entropy of a sign law
+
+A law on the two signs is determined by its mean `m`, called its
+magnetization. Its masses are `(1 + m) / 2` and `(1 - m) / 2`.
+The relative entropy with respect to the uniform sign law is the sum
+of these masses multiplied by `log (1 + m)` and `log (1 - m)`,
+respectively.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

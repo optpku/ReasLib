@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -15,6 +16,20 @@ public import ReasLib.Data.ENat.PrefixSum
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.RestartBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Work accounting for corrected safeguarded restarts
+
+Each attempt is charged for the transitions it executes up to its first
+localization exit or the horizon. The counters accumulate work through the
+first accepted attempt and take the value infinity on nontermination.
+Gradient work follows the SPIDER batch schedule. Each corrected transition
+charges two constraint evaluations, two Jacobian evaluations, one primal
+solve, one correction solve, and one membership test.
+
+A uniform per-attempt budget gives an expected cost bound by multiplying
+that budget by the geometric expected-attempt bound.
+-/
 
 public section
 

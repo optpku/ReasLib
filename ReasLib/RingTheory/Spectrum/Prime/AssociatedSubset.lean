@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# An associated subset of the prime spectrum
+
+For ideals `I` and `J`, `PrimeSpectrum.associatedSubset I J` consists of the primes
+whose closures meet the zero locus of `I` only in the zero locus of `J`.
+Equivalently, every prime containing both the given prime and `I` also contains
+`J`.
+-/
+
 @[expose] public section
 
 universe u

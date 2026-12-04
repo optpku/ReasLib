@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.WeakStar
+
+/-!
+# Limiting subdifferentials in finite dimensions
+
+On a finite-dimensional real normed space, the strong and weak-star
+limiting subdifferentials of a real-valued function coincide. The canonical
+map from the weak dual to the strong dual is continuous in finite
+dimensions, so a sequence of Fréchet subgradients converging in the
+weak-star topology also converges in the norm topology.
+-/
 
 @[expose] public section
 

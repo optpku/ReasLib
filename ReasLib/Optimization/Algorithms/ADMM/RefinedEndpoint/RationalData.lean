@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -8,6 +9,20 @@ module
 
 public import Mathlib.Algebra.Order.Field.Rat
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.LagMoments
+
+/-!
+# Exact rational data for the refined ADMM endpoint
+
+The lower certificate uses 1024 nonnegative rational weights on signed lags of
+magnitude at most 256. The table checks verify normalization with the positive
+constant omega and equality of the two blocks' signed first moments. The residual
+coefficient and coercivity margin are both positive rational constants.
+
+The period-1024 orbit data consist of 75 Fourier factors for eta and the scaled
+multiplier, encoded by integer numerators over a common denominator. The checks
+bound the modes by the Nyquist frequency and show that the Nyquist coefficients
+are real.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IntegerHull
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Iterated split closures of a symmetric quadrilateral
+
+The starting quadrilateral in the nonnegative quadrant has slanted bounds
+`x₂ ≤ 1 + x₁ / 4` and `x₁ ≤ 1 + x₂ / 4`. Applying the two-sided split closure
+replaces the common denominator `q` by `q² - 2`. The top vertex at each stage
+still has a coordinate greater than one, outside the integer hull. No finite
+positive iterate reaches that hull.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 open scoped BigOperators IntegerVectorNotation Matrix
 

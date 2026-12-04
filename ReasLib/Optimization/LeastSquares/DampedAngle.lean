@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LeastSquares.NormalEquation
@@ -7,6 +13,21 @@ import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# The angle of a damped least-squares step
+
+Fix a Jacobian `J` and a vector `g`. As positive damping `μ` increases, the
+angle between the solution of `(Jᵀ J + μ I) s = -g` and `-g` is
+nonincreasing. For nonzero `g`, diagonalizing `Jᵀ J` expresses the cosine
+in terms of shifted reciprocals of the eigenvalues. When `g = 0`, the step
+vanishes for every positive damping parameter.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

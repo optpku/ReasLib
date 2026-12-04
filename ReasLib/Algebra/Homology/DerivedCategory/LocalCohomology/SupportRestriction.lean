@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import ReasLib.Algebra.Module.IdealPower.Predicate
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Inclusion
 
+/-!
+# Derived categories with ideal-power-torsion cohomology
+
+This module reexports the full subcategory of derived modules whose cohomology is
+ideal-power torsion, along with the degree-zero embedding of modules. It also
+reexports the inclusion functors induced by strengthening a condition on
+cohomology, including their bounded versions.
+-/
+
 @[expose] public section
 
 noncomputable section

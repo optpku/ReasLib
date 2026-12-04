@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.IncidenceFamily
@@ -8,6 +13,19 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Rank of unsigned incidence matrices
+
+Over the rationals, the kernel of the transpose of the vertex-edge incidence
+matrix consists of vertex functions whose values sum to zero on each edge. A basis
+has one alternating sign vector for each bipartite connected component. The rank
+is therefore the number of vertices minus the number of bipartite components.
+
+The columns selected by an edge family are linearly independent exactly when
+every connected component of the spanning graph formed by those edges is a tree
+or an odd unicyclic graph.
+-/
 
 public section
 

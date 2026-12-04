@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
@@ -6,6 +12,24 @@ public import ReasLib.Optimization.IntegerProgramming.ContinuousRelaxationGauge
 public import ReasLib.Optimization.IntegerProgramming.LatticeTriangle
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Gauge of the axis triangle
+
+The axis triangle is defined by the two coordinate lower bounds and the bound
+`x 0 + x 1 ≤ 2`. After translating an interior point to the origin, the
+gauge is the maximum of the three normalized facet functionals. The module
+identifies the directions on which each functional attains this maximum.
+
+The gauge is minimal valid for the continuous infinite relaxation and equals
+one on the displacements from the interior point to the three designated
+boundary lattice points.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.4.
+-/
 
 open scoped Pointwise
 

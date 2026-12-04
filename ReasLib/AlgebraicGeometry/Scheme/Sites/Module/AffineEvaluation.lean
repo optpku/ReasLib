@@ -10,6 +10,17 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
 
+/-!
+# Affine objects for evaluating module sheaves
+
+Given a morphism from the spectrum of a commutative ring `A` to a scheme
+`S`, `SheafOfModules.affineObject` turns an object in the category of
+commutative rings under `A` into an affine scheme over `S`. For a ring map
+`A ⟶ B`, the structure morphism is the composite
+`Spec B ⟶ Spec A ⟶ S`. This construction supplies the objects on which
+to evaluate a module sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

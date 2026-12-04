@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MapWithInput
 public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.Kernel.Invariance
+
+/-!
+# Translation kernels and convolution
+
+The translation kernel of an s-finite measure assigns to `x` the law obtained by
+adding `x` on the left. It is Markov for a probability measure. Applying the kernel
+to an initial measure gives convolution, and translations of invariant measures
+remain invariant.
+
+The row at `x` of the `n`-step kernel is a translate of the corresponding law
+starting at zero. On additive commutative groups, singleton masses can be read off
+at the displacement `y - x`, so diagonal singleton masses are determined by the
+return law at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 8, 14, 17 and 18.
+-/
 
 public section
 

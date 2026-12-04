@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Derived.LocalizationAway
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule
 
+/-!
+# Localization away from sections and ideal sheaves
+
+This module collects the derived localization-away imports for sheaves of
+modules together with the sectionwise ideals of an ideal sheaf. It also
+reexports submodules of presheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

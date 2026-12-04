@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.Comparison
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Cube
 import Mathlib.Tactic.DSimpPercent
 
+/-!
+# Diagrams of thickenings of ringed topoi
+
+This module re-exports the short exact sequences of structure sheaves associated
+to thickenings and the comparison maps for the inverse-image modules in a
+commutative square of thickenings. It also re-exports open cubes of morphisms
+of ringed topoi with invertible 2-cells on the left and lower faces.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

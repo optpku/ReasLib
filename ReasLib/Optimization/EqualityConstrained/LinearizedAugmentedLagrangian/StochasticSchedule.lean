@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.SPIDER.Schedule
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
+
+/-!
+# SPIDER scheduling for stochastic linearized augmented Lagrangian runs
+
+`LALM.StochasticRun.ScheduledTrajectory` specializes a trajectory to the
+SPIDER refresh period and refresh batch size for a horizon `K`. The rounded
+update batch size depends on the refresh period, the weight of the gradient
+error in the step bound, and the oracle's mean-square Lipschitz constant.
+-/
 
 public section
 

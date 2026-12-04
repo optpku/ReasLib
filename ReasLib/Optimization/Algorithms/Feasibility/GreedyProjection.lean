@@ -9,6 +9,19 @@ module
 
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 
+/-!
+# Greedy projection for convex feasibility
+
+Starting at a prescribed point in a real Hilbert space, each iterate is the metric
+projection of its predecessor onto a selected member of a finite family of nonempty
+closed convex sets. An admissible selection rule chooses a set whose distance from
+the current point is maximal among the sets in the family, with ties allowed.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
+
 @[expose] public section
 
 universe u

@@ -17,6 +17,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
 
+/-!
+# At-worst-nodal morphisms
+
+For a scheme morphism syntomic of relative dimension one, the first Fitting ideal
+of the sheaf of relative differentials cuts out its relative singular subscheme.
+`AtWorstNodal` requires this subscheme to be unramified over the base.
+The theorem `atWorstNodal_iff` expresses the property as the conjunction of the
+syntomic condition in relative dimension one and this unramifiedness condition.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

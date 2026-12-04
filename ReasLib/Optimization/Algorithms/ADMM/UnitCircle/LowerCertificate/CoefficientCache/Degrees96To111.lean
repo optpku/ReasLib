@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientTree
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevCoefficients
+
+/-!
+# Chebyshev coefficient cache for degrees 96 through 111
+
+The lookup trees provide integer monomial coefficients in ascending power order for
+the first-kind Chebyshev polynomials used in the determinant transform. Each
+representation theorem verifies tree validity, equality with the reference coefficient
+list, and the declared row length.
+-/
 
 @[expose] public section
 

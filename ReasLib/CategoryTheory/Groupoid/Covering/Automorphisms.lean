@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Groupoid.Covering.Morphisms
 public import ReasLib.Algebra.Group.Action.WeylGroup
 public import ReasLib.CategoryTheory.Functor.VertexGroup
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# Automorphisms of groupoid coverings
+
+A covering automorphism restricts to a permutation of each fiber that commutes
+with the action of the base vertex group by lifting loops. For a covering
+`p : E ⥤ B` with connected total groupoid, restriction to the fiber over `p.obj e`
+identifies the covering automorphism group with the group of equivariant
+permutations of that fiber.
+
+The stabilizer of the point given by `e` is the image of the vertex group at `e`.
+The covering automorphism group is isomorphic to the Weyl group of this image,
+its normalizer modulo the image. For a regular covering the normalizer is the
+whole base vertex group, and for a universal covering the automorphism group is
+the base vertex group itself.
+-/
 
 @[expose] public section
 

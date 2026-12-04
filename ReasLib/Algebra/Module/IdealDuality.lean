@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+/-!
+# Restriction of linear forms to ideal torsion
+
+For an ideal `I` in a commutative ring `R`, the `I`-torsion submodule of an `R`-module `M`
+consists of the elements annihilated by every element of `I`.
+`Module.IdealDuality.restrictToTorsion` precomposes an `E`-valued linear map on `M` with the
+inclusion of this submodule. This restriction is `R`-linear in the original map.
+-/
+
 @[expose] public section
 
 universe u v w

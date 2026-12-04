@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDirectionalDerivative
@@ -10,6 +15,15 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Clarke directional derivatives of convex functions
+
+For a real-valued convex function on the whole space that is locally Lipschitz
+at the point of interest, the real Clarke directional derivative equals the
+right derivative of the function along the ray. It also equals the two-sided
+line derivative in any direction where that derivative exists.
+-/
 
 public section
 

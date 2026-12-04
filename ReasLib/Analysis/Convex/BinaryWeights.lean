@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
@@ -5,6 +11,15 @@ public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Normalized binary weights
+
+A finite family of real weights taking values zero or one and summing
+to one has exactly one index of weight one. Such families arise by
+choosing an index and assigning zero everywhere else. A sum of vectors
+with these weights is the vector at the unique selected index.
+-/
 
 public section
 

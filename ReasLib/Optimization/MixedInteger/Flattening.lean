@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -11,6 +12,21 @@ public import Mathlib.Analysis.Convex.Hull
 public import ReasLib.Analysis.Convex.IntegralCone
 public import ReasLib.Analysis.Convex.RecessionCone.Set
 public import ReasLib.Optimization.MixedInteger
+
+/-!
+# Flattening mixed-integer coordinates
+
+The equivalence `Fin.appendEquiv` concatenates the integer and continuous
+coordinate blocks. It preserves convex hulls and transports recession cones,
+while mixed integrality becomes integrality of the first block. If a
+flattened set is a Minkowski sum of a base and a cone of nonnegative integer
+combinations of integral rays, taking mixed-integer points restricts only
+the base to first-block integral points.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 4.8.
+-/
 
 public section
 

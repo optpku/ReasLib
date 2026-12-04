@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+/-!
+# The logarithmic moment condition for offspring laws
+
+For a probability mass function on the natural numbers, the Kesten–Stigum
+moment condition is integrability of `k * max (log k) 0` under the associated
+measure. A finite second moment of the identity variable implies this
+condition.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

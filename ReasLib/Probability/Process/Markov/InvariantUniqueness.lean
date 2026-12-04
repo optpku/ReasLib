@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.InvariantDistributions
 import ReasLib.Probability.Process.Markov.PathLaw
 import ReasLib.Probability.Process.Markov.ReturnCycle
+
+/-!
+# Uniqueness of invariant probabilities
+
+A discrete Markov kernel irreducible with respect to counting measure has
+at most one invariant probability distribution. An invariant probability
+charges every state and yields recurrence of the canonical path chain.
+Comparing the invariant measures by return cycles shows that they are
+proportional, and their unit total mass fixes the constant.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

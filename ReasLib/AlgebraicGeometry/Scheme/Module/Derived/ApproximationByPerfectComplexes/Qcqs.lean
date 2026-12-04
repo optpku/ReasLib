@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.CompactOpenInduction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ApproximationByPerfectComplexes.OpenCover
 
+/-!
+# Background for perfect approximation on quasi-compact quasi-separated schemes
+
+This module re-exports perfect approximation over open covers together with
+compact-open induction. The induction framework reduces questions on
+quasi-compact opens to affine opens and unions with an affine open.
+-/
+
 @[expose] public section
 
 universe u

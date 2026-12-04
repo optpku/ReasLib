@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Lyapunov
@@ -12,6 +17,19 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Pathwise Lyapunov descent for stochastic linearized augmented Lagrangian runs
+
+The potential adds a weighted squared preceding primal step to the augmented
+Lagrangian. On regular segments with bounded steps and multipliers, the one-step
+estimate subtracts a multiple of the current squared step and adds a multiple of
+the current and preceding squared gradient estimation errors.
+
+Initial and lower bounds on the potential let the descent estimate telescope over
+an admissible prefix. The resulting bound on the sum of squared steps consists of
+an initial allowance and a term proportional to the accumulated squared errors.
+-/
 
 public section
 

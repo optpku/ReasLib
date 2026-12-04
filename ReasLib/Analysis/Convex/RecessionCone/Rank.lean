@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.AffineSpace.Basic
 public import ReasLib.Analysis.Convex.RecessionCone.Lineality
 import ReasLib.Analysis.Convex.RecessionCone.Topology
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+/-!
+# Rank and affine lines in convex sets
+
+A nonempty convex Euclidean set has rank zero exactly when its coordinate
+image is affine. For a closed convex set, rank equals affine dimension
+exactly when the coordinate image contains no affine line. The latter
+criterion identifies the presence of a line with a nonzero lineality
+direction in the nonempty case.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

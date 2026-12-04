@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.GroupTheory.OrderOfElement
+
+/-!
+# Cosets of a cyclic additive subgroup
+
+`AddSubgroup.translationCoset r i` is the coset through `i` of the subgroup
+of integer multiples of `r`. These cosets are the fibers of the quotient map,
+so two coincide exactly when their representatives have the same quotient
+class, and distinct classes give disjoint cosets. A set invariant under
+translation by `r` is invariant under translation by every integer multiple
+of `r`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

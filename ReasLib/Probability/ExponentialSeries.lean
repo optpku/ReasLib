@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Series.WeightedExponential
@@ -11,6 +17,20 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Weighted exponential series of i.i.d. random variables
+
+For an i.i.d. sequence of almost surely nonnegative random variables, fix
+`0 < c < 1` and sum the terms `c^n * exp (X n)` over positive `n`. The
+series is almost surely finite if the common law has finite mean, and
+almost surely infinite otherwise. The proofs use tail probabilities to
+control exceedances of linear thresholds via the Borel–Cantelli lemmas.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

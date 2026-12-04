@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -10,6 +11,21 @@ public import ReasLib.Optimization.LineSearch.Profile
 public import ReasLib.Optimization.LineSearch.Goldstein
 public import ReasLib.Optimization.LineSearch.Wolfe
 public import ReasLib.Analysis.Calculus.Gradient.Riesz
+
+/-!
+# Inexact line search with Goldstein or weak Wolfe–Powell acceptance
+
+An inexact line-search run records iterates, directions, step lengths, and
+certified gradients. At an iterate whose gradient norm exceeds the stopping
+tolerance, the direction has negative slope and the step satisfies either
+the Goldstein or the weak Wolfe–Powell inequalities before updating the
+iterate along the search ray.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 @[expose] public section
 

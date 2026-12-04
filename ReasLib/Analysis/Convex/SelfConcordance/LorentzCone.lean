@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -14,6 +20,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.SelfConcordance.BarrierParameter
+
+/-!
+# A self-concordant barrier for the Lorentz cone
+
+The function `(x, t) ↦ -log (t² - ‖x‖²)` has barrier parameter two on the
+interior of the second-order cone over a real Hilbert space, with the
+Hilbert product geometry. Along each line the slack inside the logarithm
+is quadratic. Bounds on its coefficients control the third derivative
+and the squared gradient pairing.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

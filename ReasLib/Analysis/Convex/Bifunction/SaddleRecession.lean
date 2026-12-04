@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SaddleConjugateSupport
@@ -5,6 +11,24 @@ public import ReasLib.Analysis.Convex.Bifunction.SaddleDuality
 public import ReasLib.Analysis.Convex.RecessionFunction
 public import ReasLib.Analysis.Convex.SaddleDomain
 public import ReasLib.Analysis.Convex.SupportFunction.Separation
+
+/-!
+# Slice recession functions and saddle minimax values
+
+When the effective domains of the relevant slices agree with the coordinate
+domains, increment formulas for the supports of the lower saddle conjugate
+domains can be rewritten as suprema of slice recession functions. The first
+coordinate uses negated slices and evaluates the support in the reflected
+direction.
+
+Under these support formulas, a nonempty convex conjugate domain contains
+zero in its interior exactly when every nonzero direction has positive
+recession value in some slice indexed by the relative interior of the other
+coordinate domain. If the conjugates agree at zero whenever zero belongs to
+the relative interior of either conjugate domain, either slice criterion
+gives equality of minimax and maximin. Together the two criteria give a
+finite common value.
+-/
 
 @[expose] public section
 

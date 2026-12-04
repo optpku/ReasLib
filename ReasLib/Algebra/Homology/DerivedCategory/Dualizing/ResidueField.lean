@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteCoextensi
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Uniqueness
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 
+/-!
+# Dualizing complexes and residue fields
+
+This module re-exports finite coextension and the duality and invertible-object
+setup used in uniqueness questions for dualizing complexes. The ideal quotient
+API supplies Noetherianity for quotients such as the residue field obtained
+by dividing a Noetherian local ring by its maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

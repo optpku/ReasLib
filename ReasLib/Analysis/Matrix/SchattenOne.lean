@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.SymmetricFrobenius
 public import ReasLib.Analysis.Matrix.SpectralBounds
 import ReasLib.LinearAlgebra.Matrix.PosSemidef.Trace
+
+/-!
+# The symmetric Schatten one unit ball
+
+The Schatten one norm of a real symmetric matrix is the trace of its
+absolute value. Its unit ball consists of differences of positive
+semidefinite matrices whose traces sum to at most one. The module proves
+closedness and boundedness for the set of such pairs.
+
+The maximum trace pairing with a symmetric matrix over this unit ball
+equals its spectral radius. In positive dimension, a suitably signed
+rank-one eigenprojector attains the maximum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 public section
 

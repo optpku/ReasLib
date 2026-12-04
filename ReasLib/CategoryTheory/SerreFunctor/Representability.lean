@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
+/-!
+# Imports for Serre functor representability
+
+This module re-exports the maps induced by dualizing composition on Hom spaces,
+along with the theory of linear functors and the Yoneda embedding. It also
+exports triangulated categories and the definitions for finite-dimensional
+vector spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory

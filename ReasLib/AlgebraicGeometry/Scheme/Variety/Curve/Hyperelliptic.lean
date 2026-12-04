@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.LinearSeries
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Imports for hyperelliptic curves
+
+This module brings together curves over a field, the degree and global-section
+interfaces used for linear series, and the theory of projective and proper
+morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

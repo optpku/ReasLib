@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Stalk
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived direct image for a smooth proper morphism
+
+For a smooth proper morphism and a commutative Noetherian coefficient
+ring, this module specifies the sheafification and derived category
+hypotheses on both small étale sites. It assumes the existence of the
+total right-derived direct image with respect to quasi-isomorphisms
+of cochain complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

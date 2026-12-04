@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FlatQuasiFinite.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.OpenRestriction
 
+/-!
+# Pullback and open restriction for compact supports
+
+This module gathers the flat and quasi-finite morphism interfaces with derived
+quasicoherent pullback and pullback of coherent modules. It also exports the
+open-restriction interface for compactly supported pushforward, including
+composition of a source open immersion with the open immersion of a compactification.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

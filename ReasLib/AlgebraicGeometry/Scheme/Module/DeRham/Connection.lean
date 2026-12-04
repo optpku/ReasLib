@@ -21,6 +21,15 @@ public import ReasLib.CategoryTheory.Sites.ModuleSheafGrothendieck
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.Topology.Sheaves.Functors
 
+/-!
+# Exterior multiplication on affine charts
+
+For a scheme `Y` over `Spec A` and an affine open `U` in `Y`, this file defines
+left wedge multiplication on exterior powers of the relative one-forms on
+`U`. Wedge multiplication by a one-form or a two-form raises the degree by
+one or two, respectively. Both operations are bilinear over `Γ(Y, U)`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

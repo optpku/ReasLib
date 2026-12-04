@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.Multinomial
@@ -5,6 +10,19 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Tactic.Positivity
+
+/-!
+# Support bounds for multinomial profiles
+
+For fixed positive length or total degree, the number of words or exponent
+profiles on `Fin n` with support of size at most `r` is bounded by a constant
+times `n^r`. Profiles of degree `2k` with no exponent equal to one have support
+of size at most `k`. At equality, every exponent on the support is two, and
+the multinomial coefficient is `(2k)! / 2^k`.
+
+The module also bounds any multinomial coefficient by the factorial of its
+total degree.
+-/
 
 public section
 

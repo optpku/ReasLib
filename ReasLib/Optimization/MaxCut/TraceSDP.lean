@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.SemidefiniteProgramming
 import ReasLib.LinearAlgebra.Matrix.PosSemidef.DiagonalDominance
 public import Mathlib.LinearAlgebra.Matrix.Trace
+
+/-!
+# The max-cut semidefinite program in trace form
+
+The primal maximizes `Tr(L X) / 4` over positive semidefinite matrices with
+unit diagonal. Singleton diagonal matrices express the unit-diagonal
+constraints in trace form. The dual minimizes the sum of the coordinates of
+`y`, with positive semidefinite slack `diag(y) - L / 4`. The identity gives
+strict primal feasibility, and for symmetric `L` a diagonally dominant slack
+gives strict dual feasibility.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Chapter 10.
+-/
 
 open scoped BigOperators Matrix
 

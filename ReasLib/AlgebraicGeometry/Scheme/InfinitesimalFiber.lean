@@ -14,6 +14,21 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.OpenImmersion
 
+/-!
+# Infinitesimal fibres over a local ring
+
+For a scheme over `Spec R`, where `R` is local with maximal ideal `𝔪`,
+`InfinitesimalFiber.stage` is the base change to `Spec (R ⧸ 𝔪 ^ n)` for
+positive `n`. The two projections give the map to the original scheme and the
+structure morphism over the quotient ring.
+
+A closed subset of the original scheme pulls back to each stage, together with its
+open complement. On the first stage, a module on this open complement can be pushed
+forward to the original scheme either by ordinary direct image along the open
+immersion or by taking its first higher direct image, followed in both cases by
+pushforward along the fibre inclusion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LeastSquares.Derivatives
@@ -11,6 +17,21 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Derivatives of a polynomial least-squares problem
+
+Five polynomial residuals in three variables define a least-squares objective.
+The module computes the Jacobian, objective gradient, and Hessian explicitly,
+including the residual-weighted correction to the Jacobian Gram matrix. At
+the origin, the correction changes the first diagonal entry, so the Gram
+matrix and the full Hessian have different Euclidean actions.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 @[expose] public section
 

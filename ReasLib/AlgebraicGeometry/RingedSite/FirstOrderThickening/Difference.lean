@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Present
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.SquareZero
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
 
+/-!
+# Differences of solutions for first-order thickenings
+
+This module sets up the context of a locally surjective square-zero morphism of
+commutative ring sheaves and a coefficient module on the target of the deformation
+problem. It re-exports the solution diagram, the conormal description of differences
+of compatible lifts as relative derivations, and the derived Ext construction for
+polynomial presentations. It also re-exports restriction to localized ringed sites
+on derived module categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf

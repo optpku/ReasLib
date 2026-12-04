@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig.Ph
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.Comparison
 
+/-!
+# Étale, ph, and h site comparisons
+
+This module reexports the comparisons with the big ph and h sites
+alongside the section constructions for the small and big étale sites.
+The h comparison concerns schemes over a fixed base.
+-/
+
 @[expose] public section
 
 open CategoryTheory

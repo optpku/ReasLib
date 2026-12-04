@@ -16,6 +16,16 @@ public import ReasLib.Algebra.Module.IdealPower.Predicate
 public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.RingTheory.Henselian
 
+/-!
+# Finite étale covers of punctured spectra
+
+This module re-exports the category of finite étale schemes over a base, finite
+étale algebras, and the infrastructure for restricting covers to punctured
+spectra, including those of principal quotients. It also brings together scheme
+global sections, module depth, annihilation by powers of an ideal, local
+cohomology, and Henselian rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

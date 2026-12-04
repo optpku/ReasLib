@@ -22,6 +22,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Changyu Zou, Yunxi Duan, Zaiwen Wen
 -/
 
+/-!
+# Relative boundaries of Euclidean convex sets
+
+For a closed set the relative boundary is the set difference between the
+set and its relative interior. The module gives criteria for hitting that
+boundary along a segment and obtains a supporting hyperplane containing
+the boundary when the boundary is convex. For a closed convex set other
+than an affine subspace or a relative closed halfspace, every relative
+interior point lies on a segment joining two relative boundary points.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 18.
+-/
+
 public section
 
 open scoped Matrix Pointwise

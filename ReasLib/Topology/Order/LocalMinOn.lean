@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Order.LocalExtr
+
+/-!
+# Constrained local minima
+
+A constrained local minimum belongs to the feasible set and has value no greater
+than that of every sufficiently nearby feasible point. A strict local minimum
+on the set requires a strict inequality at every distinct sufficiently nearby
+feasible point. The strict condition implies constrained local minimality.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 8.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
@@ -6,6 +12,21 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
+
+/-!
+# Eigenvalue interlacing for rank-one updates
+
+A real symmetric matrix `A` remains symmetric after the update
+`A + σ uuᵀ`. The sign of `σ` determines the direction of monotonicity,
+and adjacent ordered eigenvalues give the other side of the interlacing
+bounds. In an eigenbasis the update becomes a diagonal matrix plus an
+outer product, with the same characteristic polynomial as the update
+in the original basis.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 1.
+-/
 
 public section
 

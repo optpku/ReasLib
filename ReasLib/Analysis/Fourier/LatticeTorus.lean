@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.AddCircleMulti
@@ -7,6 +13,21 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Torus coordinates for lattice Fourier analysis
+
+On a finite product of unit circles, the normalized product Haar measure
+is the measure for Fourier coefficient integrals. A centered chart picks
+representatives in `(-1/2, 1/2]^d`, where rescaling by `2π` identifies
+the negative-frequency torus character with the lattice Fourier kernel.
+The rescaled integral carries the factor `(2π)⁻ᵈ`, and either half-open
+convention for the rescaled cube gives the same set almost everywhere.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 @[expose] public section
 

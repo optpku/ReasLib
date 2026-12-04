@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Defs
@@ -16,6 +21,25 @@ public import Mathlib.Analysis.Convex.Deriv
 public import ReasLib.Analysis.Calculus.LineMap
 public import ReasLib.Analysis.Convex.FirstOrder
 public import ReasLib.Analysis.Convex.StrongConvex
+
+/-!
+# Bregman distances and potentials
+
+The Bregman distance is the error in the affine approximation to the real part
+of a potential at the second point. Convexity gives nonnegativity under the
+differentiability hypotheses, strict convexity gives positivity off the
+diagonal, and strong convexity gives a quadratic lower bound. The three-point
+identity expresses a difference of distances as a gradient pairing, as used
+in mirror descent.
+
+`IsBregmanPotentialOn` packages the regularity and strong convexity conditions
+on a potential. Adding an extended-real indicator restricts its effective
+domain to the feasible set and preserves strong convexity there.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 9 and 10.
+-/
 
 public section
 

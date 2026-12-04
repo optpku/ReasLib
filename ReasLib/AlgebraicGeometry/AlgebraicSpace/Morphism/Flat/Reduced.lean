@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reduced
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Reduced
 
+/-!
+# Flat morphisms and reducedness of algebraic spaces
+
+This module re-exports flatness of morphisms of algebraic spaces, tested on étale
+scheme squares, and reducedness of algebraic spaces, defined by the existence of a
+representable étale locally-surjective atlas from a reduced scheme. It also re-exports
+surjectivity on the associated point spaces, flatness of scheme morphisms, and
+descent of reducedness along faithfully flat ring homomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicSpace

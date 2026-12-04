@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Nonconstant
 public import Mathlib.Data.Complex.Basic
 
+/-!
+# Projective space over an affine base and nonconstant morphisms
+
+This module re-exports standard projective space as an object over the spectrum of
+a commutative ring, together with the predicate that a scheme morphism sends two
+source points to distinct target points. It also re-exports the basic theory of
+the complex numbers.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

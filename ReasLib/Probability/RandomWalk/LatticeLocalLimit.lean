@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.LatticeFourier
@@ -12,6 +18,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local limit for lattice return probabilities
+
+For the symmetric simple random walk on `ℤ^D` with `D > 0`, the probability of
+being at the origin after `2n` steps, multiplied by `n^(D/2)`, converges to
+`2 * (4π / D)^(-D/2)`.
+
+Fourier inversion expresses the even return probability as an integral of the
+one-step Fourier symbol raised to the `2n`-th power. The two regions where the
+symbol has modulus near one give equal Gaussian contributions after rescaling.
+The integral over the rest of the frequency cube decays exponentially.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

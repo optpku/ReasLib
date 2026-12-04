@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Conic trust-region models
+
+A conic trust-region model divides its linear and quadratic terms by an
+affine denominator and by its square, respectively. Admissible steps satisfy
+the scaled norm bound and have positive denominator. A certified collinear
+scaling maps parameters with positive denominator onto the admissible steps
+and identifies the conic model with a quadratic objective in the parameters.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 6.
+-/
 
 @[expose] public section
 

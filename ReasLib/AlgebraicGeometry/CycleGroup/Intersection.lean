@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.CycleGroup.Fundamental
 public import ReasLib.AlgebraicGeometry.CycleGroup
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product
 
+/-!
+# Intersections and dimension-graded cycle groups
+
+This module re-exports the algebraic-cycle intersection module together with
+cycle groups graded by dimension, reindexing along equal grades, and fundamental
+cycles. It also brings in the product and dimension theory for varieties over a
+field.
+-/
+
 @[expose] public section
 
 noncomputable section

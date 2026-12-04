@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Hessian.Operator
@@ -9,6 +15,22 @@ import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Convexity from the second Fréchet derivative
+
+On an open convex set, convexity of a twice continuously differentiable
+function is equivalent to nonnegativity of its second Fréchet derivative
+on repeated directions. Positivity on nonzero directions gives strict
+convexity. The corresponding gradient tests give monotonicity and strict
+monotonicity. In a nontrivial finite-dimensional real inner-product space,
+positive definiteness at a point persists on a small ball and yields strict
+convexity there.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Sections 1.3 and 1.4.
+-/
 
 public section
 

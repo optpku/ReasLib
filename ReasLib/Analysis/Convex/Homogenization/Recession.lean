@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Homogenization.Euclidean
@@ -6,6 +12,23 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Analysis.Convex.Cone.Closure
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+
+/-!
+# Recession directions in homogenization
+
+For a nonempty closed convex set in Euclidean space, the closure of its
+height-one cone adds exactly the points at height zero whose tails are
+recession directions. The recession cone is closed and consists of limits
+of points of the base set scaled by antitone coefficients tending to zero.
+
+For a convex base set, closing the base leaves the closure of the
+height-one cone unchanged. The tails of the points at height one in that
+closed cone recover the closure of the base.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 8 and 9.
+-/
 
 public section
 

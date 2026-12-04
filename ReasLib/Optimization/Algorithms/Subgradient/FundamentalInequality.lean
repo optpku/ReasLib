@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ConstrainedProblem
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# The projected subgradient fundamental inequality
+
+For a nonnegative stepsize, the squared distance from the next iterate to
+a minimizer is bounded by the current squared distance minus twice the
+stepsize times the objective gap, plus the squared length of the unprojected
+subgradient step. The estimate combines nonexpansiveness of projection
+with the subgradient supporting inequality for the extended-real objective.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Finite.Defs
@@ -12,6 +18,20 @@ import Mathlib.Data.List.OfFn
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.GroupTheory.FreeGroup.Reduce
+
+/-!
+# Elementary Nielsen automorphisms
+
+Relative to a chosen free basis, an elementary Nielsen automorphism inverts
+one basis element or multiplies it on the right by a different basis element,
+fixing the remaining elements. These operations generate the automorphism
+group when the basis is finite. The module realizes signed permutations and
+finite sequences of Nielsen moves by these generators.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 universe u v
 

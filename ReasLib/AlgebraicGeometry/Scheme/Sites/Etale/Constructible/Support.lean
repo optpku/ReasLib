@@ -12,6 +12,19 @@ public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 
+/-!
+# Geometric stalks and support on the small étale site
+
+For a morphism of sheaves of sets, this module defines the loci where the
+geometric stalk map is injective, surjective, or isomorphic to a fixed map of
+sets. Each locus consists of scheme points admitting a geometric point above
+them where the condition holds.
+
+For sheaves of abelian groups and of modules, support is the locus of nonzero
+geometric stalks. In the module case the stalk is taken after forgetting to
+abelian groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

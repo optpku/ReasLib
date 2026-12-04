@@ -11,6 +11,16 @@ public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
 
+/-!
+# Evaluating character duals on homology representatives
+
+The character dual of a short complex of modules reverses its two arrows and
+dualizes each differential. Using the description of homology as cycles modulo
+boundaries, `representative` chooses a cycle in a given homology class.
+`value` evaluates the chosen dual cycle on the chosen original cycle, with
+values in the additive quotient of the rationals modulo the integers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathSpace
 public import ReasLib.Probability.Process.PathwiseIto
+
+/-!
+# The scalar Ornstein–Uhlenbeck solution formula
+
+For a continuous real driver, the stochastic convolution at time `t` is
+the totalized dyadic pathwise Itô integral of the exponential kernel
+`s ↦ exp (b * (t - s))` over `[0, t]`, scaled by the diffusion
+coefficient. The variation-of-constants path adds this term to the
+homogeneous evolution of the initial value.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 26.
+-/
 
 @[expose] public section
 

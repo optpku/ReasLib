@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -11,6 +16,21 @@ public import ReasLib.Optimization.Duality.ValueFunction
 public import ReasLib.Optimization.Duality.FeasibleSet
 public import ReasLib.Optimization.Duality.Lagrangian
 public import ReasLib.Optimization.Problems.ConvexProgram
+
+/-!
+# Inequality perturbations for dual projected subgradient
+
+Relaxing the inequality bounds gives a convex value function that is
+antitone in the perturbation vector. At zero perturbation it equals the
+primal optimal value, and Slater's condition puts zero in the relative
+interior of its effective domain. Negating the coordinates of a subgradient
+at zero yields a nonnegative multiplier whose Lagrangian bounds the primal
+optimal value from below on the base feasible set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 3 and 8.
+-/
 
 @[expose] public section
 

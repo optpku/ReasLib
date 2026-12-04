@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -7,6 +13,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Push
+
+/-!
+# Pairings for linear graph indicators
+
+The convex graph indicator takes the value zero on the graph of a
+linear map and positive infinity off it. Its infimum adjoint is the
+concave graph indicator of the dual map, with value negative
+infinity off the dual graph.
+
+The infimum pairing on the primal graph evaluates the dual
+functional on the image of the primal vector. The supremum pairing
+on the dual graph has the same value by the defining identity of
+the algebraic adjoint.
+-/
 
 @[expose] public section
 

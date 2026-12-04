@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
@@ -6,6 +12,21 @@ public import ReasLib.Optimization.MaxCut
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The Goemans–Williamson relaxation on complete graphs
+
+For the complete graph on `n ≥ 2` vertices with unit edge weights, the
+semidefinite relaxation has optimal value `(n / 2)^2`. The regular-simplex
+Gram matrix attains this value. The upper bound follows by evaluating the
+positive semidefinite quadratic form of any feasible matrix on the
+all-ones vector, which shows that the sum of its entries is nonnegative.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 10.6.
+-/
 
 public section
 

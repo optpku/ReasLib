@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.WolfeCounterexample
 import ReasLib.Optimization.DFP.WolfeCounterexample.ParameterizedPlanar
 import Mathlib.Tactic.NormNum
+
+/-!
+# A planar weak-Wolfe counterexample for DFP
+
+There is a twice continuously differentiable planar objective whose Hessian lies
+between `(1 / 2) I` and `(3 / 2) I` and an inverse-form DFP trajectory with positive
+step lengths satisfying weak Wolfe at coefficients `(1 / 4, 3 / 4)`. The gradient
+norms along the trajectory converge to a positive limit. The example follows by
+specializing the parameterized strong Wolfe construction.
+-/
 
 public section
 

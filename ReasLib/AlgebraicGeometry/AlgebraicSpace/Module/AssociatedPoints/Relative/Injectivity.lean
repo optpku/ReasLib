@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.WeaklyAssociatedPoints.Relative.Locus
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.FlatOver.BaseChange
 
+/-!
+# Imports for relative associated points on algebraic spaces
+
+This module re-exports fibre products and finite-type morphisms of algebraic spaces, as well
+as direct images of modules on their small étale sites. It also re-exports modules on the
+relative weakly associated locus and on base change for relatively flat modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicSpace

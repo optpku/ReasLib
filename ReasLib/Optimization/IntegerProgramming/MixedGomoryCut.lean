@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.FeasibleRegion
 public import ReasLib.Optimization.IntegerProgramming.SplitCuts
 
 import Mathlib.Tactic.Ring
+
+/-!
+# Mixed Gomory fractional cuts
+
+A mixed Gomory fractional-cut multiplier has integer aggregated coefficients
+on the integer block, vanishing coefficients on the continuous block, and a
+nonintegral aggregated right-hand side. The cut value is the split-cut value
+with lower boundary given by the floor of that right-hand side. Its slack
+formula weights the positive and negative parts of the multiplier by the
+reciprocals of the fractional part and its complement, respectively.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.1.
+-/
 
 open scoped Matrix
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Basic
@@ -7,6 +13,21 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
 import Mathlib.Data.Finite.Prod
 import Mathlib.Data.Fin.Tuple.Basic
+
+/-!
+# Binary stochastic processes
+
+A finite binary model starts at a deterministic value and updates by applying
+a deterministic function to its past values and a measurable sign-valued
+innovation. A finite price history can be reconstructed from the innovation
+history and therefore takes only finitely many values. For processes whose
+finite truncations are binary models, the module defines the natural
+filtration and the associated canonical limit variable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 9 and 22.
+-/
 
 public section
 

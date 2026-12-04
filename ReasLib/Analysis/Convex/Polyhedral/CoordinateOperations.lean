@@ -10,6 +10,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Coordinate operations on polyhedra
+
+Polyhedra in real coordinate space are closed under binary intersections
+and under pullback along the map that prepends a coordinate equal to one.
+Pulling back an inequality this way deletes its first coefficient and
+subtracts that coefficient from the bound. The height-one lift of a
+polyhedron is also polyhedral.
+
+The module gives polyhedral presentations of the height-one hyperplane,
+the origin singleton, the empty set, and the closed nonpositive orthant.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 19 and 21.
+-/
+
 public section
 
 /-- Pulling back a dot-product sublevel along the height-one lift deletes the

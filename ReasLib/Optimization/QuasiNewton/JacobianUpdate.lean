@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv
+
+/-!
+# Local quasi-Newton update rules
+
+A set-valued rule assigns admissible next approximations to each current point
+and Jacobian approximation. Local well-definedness requires that nearby initial
+pairs be admissible and that each permitted update preserve admissibility and
+invertibility. Under these conditions an admissible invertible pair extends to
+an orbit. The module also defines additive and radius-dependent bounds on
+approximation error, with parallel formulations for inverse Jacobian updates.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 @[expose] public section
 

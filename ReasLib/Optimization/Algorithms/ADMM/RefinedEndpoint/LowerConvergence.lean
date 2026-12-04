@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.Convergence
 import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.LowerCoercivityCertificate
+
+/-!
+# ADMM convergence through the refined lower factor
+
+For closed proper convex objectives with a KKT triple and positive penalty, the
+verified coercivity certificate yields convergence for every positive relaxation
+factor through the refined lower test factor. The constraint images, objective
+values, and multipliers converge, while the primal residual and second-image
+increment vanish. With injective constraint maps, the full trajectory converges
+to a KKT triple.
+
+The certificate extends the convergence interval past the test factor, giving
+a strict lower bound on the uniform convergence endpoint.
+-/
 
 public section
 

@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Base change of relative projective-line families
+
+A morphism `X' ⟶ X` over `S` induces a morphism
+`X' ×ₛ ℙ¹ₛ ⟶ X ×ₛ ℙ¹ₛ` by keeping the projective-line coordinate fixed.
+Given a center `Z ⟶ X` and a scheme `W` over `X ×ₛ ℙ¹ₛ`,
+`deformationCenterInclusion` is the projection to `W` from the pullback of
+`Z ×ₛ ℙ¹ₛ` along the structure map of `W`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

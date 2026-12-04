@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -15,6 +16,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Coordinate bounds for subgradients along rays
+
+For proper convex functions on finite-dimensional real coordinate spaces, this
+module uses monotonicity of subgradients to bound individual coordinates by
+comparison with subgradients at symmetric perturbations of an interior point.
+These estimates give a common coordinate box for a sequence of subgradients along
+a ray under the stated lower semicontinuity and directional derivative hypotheses.
+
+Pairing any subgradient at a positive step with the ray direction gives an upper
+bound for the directional derivative at the base point. The bound passes to the
+limit when the selected subgradients converge.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970).
+-/
 
 public section
 

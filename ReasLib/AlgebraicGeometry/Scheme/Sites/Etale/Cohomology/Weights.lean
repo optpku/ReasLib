@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.GeometricC
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Deligne
 public import ReasLib.LinearAlgebra.Charpoly.Weights
 
+/-!
+# Frobenius weights and étale cohomology with compact support
+
+This module re-exports the setup for geometric compactly supported étale cohomology over
+finite fields, the Frobenius action for ℓ-adic sheaves, and characteristic-polynomial
+criteria for purity and weight bounds. It also makes the smooth and projective geometry
+of varieties available.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

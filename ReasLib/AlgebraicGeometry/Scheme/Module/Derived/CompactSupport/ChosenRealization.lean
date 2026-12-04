@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.Can
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Cohomology.ProperSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.Cohomology
 
+/-!
+# Realizations of cohomology with compact support
+
+This module re-exports tensor presentations and cohomology with compact support,
+together with derived sections for proper schemes. It also brings in the canonical
+map of Deligne pro-objects induced by restriction between open complements.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open DerivedCategory.Bounded.CohomologyIn

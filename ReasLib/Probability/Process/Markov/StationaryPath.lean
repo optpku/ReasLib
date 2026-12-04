@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -14,6 +15,22 @@ import ReasLib.Data.Stream.Iterate
 import ReasLib.Probability.Kernel.MeasureComp
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
+
+/-!
+# Stationary path laws of matrix Markov chains
+
+Mixing the starting laws with weights from an initial probability
+distribution gives a probability law for the realization. Its pushforward
+to the trajectory space is the corresponding mixture of path-kernel rows.
+For an invariant initial distribution, every coordinate has that
+distribution and the one-sided shift preserves the path law. The module
+also gives formulas for two-time singleton probabilities and for
+integrating future event probabilities against a history event.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

@@ -14,6 +14,14 @@ public import ReasLib.Algebra.Group.Torsion.Map
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
 public import ReasLib.AlgebraicGeometry.GroupScheme.RationalPoints
 
+/-!
+# Endomorphisms and rational torsion of abelian varieties
+
+An endomorphism of an abelian variety over a field induces an endomorphism of its
+group of rational points by postcomposition. For a nonzero natural number `ℓ`,
+the subgroup of rational points killed by `ℓ` carries a `ZMod ℓ`-module structure.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory

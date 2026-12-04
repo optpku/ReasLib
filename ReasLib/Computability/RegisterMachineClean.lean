@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.Computability.RegisterMachineRealises
+
+/-!
+# Clean scratch registers for unary computations
+
+A clean unary configuration stores its value in register zero and zeros in the
+remaining registers. A program computes a partial function under this convention if it
+halts exactly when the function is defined and exits with a clean configuration
+containing the result.
+
+These computations compose by concatenation. An injective renaming lets a caller run a
+program on a block of clean scratch registers while preserving the registers outside
+the block. The module also relates clean computations to the machine acceptance relation.
+-/
 
 @[expose] public section
 

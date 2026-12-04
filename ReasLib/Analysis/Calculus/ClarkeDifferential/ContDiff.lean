@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+
+/-!
+# Clarke differentials of continuously differentiable functions
+
+If a real-valued function is strictly Fréchet differentiable at a point,
+its Clarke differential is the singleton containing that derivative.
+In particular, for a function that is continuously differentiable at the
+point, a continuous linear functional belongs to the Clarke differential
+exactly when it equals the Fréchet derivative there.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 14.
+-/
 
 public section
 

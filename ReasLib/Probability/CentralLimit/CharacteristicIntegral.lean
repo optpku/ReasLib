@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -12,6 +18,25 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Characteristic-function integrals for Lindeberg arrays
+
+For centered real arrays, quadratic damping of the variance-weighted row
+measure leads to two integrals, one involving the characteristic-function
+remainder and one involving a reciprocal. Centering allows their sum to be
+written as a single bounded continuous test integral against the undamped
+row measure.
+
+For independent normed arrays satisfying the Lindeberg condition, the
+variance-weighted row laws converge weakly to the point mass at zero. This
+gives the limit `-t^2 / 2` at each frequency `t` for both the corrected damped
+expression and the undamped remainder integral.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

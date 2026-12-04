@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -14,6 +15,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Maximizing a shifted quadratic on a capped disk
+
+The objective `(x + 1)² + (y + 1)²` is maximized over the disk
+`x² + y² ≤ 2` intersected with the half-plane `y ≤ 1`. The module
+writes the KKT conditions for minimizing the negative objective and
+verifies them at `(1, 1)` with disk multiplier `2` and cap multiplier
+`0`. A separate objective bound proves global maximality at that point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 8.
+-/
 
 @[expose] public section
 

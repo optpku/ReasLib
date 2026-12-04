@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.DualizingModule
 
+/-!
+# Cohomology of dualizing modules on ringed spaces
+
+This module re-exports the dualizing-module interface for ringed spaces. Its imports bring
+together coherent sheaves of modules, the cohomology of derived sheaves of modules, and
+the ingredients for dualizing complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

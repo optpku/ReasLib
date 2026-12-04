@@ -12,6 +12,20 @@ public import ReasLib.Analysis.Convex.Subdifferential.Bounded
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 
+/-!
+# Global Lipschitz bounds and subgradient norms
+
+For a real-valued function on a real normed space, a global Lipschitz bound
+controls the operator norm of every continuous-dual subgradient. Conversely,
+if a subgradient exists at every point and their norms are uniformly bounded,
+the same constant is a global Lipschitz bound. Both estimates include the case
+of a zero bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
+
 @[expose] public section
 
 section

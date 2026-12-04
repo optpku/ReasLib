@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 
+/-!
+# Group algebraic spaces and separation
+
+This module gathers the theory of group objects over a base algebraic space, including
+the group structure on their scheme-valued points. It re-exports finite type and
+separation conditions for morphisms of algebraic spaces, together with fields
+and the prime spectrum construction for working over field bases.
+-/
+
 @[expose] public section
 
 universe u

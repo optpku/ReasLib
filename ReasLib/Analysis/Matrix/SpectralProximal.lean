@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Symmetric
@@ -13,6 +18,20 @@ public import ReasLib.Optimization.Proximal.Existence
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 public import ReasLib.Analysis.Matrix.Frobenius
 public import ReasLib.Data.Fin.Rearrangement
+
+/-!
+# Proximal sets of eigenvalue functions
+
+A permutation-symmetric profile lifts to real symmetric matrices by evaluation on
+their eigenvalues. The ambient lift takes the value `⊤` outside the symmetric matrices.
+For a lower semicontinuous convex profile, the matrix proximal set in the Frobenius
+norm is obtained by applying the Euclidean proximal construction to the eigenvalues
+and placing the resulting vectors back into the same orthogonal eigenbasis.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 open Matrix
 open scoped Matrix Matrix.Norms.Frobenius Function

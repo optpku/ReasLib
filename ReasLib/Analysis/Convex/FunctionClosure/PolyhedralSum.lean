@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure.MixedSum
 public import ReasLib.Analysis.Convex.Polyhedral.Epigraph
+
+/-!
+# Closure of sums with polyhedral summands
+
+The closure of a finite sum of proper convex functions equals the sum of
+their closures when there is a point in the effective domains of the
+selected polyhedral summands and in the relative interiors of the
+effective domains of all remaining summands. Polyhedrality is expressed
+on the Euclidean epigraph and supplies the closedness needed for the
+selected summands.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 20.
+-/
 
 public section
 

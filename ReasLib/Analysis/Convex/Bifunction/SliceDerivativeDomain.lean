@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceDerivative
 public import ReasLib.Analysis.Convex.ImproperFunction
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic
+
+/-!
+# Dense domains and closure of slice derivatives
+
+At a finite point of a convex function with dense effective domain, the upper
+directional derivative also has dense effective domain. If the subgradient
+inequality set is empty, its derivative has an epigraph closure that is
+identically negative infinity. For a concave first slice, an empty
+supergradient set has the same constant support function and yields the same
+value for the convex closure of the reflected derivative.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 35.
+-/
 
 @[expose] public noncomputable section
 

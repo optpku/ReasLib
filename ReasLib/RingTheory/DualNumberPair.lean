@@ -11,6 +11,19 @@ public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+/-!
+# A pair of square-zero directions
+
+For a commutative ring `R`, `DualNumberPair R` is the trivial square-zero extension of
+`R` by `R × R`. The two basis elements of the square-zero ideal give generators
+`ε₁` and `ε₂`. Their squares and their mutual product vanish.
+
+The projections onto the two directions exhibit this algebra as the pullback of two
+copies of the dual numbers over `R`. Adding the directions defines an algebra map to
+the dual numbers that sends both generators to `ε`, and hence a morphism of affine
+schemes in the opposite direction.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

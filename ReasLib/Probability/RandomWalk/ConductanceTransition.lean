@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Conductance
+
+/-!
+# Transition matrices from conductances
+
+Dividing every conductance by the total of its row gives a stochastic
+matrix when all row totals are finite and positive. For symmetric
+conductances the resulting matrix describes a weighted random walk.
+
+Multiplying a transition entry by its row total recovers the original
+edge weight. For symmetric weights this is the identity underlying
+detailed balance with the row totals as vertex weights.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

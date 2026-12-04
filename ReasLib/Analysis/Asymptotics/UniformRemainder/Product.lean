@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,16 @@ module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 public import Mathlib.Analysis.Asymptotics.Lemmas
+
+/-!
+# Uniform remainder bounds for products
+
+Two remainders of the same order on a common parameter set give a remainder
+in the product space with the larger of their two coefficients. A finite
+family of coordinate estimates also assembles into a bound on the dependent
+product under any common nonnegative coefficient. For a nonempty family of
+nonnegative coefficients, their finite supremum supplies such a coefficient.
+-/
 
 public section
 

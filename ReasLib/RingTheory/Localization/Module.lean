@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Flat.Localization
 
+/-!
+# Localization of modules and flatness
+
+For a submonoid `S` of a commutative ring `A`, `Localization.moduleEquivTensorProduct`
+identifies the localization of an `A`-module `M` with the extension of scalars
+`Localization S ⊗[A] M` as modules over `Localization S`.
+`Localization.flatModule` shows that `Localization S` is flat over `A`.
+-/
+
 @[expose] public section
 
 universe u v

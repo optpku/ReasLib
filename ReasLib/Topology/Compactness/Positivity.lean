@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
+
+/-!
+# Uniform positivity near a compact slice
+
+If a continuous function `f : ℝ × X → ℝ` is strictly positive on
+`{L} × K` for a compact set `K`, there is a single `δ > 0` such that
+`f` stays strictly positive on `[L, L + δ] × K`. The interval can be
+chosen with `L + δ < U` for any prescribed `U > L`.
+-/
 
 public section
 

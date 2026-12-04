@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Positive
@@ -8,6 +14,22 @@ import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Tactic.Ring
+
+/-!
+# Extremal eigenvalues of real symmetric matrices
+
+`Matrix.lambdaMin` and `Matrix.lambdaMax` are the infimum and supremum of the real
+spectrum. For a real symmetric matrix of positive dimension, these endpoints are
+eigenvalues and bound every eigenvalue. Expanding a vector in an orthonormal eigenbasis
+expresses the quadratic form as a weighted sum of squares. In the positive definite
+case the endpoints are positive, their corresponding spectral shifts are positive
+semidefinite, and they bound the Rayleigh quotient.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapters 1 and 3.
+-/
 
 public section
 

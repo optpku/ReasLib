@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.MatrixProblem
 import Mathlib.Tactic.Linarith
+
+/-!
+# Interpolation of subgradient data
+
+Given sequences of points, candidate subgradients, and real objective heights,
+`GraphData` requires the pairwise supporting-plane inequalities and bounds at
+the origin. The supremum of the recorded affine supports and the zero plane
+interpolates the heights and realizes the prescribed subgradients, including
+zero at the origin. Scaling the points and normals by a common scalar scales
+the heights by its square.
+-/
 
 @[expose] public section
 

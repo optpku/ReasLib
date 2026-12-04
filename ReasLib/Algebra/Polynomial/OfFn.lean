@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.OfFn
+
+/-!
+# Coefficients of a polynomial tabulated from a finite vector
+
+For `v : Fin n → R`, the polynomial `Polynomial.ofFn n v` has coefficient `v j`
+at each index `j < n` and coefficient zero at every index `j ≥ n`.
+`Polynomial.coeff_ofFn` combines the two cases into a single formula for
+coefficient lookup at an arbitrary natural index.
+-/
 
 public section
 

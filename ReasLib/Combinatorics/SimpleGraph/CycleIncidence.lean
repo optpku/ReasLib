@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CycleGraph
 public import ReasLib.Combinatorics.SimpleGraph.Incidence
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
+
+/-!
+# Incidence matrices of cycle graphs
+
+The standard square integer matrix has a column for each cyclic index,
+with ones at that index and its successor. For size `n ≥ 2`, expansion
+along the first row gives determinant `1 + (-1)^(n - 1)`.
+
+For a cycle graph with at least three vertices, reindexing its edge
+incidence matrix preserves the absolute determinant. The determinant
+therefore has absolute value two for an odd cycle and is zero for an
+even cycle.
+-/
 
 public section
 

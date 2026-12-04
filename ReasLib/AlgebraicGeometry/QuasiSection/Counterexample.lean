@@ -13,6 +13,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 
+/-!
+# A candidate for failure of finite quasi-sections
+
+For a polynomial `f` in `ℂ[t][x]`, this module defines the map from the
+principal open `D(f)` of the affine plane to the affine `t`-line. It defines
+the property that a closed subscheme of `D(f)` maps finitely and surjectively
+to the line, and supplies `(xt - 2)(x - t + 3)` as a candidate for studying
+failure of this property.
+-/
+
 @[expose] public section
 
 noncomputable section

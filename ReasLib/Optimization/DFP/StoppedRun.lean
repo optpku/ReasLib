@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.Run
 public import ReasLib.Optimization.DFP.GeneratedPrefix
 public import ReasLib.Optimization.LineSearch.Step
+
+/-!
+# DFP trajectories with a stopping tolerance
+
+A stopped DFP run starts with a positive-definite inverse approximation and
+follows the inverse DFP update whenever the gradient norm exceeds the
+stopping tolerance. At each such stage the model records a positive step
+size, the inverse secant equation, and the nonvanishing update denominators.
+
+A generated prefix requires positive secant curvature at every preceding
+stage as well as continued iteration. The inverse approximation is positive
+definite at the end of any generated prefix.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,19 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Power-sum tails of parabolic recurrences
+
+If each positive iterate decreases by at least `c * ε^(p+1)` with a common
+positive `c`, telescoping gives a summable tail of `q`th powers for
+`q ≥ p + 1`. The sum from index `j` is bounded by `c⁻¹` times the
+`(q - p)`th power of the iterate at `j`.
+
+When the iterates tend to zero and the decrement has two-sided bounds with
+coefficients `a - δ` and `a + δ`, the `(p + 1)`-power tail lies between
+the current iterate divided by these coefficients in reverse order.
+-/
 
 public section
 

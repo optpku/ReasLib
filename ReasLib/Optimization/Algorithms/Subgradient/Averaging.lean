@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.Projected
 public import ReasLib.Optimization.Problems.ConstrainedProblem
 public import Mathlib.Analysis.Convex.Combination
+
+/-!
+# Step-size averages of projected subgradient iterates
+
+The average through iteration `k` is the finite center of mass of the projected
+iterates with weights given by their step sizes. Its normalizing factor is the
+prefix sum `T_k = ∑_{n=0}^k t_n`.
+
+When both normalizing factors are nonzero, the next average combines the previous
+average with the new iterate using the weights `T_k / T_{k+1}` and
+`t_{k+1} / T_{k+1}`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

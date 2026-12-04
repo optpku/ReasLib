@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Realization
@@ -6,6 +12,21 @@ public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.Probability.Kernel.Integral
 import Mathlib.Tactic.FinCases
+
+/-!
+# Finite-dimensional laws of discrete Markov chains
+
+Appending an observation at a later time extends the law of the earlier
+tuple by the transition kernel raised to the intervening time gap,
+evaluated at the last coordinate of that tuple. This gives a recursion
+for ordered observations and shows that two realizations with the same
+one-step kernel and starting state have equal joint laws at strictly
+increasing finite tuples of times starting at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

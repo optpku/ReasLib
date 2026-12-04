@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
@@ -22,6 +28,22 @@ public import ReasLib.Optimization.Problems.DualProximalGradient
 public import ReasLib.Order.Minimizer
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Dual block proximal-gradient problems
+
+The primal objective adds a strongly convex function to a finite sum of convex
+penalties, with a common point in the intrinsic interiors of their effective
+domains. In the sign-reversed dual, the smooth term is the conjugate of the primal
+function evaluated at the sum of the blocks, and the regularizer sums the penalty
+conjugates evaluated at the negated blocks. The module relates the two dual
+formulations and shows that the partial gradient in each block is Lipschitz with
+constant bounded by the reciprocal of the primal strong-convexity modulus.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 
 @[expose] public section

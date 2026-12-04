@@ -10,6 +10,16 @@ public import Mathlib.Algebra.Category.Grp.ZModuleEquivalence
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Ring.ULift
 
+/-!
+# Abelian groups as modules over universe-lifted integers
+
+`AddCommGrpCat.toULiftIntModule` equips an abelian group with its integer module
+structure via the inverse of the forgetful equivalence. It then restricts scalars
+along the ring equivalence `ULift ℤ ≃+* ℤ` to obtain a `ULift ℤ`-module.
+`AddCommGrpCat.toULiftIntModuleAddHom` gives the canonical additive map from the
+original group to the underlying additive group of the resulting module.
+-/
+
 @[expose] public section
 
 open CategoryTheory

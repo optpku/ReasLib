@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Backtracking
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Armijo backtracking line search
+
+Armijo backtracking accepts a step when the objective lies below the
+sufficient-decrease bound from the initial directional derivative. With
+recorded shrink factors, the search starts at one and accepts the first
+trial that passes. The geometric version uses trial lengths `τ β^m` and
+characterizes the selected exponent as the least one that satisfies the
+Armijo inequality.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

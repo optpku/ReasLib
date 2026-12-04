@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Distance penalties for constrained objectives
+
+For a real-valued objective on a normed additive commutative group, the
+distance-penalized objective adds the infimum distance to the feasible set,
+weighted by a real coefficient. At every feasible point the distance term
+vanishes, so the penalized objective agrees with the original objective there.
+-/
 
 @[expose] public section
 

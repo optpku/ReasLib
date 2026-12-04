@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
+
+/-!
+# Orthogonal diagonal sign matrices
+
+`Matrix.signDiagonalOrthogonal` forms a real orthogonal matrix from the signs of a vector's
+coordinates, taking the sign of zero to be positive. Multiplying by this matrix acts on each
+coordinate independently by the corresponding sign.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -11,6 +12,23 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# The branching interval
+
+The branching interval is the subspace of `[0, 1] × ℕ` that retains every
+branch over positive points and only branch zero over zero. Its projection
+onto `[0, 1]` is a surjective local homeomorphism, with local charts taken
+inside a single branch.
+
+The fiber over zero is a singleton, while every neighborhood of zero
+contains positive points with distinct lifts. Thus the projection fails
+the local product condition for a path-connected covering.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 3.9.
+-/
 
 @[expose] public section
 

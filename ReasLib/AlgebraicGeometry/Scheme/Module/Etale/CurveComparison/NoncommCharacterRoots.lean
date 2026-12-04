@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Geom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricResidualHomology
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+/-!
+# Roots of unity as character values
+
+For a finite ring `Λ` and a field `k`, `RootValues` gives the additive notation
+for the group of `Nat.card Λ`-th roots of unity in an algebraic closure of `k`.
+This is the value group for additive characters of finite coefficients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

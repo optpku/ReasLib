@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.ObjectPullback
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Quasicoherent
 
+/-!
+# Objectwise pullback and quasi-coherent modules
+
+This module brings together the framework for quasi-coherent modules on categories fibred
+in groupoids and the objectwise pullback construction. For an object `x` lying over a scheme
+`U`, this construction pulls a sheaf of modules back to the fppf site `(Sch/U)_fppf`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry FiberedCategoryOver.Groupoids

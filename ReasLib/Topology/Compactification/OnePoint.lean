@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.Compactness.SigmaCompact
+
+/-!
+# Second countability of the one-point compactification
+
+The one-point compactification of a locally compact, second-countable Hausdorff
+space is second countable. A countable basis consists of the images of a countable
+basis of the original space together with the complements of the images of a
+compact exhaustion. These complements form a neighborhood basis at infinity.
+-/
 
 public section
 

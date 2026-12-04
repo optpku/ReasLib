@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Symmetric
@@ -8,6 +14,22 @@ public import ReasLib.Analysis.Matrix.SymmetricFrobenius
 public import ReasLib.Analysis.Matrix.TraceExp
 public import ReasLib.Analysis.Calculus.LineDeriv.Iterated
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+/-!
+# Log-sum-exp smoothing of the largest eigenvalue
+
+For a real symmetric `n × n` matrix, the scaled log-sum-exp of the
+eigenvalues bounds the largest eigenvalue from above, with error at most
+`μ log n` for a positive parameter `μ`. The same function is `μ` times
+the logarithm of the trace of the exponential of `X / μ`. Its derivative
+pairs the perturbation with the trace-normalized exponential in the
+Frobenius inner product. In positive dimension the unscaled potential is
+twice continuously differentiable.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+-/
 
 @[expose] public section
 

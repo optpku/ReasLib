@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MIRClosure
 public import ReasLib.Optimization.MixedInteger
 
 import Mathlib.Logic.Equiv.Set
+
+/-!
+# Mixed-integer rounding from two affine bounds
+
+A mixed linear objective bounded above by both `b + α xₖ` and
+`b + β (1 - xₖ)` is at most `b` when the slopes `α` and `β` are
+positive and `xₖ` is integral. The cases `xₖ ≤ 0` and `xₖ ≥ 1` use
+the first and second bounds, respectively. After concatenating the integral
+and continuous coordinates, the resulting objective bound is a mixed-integer
+rounding inequality for the displayed two-row system.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

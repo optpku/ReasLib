@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.LinearOracle
@@ -9,6 +15,22 @@ import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# The subtour-elimination polytope
+
+The undirected subtour-elimination relaxation consists of nonnegative edge
+weights with incident sum two at every vertex and weight at least two across
+every nonempty proper cut. The module gives a rational matrix presentation
+with bounded coefficient encodings. For rational queries, it formalizes
+membership or separation by a violated row and derives linear optimization
+through the library's separation-to-optimization theorem.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
 
 public section
 

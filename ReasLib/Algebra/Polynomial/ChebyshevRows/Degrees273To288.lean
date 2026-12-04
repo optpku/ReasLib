@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficient rows for degrees 273–288
+
+The lists `row273` through `row288` record the exact
+integer coefficients of the first-kind Chebyshev polynomials of those degrees
+in ascending order of powers. Each row has one entry per power through its
+degree. Entries vanish when the power and the degree have opposite parity.
+-/
 
 @[expose] public section
 

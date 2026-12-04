@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,21 @@ public import ReasLib.Analysis.Calculus.Gradient.HessianHolder
 public import ReasLib.Analysis.Convex.Hessian
 public import ReasLib.Optimization.DFP.Polar.PlanarCounterexample
 public import ReasLib.Optimization.DFP.Polar.OrthogonalExtension
+
+/-!
+# Identity initialization of the polar DFP counterexample
+
+Pulling back the iteration by the positive square root of its initial
+inverse Hessian approximation makes the initial matrix the identity.
+The coordinate change transports the DFP recurrence and preserves strong
+Wolfe acceptance. It also transports the Hessian bounds and the one-half
+Hölder estimate, preserves a positive limit inferior of gradient norms,
+and maps the circle of cluster points to an ellipse.
+
+An orthogonal quadratic extension gives identity-initialized examples
+in every finite dimension at least two, for Wolfe parameters satisfying
+`0 < c₁ < 2/3 ≤ c₂ < 1`.
+-/
 
 public section
 

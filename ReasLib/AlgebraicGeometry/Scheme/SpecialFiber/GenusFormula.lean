@@ -19,6 +19,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
+/-!
+# Special-fibre components and curve cohomology
+
+This module re-exports the reduced irreducible components of the special fibre
+over a discrete valuation ring and their maps to the total space and residue
+field spectrum. The imports bring together the arithmetic-genus interface for
+curves, global sections and cohomology of scheme modules, and smoothness,
+projectivity, and regularity for use with models of curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

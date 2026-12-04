@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MixedSplitCuts
@@ -11,6 +17,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Rationality of the mixed-integer split closure
+
+The mixed-integer split closure of a rational polyhedron is again a
+rational polyhedron, including when the integer block is empty. For a
+nonempty integer block, the proof bounds the denominators of normalized
+mixed-cut coefficients from independent row supports. After scaling to
+nonnegative integer coefficients, finitely many componentwise minimal
+vectors suffice to impose all the cuts.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.2.
+-/
 
 open scoped Matrix
 

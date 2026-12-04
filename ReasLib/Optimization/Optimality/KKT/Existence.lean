@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.TangentCone
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Optimality.KKT.Basic
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Existence of KKT multipliers under linear independence
+
+For finitely many differentiable inequality constraints in a real Hilbert space,
+a feasible local minimizer admits a Karush–Kuhn–Tucker multiplier when the active
+constraint gradients are linearly independent. The objective gradient is a
+nonnegative linear combination of the active gradients. Extending these coefficients
+by zero on inactive constraints gives stationarity and complementary slackness.
+-/
 
 public section
 

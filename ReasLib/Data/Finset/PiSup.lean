@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -5,6 +11,20 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Choose
+
+/-!
+# Maxima of separable sums on finite products
+
+For a real-valued objective on a finite dependent product of nonempty
+finsets, an offset plus a sum of coordinate functions is maximized by
+choosing a maximizer in each coordinate independently. The maximum is
+the offset plus the sum of the coordinate maxima.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 8.5.
+-/
 
 open scoped BigOperators
 

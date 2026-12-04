@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Gradient
@@ -15,6 +20,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of the deterministic base method
+
+For a deterministic linearized augmented Lagrangian run satisfying the
+region condition, descent of the lifted energy and a gradient bound in
+terms of two consecutive steps allow the use of the gradient
+Kurdyka–Łojasiewicz property. Compactness of the deterministic sublevel and
+this property at each lifted cluster point give summability of the primal
+step lengths and the multiplier increment lengths.
+
+The full primal and multiplier sequence converges to a Karush–Kuhn–Tucker
+pair. The lifted sequence converges with its stored step equal to zero in
+the limit.
+-/
 
 public section
 

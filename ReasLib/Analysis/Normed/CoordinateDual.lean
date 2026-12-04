@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen, Zichen Wang, Wanli Ma, Suwan Wu, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Coordinate representation of real linear functionals
+
+`dotProductStrongDual` sends a finite real coefficient family to the
+continuous linear functional given by dot product. Every continuous linear
+functional on `Fin n → ℝ` has this form, with coefficients obtained by
+evaluating the functional on the standard coordinate vectors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 2, Section 2.7.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 11.
+-/
 
 open scoped BigOperators Matrix
 

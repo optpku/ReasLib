@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.QuadraticSmooth
 public import ReasLib.Analysis.Normed.Lp.Dual
 import ReasLib.Analysis.Normed.Convex
+
+/-!
+# Squared ℓᵖ norms and strong convexity
+
+Under the coordinate dot product, the Fenchel conjugate of half the squared
+finite ℓᑫ norm is half the squared ℓᵖ norm for Hölder-conjugate exponents
+`p` and `q`. If the half squared ℓᑫ norm is globally `1 / σ)-smooth, the
+half squared ℓᵖ norm is globally `σ`-strongly convex for `σ > 0`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+-/
 
 public section
 

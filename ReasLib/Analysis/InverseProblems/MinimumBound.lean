@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Pseudoinverse
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# The minimum-bound parameter criterion
+
+For a square forward matrix `K`, the criterion pairs the residual with its
+image under the pseudoinverse of the cardinality-scaled Gram matrix. It
+normalizes the resulting quadratic form by the dimension and adds the
+penalty `γ σ² / α`. The module characterizes minimizers over positive
+regularization parameters and gives the objective in terms of the
+influence matrix for a family of regularized residuals.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 @[expose] public section
 

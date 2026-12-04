@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver.LiftProject
 public import ReasLib.Optimization.IntegerProgramming.LiftProject.SubsetRank
+
+/-!
+# Lovász–Schrijver bounds for selected binary coordinates
+
+For a convex set whose first coordinates lie in the unit box, each linear
+Lovász–Schrijver iterate is contained in the corresponding prefix
+lift-and-project closure. For a polyhedron, after as many iterations as there
+are coordinates in a selected subset of the prefix, the iterate lies in the
+convex hull of the original points that are binary on that subset.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 public section
 

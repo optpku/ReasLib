@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import ReasLib.Optimization.IntegerProgramming.ZeroOnePoints
 public import ReasLib.Optimization.MixedInteger
+
+/-!
+# Integer points and integer hulls
+
+The integer points of a set in `ℝ^n` are its intersection with the
+embedded integer lattice. Inside the unit box they are exactly the
+binary points. The integer hull is their real convex hull, which lies
+in the affine span of the original set and is nonempty exactly when
+there is an integer point.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.2.
+-/
 
 open scoped IntegerVectorNotation
 

@@ -8,6 +8,16 @@ module
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Basic
 public import ReasLib.CategoryTheory.Sites.Pullback.SliceComparison
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+
+/-!
+# Locally constant sheaves and inverse image
+
+This module re-exports the description of locally constant sheaves by coverings on
+slice sites over which they become constant. It also exports the comparison
+isomorphism between restricting a sheaf's inverse image to a slice and taking the
+inverse image of the restricted sheaf along the induced functor on slices.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 noncomputable section

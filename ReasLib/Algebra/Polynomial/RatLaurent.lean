@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
@@ -6,6 +11,20 @@ import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Algebra.Star.Basic
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.Ring
+
+/-!
+# Sparse rational Laurent expressions
+
+A Laurent expression is a list of integer exponents paired with rational coefficients.
+Terms with the same exponent contribute additively to that coefficient. The module
+relates list operations to sums and products of complex evaluations and shows that
+expressions supported in a common finite window have equal evaluations whenever their
+coefficients agree throughout that window.
+
+On the unit circle, evaluation is continuous and reversing every exponent conjugates
+the value. Averaging an expression with its exponent reversal therefore gives the
+real part of its value.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,19 @@ import Mathlib.Topology.Algebra.Module.Equiv
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
+/-!
+# Disjoint closed convex sets without strong separation
+
+In the real plane, the epigraph of the reciprocal on the positive ray
+and the nonnegative horizontal ray are closed, convex, and disjoint.
+Their sup-norm thickenings intersect at every positive radius `ε` at
+`(ε⁻¹, ε)`. This rules out strong separation by a hyperplane.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 11.
+-/
+
 public section
 
 open scoped Pointwise

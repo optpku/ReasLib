@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 
+/-!
+# Residue fields of étale neighborhoods
+
+For an étale neighborhood of a point `s` of a scheme `S`, the structural
+morphism makes the residue field at the selected point an algebra over
+the residue field of `S` at `s`. The instance `residueFieldAlgebra` obtains
+this structure by identifying the image of the selected point with `s`.
+-/
+
 @[expose] public section
 
 universe u

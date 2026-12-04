@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.Data.Matrix.Mul
 public import ReasLib.LinearAlgebra.Matrix.Toeplitz
 public import ReasLib.LinearAlgebra.Matrix.Vec
+
+/-!
+# Discrete convolution by Toeplitz matrices
+
+A centered complex kernel on the integers acts on a finite vector by a Toeplitz
+matrix. The entry formula sums the input values weighted by the kernel at the
+signed differences of the indices.
+
+For a two-dimensional kernel, the analogous operator is a block Toeplitz matrix
+with Toeplitz blocks. The module gives the entrywise double sum and identifies the
+column-stacked output with the matrix-vector product on the column-stacked input.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

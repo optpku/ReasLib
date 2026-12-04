@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gateaux.Segment
@@ -5,6 +10,20 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.Choose
+
+/-!
+# Gâteaux derivatives in Euclidean coordinates
+
+Where both derivatives exist on an open Euclidean set, each column of the
+Fréchet Jacobian in the standard bases is the Gâteaux derivative applied
+to the corresponding input basis vector.
+
+On an open convex set, the scalar mean-value theorem applies separately
+to each output coordinate along a segment. For each coordinate, the
+increment equals that coordinate of the Gâteaux derivative applied to the
+displacement at some point of the segment. The parameter may depend on
+the output coordinate.
+-/
 
 public section
 

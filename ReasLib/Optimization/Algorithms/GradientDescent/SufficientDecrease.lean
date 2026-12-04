@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -21,6 +22,24 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Sufficient decrease and gradient norms
+
+When each step decreases the objective by a fixed positive multiple
+of the squared gradient norm, telescoping bounds the sum of squared
+norms by the initial gap to a lower bound. This implies that the
+gradients tend to zero and gives an inverse-square-root bound on
+the smallest gradient norm in a finite prefix.
+
+For a smooth objective, the module establishes sufficient decrease
+for fixed steps strictly between zero and `2 / L`, exact line search,
+and two-sided Armijo backtracking with the specified minimal exponent.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 1.
+-/
 
 public section
 

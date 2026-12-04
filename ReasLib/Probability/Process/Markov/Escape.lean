@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Escape
 public import ReasLib.Probability.Process.FirstHit
 public import ReasLib.Probability.Process.Markov.Matrix
 import ReasLib.Probability.Process.Markov.StationaryPath
+
+/-!
+# Escape to a state before returning
+
+For a countable-state matrix chain started at `a`, the probability of
+reaching `z ≠ a` before the first positive return to `a` is a one-step
+average. From the state reached after that step, the integrand is the
+probability that the first entrance into `{a, z}` lands at `z`. The
+restarted entrance search includes time zero, so it counts an immediate
+step to `z`.
+-/
 
 public section
 

@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommIntrinsicDual
 
+/-!
+# Local Hom and intrinsic duals for finite ring coefficients
+
+This module re-exports local Hom and the intrinsic étale dual setup for
+modules over a finite ring. The local Hom constructions restrict scalars
+along a central map from a commutative ring and act on Hom maps by
+precomposition with scalar multiplication.
+-/
+
 @[expose] public section
 open CategoryTheory
 open AlgebraicGeometry AlgebraicGeometry.Scheme

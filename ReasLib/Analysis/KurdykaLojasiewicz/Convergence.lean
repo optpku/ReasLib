@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Deriv
@@ -9,6 +14,22 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
 public import ReasLib.Analysis.KurdykaLojasiewicz.Uniform
 public import ReasLib.Analysis.Series.SummationByParts
+
+/-!
+# Finite length and geometric convergence from Kurdyka–Łojasiewicz inequalities
+
+A scalar descent estimate combines sufficient decrease, a bound on the
+slope by the preceding step, and a Kurdyka–Łojasiewicz inequality to show
+that the step lengths are summable. On a trajectory with compact closure and
+a common cluster value, the inequality is needed only at the cluster points.
+The finite-length result applies to both real and extended-real objectives
+with finite trajectory values.
+
+Square-root desingularizers give explicit geometric bounds for energy gaps
+and steps. Summing the step bounds gives a geometric distance estimate to
+the limit, including when the square-root inequality is available locally
+at cluster points of a compact trajectory.
+-/
 
 @[expose] public section
 

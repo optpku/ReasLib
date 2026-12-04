@@ -14,6 +14,22 @@ public import Mathlib.CategoryTheory.Limits.Presentation
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Functor.HomInverseSystem
 
+/-!
+# Mittag-Leffler modules
+
+A directed system of modules is Mittag-Leffler when its stages are finitely presented and,
+for each target module `N`, the images of the transition maps into each fixed
+`Hom_R(Mᵢ, N)` eventually stabilize.
+
+`Module.MittagLeffler.Presentation` records a directed colimit presentation by such a system.
+A module satisfies `Module.MittagLeffler` when it admits such a presentation.
+
+## References
+
+* Johan de Jong and the Stacks Project contributors, *The Stacks Project*,
+  [Mittag-Leffler modules](https://stacks.math.columbia.edu/tag/0599).
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

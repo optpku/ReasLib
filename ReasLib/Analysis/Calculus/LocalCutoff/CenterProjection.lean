@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Analysis.Calculus.Deriv.GlobalInverseBounds
 public import ReasLib.Analysis.Calculus.LocalCutoff.CenterStable
 public import ReasLib.Topology.ContinuousMap.SmallLipschitzGraph
 public import Mathlib.Analysis.Calculus.MeanValue
+
+/-!
+# Center projection along a small Lipschitz graph
+
+This module takes the center coordinate of a cutoff-modified center-stable
+map on the graph `u ↦ (u, ζ u)` and defines the chosen inverse of the
+resulting scalar map. For a compactly supported cutoff and a nonzero cutoff
+scale, all such center projections agree with the identity outside a
+common bounded interval.
+-/
 
 public section
 

@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+
+/-!
+# Measures that vanish on singletons
+
+The property of vanishing on singletons is preserved by pushforward along a
+measurable embedding, whose fibers are subsingletons, and by multiplication by a
+scalar in `ℝ≥0∞`. A measurable set of nonzero mass for such a measure is uncountable.
+-/
 
 public section
 

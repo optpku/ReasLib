@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Adjuncti
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 public import ReasLib.Algebra.Category.Ring.Commutative
 
+/-!
+# Imports for scalar comparison of derived global sections
+
+This module gathers the imports for comparing derived module global sections
+along a morphism of ringed topoi with change of scalars along the induced
+homomorphism of global section rings. It re-exports the derived adjunction
+interfaces for sheaves of modules and for extension and restriction of scalars
+over commutative rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

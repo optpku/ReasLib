@@ -12,6 +12,16 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 
+/-!
+# Divided power polynomial forms and homological algebra
+
+This module re-exports the calculus of relative divided power forms for
+polynomial algebras and scalar extension for connection coefficients. It also
+makes available quasi-isomorphisms of complexes, the abelian category of
+additive commutative groups, and short-complex constructions in abelian
+categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory

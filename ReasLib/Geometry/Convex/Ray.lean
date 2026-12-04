@@ -3,8 +3,22 @@ module
 public import Mathlib.Analysis.Convex.Basic
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-!
+# Affine rays
+
+The affine ray from a point `x₀` in direction `d` consists of the points
+`x₀ + t • d` with `t ≥ 0`. It is convex as the image of the nonnegative
+half-line under an affine map. This includes the singleton ray with direction zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
 -/
 
 public section

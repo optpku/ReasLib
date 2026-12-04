@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Continuous
 
+/-!
+# Pushforward along a continuous functor of sites
+
+A continuous functor `u : C ⥤ D` from the site `(C, J)` to the site `(D, K)`
+pushes sheaves on `(D, K)` forward to sheaves on `(C, J)`.
+Forgetting the sheaf condition after pushforward gives the same functor as forgetting
+it first and then precomposing the underlying presheaves with `u.op`.
+-/
+
 @[expose] public section
 
 universe u₁ u₂ v₁ v₂ w t

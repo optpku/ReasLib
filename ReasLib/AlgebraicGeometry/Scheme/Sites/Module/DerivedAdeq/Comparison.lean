@@ -18,6 +18,18 @@ public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 
+/-!
+# Exact inverse image under a change of topology
+
+Let a ring presheaf be a sheaf for two Grothendieck topologies on the same
+category. When the identity gives a continuous functor and the target admits
+the required sheafification, `AlgebraicGeometry.StandardTopology.Big.topologyChange_modulePullback_exact`
+shows that module inverse image along the identity map of the ring presheaf is
+exact, assuming the relevant pullback adjoints exist. On presheaves the pullback
+is isomorphic to the identity, so on sheaves the construction amounts to
+forgetting the source sheaf condition and sheafifying for the target topology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

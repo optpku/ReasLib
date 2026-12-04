@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+
+/-!
+# Least singular value of a continuous linear map
+
+The least singular value is the infimum of `‖A x‖ / ‖x‖` over nonzero vectors.
+It gives a lower bound on norm expansion and is supermultiplicative under
+composition. For a continuous linear equivalence it is the reciprocal of the
+operator norm of the inverse. Over the real or complex scalars, the infimum can
+also be taken over the image norms of unit vectors.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 4.
+-/
 
 public noncomputable section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import ReasLib.Order.Filter.Interleave
 public import ReasLib.Topology.Sequences.Interleave
+
+/-!
+# Asymptotic estimates from even and odd subsequences
+
+Big-O bounds along the even and odd indices give a bound on the full sequence
+by taking the larger of the two constants. Little-o estimates likewise
+combine by using a common tolerance on the two subsequences. Applying the
+little-o result to the difference gives the corresponding rule for
+asymptotic equivalence.
+-/
 
 public section
 

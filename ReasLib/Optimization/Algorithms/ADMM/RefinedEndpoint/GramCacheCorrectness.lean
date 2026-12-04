@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -7,6 +8,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.GramCache
+
+/-!
+# Exact checks of cached Gram intervals
+
+The stored integer intervals are checked against direct evaluation of the Fourier
+Gram numerators in blocks of 64 lags. The checks cover lags 0 through 895 for the
+eta–eta pair, lags 640 through 703 for the eta–scaled multiplier pair, and lags
+0 through 319 and 640 through 1023 for the scaled multiplier–eta pair.
+-/
 
 public section
 

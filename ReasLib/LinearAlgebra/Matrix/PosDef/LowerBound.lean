@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,22 @@ public import ReasLib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic.Positivity
+
+/-!
+# Positive definiteness and lower bounds
+
+A positive scalar multiple of the identity gives a sufficient Loewner lower bound
+for a real matrix to be positive definite. For a real Hermitian matrix, a uniformly
+positive lower bound on its quadratic form also suffices. Conversely, the quadratic
+form of a positive definite real matrix bounds the square of the finite-product norm
+by a uniform positive factor. A separate estimate shows that a complex Hermitian
+two-by-two matrix with entries bounded in norm by `B > 0` becomes positive definite
+after a shift by `4 B` times the identity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 public section
 

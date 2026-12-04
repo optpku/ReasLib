@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
@@ -9,6 +15,21 @@ import all ReasLib.Optimization.LinearProgramming
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Chvátal closure on exposed faces
+
+Taking the pure-integer Chvátal closure of an exposed face of a rational
+polyhedron agrees with intersecting the closure of the polyhedron with that
+face. The identity also holds after any finite number of closure steps.
+For a valid inequality with integral coefficients and bound, an empty equality
+face permits a Chvátal step that reduces the bound by one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.2.
+-/
 
 open scoped BigOperators Matrix
 

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.K0.Action
 public import ReasLib.AlgebraicGeometry.Scheme.K0.Pushforward
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.ProjectionFormula
 
+/-!
+# Imports for the Grothendieck group projection formula
+
+This module collects the pullback, action, and proper pushforward interfaces
+for Grothendieck groups of schemes. It also re-exports the derived projection
+formula interface for perfect complexes on ringed spaces, which relates derived
+pushforward of a tensor product with a pulled-back perfect complex to tensoring
+the derived pushforward with that perfect complex on the target.
+-/
+
 @[expose] public section
 
 open CategoryTheory

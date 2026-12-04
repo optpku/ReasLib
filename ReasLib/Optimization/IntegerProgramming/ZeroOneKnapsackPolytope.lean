@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -10,6 +16,22 @@ public import Mathlib.Topology.Algebra.Module.Equiv
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
 import Mathlib.Data.Matrix.Mul
 import ReasLib.Optimization.IntegerProgramming.ZeroOneCube
+
+/-!
+# The binary knapsack polytope
+
+The binary knapsack polytope is the convex hull of the feasible binary vectors.
+With nonnegative weights, a coordinate is forced to zero if its item alone
+exceeds capacity. When the capacity is also nonnegative, the origin and the
+remaining coordinate vectors determine the affine hull. Its dimension is
+the number of items whose weights do not exceed capacity. Permuting items
+reindexes the feasible set and its hull.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.7.
+-/
 
 @[expose] public section
 

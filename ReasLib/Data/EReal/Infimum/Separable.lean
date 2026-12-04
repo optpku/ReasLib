@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Data.EReal.Infimum
+
+/-!
+# Infima of separable sums
+
+The infimum of `f a + g b` over independent choices of `a` and `b` equals the
+sum of the two infima if each function takes some value below positive infinity.
+The equality also covers functions whose infimum or individual values are
+negative infinity.
+
+The same identity holds for a finite family of independent objectives on possibly
+different types, including an empty family.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 28.
+-/
 
 @[expose] public section
 

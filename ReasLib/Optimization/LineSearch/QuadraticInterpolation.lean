@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,22 @@ module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Set.Basic
+
+/-!
+# Three-point quadratic interpolation
+
+Three sampled values of a real line profile define the quadratic
+interpolation formula for a new trial point. The formula can be iterated
+over a sliding window of three points. In the bracketed search, an
+interior candidate within tolerance of the middle point stops the search.
+An exterior candidate or endpoint triggers a retry, and other interior
+candidates update the bracket by comparison with the middle value.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

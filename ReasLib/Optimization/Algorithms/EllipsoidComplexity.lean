@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Arithmetic complexity of the ellipsoid method
+
+The complexity model assumes uniform bounds on the iteration count, the
+oracle cost per iteration and the additional per-iteration overhead. For
+accuracy `0 < ε < 1`, their respective orders are `n^2 log (1 / ε)`,
+`m n`, and `n^2`.
+
+Multiplying the iteration bound by the sum of the two per-iteration
+cost bounds gives a uniform total-work bound of order
+`n^3 (m + n) log (1 / ε)`.
+-/
 
 namespace EllipsoidMethod
 

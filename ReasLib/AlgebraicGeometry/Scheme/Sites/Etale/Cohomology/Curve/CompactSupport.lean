@@ -13,6 +13,17 @@ public import Mathlib.Topology.KrullDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 
+/-!
+# Compact supports and constructible étale sheaves on curves
+
+This module re-exports the derived compact-support framework for étale
+sheaves of modules, together with constructibility on the small étale site.
+The compactification setup uses extension by zero from the open subscheme,
+derived direct image from the compactification, and derived global sections.
+Constructibility is expressed on affine opens via finite partitions into
+locally closed strata.
+-/
+
 @[expose] public section
 
 open CategoryTheory

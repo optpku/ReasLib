@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Inte
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative.FlatPointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 
+/-!
+# Generic flatness and point closures
+
+This module collects the flat point-closure context for relative associated
+points and the imports for integral point closures. It also re-exports
+relative dimension for locally finite type morphisms, including pointwise
+bounds on fibre dimension and equidimensionality of nonempty fibres of a
+prescribed dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

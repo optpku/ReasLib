@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Inv
 public import ReasLib.Order.Minimizer
+
+/-!
+# Proximal objectives and mappings
+
+For an extended-real-valued function `f` on a normed additive group,
+`proximal_objective f x` adds half the squared distance to `x` to the
+function value. The set-valued mapping `prox[f] x` consists of all global
+minimizers of this objective. Its membership lemma expresses that a candidate
+achieves a value no greater than the value at any other point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

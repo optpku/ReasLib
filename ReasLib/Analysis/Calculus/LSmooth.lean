@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -10,6 +15,21 @@ public import ReasLib.Analysis.Calculus.FDeriv.Affine
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Tactic.GCongr
+
+/-!
+# Functions with Lipschitz Fréchet derivative
+
+A real-valued function is `L`-smooth on a set if it is differentiable
+at every point of the set and its Fréchet derivative is `L)-Lipschitz
+there. Global smoothness with some finite constant defines `C^{1,1}`.
+On the real line the bound can be expressed using scalar derivatives,
+and on a real Hilbert space it can be expressed using gradients.
+
+The module gives smoothness bounds for nonnegative weighted sums and
+for composition with continuous affine maps. In the affine composition
+bound the smoothness constant is multiplied by the squared operator
+norm of the linear part.
+-/
 
 @[expose] public section
 

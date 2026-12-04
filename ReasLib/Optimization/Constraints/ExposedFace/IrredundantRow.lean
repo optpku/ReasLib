@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Normed.CoordinateDual
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 import ReasLib.LinearAlgebra.Dual.Kernel
+
+/-!
+# Faces determined by irredundant inequalities
+
+In a nonempty matrix polyhedron, an irredundant row can be made tight at a
+point that is strict on the other nonimplicit rows. The face's affine span
+is cut out by this row together with the implicit equality rows. If the
+irredundant row is nonimplicit, the face has codimension one in the affine
+span of the polyhedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.9.
+-/
 
 open scoped Matrix
 

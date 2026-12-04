@@ -12,6 +12,15 @@ public import ReasLib.LinearAlgebra.ExteriorPower.SemilinearForms
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import ReasLib.RingTheory.AdicCompletion.FilteredAdditive
 
+/-!
+# Completed divided-power one-forms
+
+A completed crystalline envelope carries an algebra structure over the base
+ring through its specified structure map. The module defines its completed
+relative PD one-forms by taking the p-adic completion of the module of
+divided-power differentials.
+-/
+
 @[expose] public section
 open KaehlerDifferential.DeRham
 open AlgebraicGeometry CategoryTheory Opposite

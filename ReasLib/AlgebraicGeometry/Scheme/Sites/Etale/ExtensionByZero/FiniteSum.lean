@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
+/-!
+# Finite sums and étale extension by zero
+
+This module assembles the ingredients for finite sums of sheaves obtained
+by extension by zero from constant sheaves on affine étale objects. The
+coefficient category consists of modules over a ring, and the small étale
+site is assumed to admit weak sheafification with these coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory

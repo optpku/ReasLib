@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Likelihood and maximum-likelihood estimators
+
+Fixing the observed data in a real-valued model gives a likelihood as a function of the
+parameter. This module defines the corresponding log-likelihood and what it means for a
+parameter to maximize the likelihood on a feasible set or on the full parameter space.
+If the likelihood is strictly positive on the feasible set, taking its logarithm preserves
+the maximizers.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4.
+-/
 
 public section
 

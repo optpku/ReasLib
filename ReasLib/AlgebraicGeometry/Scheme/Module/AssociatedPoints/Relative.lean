@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints
 
+/-!
+# Imports for relative associated points
+
+This module gathers scheme fibers and the associated-point imports for
+module sheaves. The relative viewpoint uses the associated points of the
+module pulled back to each fiber of a scheme morphism.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

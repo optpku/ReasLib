@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
+/-!
+# Projective hypersurfaces and curves
+
+This module re-exports curves over a field and the description of projective
+hypersurfaces by homogeneous equations on the standard coordinate charts.
+It also brings into scope Gorenstein schemes and the imports used for the
+study of arithmetic genus of curves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

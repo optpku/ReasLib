@@ -15,6 +15,14 @@ public import Mathlib.CategoryTheory.MorphismProperty.Representable
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+/-!
+# Imports for coproducts on the big fppf site
+
+This module re-exports the Mathlib APIs for open and closed immersions and for
+the fppf and fpqc topologies on schemes. It also exposes binary products,
+comma categories cut out by morphism properties, and sheaves on over sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Limits MorphismProperty

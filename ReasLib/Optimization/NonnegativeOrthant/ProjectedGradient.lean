@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -5,6 +10,22 @@ public import ReasLib.Analysis.InnerProductSpace.OrthantProjection
 public import ReasLib.Optimization.Duality.FeasibleSet
 public import ReasLib.Optimization.NonnegativeOrthant.CriticalPoint
 import Mathlib.Tactic.Linarith
+
+/-!
+# Projected gradients on the nonnegative orthant
+
+The projected gradient agrees with the gradient at positive coordinates
+and retains only its negative part at zero coordinates. It vanishes
+exactly at critical points. For steps within the coordinatewise clipping
+thresholds, subtracting the scaled projected gradient agrees with
+projecting an ordinary gradient step onto the orthant. The negative
+projected gradient has strictly negative inner product with the gradient
+whenever the projected gradient is nonzero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 9.
+-/
 
 @[expose] public section
 

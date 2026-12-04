@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -15,6 +16,21 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Global convergence alternatives for exact steepest descent
+
+For a twice continuously differentiable objective with Hessian norm bounded
+by `M`, each step before termination decreases the objective by at least
+`‖∇ f(xₖ)‖² / (2 max M 1)`. The run either reaches the prescribed
+gradient tolerance, drives the objective to negative infinity, or has
+gradients tending to zero. The alternatives are also stated using the
+gradient data recorded by the run.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

@@ -11,6 +11,22 @@ public import ReasLib.Analysis.FunctionSymmetry.AbsoluteSymmetry
 import ReasLib.Analysis.Convex.AbsoluteComposition
 import ReasLib.Analysis.Convex.Conjugate.Envelope
 
+/-!
+# Monotone conjugacy on the nonnegative orthant
+
+The monotone conjugate uses the dot-product pairing with primal and dual
+variables in the nonnegative orthant. Extending a function by composing it
+with coordinatewise absolute value transports the monotone conjugate to an
+ordinary coordinate Fenchel conjugate. For a real-valued, monotone, lower
+semicontinuous convex function on the orthant, the monotone conjugate is
+monotone, lower semicontinuous, and convex, and conjugating it again recovers
+the original function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
+
 open scoped Matrix
 
 namespace ERealConvex

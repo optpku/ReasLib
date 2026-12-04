@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Functor.GroupoidAction.Transitivity
 public import Mathlib.CategoryTheory.Skeletal
 import Mathlib.CategoryTheory.Equivalence
 import Mathlib.CategoryTheory.Endomorphism
+
+/-!
+# Restriction of groupoid actions to a skeleton
+
+A set-valued functor on a groupoid is transitive when the vertex group acts
+transitively on each fiber. Restriction along an equivalence of groupoids
+preserves and reflects transitivity. Full faithfulness identifies the vertex
+groups at each object and its image, and essential surjectivity lets us
+transport the fiber action to any object of the target groupoid.
+
+In particular, precomposition with a skeleton inclusion induces an equivalence
+of the categories of set-valued functors and preserves and reflects transitivity.
+-/
 
 public section
 

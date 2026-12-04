@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualCoinvariants
 
+/-!
+# Translation laws for residual coinvariants
+
+For a compact left module with a group action `ρ`, translation by `a * b`
+applies `ρ b` first and then `ρ a`. Translation by `a` intertwines the action
+of `b` with that of `a * b * a⁻¹`. These are the action identities used for
+residual coinvariants.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

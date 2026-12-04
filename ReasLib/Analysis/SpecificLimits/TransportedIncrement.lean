@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.SpecificLimits.AffineRecurrence
@@ -5,6 +11,18 @@ public import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
+
+/-!
+# Error bounds for transported increments
+
+A state pairs a base parameter with a real increment. The step preserves
+an invariant set, scales the increment norm by at most a transport factor,
+and bounds the current error by a multiple of the next error plus a term
+proportional to the current increment norm. Iteration bounds the initial
+error by a weighted terminal error and a finite geometric sum whose ratio
+is the product of the contraction and transport factors. A uniform increment
+radius and terminal error bound give a common budget on the invariant set.
+-/
 
 public section
 

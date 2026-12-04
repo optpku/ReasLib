@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceDerivative
@@ -11,6 +16,24 @@ import ReasLib.Analysis.Normed.CoordinateDual
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.AppendCoordinates
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic
+
+/-!
+# Differentiability of concave-convex bifunctions
+
+For an extended-real-valued kernel that is concave in its first argument and convex
+in its second, `Bifunction.packedKernel` concatenates the two coordinate blocks.
+Directional difference quotients of the packed map agree with the mixed quotients
+of the kernel. Joint differentiability identifies the two blocks of the gradient
+of its real representative as the unique first-slice supergradient and
+second-slice subgradient.
+
+At a finite base point, singleton supporting sets give differentiability of the
+reflected first slice and the second slice. The corresponding supporting vectors
+represent the one-sided directional derivatives along each coordinate block by
+dot products. Both central slices are finite on open convex neighborhoods, which
+gives a common positive step bound for finiteness along either sign of a direction
+in each block.
+-/
 
 @[expose] public noncomputable section
 

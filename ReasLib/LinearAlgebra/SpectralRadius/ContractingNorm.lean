@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,21 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.TensorProduct.Finite
+
+/-!
+# Contracting norms from the spectral radius
+
+For a linear endomorphism `L` of a finite-dimensional real normed space, the spectral
+radius of its complexification controls the growth of its iterates. Given a bound `r`
+strictly above that radius, `LinearMap.adaptedSeminorm` takes the supremum of the norms
+of the iterates, weighted by inverse powers of the midpoint between the radius and `r`.
+
+The Gelfand formula on the complexification gives a uniform bound for the weighted
+iterates, and the zeroth iterate bounds the seminorm below by the ambient norm.
+Shifting the index gives an operator bound by the midpoint. Thus if `r < 1`,
+`LinearMap.adaptedSeminorm_spec` gives an equivalent norm in which `L` is a contraction
+with coefficient strictly smaller than `r`.
+-/
 
 public section
 

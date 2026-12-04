@@ -11,6 +11,16 @@ public import ReasLib.RingTheory.Ideal.Localization
 public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import Mathlib.RingTheory.KrullDimension.Basic
 
+/-!
+# The depth–dimension cutoff for local cohomology
+
+For an ideal `I` in a Noetherian ring `A` and a finite `A`-module `M`,
+the cutoff is the infimum over pairs of primes `p ≤ q` with `I` contained
+in `q` and `p` outside `V(I)`. Each pair contributes the depth of
+`M` localized at `p` plus the Krull dimension of `A/p` localized at the
+image of `q`. The cutoff is top when there are no such pairs.
+-/
+
 @[expose] public section
 
 open scoped ENat

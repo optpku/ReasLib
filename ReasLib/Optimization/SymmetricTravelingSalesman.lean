@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# The symmetric traveling salesman problem
+
+The input is an undirected graph with real edge costs. The feasible closed
+walks are Hamiltonian cycles, and a tour's cost is the sum of the costs of
+its traversed edges. A least attained objective value exists at a given
+cost exactly when an optimal tour witnesses that cost.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.7.
+-/
 
 public section
 

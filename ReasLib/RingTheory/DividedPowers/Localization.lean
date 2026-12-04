@@ -9,6 +9,18 @@ module
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import Mathlib.RingTheory.Localization.Ideal
 
+/-!
+# Localization of divided powers
+
+Let `I` be an ideal with divided powers `γ`, and let `S` be the localization of
+the ambient ring at a submonoid `M`. The extended ideal in `S` carries divided
+powers given by `γₙ(a / s) = γₙ(a) / sⁿ` for `a ∈ I` and `s ∈ M`.
+The formula is independent of the chosen fraction representative.
+
+`DividedPowers.localization` is the unique structure on the extended ideal
+for which the canonical localization map preserves divided powers.
+-/
+
 @[expose] public section
 
 namespace DividedPowers

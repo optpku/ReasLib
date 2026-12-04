@@ -9,6 +9,17 @@ module
 public import Mathlib.AlgebraicGeometry.Stalk
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Over
 
+/-!
+# Comparing pullbacks to a stalk spectrum
+
+A commutative square with vertical maps `f' : X' ⟶ S'` and `f : X ⟶ S`
+induces `Scheme.Hom.stalkPullbackMap` at each point of `S'`. It compares
+the pullback of `f'` along the spectrum of the local ring at that point
+with the pullback of `f` along the composite from the same spectrum to
+`S'` and then to `S`. The comparison is a morphism over the common
+stalk spectrum.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

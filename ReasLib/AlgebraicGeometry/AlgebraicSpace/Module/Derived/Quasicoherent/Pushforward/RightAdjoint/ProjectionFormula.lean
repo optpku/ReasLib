@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoher
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.Tensor
 public import Mathlib.CategoryTheory.Triangulated.Functor
 
+/-!
+# Imports for projection formulas on algebraic spaces
+
+This module re-exports the adjunction machinery for derived pullback and pushforward on
+complexes with quasi-coherent cohomology, together with derived tensor products on these
+complexes. It also re-exports the theory of triangulated functors.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory

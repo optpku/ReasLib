@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+
+/-!
+# First-order conditions for a minimum
+
+The totalized gradient vanishes at an unconstrained local or global
+minimum. When the function is differentiable at the minimizer, the module
+also gives a zero-gradient witness. For a differentiable minimizer on an
+affine subspace, the gradient is orthogonal to its direction space because
+both signs of each direction are feasible.
+-/
 
 open Filter
 open scoped Gradient Topology

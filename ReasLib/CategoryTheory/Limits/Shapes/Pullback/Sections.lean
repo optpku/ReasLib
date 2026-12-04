@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.EpiMono
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
+/-!
+# Split morphisms, pullbacks, and pushouts
+
+This module re-exports Mathlib's results on epimorphisms and monomorphisms,
+including split epimorphisms with chosen sections and split monomorphisms with
+chosen retractions. It also re-exports the constructions of pullbacks and pushouts
+and the maps supplied by their universal properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

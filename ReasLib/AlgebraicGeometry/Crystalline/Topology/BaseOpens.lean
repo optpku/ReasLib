@@ -11,6 +11,18 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
+/-!
+# Base opens in the relative crystalline setting
+
+This module sets up a relative crystalline site over a scheme `S` over
+the `p`-local integers. It assumes that the divided powers on `S` are
+preserved by restriction to basic opens and that `p` is nilpotent on
+the affine sections of the source scheme. For studying restriction
+over base opens, it brings the crystalline topos together with
+preservation of terminal objects and binary products and the Kan
+extension adjunctions.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

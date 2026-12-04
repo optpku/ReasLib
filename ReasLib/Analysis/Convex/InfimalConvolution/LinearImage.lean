@@ -9,6 +9,20 @@ module
 public import ReasLib.Analysis.Convex.InfimalConvolution
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 
+/-!
+# Infimal convolution as an infimum along a linear map
+
+The block-sum map sends a tuple of real coordinate vectors to their sum.
+The finite-family infimal convolution is the infimum of the sum of the
+corresponding function values on each fiber of this map. A second lemma
+transfers a sign condition on sums of function values for a tuple and its
+negative into a condition excluding the kernel of the block-sum map.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
+
 public section
 
 /-- The infimal convolution family is the linear-map infimum for the block sum. -/

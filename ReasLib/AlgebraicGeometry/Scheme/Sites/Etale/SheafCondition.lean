@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
 
+/-!
+# The equalizer sheaf condition and singleton étale covers
+
+For a family of arrows of schemes with pairwise pullbacks, the sheaf condition
+identifies sections over the target with the equalizer of the two restriction
+maps to the product of sections over all ordered pairwise overlaps. A single
+morphism gives an étale cover precisely when it is étale and surjective on
+underlying spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

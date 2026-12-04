@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Resolution
 
+/-!
+# Minimal resolutions of schemes
+
+For a resolution of a Noetherian integral scheme, `IsMinimalResolution`
+requires every other resolution of the same target to admit a factorization
+through it over that target.
+-/
+
 @[expose] public section
 
 open CategoryTheory

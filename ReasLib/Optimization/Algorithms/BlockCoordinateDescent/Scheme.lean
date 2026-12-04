@@ -6,6 +6,16 @@ Authors: Chenyi Li
 module
 public import ReasLib.Analysis.Calculus.Gradient.ProdL2
 public import ReasLib.Optimization.Proximal.RealValued.Nonconvex
+
+/-!
+# Two-block proximal coordinate descent
+
+The objective on the Hilbert product is the sum of two real-valued block
+costs and a coupling. An orbit takes a proximal gradient step on each block,
+with the gradient of the second slice evaluated at the updated first
+block. The two block step sizes may vary independently across iterations.
+-/
+
 public section
 noncomputable section
 namespace BCD

@@ -14,6 +14,17 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Topology.KrullDimension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckLarge
 
+/-!
+# Dualizing sheaves on proper schemes over a field
+
+For a proper scheme of dimension `d` over a field `k`, `IsDualizingSheaf` expresses
+that a finitely presented module represents the `k`-linear dual of degree-`d`
+cohomology on finitely presented modules. The representing map sends a
+morphism into the sheaf to the induced cohomology map followed by the trace.
+Cohomology is constructed from right-derived global sections with scalars
+restricted to `k`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -10,6 +15,25 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.InnerProductSpace.BestApproximationProjection
 import ReasLib.Analysis.InnerProductSpace.ClosedBall
+
+/-!
+# Radial thresholding in real inner product spaces
+
+Soft thresholding sends a vector inside the threshold ball to zero and decreases
+the norm of a vector outside by the threshold. At a positive threshold in a real
+Hilbert space it is the residual of projection onto the closed ball, so it is
+firmly nonexpansive and its reflection is nonexpansive. The reflection can fail
+firm nonexpansiveness in a nontrivial space.
+
+Relaxed hard thresholding scales vectors outside the ball by a fixed factor and
+vanishes inside it. A relaxation factor in `(0, 1)` gives quasinonexpansiveness.
+At a positive threshold in a nontrivial space the jump across the sphere prevents
+nonexpansiveness, and at factor one the map fails quasinonexpansiveness.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 @[expose] public section
 

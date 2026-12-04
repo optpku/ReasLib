@@ -9,6 +9,19 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
 
+/-!
+# Monoidal structure on modules in a larger universe
+
+For a commutative ring `R` in universe `uR`, this file equips
+`ModuleCat.{max uR uM} R` with a monoidal structure. The tensor product is the
+ordinary tensor product over `R`, and the unit is the regular module lifted by
+`ULift` to the carrier universe. The unitors use the linear equivalence between
+the lifted module and `R`.
+
+The file proves the naturality and coherence identities for these data and
+shows that tensoring is additive in each variable.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory

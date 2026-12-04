@@ -9,6 +9,16 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import ReasLib.MeasureTheory.NullMeasurable
 
+/-!
+# Lebesgue measurability in Euclidean space
+
+Lebesgue measurability is defined by the Carathéodory criterion for volume
+outer measure. Open and closed sets, coordinate boxes, and sets of outer volume
+zero satisfy the criterion. Translation preserves both measurability and
+volume. In the plane, deleting the rational coordinate grid from the closed
+unit square leaves a measurable set of volume one.
+-/
+
 namespace MeasureTheory.Lebesgue
 
 /-- A subset of a finite-dimensional real Euclidean space is Lebesgue measurable when it is Carathéodory measurable for volume outer measure. -/

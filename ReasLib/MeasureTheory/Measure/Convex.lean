@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+
+/-!
+# Convexity of probability measures
+
+On any measurable space, the probability measures form a convex set over
+the nonnegative reals. Evaluating a weighted sum on the whole space shows
+that its total mass is one whenever the two measures are probabilities
+and their weights sum to one.
+-/
 
 public section
 

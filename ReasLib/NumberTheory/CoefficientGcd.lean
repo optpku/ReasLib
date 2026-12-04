@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -5,6 +11,22 @@ public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Int.GCD
+
+/-!
+# Greatest common divisors of integer coefficients
+
+The coefficient gcd of an integer row vector divides every entry and is itself
+an integer linear combination of the entries. The Bézout identity is obtained
+by adjoining one coordinate at a time and applying the binary extended gcd
+to that coordinate and the gcd of the tail. The module also defines the
+associated normal form row, with the gcd in the first coordinate and zeros
+elsewhere, and treats the empty row.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.5.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure.Segment
 import ReasLib.Analysis.Convex.Function.Pointwise
 import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Tactic.FinCases
+
+/-!
+# Closure of sums under mixed domain conditions
+
+Convex-function closure commutes with a finite sum of proper convex
+functions if they share a domain point that lies in the relative interior
+of the domain of each summand that is not closed. For closed summands the
+common point may lie on the boundary. For two proper convex functions,
+the sum is proper when the domain of the first meets the relative
+interior of the domain of the second.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 20.
+-/
 
 public section
 

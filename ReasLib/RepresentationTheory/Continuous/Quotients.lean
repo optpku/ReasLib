@@ -14,6 +14,17 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 
+/-!
+# Discrete continuous modules and finite quotients
+
+An action of a topological group by additive automorphisms gives a discrete
+continuous integral module when every point stabilizer is open. Equivariant
+additive maps then give morphisms of these modules.
+
+`ContinuousModule.IsFiniteGaloisQuotient` singles out open additive subgroups
+whose quotients are finite and which are preserved by the group action.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

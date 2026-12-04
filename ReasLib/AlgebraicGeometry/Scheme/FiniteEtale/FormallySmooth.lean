@@ -12,6 +12,15 @@ public import ReasLib.RingTheory.Depth
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+/-!
+# Adic formal smoothness and finite étale purity
+
+This module gathers the imports for studying purity of finite étale covers
+along formally smooth local ring maps. It exposes formal smoothness for the
+adic topology on the target, depth in terms of regular sequences, and
+Krull dimension and local ring homomorphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

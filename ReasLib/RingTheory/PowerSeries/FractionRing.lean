@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 
+/-!
+# Extending power series coefficients to the total fraction ring
+
+For a commutative ring `R` with total fraction ring `K`, the canonical map
+`R →+* K` is injective. Applying it coefficientwise therefore reflects equality
+of formal power series over `R`.
+-/
+
 @[expose] public section
 
 universe u v

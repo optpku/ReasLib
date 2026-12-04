@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Blowup.RelativeProj
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Divisor.EffectiveCartier.Pullback
 
+/-!
+# Blowups and Cartier divisor pullbacks on algebraic spaces
+
+This module re-exports the relative Proj description of a blowup via the Rees
+algebra of its center's ideal, together with results on inverse images of
+effective Cartier divisors, including preservation under flat pullback.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

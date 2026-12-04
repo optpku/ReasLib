@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantCertificateEvaluation
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantPowerChecks
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantPowerChecks
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CertifiedDeterminant
+
+/-!
+# Unit-circle evaluation of the determinant certificates
+
+At a unit-norm complex point, evaluating either endpoint's rational certificate
+polynomial at the real coordinate gives the real part of its shifted Laurent
+determinant. The resulting value is the product of the two diagonal quotient real
+parts after subtracting the margin `κ` from each, minus the squared norm of the
+cross quotient.
+-/
 
 @[expose] public section
 

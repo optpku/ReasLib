@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren, Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -6,6 +12,28 @@ public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Order.Monotone
 public import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Infima of extended-real values
+
+For a finite product of independent coordinates, the infimum of the sum is the
+sum of the coordinate infima when each objective avoids negative infinity and
+has a finite value. A two-factor version only requires the left objective to
+avoid negative infinity and each objective to take a value below positive infinity.
+
+Addition by a finite real commutes with indexed infima, and subtraction from a
+finite real exchanges an indexed infimum with a supremum. The coercion from
+`ℝ≥0∞` to `EReal` preserves set infima.
+
+A set with a finite infimum is nonempty. For real thresholds above a finite
+cutoff, a nonnegative linear weight attains its minimum at the cutoff.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 4–6.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
 
 @[expose] public section
 

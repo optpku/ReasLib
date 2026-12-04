@@ -13,6 +13,19 @@ import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+/-!
+# Recession cones of closed convex cones
+
+For a nonempty convex set in a real normed space that is stable under strictly
+positive scaling, the recession cone of its closure is the closure itself.
+The Euclidean specialization applies to sets whose coordinate image is a
+convex cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
+
 public section
 
 open scoped Pointwise

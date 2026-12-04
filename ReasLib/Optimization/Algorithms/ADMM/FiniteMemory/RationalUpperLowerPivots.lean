@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
@@ -12,6 +18,16 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerPivots
 import Mathlib.Data.Fin.Tuple.Reflection
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Lower storage bounds at the upper endpoints
+
+For each of the four upper endpoints, the reconstructed matrix for the
+lower storage bound agrees with a rational candidate. This module
+checks the LDL recurrences for the memory-two and memory-six candidates
+and establishes the pivot bound `1 / 10000000` for all four reconstructed
+matrices.
+-/
 
 public section
 

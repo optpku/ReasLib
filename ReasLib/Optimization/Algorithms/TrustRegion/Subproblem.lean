@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -11,6 +12,22 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Ring
+
+/-!
+# Euclidean trust-region subproblem
+
+A subproblem pairs a quadratic step model with a symmetric Hessian
+approximation and a positive radius. An exact solution minimizes the
+model over the closed Euclidean ball of feasible steps and therefore
+maximizes predicted reduction there. The module relates feasible steps
+to the ball translated to the current iterate and defines the actual
+reduction, predicted reduction, and their ratio.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

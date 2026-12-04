@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
+
+/-!
+# Upper and lower integrals
+
+The upper integral of a real-valued function is the infimum of the integrals of its
+pointwise integrable majorants. The lower integral is the supremum using integrable
+minorants. Both take values in the extended real line.
+
+Negation exchanges the two integrals and reverses their signs. If they agree at a finite
+value, the function is integrable and its integral equals that value. The module also
+proves invariance of the integral under reflection of a measurable Euclidean domain.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 8.3.
+-/
 
 @[expose] public section
 

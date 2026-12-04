@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Analysis.InnerProductSpace.Defs
+
+/-!
+# A linear estimating certificate
+
+On a feasible set, the estimating function sums the affine models of an
+objective at the first iterates, with a common term added to each model.
+The weights in the sum start at index one. The accuracy certificate divides
+the infimum of this function on the feasible set by the sum of those weights.
+-/
 
 @[expose] public section
 

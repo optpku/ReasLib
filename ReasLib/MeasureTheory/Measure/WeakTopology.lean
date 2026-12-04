@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -10,6 +16,26 @@ import ReasLib.Topology.Compactification.OnePoint
 import Mathlib.Topology.Metrizable.Urysohn
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The weak topology on finite and probability measures
+
+Setwise convergence and convergence in total variation each imply weak
+convergence of finite measures. The weak topology on finite measures is
+metrizable over a separable metric Borel space. Over a locally compact
+Polish metric Borel space, both the finite and probability measure spaces
+are Polish in their weak topologies.
+
+For measures of mass at most one on a Polish metric Borel space, Prokhorov's
+criterion identifies tightness with relative weak sequential compactness.
+On a compact metric base the subprobability measures are weakly sequentially
+compact. Tightness also gives a convergence criterion using integrals against
+a separating family of bounded continuous real functions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

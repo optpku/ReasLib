@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Instances.NNReal.Lemmas
@@ -6,6 +11,20 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Kronecker's lemma
+
+Let `b` be a nondecreasing sequence of nonnegative weights tending to
+infinity. If the partial sums of a real sequence `y` converge, then the
+weighted partial sums `∑ i < n, b i * y i` divided by `b n` tend to zero.
+The proof uses summation by parts to express the weighted sum in terms of
+the tails of the convergent series and the successive increments of `b`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

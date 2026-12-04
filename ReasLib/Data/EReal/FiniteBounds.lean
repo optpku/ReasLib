@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Finite bounds for extended-real-valued families
+
+A family has a real upper bound exactly when its pointwise negation has a
+real lower bound. The supremum of its range is `⊤` exactly when there is
+no real upper bound. Dually, its indexed infimum is `⊥` exactly when there
+is no real lower bound.
+-/
 
 public section
 

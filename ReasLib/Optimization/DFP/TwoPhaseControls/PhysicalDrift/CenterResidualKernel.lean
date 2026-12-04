@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -12,6 +13,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterResi
 import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.QuotientBounds
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Continuous kernels for the center-drift residual
+
+A center residual kernel certificate gives a jointly continuous kernel
+on a closed parameter tube and factors the residual by the control scale
+times the radius cubed wherever this weight is nonzero. The vanishing
+identities extend the factorization across zero scale and radius.
+The certificate gives a uniform weighted cubic bound and specifies the
+kernel values that fill in the residual quotient at zero weight.
+-/
 
 public section
 

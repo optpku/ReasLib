@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
@@ -6,6 +12,26 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import ReasLib.Combinatorics.SimpleGraph.Degree
 public import ReasLib.LinearAlgebra.Matrix.Toeplitz
 public import ReasLib.LinearAlgebra.Matrix.Circulant
+
+/-!
+# Discrete Laplacians on rectangular grids
+
+The homogeneous Neumann negative Laplacian is the graph Laplacian of
+the product of two paths. It is positive semidefinite, with kernel exactly
+the constant grid functions when both dimensions are positive. The
+homogeneous Dirichlet negative Laplacian has a five-point stencil with
+diagonal entries equal to four. It adds a diagonal correction of four
+minus the vertex degree to the graph Laplacian and is positive definite
+on nonempty grids.
+
+When both dimensions are positive and one exceeds two, neither matrix
+is block circulant with circulant blocks. Adjacent and wrap-around pairs
+can have the same modular displacement and different stencil entries.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 5.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ActiveGradient
@@ -8,6 +14,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Tangent directions for inequality constraints
+
+At a feasible point of a finite differentiable system `0 ≤ c i x`, linear independence
+of the active gradients implies that every direction with nonnegative active directional
+derivatives belongs to the positive tangent cone. The proof tilts the direction to make
+the active derivatives strictly positive, takes sufficiently short feasible steps,
+and lets the tilt tend to zero.
+
+## References
+
+* Charles R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

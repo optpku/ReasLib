@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 public import ReasLib.Optimization.DFP.Polar.Hermitian
 public import ReasLib.Optimization.DFP.Polar.Normalized.Regularization
+
+/-!
+# Normalized dynamics of the polar DFP recurrence
+
+Congruence by `diag(t², 1)` expresses a symmetric polar matrix in three
+scaled coordinates. For positive scale `t`, the normalized formulas
+transport the displacement, gradient change, secant pairing, and
+rotation from the original matrix recurrence.
+
+The normalized cycle uses a common exponential feedback multiplier
+for its intermediate stage and rescales the state after two steps.
+At zero scale each stage reduces to an explicit map that fixes the
+first coordinate and updates the other two through the slope and
+the limiting angle.
+-/
 
 public section
 

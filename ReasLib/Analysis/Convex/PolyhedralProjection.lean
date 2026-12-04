@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
@@ -8,6 +13,26 @@ import ReasLib.Set.FunctionLaws
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Projection of linear inequality systems
+
+To project a linear inequality system onto its first block of variables,
+take the inequalities induced by generators of the cone of nonnegative
+multipliers that annihilate the eliminated block. Farkas' lemma gives
+the converse, so these inequalities describe the full projection. A finite
+family representing all extreme rays suffices when the multiplier cone
+is pointed. If the cone consists only of zero, the projection is the
+whole space.
+
+An example shows that even with one representative of each extreme ray,
+one of the resulting inequalities can be redundant.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.15 and 3.18.
+-/
 
 public section
 

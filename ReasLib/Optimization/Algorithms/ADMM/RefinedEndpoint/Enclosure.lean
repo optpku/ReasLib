@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.Convergence
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.UpperBound
 import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.LowerConvergence
+
+/-!
+# Strict enclosure of the uniform ADMM convergence endpoint
+
+The lower comparison comes from the unit-circle convergence criterion and a
+coercivity certificate. The upper comparison comes from a period-1024
+counterexample. Together the concrete certificates put the uniform convergence
+endpoint strictly between the two rational test factors, whose difference is
+`2171721 / 12500000000000`.
+-/
 
 public section
 

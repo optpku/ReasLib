@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
@@ -5,6 +11,23 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# FISTA momentum and trajectories
+
+FISTA takes a proximal-gradient step from an extrapolation of the two latest iterates.
+The state stores these iterates and the momentum scalar, which starts at one and evolves
+by the square-root recurrence. Scalar identities give its growth bound and the
+coefficients used in extrapolation and objective-gap estimates.
+
+The module defines trajectories for general positive curvature schedules and a
+fixed-curvature version initialized by a proximal-gradient step. The restarted
+trajectory repeats a fixed number of inner fixed-curvature steps from each outer point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

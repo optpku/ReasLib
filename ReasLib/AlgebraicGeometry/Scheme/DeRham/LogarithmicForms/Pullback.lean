@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.LogarithmicForms.ChernClass
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 
+/-!
+# Imports for pullback of logarithmic Chern classes
+
+This module reexports the logarithmic-forms interface for the first de Rham
+Chern class and the pullback of line bundle classes in Picard groups along
+scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf

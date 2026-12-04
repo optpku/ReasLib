@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+
+/-!
+# Interval integration under uniform convergence
+
+A uniform limit of Lebesgue interval-integrable real functions on a closed
+interval is interval integrable, and its integral is the limit of the integrals.
+In particular, if the ordinary partial sums of a series converge uniformly on
+a nondegenerate closed interval, the series of termwise integrals sums in that
+order to the integral of the limit.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 6.2.
+-/
 
 @[expose] public section
 

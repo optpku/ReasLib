@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+/-!
+# Imports for determinants of naive cotangent complexes
+
+This module brings together determinant lines of perfect complexes of Tor
+amplitude `[-1, 0]` and the naive cotangent complex. It also re-exports
+syntomic and quasi-finite morphisms and the construction of a compatible
+global section from a value on the whole space.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

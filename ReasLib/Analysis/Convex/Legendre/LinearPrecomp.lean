@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.LinearPrecomp
 public import ReasLib.Analysis.Convex.Legendre.Subdifferential
 import ReasLib.Analysis.Convex.ProperFunctionOn.LinearPrecomp
+
+/-!
+# Essential strict convexity under pullback by an adjoint
+
+The Fenchel conjugate of a lower semicontinuous proper essentially smooth convex
+function is strictly convex on convex sets where its subdifferential is nonempty.
+Pulling this conjugate back by the coordinate adjoint of a surjective linear map
+preserves essential strict convexity when the adjoint range meets the relative
+interior of the conjugate's effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 26.
+-/
 
 public section
 

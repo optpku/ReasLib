@@ -11,6 +11,17 @@ public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Topology.Algebra.Order.Floor
 
+/-!
+# Large primes with a factorial bound
+
+Given real constants `A` and `B`, a natural threshold and a finite set of
+nonzero integers, there is a prime `p` above the threshold such that
+`A * B ^ p / (p - 1)!` is less than one and `p` divides none of the integers.
+
+The factorial quotient tends to zero. Choosing a prime above the resulting
+threshold and the absolute values of all the integers meets both requirements.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

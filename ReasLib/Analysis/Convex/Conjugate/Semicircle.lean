@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 import ReasLib.Analysis.Real.Sqrt
+
+/-!
+# Fenchel conjugate of the negative semicircle
+
+The function `x ↦ -√(a² - x²)` on `[-a, a]`, extended by positive infinity elsewhere,
+has Fenchel conjugate `s ↦ a * √(1 + s²)` for `a ≥ 0`. The proof evaluates the
+supremum of the pairing difference by bounding it on the interval and producing
+a point of equality.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 12.
+-/
 
 public section
 

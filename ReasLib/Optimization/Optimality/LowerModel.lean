@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.AffineMap
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Objective bounds from affine lower models
+
+The minimum of an affine lower model on a feasible set is a lower
+bound on the infimum of the objective. An objective value within a
+given additive error of that model minimum satisfies the same bound
+relative to the objective infimum, or to the objective minimum when
+it is attained. A convex combination of affine minorants supplies
+another lower model to which these bounds apply.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*
+  (2018), Chapter 3.
+-/
 
 public section
 

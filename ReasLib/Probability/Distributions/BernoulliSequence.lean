@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Bernoulli
@@ -8,6 +14,21 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import ReasLib.Probability.MonteCarlo
 import Mathlib.Analysis.PSeries
 import Mathlib.Probability.BorelCantelli
+
+/-!
+# Limit behavior of Bernoulli sequences
+
+Independent Bernoulli variables with success probabilities `1 / (n + 1)`
+converge in probability to zero, while successes occur infinitely often
+almost surely. For an infinite product law with a fixed Bernoulli
+parameter, the empirical mean converges to that parameter almost surely.
+The sets of sequences with the respective limits show that product laws
+with distinct parameters are mutually singular.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 6 and 7.
+-/
 
 public section
 

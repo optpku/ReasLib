@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.GiryMonad
@@ -5,6 +11,25 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import ReasLib.MeasureTheory.Measure.BoundedlyFinite
+
+/-!
+# Random measures and finiteness
+
+A random measure is a measurable map into the space of measures whose values
+are locally finite almost surely. This module also defines count-valued
+evaluations, absence of double points, and bounded finiteness, which asks for
+almost-sure finite mass on each bounded measurable set. On a proper Borel space,
+bounded finiteness implies almost-sure local finiteness.
+
+Countable sums with nonnegative weights are measurable when the summands are
+measurable. The mass of a measurable set under such a sum is the corresponding
+weighted sum of the masses. A boundedly finite intensity gives almost-sure
+finite mass on every bounded measurable set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

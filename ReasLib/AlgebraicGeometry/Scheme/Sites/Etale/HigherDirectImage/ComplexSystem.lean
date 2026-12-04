@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.HigherDirectImage.Complex
 public import ReasLib.CategoryTheory.Category.PreorderWithAdjoinedIdentities
 
+/-!
+# Higher direct images of étale complexes over inverse systems
+
+The setup uses two inverse systems of schemes over a directed preorder, both
+with affine transition maps, and compatible quasi-compact and quasi-separated
+morphisms between their stages. A morphism between the vertices of chosen cones
+commutes with the maps to the stages. The sheaf and derived-functor assumptions
+allow higher direct images of complexes to be formed at each stage and at the
+cone vertices.
+-/
+
 @[expose] public section
 
 open CategoryTheory

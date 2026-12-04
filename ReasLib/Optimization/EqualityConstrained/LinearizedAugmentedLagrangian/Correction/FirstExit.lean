@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedAttempt
 public import Mathlib.Data.Nat.Find
+
+/-!
+# First exit of a stopped corrected attempt
+
+The first exit endpoint is the least positive index through the horizon
+`K` whose point lies outside the localization set. The value `K + 1`
+represents survival through the horizon. Activity is exactly the strict
+prefix below that endpoint, so the transition that produces the first
+exit is still executed.
+
+The executed indices form an initial range whose length is the minimum
+of the first exit endpoint and `K`.
+-/
 
 public section
 

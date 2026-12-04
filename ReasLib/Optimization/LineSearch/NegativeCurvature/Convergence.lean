@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.NegativeCurvature
@@ -21,6 +27,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of negative-curvature backtracking
+
+For a twice continuously differentiable objective with compact restricted
+initial sublevel, a quadratic backtracking run with bounded descent pairs
+has vanishing gradient pairings and Hessian quadratic values. The proof
+uses the decrease at accepted trials and a Taylor remainder bound at
+rejected trials. Uniform bounds that control the squared direction norms
+by these vanishing quantities also give convergence of the directions to zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

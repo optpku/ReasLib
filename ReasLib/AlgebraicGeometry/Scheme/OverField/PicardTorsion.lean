@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.GeometricGenus
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Multicross
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.FieldRamification
 
+/-!
+# Picard torsion for curves over a field
+
+This module collects Picard groups and torsion together with the geometry of
+proper curves, including genus, geometric genus, and multicross singularities.
+It also re-exports ramification material for field extensions of discrete
+valuation rings. In the Picard group, torsion corresponds to line bundles
+with a trivial positive tensor power.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

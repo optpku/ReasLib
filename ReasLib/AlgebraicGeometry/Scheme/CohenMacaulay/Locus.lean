@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
 public import ReasLib.RingTheory.CohenMacaulay.Module
 
+/-!
+# The Cohen–Macaulay locus
+
+For a locally Noetherian scheme `X`, `Scheme.cohenMacaulayLocus` is the set
+of points where the stalk of the structure sheaf is Cohen–Macaulay as a module
+over itself.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -11,6 +11,16 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# Calculus of Fréchet subgradients
+
+For real-valued functions on real normed spaces, Fréchet subgradients add
+under addition of functions and scale by nonnegative constants.
+A local minimum admits the zero subgradient. Precomposing a function
+with a continuous linear map pulls back its subgradients by composition
+with that map.
+-/
+
 @[expose] public section
 
 open Set Filter Topology

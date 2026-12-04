@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -12,6 +13,25 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Cauchy points for weighted trust regions
+
+On the ellipsoid `‖D s‖ ≤ Δ`, minimizing the linear model gives a boundary
+step along the negative weighted gradient `-(Dᵀ D)⁻¹ g` when `g ≠ 0`.
+The change of variables `y = D s` sends the ellipsoid to a Euclidean ball
+and the gradient to `D⁻ᵀ g`.
+
+The generalized Cauchy point minimizes the quadratic model along this
+feasible ray. Nonpositive curvature gives the full boundary step, while
+positive curvature gives the stationary scale clipped at one. For a zero
+gradient the ray collapses to the zero step.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

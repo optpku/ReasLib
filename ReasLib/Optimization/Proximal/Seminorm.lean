@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
@@ -7,6 +13,21 @@ public import ReasLib.Analysis.Convex.Sublinear
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Proximal mapping of a seminorm
+
+In a finite-dimensional real inner product space, a seminorm `α` is the
+support function of its dual unit ball under the Riesz identification. This
+ball is nonempty, closed, and convex and consists of the vectors whose inner
+products with every `z` are bounded above by `α z`. For `λ > 0`, the
+proximal mapping of `λ α` sends the projection set at `x / λ` onto this
+ball through the affine map `u ↦ x - λ • u`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

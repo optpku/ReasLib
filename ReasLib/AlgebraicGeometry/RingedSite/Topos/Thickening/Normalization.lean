@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.RelativeDiag
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.ModuleObstruction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.RelativeDiagram
 
+/-!
+# Relative diagrams of first-order thickenings
+
+This module brings together the relative-diagram and module-obstruction imports for
+first-order thickenings of ringed topoi. Its exports include exactness and comparison
+for thickenings, maps on their square-zero kernel ideals, and naturality of the
+obstruction to extending a sheaf of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

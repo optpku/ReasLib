@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointPolarFrameAngle
@@ -16,6 +21,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Compatibility of endpoint polar and frame angle lifts
+
+Along an invariant slow curve with sufficiently small initial scale, consecutive
+polar angles about the limiting center have a unique real increment in
+`(-π / 2, π / 2)`. These increments agree with those of the real endpoint lift.
+At each even endpoint, subtracting the lifted frame angle gives the principal
+oriented angle from the frame's low vector to the displacement from the
+limiting center.
+-/
 
 public section
 

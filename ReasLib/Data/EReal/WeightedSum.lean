@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.EReal.Operations
+
+/-!
+# Bounds for weighted sums of extended real numbers
+
+A weighted sum with nonnegative real coefficients stays strictly above
+`⊥` when both summands are strictly above `⊥`. It stays strictly below
+`⊤` when both summands are strictly below `⊤`. The coefficients may be zero.
+-/
 
 public section
 

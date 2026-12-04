@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
+/-!
+# The pushout comparison for a type-valued presheaf
+
+A commutative square gives a canonical map from sections over its common target
+to the pullback of the two restriction maps to its common source. It sends a
+section to its two restrictions, whose agreement follows from commutativity of
+the square. The construction applies to any commutative square, in particular
+to a pushout square.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits Opposite

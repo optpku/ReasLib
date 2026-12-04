@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.WolfeCounterexample
+
+/-!
+# Global convergence claims for inverse DFP under weak Wolfe conditions
+
+The fixed-coefficient claim asks whether the gradient norms of every
+admissible inverse DFP trajectory tend to zero. Admissibility includes
+positive step lengths, uniform positive lower and upper Hessian bounds,
+and the weak Wolfe conditions at each step. A certified trajectory
+whose gradient norms tend to a positive limit refutes the claim at its
+own coefficients and, for admissible coefficients, the universal claim.
+-/
 
 public section
 

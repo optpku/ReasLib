@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.SupportedCycle
@@ -11,6 +16,20 @@ import ReasLib.Analysis.Convex.SupportingNormal
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Smooth strongly convex realizations of ADMM cycles
+
+Strict supporting planes with orthogonal phase symmetry can be interpolated
+by a strongly convex C¹ function with Lipschitz derivative. The interpolant
+has minimum zero at the origin and assigns the same positive value to each
+phase. Applying this to both blocks gives unique ADMM updates and a periodic
+orbit with constant positive objective value.
+
+A further realization theorem for strict cycles with nonzero residual gives
+globally unique block minimizers, the zero KKT triple as the unique KKT triple,
+and a least positive post-update period dividing the number of phases.
+-/
 
 @[expose] public section
 

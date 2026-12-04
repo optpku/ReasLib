@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
 public import ReasLib.Order.Minimizer
 import Mathlib.Analysis.Convex.Extrema
+
+/-!
+# Minima of functions with values in `WithTop ℝ`
+
+The infimum is taken in the extended reals so that unboundedness below can
+be expressed. A global minimizer attains this infimum, and the union of the
+real sublevels is the effective domain. A nonzero recession direction is
+one along which forward steps never increase the objective from any point
+of the effective domain.
+
+Epigraph convexity gives convex sublevels and a convex set of minimizers,
+and lower semicontinuity gives a closed minimizer set. A finite local
+minimum of an epigraph-convex function is global. The zero-slope support
+inequality also characterizes global minima.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 27.
+-/
 
 @[expose] public section
 

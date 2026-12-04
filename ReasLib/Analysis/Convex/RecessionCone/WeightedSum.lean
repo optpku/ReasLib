@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+
+/-!
+# Weighted sums with recession cones at zero weights
+
+A recession-weighted Minkowski sum uses a scaled set at each nonzero weight
+and its recession cone at each zero weight. For nonempty sets with a common
+recession cone and nonnegative weights summing to one, a positive-weight
+summand absorbs the contributions at zero weights. Linear equivalences
+preserve the construction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
 
 public section
 

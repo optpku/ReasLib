@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Dynamics.BirkhoffSum.Integrable
@@ -5,6 +11,19 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
+
+/-!
+# The finite maximal ergodic inequality
+
+`maxBirkhoffSum` is the running maximum of the orbit sums of a real observable,
+including the empty sum. For an integrable observable under a measure-preserving
+map, this maximum is integrable at each finite time. The integral of the
+observable over the event where the maximum is strictly positive is nonnegative.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

@@ -9,6 +9,19 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 
+/-!
+# Homology of shifted single objects
+
+In the derived category of an abelian category, the degree-`b` homology of the shift by
+`-b` of an object `F` placed in degree zero is canonically isomorphic to `F`. The
+isomorphism combines the compatibility of homology with shifts and the degree-zero
+homology isomorphism for a single object.
+
+A morphism from this shifted object to `K` therefore induces a morphism from `F` to
+the degree-`b` homology of `K`, by composing the inverse of the canonical isomorphism
+with the image of the morphism under the homology functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory

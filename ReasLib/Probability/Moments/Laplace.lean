@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Moments.MGFAnalytic
@@ -9,6 +15,21 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+
+/-!
+# Laplace transforms of nonnegative random variables
+
+The Laplace transform of an almost everywhere nonnegative random variable
+is smooth for positive parameters. Its signed derivatives are expectations
+of powers with exponential damping. As the parameter decreases to zero,
+the signed derivative converges in the extended nonnegative reals to the
+corresponding moment. An analytic extension at zero gives finite moments
+and identifies them with its signed derivatives there.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 6.
+-/
 
 public section
 

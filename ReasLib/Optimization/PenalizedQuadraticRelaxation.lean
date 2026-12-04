@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.ZeroOneLinearProgram
+
+/-!
+# Penalized quadratic relaxation of binary linear programs
+
+The relaxation keeps the linear inequalities and replaces the binary
+constraints with the box `0 ≤ x ≤ 1`. Its objective subtracts
+`M * ∑ j, x j * (1 - x j)` from the linear objective. On binary points
+the penalty vanishes, so the relaxed and binary objectives agree.
+
+The box-constrained feasible set is the LP relaxation of the canonical
+mixed-integer encoding. The attainable penalized objective values
+are the image of this feasible set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 open scoped Matrix MixedIntegerNotation
 

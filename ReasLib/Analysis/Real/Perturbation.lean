@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai, Chenyi Li
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Real affine perturbation bounds
+
+A single positive step size can preserve the positivity of finitely many affine
+expressions whose values at zero are positive. For a scalar expression
+`P + D * δ` with nonzero `P` and `D`, solving for a small nonzero target
+gives a perturbation whose magnitude lies between one half and three halves of
+`|P / D|`. A sufficiently small nonzero perturbation with `|D * δ| ≤ |P| / 2`
+keeps the perturbed magnitude between one half and three halves of `|P|`.
+-/
 
 public section
 

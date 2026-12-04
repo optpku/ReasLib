@@ -16,6 +16,14 @@ public import Mathlib.Algebra.Regular.Defs
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.Order.WithBotTop
 
+/-!
+# Serre conditions and Picard groups of punctured spectra
+
+This module re-exports punctured spectra and pullback on Picard groups, together with
+Serre's conditions on regularity and depth at prime localizations. Its other algebraic
+imports include dualizing complexes, local cohomology, adic completion, and minimal primes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory CategoryTheory.Limits

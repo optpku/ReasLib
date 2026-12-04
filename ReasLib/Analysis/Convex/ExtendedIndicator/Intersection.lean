@@ -8,6 +8,19 @@ module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 
+/-!
+# Indicators of intersections
+
+For a nonempty family of sets, the extended-real indicator of the
+intersection is the pointwise supremum of the individual indicators.
+The supremum is zero at a point belonging to every set and is
+`⊤` as soon as the point is excluded by one member of the family.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
+
 public section
 
 /-- Pointwise supremum of indicator functions is the indicator of the intersection. -/

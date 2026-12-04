@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,21 @@ module
 
 public import ReasLib.Analysis.Convex.Farkas.MixedNormals
 public import ReasLib.Optimization.LineSearch.DescentDirection
+
+/-!
+# A multiplier alternative for constrained descent
+
+Consider directions orthogonal to the equality constraint gradients and
+having nonnegative pairing with each inequality constraint gradient.
+There is no strict descent direction among them exactly when the objective
+gradient is a linear combination of the constraint gradients with
+nonnegative coefficients on the inequality side.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 8.
+-/
 
 @[expose] public section
 

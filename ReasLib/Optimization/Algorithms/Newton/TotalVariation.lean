@@ -5,9 +5,28 @@ public import ReasLib.Optimization.Algorithms.LaggedDiffusivity
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
+-/
+
+/-!
+# Newton iteration for discrete total variation
+
+A Newton run for total-variation regularization combines the least-squares
+residual gradient with the discrete penalty gradient. The full Hessian
+adds the scaled penalty Hessian to the forward operator's Gram matrix.
+The difference from the lagged-diffusivity Hessian is the scaled
+derivative correction for the diffusion matrix.
+
+The run conditions record the inverse-Hessian action on the negative
+gradient, exact line-search comparisons over positive trial steps, and
+the resulting iterate update.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
 -/
 
 public section

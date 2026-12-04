@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -7,6 +13,20 @@ public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Finset.Union
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Piecewise affine functions on real intervals
+
+`PiecewiseLinearOnInterval` records a finite closed-interval cover and a slope and
+intercept for each piece. Its breakpoints are the piece endpoints within the ambient
+interval. The module also packages continuity on `[0, 1]` together with a piecewise
+affine description using at most two slopes.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 2.14 and 6.3.1.
+-/
 
 @[expose] public section
 

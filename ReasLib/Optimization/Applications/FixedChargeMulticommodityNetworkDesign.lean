@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
+
+/-!
+# Fixed-charge multicommodity network design
+
+Binary arc-opening decisions determine the capacities available to a
+collection of nonnegative commodity flows. Feasibility requires flow
+balance at each node for each commodity and bounds the total flow on
+each arc by its capacity times its opening variable. The objective sums
+the opening costs, and its image on the feasible set gives the attainable
+costs.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -16,6 +17,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Uniform output residuals on stopped correction runs
+
+The squared KKT residual of a uniformly sampled corrected iterate is integrated
+over paths that survive localization through the horizon. Summing the fixed-index
+comparisons against the neighboring step and estimator-error energies gives an
+inverse-iteration bound for this restricted integral.
+
+When stopped success coincides with terminal survival and the primal and multiplier
+paths agree there, the stopped attempt's success-restricted residual numerator equals
+the scheduled run's restricted uniform-output integral.
+-/
 
 public section
 

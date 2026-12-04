@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Topology.Maps.Basic
 public import Mathlib.Topology.Order.DenselyOrdered
+
+/-!
+# The upper half-space and its frontier
+
+The open upper half-space in `ℝ^(n+1)` consists of points with positive last
+coordinate. Its frontier consists of points with last coordinate zero.
+Forgetting that coordinate identifies the frontier with `ℝ^n`, and appending
+a zero coordinate gives the inverse.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

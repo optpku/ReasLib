@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Shifting an objective by a constant
+
+`Optimization.shiftedObjective` subtracts the objective value at a base
+point and adds `2 * L * R`. The resulting function takes that value at
+the base point, and the same evaluation formulas apply after restriction
+to a feasible set.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*
+  (2018), Chapter 7.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
@@ -7,6 +12,16 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Dual geometry of a capped-simplex row
+
+The dual polyhedron consists of a scalar `u` and nonnegative coordinates `w_j`
+satisfying `u - w_j ≤ c_j`. Its vertices occur at the cost breakpoints
+`u = c_k` with `w_j = max (c_k - c_j) 0`. The extreme rays of the
+recession cone are represented by the all-ones direction, the negative
+`u)-axis direction, and the positive coordinate directions in `w`.
+-/
 
 public section
 

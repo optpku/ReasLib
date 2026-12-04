@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -12,6 +13,16 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+/-!
+# Counterexamples to large disjoint selections
+
+A family of sheared strips in the plane has finite union area while every finite
+pairwise disjoint subfamily contains at most one strip. Two of the strips fail to be
+positive homothetic copies. A second construction uses translates of one asymmetric
+open simplex in dimension five. In both constructions an explicit lower bound on the
+union volume shows that the large-measure selection bound fails.
+-/
 
 public section
 

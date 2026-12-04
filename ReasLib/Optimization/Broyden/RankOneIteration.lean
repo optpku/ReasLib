@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.RankOne
 public import ReasLib.Optimization.QuasiNewton.Iteration
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+
+/-!
+# Rank-one Broyden iteration for nonlinear equations
+
+The point step applies the inverse approximate Jacobian to the current
+residual. The matrix step uses the displacement and the change in the
+residual in Broyden's rank-one update. The well-definedness predicate
+requires every iterate to stay in the prescribed domain and every
+approximate Jacobian to be invertible. The matrix recurrence agrees
+with the Jacobian-side quasi-Newton iteration for the singleton update
+rule and allows stationary steps.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

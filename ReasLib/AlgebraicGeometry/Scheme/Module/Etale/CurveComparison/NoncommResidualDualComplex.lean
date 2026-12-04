@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommDerivedTensor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CurveHomSign
 
+/-!
+# Imports for residual dual complexes
+
+This module gathers residual invariants for discrete representations and the
+derived compact coinvariant interfaces. It also re-exports the sign correction
+for comparison with Hom into a complex concentrated in degree two, where the
+differential in degree `i` has sign `(-1)^(i+1)`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

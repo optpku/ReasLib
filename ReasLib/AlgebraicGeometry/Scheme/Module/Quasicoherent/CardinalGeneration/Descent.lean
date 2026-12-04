@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CardinalGeneration
 
+/-!
+# Cardinal-bounded local generation and fpqc descent
+
+This module re-exports fpqc covering families and quasi-coherence as an object
+property in the descent pseudofunctor for scheme modules. It also re-exports
+`SheafOfModules.IsKappaGenerated`, which requires local generating families
+whose cardinalities are bounded by a fixed cardinal on every chart.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

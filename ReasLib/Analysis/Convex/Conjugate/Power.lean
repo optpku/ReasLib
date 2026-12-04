@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -5,6 +11,18 @@ public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Data.Real.Sign
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel conjugates of absolute powers
+
+For Hölder-conjugate exponents `p` and `q`, the scalar Fenchel conjugate of
+`x ↦ |x| ^ p / p` is `y ↦ |y| ^ q / q`. Young's inequality gives the upper
+bound, and `sign y * |y| ^ (q - 1)` attains it.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/BFGSMinimumQOrder_Liu_2026/README.md (formalization contributor).
@@ -16,6 +17,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Q-order and successive error ratios
+
+For a convergent sequence, a lower Q-order bound compares the next norm error
+to a power of the current error on a tail where the current error is positive.
+The module characterizes this bound using a finite limsup of error ratios
+and defines Q-order as the extended supremum of admissible exponents. These
+bounds are invariant under nonzero real scaling and linear isometries.
+
+The module also studies limits of successive error ratios, including
+Q-linear, Q-superlinear, and Q-quadratic convergence. Positive ratio limits
+give eventual nonvanishing of the current error and eventual power bounds.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Concave.Biconjugate
@@ -6,6 +11,20 @@ public import ReasLib.Data.EReal.Operations
 import ReasLib.Analysis.Convex.Conjugate.AdjointImage
 import ReasLib.Data.EReal.Supremum
 import ReasLib.Order.CompleteLattice.Neg
+
+/-!
+# Supremum convolution and concave conjugacy
+
+`ERealConvex.supConvolution` takes the supremum over all decompositions of
+a vector into two summands, using extended-real addition in which positive
+infinity is absorbing.
+
+`ERealConvex.concaveConjugate_add_eq_supConvolution` identifies the concave
+conjugate of a pointwise sum with the supremum convolution of the two concave
+conjugates. The identity applies when the negatives are proper convex functions
+and their effective domains have intersecting relative interiors. The module
+also relates infinite values of a function to bounds on its concave conjugate.
+-/
 
 @[expose] public section
 

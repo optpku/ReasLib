@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Dirichlet
@@ -10,6 +16,21 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
+
+/-!
+# Finite Dirichlet stick-breaking
+
+For a positive shape vector, each independent beta break has first shape
+equal to the current coordinate and second shape equal to the sum of the
+remaining coordinates. Each break takes a fraction of the remaining stick,
+and a terminal break of one assigns the entire remainder to the final
+coordinate. The vector of resulting weights has the Dirichlet law with
+the given shape vector.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 24.
+-/
 
 public section
 

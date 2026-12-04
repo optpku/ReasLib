@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Fundamental
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Canonical
 public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
 
+/-!
+# Imports for Gysin maps and Chern classes
+
+This module re-exports the Gysin modules for codimension grading, commutation, and
+fundamental classes. It also brings together Chow cap product and Chern character
+modules with the canonical operational Chern-class theory, where classes of a
+finite locally free module are assembled on its clopen rank loci.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

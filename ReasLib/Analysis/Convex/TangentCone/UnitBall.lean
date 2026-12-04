@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -7,6 +12,21 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.Topology
+
+/-!
+# Tangent cones of the closed unit ball
+
+In a real inner product space, the tangent cone of the closed unit ball is the
+whole space at a point of norm less than one. At a point of norm one it is the
+closed halfspace of directions whose inner product with that point is
+nonpositive. Strictly inward directions admit a positive step into the ball,
+and taking the closure adds the directions orthogonal to the radius.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 open scoped InnerProductSpace Pointwise
 

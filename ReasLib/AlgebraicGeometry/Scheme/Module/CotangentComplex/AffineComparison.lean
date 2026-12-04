@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.ChangeOfRings.Pullba
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import Mathlib.Algebra.Homology.Additive
 
+/-!
+# Section rings for affine comparison of cotangent complexes
+
+For a scheme morphism `f : X ⟶ Y` and opens `U ⊆ f⁻¹(V)`, this file constructs
+the ring map from `Γ(Y, V)` to the sections of the inverse image of the structure
+sheaf of `Y` on `U`. The map is obtained by applying the unit of the
+inverse-image–direct-image adjunction and then restricting to `U`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape

@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.Sheafification
 
+/-!
+# Site imports for the crystalline structure morphism
+
+This module collects the crystalline and big Zariski site imports with the
+functoriality of crystalline objects under compatible maps of divided-power
+bases. It also exports the sheaf functors induced by cocontinuous functors
+of sites and the comparison of cocontinuous pullback with sheafification.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

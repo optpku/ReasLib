@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.PointwiseGrowth
@@ -5,6 +10,22 @@ public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Subgradient localization in inner-product spaces
+
+The localization measure is the signed projection of the displacement from a reference
+point onto the normalized subgradient direction. It is zero when the chosen direction
+vanishes. The supporting inequality bounds the objective gap by the pointwise growth
+on the ball about the reference point with this radius. For a function Lipschitz on a
+ball about the reference point, the module also bounds the gap by the Lipschitz
+constant times the nonnegative part of the measure when that radius fits in the ball.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 @[expose] public section
 

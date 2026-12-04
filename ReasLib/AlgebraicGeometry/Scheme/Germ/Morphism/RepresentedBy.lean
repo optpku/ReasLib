@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.EtaleLocal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SourceLocus.Etale
 
+/-!
+# Étale-local imports for representatives of scheme germ morphisms
+
+This module collects tools for working with representatives of morphisms of scheme
+germs. It re-exports the germ-side imports for étale morphisms together with
+the theory of source loci and étale-local properties of scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

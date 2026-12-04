@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Fiberwise addition of convex sets
+
+Given two convex subsets of a product of real vector spaces, the set obtained
+by taking the Minkowski sum of their fibers over each first coordinate is
+convex. The same holds for the fiberwise sum over the second coordinate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 3.
+-/
 
 public section
 

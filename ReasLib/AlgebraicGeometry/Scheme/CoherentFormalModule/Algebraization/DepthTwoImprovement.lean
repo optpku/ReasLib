@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Cohomolog
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Algebraization.DepthOneImprovement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Depth.ImprovementAlong
 
+/-!
+# Depth-two tools for formal algebraization
+
+This module collects imports for improving the depth of coherent modules along a
+locus. It brings together the depth-one tools for coherent formal modules and the
+cohomological dimension of local cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

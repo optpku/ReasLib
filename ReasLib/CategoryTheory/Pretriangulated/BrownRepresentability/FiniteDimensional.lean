@@ -14,6 +14,15 @@ public import Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
+/-!
+# Imports for finite-dimensional Brown representability
+
+This module re-exports compact generation and closure properties of compact objects in
+pretriangulated categories. It also brings together the linear Yoneda embedding, linear and
+pretriangulated structures on opposite categories, the abelian category of modules, and the
+finite-dimensionality predicate for vector spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

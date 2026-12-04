@@ -12,6 +12,14 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# Foundations for zero-dimensional étale cohomology
+
+This module re-exports affine schemes, residue fields of scheme points, and
+separably closed fields. It also exposes the small étale site and the Ext-based
+cohomology of abelian sheaves for use with these ingredients.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

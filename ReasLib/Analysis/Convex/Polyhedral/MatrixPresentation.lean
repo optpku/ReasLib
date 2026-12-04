@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.CoordinateHalfspaces
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
+
+/-!
+# Matrix presentations of coordinate polyhedra
+
+The finite halfspace definition of a polyhedron in real coordinate space
+is equivalent to being the feasible region of a matrix system `Ax ≤ b`.
+Each row of the matrix is the normal of one of the defining halfspaces.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 20.
+-/
 
 public section
 

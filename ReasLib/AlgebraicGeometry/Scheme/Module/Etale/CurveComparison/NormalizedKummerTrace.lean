@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Map
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+/-!
+# Étale cohomology imports for the normalized Kummer trace
+
+This module brings together étale cohomology on curves, extension by zero on the
+small étale site, maps on sheaves of units, and preservation of kernels. These
+imports provide the setting for studying the kernel of the Kummer power map
+and extension by zero along an open immersion.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Scheme.AssociatedModule

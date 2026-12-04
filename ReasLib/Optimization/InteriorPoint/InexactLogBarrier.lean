@@ -1,8 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Newton.MatrixStep
 public import ReasLib.Optimization.Constraints.InteriorPoint
 public import ReasLib.Optimization.Constraints.InteriorPoint.LogBarrier
+
+/-!
+# An inexact logarithmic barrier method
+
+A stage records a strictly feasible iterate, a positive penalty parameter,
+and a Newton direction for the logarithmic barrier objective. A moving step
+takes the full direction if all updated slacks are positive. Otherwise the
+step length is nine tenths of the greatest weakly feasible trial length on
+the unit interval, where a slack vanishes.
+
+A stationary stage tests the objective gradient norm. A moving stage tests
+the scaled barrier sum at the updated iterate. A continuation multiplies
+the penalty parameter by ten and requires a valid next state.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.3.
+-/
 
 public section
 

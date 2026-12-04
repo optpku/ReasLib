@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure
+
+/-!
+# Convex closure and lower semicontinuous closure
+
+On a finite-dimensional real coordinate space, the convex-function closure
+and the extended-real lower semicontinuous closure coincide for every
+extended-real-valued function. Both give the lower semicontinuous hull when
+the function never takes the value `⊥`. If it takes `⊥` anywhere, both give
+the constant `⊥` function.
+-/
 
 @[expose] public section
 

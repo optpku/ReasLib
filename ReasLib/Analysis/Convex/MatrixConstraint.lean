@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.ConstraintSet
 public import ReasLib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.Convex.SupportFunction.LinearFiber
 import Mathlib.LinearAlgebra.Dual.Lemmas
+
+/-!
+# Support functions of affine matrix constraints
+
+A particular solution `x₀` of `B x = b` translates the kernel of
+`B` onto the solution set, adding evaluation at `x₀` to the kernel's
+support function. For a finite real matrix, the kernel's polar cone is
+the range of the transpose viewed in the dual space. Thus the support
+function of the affine fiber is evaluation at `x₀` plus the extended
+indicator of that range.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 2.
+-/
 
 public section
 

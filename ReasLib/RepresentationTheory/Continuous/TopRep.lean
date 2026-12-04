@@ -10,6 +10,18 @@ public import Mathlib.RepresentationTheory.Homological.ContCohomology.Basic
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Topological representations on profinite and adic modules
+
+A continuous group action by additive automorphisms on a compact Hausdorff
+totally disconnected module defines a topological representation over the integers.
+For an adically complete module with a continuous group action, the same
+construction uses the topology defined by the powers of the given ideal.
+
+When the coefficient-ring scalar action commutes with the group action,
+multiplication by a scalar is a continuous endomorphism of the adic representation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

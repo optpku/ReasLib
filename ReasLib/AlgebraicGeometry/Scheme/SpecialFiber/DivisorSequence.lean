@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.PrimitiveDivisor
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Effective Cartier divisors and curves over fields
+
+This module re-exports sums of effective Cartier divisors, whose ideal sheaves
+are products, together with the global functions algebra induced by a morphism
+to an affine scheme and the theory of curves over a field. Its imports also
+provide tools for studying special fibres, including finite dimensionality
+and the properness and smoothness of morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Etale.FiniteGaloisFiber
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.GaloisComparison
 public import ReasLib.CategoryTheory.Action.Finite.Discrete
 
+/-!
+# Embedding a separable closure in an algebraic closure
+
+For a field `K` and a chosen separable closure `Ksep`, `finiteGaloisClosureEmbedding`
+chooses a `K`-algebra embedding from `Ksep` into `AlgebraicClosure K`. This lets
+constructions for finite étale schemes use the chosen separable closure inside the
+canonical algebraic closure.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

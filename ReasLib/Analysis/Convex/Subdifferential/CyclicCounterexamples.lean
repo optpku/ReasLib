@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.CyclicMonotonicity
@@ -5,6 +10,18 @@ public import ReasLib.Geometry.Euclidean.Plane.Rotation
 import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduct
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+
+/-!
+# Counterexamples to cyclic monotonicity
+
+The singleton-valued mapping induced by a planar quarter-turn is monotone because each
+increment is orthogonal to its image. The cycle through `(1, 0)`, `(0, 1)`, and
+`(0, 0)` has cyclic sum `1`, which violates the required nonpositivity.
+
+Applying the quarter-turn to the first two coordinates and sending the remaining
+coordinates to zero gives a linear counterexample in every dimension at least two.
+Every vector is still orthogonal to its image.
+-/
 
 public section
 

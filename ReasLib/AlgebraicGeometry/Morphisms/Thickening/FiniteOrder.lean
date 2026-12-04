@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Differentials
 
+/-!
+# Local quasi-finiteness across finite-order thickenings
+
+In a cartesian morphism to a finite-order thickening, the map on the closed
+subschemes is locally quasi-finite if and only if the ambient map is. The closed
+immersion of the target induces isomorphisms on residue fields, so the fibers
+over corresponding points agree. Surjectivity of the immersion lets these fibers
+test local quasi-finiteness over the entire ambient target.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

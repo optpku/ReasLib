@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
+
+/-!
+# Dikin ellipsoids
+
+The open and closed Dikin ellipsoids centered at a point bound the
+displacement from that point in the Hessian local norm. Membership compares
+the square root of the Hessian quadratic form with the radius. For a
+nonnegative radius the closed condition can be written as a quadratic
+bound by the squared radius. The strict quadratic criterion is given
+when the quadratic form of the displacement is also nonnegative.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

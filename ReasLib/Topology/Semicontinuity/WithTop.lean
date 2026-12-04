@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.List.TFAE
@@ -7,6 +12,26 @@ import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Tactic.Linarith
 public import ReasLib.Set.Indicator
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Lower semicontinuity with an adjoined top element
+
+A function into `WithTop β` is lower semicontinuous exactly when its
+sublevel sets at thresholds in `β` are closed. When `β` has its order
+topology, these conditions are also equivalent to closedness of the epigraph
+formed using heights in `β`.
+
+For `WithTop ℝ`-valued functions, lower semicontinuity is preserved by
+pointwise addition, including addition of a continuous real-valued
+perturbation. The extended-real indicator of a closed set is lower
+semicontinuous, and the inclusion of `WithTop ℝ` into `EReal` preserves and
+reflects lower semicontinuity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2, for the
+  real-height characterizations and the closed-set indicator.
+-/
 
 open Set
 

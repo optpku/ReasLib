@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Data.NNReal.Bounds
@@ -11,6 +16,19 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import ReasLib.Analysis.Series.SummationByParts
 import ReasLib.Optimization.Algorithms.ProximalGradient.WithTopDescent
 import ReasLib.Optimization.Proximal.WithTop.Regularity
+
+/-!
+# Objective descent for PALM
+
+Each proximal linearized block update decreases the objective by a term
+proportional to the squared block displacement. The second update uses
+the slice Lipschitz modulus at the newly updated first block. Proper block
+costs make the objective finite from the first completed sweep onward.
+
+Positive lower bounds on the moduli and multipliers greater than one give
+uniform sufficient decrease. If the objective is bounded below, the squared
+step norms are summable and the step norms tend to zero.
+-/
 
 public section
 

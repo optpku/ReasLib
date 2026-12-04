@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Convolution
@@ -6,6 +12,18 @@ import ReasLib.Analysis.Convex.ImproperFunction
 import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.LinearAlgebra.FinAppend
 import Mathlib.Tactic.Push
+
+/-!
+# Coordinate adjoints of bifunction convolutions
+
+For a fixed dual decision vector, the negative Fenchel conjugate of each decision slice
+has effective domain equal to the primal parameter domain. It is convex as a function of
+the parameter when the bifunction is jointly convex and avoids negative infinity.
+
+For jointly convex, fiberwise proper bifunctions whose primal parameter domains have
+intersecting intrinsic interiors, the coordinate adjoint of their second-variable infimal
+convolution is the second-variable supremum convolution of their coordinate adjoints.
+-/
 
 @[expose] public section
 

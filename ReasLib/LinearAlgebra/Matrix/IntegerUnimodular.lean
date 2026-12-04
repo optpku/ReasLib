@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 import Mathlib
@@ -6,6 +12,25 @@ public import Mathlib.Data.Sign.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import ReasLib.Optimization.MixedInteger
 public import Mathlib.LinearAlgebra.Matrix.Rank
+
+/-!
+# Integer unimodular matrices
+
+A rectangular integer matrix is unimodular here when it has full row rank
+and each maximal column minor is in `{0, 1, -1}`. In the square case this is
+equivalent to having determinant `±1` and to having an integral two-sided
+inverse.
+
+The module also characterizes the square case by whether multiplication
+reflects integrality of real coordinate vectors. For a nonsingular integer
+matrix with determinant outside `{1, -1}`, some column of its rational
+inverse is nonintegral.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Section 1.5.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.TraceSec
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Flat
 
+/-!
+# Pullback of cotangent determinants and relative dualizing sheaves
+
+This module collects determinant lines for the naive cotangent complex, its base-change
+interfaces, and trace constructions for relative dualizing modules. It also exports the
+flatness and local finite presentation of syntomic morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

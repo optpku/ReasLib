@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.Defs
+
+/-!
+# Rowwise finite and σ-finite kernels
+
+A transition kernel is rowwise finite or rowwise σ-finite when every row
+measure has the corresponding property. A uniform finite bound on row
+masses implies rowwise finiteness, which in turn implies rowwise σ-finiteness.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

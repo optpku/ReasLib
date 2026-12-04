@@ -14,6 +14,19 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import Mathlib.RingTheory.RingHom.Etale
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# The normal-form invariant of an étale presentation
+
+`RingHom.Etale.normalForm` takes maps from a finite-variable polynomial algebra to
+algebras `A` and `C`, together with a map to `B` from the quotient of `C` by the
+image of the kernel of the map to `A`.
+
+For each ordered family of `r` elements generating `C` over the image of the
+polynomial algebra, let `s` be the length of its longest prefix consisting of
+elements integral over that image. The invariant is the infimum of `r - s` over
+all such families.
+-/
+
 @[expose] public section
 
 noncomputable section

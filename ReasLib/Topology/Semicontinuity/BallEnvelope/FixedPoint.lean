@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Topology.Semicontinuity.BallEnvelope
 import ReasLib.Data.EReal.WeightedExtrema
+
+/-!
+# Fixed points of the upper ball envelope
+
+An upper semicontinuous extended-real function on a normed additive group is
+fixed by the upper ball envelope. Every ball contains its center, giving one
+inequality. For the other, any real number strictly above the function value
+bounds the function from above on a sufficiently small ball.
+
+The lower ball envelope, given by the supremum of the local ball infima,
+is lower semicontinuous. Both ball envelopes are idempotent. The proof for
+the upper envelope uses negation to exchange ball suprema and infima.
+-/
 
 @[expose] public section
 

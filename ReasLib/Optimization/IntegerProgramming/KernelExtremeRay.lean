@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
@@ -18,6 +24,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Bounded integer generators of nonnegative kernel rays
+
+Each extreme ray of the cone `A x = 0`, `x ≥ 0` for an integer matrix `A`
+has a primitive integer generator with all coordinates between zero and the
+largest absolute square subdeterminant of `A`. The proof selects independent
+active rows, obtains a kernel vector from determinant bounds, and divides by
+its coordinate gcd. The resulting bounded box gives a finite family of
+representatives for the extreme rays.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

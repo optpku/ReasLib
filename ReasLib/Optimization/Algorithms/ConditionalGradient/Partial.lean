@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -12,6 +18,20 @@ public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Algebra.Notation.Pi.Defs
 public import ReasLib.Order.Minimizer
+
+/-!
+# Partial conditional-gradient gaps
+
+The block subproblem minimizes the sum of the block gradient's linear form
+and that block's extended-real penalty. The partial gap is the supremum of
+the improvement over the current block value in this subproblem, and any
+subproblem minimizer attains it. The total block gap sums the partial gaps
+over the finite index set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 noncomputable section

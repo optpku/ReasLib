@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Finset.Sort
@@ -10,6 +16,24 @@ import Mathlib.Data.Int.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Equitable column colorings
+
+An equitable coloring of the columns of an integer matrix makes the sums
+over any two color classes differ by at most one in each row. Equivalently,
+each pair of classes forms an equitable bicoloring on its selected columns.
+
+Every finite totally unimodular integer matrix admits an equitable coloring
+with any positive number of available colors. The proof minimizes the sum
+of squared row sums over all color classes. Recoloring an unbalanced pair
+using an equitable bicoloring strictly decreases that sum.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.12.
+-/
 
 open scoped BigOperators Matrix
 

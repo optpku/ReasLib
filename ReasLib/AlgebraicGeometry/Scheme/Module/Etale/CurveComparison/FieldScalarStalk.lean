@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.DiscreteScalarRestriction
 
+/-!
+# Scalar restriction and field stalks
+
+This module re-exports étale descent over a field and restriction of scalars
+for modules and discrete representations. The setting is a change of
+coefficient rings for which composing with restriction of scalars sends
+sheaves on the small étale site of the field to sheaves.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

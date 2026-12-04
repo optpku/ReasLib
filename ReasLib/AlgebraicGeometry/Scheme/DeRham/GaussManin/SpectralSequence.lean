@@ -15,6 +15,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGr
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.PageOneRow
 
+/-!
+# Spectral sequence imports for the Gauss–Manin connection
+
+This module re-exports the relative de Rham spectral sequence imports and the
+presentation of a fixed row of the first page as a cochain complex. It brings in
+differential graded module sheaves and flat tensor products for comparing the row
+complexes with relative de Rham cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory

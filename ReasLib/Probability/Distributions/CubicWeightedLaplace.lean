@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.MGF
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# The cubic-weighted Laplace distribution
+
+Normalizing `x ↦ exp (-|x|) / (1 + |x|^3)` gives an even, continuous
+probability density. Its exponential moment at `t` is finite exactly for
+`t ∈ [-1, 1]`, including both endpoints because the remaining tail there
+is bounded by an integrable cubic decay.
+
+The extended log moment generating function is even and continuous on the
+closed interval. It takes the value `⊤` outside, so it is discontinuous at the
+endpoints as a function on the whole real line.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Farkas
 public import ReasLib.Data.EReal.FiniteSum
 import Mathlib
+
+/-!
+# Farkas certificates in row form
+
+A positive uniform lower bound for a nonnegative weighted sum of affine row
+residuals forces the weighted sum of the coefficient rows to vanish and the
+weighted sum of the right-hand sides to be negative. The module converts
+extended-real bounds on these finite sums to real inequalities and
+characterizes infeasibility of a finite real row system in terms of the
+resulting certificate.
+-/
 
 public section
 

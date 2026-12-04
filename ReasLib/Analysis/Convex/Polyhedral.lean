@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -13,6 +18,27 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Data.Set.Card
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Tactic.Linarith
+
+/-!
+# Polyhedral sets, exposed faces, and facets
+
+A polyhedral set is a finite intersection of closed halfspaces. The module
+provides descriptions by inner products, by continuous linear functionals,
+and by coordinate inequalities.
+
+The affine dimension of a set is the dimension of the direction of its
+affine span. A facet is a nonempty exposed face of relative codimension one.
+A valid linear inequality attained at a point exposes its equality set.
+Linear and affine equivalences transport exposed faces and facets.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 2.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 15.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.18 and 4.12.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.Calculus.Gradient.PiLp
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Logic.Function.Basic
+
+/-!
+# Auxiliary iterates for cyclic alternating minimization
+
+An auxiliary iterate represents the state partway through a sweep. It takes
+the blocks already visited from the next outer iterate and the remaining
+blocks from the current outer iterate. The endpoint identities recover the
+two outer iterates, and a single stage changes only the active block, by a
+singleton block insertion.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

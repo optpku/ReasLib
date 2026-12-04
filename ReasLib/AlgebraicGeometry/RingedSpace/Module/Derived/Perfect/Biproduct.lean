@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Triangulated
 
+/-!
+# Perfect derived modules and triangulated subcategories
+
+This module re-exports the perfectness API for derived modules on ringed spaces.
+It also makes the general theory of triangulated subcategories available.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

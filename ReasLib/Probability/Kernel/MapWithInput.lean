@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Kernel.Composition.Prod
+
+/-!
+# Input-dependent pushforwards of kernels
+
+`Kernel.mapWithInput` pairs each input with the output of its kernel row, then
+pushes the pair forward by a function that can depend on both coordinates. This
+construction preserves s-finiteness. For a jointly measurable transform each row is
+the pushforward by the corresponding section, and integrals against that row are
+computed by composing the integrand with the section.
+-/
 
 public section
 

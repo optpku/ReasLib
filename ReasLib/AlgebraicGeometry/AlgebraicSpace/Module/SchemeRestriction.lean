@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 
+/-!
+# Module sheaves and scheme restriction
+
+This module re-exports the small étale module-sheaf setup for algebraic spaces and
+Mathlib's theory of module sheaves on schemes. It also brings together scheme
+restriction to open subsets and pushforward of module sheaves along continuous
+functors of sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

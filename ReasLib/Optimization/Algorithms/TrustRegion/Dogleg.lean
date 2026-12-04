@@ -12,9 +12,28 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
+-/
+
+/-!
+# Dogleg and double-dogleg paths
+
+The dogleg joins zero to the Cauchy point and then to the Newton step.
+The double-dogleg inserts a scaled Newton step between the Cauchy point
+and the full Newton step.
+
+For a positive-definite Hessian approximation, the ordinary dogleg step
+norm is nondecreasing. With the double-dogleg scaling between its curvature
+ratio and one, the step norm is nondecreasing through the scaled Newton
+step, and the quadratic model is nonincreasing along the entire path.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
 -/
 
 @[expose] public section

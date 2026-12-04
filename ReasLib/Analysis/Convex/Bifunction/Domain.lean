@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Pairing
@@ -6,6 +12,27 @@ public import Mathlib.Analysis.Convex.Basic
 import ReasLib.Data.EReal.WeightedSum
 
 public import ReasLib.Analysis.Convex.Bifunction
+
+/-!
+# Primal and adjoint domains of bifunctions
+
+The primal domain records parameters with a section that takes a value below
+`⊤`. The adjoint domain records dual vectors with an adjoint section that takes
+a value above `⊥`. At a pair outside the respective domains the two Fenchel
+pairings take opposite infinite values. Consequently a global pairing identity
+requires the primal domain or the adjoint domain to be the whole space.
+
+The module also describes effective domains and properness for convex and
+concave bifunctions. For a saddle kernel, the effective domain is the product
+of the coordinate domains where every value in the corresponding slice avoids
+the relevant infinite endpoint. For a globally concave-convex kernel, both
+coordinate domains and their product are convex, and the kernel is finite on
+that product.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

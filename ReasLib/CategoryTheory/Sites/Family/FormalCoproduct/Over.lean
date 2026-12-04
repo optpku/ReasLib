@@ -13,6 +13,20 @@ public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
+/-!
+# Slice categories for formal coproducts over an object
+
+A formal coproduct in `Over X` is an indexed family of arrows into `X`. Its localization
+category is the disjoint union of the slice categories over the sources of those arrows.
+The localization functor composes with the family arrows to land in `Over X`. A morphism
+of formal coproducts induces a functor between the localization categories by reindexing
+and composing with the corresponding component maps.
+
+The two comparison functors identify this disjoint union with the disjoint union of the
+iterated slices in `Over X`. The unit and counit are assembled from the canonical
+equivalences on each component.
+-/
+
 @[expose] public section
 
 universe w v u v' u'

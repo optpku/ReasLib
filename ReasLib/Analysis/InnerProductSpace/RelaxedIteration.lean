@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Algebra.Module.RelaxedIteration
@@ -9,6 +15,27 @@ import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Relaxed iteration of firmly quasinonexpansive maps
+
+The squared distance to a common fixed point drops by at least the squared
+residual weighted by λ(2 − λ) at each relaxed step. For parameters in [0, 2]
+the iterates are Fejér monotone. The initial squared distance to the common
+fixed-point set bounds the accumulated weighted residuals and, for positive
+parameters, the corresponding weighted squared increments.
+
+The iterates converge weakly to a common fixed point when every weak
+subsequential limit is in that set. Nonempty interior gives norm convergence,
+with additional cluster-point hypotheses ensuring that the limit is a common
+fixed point. A zero liminf of distances to the common fixed-point set also
+gives norm convergence to a point in the set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 5.
+-/
 
 public section
 

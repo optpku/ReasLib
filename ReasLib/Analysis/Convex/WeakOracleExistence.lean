@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WeakOracle
@@ -10,6 +15,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Existence of weak oracle answers
+
+For a circumscribed convex body, a weak linear optimization query has a
+rational answer in the permitted thickening with objective value within
+the query tolerance of the maximum. A weak separation query either
+certifies membership in the thickening or admits a rational separating
+normal of supremum norm one. The proof first separates the body from a
+closed ball about the query point, then uses the strict gap to preserve
+the separation under rational approximation.
+-/
 
 open scoped BigOperators Matrix
 

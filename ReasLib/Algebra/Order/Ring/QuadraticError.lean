@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -10,6 +11,20 @@ module
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic bounds for a corrected gap
+
+At a scale `e ≤ η`, a cubic error bound `K * e ^ 3` implies a quadratic
+error bound `ρ * e ^ 2` when `K ≥ 0` and `K * η ≤ ρ`. If a signed
+quadratic approximation and its correction each have error at most
+`ρ * e ^ 2`, their errors add to give two-sided bounds with modulus `2 * ρ`.
+
+At positive scale, those bounds give a positive corrected gap for leading
+coefficient `2` with `ρ < 1`, or leading coefficient `1` with `ρ < 1 / 2`.
+The module also bounds `a ^ 2 + b ^ 2 - a * b` below by `3 * a ^ 2 / 4`
+by completing the square in `b`.
+-/
 
 public section
 

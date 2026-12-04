@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ExposedFace
@@ -9,6 +15,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Minimal faces of real matrix polyhedra
+
+Every minimal face is exposed and is a translate of the ambient
+lineality submodule through any of its points. A nonempty exposed face
+is minimal exactly when it is the full solution set of a subsystem
+of row equalities whose matrix has the same rank as the full matrix.
+In particular, an exposed face of lineality dimension is minimal,
+and the family of minimal faces is finite.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Sections 3.10 and 3.12.
+-/
 
 open scoped Matrix
 

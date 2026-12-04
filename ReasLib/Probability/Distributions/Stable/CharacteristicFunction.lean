@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Stable
@@ -17,6 +23,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Characteristic functions of stable laws
+
+The characteristic function of a strictly stable real law is nonvanishing,
+and its continuous logarithm, normalized at zero, inherits the stability
+scaling. This gives a bound of order `|t|^α` for the difference from one near
+the origin. If the stability index exceeds two, the law is the Dirac mass
+at zero. The broad stability case uses symmetrization to cancel the centering
+phase.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

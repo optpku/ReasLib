@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Epigraphs and hypographs over a set
+
+The epigraph of a function over a set consists of pairs with base point in that set
+and height at least the function value. The hypograph reverses the height inequality.
+Both constructions and their membership lemmas need only a relation `≤` on the
+codomain.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Section 1.3.
+-/
 
 @[expose] public section
 

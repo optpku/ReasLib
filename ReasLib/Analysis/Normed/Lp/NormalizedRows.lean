@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +11,22 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.Seminorm
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Normalized row operators
+
+A finite family of continuous linear functionals defines a Euclidean-valued map
+by dividing each nonzero row by the square root of its dual norm. The same dual
+norms are the weights of a Euclidean seminorm on the coefficient space, with zero
+weights allowed. The supremum of the signed row pairing over the input and weighted
+coefficient unit balls equals the operator norm of the normalized map. Both are
+bounded by the square root of the sum of the row norms.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 6.
+-/
 
 @[expose] public section
 

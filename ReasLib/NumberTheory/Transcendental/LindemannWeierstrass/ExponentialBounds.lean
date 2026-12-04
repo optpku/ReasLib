@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Complex.Exponential
 
+/-!
+# Summing bounds for complex exponential approximations
+
+If the difference between a scaled complex exponential and a scaled
+integer-polynomial evaluation has norm at most `ε` at each of `m` points,
+the difference of the corresponding sums has norm at most `m * ε`.
+The estimate follows from the triangle inequality.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

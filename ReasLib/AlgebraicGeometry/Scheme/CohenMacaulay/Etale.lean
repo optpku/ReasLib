@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.ObjectProperty.SiteLocal
 
+/-!
+# Cohen–Macaulay schemes and étale locality
+
+This module re-exports the affine-local Cohen–Macaulay condition on schemes
+and its implication of local Noetherianity. It also re-exports Mathlib's étale
+site and the framework for formulating locality of object properties on a site.
+-/
+
 @[expose] public section
 
 universe u

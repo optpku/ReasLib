@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 import Mathlib.Order.Monotone.Basic
+
+/-!
+# Partial pointwise maxima
+
+`partialMax g n` is the pointwise maximum of the functions `g 0` through `g n`.
+These maxima increase pointwise with `n` and dominate each included function.
+Where the full family of values is bounded above, its pointwise supremum
+bounds every partial maximum.
+-/
 
 @[expose] public section
 

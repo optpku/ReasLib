@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Definedness
 public import ReasLib.AlgebraicGeometry.LocalizedChern.Situation
 
+/-!
+# Definedness imports for localized Chern classes
+
+This module re-exports the definedness interface for derived Chern classes
+and the setup for localization along a closed center. The latter records
+whether the restriction away from the center vanishes or satisfies a
+pointwise rank bound.
+-/
+
 @[expose] public section
 
 open CategoryTheory

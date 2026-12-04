@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -15,6 +16,22 @@ import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Facets from signed lifted flow-cover inequalities
+
+For a signed flow set with positive budget and capacities, a head cover
+gives a valid lifted inequality defining a facet when its positive excess
+is smaller than some head-cover capacity and every lifted tail capacity.
+The proof starts with the tail coordinates fixed to zero and releases the
+tail coordinates in stages, tracking the affine dimensions of the tight
+faces as variables are released and lifted.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 public section
 

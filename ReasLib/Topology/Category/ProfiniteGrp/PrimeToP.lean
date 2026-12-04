@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits
 public import ReasLib.Topology.Algebra.OpenNormalSubgroup
 
+/-!
+# Maximal prime-to-`p` quotients of profinite groups
+
+For a profinite group `G` and a natural number `p`, restrict the finite quotient diagram of
+`G` to the open normal subgroups `N` for which the order of `G ⧸ N` is coprime to `p`.
+The maximal prime-to-`p` quotient is the inverse limit of this restricted diagram in
+`ProfiniteGrp`. The file also defines the canonical projection to each of its finite quotients.
+-/
+
 @[expose] public section
 
 noncomputable section

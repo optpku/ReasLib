@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Coupling
@@ -10,6 +16,23 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.Ring
+
+/-!
+# Ordered couplings on finite partial orders
+
+A row-stochastic kernel supported on pairs `a ≤ b` transports mass only upward.
+The module uses convex separation for the compact set of attainable second
+marginals to construct such a kernel from inequalities against increasing real
+test functions.
+
+For probability measures on a finite partially ordered space, lower-set mass
+inequalities or Hall inequalities for upward neighborhoods yield a coupling
+that gives mass one to ordered pairs.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 @[expose] public section
 

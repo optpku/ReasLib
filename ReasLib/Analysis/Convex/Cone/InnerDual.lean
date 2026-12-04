@@ -9,6 +9,15 @@ module
 public import Mathlib.Analysis.Convex.Cone.InnerDual
 public import ReasLib.Analysis.InnerProductSpace.ProdL2
 
+/-!
+# Inner dual cones under reflection
+
+In the Euclidean product with a real coordinate, reflection negates the Euclidean
+coordinate and fixes the real one. Taking the inner dual of a set commutes with
+preimage under this reflection. The identity uses the fact that the reflection is
+an involution and can be moved from one argument of the inner product to the other.
+-/
+
 public section
 
 open scoped RealInnerProductSpace

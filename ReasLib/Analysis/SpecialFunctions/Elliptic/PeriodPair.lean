@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Matrix.Basis
+
+/-!
+# Change of basis for complex period lattices
+
+Two ordered complex period pairs generate the same lattice exactly when
+one pair is obtained from the other by an invertible two-by-two integer
+matrix. The forward implication uses the change of basis within the
+common lattice. The inverse matrix gives the reverse inclusion of the
+lattices.
+
+## References
+
+* Otto Forster, *Lectures on Riemann Surfaces*, Chapter 1.
+-/
 
 public section
 

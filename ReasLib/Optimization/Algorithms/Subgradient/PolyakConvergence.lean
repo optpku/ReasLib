@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import ReasLib.Optimization.Algorithms.Subgradient.Projected
 public import ReasLib.Optimization.Algorithms.Subgradient.FundamentalInequality
@@ -7,6 +13,21 @@ public import ReasLib.Optimization.Algorithms.Stepsize.Polyak
 public import ReasLib.Optimization.BestValue
 public import Mathlib.Tactic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Convergence with Polyak step sizes
+
+With the optimal value supplied and subgradient norms uniformly bounded on
+the feasible set, the projected Polyak method has nonincreasing distance to
+every minimizer. The decrease in squared distance controls the sum of squared
+objective gaps, so the objective values converge to the optimum. The best
+gap through iteration `k` is bounded by the norm bound times the initial
+distance to the minimizer set, divided by `√(k + 1)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 namespace ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence

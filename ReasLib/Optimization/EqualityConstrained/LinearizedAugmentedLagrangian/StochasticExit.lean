@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticLocalization
@@ -14,6 +19,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exit probabilities for stochastic linearized augmented Lagrangian runs
+
+A measurable recursion expresses the state before each batch in terms of past samples,
+so the state and its survival indicator are independent of the fresh SPIDER batch.
+The resulting estimator moment bounds couple with the Lyapunov estimate to bound
+the expected sums of squared gradient errors and primal steps before exit.
+
+Under the buffered localization condition, a first exit by the horizon forces
+the accumulated error energy above a positive threshold. Markov's inequality bounds
+the exit probability by the prescribed confidence parameter. On survival, every
+segment in the prefix stays in the regularity region.
+-/
 
 public section
 

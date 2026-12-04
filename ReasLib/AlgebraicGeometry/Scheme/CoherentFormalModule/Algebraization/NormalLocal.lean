@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 public import ReasLib.RingTheory.Depth.NormalLocal
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic.Existence
 
+/-!
+# Formal algebraization over normal local rings
+
+This module gathers the affine algebraization setup and finite local freeness at
+stages of a coherent formal module. Its public imports also cover depth over normal
+local rings, Noetherian open subschemes, and existence of intrinsic dualizing
+complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

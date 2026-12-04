@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.ConvexProgram
@@ -7,6 +12,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+
+/-!
+# Lagrangians of ordinary convex programs
+
+The Lagrangian adds weighted inequality and equality constraints to the objective.
+With nonnegative inequality multipliers, the weighted objective is convex on the
+ambient constraint set. The extended-real Lagrangian is positive infinity outside
+that set and negative infinity inside it whenever an inequality multiplier is negative.
+
+For programs in finite real coordinates, the multiplier supremum recovers the
+objective at feasible points and is positive infinity at infeasible points. The
+Lagrangian minimax therefore equals the primal optimal value, and weak duality
+bounds the maximin by this value.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 28.
+-/
 
 public section
 

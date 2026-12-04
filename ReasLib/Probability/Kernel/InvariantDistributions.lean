@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.Invariance
@@ -7,6 +13,21 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.Kernel.Reachability
 import ReasLib.Probability.Kernel.MeasureComp
 public import ReasLib.Probability.Kernel.MarkovSemigroup
+
+/-!
+# Invariant distributions of Markov kernels
+
+A probability law is invariant when evolving it through the kernel leaves its
+underlying measure fixed. Invariance is preserved by scaling the measure and
+by taking powers of the kernel. On a countable state space, invariance gives a
+weighted sum formula for each singleton mass. Positive mass propagates along
+positive transitions, so an invariant probability measure for a
+counting-measure-irreducible Markov kernel charges every measurable singleton.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17–18.
+-/
 
 public section
 

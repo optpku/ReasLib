@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
+
+/-!
+# Real scalar multiplication on extended reals
+
+The `SMul ℝ EReal` instance defines scalar multiplication by coercing
+the real scalar into `EReal` and multiplying there. The evaluation
+lemma exposes this formula, allowing positive homogeneity to be stated
+with ordinary scalar notation.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 1, for the
+  positive homogeneity application.
+-/
 
 public section
 

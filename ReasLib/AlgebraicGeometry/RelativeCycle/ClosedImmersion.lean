@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.RelativeCycle
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Operations
 
+/-!
+# Relative cycles and closed immersions
+
+This module re-exports the theory of closed immersions together with relative
+cycles, whose fibre cycles are compatible with specialization along discrete
+valuation rings. It also exports restriction to opens, flat pullback, and
+proper pushforward for families of fibre cycles.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

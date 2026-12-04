@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.ExactSequence
 
+/-!
+# Filtrations and Chow Chern classes
+
+This module re-exports the short exact sequence setting for Chow Chern classes.
+It makes available the Chern class background, short exact complexes, and
+finite products used to study Chern classes along a filtration.
+-/
+
 @[expose] public section
 
 open CategoryTheory

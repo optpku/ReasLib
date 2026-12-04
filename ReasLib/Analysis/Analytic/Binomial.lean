@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Algebra.Binomial
 public import Mathlib.Analysis.Analytic.Binomial
 public import Mathlib.Analysis.RCLike.Sqrt
+
+/-!
+# The binomial series on the complex unit disk
+
+For a real exponent and a complex argument `x` of norm less than one, the
+generalized binomial series sums to the principal complex power of `1 + x`.
+Replacing `x` by `-x` and taking exponent `-1/2` gives a series for the
+reciprocal of the principal square root of `1 - x`. Its coefficient of
+degree `n` is the central binomial coefficient divided by `4^n`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 namespace Complex
 

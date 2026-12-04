@@ -9,6 +9,14 @@ module
 public import Mathlib.NumberTheory.Height.NumberField
 public import Mathlib.NumberTheory.Height.Projectivization
 
+/-!
+# Logarithmic height on rational projective space
+
+`Projectivization.rationalLogHeight` specializes the projective logarithmic
+height to points of rational projective `n`-space, represented by nonzero
+rational tuples of length `n + 1` up to scaling.
+-/
+
 universe u
 
 @[expose] public section

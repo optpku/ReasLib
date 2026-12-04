@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.FeasibleSet
 public import ReasLib.Optimization.Duality.Lagrangian
 public import Mathlib.Analysis.Convex.Function
+
+/-!
+# Convex programs for dual projected subgradient methods
+
+`IsDualProjectedSubgradientProblem` packages a convex ambient set, a convex
+objective, and finitely many convex inequalities `g i x ≤ 0`. It assumes a
+strictly feasible point and a comparison minimizer over the ambient set for
+every nonnegative-multiplier Lagrangian. The specified optimal set is nonempty
+and the specified primal value is the greatest lower bound of the feasible
+objective values.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

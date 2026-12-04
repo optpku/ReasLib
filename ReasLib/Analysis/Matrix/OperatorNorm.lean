@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -11,6 +17,26 @@ import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
+
+/-!
+# Operator norms of matrices
+
+The operator norm between finite coordinate ℓᵖ spaces is attained on the
+closed unit ball of the domain. The ℓ¹ and ℓ∞ operator norms are the
+maximum absolute column and row sums, respectively. Bounds involving the
+matrix dimensions compare these norms with the Euclidean operator norm.
+
+The Euclidean operator norm is the square root of the supremum of the
+real spectrum of the Gram matrix. It is bounded above by the Frobenius
+norm and controls entries, column lengths, and weighted averages of
+squared column lengths. Unitary conjugation preserves it.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 1.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 2.
+-/
 
 @[expose] public section
 

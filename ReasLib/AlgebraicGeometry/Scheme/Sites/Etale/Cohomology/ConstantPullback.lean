@@ -14,6 +14,17 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 
+/-!
+# Pullback of constant abelian étale sheaves
+
+For a morphism of schemes and an abelian group, the inverse image of the
+constant sheaf on the target is canonically isomorphic to the constant sheaf
+with the same coefficients on the source. The comparison is constructed using
+the adjunctions for sheaf pullback and sheafification. It is an isomorphism
+because both constructions are left adjoint to the same global sections
+functor, up to the canonical identification of the terminal étale objects.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

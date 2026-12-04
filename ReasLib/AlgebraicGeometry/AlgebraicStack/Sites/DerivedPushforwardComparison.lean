@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Sites.DerivedPushforward
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Derived pushforward and base change for algebraic stack sites
+
+This module re-exports the site machinery for derived pushforward of abelian sheaves
+and sheaves of modules, including the existence of pointwise right Kan extensions for
+abelian presheaves on categories fibred in groupoids under a coefficient universe bound.
+It also re-exports the construction of base-change maps as mates under adjunctions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Radon
@@ -6,6 +11,26 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Dimension.Constructions
+
+/-!
+# Helly's theorem for finite families
+
+For a finite family of convex sets in dimension d with empty
+intersection and at least d + 1 members, some subfamily of exactly
+d + 1 members already has empty intersection. The statement works
+over linearly ordered fields and is available for both finite
+selections and families indexed by `Fin`.
+
+In one dimension, pairwise intersection ensures a common point for
+a finite family of intervals. In real coordinate space, an infeasible
+finite system of affine inequalities has an infeasible subsystem of
+at most d + 1 inequalities.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Sections 3.14 and 3.18.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 21 and 22.
+-/
 
 public section
 

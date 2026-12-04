@@ -19,6 +19,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.PrimitiveDivisor
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Scheme cohomology and reduction of curves
+
+This module re-exports global-sections module structures on scheme cohomology,
+monoidal pullback of scheme modules, and the reduced structures on closed
+subschemes. It also brings in scheme fibers, smooth and projective morphisms,
+and material on curves and minimal models over discrete valuation rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

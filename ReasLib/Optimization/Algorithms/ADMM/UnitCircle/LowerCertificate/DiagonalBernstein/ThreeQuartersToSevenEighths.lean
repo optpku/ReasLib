@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.PolynomialData
@@ -6,6 +12,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.F
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
 import Mathlib.Tactic.Linarith
+
+/-!
+# Diagonal positivity on $[3/4,7/8]$
+
+The affine substitution $x=(6+t)/8$ parametrizes the interval by
+$0\le t\le 1$. The module checks the scaled affine coefficients against the
+monomial expansion of the stored degree-256 Bernstein weights and verifies
+the table of powers of 6 used in the substitution. Strict positivity of the
+weights gives strict positivity of the diagonal polynomial on the interval.
+-/
 
 @[expose] public section
 

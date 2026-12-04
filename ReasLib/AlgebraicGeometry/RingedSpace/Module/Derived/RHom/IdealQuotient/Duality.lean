@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Regularity.Conormal
 
+/-!
+# Derived duality for ideal quotients
+
+This module re-exports internal Hom, derived internal Hom, and derived tensor products for
+the study of duality for quotients by ideal sheaves. It also gathers the constructions used
+to study the conormal module locally, including finite local freeness criteria, stalk ranks,
+exterior powers of module sheaves, and derived restriction to open subspaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace

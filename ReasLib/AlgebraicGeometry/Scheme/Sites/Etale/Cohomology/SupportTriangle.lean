@@ -14,6 +14,16 @@ public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 
+/-!
+# Derived category background for étale cohomology with support
+
+This module re-exports the functors of étale sections supported on a closed
+subscheme, both as sheaves on the ambient scheme and as sheaves on the closed
+subscheme. It also collects the distinguished triangle of a short exact
+sequence of cochain complexes, the associated homology sequence, and the
+constructions for extending complexes along embeddings of complex shapes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

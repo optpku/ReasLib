@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitObjective
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.IntegerProgramming.SplitObjective
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Objective gaps between a split cut and a split branch
+
+A split cut is valid for the split hull and strictly separates a chosen
+parent LP optimum in the open split strip. Such a cut can still leave an
+LP optimum arbitrarily far above the optimum of one branch. Two planar
+constructions give this gap for the lower and upper branches, respectively.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.5.
+-/
 
 public section
 

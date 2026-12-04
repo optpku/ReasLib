@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# First-order optimality under linear equalities
+
+At a differentiable local minimizer on a level set of a linear map, the gradient
+is orthogonal to the kernel and therefore lies in the range of the adjoint. In
+real Euclidean coordinates this gives a Lagrange multiplier whose image under the
+transpose of the constraint matrix is the gradient, even when the matrix has
+redundant rows.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Section 1.4.
+-/
 
 public section
 

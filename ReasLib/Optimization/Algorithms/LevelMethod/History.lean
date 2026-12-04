@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -5,6 +11,22 @@ public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Order.Monotone.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Scalar histories for the level method
+
+A history records the best objective values and approximate optima. Their
+difference defines the model gap, and their affine interpolation defines the
+level. If the approximate optimum is a valid lower bound, a gap at most
+`ε` certifies that the recorded value is within `ε` of the true optimum.
+
+The interval estimates bound the drop in the gap and compare intermediate
+levels with the terminal lower estimate under monotonicity hypotheses.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 3.
+-/
 
 public section
 

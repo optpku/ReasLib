@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.CenteredFacet
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.SublinearGauge
 import ReasLib.Optimization.IntegerProgramming.LatticeFree.QuotientPolyhedrality
 import ReasLib.Optimization.LinearProgramming.RowRestriction
 import Mathlib.Analysis.Convex.Topology
+
+/-!
+# Centered facets of lattice-free polyhedra
+
+A lattice-free polyhedron with a chosen interior point has a normalized
+facet presentation with right-hand sides equal to one after translation
+to that point. The facet normals are unique up to reindexing. The gauge
+of the translated polyhedron is the maximum of the normalized facet
+linear forms. Lattice-freeness forces this maximum to be nonnegative
+in every direction.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.3.2.
+-/
 
 public section
 

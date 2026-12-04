@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Algebra.BigOperators.FiniteSum
@@ -17,6 +23,25 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.SubdifferentialBounded
 import ReasLib.Analysis.MetricSpace.Lipschitz
 import ReasLib.Optimization.Algorithms.Subgradient.FundamentalInequality
+
+/-!
+# Bounds for incremental projected subgradient steps
+
+Each component of the finite-sum objective is finite on the feasible set, where
+the real objective value is the sum of the real component values. With a
+common subgradient norm bound `L`, stage `i` of a cycle stays within
+`i * t_k * L` of its starting point.
+
+The one-cycle squared-distance bound subtracts twice the stepsize times the
+objective gap at the start of the cycle. Its error term is `t_k² m² L²`,
+where `m` is the number of components. The proof telescopes the estimates
+for the projected inner updates and bounds the change in component values
+between the start of the cycle and their evaluation points.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 public section
 

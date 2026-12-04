@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
@@ -5,6 +11,20 @@ public import Mathlib.Probability.Process.Kolmogorov
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+
+/-!
+# Kolmogorov moment bounds and convergence in measure
+
+A Kolmogorov increment bound implies convergence in measure of the process
+coordinates along any convergent filter of indices. On a nonnegative time
+interval `[0, T]`, the finite-interval condition bounds the moment of order
+`α` of the increment distance by a constant times the time distance raised
+to `1 + β`, where both `α` and `β` are positive.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 @[expose] public section
 

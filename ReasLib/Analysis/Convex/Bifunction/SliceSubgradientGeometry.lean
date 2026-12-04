@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceDerivative
 public import ReasLib.Analysis.Convex.SubdifferentialBounded
 public import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
 public import ReasLib.Analysis.Convex.FiniteDomain
+
+/-!
+# Geometry of partial supporting slopes
+
+At an interior point of the finite domain of a concave-convex
+bifunction, the supergradients of the first section and the
+subgradients of the second section each form a nonempty, closed,
+bounded convex set. Interiority passes to the two slices, and
+reflection and negation reduce the first-section claim to the
+corresponding result for a convex function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 35.
+-/
 
 @[expose] public noncomputable section
 

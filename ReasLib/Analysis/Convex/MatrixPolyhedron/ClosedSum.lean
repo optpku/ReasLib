@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.LinearImage
 public import ReasLib.Analysis.Convex.RecessionCone.LinealityProjection
 import ReasLib.Analysis.Convex.RecessionCone.MinkowskiSum
 import ReasLib.Analysis.Convex.RecessionCone.Calculus
+
+/-!
+# Closed sums and differences with a polyhedron
+
+The Minkowski difference `P - C` of a polyhedron and a closed convex
+set is closed if their common recession directions lie in the lineality
+space of `C`. Applying the difference criterion to `-C` gives closedness
+of `P + C` when each recession direction of `P` whose negative is a
+recession direction of `C` is also a recession direction of `C`.
+
+A pullback lemma recovers a set difference from its linear images when
+the second set is a union of fibers.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 20.
+-/
 
 public section
 

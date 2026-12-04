@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.CoordinateProgram
@@ -6,6 +12,20 @@ public import ReasLib.Topology.Semicontinuity.BallEnvelope
 public import ReasLib.Analysis.Convex.FunctionClosure
 
 import Mathlib.Tactic.FinCases
+
+/-!
+# Convexity and closedness of bifunction graphs
+
+Packing the parameter and decision coordinates together represents a bifunction
+as a single extended-real-valued graph function. The module defines closed
+convexity and Jensen convexity in this representation. A closed convex
+bifunction with no bottom values has a Jensen-convex graph function that
+agrees with its lower ball envelope.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 30.
+-/
 
 @[expose] public section
 

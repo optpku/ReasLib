@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Affine
 public import ReasLib.Optimization.Proximal.CoordinateLinfty
+
+/-!
+# Subgradients of the supremum norm of an affine residual
+
+The Euclidean subdifferential of `y ↦ ‖A y + b‖∞` is the transpose image of the
+supremum-norm subdifferential at the residual. At zero residual this is the
+image of the `ℓ₁` unit ball. At a nonzero residual it is the image of signed
+simplex weights supported on the coordinates with maximal absolute value.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 public section
 

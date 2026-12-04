@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ProjectiveSpace.Twist
 public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 
+/-!
+# Ingredients for Serre vanishing on algebraic spaces
+
+This module reexports higher direct images of module sheaves on small étale sites,
+coherent modules, and the twisting sheaf `𝒪(1)` on projective space over an algebraic
+space. Tensor powers of `𝒪(1)` give the positive twists used in Serre vanishing,
+which concerns the vanishing of higher direct images of coherent modules after
+sufficiently large twists.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

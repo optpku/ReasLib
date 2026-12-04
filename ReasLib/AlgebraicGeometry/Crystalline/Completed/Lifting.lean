@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Completed.EnvelopeConnection
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.BaseChange
 public import Mathlib.CategoryTheory.Equivalence
 
+/-!
+# Lifting and base change for completed crystalline coefficients
+
+This module reexports the strong lifting condition for algebras, which lifts
+maps through quotients by locally nilpotent ideals. It also exports the
+completed coefficient ring of a divided-power envelope and completed
+extension of scalars for the associated module constructions.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroupoid
 public import ReasLib.AlgebraicTopology.Groupoid.Covering.Morphisms
 public import ReasLib.CategoryTheory.Groupoid.Covering.Connected
 public import ReasLib.Topology.Covering.Connected
+
+/-!
+# The fundamental groupoid functor on connected coverings
+
+For a fixed base space `B`, `ConnectedCoveringSpace.fundamentalGroupoidFunctor`
+sends a connected covering space to the induced connected covering functor
+over the fundamental groupoid of `B`. On morphisms, it applies the
+fundamental groupoid construction to the map of total spaces, preserving
+the commuting triangle over the base.
+
+When the base is locally path connected, this functor is full and faithful.
+Every morphism between the induced groupoid coverings comes from a unique
+map of the original covering spaces over `B`.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology* (1999), Section 3.8.
+-/
 
 public section
 

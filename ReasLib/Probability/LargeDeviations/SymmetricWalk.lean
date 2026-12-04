@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.ContinuousSymmetric
@@ -18,6 +24,20 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Asymptotics.SmallNoiseExpGrowth
 import ReasLib.Analysis.Order.LiminfLimsup
+
+/-!
+# Large deviations for a continuous-time symmetric random walk
+
+For a walk with jump rate `1 / 2` in each direction, the laws of
+`ε X (1 / ε)` satisfy a large deviations principle at speed `1 / ε`
+as `ε` decreases to zero. The good rate function is
+`1 + x * arsinh x - sqrt (1 + x^2)`. The module also gives the result
+for the walk realized as the difference of two independent Poisson processes.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.OptionalSampling
@@ -8,6 +14,24 @@ import ReasLib.Probability.Martingale.DoobDecomposition
 public import ReasLib.Probability.Process.Stopping
 import Mathlib.Probability.Martingale.OptionalStopping
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+
+/-!
+# Optional sampling in discrete time
+
+A real martingale sampled at a bounded stopping time has its initial expectation.
+For uniformly integrable martingales and supermartingales, the module proves the
+conditional expectation equality and inequality at ordered finite stopping times,
+respectively. Sampling along an increasing sequence of such times gives a martingale
+or supermartingale for the filtration of stopping-time sigma-algebras.
+
+The module also gives uniform integrability of the stopped martingale values and a
+criterion for failure of the initial conditional expectation identity when the stopped
+value is constant and strictly above the initial value.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 10.
+-/
 
 open scoped MeasureTheory ProbabilityTheory
 

@@ -15,6 +15,16 @@ public import Mathlib.Topology.Sheaves.Stalks
 public import ReasLib.CategoryTheory.Sites.Sheaf.Colimit
 public import ReasLib.Topology.Sheaves.Abelian
 
+/-!
+# Coproducts of abelian sheaves
+
+On a topological space, the coproduct of a family of sheaves of abelian groups is canonically
+isomorphic to the sheafification of the pointwise direct sum of their underlying presheaves
+(`TopCat.Sheaf.coproductIsoSheafify`). The stalk of this coproduct at any point is canonically
+isomorphic to the direct sum of the stalks of the family at that point
+(`TopCat.Sheaf.stalkCoproductIso`).
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace

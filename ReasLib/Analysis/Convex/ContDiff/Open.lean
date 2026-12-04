@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Differentiability
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+
+/-!
+# Continuous differentiability of convex functions on open sets
+
+A real-valued convex function on an open convex subset of `Fin n → ℝ` is continuously
+differentiable there if it is differentiable at every point of the set.
+
+On a nonempty open convex set, extending the function by `+∞` gives a proper convex
+function whose effective-domain interior is the original set. At differentiability points
+in the set, the two coordinate gradients agree. Continuity of the gradient of the extension
+then gives continuity of the within Fréchet derivative of the original function.
+-/
 
 open scoped Topology
 open ERealFunction hiding effectiveDomain

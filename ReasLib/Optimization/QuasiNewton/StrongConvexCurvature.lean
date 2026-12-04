@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvex
 public import ReasLib.Optimization.QuasiNewton.Secant
 import Mathlib.Tactic.Positivity
+
+/-!
+# Secant curvature from strong convexity
+
+For a differentiable function on a real Hilbert space with positive
+strong convexity modulus `m`, the inner product of a step `s` with its
+gradient increment is at least `m ‖s‖²`. Every nonzero step therefore
+satisfies the strict secant curvature condition. In Euclidean space the
+same inequality gives positivity of the coordinate dot product.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

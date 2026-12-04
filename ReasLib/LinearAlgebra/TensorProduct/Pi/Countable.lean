@@ -9,6 +9,14 @@ module
 public import Mathlib.Data.Countable.Defs
 public import ReasLib.LinearAlgebra.TensorProduct.Pi.FinitePresentation
 
+/-!
+# Countability and tensor products of families
+
+This module re-exports countability definitions and the comparison between tensoring
+a product of modules and taking the product of the tensor products. The comparison
+is used to characterize finitely presented modules.
+-/
+
 @[expose] public section
 
 universe u v

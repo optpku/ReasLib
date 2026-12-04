@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedAction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactDegreePlacement
 
+/-!
+# Imports for derived compact coinvariants
+
+This module re-exports interfaces for residual coinvariants and completed
+group ring actions on compact coefficients. It also makes available the
+curve degree convention placing chain degree `i` in cochain degree `2 - i`.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

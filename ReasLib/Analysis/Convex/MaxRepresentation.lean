@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RegularizedMax
 public import ReasLib.Analysis.Convex.UniformConvexity.FirstOrder
 import Mathlib.Tactic.Linarith
+
+/-!
+# Max representations with uniformly convex dual penalties
+
+A max representation expresses an objective as the supremum of a linear coupling
+minus a differentiable, uniformly convex penalty over a closed dual feasible set.
+A supplied selector attains this supremum. The power modulus makes the dual
+maximand strictly concave and gives uniqueness of the selected maximizer.
+
+In a real Hilbert space, the same modulus strengthens the penalty's first-order
+lower bound by a positive multiple of a power of the distance.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 6.
+-/
 
 public section
 

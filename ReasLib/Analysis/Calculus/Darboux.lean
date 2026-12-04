@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Darboux
+
+/-!
+# Darboux's theorem for ordinary real derivatives
+
+If a real function is differentiable within a nondegenerate closed interval
+and differentiable at both endpoints, its ordinary derivative attains every
+value strictly between the two endpoint derivatives at an interior point.
+This formulation uses the intermediate value property of the within-interval
+derivative and identifies it with the ordinary derivative where needed.
+-/
 
 open Set Filter
 open scoped Topology

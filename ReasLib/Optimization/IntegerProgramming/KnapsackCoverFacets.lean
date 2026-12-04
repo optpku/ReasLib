@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace.Facet
@@ -6,6 +12,21 @@ import Mathlib.Data.Finset.CastCard
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Facets from minimal knapsack covers
+
+Fix the coordinates outside a cover `C` to zero in the binary knapsack polytope.
+If every item fits individually, the inequality that selects at most
+`|C| - 1` items from `C` defines a facet of this restricted polytope exactly
+when `C` is minimal. For a minimal cover, selecting all but one of its items
+gives feasible points on the equality face.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.1.
+-/
 
 @[expose] public section
 

@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Derived
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 
+/-!
+# Imports for base sections of sheaves of modules
+
+This module gathers change of rings for presheaves of modules and limits of rings
+and modules. It also re-exports derived categories of modules and sheaves of
+modules, together with the construction of total right derived functors via
+K-injective complexes.
+-/
+
 public section
 
 open CategoryTheory CategoryTheory.Limits

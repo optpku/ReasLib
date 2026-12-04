@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Pi
@@ -9,6 +15,25 @@ public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Optimization.LinearProgramming.ImplicitEquality
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Data.Fin.Tuple.Basic
+
+/-!
+# Row restriction and irredundancy
+
+Restricting a matrix and right-hand side to a chosen set of rows gives the
+polyhedron defined by just those inequalities. Multipliers on the selected
+rows can be extended by zero to recover the same linear combinations in
+the original row space.
+
+A row is irredundant when deleting it strictly enlarges the feasible set.
+Every finite system has an equivalent presentation in which each row
+that is not an implicit equality is irredundant. The construction keeps
+the original dimensions by replacing discarded rows with `0 ≤ 0`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 3.9.
+-/
 
 public section
 

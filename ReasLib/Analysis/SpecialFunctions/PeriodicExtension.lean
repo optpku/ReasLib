@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Field.Periodic
@@ -6,6 +12,21 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Extensions of period one
+
+`onePeriodicExtension` composes a function with the fractional-part map, giving
+a function of period one that agrees with the original on `[0, 1)`. Two real
+functions of period one agree everywhere if they agree on `[0, 1]`. An affine
+formula for a periodic function on an interval translated by one can also be
+pulled back to the original interval by adjusting the intercept.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming*, Sections 6.3.1 and 6.5.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.LargeDeviations.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Uniqueness of large deviations rate functions
+
+A family of probability measures on a pseudometric space has at most one
+lower semicontinuous rate for a given large deviations principle. The proof
+compares the lower bound on an open ball with the upper bound on a containing
+closed ball. The result applies along a nontrivial filter and specializes
+to the positive-scale limit at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

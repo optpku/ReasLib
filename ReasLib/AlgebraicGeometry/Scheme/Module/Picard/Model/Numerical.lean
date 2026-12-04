@@ -14,6 +14,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.Degree
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.IntersectionPairing
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.Weight
 
+/-!
+# Numerical Picard groups of models
+
+This module re-exports the Picard map of a numerical type, whose matrix is obtained by
+dividing each row of the intersection matrix by the corresponding component weight.
+It also collects imports for Picard exact sequences, the intersection pairing on
+special-fibre components, and the degrees of their global-sections algebras over the
+residue field. The cohomology imports provide the action of global sections on scheme
+cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

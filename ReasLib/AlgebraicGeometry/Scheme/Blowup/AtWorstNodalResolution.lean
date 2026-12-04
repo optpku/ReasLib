@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AtWorstNodal
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.SingularPointSequence
 
+/-!
+# Singular-point blowups and nodal morphisms
+
+This module re-exports singular-point blowup sequences, regularity, and smoothness
+alongside the theory of at-worst-nodal morphisms. In the latter theory, the singular
+subscheme of a syntomic morphism of relative dimension one is cut out by the first
+Fitting ideal of the relative differentials and is required to be unramified over
+the base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

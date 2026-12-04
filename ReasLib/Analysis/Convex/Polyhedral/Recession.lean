@@ -10,6 +10,22 @@ public import ReasLib.Analysis.Convex.Polyhedral.LinearMap
 public import ReasLib.Analysis.Convex.MixedHull.Recession
 import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration
 
+/-!
+# Recession cones of coordinate polyhedra
+
+The recession cone of a nonempty polyhedron is polyhedral. In a finite
+presentation by points and directions, the directions generate the
+recession cone together with the origin.
+
+Real dilates are also polyhedral. In weighted set sums, the module gives
+polyhedrality for the convention that uses the recession cone at weight
+zero and the ordinary dilate at nonzero weights.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 public section
 
 open scoped Pointwise

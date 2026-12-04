@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.QOrder
@@ -9,6 +14,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# An alternating factorial example for Q-convergence
+
+The sequence alternates between `1 / (n + 1)!` and `2 / (n + 1)!`
+after its initial term. The norm of each step divided by the current
+error tends to one, while the next-to-current error ratio is two at every
+odd index. Thus the limit of the normalized step lengths alone does not
+imply Q-superlinear convergence.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 1.5.
+-/
 
 public section
 

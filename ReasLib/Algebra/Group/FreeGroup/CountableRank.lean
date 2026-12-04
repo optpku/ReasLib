@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.Algebra.Group.End
+
+/-!
+# A countable-rank subgroup of a rank-two free group
+
+If `a` and `b` are the two free generators, the conjugates `a⁻ⁿ b aⁿ` for
+natural numbers `n` freely generate a subgroup. The homomorphism
+`FreeGroup.countableRankEmbedding` sends the generator indexed by `n` to
+this conjugate, and its injectivity is proved using a permutation action
+on `ℤ × FreeGroup ℕ`. On the fibre over zero, the embedded group acts by
+left multiplication on the free group on `ℕ`.
+-/
 
 public section
 

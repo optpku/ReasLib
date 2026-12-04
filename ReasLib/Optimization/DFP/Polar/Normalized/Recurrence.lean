@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.Polar.Normalized.Dynamics
+
+/-!
+# The normalized two-step recurrence for polar DFP
+
+The analytic scale update advances the prescribed inverse cube-root scale
+sequence, and the stage angles agree with the corresponding polar angle
+increments. Unpacking the matrix entries through the two stages and rescaling
+at the next cycle shows that the normalized even states follow the normalized
+two-step map exactly.
+-/
 
 public section
 

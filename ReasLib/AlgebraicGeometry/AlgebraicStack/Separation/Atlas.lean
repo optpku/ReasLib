@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Separation.Object
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Flat
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.LocallyOfFinitePresentation
 
+/-!
+# Separation and morphism properties for algebraic stack atlases
+
+This module re-exports the separation API for algebraic stacks, including the
+Deligne–Mumford, quasi-Deligne–Mumford, separated, and quasi-separated conditions.
+It also re-exports flatness and local finite presentation for representable
+morphisms of categories fibred in groupoids.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

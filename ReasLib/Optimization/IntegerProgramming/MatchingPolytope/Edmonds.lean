@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Constraints
@@ -8,6 +14,24 @@ import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Edmonds' matching polytope theorem
+
+For a finite simple graph, the convex hull of matching incidence vectors is
+exactly the set of nonnegative edge weights with incident weight at most one at
+each vertex and weight at most `(|U| - 1) / 2` inside each odd vertex set
+`U`. To obtain a convex decomposition of a feasible vector, the proof lifts
+it to a graph with two copies of each vertex and joins the copies by edges
+carrying the unused incident weight. A decomposition into perfect matchings
+of the doubled graph projects to a decomposition into matchings of the original
+graph.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.4.4.
+-/
 
 public section
 

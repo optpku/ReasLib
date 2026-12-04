@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Righ
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocallyOfType
 public import ReasLib.RingTheory.RingHom.Perfect.Basic
 
+/-!
+# Blowup tools for right-adjoint base change
+
+This module collects the punctured affine plane, the universal property of blowups,
+and the construction of an ideal sheaf on an affine spectrum from a ring ideal.
+It also re-exports the right-adjoint base change interfaces, local type conditions
+on scheme morphisms, and perfect ring maps.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

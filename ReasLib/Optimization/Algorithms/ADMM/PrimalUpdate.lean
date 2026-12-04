@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Optimization.Problems.ADMM
 public import ReasLib.Optimization.Duality.ADMM
 public import ReasLib.Order.Minimizer
+
+/-!
+# Joint and alternating ADMM primal updates
+
+For the constraint `A x + B z = c`, the joint primal update minimizes the
+sum of the two extended-real objectives and a squared residual shifted by
+the scaled multiplier. Completing the square relates this objective to the
+augmented Lagrangian up to a constant depending only on the multiplier.
+
+The alternating update minimizes first in `x` with the old `z` fixed, then
+in `z` with the new `x` fixed. Both trajectory definitions update the
+multiplier by adding the penalty parameter times the new constraint residual.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

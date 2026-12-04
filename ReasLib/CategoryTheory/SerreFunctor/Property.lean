@@ -9,6 +9,17 @@ module
 public import ReasLib.CategoryTheory.SerreFunctor.Structure
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+/-!
+# The Serre property of an endofunctor
+
+In a linear category over a field `k`, `Functor.IsSerre k F` says that the Hom
+spaces are finite-dimensional, that `F` is a linear autoequivalence, and that
+there exists a family of linear isomorphisms from `X ⟶ Y` to the dual of
+`Y ⟶ F.obj X`, natural in both objects.
+
+`Functor.IsSerreWith` takes the linear structure on the category explicitly.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -26,6 +26,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.LocalCohomology.ChangeOfGenerators
 
+/-!
+# Affine equation charts for the local cohomology fundamental class
+
+An `EquationPresentation` records an affine open and a finite list of sections
+generating the ideal of a closed immersion on that open. It provides the restricted
+immersion and the coefficient functor given by restricting to the chart, pulling
+back to the closed subscheme, and pushing forward again.
+
+The cartesian restriction square gives a canonical comparison between the two
+pullback composites for the coefficient sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape Opposite

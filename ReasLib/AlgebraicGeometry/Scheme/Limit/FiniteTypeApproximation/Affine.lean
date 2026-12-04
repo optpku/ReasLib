@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.Existence
 
+/-!
+# Affine inputs for finite-type approximation of schemes
+
+This module re-exports the factorization diagrams used in scheme approximation
+and the directed algebra approximation imports used in the affine setting.
+It also makes available limits of schemes and the finite-type and
+finite-presentation APIs for scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

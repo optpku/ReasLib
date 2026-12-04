@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficients in degrees 32 to 47
+
+This module tabulates the integer coefficients of the first-kind Chebyshev
+polynomials `T_32` through `T_47`. Each row lists coefficients in
+ascending powers, including zeros at powers of parity opposite to the degree.
+-/
 
 @[expose] public section
 

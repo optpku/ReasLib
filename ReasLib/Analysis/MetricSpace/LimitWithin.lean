@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Order.Filter.Basic
+
+/-!
+# Punctured limits in metric spaces
+
+A point is a cluster point of a set if it lies in the closure of the set with
+that point removed. The epsilon–delta limit `metricLimitWithin` agrees with
+filter convergence along the corresponding punctured neighborhood. At a cluster
+point the limit is unique, and it can be tested on sequences in the set that
+avoid the point and converge to it.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis*, Volume I, Chapter 7, Section 7.5.
+-/
 
 open Filter Topology
 

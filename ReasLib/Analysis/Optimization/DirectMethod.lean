@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -15,6 +16,20 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# The direct method in real Hilbert spaces
+
+A coercive, sequentially weakly lower semicontinuous real objective attains its
+minimum on any nonempty closed convex subset of a real Hilbert space. Coercivity
+bounds a minimizing sequence, and the weak limit of a convergent subsequence
+remains feasible and attains the infimum. Strict convexity on the feasible set
+makes the minimizer unique.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 open Filter
 

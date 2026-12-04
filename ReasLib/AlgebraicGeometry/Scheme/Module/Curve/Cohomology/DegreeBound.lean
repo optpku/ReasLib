@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.Degree
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Genus
 
+/-!
+# Imports for degree bounds in curve cohomology
+
+This module re-exports ideal subobjects of schemes and the construction that
+views them as sheaves of modules. It also exports the degree over the base
+field of the field of global sections of a proper integral scheme and numerical
+genus invariants for proper varieties.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

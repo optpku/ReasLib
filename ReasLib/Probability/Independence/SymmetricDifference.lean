@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
+
+/-!
+# Independence of an exclusive-or event in a product space
+
+Consider one designated measurable set in each factor of a product probability
+space. If the second set and its complement have equal probability, the event
+that exactly one coordinate lies in its designated set is independent of every
+measurable event determined by the first coordinate.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

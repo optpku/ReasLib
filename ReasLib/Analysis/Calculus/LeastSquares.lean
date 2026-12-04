@@ -11,6 +11,20 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
 
+/-!
+# Linear and nonlinear least squares
+
+For an affine residual `A x - b`, the gradient of the scaled squared norm
+is `(2 * c) • A.adjoint (A x - b)`. The half squared residual is smooth,
+and the derivative of its gradient is the constant operator `A.adjoint ∘ A`.
+The module also defines the regularized linear Hessian matrix `Kᵀ K + α I`.
+
+For nonlinear Euclidean residuals, the module defines the half squared-norm
+objective and the matrix formulas `Jᵀ r` and `Jᵀ J + ∑ᵢ rᵢ ∇²rᵢ`.
+A zero residual gives a global minimizer and makes both the gradient formula
+and the residual-weighted Hessian correction vanish.
+-/
+
 @[expose] public section
 noncomputable section
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]

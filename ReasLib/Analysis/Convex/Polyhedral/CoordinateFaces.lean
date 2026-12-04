@@ -12,6 +12,21 @@ public import ReasLib.Analysis.Convex.Polyhedral.CoordinateHalfspaces
 public import ReasLib.Analysis.Convex.Face.RelativeInterior
 public import ReasLib.Analysis.Normed.ClosedBall
 
+/-!
+# Faces of coordinate polyhedra
+
+A convex face of a polyhedron in real coordinate space is itself polyhedral.
+For a nonempty convex face, the defining inequalities that are tight at a
+relative interior point cut the face out of the ambient polyhedron.
+
+A finite halfspace presentation also implies that the family of faces is
+finite, by classifying points according to which inequalities are tight.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

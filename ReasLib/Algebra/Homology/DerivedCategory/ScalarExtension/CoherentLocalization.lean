@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Functor.Exact.
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.RingHom.Flat
 
+/-!
+# Scalar extension and localization at a prime
+
+This module re-exports localization of commutative rings at prime ideals and the
+change-of-rings results relating flatness to exactness of extension of scalars.
+It also exposes finite presentation of modules and the action of exact functors on
+bounded-below derived categories with cohomology in a specified object property.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

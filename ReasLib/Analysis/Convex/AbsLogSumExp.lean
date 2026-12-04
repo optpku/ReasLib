@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LogSumExp
@@ -8,6 +14,18 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Log-sum-exp of absolute coordinates
+
+`logSumExpAbs` takes the logarithm of the sum of the exponentials of the
+absolute coordinates of a Euclidean vector. It bounds each absolute
+coordinate from above and is convex on the entire space.
+
+`centeredLogSumExpAbs` subtracts the value at the origin. In positive
+dimension, this centered function bounds the mean absolute coordinate
+from below.
+-/
 
 @[expose] public section
 

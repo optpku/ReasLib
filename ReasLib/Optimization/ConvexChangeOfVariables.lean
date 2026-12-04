@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Convex.Function
+
+/-!
+# Nonlinear changes of variables for convex minimization
+
+An invertible change of variables `u` transports a global minimizer `uStar` of
+a convex potential `φ` to a global minimizer `u.symm uStar` of `φ ∘ u`.
+On the sublevel set through the image of the starting point, the module records
+differentiability of the inverse and attained bounds on its derivative norm
+and on the distance to `uStar`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004),
+  Chapter 4.
+-/
 
 @[expose] public section
 

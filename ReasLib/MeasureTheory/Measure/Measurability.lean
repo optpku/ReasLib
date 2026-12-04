@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.GiryMonad
+
+/-!
+# Measurability of families of finite measures
+
+A family of finite measures is measurable when evaluation on every set
+in a generating π-system is measurable and the π-system contains the
+whole space. The same criterion works when the π-system contains all
+terms of an increasing exhaustion of the space, since the total mass
+is then the supremum of the corresponding measurable evaluations.
+-/
 
 public section
 

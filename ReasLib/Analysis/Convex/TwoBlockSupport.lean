@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
@@ -12,6 +17,25 @@ public import ReasLib.Analysis.Convex.SubdifferentialExistence
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Supporting inequalities for two-block convex objectives
+
+The split objective combines a jointly convex real-valued function on a
+product space with an extended-real penalty on the second block. The module
+derives supporting inequalities for the separate slices and passes a
+supporting inequality on the product to the partial infimum when its base
+value is attained.
+
+At a finite attained minimum over the second block, the corresponding frozen
+slice touches the marginal from above. If the slice is differentiable there,
+its Fréchet derivative gives an affine lower bound on the marginal at
+competitors with value above minus infinity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 14.
+-/
 
 @[expose] public section
 

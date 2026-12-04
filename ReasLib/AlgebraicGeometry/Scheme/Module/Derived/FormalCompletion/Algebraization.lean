@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion.PseudoCoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion.OpenSections
 
+/-!
+# Algebraization of complexes on formal completions
+
+This module collects pseudo-coherence and derived sections on opens of a
+formal completion. It provides the setting for asking when a compatible
+system of complexes on the infinitesimal thickenings comes from a complex
+on the original scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

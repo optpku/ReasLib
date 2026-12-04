@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.CyclicMonotonicity
 public import ReasLib.Optimization.Proximal.CoordinateProx
+
+/-!
+# Maximal monotonicity of the coordinate subdifferential
+
+The coordinate subdifferential of a closed proper convex extended-real function
+is maximal monotone. The proof uses surjectivity of the sum of the identity
+and the subdifferential, supplied by the proximal construction. Consequently,
+every monotone relation containing the coordinate subdifferential coincides
+with it.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Sequences
+
+/-!
+# Compactness in metric spaces
+
+In a proper metric space, a set is sequentially compact exactly when it
+is closed and bounded. Sequential compactness implies completeness
+and boundedness for a whole metric space. An open cover of a sequentially
+compact set has a Lebesgue number, a uniform positive radius for which
+each ball centered in the set lies in a cover member.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Chapter 1.
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis, Volume I* (2025), Chapter 7.
+-/
 
 @[expose] public section
 

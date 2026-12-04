@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
@@ -5,6 +10,20 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Analysis.Convex.PolyhedralExtremeRay
+
+/-!
+# Projection cones of matrices
+
+The projection cone of a real matrix `B` consists of the nonnegative row
+multipliers `u` satisfying `uB = 0`. It is polyhedral and pointed. A finite
+generating family can be pruned to extreme-ray generators, and a finite family
+of generators representing every extreme ray generates the cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.15.
+-/
 
 public section
 

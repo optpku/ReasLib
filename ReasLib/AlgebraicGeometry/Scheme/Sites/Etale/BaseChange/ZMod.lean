@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Composition of étale pullbacks with residue class coefficients
+
+For sheaves of modules over `ZMod n` on small étale sites,
+`zmodSheafPullback_comp` identifies successive inverse images with inverse
+image along the composite scheme morphism. The natural isomorphism comes
+from the composition isomorphism for pullback on the sites and the
+adjunctions between inverse and direct image.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

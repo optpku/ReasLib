@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Defs
@@ -7,6 +13,21 @@ import Mathlib.Data.Fintype.Pi
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Choose
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Maximal infeasible relaxations of integer inequalities
+
+Suppose a finite system of integer-valued inequalities is infeasible and
+deleting any single row makes it feasible. There are nonnegative integer
+increments to the bounds that leave the system infeasible. For each row,
+some point exceeds its relaxed bound by exactly one and satisfies all other
+relaxed bounds, so increasing any one bound further restores feasibility.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Aff
 public import ReasLib.AlgebraicGeometry.Scheme.StandardZariskiCover
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Pseudo-coherence and standard Zariski covers of affine space
+
+This module reexports derived restriction to open subschemes alongside the framework for
+pseudo-coherence on affine space. It also provides standard Zariski covers of a scheme, whose
+members are the principal opens of a finite family of global sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory

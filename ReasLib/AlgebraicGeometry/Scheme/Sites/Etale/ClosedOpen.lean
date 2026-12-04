@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianExtensionByZer
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Complement
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
+/-!
+# The adjunction unit for a closed immersion
+
+For a closed immersion `i : Z ⟶ X` and an abelian sheaf `F` on the small étale
+site of `X`, `closedOpenUnit` is the canonical map from `F` to the direct image
+of its inverse image on `Z`. This is the closed-immersion map used in
+open–closed localization.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

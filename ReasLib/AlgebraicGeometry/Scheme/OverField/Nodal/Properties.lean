@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
 public import ReasLib.Topology.KrullDimension.Equidimensional
 
+/-!
+# Nodality and related scheme properties
+
+This module re-exports the pointwise definitions of nodes and ordinary double
+points alongside geometric reducedness, the Gorenstein property, and
+equidimensionality in Krull dimension.
+-/
+
 @[expose] public section
 
 open TopologicalSpace

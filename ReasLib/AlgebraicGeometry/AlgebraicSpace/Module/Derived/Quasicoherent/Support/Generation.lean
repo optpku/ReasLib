@@ -16,6 +16,15 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Triangulated.Generators
 public import Mathlib.Topology.Sets.Closeds
 
+/-!
+# Imports for generation with support on algebraic spaces
+
+This module re-exports the support and shift machinery for complexes with quasi-coherent
+cohomology, along with perfect complexes and the topology of algebraic-space points.
+It also re-exports triangulated generation and orthogonality, including the criterion that
+the right orthogonal to all shifts of a generating family consists of zero objects.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory TopologicalSpace

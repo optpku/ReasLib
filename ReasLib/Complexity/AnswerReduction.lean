@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Complexity.PolynomialTime
 public import ReasLib.Optimization.Problems.Computational
+
+/-!
+# Polynomial-time answer and many-one reductions
+
+An answer reduction translates a decision instance to an instance of a
+computational problem and recovers the correct Boolean answer from every
+solution of the translated instance. Translation and recovery have
+polynomial bounds in the encoding sizes of their inputs. When the
+intermediate problem is a decision problem, two answer reductions compose.
+
+A many-one reduction between decision problems preserves the Boolean
+answer under translation. These reductions compose and each induces an
+answer reduction to the associated computational problem.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 @[expose] public section
 

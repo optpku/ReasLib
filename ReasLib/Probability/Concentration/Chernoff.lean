@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Moments.Basic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Two-sided Chernoff bound
+
+For a real random variable, the probability that its absolute value exceeds a
+threshold is bounded by the sum of the upper-tail bounds for the variable and
+its negative. With a nonnegative exponential parameter and both exponentials
+integrable, this gives the common exponential factor times the sum of the two
+moment-generating functions.
+-/
 
 public section
 

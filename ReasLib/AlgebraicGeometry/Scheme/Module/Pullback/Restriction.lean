@@ -8,6 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
+/-!
+# Pullback and restriction of scheme modules
+
+For a morphism `j : Y ⟶ X` and an open `U` of `X`, `pullbackRestrictIso`
+identifies the pullback of a module restricted to `U` with the restriction of its
+pullback to the inverse image of `U`. The isomorphism uses the identification of
+restriction with pullback along an open immersion and the commutativity of the
+square defining the restricted morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

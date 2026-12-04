@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.ENNReal.Holder
 public import Mathlib.Data.Real.ConjExponents
+
+/-!
+# Lower bounds for Hölder-conjugate exponents
+
+Each exponent of a Hölder-conjugate pair in `ℝ≥0∞` is at least one. This module
+packages both bounds as `Fact` instances that can be supplied to constructions on
+`Lᵖ` spaces. It also supplies the bound for the canonical conjugate exponent by
+typeclass inference.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 1.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+-/
 
 @[expose] public section
 

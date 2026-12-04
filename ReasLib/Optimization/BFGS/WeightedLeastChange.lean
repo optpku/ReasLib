@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.InverseUpdate
 public import ReasLib.Optimization.Broyden.WeightedLeastChange
 import ReasLib.Optimization.Broyden.Specializations
+
+/-!
+# Weighted least-change characterization of inverse BFGS
+
+The inverse BFGS update is the unique symmetric matrix satisfying the inverse
+secant equation that minimizes the weighted Frobenius distance to the current
+inverse approximation. The result assumes positive secant curvature and a
+symmetric nonsingular weight `M` satisfying `M s = M⁻¹ y` for the step `s`
+and gradient difference `y`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

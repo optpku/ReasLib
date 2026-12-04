@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.GroupScheme.Subgroup
 public import ReasLib.CategoryTheory.Monoidal.Grp.Factorization
 
+/-!
+# Factorization criteria for subgroup schemes
+
+An open or closed immersion `H ⟶ G` over the base admits a compatible group
+structure on `H` exactly when the unit of `G` and the multiplication and inverse
+restricted to `H` factor through the immersion. The module constructs bundled
+subgroups from these factorizations and shows that extracting the factor maps
+from a subgroup and rebuilding it recovers the original subgroup.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry.Scheme

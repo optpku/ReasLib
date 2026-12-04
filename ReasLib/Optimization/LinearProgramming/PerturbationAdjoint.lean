@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Adjoint
@@ -5,6 +10,16 @@ import Mathlib.Algebra.Order.Pi
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Adjoint of a linear-programming perturbation
+
+The perturbation bifunction assigns the linear objective to nonnegative vectors
+satisfying `b - A x ≤ u` and takes the value `⊤` outside that region. Its
+adjoint at `(q, p)` equals `p ⬝ᵥ b` when `p ≥ 0` and `c - Aᵀ p - q ≥ 0`.
+A negative component of either vector gives an unbounded infimum, with adjoint
+value `⊥`.
+-/
 
 @[expose] public section
 

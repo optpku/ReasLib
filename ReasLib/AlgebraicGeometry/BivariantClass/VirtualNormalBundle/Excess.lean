@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.Close
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.RankDecomposition
 public import ReasLib.AlgebraicGeometry.ChowCohomology.Restriction
 
+/-!
+# Chow cohomology imports for excess intersection
+
+This module re-exports the closed-immersion deformation imports together with
+restriction in operational Chow cohomology and Chern classes assembled over
+clopen rank loci. The latter give classes degree by degree and total classes
+in completed Chow cohomology when the ranks are unbounded.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

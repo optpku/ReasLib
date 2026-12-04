@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Legendre
@@ -12,6 +18,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic perspective with an added square
+
+The extended-real function equals `y² / (2x) + y²` for `x > 0`
+and `y ≥ 0`, takes value zero at the origin, and takes positive
+infinity elsewhere. It is strictly convex on the open positive
+quadrant, which is the relative interior of its effective domain.
+
+Every point of the nonnegative horizontal axis has a subgradient.
+The function vanishes along this axis, so it fails essential strict
+convexity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 @[expose] public section
 

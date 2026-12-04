@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Modification
@@ -5,6 +11,21 @@ public import ReasLib.Probability.Process.Basic
 public import ReasLib.Topology.Order.Interval
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Separation.Hausdorff
+
+/-!
+# Indistinguishability of right-continuous processes
+
+Two almost surely right-continuous processes with values in a Hausdorff space
+are indistinguishable if they agree almost surely at each time in a countable
+right-dense set. Countability gives a common null set for agreement on those
+times, and uniqueness of right limits extends agreement to the full paths.
+In particular, right-continuous modifications on a real interval are
+indistinguishable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

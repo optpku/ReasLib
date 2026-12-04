@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Analysis.Complex.Exponential
 public import ReasLib.Optimization.Optimality.RelativeAccuracy
+
+/-!
+# Relative-scale approximation
+
+A relative-scale approximation to a positive maximum lies between that maximum
+and the maximum multiplied by `exp (-δ)` for a positive tolerance `δ`.
+Taking reciprocals turns these bounds into multiplicative relative accuracy
+with tolerance `exp δ - 1`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 @[expose] public section
 

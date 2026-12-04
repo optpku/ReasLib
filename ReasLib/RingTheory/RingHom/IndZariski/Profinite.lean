@@ -12,6 +12,15 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.Separation.Hausdorff
 
+/-!
+# Ind-Zariski maps and profinite topology
+
+This module re-exports the ind-Zariski connected-components interface, which
+brings together ind-Zariski ring maps, pullbacks of connected components,
+and the Zariski topology on prime spectra. It also re-exports Mathlib's
+notions of total disconnectedness, homeomorphism, and Hausdorff separation.
+-/
+
 @[expose] public section
 
 universe u v

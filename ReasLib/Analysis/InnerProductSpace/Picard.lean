@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -9,6 +14,24 @@ Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b6274
 public import ReasLib.Analysis.InnerProductSpace.Fejer
 public import ReasLib.Analysis.Convex.WeakClosed
 public import ReasLib.Analysis.InnerProductSpace.Demiclosed
+
+/-!
+# Convergence of Picard iterates
+
+Let `T` be a nonexpansive self-map of a closed convex subset of a real
+Hilbert space. If `T` has a fixed point and the residuals `xₙ - T xₙ`
+of a Picard orbit tend to zero in norm, the orbit converges weakly to a
+fixed point. Fejér monotonicity and demiclosedness identify the limit.
+
+For a domain symmetric about the origin and an odd map, the same
+residual condition gives convergence in norm. Oddness and the
+parallelogram identity make the orbit Cauchy.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 5.
+-/
 
 public section
 

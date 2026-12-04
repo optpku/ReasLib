@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Fin.Embedding
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
 public import ReasLib.Optimization.LagrangianRelaxation
 public import ReasLib.Optimization.LinearProgramming.StandardForm
+
+/-!
+# Lagrangian relaxations for mixed-integer maximization
+
+Dualizing the equality block with unrestricted multipliers leaves the
+inequalities, nonnegativity, and integrality of the designated leading
+coordinates in the base set. For each multiplier, the extended-real
+relaxation value bounds the original maximization value from above because
+the equality penalty vanishes at feasible points.
+
+For a split into two mixed-integer base sets, the module defines the
+Lagrangian for the equality of the two copies, its dual value, and the
+maximization value over the intersection of the separate convex hulls.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.5.
+-/
 
 public section
 

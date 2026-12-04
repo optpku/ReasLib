@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Data.EReal.Function
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Analysis.Convex.Conjugate.Attained
 import ReasLib.Analysis.InnerProductSpace.Quadratic
+
+/-!
+# Affine-quadratic proximal subproblems
+
+A supporting plane with the prescribed slope certifies that its support
+point uniquely minimizes the objective after adding a linear tilt and
+half the squared distance to a center. Completing the square expresses
+the augmented objective gap as the support gap plus half the squared
+distance to the candidate.
+
+For continuous strongly convex functions with the stated quadratic lower
+bound on a finite-dimensional inner product space, the augmented
+objective has a unique minimizer for every center and tilt. The
+minimizer also uniquely solves the extended-real formulation.
+-/
 
 @[expose] public section
 

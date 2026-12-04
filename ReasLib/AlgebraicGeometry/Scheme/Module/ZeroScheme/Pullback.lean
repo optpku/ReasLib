@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme
 
+/-!
+# Imports for base change of zero schemes
+
+This module gathers the zero scheme of a global section of an invertible module
+and the pullback operations on invertible modules and their sections. It also
+re-exports functoriality of ideal sheaves, which describes how the defining ideal
+of a closed subscheme transforms under a scheme morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Integral
@@ -8,6 +14,20 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# An integral triangular equality system
+
+An explicit upper triangular integer matrix has a two-by-two minor of determinant
+two, so it fails total unimodularity. For every integer right-hand side, back
+substitution gives a unique solution and all its coordinates are integers.
+Each real equality fiber is therefore an integral singleton.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 open scoped Matrix IntegerVectorNotation
 

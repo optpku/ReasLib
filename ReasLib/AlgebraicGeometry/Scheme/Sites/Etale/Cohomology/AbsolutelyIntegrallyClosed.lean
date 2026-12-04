@@ -12,6 +12,14 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.RingTheory.AbsolutelyIntegrallyClosed
 
+/-!
+# Étale cohomology and absolutely integrally closed rings
+
+This module re-exports affine schemes, the small étale site, constant sheaves,
+and sheaf cohomology. It also exports the ring property that every monic
+polynomial splits, for use with spectra of absolutely integrally closed rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

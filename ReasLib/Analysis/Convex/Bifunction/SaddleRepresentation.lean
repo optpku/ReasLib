@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SaddleEquivalence
@@ -5,6 +11,22 @@ public import ReasLib.Analysis.Convex.Bifunction.ImageClosed
 public import ReasLib.Analysis.Convex.Bifunction.Domain
 import ReasLib.Analysis.Convex.Bifunction.ProperAdjoint
 public import Mathlib.Analysis.Convex.Intrinsic
+
+/-!
+# Saddle representations of convex bifunctions
+
+For an image-closed convex bifunction, taking the Fenchel conjugate in the
+decision variable gives a concave-convex kernel. The bifunction's canonical
+class is the saddle-equivalence class of this kernel. If the kernel is closed,
+every member of its class is closed.
+
+`Bifunction.ClosedRepresentativeIdentities` records the partial closure,
+effective domain, conjugacy, and relative interior identities for a
+representative. These identities imply saddle properness when the bifunction
+is image-closed and proper and its canonical kernel equals the coordinate
+adjoint pairing. `Bifunction.HasUniqueClosedClassRealizations` states the
+converse realization property as a proposition.
+-/
 
 @[expose] public section
 

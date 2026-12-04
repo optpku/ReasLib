@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# Points of the projective spectrum in the prime spectrum
+
+For a graded commutative ring `A`, `ProjectiveSpectrum.toPrimeSpectrum`
+sends a projective spectrum point to the point of `Spec A` given by its
+underlying prime ideal, forgetting the homogeneity and the avoidance of
+the irrelevant ideal.
+-/
+
 @[expose] public section
 
 universe u v

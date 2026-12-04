@@ -11,6 +11,17 @@ public import Mathlib.CategoryTheory.Limits.IsLimit
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 
+/-!
+# Relative finite-presentation approximation of algebraic spaces
+
+For a morphism X to Y of algebraic spaces over a scheme, this module defines
+what it means for a diagram indexed by the opposite of a preorder to
+approximate the morphism over Y. The source X is the limit of the diagram.
+The transition morphisms are affine, and each stage maps to Y by a morphism
+of finite presentation. Composing any limit projection with its stage map
+recovers the original morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

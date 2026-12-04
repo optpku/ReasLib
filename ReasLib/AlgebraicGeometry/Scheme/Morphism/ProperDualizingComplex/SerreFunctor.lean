@@ -17,6 +17,15 @@ public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.SerreFunctor.Property
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Serre functors and proper dualizing complexes
+
+This module brings together proper dualizing complexes, derived tensor
+products of perfect complexes, and the Gorenstein condition. It also
+re-exports the Serre functor property for linear categories over a field,
+which expresses natural duality between finite-dimensional Hom spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

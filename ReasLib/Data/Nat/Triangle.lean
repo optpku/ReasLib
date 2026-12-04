@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Order.Monotone.Basic
+
+/-!
+# Triangular numbers
+
+`Nat.triangle n` is the sum of the first `n` positive natural numbers.
+It starts at zero and increases from index `n` to index `n + 1` by
+`n + 1`. The sequence is strictly increasing and its term at `k + 1`
+is at least `k`.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 1.5.
+-/
 
 @[expose] public section
 

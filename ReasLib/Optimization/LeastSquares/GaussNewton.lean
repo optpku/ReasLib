@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -19,6 +25,22 @@ import ReasLib.Analysis.Matrix.EuclideanAction
 import ReasLib.Analysis.Matrix.FrobeniusOperatorNorm
 import ReasLib.Analysis.Matrix.InverseBounds
 import ReasLib.Analysis.Matrix.SpectrumExtrema
+
+/-!
+# Local convergence of Gauss–Newton
+
+The Gauss–Newton update for minimizing half the squared residual norm solves
+the normal equation using the Jacobian Gram matrix. The module bounds the
+one-step error by a linear term from the residual-dependent part of the Hessian
+plus a quadratic remainder. It also proves local Q-linear convergence under
+a spectral gap and local Q-quadratic convergence at a zero of the residual
+with positive definite normal matrix.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
@@ -13,6 +19,17 @@ public import ReasLib.Data.Int.PowerCache
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SixPowerCache
 import Mathlib.Tactic.Linarith
+
+/-!
+# Bernstein certificates for the start determinant
+
+The rational start determinant polynomial is strictly positive on eight dyadic
+subintervals of `[-1, 1]`. For each subinterval, an affine substitution takes
+the unit interval to the subinterval. After clearing denominators, a bounded
+integer encoding verifies the degree-512 Bernstein expansion, whose weights
+are all positive. The certificate for the remaining interval `[0, 1/2]`
+is re-exported here.
+-/
 
 @[expose] public section
 

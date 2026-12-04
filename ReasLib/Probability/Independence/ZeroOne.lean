@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.ZeroOne
 import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
+
+/-!
+# The zero–one law for limits of independent events
+
+For a sequence of jointly independent measurable events, the event that
+infinitely many occur and the event that all sufficiently late ones occur
+each have probability zero or one. Both events are measurable in the tail
+sigma-algebra, so Kolmogorov's zero–one law applies to each.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 open Filter MeasureTheory
 

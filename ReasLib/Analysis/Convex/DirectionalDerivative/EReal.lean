@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDirectionalDerivative
@@ -5,6 +10,22 @@ public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.Convex.PositiveHomogeneous
 public import ReasLib.Data.EReal.SMul
 public import Mathlib.Tactic.Ring
+
+/-!
+# Extended-real directional derivatives of convex functions
+
+At a finite point of an epigraph-convex function on a finite real product,
+the directional difference quotient is nondecreasing in the positive step
+size. Its limit as the step tends to zero exists in the extended reals
+and equals the infimum over positive steps. As a function of direction,
+the derivative is positively homogeneous and convex, vanishes in the zero
+direction, and is bounded below by the negative derivative in the opposite
+direction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 @[expose] public section
 

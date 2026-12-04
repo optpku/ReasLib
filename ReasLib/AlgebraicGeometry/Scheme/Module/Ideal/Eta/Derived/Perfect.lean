@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Ideal.Eta.Derived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 import Mathlib.Tactic.CrossRefAttribute
 
+
+/-!
+# Derived eta and perfect complexes on divisor charts
+
+This module re-exports the setting for derived eta associated to effective
+Cartier ideal sheaves on schemes and the theory of perfect complexes of module
+sheaves on ringed spaces. The divisor-chart imports supply affine-local
+nonzerodivisor generators, derived sections on opens, and determinantal ideals
+for eta presentations.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

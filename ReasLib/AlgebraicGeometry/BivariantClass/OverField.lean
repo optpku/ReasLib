@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Additive
 public import ReasLib.AlgebraicGeometry.ChowGroup.ExteriorProduct
 public import ReasLib.AlgebraicGeometry.ChowGroup.Reindex
 
+/-!
+# Imports for bivariant classes over a field
+
+This module re-exports bivariant additivity and the Chow modules for fundamental
+classes, exterior products, and changes of grading index. It also exports the
+description of the product of two schemes over a field as a pullback over the
+terminal scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

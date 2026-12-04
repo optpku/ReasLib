@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.FlatPullbackSections
 
+/-!
+# Punctured spectra and derived completion
+
+This module collects the construction of punctured spectra and the derived completeness
+condition for module complexes, expressed by vanishing of morphisms from complexes over
+localizations away from elements of the ideal. It also re-exports material on coherent
+sheaves, ideal sheaves on affine schemes, quotients of module sheaves by powers of an
+ideal sheaf, and global sections of perfect complexes under flat pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

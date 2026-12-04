@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.Function
@@ -9,6 +14,20 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.ExtendedIndicator
 import ReasLib.Analysis.Convex.FunctionClosure
 import ReasLib.Analysis.Convex.Polyhedral.Function.MaxAffine
+
+/-!
+# Subgradients of polyhedral convex functions
+
+A polyhedral convex function has a subgradient at every point where its
+value is finite, including boundary points of its effective domain.
+In a finite maximum of affine functions on the domain, the linear part
+of any affine function attaining the maximum at the point gives a
+supporting slope. For an indicator function the zero slope suffices.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 public section
 

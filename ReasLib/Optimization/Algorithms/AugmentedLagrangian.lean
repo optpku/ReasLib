@@ -1,8 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import ReasLib.Optimization.Constraints.MixedAugmentedLagrangian
 public import ReasLib.Optimization.Optimality.ApproximateMinimizer
+
+/-!
+# The augmented Lagrangian method for mixed constraints
+
+`AugmentedLagrangianMethod` records primal iterates, multipliers, and
+positive coordinatewise penalties for a problem with equality and
+inequality constraints. At each stage the next primal iterate
+approximately minimizes the current augmented Lagrangian. The signed
+residual determines the stopping test through its supremum norm and
+controls the multiplier and coordinatewise penalty updates.
+
+The run predicates express finite termination and the alternative
+that the original objective falls below every real threshold
+frequently along the trajectory.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

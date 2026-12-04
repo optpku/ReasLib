@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Perspective
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
+
+/-!
+# Perspective of a shifted indicator function
+
+For a set `C`, the perspective of one plus its extended indicator has value
+`t` at `(t, x)` when `t > 0` and `x ∈ t • C`. Everywhere else its value
+is `⊤`. If `C` is convex, this function has a convex real-height epigraph
+in the scale and vector variables.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 8.
+-/
 
 @[expose] public section
 

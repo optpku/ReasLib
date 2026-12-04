@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# Soft Big-O notation
+
+`Asymptotics.IsSoftBigO` compares two real-valued functions along a filter,
+relative to a natural-valued size function. It allows the comparison function
+to be multiplied by a natural power of `log (size + 2)` before applying
+ordinary Big-O. The notation `=Õ` records both the size function and the
+filter.
+-/
 
 public section
 

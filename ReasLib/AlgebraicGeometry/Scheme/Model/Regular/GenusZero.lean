@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
 
+/-!
+# Regular models in genus zero
+
+This module reexports the regular- and minimal-model setup together with the
+arithmetic-genus material for curves. It also reexports projective morphisms
+and their properness properties, and standard projective space as a scheme
+over an affine base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

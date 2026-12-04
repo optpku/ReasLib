@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint.Composition
 
+/-!
+# Detecting functor isomorphisms in the bounded-below category
+
+For two functors between bounded-below derived categories with quasi-coherent
+cohomology, `Plus.isoOfAmbientIso` lifts a natural isomorphism between their
+composites with the inclusion into the ambient unbounded derived category.
+The construction uses full faithfulness of that inclusion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

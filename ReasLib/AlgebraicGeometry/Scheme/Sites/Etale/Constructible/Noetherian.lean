@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Closure
 public import Mathlib.CategoryTheory.Subobject.NoetherianObject
 
+/-!
+# Constructible étale sheaves and Noetherian objects
+
+This module re-exports constructibility and its categorical closure framework
+together with the Noetherian object condition, which requires ascending chains
+of subobjects to stabilize. The local setup is for sheaves of sets, abelian
+groups, and modules on the small étale site of a Noetherian scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

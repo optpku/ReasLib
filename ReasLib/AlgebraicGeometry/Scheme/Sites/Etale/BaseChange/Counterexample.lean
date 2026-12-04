@@ -19,6 +19,14 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Condition
 
+/-!
+# Affine schemes and sheaves for étale base change
+
+This module re-exports affine spectra, scheme stalks, normality, and function
+fields. It also brings together algebraically closed fields, residue class
+rings, constant sheaves, and the setup for étale base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

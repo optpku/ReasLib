@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.ConditionNumber
@@ -9,6 +15,22 @@ import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Regularized Gram matrices
+
+For a real Jacobian `J`, the regularized normal matrix is `Jᵀ * J + μ • D`,
+where `D` is the damping matrix. The diagonal Levenberg–Marquardt choice
+takes `D` to be the diagonal of `Jᵀ * J`. For this choice, positive
+definiteness persists as `μ` increases. On positive damping parameters, the
+extended spectral condition number is antitone, with value `⊤` whenever the
+matrix fails to be positive definite.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapters 6 and 7.
+-/
 
 open Matrix
 

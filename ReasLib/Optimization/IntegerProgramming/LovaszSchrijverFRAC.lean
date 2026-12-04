@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver
@@ -7,6 +13,24 @@ public import ReasLib.Optimization.IntegerProgramming.StableSetRelaxations
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lovász–Schrijver relaxations of fractional stable sets
+
+The linear and semidefinite relaxations of the fractional stable set polytope
+have matrix descriptions indexed by the vertices and one homogenizing index.
+The column constraints are the scaled box and edge inequalities. For graphs
+indexed by finite ordinals these descriptions agree with the general
+Lovász–Schrijver operators after reindexing.
+
+The linear relaxation satisfies odd-cycle inequalities. The semidefinite
+relaxation also satisfies odd-antihole inequalities.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 open scoped BigOperators LovaszSchrijverNotation Matrix
 

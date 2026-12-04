@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.Data.Nat.Prime.Defs
 
+/-!
+# Frobenius crystals
+
+For an endofunctor `F` of a category, a `FrobeniusCrystal F` consists of an
+object `X` and a morphism `φ : F.obj X ⟶ X`. In a preadditive category,
+`FrobeniusCrystal.IsNondegenerate` at a prime `p` asks for a morphism
+`V : X ⟶ F.obj X` such that `φ ≫ V` is a nonnegative power of `p` times
+the identity of `F.obj X`.
+-/
+
 @[expose] public section
 
 universe u v

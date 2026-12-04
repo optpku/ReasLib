@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
+
+/-!
+# Coordinatewise convergence in the complex plane
+
+A complex-valued map converges along a filter exactly when its real and
+imaginary parts converge to the corresponding coordinates of its limit.
+The proof uses the continuous linear equivalence between `ℂ` and
+`ℝ × ℝ` and the convergence criterion for products.
+-/
 
 @[expose] public section
 

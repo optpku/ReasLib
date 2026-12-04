@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+
+/-!
+# A Gauss–Newton Hessian approximation
+
+At a fixed parameter, each direction acts on the solved state through the
+operator-valued derivative. The Hessian approximation is a bilinear form that pairs
+these state-space actions with a supplied linear weight, which can represent the
+inverse square of the state operator. The matrix formula evaluates these pairings
+on the standard Euclidean basis.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 6.
+-/
 
 @[expose] public section
 

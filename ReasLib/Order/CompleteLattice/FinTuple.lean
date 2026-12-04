@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Order.CompleteLattice.Basic
+
+/-!
+# Infima over dependent finite tuples
+
+In a complete lattice, the infimum of a function over dependent
+`Fin (n + 1)` tuples is an iterated infimum over the prefix and the last
+entry. The lemma `Fin.iInf_snoc` expresses the reindexing using `Fin.snoc`
+to reconstruct the full tuple.
+-/
 
 public section
 

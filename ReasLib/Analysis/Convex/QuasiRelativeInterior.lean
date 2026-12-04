@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RelativeInterior.Comparison
@@ -10,6 +15,25 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
+
+/-!
+# Quasirelative interiors of convex sets
+
+The segment from a quasirelative interior point to a point of the convex set
+stays in the quasirelative interior up to the far endpoint. In a separable
+real Hilbert space, a nonempty closed convex set has nonempty quasirelative
+interior, and that interior is dense in the set.
+
+Continuous linear maps send quasirelative interior points to quasirelative
+interior points of the image. For a convex set with nonempty quasirelative
+interior in a real Hilbert space and a finite-dimensional Hilbert target,
+the image of the quasirelative interior equals the relative interior of the image.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 public section
 

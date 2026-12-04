@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.Nat.Notation
+
+/-!
+# Binary lookup trees
+
+A `LookupTree` stores values at its leaves and natural-number split indices at its
+internal nodes. Lookup keeps the index on the left branch and subtracts the split
+on the right branch. Its reduction follows one branch at each split, so a
+balanced tree gives logarithmic lookup depth in the number of leaves. The module
+also defines a recursive leaf count.
+-/
 
 @[expose] public section
 

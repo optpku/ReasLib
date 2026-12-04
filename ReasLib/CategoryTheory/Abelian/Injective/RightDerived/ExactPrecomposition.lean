@@ -8,6 +8,20 @@ module
 
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 
+/-!
+# Exact precomposition of right derived functors
+
+For an additive exact functor `G : A ⥤ B` between abelian categories,
+`precompExactResolutionMap` compares the image of an injective resolution of `X`
+with an injective resolution of `G.obj X`. Exactness of the mapped complex
+and injectivity of the target terms allow the map to be constructed degree by degree.
+
+Applying an additive functor `F : B ⥤ C` and taking cohomology gives
+`precompExactComparisonApp`, the objectwise map
+`Rⁿ (G ⋙ F) (X) ⟶ (Rⁿ F) (G.obj X)`. The construction works for exact
+functors `G` that do not preserve injectives.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma, Yi Yuan, Zichen Wang, Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Order.Interval.Set.OrdConnected
+
+/-!
+# Order-connected sets
+
+A subset of a partial order is order-connected exactly when it contains the
+whole closed interval between every strictly ordered pair of its points. In a
+linear order, the corresponding criterion for an order-connected set with at
+least two distinct points can be phrased in terms of all points strictly
+between its members.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 1.4.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Quasi-sections of scheme morphisms
+
+A morphism `X ⟶ S` has a quasi-section if it acquires a section after base change along
+some finite surjective morphism `S' ⟶ S`. The predicate `HasQuasiSection` expresses
+this by requiring the projection `X ×[S] S' ⟶ S'` to be a split epimorphism.
+-/
+
 @[expose] public section
 
 universe u

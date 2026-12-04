@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
@@ -13,6 +19,23 @@ public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Clarke differential of a finite sum of absolute values
+
+For a finite family of continuously differentiable real-valued functions on
+a real Hilbert space, the Clarke differential of the sum of their absolute
+values consists of weighted sums of the gradients, viewed as dual
+functionals. The weight is the sign of the function value at the base point
+when that value is nonzero and ranges over `[-1, 1]` when it is zero.
+The Clarke directional derivative is the sum of the corresponding signed
+or absolute directional evaluations.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 14.
+-/
 
 @[expose] public section
 

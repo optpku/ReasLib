@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 
+/-!
+# Closed immersions of schemes over a base
+
+Given a closed immersion into a scheme over a base, the source becomes a scheme
+over that base by composing with the target's structure morphism. The instance
+`overHomMkIsClosedImmersion` identifies the underlying scheme map of the
+resulting morphism over the base as a closed immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

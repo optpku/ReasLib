@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Bounds and limits for conditional-gradient convergence
+
+The gap estimate converts an upper bound on `min s (s² / C)` into an upper bound on
+`s` by the maximum of the linear and square-root bounds. A decreasing real sequence
+bounded below has successive decreases tending to zero. The extended-real lemmas
+bound the objective at a subsequential limit by lower semicontinuity and allow a
+finite additive constant to pass through a sequential limit inferior.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

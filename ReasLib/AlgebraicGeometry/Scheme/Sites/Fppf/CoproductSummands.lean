@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Coproduct
 
+
+/-!
+# Imports for coproduct summands on fppf sites
+
+This module re-exports categorical products and the imports for coproducts on
+fppf sites. Those imports provide open and closed immersions of schemes,
+relative representability, and sheaves on slice sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Limits MorphismProperty

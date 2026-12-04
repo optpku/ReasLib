@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -15,6 +16,21 @@ import ReasLib.Analysis.Calculus.Gradient.Add
 import ReasLib.Analysis.Calculus.Gradient.SMul
 import ReasLib.Optimization.LineSearch.MixedConstraints
 import Mathlib.Data.Finset.BooleanAlgebra
+
+/-!
+# Euclidean KKT conditions for indexed constraints
+
+The Lagrangian subtracts the multiplier-weighted sum of the constraints from
+the objective. The KKT conditions impose primal feasibility, nonnegativity and
+complementary slackness for inequality multipliers, and a zero Euclidean
+Lagrangian gradient. The module derives the corresponding weighted derivative
+identity and proves existence of multipliers at differentiable feasible local
+minimizers under descent regularity or the Abadie constraint qualification.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 8.
+-/
 
 @[expose] public section
 

@@ -13,6 +13,16 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 
+/-!
+# Étale sheaves of sections with closed support
+
+For a closed immersion `i : Z ⟶ X` with open complement `j : U ⟶ X`,
+`onAmbient` assigns to an abelian étale sheaf `F` the kernel of the unit
+`F ⟶ j_* j^* F`. It consists of sections that vanish on the open complement.
+The functor `onClosed` takes its inverse image along `i` to obtain a sheaf on
+the small étale site of `Z`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

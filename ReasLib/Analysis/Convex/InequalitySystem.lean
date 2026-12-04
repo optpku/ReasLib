@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Sublevel
 public import ReasLib.Analysis.Convex.FunctionClosure
 public import ReasLib.Analysis.Convex.RecessionCone.Calculus
 public import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Convex inequality systems and their feasible sets
+
+`ConvexInequalitySystem` encodes weak and strict extended-real convex
+inequalities on a finite-dimensional real coordinate space. Its solution set
+is an intersection of weak and strict sublevel sets and is therefore convex.
+With only weak inequalities and closed real-height epigraphs, the solution
+set is also closed.
+
+For a consistent system of closed convex weak inequalities, the recession
+cone of the feasible set is the intersection of the recession cones of the
+individual zero sublevel sets.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 21 and 27.
+-/
 
 @[expose] public section
 

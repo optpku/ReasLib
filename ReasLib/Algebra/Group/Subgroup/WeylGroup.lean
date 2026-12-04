@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# Weyl groups of subgroups
+
+The Weyl group of a subgroup `H` of `G` is the quotient of its normalizer by
+`H` viewed as a subgroup of that normalizer. If `H` is normal in `G`, its
+normalizer is all of `G` and the Weyl group is canonically isomorphic to
+the ambient quotient `G ⧸ H`.
+-/
 
 @[expose] public section
 

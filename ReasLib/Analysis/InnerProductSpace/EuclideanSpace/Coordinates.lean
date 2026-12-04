@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunxi Duan, Zaiwen Wen, Xinyi Guo, Yijie Wang, Yuhao Jiang, Weiran Shi
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -8,6 +14,28 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.AffineSpace.Hyperplane
+
+/-!
+# Affine coordinates and coordinate blocks in Euclidean space
+
+An affine automorphism can put an affine span of dimension `m` into the
+coordinate subspace with all entries from index `m` onward zero. This
+subspace is affinely equivalent to the space of the first `m` coordinates.
+
+Appending coordinate blocks realizes products of sets and commutes with
+affine span and closure. Block projections describe coordinate sections,
+and projecting a suitable intersection with a graph describes a linear
+preimage. The height-one lift prepends a coordinate of value one and
+preserves distances and affine combinations.
+
+A linear functional is given by the inner product with its vector of
+values on the coordinate basis. In coordinates, the orthogonal complement
+of a linear map's range is the kernel of its adjoint.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 6, 7, 14, and 16.
+-/
 
 @[expose] public section
 

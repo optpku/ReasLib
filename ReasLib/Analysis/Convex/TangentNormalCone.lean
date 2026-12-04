@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -14,6 +15,22 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Topology.Sequences
+
+/-!
+# Positive tangent and inner normal cones
+
+At a point of a convex set in a real normed space, the positive tangent cone
+is the closure of the nonnegatively scaled feasible displacements. Its vectors
+are limits of such displacements along feasible sequences converging to the
+base point. For a closed convex set in a finite-dimensional real inner product
+space, the tangent cone is the negative polar of the inner normal cone, whose
+vectors pair nonpositively with every feasible displacement.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 1.
+-/
 
 @[expose] public section
 

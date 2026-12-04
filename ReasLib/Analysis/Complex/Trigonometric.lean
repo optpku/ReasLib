@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Analysis.Complex.Trigonometric
 
+/-!
+# Integer powers in complex trigonometry
+
+De Moivre's formula holds for complex arguments and every integer power.
+Writing `cos z + sin z * I` as `exp (z * I)` reduces the identity
+to the exponential law for integer multiples, including negative powers.
+-/
+
 @[expose] public section
 
 namespace Complex

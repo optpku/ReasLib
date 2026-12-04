@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.Trajectory
 public import ReasLib.Optimization.LineSearch.Scaling
 public import ReasLib.Optimization.QuasiNewton
+
+/-!
+# Dilation of exact-line-search BFGS trajectories
+
+For a nonzero scalar `c`, dilating the iterates by `c` transports a BFGS
+trajectory for `F` to one for the objective `x ↦ c^2 * F (c⁻¹ • x)`.
+The exact line-search step sizes and Hessian approximations are shared by the
+two runs.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen,
+  *The Minimum Q-Order of BFGS with Exact Line Search Is One* (2026).
+-/
 
 public section
 

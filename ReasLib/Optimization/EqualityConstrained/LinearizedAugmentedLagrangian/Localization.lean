@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Units.Defs
@@ -6,6 +11,21 @@ public import Mathlib.Data.NNReal.Defs
 public import Mathlib.Topology.MetricSpace.Thickening
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
 public import ReasLib.Probability.Process.Survival
+
+/-!
+# Localization sets for LALM
+
+The deterministic objective threshold adds a penalty-scaled multiplier allowance
+to the initial-potential bound. The stochastic threshold adds an estimator-error
+allowance inversely proportional to confidence. The joint sublevel imposes this
+objective threshold and bounds the constraint norm by twice the multiplier bound
+divided by the penalty.
+
+The region conditions require a closed thickening of the sublevel or of a set
+containing it to lie inside the regularity region. Stochastic survival through a
+horizon means that every positive-index iterate through that horizon lies in the
+localization set.
+-/
 
 public section
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolarSet
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+
+/-!
+# Volume of a based polar set
+
+In a finite-dimensional real inner product space, `universalBarrierVolume Q x`
+assigns to an interior point `x` the volume of the polar of the displacements
+from `x` to points of `Q`. The definition evaluates Lebesgue measure normalized
+by the inner product and converts the result to a real number with
+`ENNReal.toReal`. This is the volume used in the universal barrier construction.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 5.
+-/
 
 open MeasureTheory
 

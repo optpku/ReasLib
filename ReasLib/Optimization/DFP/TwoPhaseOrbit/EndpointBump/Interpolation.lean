@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointBump
 public import ReasLib.Analysis.Calculus.ContDiff.AffineCutoffBump.DisjointInterpolation
+
+/-!
+# Gradient interpolation at DFP orbit endpoints
+
+With positive interpolation radii and pairwise disjoint closed balls, the
+sum of the endpoint bumps vanishes at each endpoint. Near an endpoint the
+other bumps vanish and its own cutoff equals one near the center, so the
+gradient of the sum there is the prescribed correction vector. This gives
+the interpolation both as a `HasGradientAt` statement and as an equality
+for the canonical gradient.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.BivariantClass.Commutation
 
+/-!
+# Bivariant commutation imports for virtual normal bundles
+
+This module re-exports the general bivariant commutation interface alongside
+the deformation imports for closed immersions with virtual normal bundles.
+The latter cover base change of virtual normal bundles and comparison of the
+normal cone with the normal bundle.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

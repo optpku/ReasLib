@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen
 
+/-!
+# Principal-open Čech complexes
+
+This module reexports the principal-open Čech construction, the setting for
+studying acyclicity using cochains on intersections of principal opens.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory.Limits TopologicalSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.TotalVariation.Approximation
@@ -6,6 +12,20 @@ public import Mathlib.Topology.EMetricSpace.Basic
 import Mathlib.Data.EReal.Operations
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+/-!
+# Uniform convergence of total-variation approximations
+
+On a finite-measure open domain, the smooth-norm and Huber approximations
+converge uniformly to distributional total variation on every subset of
+`L¹` as their positive parameters tend to zero. The extended-distance bounds
+are controlled by `β * Vol(Ω)` and `(ε / 2) * Vol(Ω)`, respectively,
+independently of the function being approximated.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.QRate
 public import ReasLib.Analysis.Convergence.QOrder
+
+/-!
+# Superlinear convergence of trial steps
+
+A trial step is superlinearly convergent when the ratio of the trial-point
+error to the current iterate error tends to zero. This is equivalent to a
+little-o error estimate when, eventually, every trial point from an iterate
+at the limit also equals the limit. When the full step is eventually taken,
+the trial-step ratio is the first-order Q-error ratio on that tail, yielding
+Q-superlinear convergence for iterates that converge to the proposed limit.
+-/
 
 public section
 

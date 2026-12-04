@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.InverseUpdate
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# The compact inverse BFGS update
+
+The compact matrix formula sandwiches the inverse Hessian approximation
+between two rank-one modifications of the identity and adds a rank-one
+term. It agrees with the operator inverse BFGS update. When the two
+secant vectors coincide and are nonzero, the updated quadratic form
+splits into the original quadratic form on the orthogonal residual and
+the squared norm of the projection onto the common direction.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

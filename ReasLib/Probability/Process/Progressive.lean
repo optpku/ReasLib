@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.Stopping
@@ -5,6 +11,21 @@ public import Mathlib.MeasureTheory.Function.Floor
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.Topology.MetricSpace.Polish
 public import ReasLib.Topology.UpperStepTime
+
+/-!
+# Progressive measurability of right-continuous processes
+
+A right-continuous process with values in a Polish space is jointly
+measurable when each time slice is measurable. For an adapted process,
+upper-step approximations on `[0, T]` use only observations through
+time `T` and converge pointwise by right continuity. This gives
+progressive measurability and makes evaluation at a finite stopping
+time measurable in the stopping-time σ-algebra.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

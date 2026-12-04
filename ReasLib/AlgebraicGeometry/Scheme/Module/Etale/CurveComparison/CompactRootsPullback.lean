@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Exte
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NormalizedTraceTransport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RootsModuleSheaf
 
+/-!
+# Roots of unity and compactly supported trace under pullback
+
+This module re-exports small étale base change for extension by zero along open
+immersions, the sheaf of roots of unity, and transport of the normalized trace
+for smooth curves over an algebraically closed field along isomorphisms of
+compactification pairs.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.AssociatedModule

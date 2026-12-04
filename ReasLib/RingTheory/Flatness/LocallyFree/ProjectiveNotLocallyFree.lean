@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Module.Projective
 public import Mathlib.Data.Countable.Basic
 public import ReasLib.RingTheory.Flatness.LocallyFree
 
+/-!
+# Imports for projective and locally free modules
+
+This module re-exports projective modules, direct sum decompositions, and basic
+countability results. It also re-exports locally free modules, defined by freeness
+after localization on a standard open cover of the prime spectrum, together with
+the finite and fixed-rank variants.
+-/
+
 @[expose] public section
 
 universe u v

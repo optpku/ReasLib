@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Legendre.StrictDuality
 public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import ReasLib.Analysis.Convex.Function.Pointwise
+
+/-!
+# Essential strict convexity of sums of conjugates
+
+When the relative interiors of two proper convex functions' effective domains
+meet, every point admitting a subgradient of the sum admits subgradients of
+both summands. Under this qualification, adding a proper convex function to an
+essentially strictly convex function preserves essential strict convexity.
+
+For two proper convex functions on finite real coordinates, the sum of their
+Fenchel conjugates is essentially strictly convex if the first function is
+closed and essentially smooth and the conjugate domains satisfy the same
+relative-interior qualification.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 @[expose] public noncomputable section
 

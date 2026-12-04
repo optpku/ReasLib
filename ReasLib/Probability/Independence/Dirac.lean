@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
@@ -5,6 +11,19 @@ public import Mathlib.Probability.IdentDistrib
 import Mathlib.MeasureTheory.Measure.Support
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.Tactic.Linarith
+
+/-!
+# Dirac laws from almost sure equality of independent variables
+
+Two independent, identically distributed random variables in a second-countable
+metric space have a Dirac common law if they agree almost surely. Independence
+and almost sure equality force every measurable set to have law mass zero or
+one. Second countability then gives a point carrying all the mass.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

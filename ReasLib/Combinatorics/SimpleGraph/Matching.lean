@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 import Mathlib.Data.Set.Finite.Lemmas
 import ReasLib.Combinatorics.SimpleGraph.Connectivity
+
+/-!
+# Weighted matchings and augmenting paths
+
+This module defines minimum-weight matchings of prescribed cardinality and
+minimum-weight perfect matchings. It gives a sufficient condition for a
+shortest augmenting path to extend a minimum-weight matching by one edge.
+For bipartite graphs it relates the matched vertices on either side to the
+matching's edge set, yielding cardinality criteria for perfect matchings.
+
+Toggling the edges along an augmenting path produces a matching with one more
+edge. In the other direction, the symmetric difference with a larger matching
+yields an augmenting path. Thus a matching in a finite graph has maximum
+cardinality exactly when it has no augmenting path.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Tactic
@@ -11,6 +16,22 @@ public import ReasLib.Analysis.KurdykaLojasiewicz.Uniform
 public import ReasLib.Analysis.MetricSpace.ConnectedClusterSet
 public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Algorithms.BlockCoordinateDescent.Scheme
+
+/-!
+# Convergence of proximal block-coordinate descent
+
+For a two-block orbit with a differentiable coupling and Lipschitz gradient,
+bounds on the block steps give sufficient decrease of the objective and
+control a Fréchet subgradient by the step length. Lower semicontinuity of
+the block costs at cluster points gives convergence of the objective
+along convergent subsequences and limiting criticality.
+
+With compact orbit closure, a lower bound on the objective values and
+Kurdyka–Łojasiewicz control at cluster points, the orbit has finite length
+and converges to a critical point. Local square-root Kurdyka–Łojasiewicz
+control gives geometric bounds on the objective gap and distance to the
+limit along the tail of a convergent orbit.
+-/
 
 @[expose] public section
 

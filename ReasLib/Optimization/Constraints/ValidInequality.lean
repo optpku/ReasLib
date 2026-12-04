@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Set
@@ -9,6 +15,23 @@ public import Mathlib.Order.Interval.Set.Defs
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Valid linear inequalities
+
+A dot-product upper bound is valid on a set if it holds at every point.
+Validity is equivalent on a set and its convex hull, and a valid upper
+bound on a nonempty set has nonpositive slope along its recession
+directions. On the nonnegative orthant, decreasing coefficients and
+increasing the bound preserves validity. This also gives a common
+inequality on a union using the coefficientwise minimum and the larger
+right-hand side.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.8 and 5.1.
+-/
 
 open scoped BigOperators Matrix
 

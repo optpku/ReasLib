@@ -11,6 +11,15 @@ public import Mathlib.Topology.JacobsonSpace
 public import Mathlib.Topology.Sober
 public import ReasLib.RingTheory.Spectrum.Prime.ClosedPoint
 
+/-!
+# Specialization on the prime spectrum
+
+This module re-exports the Zariski topology on prime spectra and the closed-point
+interface for prime spectra. It also exposes the general theory of Jacobson and
+sober spaces, including the use of closed points in Jacobson spaces and generic
+points of irreducible closed sets in sober spaces.
+-/
+
 @[expose] public section
 
 universe u

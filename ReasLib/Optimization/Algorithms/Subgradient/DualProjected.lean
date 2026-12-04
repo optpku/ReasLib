@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.Vector
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Data.NNReal.Defs
+
+/-!
+# The dual projected subgradient method
+
+At each multiplier, a primal selection rule supplies a point in the base
+feasible set. For an admissible run, it is a minimizer of the corresponding
+Lagrangian and the stepsizes are positive. The multiplier update adds the
+stepsize times the normalized constraint vector and projects componentwise
+onto the nonnegative orthant. A zero constraint vector leaves the multiplier
+unchanged.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

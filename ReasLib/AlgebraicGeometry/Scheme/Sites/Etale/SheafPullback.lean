@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 
+/-!
+# Left adjoints to small étale direct image
+
+For sheaves of sets, the comma categories for affine étale base change
+supply the colimits needed for pointwise left Kan extension. The comparison
+with the affine étale site then gives a left adjoint to direct image on
+the small étale site. For sheaves of abelian groups, the left adjoint
+comes from the abelian inverse-image and direct-image adjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

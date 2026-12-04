@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension.Target
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 
+/-!
+# Blowups and formal module restriction
+
+This module brings together blowups, including those with center disjoint from a
+chosen open subscheme, and the dimensions of scheme-theoretic fibres. It also
+re-exports restriction of coherent formal modules, completion and depth
+infrastructure, and dualizing complexes over Noetherian rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

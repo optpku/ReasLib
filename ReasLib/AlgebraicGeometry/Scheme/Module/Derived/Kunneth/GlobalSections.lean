@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunc
 public import ReasLib.CategoryTheory.Adjunction.RelativeCupProduct
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Kunneth
 
+/-!
+# The derived Künneth morphism and global sections
+
+This module re-exports the scheme Künneth imports together with derived global
+sections, pullback, and the derived tensor bifunctor for modules on ringed spaces.
+The relative cup-product import supplies the tensor map on a right adjoint,
+obtained by transposing the left adjoint's tensor comparison and the counits.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

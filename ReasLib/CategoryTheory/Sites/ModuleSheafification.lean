@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Filtered.FinallySmall
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.UnivLE
 
+/-!
+# Background for sheafification of modules
+
+This module re-exports limits and filtered colimits of modules over a fixed ring,
+including preservation of filtered colimits by the forgetful functor to abelian
+groups. It also re-exports the general results on preservation of finite limits
+by sheafification on a Grothendieck site.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 universe u v r w

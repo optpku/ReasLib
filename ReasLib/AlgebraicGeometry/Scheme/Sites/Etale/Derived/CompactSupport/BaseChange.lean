@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero.LowerShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ModuleSheaf
 
+/-!
+# Base-change setup for compactly supported étale cohomology
+
+The imports provide compactly supported cohomology via compactification,
+the underived base-change map for étale module direct image, and comparisons
+for extension by zero. The setup uses two Cartesian squares over a map of
+field spectra, one for the proper schemes and one for their open interiors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

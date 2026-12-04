@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Ind
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import Mathlib.Topology.Sets.Closeds
 
+/-!
+# Constructible étale sheaves with support away from a point
+
+For a specified point, this module defines the object property of being constructible
+with support contained in a closed subset that omits the point. It gives versions
+for abelian sheaves and for sheaves of modules over a Noetherian ring. It also
+re-exports the categorical setup for filtered colimits of constructible sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.FaceDimension
@@ -13,6 +19,23 @@ import ReasLib.Optimization.Constraints.ExposedFace
 import ReasLib.Optimization.IntegerProgramming.SplitDisjunction
 import ReasLib.Optimization.LinearProgramming.Duality
 import all ReasLib.Optimization.LinearProgramming
+
+/-!
+# Polyhedral split hulls and split closures
+
+A split hull of a polyhedron is polyhedral. When both branches are nonempty and
+have finite generating sets modulo recession, the split hull is the convex hull
+of the combined generators plus the recession cone of the original polyhedron.
+
+A split with a nonzero normal shrinks a polyhedron exactly when its open strip
+contains a minimal face. The pure-integer split closure of a rational polyhedron
+is a proper subset exactly when the polyhedron is nonintegral.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.
+-/
 
 open scoped IntegerVectorNotation Matrix Pointwise SplitHullNotation
 open LinearProgramming ReasLib.Optimization.IntegerProgramming

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Semicontinuity.Defs
 import Mathlib.Topology.NhdsWithin
+
+/-!
+# Neighborhood criteria for semicontinuity
+
+A function into a preorder is lower semicontinuous at a point exactly when
+strict lower bounds on its value persist throughout some neighborhood.
+In particular, a lower semicontinuous minorant that agrees there suffices.
+Upper semicontinuity within a set depends only on its intersection with a
+neighborhood of the point and passes from each member of a finite family
+to their union.
+-/
 
 public section
 

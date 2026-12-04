@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -15,6 +16,22 @@ import ReasLib.Analysis.Convex.QuadraticAffine
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Matrix quadratic programs
+
+A symmetric matrix and a linear term define the quadratic objective, subject to
+affine equalities and nonnegativity inequalities. The module relates the matrix
+and indexed constraint presentations and characterizes the rank condition on
+the equality matrix. Positive semidefiniteness yields convexity and makes every
+feasible local minimum global. Positive definiteness gives strict convexity
+and uniqueness of a global minimizer when one exists.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

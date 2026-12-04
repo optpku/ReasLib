@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.Sublevel
 public import ReasLib.Order.Minimizer
+
+/-!
+# Global minimizers of extended-real functions
+
+The optimal solution set consists of points attaining the global infimum
+at a finite value. It is empty for an improper objective and agrees with
+the unconstrained minimizer set for a proper objective. On a finite real
+coordinate space, the global minimizers of a convex function form a
+convex set because they constitute the sublevel set at the infimum.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 29.
+-/
 
 public section
 

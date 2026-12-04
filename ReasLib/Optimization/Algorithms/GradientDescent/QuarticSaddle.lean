@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -15,6 +16,19 @@ import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Gradient descent on a planar quartic
+
+The objective `x₁² / 2 + x₂⁴ / 4 - x₂² / 2` has a saddle at the origin and
+strict local minima at `(0, -1)` and `(0, 1)`. Gradient descent starting at
+`(1, 0)` stays on the horizontal axis for any step schedule. With unit steps
+it reaches the saddle in one iteration and remains there.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 1.
+-/
 
 public section
 

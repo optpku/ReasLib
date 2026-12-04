@@ -8,6 +8,16 @@ module
 
 public import ReasLib.RepresentationTheory.CompletedGroupRing.Basic
 
+/-!
+# Maps on quotient stages of completed group rings
+
+A continuous group isomorphism pulls an open normal subgroup of the target back
+to an open normal subgroup of the source. The isomorphism then induces a
+homomorphism between the corresponding quotient groups. This module also
+constructs the induced ring homomorphism between their group algebras over
+a fixed coefficient ring.
+-/
+
 @[expose] public section
 open CategoryTheory
 open scoped MonoidAlgebra

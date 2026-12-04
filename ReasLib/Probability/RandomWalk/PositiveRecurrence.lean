@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.TranslationMatrix
 public import ReasLib.Probability.Process.Markov.ReturnCycle
 public import ReasLib.Probability.Process.Markov.InvariantUniqueness
 import Mathlib.Probability.Distributions.Uniform
+
+/-!
+# Positive recurrence of translation-invariant random walks
+
+An irreducible walk on a countable, discretely measurable additive commutative group
+is positive recurrent exactly when the group is finite. Translation invariance
+forces an invariant probability to give equal positive mass to every singleton,
+and on a finite group the uniform probability is invariant. The criterion is
+stated for both translation kernels and transition matrices depending only on
+the displacement.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

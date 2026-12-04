@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 
+/-!
+# Inverse image on small étale sites
+
+`CategoryTheory.Sheaf.smallEtaleInverseImage` sends sheaves on the target of a scheme
+morphism to sheaves on its source. It uses base change of étale objects to define
+the sheaf pullback, given the required left Kan extensions and sheafification.
+The module also re-exports the definition of constructible étale sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

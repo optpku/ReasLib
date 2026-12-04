@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.CoordinatewiseMaxSmoothing
+
+/-!
+# Smoothing a maximum of affine functions
+
+For a matrix `A` and an offset `b`, the maximum of the coordinates
+of `A x + b` is approximated from below by shifted log-sum-exp.
+For a positive smoothing parameter `μ` and `m > 0` affine terms,
+the uniform error is at most `μ * log m` and the gradient Lipschitz
+constant is bounded by `‖A‖² / μ`, using the Euclidean operator norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

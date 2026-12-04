@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Changyu Zou, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Face.Recession
@@ -8,6 +14,23 @@ import ReasLib.Analysis.Convex.RecessionCone.Lineality
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Generation by extreme points and directions
+
+A closed convex set in finite real coordinates that contains no line is the
+mixed convex hull of its extreme points and extreme directions. The proof
+uses induction on affine dimension by treating relative boundary and interior
+points. Every nonempty set under these hypotheses has an extreme point.
+
+In any mixed-hull presentation whose point generators meet each affine ray in
+a bounded set, every extreme point is a point generator and every extreme
+direction is a positive multiple of a direction generator.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 18.
+-/
 
 public section
 

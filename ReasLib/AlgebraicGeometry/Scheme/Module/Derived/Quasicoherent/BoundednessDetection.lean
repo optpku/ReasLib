@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSection
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Truncation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Generation
 
+/-!
+# Boundedness tools for quasicoherent derived categories
+
+This module reexports derived global sections, truncation tools for perfect
+complexes, and generation tools for derived modules with quasicoherent
+cohomology. It also imports the list-based formulation of equivalence among
+several conditions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Analytic.MixedMonomialChart
@@ -5,6 +10,22 @@ public import ReasLib.Analysis.SpecialFunctions.MonomialChart.Ordering
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Order.WellFoundedSet
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Comparison charts for monomial exponents
+
+The construction cuts the nonnegative orthant into cones according to the
+signs of exponent differences. Exponentiating the cones spanned by bases
+gives finitely many monomial charts covering the closed unit cube. The
+transformed exponent rows are comparable on each chart, so a nonempty
+partially well-ordered support has a least transformed exponent there.
+
+The module also constructs compact lifts for strict comparisons with a
+signed vertical coordinate. For weighted monomials on compact mixed
+coordinate sets, a positive rescaling and a finite chart cover give
+factorizations with a common leading monomial and nonnegative residual
+exponents.
+-/
 
 public section
 

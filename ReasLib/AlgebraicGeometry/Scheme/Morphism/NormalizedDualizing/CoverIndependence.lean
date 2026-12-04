@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.Uniqueness
 
+/-!
+# Normalized dualizing complexes on covers
+
+This module re-exports the normalized dualizing complex API through the
+uniqueness module, providing a common import for comparisons between choices
+of cover.
+-/
+
 @[expose] public section
 
 open CategoryTheory

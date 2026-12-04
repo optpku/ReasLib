@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Positive definiteness of block diagonal matrices
+
+The quadratic form of a real matrix with two diagonal blocks and zero
+off-diagonal blocks is the sum of the quadratic forms on the two coordinate
+summands. Such a matrix is positive semidefinite exactly when both blocks are
+positive semidefinite, and positive definite exactly when both blocks are
+positive definite.
+-/
 
 public section
 

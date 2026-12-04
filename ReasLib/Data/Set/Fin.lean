@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Set.Lattice
 import Batteries.Data.Fin.Lemmas
+
+/-!
+# Intersections indexed by two elements
+
+For a family of sets indexed by `Fin 2`, its indexed intersection
+equals the binary intersection of the sets at indices zero and one.
+This lets the finite-family intersection formulas for convex sets
+specialize to the intersection of two sets.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 6.
+-/
 
 /-- The intersection of two sets indexed by `Fin 2` is their binary intersection. -/
 public theorem iInter_fin_two_eq_inter {α : Type*} (D : Fin 2 → Set α) :

@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Absolutely bounded functions on real sets
+
+The predicate `IsBoundedOnReal` asks for a uniform bound on the absolute values
+of a real-valued function defined on a subtype of the reals. For two such functions
+on a nonempty set, pointwise order gives the corresponding order for both the
+suprema and the infima of their ranges.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 1.3.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 public import Mathlib.Topology.Algebra.Ring.Real
+
+/-!
+# The weak dual of finite real coordinate space
+
+`WeakBilin.signedDotProductHomeomorph` sends a vector in `Fin n → ℝ` to the
+linear functional that pairs its negative with the argument by the dot product.
+It is a homeomorphism from the product topology on the coordinate space to the
+topology of pointwise evaluation on its algebraic dual. The inverse recovers
+each coordinate by negating the functional's value on the corresponding
+standard basis vector.
+-/
 
 @[expose] public section
 

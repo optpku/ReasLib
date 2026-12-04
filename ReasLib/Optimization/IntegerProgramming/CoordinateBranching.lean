@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Branching
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Set
+
+/-!
+# Branching at a fractional coordinate
+
+Consider maximization of a linear objective on a convex set. At a fractional coordinate
+of a maximizer, the floor and ceiling split branches have the same respective objective
+suprema as the branches that fix the coordinate to the floor and ceiling. The module also
+relates those equality-branch values to the fixed-coordinate values at all integer
+levels on their respective sides of the split.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 9.
+-/
 
 public section
 

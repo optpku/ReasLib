@@ -12,6 +12,20 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Proximal estimates for nonconvex real-valued functions
+
+If `x` is proximal to `y`, the displacement `y - x` belongs to the
+Fréchet subdifferential of the objective at `x`. Combining a proximal
+comparison for one term with a quadratic upper model for another gives a
+descent estimate for their sum.
+
+The module also proves convergence of objective values in two settings.
+One uses a bound on the scaled displacement of proximal centers. The other
+uses lower semicontinuity and convergence of both minimizers and centers.
+-/
+
 public section
 open Set Filter Topology InnerProductSpace
 

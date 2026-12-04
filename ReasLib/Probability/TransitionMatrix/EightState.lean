@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.InvariantDistributions
@@ -9,6 +15,20 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Invariant laws and return times of an eight-state chain
+
+This chain has an absorbing state `s2`, a closed positive recurrent class
+`{s6, s7, s8}`, and four transient states. Its invariant laws are the convex
+combinations of the point mass at `s2` and the stationary law of the closed
+class, which has weights `4 / 17`, `5 / 17`, and `8 / 17`. The expected first
+positive return times at `s6`, `s7`, and `s8` are the reciprocals of those weights.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

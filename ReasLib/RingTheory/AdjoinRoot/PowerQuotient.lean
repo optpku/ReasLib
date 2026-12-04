@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.Polynomial.HenselLift
@@ -10,6 +15,23 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.RingTheory.IsAdjoinRoot
+
+/-!
+# Quotients by powers of separable irreducible polynomials
+
+Let `P` be an irreducible polynomial over a field `𝕜` with nonzero derivative.
+For `k ≥ 1`, a Hensel lift of the root of `P` gives a `𝕜`-algebra section of
+reduction from `𝕜[X]/(P ^ k)` to `𝕜[X]/(P)`.
+
+With a compatible `𝕜[X]/(P)`-algebra structure, the map from the truncated
+polynomial algebra `(𝕜[X]/(P))[Y]/(Y ^ k)` sending `Y` to the class of `P`
+is an algebra isomorphism. The powers of this class through degree `k - 1`
+are linearly independent, and both algebras have dimension `k` over `𝕜[X]/(P)`.
+
+For fixed `k`, two such power quotients are isomorphic as rings, or as
+`𝕜`-algebras, exactly when their residue fields are isomorphic in the
+respective category.
+-/
 
 public section
 

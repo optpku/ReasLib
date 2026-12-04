@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Subtour
@@ -8,6 +14,22 @@ import Mathlib.Tactic.MkIffOfInductiveProp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Comb inequalities for the traveling salesman polytope
+
+A comb consists of a handle and an odd number of at least three disjoint
+teeth, each meeting the handle and also containing a vertex outside it.
+Under the degree-two equations, the induced-edge form of the comb inequality
+is equivalent to a lower bound of `3 * k + 1` on the total boundary weight
+of the handle and the `k` teeth. The inequality holds on each Hamiltonian
+tour and hence on the convex hull of tour incidence vectors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 7.
+-/
 
 open Classical CompleteGraphCut SimpleGraph
 open scoped BigOperators Matrix

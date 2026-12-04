@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -10,6 +16,23 @@ public import ReasLib.Analysis.Convex.Subgradient
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Ring
+
+/-!
+# Lagrangian relaxation for integer maximization
+
+Relaxing the inequalities `A₁ x ≤ b₁` adds the multiplier-weighted slack to the
+linear objective and maximizes over the base set `Q`. Nonnegative multipliers
+give upper bounds on the original optimum, which can be used to fathom
+branch-and-bound nodes. An optimizer of the relaxed problem supplies a
+subgradient through its slack. The relaxation value is unchanged on the
+convex hull of `Q`, and the infimum over nonnegative multipliers bounds
+the optimum of the convexified problem.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 8.
+-/
 
 open scoped Matrix
 

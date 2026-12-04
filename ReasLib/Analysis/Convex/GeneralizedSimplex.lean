@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Topology.Algebra.Module.AffineMap
@@ -6,6 +12,23 @@ public import ReasLib.LinearAlgebra.AffineIndependent
 public import ReasLib.Analysis.Convex.Homogenization.MixedHull
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Topology.Constructions
+
+/-!
+# Generalized simplices and skew orthants
+
+A skew orthant is an injective affine image of a nonnegative orthant.
+A generalized simplex is a height-one slice of a skew orthant in one
+higher dimension. Both constructions give closed sets, and the convex
+hull of affinely independent vertices is a generalized simplex.
+
+Every convex set in a finite real coordinate space is the union of the
+generalized simplices it contains whose dimension equals the dimension
+of its affine span. This also applies to mixed convex hulls.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
 
 public section
 

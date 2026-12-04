@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Domain
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 public import ReasLib.Analysis.Convex.Subdifferential.RelativeInteriorSupport
 import ReasLib.Analysis.Convex.PartialInfimum
 import ReasLib.Analysis.Convex.SubdifferentialExistence
+
+/-!
+# Supporting multipliers for convex programs
+
+The effective domain of the marginal obtained by taking the infimum
+over decision variables is the primal domain of the bifunction. For
+a jointly convex bifunction with a finite marginal value at zero,
+relative interior of the primal domain at zero guarantees a supporting
+multiplier. Ordinary interior suffices as well.
+
+The supporting multipliers are the negatives of the marginal's
+subgradients at zero. The upper directional derivative there is the
+support of the multiplier set in the opposite direction, equivalently
+the negative infimum of the multiplier pairings.
+-/
 
 public section
 

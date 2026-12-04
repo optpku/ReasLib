@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.Ring.Defs
+
+/-!
+# Directed incidence matrices
+
+The directed incidence matrix has a row for each vertex and a column for each arc.
+An entry is the indicator of the head minus the indicator of the tail. A non-loop
+arc therefore has a `1` at its head and a `-1` at its tail, while a loop gives a
+zero column. For a finite vertex type, the entries in every column sum to zero.
+-/
 
 open scoped BigOperators Matrix
 

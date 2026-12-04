@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import ReasLib.Analysis.Sequence.L1
+
+/-!
+# Paper transposes on `L1Seq`
+
+This module defines precomposition transposes of continuous maps out of the
+real summable-sequence space.
+
+For a continuous linear map `T : L1Seq →L[ℝ] E`, `T.paperTranspose` sends a
+continuous linear functional `φ` on `E` to the functional `a ↦ φ (T a)` on
+`L1Seq`. This defines a continuous linear map between the strong duals.
+-/
 
 public section
 

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -13,6 +14,24 @@ import Mathlib.LinearAlgebra.AffineSpace.Ordered
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lower semicontinuous envelopes on intervals
+
+An extended-real function whose effective domain is an open real interval
+can be extended at each finite endpoint by its one-sided liminf, with value
+`+∞` outside the closed interval. For a strictly convex function, if the
+endpoint liminfs are above `-∞`, the extension is the lower semicontinuous
+envelope and is proper and strictly convex.
+
+A positive second derivative on the open effective domain, together with
+differentiability there, gives strict convexity and ensures the necessary
+lower bounds at finite endpoints.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 9 and 17.
+-/
 
 @[expose] public section
 

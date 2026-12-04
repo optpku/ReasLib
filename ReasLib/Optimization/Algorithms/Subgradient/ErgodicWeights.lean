@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -8,6 +14,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Ergodic weights for strongly convex projected subgradient
+
+At a positive horizon `k`, the weights `2n / (k (k + 1))` are nonnegative
+and sum to one over indices `0` through `k`. At horizon zero, all mass is
+on the initial iterate. Extending a positive horizon to `k + 1` rescales the
+old weights by `k / (k + 2)` and gives the new iterate weight `2 / (k + 2)`.
+
+The module also proves finite-sum estimates and a weighted telescoping identity
+that reduces the distance terms in the strongly convex rate proof to one
+terminal remainder.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceDerivative
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.NormNum
+
+/-!
+# Directional secants of bifunctions
+
+The directional difference quotient of an extended-real bifunction moves both arguments
+by a common positive step. It is finite when both the base value and the value at the
+moved pair are finite. If the base value is finite and the four reflected corners
+alternate between positive and negative infinity, the quotient through the forward
+corner is infinite with the sign of that corner.
+-/
 
 public section
 

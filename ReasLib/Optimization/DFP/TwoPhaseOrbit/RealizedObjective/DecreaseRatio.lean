@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.RealizedObjective.Interpolation
 import ReasLib.Optimization.DFP.DecreaseRatio
 import Mathlib.Tactic.Abel
+
+/-!
+# Decrease ratio of the realized DFP objective
+
+Positive radii and disjoint closed interpolation balls ensure that the
+realized objective takes the centered quadratic values at both ends of a
+step. With displacement `s` and positive predicted decrease `q`, the
+actual decrease divided by `q` is one minus `‖s‖ ^ 2 / (2 * q)`, plus
+the inner product of the initial gradient correction with `s` divided
+by `q`.
+-/
 
 public section
 

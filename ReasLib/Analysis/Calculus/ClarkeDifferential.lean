@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDirectionalDerivative
@@ -8,6 +14,23 @@ import Mathlib.Analysis.Convex.Cone.Extension
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The Clarke differential
+
+The Clarke differential consists of continuous linear functionals dominated
+in each direction by the Clarke directional derivative. For a locally
+Lipschitz real-valued function it is nonempty, convex, and compact in the
+weak-* topology. Its maximum evaluation in any direction equals the Clarke
+directional derivative there. The module also gives a norm bound from a
+Lipschitz bound on a ball and shows that the differential depends only on
+the function near the point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Section 14.1.
+-/
 
 @[expose] public section
 

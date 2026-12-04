@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Fintype.BigOperators
@@ -7,6 +12,17 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Sigma
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Order.Interval.Finset.Fin
+
+/-!
+# Covering demands by bounded subsets
+
+Given natural demands on a finite index set, suppose each demand is at most
+`k` and their sum is at most `k * r`. Then there are `k` subsets of size at
+most `r` such that each index occurs in at least as many subsets as its demand.
+
+The construction lists the copies of each index consecutively and assigns
+the positions cyclically to the subsets.
+-/
 
 open scoped BigOperators
 

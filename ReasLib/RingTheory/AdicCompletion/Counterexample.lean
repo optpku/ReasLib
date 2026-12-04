@@ -11,6 +11,14 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 
+/-!
+# Adic completion, flatness, and localization
+
+This module re-exports submodule spans and adic completion as the inverse limit
+of quotients by powers of an ideal acting on a module. It also re-exports
+flatness of modules and localization of a ring at the powers of an element.
+-/
+
 @[expose] public section
 
 universe u

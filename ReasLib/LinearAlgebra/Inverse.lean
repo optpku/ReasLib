@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Submodule.Equiv
+
+/-!
+# Inverses of bijective linear maps
+
+A bijective linear map between semimodules has a linear inverse satisfying both
+pointwise inverse identities. The inverse comes from the inverse of the linear
+equivalence associated with the original map.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 6.7.
+-/
 
 public section
 

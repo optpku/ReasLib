@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.CompleteField
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+/-!
+# Conditionally complete ordered fields
+
+The real numbers give an ordered field in which every nonempty bounded-above
+set has a least upper bound and the rational cast is injective. In any
+conditionally complete linearly ordered field, the reciprocals of the
+positive integers have infimum zero.
+-/
 
 open scoped ConditionallyCompleteLinearOrderedField
 

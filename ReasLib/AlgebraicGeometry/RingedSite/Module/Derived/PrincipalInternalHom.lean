@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExtendedCech
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.InternalHom
 
+/-!
+# Ingredients for principal derived internal Hom on a ringed site
+
+This module reexports the ringed-site module API and the ingredients for derived
+internal Hom, including sheaf internal Hom and K-injective replacements. It
+also reexports extended Čech complexes attached to finite families of global
+sections of the structure sheaf and change-of-rings functors for morphisms of
+structure sheaves on a fixed site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

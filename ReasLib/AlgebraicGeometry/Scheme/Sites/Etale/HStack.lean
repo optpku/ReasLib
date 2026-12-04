@@ -13,6 +13,14 @@ public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoids
 public import Mathlib.CategoryTheory.Core
 public import Mathlib.CategoryTheory.FiberedCategory.Grothendieck
 
+/-!
+# Étale sheaf pullback and stacks on h sites
+
+This module re-exports pullback of set-valued sheaves on small étale sites,
+chosen presentations of the big h site and their slices, and categorical
+tools for descent in groupoids.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -12,6 +13,22 @@ import ReasLib.Analysis.Convex.SupportingHyperplane
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Signed flow-cover inequalities
+
+A single-node flow set has binary selectors and nonnegative flows bounded by the selected
+capacities. Its balance constraint bounds the difference between the head and tail flows.
+
+The staged inequalities track which tail variables are released and which receive lifted
+coefficients. The module proves validity on the staged convex hulls and identifies the
+tight faces at the initial stage, at the fully released stage, and on zero-selector slices.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 public section
 

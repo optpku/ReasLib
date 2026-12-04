@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,18 @@ module
 public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.Normed.Field.Basic
+
+/-!
+# Uniform bounds for residual decompositions
+
+A residual that splits into principal and remainder terms is bounded in norm
+by the sum of their uniform bounds. For a finite family of branches, the
+norm of the sum omitting a distinguished branch is bounded by the sum of
+the remaining branch bounds. If each remaining branch is bounded by a
+constant times the increment norm near zero, uniformly on a set of centers,
+a common positive radius gives the corresponding bound for their sum.
+-/
+
 public section
 
 open Filter

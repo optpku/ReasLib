@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Appending a row to a matrix
+
+Appending a final row appends its dot product with the input vector to
+the matrix-vector product. For multiplication by a row vector on the
+left, the contribution of the new row is scaled by the last coordinate.
+Over the reals, appending a row to a homogeneous system of inequalities
+adds the single inequality given by that row.
+-/
 
 public section
 

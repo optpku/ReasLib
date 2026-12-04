@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolarSet
 public import ReasLib.Optimization.LinearProgramming.QuerySolver
+
+/-!
+# Separation on a polar set by linear optimization
+
+A rational query point belongs to the polar of a set if its linear objective
+is at most one throughout the set. An optimization solver can certify this
+by returning a maximum at most one. If the maximum exceeds one, an optimizer
+provides the normal of a valid polar inequality that the query point violates.
+
+This construction turns a polynomial-time optimization solver into a
+polynomial-time separation solver for the polar.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
 
 @[expose] public section
 

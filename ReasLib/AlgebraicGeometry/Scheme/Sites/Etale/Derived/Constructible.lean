@@ -13,6 +13,15 @@ public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Constructible cohomology on the small étale site
+
+The property `constructibleCohomology` holds for a derived étale module sheaf
+when its cohomology sheaf in every integer degree is constructible. On affine
+opens, constructibility uses finite stratifications whose locally closed
+reductions carry finite-type locally constant restrictions of the sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory

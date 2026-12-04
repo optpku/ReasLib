@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -26,6 +27,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lifted epigraph separation for convex duality
+
+The construction places the epigraph of `f` in the slice with last
+coordinate `1` and the reflected epigraph of `α + g` in the slice with last
+coordinate `-1`. When `g` is polyhedral, the reflected lift is polyhedral and
+a bounded lower-boundary objective with negative height coefficient attains
+its minimum. Separator bounds with negative height coefficient yield affine
+minorants, while bounds with zero height coefficient give support inequalities
+on the effective domains.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970). The source notice credits
+  the ReasBook formalization of this book at project level.
+-/
 
 public section
 

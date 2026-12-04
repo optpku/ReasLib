@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.NumberTheory.PythagoreanTriples
+
+/-!
+# Constructing Pythagorean triples
+
+For integers `m` and `n`, the triple with legs `m ^ 2 - n ^ 2` and
+`2 * m * n` and hypotenuse entry `m ^ 2 + n ^ 2` satisfies the Pythagorean
+equation. The module states the identity with all three entries scaled by
+an arbitrary integer `k`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 1.6.
+-/
 
 public section
 

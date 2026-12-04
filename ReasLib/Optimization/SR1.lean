@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
+
+/-!
+# Symmetric rank-one quasi-Newton updates
+
+The inverse SR1 update adds the outer product of the residual `r = s - H y`
+with itself, divided by `rᵀ y`. The correction preserves symmetry and
+enforces the inverse secant equation when the denominator is nonzero.
+Exchanging the displacement and gradient difference gives the Hessian form.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 public section
 

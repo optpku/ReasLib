@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Category
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 
+/-!
+# Global sections of coherent formal modules
+
+Let `I ≤ a` be ideals of a Noetherian ring `A` and let `U` be the complement of
+`V(a)` in `Spec A`. For a coherent formal module on `U` with respect to the
+restriction of `I`, `sectionsSystem` takes global sections at each stage, with
+scalars in `A` via the inclusion of `U`. The module `sectionsLimit` is the inverse
+limit of this tower in the category of `A`-modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

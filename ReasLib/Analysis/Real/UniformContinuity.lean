@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
@@ -7,6 +12,24 @@ public import ReasLib.Topology.Order.Interval
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Uniform continuity on real intervals
+
+Squaring is uniformly continuous on `[0, 1]), and fails to be uniformly
+continuous on the whole real line. The reciprocal function fails to be
+uniformly continuous on `(0, 1)).
+
+A uniformly continuous function on a nonempty bounded open interval
+extends continuously to the closed interval and takes its one-sided
+limits there. Conversely, a continuous extension on the closed interval
+is uniformly continuous by compactness, giving uniform continuity on
+the open interval.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 3, Section 3.4.
+-/
 
 public section
 

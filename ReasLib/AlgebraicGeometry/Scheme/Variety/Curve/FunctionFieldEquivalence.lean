@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Curve categories for the function-field correspondence
+
+This module defines the object property of being a normal proper curve over a
+field. On the full subcategory cut out by any object property of schemes over
+the field, `nonconstantHom` selects the morphisms whose underlying scheme maps
+are nonconstant. Together these predicates specify the curves and maps on the
+geometric side of the function-field correspondence.
+-/
+
 @[expose] public section
 
 open CategoryTheory

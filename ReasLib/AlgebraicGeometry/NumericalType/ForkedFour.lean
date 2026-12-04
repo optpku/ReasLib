@@ -10,6 +10,17 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Forked configurations on four indices
+
+A four-vertex fork consists of one central index and three leaves of the same
+weight. In the restricted intersection matrix, each self-intersection is minus
+twice the common weight, each center-to-leaf intersection is the common weight,
+and the leaves have zero pairwise intersection. The multiplicity inequalities
+bound the sum at the leaves by twice the central multiplicity and bound the
+central multiplicity by twice each leaf multiplicity.
+-/
+
 @[expose] public section
 
 namespace NumericalType

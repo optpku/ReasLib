@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,20 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Sublinear bounds for radius envelopes
+
+A nondecreasing, locally bounded radius envelope $F$ satisfies
+$F(x) ≤ εx$ for all sufficiently small positive $x$ and every $ε > 0$ if
+it obeys $F(x) ≤ pF(cx) + ex$ near zero for arbitrarily small $e > 0$,
+with $0 ≤ p < 1$, $c > 0$, and $pc < 1$.
+
+For $c ≤ 1$, monotonicity absorbs the recursive term. For $c > 1$, the
+proof iterates the normalized recurrence up to the first radius in a fixed
+annulus and bounds the accumulated forcing by a geometric sum.
+-/
+
 public section
 
 open Finset

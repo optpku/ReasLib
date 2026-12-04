@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 
+/-!
+# Expressing symmetric polynomials in elementary symmetric polynomials
+
+Over a commutative ring, every symmetric polynomial in `n` variables
+can be obtained by substituting the elementary symmetric polynomials of
+degrees one through `n` into another polynomial. This is the surjectivity
+part of the fundamental theorem of symmetric polynomials.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

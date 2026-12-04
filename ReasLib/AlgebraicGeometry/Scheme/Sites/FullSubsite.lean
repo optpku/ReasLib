@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.LowerShriek.Basic
 
+/-!
+# Inclusions of full subcategories of schemes over a base
+
+Given two properties of schemes over a fixed base, an implication from the
+first property to the second induces an inclusion of the corresponding full
+subcategories. This module records that the inclusion is fully faithful, so
+it induces a bijection on morphisms between any two objects of the smaller
+subcategory.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

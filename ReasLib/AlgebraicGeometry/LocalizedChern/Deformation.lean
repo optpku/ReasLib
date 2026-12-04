@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.LocalizedExtension
 public import ReasLib.AlgebraicGeometry.BivariantClass.GysinAtInfinity.Pushforward
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.EnvelopeDescent
 
+/-!
+# The projection on the affine part of a deformation
+
+For a morphism from a scheme `W` to the projective-line family over `X`,
+`affineDeformationProjection` maps the inverse image of the affine-line open
+to `X`. It composes the open immersion into `W` and the given morphism with
+the first projection from `X ×ₛ ℙ¹ₛ` to `X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

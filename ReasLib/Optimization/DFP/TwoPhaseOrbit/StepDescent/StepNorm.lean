@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeBounds
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointCorrection
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepLength
+
+/-!
+# Step norms in the two-phase DFP orbit
+
+Taylor estimates bound the normalized step norms in both phases by positive
+multiples of the squared scale. For sufficiently small invariant slow-curve orbits,
+these estimates give upper and lower bounds on the physical step norm proportional
+to the endpoint interpolation radius, uniformly over the initial scale, the cycle,
+and the phase.
+-/
 
 public section
 

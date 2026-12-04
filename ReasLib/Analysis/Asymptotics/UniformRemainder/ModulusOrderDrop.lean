@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,15 @@ module
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import ReasLib.Analysis.Asymptotics.UniformRemainder.ModulusScale
 public import ReasLib.Analysis.Asymptotics.UniformRemainder.Scalar
+
+/-!
+# Lowering the order of a uniform remainder modulus
+
+A uniform remainder modulus remains valid on a smaller positive range of
+scales. For a function of a real increment, a big-O estimate of order `n + 1`
+at zero yields a canonical uniform modulus at order `n`. That modulus is
+bounded by a constant times the scale near zero.
+-/
 
 public section
 

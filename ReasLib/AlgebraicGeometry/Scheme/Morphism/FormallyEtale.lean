@@ -11,6 +11,18 @@ public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Etale.Locus
 
+/-!
+# Formally étale morphisms of schemes
+
+A scheme morphism is formally étale if the induced ring maps on compatible affine
+opens are formally étale. For affine schemes it suffices to check the map on global
+sections. Formal étaleness is stable under composition and base change, and implies
+formal unramifiedness.
+
+The affine criterion is equivalent to the unique lifting property against square-zero
+closed immersions between affine schemes. Local lifts glue by formal unramifiedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

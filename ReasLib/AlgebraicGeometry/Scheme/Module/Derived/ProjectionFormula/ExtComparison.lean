@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Duality
 public import ReasLib.CategoryTheory.Pretriangulated.DeltaFunctor.Transport
 
+/-!
+# Cohomology and duality for projection formula comparisons
+
+This module re-exports the cohomology boundary map of a derived-valued
+delta functor, which sends degree $i$ on the last term of a short exact
+sequence to degree $i+1$ on the first. It also exposes quasi-coherent
+coefficients, closed monoidal duality for perfect complexes, and transport
+of delta-functor structures along natural isomorphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

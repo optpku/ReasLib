@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FirstOrder.Gradient
@@ -6,6 +12,25 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 import Mathlib.Tactic.Linarith
+
+/-!
+# Composite linearization gaps
+
+The composite linearization gap takes an extended-real supremum over
+feasible comparison points of the reversed linear model plus the
+regularizer difference. Using the gradient of the smooth term as the
+linear model gives the total variation of the linear model.
+
+A Hölder lower model bounds this gap by the objective gap to a feasible
+minimizer plus a Hölder remainder at a uniform radius. For a convex
+smooth term with a gradient within the feasible set, total variation
+also bounds the objective gap from above.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*
+  (2018), Chapter 6.
+-/
 
 @[expose] public section
 

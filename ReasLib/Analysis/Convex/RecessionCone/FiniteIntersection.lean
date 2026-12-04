@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Bounded
 public import ReasLib.Analysis.Convex.RecessionCone.Calculus
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.NormNum
+
+/-!
+# Recession cones of finite intersections
+
+The recession cone of a finite intersection of closed convex sets with a
+common point is the intersection of their recession cones. In finite
+dimension, a family of nonempty closed convex sets with the finite
+intersection property has no common nonzero recession direction exactly
+when some finite subfamily has bounded intersection. A bounded member
+already suffices.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 @[expose] public section
 

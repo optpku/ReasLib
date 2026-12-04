@@ -10,6 +10,19 @@ public import Mathlib.CategoryTheory.SmallObject.TransfiniteIteration
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Bounded transfinite iteration
+
+A successor structure can be iterated up to and including a prescribed stage.
+For a well-ordered index type with a bottom and successors, `SuccStruct.Bounded`
+uses the closed initial segment ending at that stage. It provides the objects of
+the iteration, the transition maps between them, and the maps to the final object.
+
+For an ordinal bound `β`, `SuccStruct.OrdinalBounded` represents the closed interval
+`[0, β]` by the well-order of type `β + 1` in the same universe as the ordinals.
+Both versions provide the two consecutive stages used when the bound is a successor.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

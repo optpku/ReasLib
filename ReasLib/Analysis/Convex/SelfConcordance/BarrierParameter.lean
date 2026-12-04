@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Equivalent barrier parameter bounds
+
+When the Hessian at a point is positive semidefinite, the barrier inequality
+`2⟪∇F(x), u⟫ - ⟪u, ∇²F(x)u⟫ ≤ ν` for all directions is equivalent to
+bounding the squared gradient pairing by `ν` times the Hessian quadratic
+form. This is also `ν` times the squared local Hessian norm. The equivalence
+follows by scaling each direction and comparing a scalar quadratic with `ν`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

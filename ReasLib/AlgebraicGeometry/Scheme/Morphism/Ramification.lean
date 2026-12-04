@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differential
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
 public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 
+/-!
+# Differentials and invertible modules for ramification
+
+This module re-exports exterior powers of differentials for smooth morphisms and pullback
+of differentials on ringed spaces. It also exposes tensor-invertible modules on schemes and
+the theory of invertible objects in closed monoidal categories.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -10,6 +10,16 @@ public import ReasLib.RingTheory.DividedPowers.Envelope.TensorPower
 public import ReasLib.RingTheory.DividedPowers.Polynomial.Completion
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 
+/-!
+# Completed divided-power polynomial algebras for tensor powers
+
+The coefficient ring is the `(p)`-adic completion of the envelope of the original
+polynomial presentation. `DividedPowerEnvelope.TensorPower.targetAlgebra` forms the
+`(p)`-adic completion of the divided-power polynomial ring over these coefficients,
+with variables indexed by `ι × Fin n`. Thus the variables are grouped into `n`
+families indexed by the original variable type `ι`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

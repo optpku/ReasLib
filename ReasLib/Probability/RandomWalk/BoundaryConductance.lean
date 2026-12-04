@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Escape
@@ -11,6 +17,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Conductance to a collapsed boundary
+
+Collapsing a target set to one sink replaces the edges between an outside vertex and
+the target by their total conductance. A cofinite target gives a finite network in
+which the voltage with boundary values zero at the start and one at the sink is
+given by a first-hit probability.
+
+The effective conductance of this network equals the outgoing conductance at the
+start times the probability of hitting the target before returning to the start.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

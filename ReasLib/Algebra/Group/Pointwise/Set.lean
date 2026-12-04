@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Action.Pointwise.Set
+
+/-!
+# Pointwise negation of sets in modules
+
+For a subset of a module over a ring, taking the negatives of its elements gives
+the same set as multiplying each element by the scalar `-1`. The lemma
+`Set.neg_eq_neg_one_smul` expresses this equality for the pointwise set operations.
+-/
 
 open scoped Pointwise
 

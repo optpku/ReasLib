@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Affine space and smooth morphisms
+
+This module reexports affine spaces over schemes and the description of maps to
+affine space by tuples of global sections. It also reexports smooth morphisms and
+smoothness of a specified relative dimension, expressed locally through standard
+smooth maps of coordinate rings.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

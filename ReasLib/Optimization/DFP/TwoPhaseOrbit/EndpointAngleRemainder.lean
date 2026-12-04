@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,16 @@ public import ReasLib.Analysis.Asymptotics.UniformRemainder.ModulusOrderDrop
 public import ReasLib.Optimization.DFP.TwoPhaseControls.EndpointAngleJet.Specialization
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit
+
+/-!
+# Uniform remainders for the endpoint gradient angles
+
+On an invariant slow curve with the prescribed jets, the real representatives of
+the two endpoint gradient angle increments have leading terms `-2 * ε ^ 2` and
+`-ε ^ 2`. A common tail-supremum modulus controls both errors after division by
+the squared cycle scale. The bound holds at every cycle for all sufficiently small
+positive initial scales below the modulus argument.
+-/
 
 public section
 

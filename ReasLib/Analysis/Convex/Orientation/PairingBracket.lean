@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Orientation
+
+/-!
+# Oriented support values for pairings
+
+For a real-valued pairing and a fixed second argument, the pairing bracket of a
+set is the extended-real supremum or infimum of the pairing values on that set,
+as selected by the orientation. The definition applies to arbitrary sets.
+For evaluation against a linear functional, it recovers the support bracket of an
+oriented convex set.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Convex hulls of matrix columns
+
+Multiplication by a real matrix maps its standard simplex of coefficient
+vectors onto the convex hull of its columns. Thus membership in the
+convex hull is equivalent to having a matrix-vector representation
+whose coefficients are nonnegative and sum to one.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

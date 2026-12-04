@@ -10,6 +10,15 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Common overfields via tensor products
+
+`FieldExtension.existsCommonOverfield` shows that any two extensions `E` and `F`
+of a field `k` embed into a single extension of `k`. The common field is obtained
+by quotienting `E ⊗[k] F` by a maximal ideal. The two embeddings come from the
+canonical maps of the tensor factors followed by the quotient map.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Data.Set.Insert
+
+/-!
+# Blocking pairs for subgroups
+
+A blocking pair consists of two distinct elements outside a subgroup `A`.
+Multiplying any nonidentity element of `A` on the left and right by
+independently chosen pair members or their inverses gives an element
+outside `A`. The predicate `Subgroup.IsBlockingPair` packages this
+condition with a constructor and lemmas for the two nonmembership facts.
+-/
 
 public section
 

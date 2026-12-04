@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import ReasLib.Optimization.DFP.StrongWolfeCounterexample
 public import ReasLib.Optimization.DFP.Polar.HolderSharpness
 public import ReasLib.Optimization.DFP.Polar.PlanarCounterexample
+
+/-!
+# Orthogonal extension of the polar DFP counterexample
+
+Adjoining a quadratic objective and an identity matrix block lifts the
+planar strong Wolfe orbit to an orthogonal sum. An isometric reindexing
+then gives an orbit in every finite dimension at least two, with the
+same steps in an embedded plane and the unit circle in that plane as
+its cluster set.
+
+The extension preserves the gradient norm limit of one and the Hessian
+bounds and one-half Hölder estimate. It also transports the secant
+residual ratios and the failure of higher Hölder exponents on the initial
+sublevel set.
+-/
 
 public section
 

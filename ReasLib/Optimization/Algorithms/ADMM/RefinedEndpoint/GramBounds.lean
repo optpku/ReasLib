@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -11,6 +12,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.GramSemantics
 import Mathlib.Data.List.OfFn
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Interval bounds for the period-1024 Gram entries
+
+Each inner product between a scaled multiplier or eta vector at two phases is a
+sum of weighted real and imaginary root-of-unity contributions at the cyclic
+phase displacement. Dividing by the period times the square of the coefficient
+denominator recovers the exact inner product. Summing the enclosing integer
+intervals and scaling by the certificate denominator bounds the same entry.
+-/
 
 @[expose] public section
 

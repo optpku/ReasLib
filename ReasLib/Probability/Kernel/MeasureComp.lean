@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
@@ -5,6 +11,21 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Composition of measures with Markov kernels
+
+Composing a measure with a kernel integrates the row masses of each measurable
+event against the starting measure. The module gives a set-integral formula
+for a restricted pushforward and a finite sum formula for singleton masses.
+A uniform bound on singleton deviations from a reference law survives
+averaging over the starting law. Composition with a Markov kernel also
+defines an action on probability measures.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17, 18, and 24.
+-/
 
 public section
 

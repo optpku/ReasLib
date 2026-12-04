@@ -12,6 +12,14 @@ public import Mathlib.Topology.Connected.Clopen
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.Points
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 
+/-!
+# Gluing rational points and Picard pullback
+
+This module re-exports evaluation of structure sheaves at rational points in the setting of
+identifying two points, together with pullback on Picard groups of schemes. It also exports
+proper morphisms, clopen subsets, and short complexes of abelian groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace

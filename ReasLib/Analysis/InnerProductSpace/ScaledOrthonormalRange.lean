@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -22,6 +23,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.MetricSpace.Cauchy
 import ReasLib.Analysis.InnerProductSpace.WeakConvergence
+
+/-!
+# Ranges of scaled orthonormal sequences
+
+Scaling an orthonormal sequence by weights at least one gives a norm-closed
+range, by the squared distance formula for distinct orthogonal vectors. If
+the weights are strictly greater than one and tend to one, the origin has
+distance one from the range and has no nearest point there.
+
+Weights tending to infinity give a weakly sequentially closed range. If the
+weights are at least one and their inverse squares have divergent sum, the
+origin belongs to the weak closure and is missing from the range.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 3.
+-/
 
 public section
 

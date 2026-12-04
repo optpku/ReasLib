@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Tensor
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Dual
 
+/-!
+# Chern polynomial for an endomorphism bundle
+
+`ChernPolynomial.endomorphism` is the universal integer polynomial
+`2 * r * c₂ - (r - 1) * c₁ ^ 2` for the second Chern class of the
+endomorphism bundle of a rank-`r` bundle. Its variables at indices `0`, `1`,
+and `2` represent the rank and the first two Chern classes of the original
+bundle, respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory

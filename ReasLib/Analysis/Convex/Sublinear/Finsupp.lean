@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Data.NNReal.Basic
 public import ReasLib.Analysis.Convex.Sublinear
 import Mathlib.Tactic.GCongr
+
+/-!
+# Sublinear bounds for finitely supported sums
+
+For a real-valued sublinear map on a real module, the value at a finitely
+supported linear combination with nonnegative coefficients is bounded above
+by the same combination of the individual values. The coefficients need no
+normalization.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 6.5.
+-/
 
 public section
 

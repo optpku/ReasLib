@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 
+/-!
+# Tor inputs for coherent modules on regular varieties
+
+This module brings together the Tor interfaces for modules and coherent
+sheaves, including Tor independence, with the support and local-dimension
+interfaces used in the setting of regular varieties over a field.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

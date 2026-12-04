@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Evaluation
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import Mathlib.RingTheory.Ideal.Prod
 
+/-!
+# Restriction maps on crystalline Čech charts
+
+A tuple of members of an affine cover specifies their intersection. A simplex map
+reindexes the tuple, giving an inclusion from the original intersection into the
+reindexed one. The map `CechCrisEnvelope.chartRestriction` restricts functions along
+this inclusion.
+-/
+
 @[expose] public section
 
 noncomputable section

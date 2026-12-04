@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Extremal values of the real matrix spectrum
+
+The least and greatest spectral values of a square real matrix are defined
+as the infimum and supremum of its real spectrum. For a real Hermitian matrix
+of positive dimension, the greatest spectral value is the first entry in
+the decreasing eigenvalue list.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapters 4 and 6.
+-/
 
 @[expose] public section
 

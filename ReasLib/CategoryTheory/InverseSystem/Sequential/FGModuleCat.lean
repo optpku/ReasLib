@@ -9,6 +9,15 @@ module
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 
+/-!
+# Sequential Inverse Systems of Finitely Generated Modules
+
+For a sequential inverse system of finitely generated modules over a commutative ring `A`,
+`SequentialInverseSystem.stageModule` gives the underlying `A`-module at index `n`.
+`SequentialInverseSystem.stepLinearMap` expresses the transition map from stage `n + 1` to
+stage `n` as an `A`-linear map.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

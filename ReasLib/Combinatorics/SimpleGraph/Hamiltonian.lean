@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CycleGraph
@@ -5,6 +10,17 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+/-!
+# Spanning cycles and Hamiltonian cycles
+
+A finite connected non-bipartite graph whose non-isolated vertices have degree
+two admits a cycle whose edges give the entire graph. A cycle with this spanning
+property is Hamiltonian under the same connectivity and non-bipartiteness
+hypotheses. Conversely, when a Hamiltonian cycle gives the entire graph, indexing
+its vertices in cyclic order yields an isomorphism with the cycle graph of the
+same length.
+-/
 
 public section
 

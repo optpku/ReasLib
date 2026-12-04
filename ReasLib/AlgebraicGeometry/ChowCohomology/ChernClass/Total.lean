@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.FixedRank
 
+/-!
+# Fixed-rank operations for total Chern classes
+
+This module re-exports the homogeneous operational Chow Chern classes for finite
+locally free modules of fixed rank. The projective-bundle characterization of
+the cap operations supplies the homogeneous pieces used in a total Chern class.
+-/
+
 @[expose] public section
 
 open CategoryTheory

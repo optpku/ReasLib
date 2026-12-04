@@ -9,6 +9,17 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Skyscraper
 
+/-!
+# Residue-field skyscraper modules
+
+For a point `x` of a scheme, `residueFieldSkyscraper x` is the
+skyscraper sheaf of modules formed from the residue field of the
+local ring at `x`, with the local ring acting by its residue map.
+The module also defines `residueFieldSkyscraperCoproduct` for a
+family of points indexed by `Fin r` and records the defining
+identities for both constructions.
+-/
+
 @[expose] public section
 
 universe u

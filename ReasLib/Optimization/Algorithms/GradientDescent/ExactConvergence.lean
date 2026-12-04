@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.ContDiff
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Calculus.Gradient.CriticalPoint
 public import ReasLib.Optimization.Algorithms.GradientDescent.ExactSequence
 import Mathlib.Tactic.Linarith
 import ReasLib.Optimization.LineSearch.DescentDirection
+
+/-!
+# Critical subsequential limits of exact steepest descent
+
+Every subsequential limit of exact steepest descent for a continuously
+differentiable objective on a real Hilbert space is critical. A nonzero
+gradient at a putative limit would give a fixed positive trial step
+with uniform objective decrease nearby. Exact line search achieves
+at least that decrease, which contradicts convergence of the objective
+values along the subsequence.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

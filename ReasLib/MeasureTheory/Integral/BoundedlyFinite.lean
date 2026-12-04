@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.BoundedlyFinite
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.Algebra.Support
+
+/-!
+# Integrability for boundedly finite measures
+
+The nonzero set of a measurable, compactly supported real function is
+measurable and lies in its compact topological support. It therefore has
+finite measure under a boundedly finite measure on a pseudometric space.
+If the function has bounded range, this also gives integrability.
+-/
 
 public section
 

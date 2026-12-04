@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.Stieltjes.Quantile
@@ -12,6 +18,27 @@ import Mathlib.Topology.Order.Monotone
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.Tactic.TFAE
 import ReasLib.MeasureTheory.Measure.Portmanteau
+
+/-!
+# Weak convergence of distribution functions
+
+For defective distribution functions, weak convergence combines pointwise
+convergence at continuity points of the limit with an upper bound on the
+limsup of the total masses. Together these imply convergence of the masses.
+The translation examples show how mass escaping to infinity can prevent weak
+convergence.
+
+For subprobability measures on the real line, weak convergence is equivalent
+to weak convergence of the associated distribution functions. For probability
+measures the mass condition is automatic. The module also relates convergence
+in distribution of real random variables to bounded continuous test functions
+and proves convergence of quantiles at interior continuity levels, hence
+almost everywhere on the unit interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

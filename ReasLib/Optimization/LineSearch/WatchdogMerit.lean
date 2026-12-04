@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.MixedConstraint
@@ -5,6 +10,17 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Watchdog merit for mixed constraints
+
+The weighted ℓ¹ merit adds to the objective the weighted absolute equality
+residuals and negative parts of the inequality values. Its local model uses a
+quadratic objective and affine constraint approximations. The watchdog test
+selects a reference iterate of least merit among indices `1` through `k` and
+compares the next trial merit with the reference merit reduced by a fraction of
+the model-predicted decrease at that reference.
+-/
 
 @[expose] public section
 

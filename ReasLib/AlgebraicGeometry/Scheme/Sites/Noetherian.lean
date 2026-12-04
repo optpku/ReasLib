@@ -19,6 +19,15 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.CategoryTheory.Whiskering
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
 
+/-!
+# The site of locally Noetherian schemes over a base
+
+For a base scheme `S`, locally Noetherian schemes over `S` form a full subcategory of
+`Over S`. Each standard Grothendieck topology on `Over S` restricts along the
+inclusion to this subcategory. Set-valued presheaves restrict by precomposition
+with the opposite of the inclusion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.ObjectProperty CategoryTheory.Limits

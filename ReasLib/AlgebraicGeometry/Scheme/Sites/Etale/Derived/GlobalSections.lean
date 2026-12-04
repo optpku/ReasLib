@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 
+/-!
+# Global sections and étale direct image in derived categories
+
+For a scheme morphism, this module sets up the comparison between taking
+derived global sections on the source and taking them on the target after
+derived étale direct image. Global sections evaluate a sheaf at the terminal
+étale object. The hypotheses include right-derived functors for both
+evaluations, direct image, and the composite of direct image with evaluation
+on the target.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Functor.GroupoidAction.Transitivity
 public import ReasLib.AlgebraicTopology.Groupoid.OrbitCovering
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.CategoryTheory.Types.Basic
+
+/-!
+# Associated actions of a groupoid
+
+An action of the vertex group `End b` on a type `S` extends to a functor from the
+groupoid to types. Its fiber at `x` is the quotient of `(b ⟶ x) × S` by the
+diagonal vertex group action. Transport is induced by postcomposition on the arrow
+component, and equivariant maps on `S` induce natural transformations.
+
+The fiber at `b` is equivariantly equivalent to `S` by sending the class of
+`(γ, s)` to `γ • s`. For a connected groupoid the associated construction
+preserves transitivity and reconstructs any action from its fiber at `b` with
+the induced vertex group action.
+-/
 
 public section
 

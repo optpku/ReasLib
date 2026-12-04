@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -14,6 +20,22 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.Complex.ExponentialBounds
+
+/-!
+# Fenchel conjugates of negative entropy
+
+On a nonempty standard simplex, the sum of `xᵢ * log xᵢ`, extended by
+positive infinity outside the simplex, has log-sum-exp as its Fenchel
+conjugate. Softmax attains the defining supremum. The module also gives
+strong convexity bounds for the ℓ¹ and ℓ² norms on the simplex. On the
+nonnegative orthant without the simplex constraint, the separable negative
+entropy has conjugate `∑ i, exp (y i - 1)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 4 and 5.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 @[expose] public section
 

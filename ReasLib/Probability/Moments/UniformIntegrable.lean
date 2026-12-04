@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.IdentDistrib
@@ -6,6 +12,20 @@ public import ReasLib.Probability.Moments.Variance
 
 import ReasLib.MeasureTheory.Function.L2
 import Mathlib.Tactic.NormNum
+
+/-!
+# Uniform integrability from moment bounds
+
+Uniform bounds on the absolute values of the means and on the extended
+variances give uniform integrability in `L¹` on a probability space.
+For identically distributed real variables with a finite absolute moment
+of order `p ≥ 1`, the absolute `p`th powers of their Cesàro averages
+are uniformly integrable as well.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 6 and 20.
+-/
 
 public section
 

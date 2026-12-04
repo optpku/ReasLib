@@ -16,6 +16,17 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversallyClosed
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.UniversallyClosed
 
+/-!
+# The valuative test for the nonrepresentable descent example
+
+For a field `k`, the inclusion `k[X] → k⟦X⟧` makes the spectrum of the power
+series ring a scheme over the affine line. The inclusion into the Laurent series
+field gives the map from its generic point, also over the affine line. This
+module defines these maps for the valuative test and records their underlying
+spectrum maps. It also defines the map from the origin of the covering affine
+line to the cover over the base, using evaluation at zero.
+-/
+
 public section
 
 open CategoryTheory Limits Opposite

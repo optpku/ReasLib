@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.PivotCertificate
@@ -8,6 +13,17 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Positive definiteness of the period-48 Gram matrix
+
+The positive leading principal minors of `2K - I₉₆` give a factorization
+`L D Lᵀ` with unit lower triangular `L` and a positive diagonal `D`.
+The entries of the factors come from ratios of bordered and leading principal
+minors. Reindexing the resulting positive definite matrix and adding the
+positive semidefinite update `3hhᵀ` proves that the Gram matrix is positive
+definite.
+-/
 
 @[expose] public section
 

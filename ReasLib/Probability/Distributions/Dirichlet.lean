@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -20,6 +21,25 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Dirichlet distributions
+
+For positive shape parameters, the Dirichlet measure on the standard simplex
+is given by its density with respect to Lebesgue measure in a coordinate chart.
+Independent unit-rate gamma variables, each with its corresponding shape,
+produce this law when divided by their sum. The normalized vector is independent
+of the sum, which has a gamma law with shape equal to the sum of the shapes.
+
+In the coordinate-vector formulation, the first coordinate has a beta law
+whose shapes are the first shape and the sum of the remaining shapes. Dividing
+the remaining coordinates by one minus the first gives an independent
+Dirichlet vector with the remaining shapes.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.TransitionMatrix
@@ -11,6 +17,24 @@ import ReasLib.Probability.RandomSum
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.MeasureTheory.Measure.Dirac
+
+/-!
+# Branching processes and offspring transition laws
+
+The population in each generation is the sum of the offspring counts for
+the parents in the previous generation. When the offspring counts are
+independent with common law `q`, the sum for `x` parents has the `x`-fold
+convolution of `q`. These convolution laws define a stochastic transition
+matrix and its associated kernel, with zero population absorbing.
+
+The module proves measurability of the populations with respect to the
+offspring history and almost-everywhere invariance under changes to the
+offspring array on a null set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunConstruction
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticLocalization
 public import ReasLib.Optimization.Algorithms.SPIDER
 import Mathlib.Tactic.FunProp
+
+/-!
+# Absorbing transitions for the finite stopped method
+
+The pre-batch state carries an activity flag, the current and preceding
+primal points, the multiplier, and the preceding raw gradient estimate.
+An active transition updates the SPIDER estimate, clips it, solves the
+primal model, and updates the multiplier at the new point. It retains
+the computed endpoint and clears the activity flag if that point leaves
+the localization set. Inactive states are absorbing.
+
+The transition is measurable for a measurable localization set, so
+finite iteration makes each state a measurable function of its past
+sample batches.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.MeasurableSpace.Finpartition
@@ -6,6 +12,26 @@ import ReasLib.Probability.Entropy.Finite
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Entropy of finite measurable partitions
+
+A finite measurable partition has the Shannon entropy of the probability
+mass function on its atoms. Its dynamical entropy under a measurable
+self-map is the infimum of the normalized entropies of its positive-length
+block partitions. Kolmogorov–Sinai entropy is the supremum of these rates
+over finite measurable partitions.
+
+The module relates block entropy to the law of a finite-valued observation
+along an orbit and proves monotonicity under factoring a partition.
+A self-map with a positive iterate equal to the identity has zero partition
+entropy rate, and a measurable self-map on a finite space has zero
+Kolmogorov–Sinai entropy.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
+/-!
+# Finite étale morphisms of degree prime to a natural number
+
+`IsConstantDegreePrimeTo f ℓ` expresses that the scheme morphism `f` is finite locally
+free of a single rank `d` over the target, with `d` coprime to `ℓ`. For a finite étale
+morphism, that rank is its degree.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

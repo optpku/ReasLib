@@ -17,6 +17,22 @@ public import ReasLib.Analysis.Convex.MatrixPolyhedron.LinearImage
 
 import ReasLib.LinearAlgebra.CoordinateProjection
 
+/-!
+# Linear maps and arithmetic of coordinate polyhedra
+
+Linear images and preimages of polyhedra in real coordinate space are
+polyhedral. Images admit finite generator presentations, and preimages
+can be described by pulling back the linear inequalities.
+
+Translations, scalar multiples, Minkowski sums, and differences preserve
+polyhedrality. The closure of a finite Minkowski sum is the sum of the
+closures if each summand has polyhedral closure.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 19 and 20.
+-/
+
 public section
 
 open scoped Matrix

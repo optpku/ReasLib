@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Filtration.Indexed
 public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.CategoryTheory.Subobject.Limits
 
+/-!
+# Imports for the de Rham Hodge filtration
+
+The decreasing Hodge filtration on the de Rham complex keeps forms of degree
+at least `p` in its `p`th stage. This module brings together the brutal lower
+truncations that model those stages, derived global sections, and indexed
+decreasing filtrations by subobjects.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

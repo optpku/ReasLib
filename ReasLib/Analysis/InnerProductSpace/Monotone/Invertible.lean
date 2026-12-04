@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 public import ReasLib.Analysis.InnerProductSpace.Monotone
+
+/-!
+# Invertibility of strongly monotone self-adjoint operators
+
+Strong monotonicity of a bounded real linear operator makes its associated
+bilinear form coercive with the same modulus. On a real Hilbert space, if the
+operator is also self-adjoint, the Lax–Milgram equivalence realizes it as a
+continuous linear equivalence. Applying the operator and its inverse to
+opposite arguments of the inner product preserves the pairing.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 public section
 

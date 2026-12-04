@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Nat.Basic
+
+/-!
+# Work bound for a Frobenius Gram matrix
+
+`Matrix.gramWork` models the work of forming the Frobenius Gram matrix of
+`p` coefficient matrices of size `n × n` and inverting it. The model assigns
+`p^2 * n^2` to formation and `p^3` to inversion. Under the size condition
+`p < n * (n + 1) / 2`, the inversion term is at most the formation term,
+so the total is bounded by twice the formation cost.
+-/
 
 public section
 

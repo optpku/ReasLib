@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -22,6 +23,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Encoding bounds for mixed-integer hulls
+
+For a nonnegative rational mixed system, the bit lengths of hull vertices
+and of rational facet-defining inequalities are uniformly bounded by
+polynomials in the number of variables and the largest input entry's encoding
+size. A feasible system also has a mixed-integer feasible point of polynomial
+encoding size. Splitting each signed integer variable into its positive and
+negative parts gives a corresponding feasibility bound for rational pure
+integer systems without sign restrictions.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.8.2 and 4.8.3.
+-/
 
 public section
 

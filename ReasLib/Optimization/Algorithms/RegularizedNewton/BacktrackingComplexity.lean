@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.RegularizedNewton.Backtracking
@@ -6,6 +12,24 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Trial counts for cubic regularization backtracking
+
+If the model test always accepts regularization parameters at least `L` and
+the initial parameter lies in `[L₀, 2L]` with `L₀ > 0`, the conservative dyadic
+backtracking rule keeps its regularization sequence in that interval. Each
+iteration therefore has a least accepted exponent.
+
+The bound on each exponent uses the base-two logarithm of the ratio of successive
+regularization parameters. Summing these logarithms gives the endpoint ratio and
+bounds the total number of trial evaluations over `N + 1` iterations by
+`2 (N + 1) + log₂ (2L / L₀)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 4.
+-/
 
 @[expose] public section
 

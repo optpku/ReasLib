@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.MappedResolutionComparison
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 
+/-!
+# Comparing an augmented complex with an injective resolution
+
+Given a cochain complex augmented by a monomorphism from `M` in degree zero,
+`ActualAcyclicAugmented.zero` extends the degree-zero augmentation of an
+injective resolution of `M` across that monomorphism. The factorization uses
+injectivity of the degree-zero term of the resolution and supplies the first
+component of an augmented comparison.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

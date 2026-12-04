@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.Vector
 public import ReasLib.Optimization.Constraints.IndexedFeasibleSet
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
+
+/-!
+# Mixed equality and inequality constraints
+
+The first block of constraints must vanish and the remaining constraints
+must be nonnegative. The signed residual keeps the equality values and
+clips each inequality value above at zero. Feasibility is equivalent to a
+zero residual, and the Euclidean norm of the residual is the distance of
+the constraint-value vector to the set of admissible constraint values.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.1.
+-/
 
 @[expose] public section
 

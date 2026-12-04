@@ -12,6 +12,23 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Additive
 
+/-!
+# Components of cocontinuous pushforward for sheaves of modules
+
+For a continuous and cocontinuous functor `f : C' ⥤ D'` between sites and
+sheaves of rings `R` and `S` on the respective sites, this file defines
+the underlying abelian sheaf used in the cocontinuous pushforward of an
+`R`-module sheaf. It applies the cocontinuous pushforward to the sheaf of
+abelian groups obtained by forgetting the module structure, and provides
+its evaluation at a target object.
+
+Given a coefficient isomorphism from `R` to the continuous pushforward of
+`S`, a structured arrow `y ⟶ f.op.obj x` induces a ring homomorphism
+`S(y) ⟶ R(x)`. The map first restricts sections of `S` along the arrow
+and then applies the inverse coefficient isomorphism at `x`. This gives
+the map along which scalars can be restricted from `R(x)` to `S(y)`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ConcreteCategory

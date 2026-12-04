@@ -7,9 +7,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
+-/
+
+/-!
+# Summability of the normalized ADMM merit
+
+For a fixed initial KKT normalization, discounted coercivity and the initialized
+supply bound control the weighted residual and total merit uniformly as the
+discount tends to one. This gives ordinary summability of the nonnegative
+origin merit in each block. Subgradient inequalities then imply that the tilted
+objective differences from the KKT origin tend to zero in the extended reals.
 -/
 
 public section

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -16,6 +21,19 @@ import ReasLib.Optimization.Optimality.NonsmoothStationarity
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Clarke derivatives of convex composite functions
+
+For a convex real-valued outer function and a `C¹` inner map between Euclidean
+spaces, the Clarke directional derivative of the composite is the maximum of
+the outer subgradients evaluated on the image of the direction under the inner
+derivative. In coordinates this pairs the direction with the transposed
+Jacobian applied to an outer subgradient.
+
+The first-order model is therefore nonnegative in every direction exactly
+when zero belongs to the Clarke differential of the composite.
+-/
 
 public section
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Differentiability
 public import ReasLib.Analysis.Convex.Subdifferential.CoordinateGraphSwap
 public import ReasLib.Analysis.Convex.Subdifferential.CoordinateMaximalMonotone
+
+/-!
+# Maximal monotonicity of signed saddle subdifferentials
+
+For a concave-convex kernel on real coordinate spaces, the signed subdifferential
+concatenates the negated first-variable supergradients with the second-variable
+subgradients. This mapping is maximal monotone if its graph is obtained from the
+subdifferential graph of a closed proper convex function by exchanging the second
+blocks of the input and output.
+
+At a finite point of differentiability of the packed kernel, the signed
+subdifferential consists of the signed gradient alone. For an everywhere finite
+and differentiable kernel, this identifies the two mappings and transfers maximal
+monotonicity to the singleton-valued signed gradient.
+-/
 
 @[expose] public section
 

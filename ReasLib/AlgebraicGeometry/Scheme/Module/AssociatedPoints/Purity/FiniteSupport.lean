@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Module.SchemeTheoreticSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
+/-!
+# Imports for purity and finite support
+
+This module re-exports the point-set support of module sheaves, given by the
+nonzero stalks, and the scheme-theoretic support, given on affine opens by
+annihilator ideals. It also gathers the purity imports, finite and quasi-finite
+scheme morphisms, and the tools for stating equivalence of a list of conditions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

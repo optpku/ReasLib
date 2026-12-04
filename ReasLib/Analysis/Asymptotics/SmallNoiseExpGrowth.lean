@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
@@ -5,6 +11,23 @@ public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Order.DenselyOrdered
 import ReasLib.Analysis.Order.LiminfLimsup
+
+/-!
+# Upper exponential growth as the noise parameter tends to zero
+
+For a family `u` of extended nonnegative reals, the upper exponential
+growth is the extended real limit superior of `ε * log (u ε)` as
+`ε` tends to zero from above. It is monotone under eventual domination
+and invariant under multiplication by a fixed positive finite constant.
+
+The growth rate of a pointwise maximum or sum is the maximum of the
+individual rates. For a finite sum the corresponding formula uses the
+supremum over the finite index set, including the empty sum.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

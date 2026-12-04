@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.MonomialChart
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Series under monomial charts
+
+A monomial chart on the closed unit cube pulls back a series with nonnegative real
+exponents term by term. The coefficients stay fixed and the chart transforms the
+exponent vectors. The corresponding terms agree, so the infinite sums agree and
+absolute summability at an image polyradius transfers to the original polyradius.
+-/
 
 public section
 

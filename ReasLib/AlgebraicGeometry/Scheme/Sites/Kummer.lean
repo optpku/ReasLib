@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Category.Ring.Sheaf.Kummer
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
 
+/-!
+# Kummer sheaves on scheme sites
+
+This module re-exports the Kummer infrastructure for sheaves of rings together
+with the commutative structure sheaves used in the associated-module
+construction on scheme sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

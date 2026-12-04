@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.Coh
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.InverseSystem
 
+/-!
+# Support and degree-zero compactly supported cohomology
+
+This module re-exports cohomology with compact support and the setup for
+separated schemes of finite type over a base. Its other exports concern support
+of sheaves of modules, open complements of ideal-sheaf supports, and inverse
+systems formed from powers of ideals.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

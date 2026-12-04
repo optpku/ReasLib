@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.PMF.Real
@@ -8,6 +14,19 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of probability mass functions on the natural numbers
+
+Pointwise convergence of the singleton masses to those of a probability law on
+`ℕ` implies convergence of the probabilities of every subset. The proof
+splits each event at a finite cutoff. The finite sum converges by pointwise
+convergence, and normalization controls the remaining tail masses.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 3.
+-/
 
 public section
 

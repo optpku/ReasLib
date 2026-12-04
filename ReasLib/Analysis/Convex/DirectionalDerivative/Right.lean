@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.RightDirectionalDerivative
 public import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.Function
 import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Right directional derivatives of real-valued convex functions
+
+A real-valued convex function on a whole real normed space restricts to a
+convex function of the line parameter. Its secant quotients from the base
+point are nondecreasing in the positive step size. The right directional
+derivative exists and is bounded above by every positive secant quotient.
+The same bound holds for the two-sided line derivative whenever it exists.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 14.
+-/
 
 public section
 

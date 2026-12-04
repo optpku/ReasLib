@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Quotient.Coordinates
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Subspaces as solution sets of homogeneous systems
+
+A subset of a finite coordinate space over a field is a subspace exactly when
+it is the solution set of a finite homogeneous matrix equation `A *ᵥ x = 0`.
+To construct the matrix from a subspace, this module takes the quotient by
+that subspace and writes the quotient map in coordinates. In the other
+direction, the solution set is the kernel of the matrix's linear map.
+-/
 
 public section
 

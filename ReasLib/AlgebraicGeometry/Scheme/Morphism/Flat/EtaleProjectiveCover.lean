@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.EtaleProjectiveCover
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 
+/-!
+# Étale covers and projective modules
+
+This module re-exports results on projective modules and refinements of étale
+neighborhoods, alongside flat scheme morphisms. It also brings together the rank of
+finite locally free sheaves and the monoidal structure on pullback of scheme modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -19,6 +20,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Strict local minima of convex-composite objectives
+
+For a convex outer function composed with a continuously differentiable map
+between Euclidean spaces, positivity of the first-order model in every nonzero
+direction implies a strict local minimum. Compactness gives a uniform lower bound
+for the model on the unit sphere. A convex secant inequality and local Lipschitz
+control of the outer function then give strict increase for all sufficiently
+small positive steps in unit directions.
+-/
 
 public section
 

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.CoordinateFamily
 public import ReasLib.Optimization.SR1.Coordinates
 
 import Mathlib.Tactic
+
+/-!
+# Specializations of the inverse Broyden family
+
+The inverse Broyden family has DFP and BFGS as its parameter-zero and
+parameter-one endpoints. The rank-two and outer-product expansions identify
+the parameter that gives the symmetric rank-one (SR1) update. The Hoshino
+parameter has two sign branches, each of which gives an explicit substitution
+into the same Broyden update formula.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 open Matrix

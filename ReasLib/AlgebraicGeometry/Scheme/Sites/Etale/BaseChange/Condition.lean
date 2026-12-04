@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Sites.HigherDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Map
 
+/-!
+# Ingredients for étale base change
+
+This module re-exports scheme pullbacks and the quasi-compactness and
+quasi-separatedness conditions on scheme morphisms. It also brings together
+pullback on small étale sites and higher direct images of abelian sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

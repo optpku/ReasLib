@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -16,6 +17,20 @@ import Mathlib.Tactic.Ring
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterDrift
 import Mathlib.Tactic.FieldSimp
 import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawFrameSlope
+
+/-!
+# Signed-frame data for the cubic center kernel
+
+`FrameKernelDataOn` packages the first-frame orthogonality, signed raw frame and
+displacement identities, and the quadratic remainder of a normalized bracket.
+For the canonical bracket, the frame sign cancels against the sign of the second
+displacement. Subtracting the quadratic drift then leaves the kernel multiplied
+by `b * r ^ 3`.
+
+The cover lemmas account for zero control and zero radius. With a kernel continuous
+on a closed parameter tube, the same data give a source certificate and a uniform
+bound for the physical residual.
+-/
 
 public section
 

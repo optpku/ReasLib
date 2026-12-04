@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Q-matrices
+
+A Q-matrix has nonnegative off-diagonal jump rates and each row converges
+unconditionally to zero. The diagonal entry is therefore the negative
+of the total rate of jumping to other states. The module gives the
+vanishing row sums in terms of `tsum` and verifies that the zero matrix
+is a Q-matrix.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

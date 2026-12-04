@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,18 @@ module
 public import Mathlib.Analysis.Complex.Angle
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
 public import ReasLib.Analysis.Complex.PolarChord
+
+/-!
+# Perturbation bounds for oriented angles
+
+In an oriented real inner product plane, if the norms of two vectors `v` and `w`
+are bounded below by `ρ > 0`, the absolute value of the principal real
+representative of their oriented angle is at most `π * ‖w - v‖ / ρ`. The proof
+uses the polar form of the complex Kähler coordinate and a chord estimate.
+
+The additive version takes `w = v + e`. In either form, a displacement bounded
+by `K * ρ ^ 4` gives an angle bound of `π * K * ρ ^ 3`.
+-/
 
 public section
 

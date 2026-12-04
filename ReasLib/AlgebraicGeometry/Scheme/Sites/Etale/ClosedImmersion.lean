@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Compleme
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianSupport
 public import Mathlib.CategoryTheory.Sites.Pullback
 
+/-!
+# Closed immersions on the small étale site
+
+For a closed immersion, `restrictsToTerminalOnComplement` is the condition that a
+sheaf of sets pulls back to a sheaf isomorphic to the terminal sheaf on the open
+complement. This expresses that away from the closed subscheme the sheaf has a
+unique section over each étale object.
+-/
+
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry
 

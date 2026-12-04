@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
@@ -8,6 +14,24 @@ public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 public import ReasLib.Analysis.Convex.PartialInfimum
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Subdifferentials of finite sums
+
+The Minkowski sum of the subdifferentials is contained in the
+subdifferential of the pointwise sum. For convex extended-real functions,
+the module gives equality at common interior points of the finite
+domains. In finite dimensions, functions avoiding `⊥` also satisfy the
+sum rule at every point when their effective domains have a common
+relative interior point.
+
+The finite-dimensional rules include a continuous-dual form and a
+specialization to finite sums of real-valued convex functions.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

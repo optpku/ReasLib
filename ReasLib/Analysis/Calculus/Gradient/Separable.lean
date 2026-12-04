@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import ReasLib.Analysis.Calculus.Gradient.Euclidean
 import ReasLib.Analysis.Calculus.Gradient.Add
+
+/-!
+# Derivatives of coordinatewise functions
+
+For scalar functions applied to individual coordinates of a Euclidean vector,
+the gradient of their sum consists of the scalar derivatives in the same
+coordinate order. The vector-valued map that applies the same functions
+coordinatewise has a diagonal Fréchet derivative with those entries.
+-/
 
 public section
 

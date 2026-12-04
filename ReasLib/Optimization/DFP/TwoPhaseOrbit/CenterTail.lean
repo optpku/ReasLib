@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterDisplacement
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.PowerTail
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeLimit
 public import Mathlib.Analysis.Normed.Group.Completeness
+
+/-!
+# Cubic tail bounds for DFP orbit centers
+
+On sufficiently small exact slow-curve orbits, the sixth-power bound on
+full-cycle center increments gives a cubic bound in the current scale on
+the distance to the limiting center. The displacement from a cycle boundary
+to its intermediate center also has cubic order, so the intermediate centers
+approach the same limit at that rate.
+-/
 
 public section
 

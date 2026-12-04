@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
@@ -7,6 +12,16 @@ import Mathlib.Tactic.Linarith
 import ReasLib.LinearAlgebra.AffineSolutionSet
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 import ReasLib.LinearAlgebra.Matrix.Rank
+
+/-!
+# Affine hull of a linear feasible region
+
+The affine hull of a finite system of real linear inequalities is the solution
+set obtained by imposing as equations the rows that are tight at every feasible
+point. For a nonempty feasible region, the direction of the affine hull is the
+kernel of the implicit-equality matrix, so its dimension is the ambient
+dimension minus the rank of that matrix.
+-/
 
 open scoped Matrix
 

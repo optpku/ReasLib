@@ -11,6 +11,17 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
 
+/-!
+# Setup for rational bridge contractions
+
+This module re-exports the component, complementary closure, and intersection
+constructions for rational bridges, together with affine morphisms, power
+series, and higher direct images of modules. The local-ring setup fixes a
+morphism from a proper one-dimensional scheme over a field whose global
+functions are exactly the scalars. The file introduces no contraction
+construction or local-ring identification.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

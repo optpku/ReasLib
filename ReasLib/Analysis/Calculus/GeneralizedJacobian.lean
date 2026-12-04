@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Convex.Hull
+
+/-!
+# Generalized Jacobians
+
+For a map between real normed spaces, `generalizedJacobian F x` is the convex hull of
+limits of Fréchet derivatives along sequences of differentiability points tending
+to `x`. The limits are taken in the space of continuous linear maps. This module
+provides the scoped notation `∂ F` and a membership characterization that unfolds
+the defining convex hull.
+-/
 
 @[expose] public section
 

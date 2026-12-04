@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.Order.WeightedPotential
@@ -5,6 +10,19 @@ public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Descent
 public import ReasLib.Optimization.Algorithms.Acceleration
 import all ReasLib.Optimization.Algorithms.Internal.ObjectiveGap
+
+/-!
+# Accelerated proximal gradient with variable steps
+
+A proximal-gradient step taken at an interpolated point gives a potential
+inequality with a squared step residual. For convex summands, a recurrence
+on the interpolation weights and stepsizes telescopes the potential and
+bounds the objective gap by the initial squared distance to a minimizer
+times `θₖ² / (2 aₖ)`.
+
+With constant stepsize and weights `2 / (k + 2)`, the gap decays quadratically
+in the iteration index and the objective values converge to the minimum.
+-/
 
 @[expose] public section
 

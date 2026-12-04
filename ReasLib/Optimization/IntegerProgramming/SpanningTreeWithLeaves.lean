@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import ReasLib.Combinatorics.SimpleGraph.IncidentFinset
 public import ReasLib.Combinatorics.SimpleGraph.SubgraphIncidence
+
+/-!
+# A mixed-integer formulation for spanning trees with many leaves
+
+Binary edge variables obey a total edge count of one less than the
+number of vertices and induced-subgraph edge bounds that rule out cycles.
+Binary leaf variables can mark a vertex only when its selected degree is
+at most one. For a connected finite graph, the formulation maximizes the
+sum of the leaf variables over these constraints.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 public section
 

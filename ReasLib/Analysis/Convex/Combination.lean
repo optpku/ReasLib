@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Jensen
@@ -7,6 +13,22 @@ public import ReasLib.Analysis.Convex.FiniteCombination
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Finsupp.Basic
+
+/-!
+# Convex combinations and convex hulls
+
+Simplex weights describe indexed convex combinations, with strict
+combinations requiring positive weight at every index. The module relates
+these weights to finite sums and bounds the value of a convex function at a
+combination by the largest value on the contributing points. It also
+characterizes convexity and hull membership by finite combinations and
+expresses the convex hull of a union through finite weighted Minkowski sums.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 2.
+* Yurii Nesterov, *Lectures on Convex Optimization* (2nd ed., 2018), Chapter 3.
+-/
 
 public section
 

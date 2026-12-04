@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Algebra
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Action
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Smooth
 
+/-!
+# Small quotient stacks and action groupoids
+
+This module re-exports the construction of the groupoid associated to an action
+of a group algebraic space and the canonical structure morphism from a small
+quotient stack to the stack associated to its base algebraic space. It also
+exposes the algebraicity of groupoid quotients and smoothness of morphisms
+of algebraic stacks.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicSpace

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.Sequences
+
+/-!
+# Uniformly convergent subsequences of Lipschitz maps
+
+On a compact pseudometric space, a uniformly bounded sequence of maps into a
+proper normed additive group with a common Lipschitz constant has a subsequence
+converging uniformly to a bounded continuous function. The Lipschitz bound gives
+equicontinuity, and a single compact closed ball contains all the values, so
+Arzelà–Ascoli gives compactness of the closure in the uniform topology.
+-/
 
 public section
 

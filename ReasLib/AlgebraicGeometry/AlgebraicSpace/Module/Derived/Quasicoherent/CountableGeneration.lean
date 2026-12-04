@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.LocallyProjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Perfect
 
+/-!
+# Countable generation and perfect complexes on algebraic spaces
+
+This module re-exports the categorical framework for countable generation,
+including sequential homotopy-colimit presentations and countability of
+morphisms from a fixed object into all shifts. The geometric imports cover
+perfect complexes, locally projective modules, quasi-compactness, and
+absolute separation properties of algebraic spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

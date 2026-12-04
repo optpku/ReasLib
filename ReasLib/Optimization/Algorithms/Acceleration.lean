@@ -10,6 +10,22 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import ReasLib.Optimization.ConditionNumber
+
+/-!
+# Parameters for accelerated first-order methods
+
+The fixed V-FISTA momentum coefficient is expressed in terms of the condition
+number formed from the smoothness and strong convexity constants. The explicit
+weights `2 / (k + 2)` start at one, lie in the positive unit interval, satisfy
+the estimate-sequence recurrence, and tend to zero.
+
+The FISTA comparison sequence `(k + 2) / 2` also satisfies a quadratic recursion
+inequality used to bound the momentum sequence.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 public section
 noncomputable section
 open Filter Topology

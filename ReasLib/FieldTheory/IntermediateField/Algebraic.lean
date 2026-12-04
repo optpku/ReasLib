@@ -10,6 +10,22 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Intermediate fields of algebraic extensions
+
+An extension is algebraic exactly when each of its simple subextensions is finite
+over the base field. Adjoining a finite family of algebraic elements also gives a finite
+extension. In an algebraic extension, every subring containing the image of the base
+field is a field.
+
+## References
+
+- The Stacks Project, Fields, Algebraic extensions
+  ([Tag 09GG](https://stacks.math.columbia.edu/tag/09GG),
+  [Tag 09GH](https://stacks.math.columbia.edu/tag/09GH),
+  [Tag 0BID](https://stacks.math.columbia.edu/tag/0BID)).
+-/
+
 @[expose] public section
 
 universe u v

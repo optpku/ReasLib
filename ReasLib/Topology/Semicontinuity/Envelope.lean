@@ -1,9 +1,37 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao,
+  Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang,
+  Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
 public import ReasLib.Analysis.Order.LiminfAt
 public import ReasLib.Data.EReal.Function
+
+/-!
+# Lower semicontinuous envelopes and closures
+
+For an extended-real-valued function, the pointwise supremum of all lower
+semicontinuous minorants is itself the greatest such minorant. At each point
+this envelope equals the neighborhood liminf, and it agrees with the original
+function there exactly when the function is lower semicontinuous at that point.
+
+The closure agrees with the envelope when the function avoids `-∞` and is
+constant `-∞` otherwise. Bifunction closure applies this construction on a
+product space. The greatest-minorant hull for functions on real coordinate
+spaces agrees with the general envelope.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 1.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 7.
+-/
 
 public section
 

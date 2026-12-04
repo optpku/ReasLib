@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -5,6 +11,21 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.Order.LiminfLimsup
 public import ReasLib.Algebra.Order.Ring.Abs
 public import ReasLib.Analysis.Distribution.DivergencePairing
+
+/-!
+# Distributional total variation on `L¹`
+
+Total variation is the extended-real supremum of the divergence pairings
+with compactly supported `C¹` vector fields bounded in norm by one.
+It is lower semicontinuous for strong `L¹` convergence, subadditive, and
+invariant under negation. The module also defines BV-bounded sets and
+penalized versions of the supremum, including the smooth-norm and Huber
+approximations.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

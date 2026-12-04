@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalCoefficients
 public import ReasLib.Data.Tree.Lookup
+
+/-!
+# Integer coefficients for the diagonal Bernstein certificates
+
+The diagonal test polynomial is encoded as a lookup tree of 257 integer
+numerators, ordered by increasing monomial degree, with a common denominator.
+Dividing the tree entries by that denominator recovers the exact rational
+coefficient list used by the interval certificates.
+-/
 
 @[expose] public section
 

@@ -13,6 +13,18 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.CategoryTheory.Action.Concrete
 public import Mathlib.Topology.Category.FinTopCat
 
+/-!
+# Separable-closure fibres of finite étale schemes
+
+An algebraically closed extension of a field gives a geometric point of its spectrum.
+For a finite étale scheme over the field, `finiteEtaleSepFiber` takes the fibre of the
+small étale point defined by a chosen separable closure.
+
+An embedding of that separable closure into an algebraically closed extension lands in
+the subfield of elements separable over the base field. The resulting map is an
+isomorphism onto this relative separable closure.
+-/
+
 @[expose] public section
 
 open CategoryTheory

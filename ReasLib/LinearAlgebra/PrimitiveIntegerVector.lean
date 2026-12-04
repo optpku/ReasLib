@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.GCDMonoid.Finset
@@ -10,6 +16,20 @@ import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Primitive integer vectors
+
+A nonzero integer vector is primitive when the greatest common divisor of its
+absolute coordinates is one. Dividing by the positive coordinate gcd gives a
+primitive vector on the same ray. Two nonnegative primitive integer vectors
+whose real images lie on the same ray are equal.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 5.1, 9.1, and 9.5.
+-/
 
 @[expose] public section
 

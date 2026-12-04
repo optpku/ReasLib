@@ -10,6 +10,23 @@ public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
 public import ReasLib.Topology.Semicontinuity.EReal
 
+/-!
+# Epigraphs in Euclidean coordinates
+
+Appending a real height as the final Euclidean coordinate represents
+the epigraph of an extended-real function on `ℝⁿ` as a subset of
+`ℝⁿ⁺¹`. The vertical sections recover the original height inequality.
+The embedding preserves convexity and transports closure, and lower
+semicontinuity gives a closed embedded epigraph.
+
+The coordinate equivalences also give formulas for adding a scaled
+direction and for negating an embedded point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 7 and 8.
+-/
+
 /-- The encoded real height `μ` belongs to the vertical section of the embedded
 Euclidean epigraph at the encoded base point `x` exactly when `f x ≤ (μ : EReal)`. -/
 public theorem mem_euclidean_epigraph_section_iff {n : Nat} {f : (Fin n → Real) → EReal}

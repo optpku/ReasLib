@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Constructions
@@ -8,6 +13,16 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Sequences
 import ReasLib.Analysis.Normed.Convergence
+
+/-!
+# Convergence from coordinate-square bounds in ADMM
+
+For a finite real vector, the sum of its coordinate squares bounds the
+square of its supremum norm. Vanishing sums of squares therefore give
+vector convergence to zero, and vector convergence implies convergence
+of the sums of squares. A uniform bound on the combined sum of squares
+of the two reduced ADMM states yields a common convergent subsequence.
+-/
 
 /-
 Authors: Qiming Dai

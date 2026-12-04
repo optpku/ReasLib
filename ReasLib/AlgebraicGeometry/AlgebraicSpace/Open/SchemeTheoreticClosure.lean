@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticImage
 
+/-!
+# Scheme-theoretic closure of an open subspace
+
+For an open immersion `j : U ⟶ X` of algebraic spaces over a scheme,
+`IsSchemeTheoreticClosure` expresses that a given factorization
+`U ⟶ Z ⟶ X` realizes the scheme-theoretic image of `j`.
+The equivalence `isSchemeTheoreticClosure_iff` lets one use the
+scheme-theoretic image predicate to recognize such a closure.
+-/
+
 @[expose] public section
 
 open CategoryTheory

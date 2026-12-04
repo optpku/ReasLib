@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Probability.HasLaw
@@ -6,6 +11,16 @@ public import ReasLib.Probability.Independence.IID
 public import ReasLib.Probability.Surprisal
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Probability.StrongLaw
+
+/-!
+# Asymptotic equipartition for finite alphabets
+
+For a one-based i.i.d. source on a finite alphabet, the expected surprisal of one
+symbol is the Shannon entropy of the common law. The strong law gives almost-sure
+convergence of the empirical mean surprisal to that entropy. Since all observed
+symbols lie in the support almost surely, the same limit holds for the negative
+logarithm of the observed prefix probability divided by the prefix length.
+-/
 
 public section
 

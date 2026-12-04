@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Etale
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Fiber
 
+/-!
+# Étale locality, automorphism groups, and fiberwise functors
+
+This module re-exports étale-smooth locality for morphisms of algebraic stacks
+and the automorphism group algebraic spaces of field-valued points. It also
+brings into scope algebraically closed fields, equivalences over a base
+category, and restrictions of morphisms of categories fibred in groupoids to
+their fibers.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

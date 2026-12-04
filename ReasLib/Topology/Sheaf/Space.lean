@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Topology.Sheaves.Sheaf
 
+/-!
+# Sheaves on a topological space
+
+The open subsets of a topological space form a site whose coverings are ordinary open covers.
+For a topological space `X` and a category `C`, this module records the definitional equality
+between the category `X.Sheaf C` of `C`-valued sheaves on `X` and the category of sheaves
+for the Grothendieck topology on its opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

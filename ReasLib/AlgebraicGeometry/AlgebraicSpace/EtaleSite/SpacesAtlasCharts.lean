@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 public import Mathlib.CategoryTheory.Comma.LocallySmall
 public import Mathlib.CategoryTheory.Limits.EssentiallySmall
 
+/-!
+# Local smallness of the étale site of an algebraic space
+
+For an algebraic space `X` over a scheme `S`, the category of algebraic spaces étale
+over `X` is locally small in the universe of `S`. The forgetful functor to the slice
+category of algebraic spaces over `X` is faithful, so its hom-types inherit smallness
+from the slice category.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open AlgebraicGeometry.AlgebraicSpace

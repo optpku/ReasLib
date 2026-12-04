@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Tensor
 
+/-!
+# Crystalline module imports for restriction
+
+This module re-exports the crystalline module tensor imports. These bring
+together sections, crystalline differentials, and the pullback of tensor and
+exterior powers of modules in ringed geometry.
+-/
+
 open AlgebraicGeometry CategoryTheory
 open AlgebraicGeometry.Scheme.Crystalline
 open CrystallineModuleSheaf

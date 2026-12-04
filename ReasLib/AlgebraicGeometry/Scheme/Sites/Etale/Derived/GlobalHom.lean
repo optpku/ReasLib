@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.SheafyTrace
 
+/-!
+# Global derived Hom setup for compactified étale morphisms
+
+This module brings together derived global sections and the sheaf-level
+trace setup. For a separated morphism of finite type with a chosen
+compactification, it collects the hypotheses for the derived direct images
+of the open immersion, the proper map, and their composite, together with
+the tensor and internal Hom structures on the relevant categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

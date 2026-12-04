@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.NumberTheory.Real.Irrational
+
+/-!
+# Irrational logarithms in squarefree bases
+
+If `p` is squarefree and `2 ≤ q < p`, then the base-`p` logarithm of `q` is
+irrational. A positive rational logarithm would give a common power of `p` and
+`q`. Comparing valuations at a prime divisor of `p`, whose exponent in `p`
+is one, forces the logarithm to be an integer, contradicting its location in
+`(0, 1)`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20, for the
+  application to the leading digits of powers.
+-/
 
 public section
 

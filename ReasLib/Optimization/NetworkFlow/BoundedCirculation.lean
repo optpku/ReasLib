@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.LowerBound
 import ReasLib.Optimization.NetworkFlow.MaxFlowMinCut
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
+
+/-!
+# Circulations with lower and upper bounds
+
+A bounded circulation conserves flow at every vertex and satisfies both arc
+bounds. When the lower bound is at most the upper bound on every arc, such
+a circulation exists exactly when the sum of the lower bounds entering
+each vertex subset is at most the sum of the upper bounds leaving it. The
+sufficiency proof uses max-flow min-cut on an auxiliary network.
+-/
 
 public section
 

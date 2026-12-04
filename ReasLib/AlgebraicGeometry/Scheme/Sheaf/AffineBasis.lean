@@ -9,6 +9,17 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 
+/-!
+# Morphisms of module-valued sheaves on the affine basis
+
+The affine opens of a scheme form a basis for its topology. For sheaves valued
+in modules over a fixed commutative ring, a natural transformation between
+their restrictions to the affine opens extends uniquely to a sheaf morphism.
+The extension recovers the given maps on affine opens, and two sheaf
+morphisms agree if their components on every affine open agree. The category
+of these sheaves also carries its canonical preadditive structure.
+-/
+
 @[expose] public section
 open CategoryTheory Opposite
 open AlgebraicGeometry

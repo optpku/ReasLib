@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.GeneralizedJacobian
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+
+/-!
+# Matrix representations of generalized Jacobians
+
+For maps between finite-dimensional real Euclidean spaces, `generalizedJacobianMatrix`
+takes the standard-basis matrices of the operators in the generalized Jacobian.
+The conversions between rectangular matrices and continuous linear maps are inverse
+to one another. For square matrices, the conversion to operators takes multiplication
+to composition and the identity matrix to the identity operator.
+-/
 
 @[expose] public section
 

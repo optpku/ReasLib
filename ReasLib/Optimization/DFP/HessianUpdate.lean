@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton
 public import ReasLib.Optimization.BFGS.InverseUpdate
+
+/-!
+# The DFP Hessian update
+
+The direct DFP Hessian update is the inverse BFGS formula with the roles of the
+displacement and gradient difference exchanged. It satisfies the secant
+equation when their pairing is nonzero. The module gives an expanded
+outer-product formula and, for a symmetric input matrix, a formula in terms
+of the secant residual `y - B s`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

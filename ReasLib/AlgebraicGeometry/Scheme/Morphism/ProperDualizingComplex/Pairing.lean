@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Cohe
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Ext
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 
+/-!
+# Perfect pairing tools for proper duality
+
+This module brings together proper duality, the bounded coherent derived-category
+setup, and derived Ext over an affine base. It reexports the linear algebra of
+perfect pairings, in which a bilinear map identifies each module with the dual
+of the other.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

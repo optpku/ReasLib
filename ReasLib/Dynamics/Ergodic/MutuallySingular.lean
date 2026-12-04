@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.Ergodic.Extreme
+
+/-!
+# Mutual singularity of distinct ergodic measures
+
+Two ergodic probability measures for the same self-map either coincide or
+are mutually singular. The proof uses Lebesgue decomposition and the fact
+that an invariant measure absolutely continuous with respect to an ergodic
+measure is a scalar multiple of it.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 open scoped MeasureTheory
 open MeasureTheory

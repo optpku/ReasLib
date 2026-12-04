@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Proper smooth families
+
+`Scheme.Hom.IsProperSmoothFamily f n` expresses that the base is quasi-compact and
+quasi-separated, that `f` is proper and smooth of relative dimension `n`, and that
+every scheme-theoretic fibre is nonempty.
+-/
+
 @[expose] public section
 
 universe u

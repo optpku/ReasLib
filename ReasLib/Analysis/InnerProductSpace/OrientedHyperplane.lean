@@ -1,6 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
+
+/-!
+# Oriented affine hyperplanes
+
+An `AffineHyperplane` in a real inner product space carries a nonzero
+normal and a real offset. Equality with the offset defines its carrier,
+and the corresponding weak and strict inequalities define its half-spaces.
+A supporting hyperplane meets the set and contains it in the closed
+lower half-space.
+
+The module gives both hyperplane-based and coordinate formulations of
+point and set separation. For two sets, separation uses the opposite
+closed half-spaces, strict separation puts at least one entire set on
+its open side, and strong separation puts both sets on their open sides.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 @[expose] public section
 

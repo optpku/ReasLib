@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Positivity
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.InvariantGraph
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Signed-scale asymptotics on a DFP slow curve
+
+For sufficiently small positive initial scale on an invariant slow graph with
+the prescribed transverse jets, the scale at step `j` is asymptotic to
+`((9 / 2) * j) ^ (-1 / 3)`. The leading decrement in the scale recurrence
+is `(3 / 2) * ε ^ 4`, which gives the constant in this asymptotic law.
+A bundled invariant slow curve consequently has scale tending to zero.
+-/
 
 public section
 

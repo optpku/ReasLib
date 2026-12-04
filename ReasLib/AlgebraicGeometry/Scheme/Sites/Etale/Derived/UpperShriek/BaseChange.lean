@@ -11,6 +11,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.InverseImage.
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Compactification.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.UpperShriek
 
+/-!
+# Base change setup for étale exceptional inverse image
+
+For a cartesian square and torsion coefficients, this file sets up the
+adjoint mate of the base-change comparison for pushforward with compact
+support. The mate compares derived direct image followed by exceptional
+inverse image with exceptional inverse image followed by derived direct
+image along the other side of the square. The hypotheses cover the chosen
+compactification and its pullback, as well as the derived direct images
+along the horizontal maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Attained
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+/-!
+# Quadratic shifts of attained Fenchel conjugates
+
+Adding `μ / 2 * ‖x‖²` to the attained conjugate of a quadratic core gives
+a continuously differentiable function with a supporting paraboloid of
+modulus `μ` at each point. Its gradient is the conjugate gradient plus
+`μ • x`. If `μ ≥ 0` and the core has modulus `m`, the derivative has
+global Lipschitz bound `m⁻¹ + μ`.
+-/
 
 @[expose] public section
 

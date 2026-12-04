@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Sites.FullyFaithful
 public import ReasLib.CategoryTheory.Adjunction.FullyFaithful
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 
+/-!
+# Open immersions and the pro-etale site
+
+This module reexports the pro-etale direct image imports together with the theory
+of open immersions of schemes. It also makes available the categorical
+infrastructure for fully faithful functors of sites and the unit and counit
+criteria for full faithfulness in an adjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.ConvexMultiplier
@@ -7,6 +12,16 @@ import ReasLib.Analysis.Convex.PartialInfimum
 import ReasLib.Analysis.Convex.RelativeInterior.Continuous
 import ReasLib.Analysis.Convex.Subdifferential.DirectionalClosure
 import ReasLib.Analysis.Convex.SubdifferentialBounded
+
+/-!
+# Regularity of convex bifunction marginals
+
+For a jointly convex bifunction with finite marginal value at zero, interiority
+of zero in the primal domain makes the marginal proper. The marginal is finite
+and continuous on the interior of the primal domain. The supporting multipliers
+at zero, obtained by negating the marginal's supporting slopes, form a nonempty
+closed bounded convex set.
+-/
 
 public section
 

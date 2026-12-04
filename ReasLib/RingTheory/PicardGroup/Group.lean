@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.PicardGroup
 
+/-!
+# The bundled Picard group
+
+`CommRing.picardGroup` packages the Picard group of a commutative semiring as
+an object of `CommGrpCat`. Its elements are isomorphism classes of invertible
+modules, with tensor product as multiplication and the base semiring as the
+identity class.
+-/
+
 @[expose] public section
 
 universe u

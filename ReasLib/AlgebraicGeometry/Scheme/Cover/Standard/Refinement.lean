@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Sites.Sieves
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Standard
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Standard
 
+/-!
+# Standard finite affine covers and scheme precoverages
+
+This module reexports jointly surjective scheme covers defined by a morphism
+property, together with sieves and presieves. It also exposes the standard
+finite affine cover conditions for the Zariski, étale, smooth, syntomic, and
+fppf precoverages and their comparison with the big fppf precoverage.
+-/
+
 @[expose] public section
 
 open CategoryTheory

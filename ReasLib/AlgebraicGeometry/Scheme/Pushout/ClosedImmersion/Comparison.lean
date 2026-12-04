@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.ClosedImmersion
 
+/-!
+# The comparison span for pushouts along closed immersions
+
+A pair of schemes over `X` and `Y` with identified pullbacks to `Z` determines a span
+with the common pullback at its center. The definition `rightLeg` takes the center to
+be the pullback from the `X` side. It uses the chosen identification to pass to the
+pullback from the `Y` side and then projects to the scheme over `Y`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,18 @@ module
 
 public import ReasLib.Optimization.LineSearch
 public import ReasLib.Optimization.QuasiNewton
+
+/-!
+# Exact-line-search BFGS trajectories
+
+A trajectory of a differentiable objective starts at a specified Hessian
+approximation and keeps every Hessian approximation positive definite.
+Each iterate advances along the BFGS search direction with an exact
+line-search step size, and the Hessian update uses the displacement and
+gradient difference between consecutive iterates. The trajectory
+predicate exposes positive definiteness and exact line search at every
+index.
+-/
 
 public section
 

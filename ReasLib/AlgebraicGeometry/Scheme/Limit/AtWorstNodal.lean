@@ -12,6 +12,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.RelativeDimension.MorphismB
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Unramified
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AtWorstNodal
 
+/-!
+# At-worst-nodal morphisms and inverse limits
+
+This module gathers the base-change theory for directed inverse systems
+with affine transition morphisms, along with syntomicity, relative
+dimension, and unramifiedness. It also re-exports the at-worst-nodal
+condition: the morphism is syntomic of relative dimension one and its
+singular subscheme, cut out by the first Fitting ideal of the relative
+differentials, is unramified over the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

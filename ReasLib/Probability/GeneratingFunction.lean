@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Probability generating functions on the natural numbers
+
+The probability generating function of a law on the natural numbers is
+the power series with the singleton masses as coefficients. It maps
+`[0, 1]` into itself monotonically, takes the value of the mass at zero
+when evaluated at zero, and equals one at one. If the law is supported on
+`{0, 1}`, the series is affine. The module also defines the extended
+nonnegative mean of a Galton–Watson offspring law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 public section
 

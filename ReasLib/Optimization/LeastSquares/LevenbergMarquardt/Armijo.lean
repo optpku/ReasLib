@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LeastSquares.LevenbergMarquardt
 public import ReasLib.Optimization.LineSearch.ArmijoBacktracking
+
+/-!
+# Scaled Levenberg–Marquardt with Armijo backtracking
+
+A scaled Levenberg–Marquardt run uses positive damping and a positive
+diagonal scaling matrix at each iterate, making its regularized normal
+matrix positive definite. The step length is the first trial accepted by
+the Armijo decrease test in the geometric sequence starting at one. The
+iterate advances by that length times the scaled direction.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 7.3.
+-/
 
 @[expose] public section
 

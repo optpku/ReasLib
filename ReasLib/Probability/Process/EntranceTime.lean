@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Probability.Process.HittingTime
+
+/-!
+# Positive-time visits and irreducibility
+
+The iterated entrance times of a discrete path enumerate its visits to a state
+starting at time one, with value `⊤` when the requested visit never occurs.
+The ever-hit probability from `x` to `y` is the probability under `P x` of at
+least one positive-time visit to `y`. Irreducibility requires this probability
+to be positive for every ordered pair and implies weak irreducibility, which
+requires positivity in at least one direction for each pair.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

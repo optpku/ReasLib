@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SmoothApproximation
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
 import ReasLib.Topology.Instances.EReal.Function
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Composite objectives for S-FISTA
+
+`IsSFISTAProblem` packages minimization of `f + h + g`, where `f` is smooth and
+convex, `h` admits uniform smooth approximations, and `g` is proper, lower
+semicontinuous, and convex. It also records bounded sublevel sets and a nonempty
+minimizer set at a finite optimal value.
+
+Replacing `h` by an admissible smoothing preserves bounded sublevel sets because
+the approximation error is uniformly at most `β μ`. On a proper space the
+smoothed objective attains its minimum and defines a fast proximal-gradient
+problem with smoothness bound `Lf + α / μ`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

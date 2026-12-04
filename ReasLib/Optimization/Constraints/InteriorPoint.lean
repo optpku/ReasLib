@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.FeasibleSet
@@ -5,6 +11,22 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Interior-point barrier problems
+
+An interior-point barrier subproblem minimizes the objective plus the reciprocal of a
+positive parameter times a sum of barrier terms on the strictly feasible set. The barrier
+is nonincreasing on positive slacks and diverges as a slack approaches zero. As the
+parameter increases, the attained barrier sum is nondecreasing and the original objective
+is nonincreasing. If the barrier takes positive values on positive slacks, the attained
+penalized value is also nonincreasing.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

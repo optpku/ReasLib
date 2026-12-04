@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolytopeFaces
@@ -10,6 +15,24 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Face counts under polytope projection
+
+Every nonempty exposed face of a first-coordinate projection lifts to a
+distinct nonempty exposed face of the original polytope. A polytope
+with m facets has at most 2ᵐ nonempty exposed faces, as seen by counting
+the subsets of tight inequalities in an irredundant presentation.
+
+Combining the bounds shows that the number of facets of a polytope
+is at least the base-two logarithm of the number of nonempty exposed
+faces of its projection.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 open Set
 

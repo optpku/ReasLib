@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.ChebyshevTree512Validity
 public import ReasLib.Algebra.Polynomial.RatLaurentChebyshevCache
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantChebyshev
+
+/-!
+# Chebyshev evaluation of the endpoint determinants
+
+Pairing opposite Laurent exponents expresses the start and lower endpoint
+determinants as real polynomials. This module identifies their evaluations
+with those of the cached Chebyshev transforms divided by the common determinant
+denominator. It also gives the same evaluation formula using direct expansion
+against the first-kind Chebyshev coefficient rows through degree 512.
+-/
 
 @[expose] public section
 

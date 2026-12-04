@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Point
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
+/-!
+# Imports for Picard torsion on curves
+
+This module brings together Picard groups of schemes, points over a field,
+and base change along field extensions. It also reexports the setup for
+proper smooth curves and arithmetic genus, together with separability,
+finite-dimensional vector spaces, and scalars modulo an integer.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

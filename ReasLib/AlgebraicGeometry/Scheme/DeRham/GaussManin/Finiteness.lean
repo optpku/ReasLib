@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.GaussManin.SpectralSequenc
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Imports for Gauss–Manin finiteness
+
+This module brings together the Gauss–Manin spectral sequence setting,
+proper morphisms of schemes, and finite locally free sheaves of modules.
+Finite local freeness means that the sheaf admits local bases of finite size.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Fiber products of schemes
+
+This module re-exports Mathlib's construction of scheme pullbacks. For affine
+schemes the construction uses tensor products of coordinate rings, and in general
+it glues fiber products over an open cover. The exports include the pullback
+projections and their universal property.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

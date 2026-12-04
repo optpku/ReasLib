@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Matrix representations of linear maps
+
+A linear function from a finite coordinate module over a commutative
+semiring acts by multiplication by a unique matrix. For a real linear map
+from a finite matrix space to a coordinate space, each output coordinate
+can be written as the trace pairing `trace (Aᵀ * X)` with a fixed
+coefficient matrix `A`.
+-/
 
 @[expose] public section
 

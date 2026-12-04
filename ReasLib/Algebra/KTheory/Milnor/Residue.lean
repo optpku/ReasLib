@@ -14,6 +14,19 @@ public import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure
 public import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure.AtPrime
 public import Mathlib.Algebra.BigOperators.Finprod
 
+/-!
+# Residue-field data for Milnor K-theory
+
+Relative to a uniformizer of a discrete valuation ring, a nonzero fraction-field element
+can be written as an integral power of the uniformizer times a unit of the ring. This
+module chooses such a decomposition and reduces the unit factor to the residue field.
+
+For a local domain, the branches of its normalization are the maximal ideals of the
+integral closure in the fraction field lying over the closed point. The module provides
+the residue-field map and degree for each branch, together with the graded Milnor K-groups
+of the branch residue field and the base residue field.
+-/
+
 @[expose] public section
 
 noncomputable section

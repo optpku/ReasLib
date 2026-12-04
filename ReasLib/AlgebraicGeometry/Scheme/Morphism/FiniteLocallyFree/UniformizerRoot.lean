@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operat
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.UniformizerRoot
 public import ReasLib.RingTheory.Localization.Away.Relative
 
+/-!
+# Uniformizer roots and finite locally free morphisms
+
+This module re-exports étale morphisms, operations on finite locally free morphisms, and relative
+localization away from an element. It also re-exports the construction of a root of a discrete
+valuation ring uniformizer by adjoining a solution to `X ^ n - C π`, together with the
+ramification properties of the resulting extension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

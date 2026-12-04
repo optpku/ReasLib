@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Optimization.Constraints.ExposedFace
 import ReasLib.Analysis.Convex.SupportingHyperplane
+
+/-!
+# Traces of facets of a two-set convex hull
+
+A facet of the convex hull of a union of two sets is defined by a
+supporting equality. This equality cuts out an exposed face in each
+of the two sets, allowing an empty trace if the bound is not attained
+there. The convex hull of the union of the traces recovers the facet,
+so the map to ordered pairs of exposed faces is injective on facets.
+-/
 
 public section
 

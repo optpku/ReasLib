@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.LocalizedChern.Classes
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Representative.Morphism
 
+/-!
+# Localized Chern classes in the triangulated setting
+
+This module re-exports localized Chern classes together with the interface for
+representing morphisms of derived modules by cochain maps between locally
+bounded, termwise finite locally free complexes. Such representatives provide
+a cochain-level setting for the maps in distinguished triangles.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

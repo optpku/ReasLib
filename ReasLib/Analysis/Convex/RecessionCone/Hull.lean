@@ -12,6 +12,21 @@ import ReasLib.Analysis.Convex.RecessionCone.LinearImage
 import ReasLib.Analysis.Convex.Homogenization.Recession
 import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
 
+/-!
+# Closure of generated cones in coordinate spaces
+
+For a nonempty closed convex set avoiding the origin, adjoining its recession
+directions to its origin-adjoined generated cone gives the closure of that
+cone. The proof lifts the set to height one and projects the closed cone
+back to the original coordinate space. If the set is bounded, its generated
+cone with the origin adjoined is already closed.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
+
 public section
 
 noncomputable section

@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.AdjointImage
 import ReasLib.Analysis.Convex.Conjugate.Indicator
 import ReasLib.Analysis.Convex.ExtendedIndicator.Preimage
+
+/-!
+# Support functions of linear preimages
+
+If the range of a linear map meets the relative interior of a convex set, the support
+function of its preimage is the infimum of the original support function over the
+corresponding adjoint fiber. Every infimum below positive infinity is attained.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 16.
+-/
 
 public section
 

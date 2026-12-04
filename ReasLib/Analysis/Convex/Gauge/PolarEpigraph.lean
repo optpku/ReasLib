@@ -18,6 +18,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Epigraphs and bipolarity of gauges
+
+The real-height epigraph of a polar gauge is obtained from the inner dual cone
+of the original epigraph by negating the spatial coordinate. This makes the
+polar a closed gauge. The double polar is recovered by taking the infimum of
+heights in each fiber of the closed epigraph, so polarity is an involution on
+closed gauges. The module also relates polar unit sublevels and identifies the
+gauge and support function of a closed convex set containing zero as a polar pair
+under the stated covering hypothesis.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
+
 public section
 
 open scoped BigOperators Pointwise RealInnerProductSpace Matrix

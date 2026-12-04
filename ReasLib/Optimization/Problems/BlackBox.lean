@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Black-box optimization problem classes
+
+A black-box problem class specifies a model of problems, a query-answer oracle
+for each model element, and a set of states accepted at a fixed accuracy.
+Reindexing along a map into the model composes that map with the oracle and
+uses the same stopping criterion.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Section 1.2.
+-/
 
 @[expose] public section
 

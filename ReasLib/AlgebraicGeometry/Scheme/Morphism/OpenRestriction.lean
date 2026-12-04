@@ -8,6 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Quasi-separated morphisms of schemes
+
+This module re-exports the theory of scheme morphisms with quasi-compact diagonal. It includes
+the characterization of quasi-separated schemes by quasi-compact intersections of affine
+opens, and the locality on the target and stability under composition and base change of
+quasi-separated morphisms. It also provides the localization description of sections on a
+basic open of a quasi-compact, quasi-separated open subscheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -8,6 +14,21 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Strongly convex sets
+
+`Set.StrongConvex C σ` requires that each chord point `t • x + (1 - t) • y`
+in `C` carry a closed ball of radius `(σ / 2) * t * (1 - t) * ‖x - y‖²`
+contained in `C`. The module proves that the condition persists when the
+modulus decreases and implies ordinary convexity for a nonnegative modulus.
+`Set.StronglyConvexWith` packages the condition with nonemptiness and a
+positive modulus.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 13.
+-/
 
 @[expose] public section
 

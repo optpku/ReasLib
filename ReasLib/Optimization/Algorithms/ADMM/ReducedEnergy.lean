@@ -7,9 +7,25 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
+-/
+
+/-!
+# Energy estimates for the reduced ADMM orbit
+
+The reduced energy is a weighted sum of the coordinate squares of the
+second image and the multiplier variable. Its one-step change splits
+into graph pairings, increment squares, and a mixed dot product. Weighted
+Young inequalities bound the mixed term.
+
+For a positive step parameter and a nonnegative sum of graph pairings,
+summability of the squared residuals implies summability of the squared
+second-image increments. A separate one-step estimate uses monotonicity
+between consecutive second-block graph points to control the energy
+augmented by a preceding residual term.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Norm
@@ -8,6 +14,22 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Induced matrix norms
+
+Two vector norms on real coordinate spaces induce a matrix norm by taking
+the supremum of the output-to-input norm ratio over nonzero inputs.
+This supremum is the least nonnegative constant in the matrix-vector norm
+bound. With the same vector norm on both sides, the induced norm is
+submultiplicative and takes value one on the identity in positive dimension.
+Pulling back the vector norm by an invertible change of basis corresponds
+to evaluating the original induced norm on the conjugated matrix.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 1.
+-/
 
 @[expose] public section
 

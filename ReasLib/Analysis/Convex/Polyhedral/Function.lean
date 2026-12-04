@@ -11,6 +11,22 @@ public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 import Mathlib.Tactic
 
+/-!
+# Polyhedral and finitely generated convex functions
+
+A polyhedral convex function on real coordinate space has a polyhedral
+epigraph after the height is appended as the last coordinate.
+
+A finitely generated convex function gives each value as the infimum of
+linear combinations of finitely many scalar costs. The coefficients are
+nonnegative, the coefficients in an initial block sum to one, and the
+same coefficients combine the generating vectors to give the input point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

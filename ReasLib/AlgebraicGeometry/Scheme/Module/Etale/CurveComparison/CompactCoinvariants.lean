@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactAbelian
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 
+/-!
+# Relations for compact coinvariants
+
+For a compact representation, `relations` is the closure of the submodule
+spanned by the differences `g • m - m`. This is the submodule used to form
+the topological coinvariant quotient. For a discrete representation,
+`invariantInclusion` is the linear inclusion of its fixed-point submodule.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Action.ModuleCat

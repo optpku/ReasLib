@@ -4,8 +4,24 @@ public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 public import ReasLib.Probability.Kernel.SubMarkov
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-!
+# Finite and infinite trajectory laws
+
+An initial law and history-dependent transition kernels give finite trajectory
+laws by iterating the kernels. The module identifies these laws with the
+prefix marginals of the Ionescu–Tulcea measure and computes its cylinder masses.
+For Markov kernels and a probability initial law, these marginals determine a
+unique probability measure on trajectories. For sub-Markov kernels, the finite
+prefix and tail kernels remain sub-Markov.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 14.
 -/
 
 public section

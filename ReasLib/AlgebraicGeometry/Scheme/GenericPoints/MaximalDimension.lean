@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Dimension
 public import ReasLib.Topology.Specialization.Dimension
 
+/-!
+# Irreducible components of maximal dimension
+
+Given an integer-valued dimension function on a scheme,
+`maximalDimensionComponents` selects the irreducible components whose generic
+points attain the greatest value among the generic points of all irreducible
+components. `maximalDimensionComponentSupport` is their union as a set of
+points of the scheme.
+-/
+
 @[expose] public section
 
 open TopologicalSpace

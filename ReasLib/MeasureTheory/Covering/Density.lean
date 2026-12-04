@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
@@ -8,6 +13,18 @@ public import ReasLib.MeasureTheory.Measure.RadonNikodym
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import ReasLib.MeasureTheory.Covering.Homothetic
+
+/-!
+# Differentiation over translated dilates
+
+For a locally finite measure on `ℝ^d`, the mass of a closed ball of radius `R * r`
+divided by `r ^ d` tends to zero at Lebesgue-almost every point of a set null for
+that measure. A containing ball gives the same conclusion for the translated
+dilates `x + r C` of a bounded open convex set containing the origin. The module
+uses these density estimates to prove that the averages of a locally integrable
+real function over `x + r C` tend to its value at `x` almost everywhere as
+`r` decreases to zero.
+-/
 
 public section
 

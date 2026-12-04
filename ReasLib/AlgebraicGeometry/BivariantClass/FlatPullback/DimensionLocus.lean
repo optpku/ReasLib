@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersectio
 public import ReasLib.AlgebraicGeometry.BivariantClass.FlatPullback
 public import ReasLib.AlgebraicGeometry.BivariantClass.ComponentRestriction
 
+/-!
+# Flat pullback and relative dimension loci
+
+This module re-exports the relative-dimension-locus module for local complete
+intersections, the bivariant flat pullback module, and the constructions for
+restricting schemes over a base to open subschemes and forming base changes.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

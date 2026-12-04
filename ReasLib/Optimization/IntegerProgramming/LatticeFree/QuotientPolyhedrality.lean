@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree.RecessionGeometry
+
+/-!
+# Polyhedrality via the lineality quotient
+
+A closed convex set whose recession cone equals its lineality space has a
+bounded image in the quotient by lineality. For a full-dimensional maximal
+lattice-free set, the quotient image is maximal free of the projected lattice.
+When this image is bounded, the projected lattice is locally finite.
+
+A bounded full-dimensional convex set that is maximal free of a locally
+finite set is a polyhedron. The module transfers polyhedrality back along
+the quotient map.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.2.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Simplicial.UnboundedCohomology
 
+
+/-!
+# Unbounded cohomology on simplicial sites
+
+This module reexports unbounded cohomology for simplicial sites, where cohomology is
+considered for complexes of abelian sheaves without a boundedness assumption.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Functor

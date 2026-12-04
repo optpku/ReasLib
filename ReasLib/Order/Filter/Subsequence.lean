@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
+
+/-!
+# Bounded subsequences in a linear order
+
+A sequence bounded below that fails to tend to `atTop` has infinitely many
+terms below some threshold. The module extracts a strictly increasing sequence
+of indices whose terms stay between the original lower bound and that threshold.
+-/
 
 public section
 

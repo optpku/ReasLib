@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -6,6 +12,21 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# An alternating function on dyadic shells
+
+The binary ceiling logarithm of `1 / |x|` selects an alternating affine
+formula on each nonzero dyadic shell of `[-1, 1]`. The function is symmetric
+under reflection and is zero at the origin and outside the interval.
+It equals `1 / 4 - 3 * x` on `[1 / 2, 1)` and takes the value `5 / 2` at
+`1`. The resulting jump rules out a Lipschitz bound on the closed interval.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 noncomputable section
 

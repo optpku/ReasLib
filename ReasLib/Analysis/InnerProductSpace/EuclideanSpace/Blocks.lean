@@ -9,6 +9,22 @@ module
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
 public import Mathlib.LinearAlgebra.Pi
 
+/-!
+# Block coordinates in finite Euclidean spaces
+
+A vector with `m * n` coordinates can be identified linearly with `m` blocks of
+length `n`. The block maps split and flatten vectors, sum their blocks, and
+embed a vector diagonally by repeating it in every block. Dot products decompose
+into blockwise sums, and the adjoint of diagonal embedding adds the blocks.
+
+A separate linear equivalence appends a scalar as the last coordinate of a
+vector, with formulas for the original coordinates and the added coordinate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 9, 16, and 19.
+-/
+
 public section
 
 /-- Linear equivalence between `EuclideanSpace Real (Fin (m * n))` and block vectors. -/

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.MeasureTheory.Measure.Count
+
+/-!
+# Radon–Nikodym densities
+
+For σ-finite measures, absolute continuity is equivalent to the existence
+of a measurable density, and any such density agrees almost everywhere
+with the Radon–Nikodym derivative. The module expresses the derivative
+relative to `μ` using the density relative to `μ + ν`.
+
+On a countable space with measurable singletons, the derivative relative
+to counting measure is the singleton mass, and the derivative relative
+to another σ-finite measure is almost everywhere a ratio of singleton
+masses. The module also gives a vanishing result on restrictions to
+null sets of the differentiated measure.
+-/
 
 public section
 

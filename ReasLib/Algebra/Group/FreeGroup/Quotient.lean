@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# Quotients of free groups on generating sets
+
+For a generating subset `S` of a group `G`, the inclusion of `S` into `G`
+extends to a surjective homomorphism from `FreeGroup S` to `G`. The first
+isomorphism theorem identifies the quotient by its kernel with `G`.
+On the class of a word, this isomorphism evaluates the word in `G`.
+-/
 
 @[expose] public section
 

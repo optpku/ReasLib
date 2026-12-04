@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDifferentiability
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Tactic
+
+/-!
+# Fréchet derivatives and finite extended-real remainders
+
+At an interior point of the finite domain of an extended-real-valued
+function, a continuous linear map is the Fréchet derivative of its real
+representative exactly when the first-order remainder divided by the
+distance to the base point tends to zero on the punctured neighborhood.
+The remainder takes the extended-real difference before converting it
+to a real number.
+-/
 
 public section
 

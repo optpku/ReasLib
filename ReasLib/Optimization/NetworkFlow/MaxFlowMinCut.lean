@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.STFlow
@@ -11,6 +17,21 @@ import Mathlib.Tactic.Ring
 import all ReasLib.Optimization.LinearProgramming
 import all ReasLib.Optimization.NetworkFlow
 import all ReasLib.LinearAlgebra.Matrix.DirectedIncidence
+
+/-!
+# The max-flow min-cut theorem
+
+For distinct terminals and nonnegative capacities on a finite arc set, there is a
+maximum feasible flow and a minimum cut with the same value. The existence proof
+uses a linear program in which an extra arc from the sink to the source carries
+the flow value. The vertices reachable from the source in the residual digraph
+of a maximum flow give a cut attaining that value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.3.3.
+-/
 
 open scoped BigOperators Matrix
 

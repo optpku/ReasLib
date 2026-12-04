@@ -10,6 +10,18 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.UpperShriek.Comparison
 
+/-!
+# Upper shriek along étale morphisms
+
+This module records two settings for studying upper shriek on small
+étale derived categories. The first supplies the extension-by-zero
+hypotheses for an étale, locally quasi-finite morphism locally of
+finite type. The second fixes a compactification of a separated étale
+morphism and assumes an additively torsion coefficient ring, Kan
+extensions for the open immersion and the original map, and a
+right-derived proper direct image.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
+/-!
+# Scheme and module tools for Fourier–Mukai generation arguments
+
+This module re-exports flat and separated morphisms of schemes, quasi-coherent
+structure sheaves, and the scheme-module operations used in integral
+transforms. It also makes available the exactness and right derived functor
+interfaces used to study kernels on fiber products.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 public import ReasLib.Optimization.LineSearch.Step
+
+/-!
+# Exact line-search gradient sequences
+
+An exact sequence minimizes the objective along the nonnegative ray from each
+iterate in the negative-gradient direction and takes the corresponding step.
+Since zero is an admissible step size, every successor has objective value at
+most that of its predecessor. Thus the objective values form an antitone sequence.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 @[expose] public section
 

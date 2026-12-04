@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Measure.Dirac
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import ReasLib.MeasureTheory.Measure.NullSets
+
+/-!
+# Local convergence in measure
+
+Local convergence in measure and its Cauchy condition are tested on
+restrictions to sets of finite measure. For a finite measure, local
+convergence agrees with ordinary convergence in measure.
+
+For measurable maps into a separable metric space on a σ-finite measure
+space, local convergence holds exactly when every subsequence has a
+further subsequence converging almost everywhere to the same limit.
+Consequently, a sequence that converges locally in measure and fails
+to converge almost everywhere to that limit rules out a topology on
+measurable maps whose sequential convergence is almost-everywhere
+convergence. On countable probability spaces, convergence in
+probability already gives almost-everywhere convergence of the whole
+sequence.
+-/
 
 @[expose] public section
 

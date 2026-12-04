@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Constraints
@@ -15,6 +21,23 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Tauto
+
+/-!
+# The perfect matching polytope
+
+The convex hull of perfect matching incidence vectors in a finite simple graph
+consists of the nonnegative edge weights with incident weight one at each
+vertex and weight at least one across every odd cut. The proof of sufficiency
+uses convex decompositions on the two shore contractions of a tight odd cut
+and glues the matchings across a common cut edge. An equivalent description
+uses total edge weight equal to half the vertex count in place of the degree
+equations.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.4.4 and 4.12.
+-/
 
 noncomputable section
 

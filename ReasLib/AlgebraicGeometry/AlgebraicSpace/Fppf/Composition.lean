@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.Big
 
+/-!
+# Functors on big fppf slice sites
+
+This module re-exports the big fppf sheaf functors associated to morphisms of algebraic
+spaces, based on postcomposition and pullback on the slice categories. The exports include
+pointwise left and right Kan extensions of type-valued presheaves along the opposite of
+postcomposition.
+-/
+
 @[expose] public section
 
 open CategoryTheory

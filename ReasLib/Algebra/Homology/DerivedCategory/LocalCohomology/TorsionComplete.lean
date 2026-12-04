@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.Completeness.Category
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.DerivedCompletion
 
+/-!
+# Local cohomology on derived-complete objects
+
+Given a functor for local cohomology with support in the zero locus of an ideal
+`I`, this module restricts its domain to derived `I`-complete objects by
+precomposing with their inclusion in the derived category. Its values lie in
+the full subcategory of objects with `I`-power-torsion cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

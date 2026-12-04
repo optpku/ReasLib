@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.WilsonHanPowell
 public import ReasLib.Optimization.Problems.QuadraticProgram
+
+/-!
+# Quadratic program for a Wilson–Han–Powell subproblem
+
+A symmetric model matrix allows the Wilson–Han–Powell direction problem
+to be represented as a `QuadraticProgram`. The linear term is read in
+Euclidean coordinates, and the negatives of the equality and inequality
+offsets become the right-hand sides of the corresponding constraints.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 12.
+-/
 
 @[expose] public section
 

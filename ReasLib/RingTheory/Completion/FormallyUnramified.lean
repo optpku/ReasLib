@@ -14,6 +14,15 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.Unramified.Basic
 public import ReasLib.FieldTheory.Frobenius.Subfield
 
+/-!
+# Adic completion and formal unramifiedness
+
+This module re-exports adic completion as an algebra, formal unramifiedness,
+and the residue fields of local rings. It also makes available the definitions
+of Noetherian rings, finite-dimensional vector spaces, and characteristic,
+together with the Frobenius subfield of `p`-th powers.
+-/
+
 @[expose] public section
 
 universe u

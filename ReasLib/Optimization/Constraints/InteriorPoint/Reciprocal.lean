@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.InteriorPoint
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Reciprocal barriers
+
+The reciprocal barrier is positive for positive slacks and diverges as a
+slack approaches zero from above. The penalty objective adds the sum of the
+reciprocal slacks divided by the positive parameter. Along strictly feasible
+global minimizers of these subproblems, increasing the parameter makes the
+original objective and the penalty objective nonincreasing, while the
+unscaled barrier sum is nondecreasing.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

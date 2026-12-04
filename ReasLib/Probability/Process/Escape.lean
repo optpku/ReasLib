@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.EntranceTime
+
+/-!
+# Escape probabilities and positive-time returns
+
+The escape probability to a target set is the probability that a trajectory
+hits the set before its first positive-time return to the starting state.
+It is monotone in the target set. For a measurable process with measurable
+singletons, the probability of never returning is the complement of the
+positive-time return probability. In particular, recurrence is equivalent
+to zero escape probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

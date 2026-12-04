@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.Topology.KrullDimension
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
 
+/-!
+# Generic points of one-dimensional components
+
+For a scheme `X`, `oneDimensionalGenericPoints X` is the set of generic points of
+irreducible components whose associated closed subschemes have topological Krull
+dimension one. The dimension condition is imposed on the component containing
+the point as its generic point.
+-/
+
 @[expose] public section
 
 universe u

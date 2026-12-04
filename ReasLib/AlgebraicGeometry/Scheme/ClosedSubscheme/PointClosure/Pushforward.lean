@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Fini
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 
+/-!
+# Reduced point closures and coherent modules
+
+This module re-exports local Noetherianity of reduced point closures in locally
+Noetherian schemes and quasi-compactness of their inclusions. It also collects
+the structure-sheaf pushforwards used for scheme-theoretic unions of closed
+subschemes and the category of coherent modules on a ringed space.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum
@@ -8,6 +14,24 @@ public import Mathlib.Probability.Martingale.Basic
 
 import Mathlib.Probability.BorelCantelli
 import Mathlib.MeasureTheory.Function.L2Space
+
+/-!
+# Martingales from sums of independent increments
+
+The next increment of a shifted partial sum of independent variables has conditional
+expectation equal to its mean in the natural filtration of the increments. The sign
+of these means determines whether the sums are a martingale, submartingale, or
+supermartingale.
+
+For partial sums starting at zero with independent centered square-integrable
+increments, the predictable square variation is the deterministic sum of their
+second moments. Subtracting this sum from the squared partial sums gives a martingale
+in the natural filtration of the sums.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 9 and 10.
+-/
 
 public section
 

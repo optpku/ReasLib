@@ -9,6 +9,14 @@ module
 public import ReasLib.RingTheory.Depth
 public import ReasLib.RingTheory.UniqueFactorizationDomain.RegularLocal
 
+/-!
+# Ideals in regular local rings
+
+This module re-exports module depth with respect to an ideal, defined using the lengths of
+regular sequences in that ideal. It also re-exports the development on unique factorization
+in regular local rings.
+-/
+
 @[expose] public section
 
 universe u

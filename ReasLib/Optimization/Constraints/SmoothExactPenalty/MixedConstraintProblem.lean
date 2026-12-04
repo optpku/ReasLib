@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.SmoothExactPenalty
 public import ReasLib.Optimization.Problems.StandardConstraintProblem
+
+/-!
+# Smooth exact penalties for mixed constraints
+
+This module specializes the linearized smooth exact penalty subproblem to mixed
+problems with contiguous equality and inequality index blocks. A field of subproblem
+multipliers defines the penalty `f(x) - π(x)ᵀ c(x)`.
+
+The dual objective adds a scaled constraint pairing to half the squared norm of the
+stationarity residual. With positive penalty parameter and the specified constraint
+derivative, a subproblem multiplier minimizes this objective over multipliers
+nonnegative on the inequality block.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

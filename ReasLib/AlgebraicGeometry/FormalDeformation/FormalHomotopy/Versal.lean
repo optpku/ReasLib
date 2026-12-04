@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.Tensor
 public import ReasLib.AlgebraicGeometry.FormalDeformation.RimSchlessinger.Schlessinger
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger.FiberIsoClass
 
+/-!
+# Formal homotopy and versal objects
+
+This module brings together formal homotopies of complete local algebras and the theory of
+versal formal objects and minimal presentations in deformation categories. It also re-exports
+infinitesimal automorphism spaces, tensor comparisons for tangent spaces, Schlessinger
+conditions for fibrewise isomorphism classes, and definitions for finite-dimensional spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory ArtinianLocalAlgCat CompleteLocalAlgCat Functor

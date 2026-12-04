@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+/-!
+# Measurable operations on sets
+
+A predicate on a subtype gives an ambient set supported on that subtype.
+Reconstructing a set from its restrictions to a subset and to its complement
+gives intersection and set difference, respectively.
+
+With the coordinate sigma-algebra given by membership, intersection with and
+removal of a fixed set are measurable. On a countable ambient space, passing
+from a subtype predicate to its supported ambient set is also measurable.
+-/
 
 @[expose] public section
 

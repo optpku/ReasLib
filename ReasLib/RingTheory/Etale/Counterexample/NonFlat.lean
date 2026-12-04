@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 public import ReasLib.RingTheory.Ideal.Quotient.FormallyEtale
 public import ReasLib.RingTheory.LocalRing.ResidueField.NonFlat
 
+/-!
+# A Hahn series valuation ring for the nonflat étale example
+
+For a field `k`, the additive order of a Hahn series with rational exponents
+induces the multiplicative valuation `HahnSeries.ratValuation`.
+The module defines its valuation ring, consisting of series of nonnegative order
+together with zero, and the canonical map from that ring to its residue field.
+-/
+
 @[expose] public section
 
 universe u

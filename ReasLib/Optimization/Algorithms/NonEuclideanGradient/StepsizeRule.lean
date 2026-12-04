@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Backtracking
@@ -7,6 +13,22 @@ public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
 import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Curvature schedules for non-Euclidean proximal gradient
+
+The constant schedule uses the smoothness bound `L_f`. The backtracking
+schedule takes the first geometric trial satisfying the quadratic upper
+model, starting from the seed curvature and then from the previously
+accepted value. The upper model holds at the actual successor under
+either schedule. For the sublinear-rate rule the accepted curvatures
+are bounded by `α L_f`, with `α = 1` for the constant schedule and
+`α = max {η, s / L_f}` for growth factor `η` and seed `s`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10
+-/
 
 @[expose] public section
 

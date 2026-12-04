@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,24 @@ module
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 public import ReasLib.Optimization.LineSearch.Backtracking
 public import ReasLib.Optimization.LineSearch.NonmonotoneArmijo
+
+/-!
+# Barzilai–Borwein gradient method
+
+A safeguarded spectral parameter determines the initial trial step by
+reciprocation. The nonmonotone Armijo test compares trial objective
+values with the maximum over a window of recent iterates, and the
+recorded backtracking search selects the first acceptable trial.
+
+At nonterminal iterations the accepted step length is positive, the
+iterate follows the steepest-descent update, and the next spectral
+parameter is given by a quotient involving the gradient difference.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 @[expose] public section
 

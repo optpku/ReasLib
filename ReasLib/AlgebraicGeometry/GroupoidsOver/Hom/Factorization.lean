@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
 
+/-!
+# Factorization of morphisms of categories fibred in groupoids
+
+In the bicategory of categories fibred in groupoids over a scheme `S`,
+`AlgebraicGeometry.Groupoids.Hom.FactorsThrough f ι` expresses that a morphism `f : Y ⟶ X`
+factors through `ι : Z ⟶ X` up to invertible 2-morphism. It asserts the existence of a
+morphism `g : Y ⟶ Z` and a 2-isomorphism from `g ≫ ι` to `f`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Data.Sign.Defs
+
+/-!
+# Finite analytic sign presentations
+
+A predicate has an analytic sign presentation at a center when membership
+is determined by the signs of finitely many real-valued tests analytic at
+that center. A predicate on a single sign has a singleton presentation,
+and combining finitely many presented predicates uses the union of their tests.
+
+Evaluating a multivariate polynomial on analytic coordinates gives another
+analytic function and hence another available sign test.
+-/
 
 public section
 

@@ -21,6 +21,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Skyscraper sheaves and perfect complexes on schemes over a field
+
+This module re-exports skyscraper module sheaves obtained by pushing modules
+over stalk rings forward from points. It brings these together with the duality
+of perfect complexes, derived restriction to open subspaces, and the imports for
+Matlis duality on schemes over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

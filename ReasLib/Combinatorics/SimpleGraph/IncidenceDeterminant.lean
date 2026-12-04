@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Incidence
@@ -12,6 +17,19 @@ import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Determinants of unsigned incidence matrices
+
+The integer vertex-edge incidence matrix of an odd cycle has determinant of
+absolute value two under any bijection between vertices and edges. Indexing a
+leaf's unique incident edge by that leaf allows expansion along its row, leaving
+the incidence determinant for the graph with the leaf deleted.
+
+For a finite connected non-bipartite graph with equally many edges and vertices,
+leaf deletion reduces the absolute determinant to the odd-cycle case. Thus the
+determinant is always `2` or `-2`, with the sign depending on the indexing.
+-/
 
 public section
 

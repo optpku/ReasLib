@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
@@ -16,6 +22,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Support function of an intersection
+
+For two bounded convex sets in a finite-dimensional real inner product
+space whose intersection has nonempty interior, the support of the
+intersection at `x` is the attained minimum of the sum of the two
+support functions over decompositions `x = (x + y) + (-y)`.
+
+A ball in the intersection gives a coercive lower bound for the sum.
+For compact convex sets, a minimizing decomposition gives a point
+that maximizes both support pairings.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 3.
+-/
 
 public section
 

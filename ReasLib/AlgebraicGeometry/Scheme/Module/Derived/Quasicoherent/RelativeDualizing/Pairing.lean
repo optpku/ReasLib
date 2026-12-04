@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Pushforward.FlatCoefficients
 public import ReasLib.CategoryTheory.Monoidal.Closed.AdjunctionComparison
 
+/-!
+# Pairing tools for relative dualizing complexes
+
+This module brings together the relative dualizing and sheaf-valued trace interfaces,
+the cohomology and tensor products used for pseudo-coherent pushforward, and the
+internal-Hom comparison for a monoidal adjunction. The comparison maps the
+right adjoint applied to an internal Hom to the internal Hom of the images.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

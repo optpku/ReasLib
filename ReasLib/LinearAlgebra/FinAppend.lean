@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Concatenating finite real coordinate blocks
+
+`Fin.appendLinearEquiv` identifies a pair of real coordinate blocks of lengths
+`n` and `p` with a single block of length `n + p`. Its underlying map is
+`Fin.appendEquiv`, which therefore preserves addition and real scalar multiplication.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 1.4.
+-/
 
 public section
 

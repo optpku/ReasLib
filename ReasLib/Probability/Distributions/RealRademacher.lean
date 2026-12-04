@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -10,6 +11,16 @@ public import ReasLib.Probability.Distributions.Rademacher
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.Tactic.NormNum
+
+/-!
+# The real Rademacher distribution
+
+The real Rademacher law assigns mass one half to each of `-1` and `1`.
+It can be obtained from the integer Rademacher law by casting to `ℝ`,
+or from the uniform Boolean law by mapping the two values to signs.
+The identity has mean zero and variance one under this law, and every
+real random variable with this law belongs to `L²`.
+-/
 
 public section
 

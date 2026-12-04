@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.RHo
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.ChangeOfRings
 public import ReasLib.RingTheory.PicardGroup.Invertible
 
+/-!
+# Derived coextension and invertible kernels
+
+This module brings together derived coextension, perfect complexes, derived
+internal Hom, and the derived tensor product under change of rings. It also
+reexports the theory of tensor-invertible modules, including their
+characterization as finite locally free modules of rank one, for use when the
+kernel of an algebra map is invertible.
+-/
+
 @[expose] public section
 
 open CategoryTheory

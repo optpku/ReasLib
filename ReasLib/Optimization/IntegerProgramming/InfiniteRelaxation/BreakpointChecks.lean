@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Sublinear
@@ -8,6 +14,22 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Breakpoint tests for symmetry and subadditivity
+
+For a continuous, nonnegative, 1-periodic function `π` with `π 0 = 0` that is
+piecewise affine on the unit interval, checking `π r + π (-f - r) = 1` at the
+intrinsic breakpoints gives symmetry everywhere. With symmetry established, it
+suffices to check subadditivity at breakpoint pairs where `π` is locally convex
+at both coordinates. The proof uses periodicity and reflection to move a
+subadditivity violation to such a pair.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 @[expose] public section
 

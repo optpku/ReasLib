@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.Bounds.Basic
+
+/-!
+# Pricing cutting stock patterns
+
+The pricing objective is the dot product of a real dual vector with a
+natural-valued cutting pattern. Dual feasibility requires every available
+pattern to have value at most one. A pattern attaining a greatest value above
+one gives a most violated dual constraint.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 2.3.
+-/
 
 open scoped BigOperators
 

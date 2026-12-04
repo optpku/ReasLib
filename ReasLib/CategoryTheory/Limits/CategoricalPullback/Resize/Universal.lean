@@ -9,6 +9,18 @@ module
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Resize.Basic
 public import ReasLib.CategoryTheory.Bicategory.Limits.Bilimit.Lift
 
+/-!
+# Test categories for resized categorical pullbacks
+
+Given a square commuting up to natural isomorphism over two functors with a common codomain,
+the square induces a comparison functor from its apex to the explicit categorical pullback.
+An equivalence from the apex to that pullback whose forward functor is naturally isomorphic
+to the comparison can be adjusted to have the comparison as its forward functor.
+
+The resized copies of the apex and the explicit pullback give test objects in `Cat`
+at a common universe level.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory

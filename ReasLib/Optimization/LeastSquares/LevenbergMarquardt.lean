@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +11,22 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import ReasLib.Analysis.Matrix.RegularizedGram
 public import ReasLib.LinearAlgebra.Matrix.PosDef.Diagonal
+
+/-!
+# Scaled Levenberg–Marquardt steps
+
+The scaled Levenberg–Marquardt step solves a normal equation with the
+regularized matrix `Jᵀ J + μ D`, where `D` is positive definite and diagonal.
+The coordinate sup norm of the scaled step `D s` is bounded by the trust-region
+radius and reaches the boundary when the damping is positive. The iteration
+accepts the trial point if its residual norm is no larger than the current
+one, and otherwise keeps the current point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 @[expose] public section
 

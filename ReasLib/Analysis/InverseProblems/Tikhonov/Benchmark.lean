@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment
+
+/-!
+# Tikhonov estimation benchmarks across saturation regimes
+
+The nonsaturated and saturated parameter benchmarks are powers of the
+noise variance divided by sample size, with coefficients expressed through
+kernel moments and, in the saturated case, a squared source norm. The
+critical parameter sequence is specified by a logarithmic root equation.
+The module gives the corresponding expected squared error benchmarks for
+all three regimes.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

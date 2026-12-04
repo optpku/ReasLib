@@ -12,6 +12,14 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.Kaehler.Basic
 
+/-!
+# The Noether different
+
+For a commutative `A`-algebra `B`, the diagonal ideal is the kernel of multiplication
+from `B ⊗[A] B\` to `B`. The Noether different `KaehlerDifferential.noetherDifferent A B`
+is the image in `B` of the annihilator of this ideal under the same multiplication map.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Process
 public import ReasLib.Analysis.Convex.Process.Order
+
+/-!
+# Distributivity for convex processes
+
+For composition and pointwise Minkowski addition of convex processes, the graphs
+satisfy `A (A₁ + A₂) ⊇ A A₁ + A A₂` and `(A₁ + A₂) A ⊆ A₁ A + A₂ A`.
+Examples show that each inclusion can be strict. Convex processes on a fixed real
+coordinate space also form a complete lattice under graph inclusion.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 39.
+-/
 
 @[expose] public section
 

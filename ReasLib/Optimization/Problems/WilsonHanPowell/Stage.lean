@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Constraints.ExactPenalty
 public import ReasLib.Optimization.Problems.WilsonHanPowell
+
+/-!
+# An equality-constrained Wilson–Han–Powell stage
+
+The search direction minimizes a quadratic model under the linearized
+equation `c + Aᵀ d = 0`, where the columns of `A` are constraint
+gradients. The line search compares penalty values at trial points
+`x + α • d` over a bounded interval with an additive tolerance. For the
+equality-only problem the exact penalty is `f(x) + σ ‖c(x)‖₁`.
+
+The module also gives the multiplier update using the Gram matrix
+`Aᵀ * A` and the quasi-Newton displacement and Lagrangian gradient
+difference at a fixed multiplier.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 12.
+-/
 
 @[expose] public section
 

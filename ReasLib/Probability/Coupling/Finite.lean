@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Coupling
 import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.Probability.Kernel.Composition.CompMap
 import Mathlib.MeasureTheory.Measure.Dirac
+
+/-!
+# Couplings on finite spaces and lifting through finite maps
+
+A coupling on finite measurable spaces is characterized by the row and column
+sums of its singleton masses. A coupling of two laws pushed forward to a
+finite space lifts to a coupling of the original laws by mixing products
+of normalized fiber restrictions, using the joint singleton masses as weights.
+Pushing that lift forward along the finite map in both coordinates recovers
+the given coupling.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

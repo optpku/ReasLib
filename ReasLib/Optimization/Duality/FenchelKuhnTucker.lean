@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Concave.FenchelYoung
@@ -10,6 +15,23 @@ public import ReasLib.Analysis.Convex.Subdifferential.Supergradient
 public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.LinearAlgebra.Matrix.Dual.Adjoint
 public import ReasLib.Data.EReal.Operations
+
+/-!
+# Fenchel–Kuhn–Tucker conditions
+
+For a closed proper convex function `f`, a closed proper concave function
+`g`, and a linear map `A`, the primal objective is `x ↦ f x - g (A x)`.
+The Fenchel–Kuhn–Tucker conditions pair a convex Fenchel–Young equality for
+`f` at the adjoint multiplier with a concave Fenchel–Young equality for
+`g` at `A x`. Together they characterize primal and dual attainment at a
+common value.
+
+When the relative interiors of the effective domains of `f` and `-g` meet
+along `A`, a primal point is a minimizer exactly when it has such a
+multiplier. For the identity map the conditions can also be expressed using
+the subdifferential of `f` and the superdifferential of the concave
+conjugate of `g`.
+-/
 
 @[expose] public section
 

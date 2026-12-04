@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,21 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Data.Set.Pairwise.Basic
 public import ReasLib.Topology.MetricSpace.ShrinkingBalls
+
+/-!
+# Smooth sums with shrinking supports
+
+When the topological supports lie in closed balls whose radii tend to zero,
+they are locally finite away from any set containing the cluster points of
+the centers. Near such a point the pointwise sum reduces to the finite sum
+over the supports that contain the point. This gives continuous
+differentiability through order `m` off a closed exceptional set when every
+summand has that regularity.
+
+For pairwise disjoint balls the iterated Fréchet derivatives at a point in
+one support agree with that summand's derivatives. Outside the exceptional
+set and all supports they vanish.
+-/
 
 public section
 

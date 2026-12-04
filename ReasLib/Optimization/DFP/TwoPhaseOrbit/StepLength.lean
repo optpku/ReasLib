@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeLimit
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseOrbit
+
+/-!
+# Step lengths along the two-phase DFP orbit
+
+The physical displacement norms are the cycle amplitude times their normalized
+values. Along a sufficiently small invariant slow curve, the two normalized step
+lengths have leading terms twice the squared scale and the squared scale,
+respectively. The amplitude tends to a positive limit and the squared scales
+form a divergent series, so the orbit has infinite total step length.
+-/
 
 public section
 

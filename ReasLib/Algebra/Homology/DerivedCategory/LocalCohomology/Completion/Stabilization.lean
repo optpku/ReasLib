@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.ClosedSupport
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Completion
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.DerivedCompletion.Annihilator
 
+/-!
+# Adic local cohomology and closed support
+
+This module re-exports the tower of local cohomology of adic quotients
+and tools for derived completion and annihilators. It also exposes
+cohomology with closed support, the dimension of specialization chains,
+and the locus of primes whose closures meet `V(I)` only inside `V(J)`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

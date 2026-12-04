@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Sublinear
 import Mathlib.Topology.Algebra.Affine
+
+/-!
+# Translated unit sublevels of sublinear functions
+
+The shifted unit sublevel at `f` consists of all points `x` for which
+`ψ (x - f) ≤ 1`. It is convex when `ψ` is sublinear. In a finite-dimensional
+real normed space, the interior consists exactly of the points where the
+translated inequality is strict.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 6.5.
+-/
 
 public section
 

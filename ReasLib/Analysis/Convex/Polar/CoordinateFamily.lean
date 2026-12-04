@@ -13,6 +13,20 @@ import ReasLib.Analysis.Convex.Conjugate.Homogeneity
 import ReasLib.Analysis.Convex.EpigraphHull.Sublevel
 import ReasLib.Analysis.Convex.Sublevel.RelativeInterior
 
+/-!
+# Unit polars of unions and intersections
+
+In finite real coordinates, taking the one-sided unit polar of the convex
+hull of a union gives the intersection of the individual unit polars.
+For a nonempty family of convex sets whose closures contain the origin,
+the unit polar of the intersection of the closures is the closed convex
+hull of the union of the individual polars.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 16.
+-/
+
 public section
 
 /-- The unit polar of a convexified union is the intersection of the unit polars. -/

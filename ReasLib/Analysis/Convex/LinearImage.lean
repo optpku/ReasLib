@@ -15,6 +15,25 @@ import Mathlib.LinearAlgebra.Prod
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 
+/-!
+# Linear images and inverse images of convex functions
+
+The inverse image of an extended-real function is precomposition by a
+linear map. Its image takes the infimum on each fiber, with value
+`⊤` on an empty fiber. Both constructions preserve convexity.
+The fiber formula also describes elimination of coordinates by partial
+minimization. Under a linear equivalence the image is precomposition by
+the inverse, and precomposition by a surjection preserves proper convexity.
+
+The linear map lifted to the epigraph leaves the height fixed. The image
+of the epigraph lies in the epigraph of the fiber infimum, and the two
+coincide when the image is closed.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 5 and 9.
+-/
+
 @[expose] public section
 
 /-- Taking the infimum of an extended-real convex function along the fibers of a real

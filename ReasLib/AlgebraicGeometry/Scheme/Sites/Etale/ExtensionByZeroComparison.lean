@@ -10,6 +10,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
+/-!
+# Presheaf comparisons for étale extension by zero
+
+For a separated étale morphism `j : U ⟶ X` and an étale object `V` over
+`U`, the diagonal section identifies `V` with a clopen subscheme of
+`V ×_X U`. The sheaf condition gives an extension map by gluing the
+original section on the diagonal to zero on its complement. The extension
+commutes with morphisms of sheaves and with restriction in `V`.
+
+For abelian and module-valued sheaves, the left Kan extension adjunction
+turns these section maps into a comparison from the left Kan extension of
+the underlying presheaf to the underlying presheaf of the direct image.
+-/
+
 @[expose] public section
 
 open CategoryTheory

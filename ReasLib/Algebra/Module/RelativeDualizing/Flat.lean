@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Module.RelativeDualizing.BaseChange
 
+/-!
+# Flat modules and relative dualizing base change
+
+This module re-exports Mathlib's basic theory of flat modules together with
+the relative dualizing base-change setup. The latter supplies the algebra map
+from `B ⊗[R] C'` to `C` induced by the maps from `B` and `C'` to `C`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

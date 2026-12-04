@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Coupling
@@ -5,6 +11,24 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+
+/-!
+# The extended 1-Wasserstein distance
+
+`ProbabilityTheory.wassersteinDistance` is the infimum over couplings of the
+expected distance between the two coordinates. The value is an extended
+nonnegative real number.
+
+On a complete second-countable metric space, finite first moments ensure that
+the transport cost is integrable for every coupling and that real-valued
+1-Lipschitz functions vanishing at the reference point are integrable against
+both marginals. The signed difference of their integrals is bounded above by
+the cost of any coupling.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 open MeasureTheory
 open scoped ENNReal ProbabilityTheory

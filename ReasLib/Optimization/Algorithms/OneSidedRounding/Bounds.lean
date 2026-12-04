@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.OneSidedRounding
@@ -15,6 +20,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Iteration bounds for one-sided ellipsoid rounding
+
+The unit ellipsoid stays inside the convex set at each continuing step. In dimension
+one, the shape determinant grows by exactly `(1 + σₖ)²`, where `σₖ` is the
+step's rounding parameter. In positive dimension, a lower bound on that parameter
+gives a uniform increase in the log determinant.
+
+Starting from an `R`-rounding also bounds the terminal log determinant by ellipsoid
+volume comparison. Combining the bounds gives an iteration limit proportional to
+`n log R` for fixed target rounding factor `γ > 1`.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Duali
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChange.InternalHomPushforward.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfect.Tensor
 
+/-!
+# Internal Hom and derived pushforward of perfect complexes
+
+This module reexports closed monoidal duality of perfect complexes and the derived
+pushforward and tensor framework for perfect complexes. It also makes available the
+base-change comparison for the derived pushforward of internal Hom with termwise
+quasi-coherent coefficients flat over the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory

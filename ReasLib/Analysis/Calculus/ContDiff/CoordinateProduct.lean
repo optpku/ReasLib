@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -9,6 +14,18 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import ReasLib.Algebra.BigOperators.Erase
 import ReasLib.Algebra.BigOperators.OffDiag
+
+/-!
+# Derivatives of the coordinate product
+
+The product of finitely many real coordinates is twice continuously differentiable
+on any set. Along the line `x + t • z` through a point with no zero coordinates,
+the first derivative at `t = 0` is the product at `x` times the sum of the
+ratios `z i / x i`. The second derivative is the same product times the
+sum of products of ratios over ordered pairs of distinct coordinates.
+
+The line product stays nonzero near zero when the base coordinates are positive.
+-/
 
 public section
 

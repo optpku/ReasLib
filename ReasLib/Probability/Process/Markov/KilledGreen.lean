@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.KilledGreen
@@ -10,6 +16,24 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import ReasLib.Probability.Kernel.MatrixAction
 import Mathlib.Tactic
+
+/-!
+# Killed Green matrices of finite Markov chains
+
+The real killed Green matrix records expected visit counts before entrance
+into a set `A` in the columns outside the set and first-entrance
+probabilities in the columns indexed by `A`. Rows starting in `A`
+are the corresponding rows of the identity matrix.
+
+If the chain enters `A` almost surely from every outside state, the killed
+Green matrix is the inverse of identity minus the transition matrix with
+the rows in `A` set to zero. Its block on the complement of `A` is the
+inverse of identity minus the transition matrix restricted to that complement.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

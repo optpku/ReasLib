@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import Mathlib.Data.Rat.Defs
 
+/-!
+# Minus-two indices
+
+`NumericalType.IsMinusTwoIndex` singles out a component of genus zero
+whose self-intersection is minus twice its weight. At a positive weight,
+this means its normalized self-intersection is `-2`. The predicate is
+defined for indexed genera, weights, and an intersection matrix, and
+can be constructed directly from the two equations.
+-/
+
 @[expose] public section
 
 namespace NumericalType

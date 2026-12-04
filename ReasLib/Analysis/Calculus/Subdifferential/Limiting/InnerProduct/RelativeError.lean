@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.EReal
+
+/-!
+# Subgradient relative error along iterates
+
+For an objective with values in the reals extended by positive infinity,
+the relative error condition selects a limiting subgradient at every
+iterate in the effective domain. At each successor iterate its norm is
+bounded by the preceding step length times one common positive constant.
+
+Equivalently, the initial iterate has a limiting subgradient, and at each
+successor one can choose a subgradient satisfying the bound with the same
+constant.
+-/
 
 public section
 

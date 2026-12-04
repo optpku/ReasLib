@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+/-!
+# Cutoffs of center-stable maps
+
+On `ℝ × X`, the continuous linear map `(u, z) ↦ (u, L z)` fixes the
+center coordinate and applies `L` to the stable coordinate. Adding a
+nonlinear remainder multiplied by a rescaled cutoff preserves the original
+map near the origin when the cutoff is one there. Outside the rescaled
+cutoff support, the map is the block linear map.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Proj
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Duality
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.InternalHom
 
+/-!
+# Upper shriek and dualizing complexes
+
+This module gathers the upper-shriek projection-formula imports and the interfaces for
+duality with a dualizing complex on a locally Noetherian scheme. It also re-exports
+the comparison of derived pullback with internal Hom on ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

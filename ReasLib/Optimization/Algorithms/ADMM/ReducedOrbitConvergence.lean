@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ReducedOrbitBounds
@@ -6,6 +11,21 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
+
+/-!
+# Convergence from square-summable reduced ADMM residuals
+
+For a positive relaxation factor, consider a finite-dimensional normalized
+orbit whose generated positions and normals lie in the subgradient graphs
+of the two closed proper convex block objectives. When both graphs
+contain the origin and the residuals are square-summable, the two state
+sequences converge to a point satisfying both stationary subgradient
+conditions.
+
+The proof uses boundedness to obtain a cluster point, passes to the limit
+in the closed subgradient graphs, and uses an energy estimate with
+summable errors to obtain convergence of the whole orbit.
+-/
 
 /-
 Authors: Qiming Dai

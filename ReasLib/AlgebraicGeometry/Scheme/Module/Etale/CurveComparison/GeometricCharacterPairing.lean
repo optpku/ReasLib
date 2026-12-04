@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCharacterEndpoint
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 
+/-!
+# Geometric character duality and derived homology sequences
+
+This module re-exports the geometric character duality endpoint for étale sheaves
+on curves and homology sequences in the derived category. The coefficient setting
+allows finite rings whose cardinality is invertible in the base field, with
+character duals carrying an action of the opposite ring.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

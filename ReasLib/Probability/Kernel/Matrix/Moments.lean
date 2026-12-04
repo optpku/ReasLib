@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.TransitionMatrix.Moments
@@ -6,6 +12,21 @@ public import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Moments of stochastic matrix rows
+
+The one-step drift is the mean of the next real state minus the current
+state. For a stochastic matrix with at most three possible successors in
+each row, the square-variation increment is the variance of the next state.
+When the real state coordinate is injective and the possible successors
+are specified, the drift and square-variation increments determine the
+transition matrix.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

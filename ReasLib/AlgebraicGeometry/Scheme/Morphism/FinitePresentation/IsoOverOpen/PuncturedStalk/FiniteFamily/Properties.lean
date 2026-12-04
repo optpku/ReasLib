@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.IsoOverOpen.PuncturedStalk.FiniteFamily
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Finite families of punctured stalks and proper morphisms
+
+This module re-exports base change at the punctured stalks of a finite family of closed points
+for morphisms of finite presentation that are isomorphisms over a fixed open. It also re-exports
+Mathlib's API for proper morphisms of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

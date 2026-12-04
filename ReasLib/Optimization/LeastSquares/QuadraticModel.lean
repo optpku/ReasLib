@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LeastSquares.Derivatives
 public import ReasLib.Optimization.Algorithms.Newton.MatrixStep
 import Mathlib.Tactic.NormNum
+
+/-!
+# The Newton model for nonlinear least squares
+
+For a twice continuously differentiable residual map at the base point, the
+Newton model expands in the trial displacement. Its constant term is half the
+squared residual norm, its linear coefficient is `Jᵀ r`, and its quadratic
+coefficient matrix is `Jᵀ J + S`, where `S` is the residual-weighted sum of
+the coordinate Hessians.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

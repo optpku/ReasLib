@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
 public import ReasLib.Probability.HasLaw
 import Mathlib.Probability.Kernel.Defs
+
+/-!
+# A binary process with absorbing states
+
+`HasBinaryTransition` specifies a process supported on `{0, 1}` and a
+weighted two-point conditional law given its natural filtration. At either
+binary state the two atoms coincide with the current state. Consequently,
+almost every path is constant at its initial value. The process is a
+martingale, and its canonical limit has the law of the initial state.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

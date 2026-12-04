@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SimpleExtension
+
+/-!
+# Saddle functions and coordinatewise closure
+
+On a product of sets, an extended-real saddle function is concave in one variable and
+convex in the other. The lower and upper simple extensions both recover the original
+function on that product.
+
+For bifunctions on real coordinate spaces, the module also defines convex and concave
+closedness in each variable as equality with the corresponding coordinatewise closure.
+It packages the convex closure in the second variable and concave closure in the first
+with their fixed-point predicates.
+-/
 
 @[expose] public section
 

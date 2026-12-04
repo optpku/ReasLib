@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Weights for estimating sequences
+
+The weight starts at one and is multiplied by `1 - α k` at each step, where
+`α k` is the interpolation coefficient. The finite product formula expresses
+the weight after `k` steps in terms of the first `k` coefficients.
+-/
 
 public section
 

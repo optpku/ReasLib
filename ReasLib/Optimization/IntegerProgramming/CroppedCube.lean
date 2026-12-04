@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -8,6 +13,17 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# The cropped cube and its half-integral layers
+
+The cropped cube intersects the unit cube with one inequality per binary
+vertex, requiring the sum of coordinate distances from that vertex to be
+at least one half. The resulting set is convex, contains every half-integral
+cube point with at least one half-coordinate, and has no binary points.
+The layer lemmas express a point with `j + 1` half-coordinates as the midpoint
+of two points with `j` half-coordinates by rounding one coordinate.
+-/
 
 @[expose] public section
 

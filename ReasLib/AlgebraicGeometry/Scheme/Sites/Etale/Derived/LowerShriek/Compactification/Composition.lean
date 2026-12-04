@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Pushforward.C
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ProperLowerShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Composition
 
+/-!
+# Compactification data for composition of derived lower shriek
+
+For two composable separated morphisms of finite type, a compactification
+composition diagram gives compactifications of the factors and their composite.
+This module records the small étale sheaf categories, derived categories and
+left Kan extension hypotheses for the open immersions in that diagram. It also
+assumes that forgetting the module structure preserves those extensions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

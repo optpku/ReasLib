@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Monomorphisms and inverse systems of algebraic spaces
+
+This file sets up the context for studying monomorphisms under base change
+along an inverse system of algebraic spaces over a scheme. The system has
+affine transition morphisms, and the base at the chosen stage and the two
+spaces under consideration are quasi-compact. The file currently contains
+only the setup.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

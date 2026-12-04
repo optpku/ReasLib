@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -5,6 +11,23 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
 import Mathlib.Tactic.NormNum
+
+/-!
+# Uncapacitated facility location
+
+In the simple plant location model, each customer is assigned to exactly one facility.
+Assignment and opening variables are binary, and each assignment is bounded by the
+opening variable of its facility. The module also describes feasible assignments for
+a fixed opening vector.
+
+The disaggregated model uses a separate linking inequality for each customer and facility.
+Its objective adds fixed opening costs to demand-weighted service costs.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 2.10.1 and 3.18.
+-/
 
 open scoped BigOperators
 

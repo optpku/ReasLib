@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
@@ -7,6 +13,22 @@ import ReasLib.Optimization.Proximal.Nonexpansive
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+
+/-!
+# Descent under a block proximal-gradient update
+
+A Lipschitz bound along a coordinate slice gives a quadratic upper model for the
+smooth term. Minimizing the model plus the active penalty gives sufficient decrease
+for the full separable objective, measured by the squared step length or the squared
+norm of the block gradient mapping.
+
+The module also relates block gradients to the ambient derivative and bounds changes
+in the partial gradient mapping when the inactive coordinates vary.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 11.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -10,6 +11,20 @@ public import ReasLib.Probability.Moments.SecondMomentMatrix
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.MkIffOfInductiveProp
+
+/-!
+# Semidiscrete white noise
+
+The model describes a square-integrable real Euclidean random vector with
+zero mean and second-moment matrix `σ² I`. Its expected squared norm per
+coordinate is `σ²` in positive dimension. Applying a fixed matrix `B`
+preserves the zero mean and gives expected squared norm
+`σ² * trace (Bᵀ * B)`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

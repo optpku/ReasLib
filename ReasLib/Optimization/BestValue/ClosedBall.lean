@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import ReasLib.Optimization.BestValue
+
+/-!
+# Best sampled values on a closed ball
+
+When the center minimizes the objective on a closed ball of nonnegative
+radius, its value equals the infimum over the ball. For an objective
+that is Lipschitz on the ball, the pointwise gap above this infimum is
+bounded by the Lipschitz constant times the distance to the center.
+The same upper bound controls the best value in a sample prefix when
+its last point lies in the ball.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import ReasLib.Analysis.Normed.Projection
+
+/-!
+# Best approximation from an inner product subspace
+
+A best approximation from a submodule is unique and its residual is orthogonal
+to the submodule. An orthogonal projection gives the best approximation when one
+is available, including for complete or finite-dimensional subspaces. In a
+finite basis the coefficients solve a Gram matrix system. In an orthonormal
+basis they are the inner products with the basis vectors.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 public section
 

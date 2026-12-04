@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedObservables
 import ReasLib.Probability.Independence.MeasurePreserving
 import Mathlib.Probability.HasLaw
+
+/-!
+# Pulling back corrected stopped LALM attempts
+
+A measure-preserving map of probability spaces transports a finite corrected
+attempt by composition of its oracle samples and stopped states. The samples
+retain their oracle law and mutual independence, and each pre-batch state
+remains independent of the fresh sample row.
+
+The absorbing recursion and its padded primal, multiplier, and base-step
+observables commute with the map. The terminal success event becomes its preimage.
+-/
 
 public section
 

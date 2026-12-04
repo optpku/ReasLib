@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import ReasLib.AlgebraicGeometry.Scheme.Spec.BasicOpen.Closure
 
+/-!
+# Faithfully flat ring maps and closures of principal open unions
+
+This module re-exports the theory of faithfully flat ring maps, including their
+characterization as flat maps that are surjective on prime spectra. It also
+re-exports the affine description of the scheme-theoretic closure of a finite
+union of principal opens via the kernel of the map to a product of localizations.
+-/
+
 @[expose] public section
 
 universe u

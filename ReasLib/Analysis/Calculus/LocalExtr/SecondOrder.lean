@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -9,6 +15,20 @@ public import ReasLib.Analysis.Normed.LocalMin
 import ReasLib.Analysis.Convex.FirstOrder.Gradient
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.DerivativeTest
+
+/-!
+# Second-order conditions for local minima
+
+A twice continuously differentiable real function has nonnegative second
+derivative at a local minimum. Restriction to affine lines gives the
+corresponding nonnegativity of the Hessian quadratic form on a real normed
+space, including at a local minimizer on an open domain.
+
+On a finite-dimensional real inner-product space, positivity of the Hessian
+in every nonzero direction yields strict convexity near the point. Combined
+with criticality, or equivalently a vanishing gradient under the regularity
+hypothesis, this gives a strict local minimum.
+-/
 
 public section
 

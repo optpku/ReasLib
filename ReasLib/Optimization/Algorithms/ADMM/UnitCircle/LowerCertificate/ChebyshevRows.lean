@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# Chebyshev coefficients for degrees 16 through 31
+
+The integer lists in this module give the monomial coefficients of the
+first-kind Chebyshev polynomials `T_16` through `T_31`, in ascending
+order of powers. Each list includes the zero coefficients for powers of the
+opposite parity, so the position of each entry is its exponent.
+-/
 
 @[expose] public section
 

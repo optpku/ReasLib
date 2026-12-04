@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.ConsensusCoordinates
 public import ReasLib.Optimization.Algorithms.ADMM.Trajectory
 public import ReasLib.Optimization.Algorithms.ADMM.ConsensusTrajectory
+
+/-!
+# Coordinate transport for consensus ADMM trajectories
+
+A unit-penalty consensus trajectory on Euclidean space can be expressed
+as a trajectory of the matrix-form ADMM problem. If both objectives avoid
+`⊥`, the transport preserves the finite block minima and the relaxed
+multiplier update. The coordinate primal residual represents the
+Euclidean difference between the two primal iterates.
+-/
 
 @[expose] public section
 

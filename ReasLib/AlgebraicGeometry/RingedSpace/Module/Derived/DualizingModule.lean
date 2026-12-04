@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Dualizing
 
+/-!
+# Ingredients for dualizing modules on ringed spaces
+
+This module re-exports coherent sheaves of modules and the cohomology sheaves of
+derived modules, including the maps induced on cohomology by morphisms. It also
+exposes the ingredients for dualizing complexes: pseudo-coherence, injective
+amplitude, and functoriality of derived internal Hom.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

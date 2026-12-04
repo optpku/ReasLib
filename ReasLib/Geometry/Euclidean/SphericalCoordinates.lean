@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -14,6 +20,26 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Meridian coordinates on the unit sphere
+
+A longitude selects a meridian of the unit sphere in `ℝ³`, and a signed latitude
+parametrizes the full circle along that meridian. The coordinate functions are
+measurable and reconstruct every sphere point. They recover the original angles
+in the interior of the parameter ranges away from the poles.
+
+Adding a radius gives the chart
+`(r, θ, φ) ↦ (r cos θ cos φ, r sin θ cos φ, r sin φ)`. The chart is injective on
+the interior parameter box away from the poles, and its Fréchet derivative has
+Jacobian determinant `r² cos φ`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed. (2020),
+  Chapter 8.
+-/
+
 
 @[expose] public section
 

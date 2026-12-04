@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Deformation.Perturbation.Compatibility
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Differentials
 
+/-!
+# Perturbations and étale morphisms
+
+This module reexports pullback compatibility for perturbations of morphisms between
+first-order thickenings. It also brings into scope étale morphisms and the affine
+description of relative differentials.
+-/
+
 @[expose] public section
 
 open CategoryTheory

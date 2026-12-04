@@ -10,6 +10,14 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 
+/-!
+# Equality in the complex triangle inequality
+
+For two nonzero complex numbers, the norm of their sum equals the sum of their
+norms exactly when they lie on the same ray from the origin. The criterion is
+expressed by one number being a positive real multiple of the other.
+-/
+
 @[expose] public section
 
 namespace Complex

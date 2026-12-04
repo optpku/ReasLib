@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,16 @@ public import ReasLib.Analysis.Asymptotics.UniformRemainder.BigOToExplicit
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FrameAngleJet.Specialization
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.FrameAngle
+
+/-!
+# Frame rotation along an invariant DFP slow curve
+
+At cycle scale ε, the increment of the accumulated physical frame angle is
+`-3 * ε ^ 2` up to an error bounded by a constant times `ε ^ 4`.
+The estimate follows from the frame-angle expansion for the prescribed
+slow-curve jets and holds uniformly over all cycles and sufficiently small
+positive initial scales.
+-/
 
 public section
 

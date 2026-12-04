@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 import ReasLib.Optimization.Farkas
+
+/-!
+# Slack bounds for nonnegative equality fibers
+
+If `a ≥ 0` and `a ⬝ᵥ s ≥ 1` on the fiber `s ≥ 0`, `A *ᵥ s = b`, there is a
+constant `K ≥ 0` such that `1 - a ⬝ᵥ s` is at most `K` times the sum of the
+absolute equality residuals for every `s ≥ 0`. The proof uses a row multiplier
+when the fiber is nonempty and a Farkas certificate when it is empty.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 6.2.
+-/
 
 open scoped BigOperators Matrix
 

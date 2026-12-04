@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
@@ -7,6 +13,27 @@ public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
+
+/-!
+# Polar sets in real inner product spaces
+
+The polar set `Cᵒ⊙` consists of vectors whose inner product with every point of
+`C` is at most one. It is the height-one sublevel set of the extended-real
+support function. In a real normed inner product space the polar is closed and
+convex and contains zero. Polarity reverses inclusion, takes unions to
+intersections, and takes the same value on a set and its closed convex hull.
+
+The closed unit ball is the unique self-polar set, and the polar of a submodule
+is its orthogonal complement. The based polar `polarSetAt Q x` applies the
+same construction to the displacements from `x` to the points of `Q`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 7.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapters 3 and 5.
+-/
 
 public section
 

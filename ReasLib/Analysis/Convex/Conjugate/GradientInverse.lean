@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/BFGSMinimumQOrder_Liu_2026/README.md (formalization contributor).
@@ -12,6 +13,15 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinea
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.Module
+
+/-!
+# The gradient of a conjugate as an inverse gradient
+
+For a differentiable potential on a real Hilbert space whose gradient is bijective
+and differs from the identity by a Lipschitz map with constant less than one, the
+inverse gradient gives the unique maximizer in the real conjugate formula. If the
+inverse gradient is differentiable, it is also the gradient of the conjugate.
+-/
 
 public section
 

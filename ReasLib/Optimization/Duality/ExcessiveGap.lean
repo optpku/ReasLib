@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -8,6 +13,18 @@ public import ReasLib.Analysis.Convex.RegularizedMax
 
 import ReasLib.Analysis.Calculus.Gradient.Estimates
 import Mathlib.Tactic.Linarith
+
+/-!
+# The excessive-gap condition with one smoothing parameter
+
+With the first smoothing parameter set to zero, the excessive-gap
+condition compares the smoothed primal objective with the unsmoothed dual
+objective. The initialization bound uses the Lipschitz constant of the
+dual gradient as the smoothing parameter. Under the base-point value
+and gradient identities and the penalty-corrected upper model, maximizing
+the dual's lower quadratic model over the feasible set produces a dual
+point that satisfies the condition with the base primal point.
+-/
 
 public section
 

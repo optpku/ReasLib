@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.ConvexProgram.KuhnTucker
@@ -8,6 +14,23 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Right-hand-side perturbations of convex programs
+
+The perturbation function sends a vector of right-hand sides for the inequality
+and equality constraints to the infimum of the objective over the resulting
+feasible set. Its value at zero is the original optimal value. When that value
+is finite, a vector is a Kuhn–Tucker multiplier exactly when its negative
+defines a global affine lower support of the perturbation function at zero.
+
+The module also defines relative-interior feasibility with strict inequalities
+on the nonaffine constraints and gives consequences for the perturbation value.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 28.
+-/
 
 public section
 

@@ -13,6 +13,21 @@ public import Mathlib.CategoryTheory.Bicategory.InducedBicategory
 public import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
 public import Mathlib.CategoryTheory.Equivalence
 
+
+/-!
+# Local properties of pseudofunctors
+
+A pseudofunctor induces a functor on each hom category. The objects of a hom category
+are the 1-morphisms between a fixed pair of objects, and its arrows are the 2-morphisms
+between those 1-morphisms.
+
+A pseudofunctor is locally fully faithful when each of these functors induces bijections
+on sets of 2-morphisms between fixed 1-morphisms. It is locally an equivalence when each
+hom functor is an equivalence of categories. This additionally requires each 1-morphism
+between the images of the two objects to be isomorphic, by an invertible 2-morphism, to
+the image of a 1-morphism in the source hom category.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory

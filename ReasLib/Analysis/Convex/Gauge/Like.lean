@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge.Closed
@@ -7,6 +13,22 @@ public import ReasLib.Analysis.Convex.Homogeneity
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Gauge-like convex functions
+
+A gauge-like convex function attains its minimum at the origin, and its finite
+sublevels strictly above that minimum are positive dilates of one another. For a
+closed proper function of this kind, a base sublevel gives the unit sublevel of a
+closed gauge. The function is recovered by composing the gauge with a nondecreasing
+convex profile with closed epigraph on the nonnegative ray. The module proves the
+converse under the stated profile conditions and shows that positive homogeneity
+of degree greater than one implies the gauge-like property.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

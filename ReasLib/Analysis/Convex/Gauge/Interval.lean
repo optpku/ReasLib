@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Gauge
 import Mathlib.Topology.Order.DenselyOrdered
+
+/-!
+# The gauge of a real interval
+
+For a closed interval [a, b] with a < 0 < b, its Minkowski gauge is r / b
+for r ≥ 0 and r / a for r < 0. Both endpoints have gauge one, and positive
+homogeneity gives the formula on the two rays. The shifted unit interval
+in the scalar split construction is a specialization.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.3.3.
+-/
 
 public section
 

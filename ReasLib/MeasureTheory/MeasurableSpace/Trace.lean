@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import ReasLib.Data.Set.Trace
+
+/-!
+# Trace sigma-algebras
+
+The measurable sets of a subtype are precisely the traces of the ambient
+measurable sets. Taking the trace along the subtype inclusion therefore gives
+the same sigma-algebra as pulling back the ambient measurable space.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 open Set MeasureTheory
 

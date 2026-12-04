@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.EtaleLocal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
 public import ReasLib.RingTheory.CohenMacaulay.Ring
 
+/-!
+# Cohen-Macaulay rings and local geometry of scheme morphisms
+
+This module re-exports the imports for studying morphisms of scheme germs
+étale-locally, together with the local rings and residue fields at distinguished
+points of scheme-theoretic fibres. It also exports the theory of Cohen-Macaulay
+rings, including equality of depth and Krull dimension at their prime
+localizations.
+-/
+
 @[expose] public section
 
 open CategoryTheory

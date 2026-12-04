@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -8,6 +14,21 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+/-!
+# Logarithmic barriers and Newton steps
+
+The reciprocal logarithm `log (1 / c)` decreases on positive slacks and grows without
+bound as the slack approaches zero from above. The module gives a sufficient stationarity
+condition for minimizing a scalar quadratic with this barrier. It also defines the
+log-barrier multipliers, Newton matrix, stationarity residual, and Newton direction for
+a finite family of constraints.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 public section
 

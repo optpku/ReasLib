@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.BaseChan
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.CompositionIso
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.Comparison
 
+/-!
+# Structure comparisons and base change in crystalline cohomology
+
+This module reexports crystalline structure comparisons based on factoring
+scheme maps through open subschemes. It also exports the ordinary base change
+and derived module pullback interfaces, together with the transport of
+inverse-image modules along commutative squares of ringed-topos thickenings.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Topology.OpenCover.FiniteIntersections
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.Limits.Cones
+
+/-!
+# Fundamental groups of opens with a common basepoint
+
+For an indexed family of opens `O` in `X` and a point `x` in every member,
+`openCoverDiagram` sends each index `i` to `π₁(O i, x)` and each inclusion of
+opens to the induced group homomorphism. The inclusions into `X` give
+compatible homomorphisms to `π₁(X, x)`, forming `openCoverCocone`. Both
+constructions apply to any such family of opens.
+-/
 
 @[expose] public section
 

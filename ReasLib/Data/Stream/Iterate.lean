@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Stream.Init
 public import Mathlib.Logic.Function.Iterate
+
+/-!
+# Iterating the tail of a stream
+
+On a one-sided stream, the tail shifts every coordinate one position to the
+left. Taking the tail `n` times sends coordinate `k` to the original
+coordinate `n + k`. In particular, the original coordinate `n` can be read
+at coordinate zero of the shifted stream.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

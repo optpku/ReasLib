@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Exact
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
+/-!
+# Derived sections and direct image on ringed topoi
+
+This module collects the imports for comparing sections across morphisms of ringed topoi.
+It brings together module-valued global sections, derived global and objectwise sections
+on ringed sites, and derived direct image. It also re-exports exact change-of-rings
+functors, including restriction of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

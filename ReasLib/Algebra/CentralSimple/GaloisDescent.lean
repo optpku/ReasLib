@@ -12,6 +12,17 @@ public import ReasLib.Algebra.CentralSimple.BrauerGroup.Degree
 public import ReasLib.Algebra.GroupCohomology.ProjectiveLinearBoundary
 public import Mathlib.Topology.LocallyConstant.Basic
 
+/-!
+# Imports for Galois descent of central simple algebras
+
+This module reexports splitting results for central simple algebras,
+including splitting over separable closures and finite Galois extensions.
+It also reexports the Skolem–Noether theorem on inner automorphisms and
+the degree of a central simple algebra, whose square is its dimension.
+The cohomology and topology imports provide the induced action on field
+units and basic theory of locally constant functions.
+-/
+
 @[expose] public section
 
 universe u v w

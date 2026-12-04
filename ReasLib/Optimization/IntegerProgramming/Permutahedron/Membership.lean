@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Permutahedron.SubsetSum
 public import ReasLib.Order.Submodular
 import Mathlib.Analysis.Convex.KreinMilman
 import ReasLib.Optimization.SubmodularPolyhedron.Vertices
+
+/-!
+# Subset-sum descriptions of the permutahedron
+
+A vector belongs to the permutahedron of `(1, …, n)` exactly when its total
+sum is `(n + 1).choose 2` and every subset of `k` coordinates has sum at
+least `(k + 1).choose 2`. Taking complements gives an equivalent system
+of upper bounds. The proof uses the submodular rank function that assigns
+each subset the sum of the largest entries of the corresponding size.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 open scoped BigOperators Matrix
 

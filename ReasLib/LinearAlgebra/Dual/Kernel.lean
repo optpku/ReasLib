@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -7,6 +12,21 @@ import Mathlib.Tactic.Ring
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Kernels of real linear functionals
+
+Two nonzero real linear functionals with the same kernel are proportional.
+The scalar is determined by evaluation at a vector where one functional
+takes the value one. If two restrictions to a subspace have the same
+kernel and both are negative at a common point, the scalar relating them
+on that subspace is positive.
+
+In a finite-dimensional real normed space, intersecting a subspace with a
+functional's kernel gives a codimension-one subspace whenever the
+restriction is nonzero. Any codimension-one subspace contained in that
+intersection equals it.
+-/
 
 public section
 

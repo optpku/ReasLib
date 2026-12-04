@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
 
+/-!
+# Derived category context for weighted étale traces
+
+This module collects the small étale sheaf infrastructure for module coefficients
+and the derived shriek adjunction for locally quasi-finite morphisms. It also
+re-exports the canonical comparisons for passing identities and compositions of
+exact functors to derived categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

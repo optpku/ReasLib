@@ -20,6 +20,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Galois
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.UnramifiedExtension
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
 
+/-!
+# Geometric generic points for the unramified comparison
+
+For an integral scheme `X`, this module constructs the canonical morphism
+`Spec k(X) ⟶ X`. A geometric point over the generic point gives its source
+field a `k(X)`-algebra structure via the generic residue field, and hence
+defines a geometric point of `Spec k(X)`. The module also chooses an
+extension of the function-field embedding to the separable closure,
+giving the source field an algebra structure over that closure.
+-/
+
 @[expose] public section
 
 open CategoryTheory

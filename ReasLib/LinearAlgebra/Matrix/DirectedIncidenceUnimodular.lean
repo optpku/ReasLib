@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.DirectedIncidence
 public import ReasLib.LinearAlgebra.Matrix.SparseColumnBicoloring
 import all ReasLib.LinearAlgebra.Matrix.DirectedIncidence
+
+/-!
+# Total unimodularity of directed incidence matrices
+
+The signed integer incidence matrix associated with head and tail maps has
+entries in `{0, 1, -1}`. Every square submatrix has the same entry restriction
+and at most two nonzero entries in each column. The sum of a restricted column
+is the indicator of the head being selected minus the indicator of the tail
+being selected. Thus coloring all selected rows red meets the equitable
+row-bicoloring criterion, and every square minor is zero or a signed unit.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Section 4.3.
+-/
 
 public section
 

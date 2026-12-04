@@ -10,6 +10,14 @@ public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.Order.Basic
 
+/-!
+# Objective convergence from a gap bound
+
+If the objective gap above a global minimizer is bounded along the tail of a
+sequence by a real sequence tending to zero, the objective values converge to
+the minimum. The proof squeezes the nonnegative gaps and discards the first index.
+-/
+
 open Set Filter Topology
 
 private lemma objective_tendsto_of_gap_bound {X : Type*} {F : X → ℝ}

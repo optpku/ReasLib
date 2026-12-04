@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Set.Card
 public import ReasLib.Optimization.IntegerProgramming.Permutahedron.SubsetSum
 import Mathlib.Algebra.BigOperators.Module
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
+
+/-!
+# Facets incident to permutahedron vertices
+
+At a permutation vertex, order the coordinates by increasing value. The facets
+through that vertex are exactly the subset-sum equality faces indexed by
+nonempty proper prefixes of this order. Each such prefix gives a distinct
+facet, so every vertex lies on `n - 1` facets and the permutahedron is simple.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.18.
+-/
 
 open scoped BigOperators Matrix
 

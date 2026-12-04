@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pull
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Invertible
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Gorenstein.Locus
 
+/-!
+# Upper shriek and Gorenstein loci
+
+This module re-exports the Gorenstein locus of a scheme morphism, the
+subset of source points where the morphism is Gorenstein. It also exposes
+upper shriek in the setting of scheme fibers, derived pullback for
+complexes with quasi-coherent cohomology, and invertible complexes on
+ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Scheme.Hom TopologicalSpace

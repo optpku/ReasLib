@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
 public import ReasLib.Algebra.Group.BlockUpdate
 import ReasLib.Optimization.Algorithms.ProximalGradient.BlockDescent
 import Mathlib.Tactic.GCongr
+
+/-!
+# Cyclic block proximal-gradient iteration
+
+An inner stage updates one coordinate, and an outer iterate is obtained after a full
+sweep in cyclic order. The stage displacements have disjoint block support, so the
+squared norm of the full displacement in the Hilbert product is the sum of the squared
+stage displacements.
+
+The updates preserve the effective domain of the separable penalty. Summing the one-block
+decreases gives sufficient decrease across a sweep and bounds its displacement and block
+residuals in terms of the objective drop.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 11.
+-/
 
 @[expose] public section
 

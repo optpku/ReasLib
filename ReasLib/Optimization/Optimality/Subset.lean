@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Restricting a set while retaining a maximum
+
+For an objective with values in a preorder, a subset that contains a maximizer
+on the original set has the same greatest attained value. The lemmas express this
+using the greatest element of the image and allow the value to be given separately.
+-/
 
 public section
 

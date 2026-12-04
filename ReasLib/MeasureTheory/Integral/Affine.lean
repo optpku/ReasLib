@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
+
+/-!
+# Affine maps and integral averages
+
+Composing an integrable real-valued function with a continuous affine self-map of
+the reals preserves integrability under a finite measure. When the measure is
+nonzero, averaging the composed function is the same as applying the affine map
+to the original average.
+-/
 
 public section
 

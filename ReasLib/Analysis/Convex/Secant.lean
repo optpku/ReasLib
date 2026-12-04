@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Slope
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Leftward secant extrapolation for convex functions
+
+A convex function on a subset of a linearly ordered field lies above
+the extrapolation of a secant to the left of its endpoints, provided
+the outer points belong to the convex set. If the function is positive
+at the middle point and nonpositive at the right endpoint, the
+extrapolated lower bound at the left point depends only on the
+middle value and the ratio of the two interval lengths. The module
+also gives this bound for parameterized real-valued slices on a
+closed left ray.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapters 2 and 3.
+-/
 
 public section
 

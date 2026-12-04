@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicTopology.CechNerve
 
+/-!
+# Čech nerves of scheme morphisms
+
+The Čech nerve of a morphism `f : X ⟶ S` is a simplicial scheme whose term in
+degree `n` is the `(n + 1)`-fold fibre product of `X` over `S`. The projections
+to `S` in each degree give the augmentation to the constant simplicial scheme
+with value `S`. These constructions specialize Mathlib's categorical Čech nerve
+and its augmentation to schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

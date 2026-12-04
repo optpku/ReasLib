@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +10,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Relative error and angles between vectors
+
+A bound on `‖u - v‖ / ‖u‖` controls the inner product relative to `‖u‖²` and
+bounds one minus the square of the normalized inner product. The squared distance
+decomposes into a squared norm gap and a term measuring the angle between the
+vectors. With positive inner product, bounds on the norm ratio and the angular
+defect give a converse relative error bound.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 5.
+-/
 
 public section
 

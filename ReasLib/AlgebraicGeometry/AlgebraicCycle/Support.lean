@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import Mathlib.Topology.Sets.Closeds
 
+/-!
+# Geometric support of algebraic cycles
+
+The geometric support of a locally finitely supported coefficient function
+is the union of the closures of the points with nonzero coefficient. For
+an algebraic cycle on a scheme, these closures are the irreducible closed
+subsets represented by the corresponding generic points.
+-/
+
 @[expose] public section
 
 open Set Topology TopologicalSpace

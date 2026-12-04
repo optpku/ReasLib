@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen, Siyuan Shao, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Data.EReal.Inv
+
+/-!
+# Positive scaling of extended reals
+
+Multiplication by a positive real scalar is an order isomorphism of the extended
+real line, with inverse given by multiplication by the reciprocal. The inverse
+laws hold at both infinities. The module also rewrites an upper bound of one on
+a positively scaled nonnegative value as an upper bound by the reciprocal.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 13–15.
+-/
 
 @[expose] public section
 

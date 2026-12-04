@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration
 public import Mathlib.Analysis.Normed.Affine.Convex
 public import Mathlib.Topology.MetricSpace.Bounded
 import ReasLib.Analysis.Convex.MixedHull
+
+/-!
+# Polyhedral approximation inside a convex set
+
+A nonempty closed bounded convex set in real coordinate space, contained
+in the interior of a convex set, fits inside the interior of a polyhedron
+that itself lies in the outer set's interior. The polyhedron is constructed
+as the convex hull of a finite set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 20.
+-/
 
 public section
 

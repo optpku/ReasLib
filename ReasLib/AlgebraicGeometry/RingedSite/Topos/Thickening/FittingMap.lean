@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.Normalizatio
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.FittingMap
 public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
+/-!
+# Fitting maps for relative first-order thickenings of ringed topoi
+
+This module re-exports the normalization of relative first-order thickening diagrams
+and the fitting-map interface for sheaves of rings. After the underlying topoi are
+identified, a fitting map fills the missing arrow between the thickened structure
+sheaves and induces the prescribed map on their square-zero ideals.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

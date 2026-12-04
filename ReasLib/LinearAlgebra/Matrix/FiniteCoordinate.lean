@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Tactic
+
+/-!
+# Row and column vectors in finite coordinates
+
+Real row and column vectors are represented by matrices with one row or one
+column, respectively. Every column vector is the transpose of a row vector.
+Every row vector is the sum of its coordinates times the standard basis row
+vectors, and transposition gives the corresponding expansion in column vectors.
+-/
 
 @[expose] public section
 

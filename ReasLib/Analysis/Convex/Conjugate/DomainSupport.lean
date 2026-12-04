@@ -16,6 +16,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ReasLib.Topology.Semicontinuity.EReal
 
+/-!
+# Support of effective domains and recession of conjugates
+
+The recession function of a proper convex function's Fenchel conjugate is the
+support function of the primal effective domain, or equivalently of its closure.
+It is proper convex and positively homogeneous, and its epigraph is the
+recession cone of the conjugate's epigraph. For closed proper convex functions,
+biconjugation gives the converse formula for the support of the dual domain.
+The module also relates recession linearity and ray invariance to the geometry
+of these domains.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 13, 16, and 21.
+-/
+
 public section
 
 namespace ERealConvex

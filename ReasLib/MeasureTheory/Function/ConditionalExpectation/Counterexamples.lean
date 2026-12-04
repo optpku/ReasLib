@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.ConditionalExpectation.Lower
@@ -7,6 +12,17 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.MeasurableSpace.Instances
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.Positivity
+
+/-!
+# Interval preservation for lower conditional expectation
+
+Give the positive integers probability masses proportional to the inverse squares
+of their values. The coordinate random variable is finite and nonnegative, so its
+negative part is integrable, but its mean is infinite. Conditioning on the trivial
+σ-algebra gives a constant infinite lower conditional expectation, showing that
+integrability of the negative part alone does not ensure almost-sure preservation
+of membership in the interval of finite extended reals.
+-/
 
 public section
 

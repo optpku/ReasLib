@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -10,6 +11,16 @@ public import ReasLib.Algebra.Polynomial.ChebyshevCache
 public import ReasLib.Algebra.Polynomial.ChebyshevTree512
 public import ReasLib.Algebra.Polynomial.IntLaurent
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentLookup
+
+/-!
+# Chebyshev transforms of the endpoint determinants
+
+The start and lower Laurent determinants have exponents from −512 through 512.
+Pairing opposite exponents preserves the Laurent term lists up to permutation.
+The constant numerator gives the degree-zero weight, and each positive-degree
+weight is the sum of the two paired numerators. Applying the cached first-kind
+Chebyshev rows gives integer coefficients in the monomial basis.
+-/
 
 @[expose] public section
 

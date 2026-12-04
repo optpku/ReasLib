@@ -10,6 +10,15 @@ public import ReasLib.Topology.Sheaf.ExtensionByInitial.Basic
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 
+/-!
+# Extension by zero and the constant integer sheaf
+
+This module re-exports extension by an initial object along an open inclusion, the
+constant integer sheaf on a site, and the Mathlib API for sheaves of abelian groups.
+For abelian groups the initial object is the zero group, so the extension is extension
+by zero. Morphisms from the constant integer sheaf correspond to global sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace

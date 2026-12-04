@@ -7,6 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
+/-!
+# Transport of derived morphisms by exact functors
+
+An exact additive functor between abelian categories induces a functor on
+their derived categories. For a morphism between the localizations of two
+cochain complexes, `map` applies the induced functor and uses its compatibility
+with localization to express the result between the termwise images of the
+original complexes.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Finite maxima of linear functionals
+
+A max-linear representation writes a function on `ℝ^q` as the pointwise
+maximum of dot products with a nonempty finite family of normal vectors.
+The module defines both existence of such a representation and existence
+with a specified upper bound on the number of vectors. A representation
+witnesses every size bound at least as large as its family.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 6.3.2.
+-/
 
 open scoped Matrix
 

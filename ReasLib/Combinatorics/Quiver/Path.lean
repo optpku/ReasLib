@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Combinatorics.Quiver.Path.Weight
 public import Mathlib.Combinatorics.Digraph.Basic
+
+/-!
+# Circuits and shortest paths with an arc bound
+
+This file defines circuits, the absence of negative-weight circuits, and
+shortest paths with a bound on the number of arcs. A shortest path minimizes
+the sum of its arc weights among paths with the same endpoints and within
+the bound. The canonical quiver of a digraph gives its directed paths and
+their additive weights.
+
+When the weight order permits cancellation, removing the final arc of a
+shortest path with bound `k` gives a shortest path to the preceding vertex
+with bound `k - 1`.
+-/
 
 public section
 

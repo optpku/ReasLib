@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Profile
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Exact line-search runs
+
+`LineSearch.Run` records an iteration on a complete real inner product space.
+At each iterate it chooses a direction with negative gradient pairing, minimizes
+the objective along the nonnegative ray, and updates the iterate by that step.
+The stopping test compares the norm of the next gradient with the run's tolerance.
+-/
 
 public section
 

@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.EuclideanKKT
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.LinearizedFeasibility
+
+/-!
+# Linearized and sequential null directions
+
+A linearized null direction is a nonzero linearized feasible direction that
+annihilates the derivatives of tight inequalities with positive multipliers. At
+a Karush–Kuhn–Tucker pair, a sequential null direction is tangent to the feasible
+slice that keeps those inequalities tight. With differentiable active constraints,
+sequential null directions are linearized null directions. The module also
+characterizes the sequential witnesses using a vanishing weighted constraint sum.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 8.3.
+-/
 
 @[expose] public noncomputable section
 open Filter

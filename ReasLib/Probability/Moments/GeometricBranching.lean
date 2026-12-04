@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GeneratingFunction.Geometric
@@ -10,6 +16,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Moments of critical geometric branching
+
+The generation-size Laplace transform is obtained by iterating the geometric
+offspring generating function and raising the result to the initial population
+size. Its analyticity at zero yields raw moments from signed derivatives.
+The module computes raw and central moments through order six, with mean
+`i` and variance `2 * i * n` in generation `n` from `i` initial individuals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.MeasureTheory.SetSemiring
 public import Mathlib.Tactic.Push
+
+/-!
+# Prefix cylinders in sequence spaces
+
+A positive-length prefix cylinder specifies an initial word, and the zero
+level consists of the empty set. These cylinders agree with finite-coordinate
+cylinders on singletons and are measurable when the alphabet has measurable
+singletons. Over a finite nonempty alphabet they form a semiring of sets.
+With two distinct symbols, the union of their one-letter cylinders fails to
+belong to the family, so the family fails to be a ring.
+-/
 
 @[expose] public section
 

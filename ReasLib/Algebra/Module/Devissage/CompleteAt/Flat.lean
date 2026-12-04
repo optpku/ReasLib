@@ -13,6 +13,14 @@ public import ReasLib.Algebra.Module.FinitePresentation.Exact
 public import ReasLib.Algebra.Module.Projective.LocalRing
 public import ReasLib.RingTheory.Flatness.FiberBasis
 
+/-!
+# Complete dévissage and flatness
+
+This module brings together complete dévissages at a prime and the finite-presentation, projectivity,
+and fiber-basis modules used to study flatness. A complete dévissage at a prime tracks compatible
+primes through its stages, together with the support and residue-field extensions of the fibers.
+-/
+
 @[expose] public section
 
 open scoped DirectSum

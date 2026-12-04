@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Stepsize.ProximalGradient
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Backtracking
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
+
+/-!
+# Curvature rules for proximal-gradient methods
+
+The constant rule uses the smoothness constant as curvature. The B2 and B3
+backtracking rules increase an initial seed or the previous curvature geometrically
+until the quadratic upper model holds at the proximal successor. B3 tests this
+model at the extrapolated point of a fast proximal-gradient method.
+
+With seed `s`, growth factor `η`, and smoothness constant `L_f`, the least-accepted
+trials satisfy `s ≤ L_k ≤ max (η * L_f) s` under the corresponding smoothness and
+domain hypotheses. The module also packages the rate factors for constant and
+backtracking schedules.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

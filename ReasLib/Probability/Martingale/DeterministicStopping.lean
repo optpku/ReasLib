@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.Probability.Martingale.Basic
+
+/-!
+# Stopping a martingale at a deterministic time
+
+Stopping at a fixed time `T` clips each time argument to `min t T`.
+For a real-valued martingale on a finite measure space, each stopped slice
+is almost everywhere the conditional expectation of the terminal value
+`X T` at the clipped filtration stage. The stopped family is therefore
+uniformly integrable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

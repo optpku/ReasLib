@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.RectangularFrobenius
 public import ReasLib.Analysis.Matrix.SingularValueConvexity
 public import ReasLib.Optimization.Proximal.Defs
 import ReasLib.Optimization.Proximal.Existence
+
+/-!
+# Proximal sets for functions of singular values
+
+For a closed convex function of the singular-value profile that is
+invariant under sign changes and permutations, the proximal set of
+its matrix lift can be computed in Euclidean profile coordinates.
+Evaluate the vector proximal set at the ordered singular values of
+the input matrix, then reconstruct each result as a rectangular
+diagonal matrix in the input's singular vector bases. A singleton
+vector proximal set gives a singleton matrix proximal set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 public section
 

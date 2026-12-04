@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+/-!
+# Periodic complex-valued functions
+
+The predicates `Function.IsPeriodicWithPeriod` and `Function.IsZPeriodic` describe
+functions on the real line with a specified positive period and with unit period,
+respectively. A periodic function is invariant under every integer multiple of
+its period.
+
+Continuous unit-periodic functions have bounded range and are closed under
+pointwise addition, subtraction, multiplication, and scalar multiplication.
+They are also closed under uniform limits.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 5, Section 5.1.
+-/
 
 public section
 namespace Function

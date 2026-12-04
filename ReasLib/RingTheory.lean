@@ -249,3 +249,14 @@ public import ReasLib.RingTheory.Topology.Adic
 public import ReasLib.RingTheory.TensorProduct
 public import ReasLib.RingTheory.Unramified
 public import ReasLib.RingTheory.Valuation
+
+/-!
+# Ring theory
+
+This module re-exports ReasLib's commutative algebra results on depth, regular
+sequences, Cohen–Macaulay modules and rings, and Krull dimension. Its imports
+also cover flatness, localization, adic completion, and associated graded
+rings and modules. For commutative algebra maps, it brings together results
+on cotangent modules and Kähler differentials, smoothness, étale and
+unramified maps, and henselization.
+-/

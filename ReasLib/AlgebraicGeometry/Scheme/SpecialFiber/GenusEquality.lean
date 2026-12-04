@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.Intersection
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 
+/-!
+# Special-fibre genus and global sections
+
+This module brings together imports for genus and intersection calculations in
+the special fibre of a scheme over a discrete valuation ring. It re-exports the
+reduced irreducible components of the fibre, results on global sections of
+schemes over fields, and material on projective morphisms and curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

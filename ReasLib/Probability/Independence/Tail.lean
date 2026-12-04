@@ -1,8 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.BorelSpace.Tail
 public import ReasLib.MeasureTheory.Function.ZeroOne
 public import Mathlib.Probability.Independence.ZeroOne
+
+/-!
+# Almost sure constancy of tail limits
+
+Kolmogorov's zero–one law gives probability zero or one to every closed
+sublevel event of an extended-real variable measurable in the tail
+sigma-algebra of an independent sequence. In particular, the pointwise
+limit inferior and limit superior of such a sequence are almost surely
+constant.
+
+The limit inferior and limit superior of the Cesàro averages of an
+independent real sequence are also almost surely constant. Removing any
+finite prefix from the numerators changes the averages by a term tending
+to zero, so both limits are tail-measurable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

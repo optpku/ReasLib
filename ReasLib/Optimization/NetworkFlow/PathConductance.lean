@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -14,6 +15,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Electrical networks on paths
+
+On a finite path with positive edge resistances, conservation at the
+interior vertices gives the same current through each edge. With endpoint
+voltages zero and one, the reciprocal of the terminal current equals the
+sum of the resistances. The voltage at an intermediate vertex is the
+ratio of the resistance of the initial segment to the total resistance.
+The three-vertex case is also expressed using conductances.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

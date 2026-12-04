@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.CentralSymmetricRounding
@@ -8,6 +14,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Stopping bounds for centrally symmetric rounding
+
+Uniform increases in the log determinant of the ellipsoid matrices telescope
+over the steps of a rounding run. An initial centered rounding of radius `R`
+and containment of the terminal unit ellipsoid in the body give an upper bound
+of `2 * n * log R` on the total increase.
+
+For a terminating run with the required containment and determinant gain at
+each continuing step, the first stopping index is at most
+`2 * n * γ^2 / (γ - 1)^2 * log R`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 public section
 

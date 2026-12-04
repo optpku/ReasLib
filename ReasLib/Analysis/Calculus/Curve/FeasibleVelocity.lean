@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -7,6 +12,15 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.LinearAlgebra.Pi
 public import ReasLib.Analysis.Calculus.Curve
 public import ReasLib.Lean.PrivateAccess
+
+/-!
+# Velocities of right-feasible curves
+
+If a differentiable curve passes through a point at time zero and lies
+in a feasible set for all sufficiently small positive times, its
+velocity at zero belongs to the positive tangent cone of the set
+at that point.
+-/
 
 @[expose] public section
 

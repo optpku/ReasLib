@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -5,6 +11,18 @@ import ReasLib.Analysis.Convex.Affine
 public import ReasLib.LinearAlgebra.Pi
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Affine functions on real coordinate spaces
+
+An affine function on the whole coordinate space with values in `EReal`
+preserves affine combinations and can be written as a real dot product
+plus a constant, followed by coercion to `EReal`. The linear part is
+obtained by subtracting the value at the origin.
+
+The module also proves proper convexity for these dot-product formulas
+and for bundled real-valued affine maps coerced to `EReal`.
+-/
 
 public section
 

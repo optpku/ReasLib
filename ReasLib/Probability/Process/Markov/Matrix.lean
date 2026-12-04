@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -6,6 +12,21 @@ public import ReasLib.Probability.Process.Markov.Realization
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import ReasLib.Probability.Process.Markov.OneStep
 import ReasLib.Probability.Process.Markov.FiniteDimensional
+
+/-!
+# Realizations of transition matrices
+
+The one-step conditional laws for a stochastic matrix make the canonical
+coordinate process a realization of the corresponding kernel powers.
+Two such realizations started at the same state agree on the joint law
+at strictly increasing finite sequences of times beginning at zero.
+Expectations at a fixed time are integrals against the corresponding
+kernel power, and existence of a realization implies row stochasticity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 17 and 18.
+-/
 
 public section
 

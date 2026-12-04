@@ -11,6 +11,15 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Module.TensorProduct.Equalizer
 
+/-!
+# Tensor-product equalizers for module descent
+
+This module reexports flatness, finite index types and finite sets, and the
+family-of-algebras tensor-product equalizer used in module descent. The equalizer
+condition identifies a module with the families of base-changed elements whose
+images agree after base change to every pairwise tensor product of the algebras.
+-/
+
 @[expose] public section
 
 universe u

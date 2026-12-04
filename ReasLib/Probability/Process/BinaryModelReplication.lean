@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.BinaryModel
@@ -7,6 +13,20 @@ import ReasLib.MeasureTheory.MeasurableSpace.FactorsThrough
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Payoff replication in a binary model
+
+Every real payoff measurable with respect to the terminal price filtration of
+a finite binary model is the sum of a deterministic initial capital and
+trading gains from a bounded predictable strategy. Backward induction solves
+the two repayment equations at each history and uses terminal measurability
+to handle branches with the same price.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.Tikhonov.Functional
 public import ReasLib.Order.Minimizer
 public import Mathlib.Analysis.InnerProductSpace.Basic
+
+/-!
+# Quadratic Tikhonov minimization
+
+For continuous linear operators on real inner product spaces, the
+quadratic Tikhonov functional adds the penalty `α ⟪L f, f⟫` to half the
+squared residual `‖K f - g‖²`. The solution set on a prescribed feasible
+set consists of the feasible points that attain the minimum of this
+specialization of the generalized functional.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+-/
 
 public section
 

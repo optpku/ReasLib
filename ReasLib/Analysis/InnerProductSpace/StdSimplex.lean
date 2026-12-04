@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
@@ -9,6 +14,24 @@ import Mathlib.Analysis.Convex.Combination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# The standard simplex in Euclidean coordinates
+
+Transporting the coordinate simplex into a finite Euclidean space preserves
+convexity and closedness. With a nonempty index type it is nonempty, and any two
+of its points have squared distance at most two. Its barycenter has uniform
+coordinates, and the quadratic prox function is half the squared distance to
+that barycenter. In the plane, the convex hull of the origin and the two
+coordinate unit vectors consists of the nonnegative vectors with coordinate
+sum at most one.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 6 and 9.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 6.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 1.
+-/
 
 public section
 

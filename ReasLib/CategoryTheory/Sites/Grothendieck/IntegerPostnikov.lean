@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Definition
 public import ReasLib.CategoryTheory.Sites.AbelianTensor
 public import ReasLib.CategoryTheory.Sites.Grothendieck.IntegerResolution
 
+/-!
+# Postnikov constructions for abelian sheaves on simplicial sites
+
+This module re-exports integer resolutions for the Grothendieck construction of a
+simplicial site together with Postnikov constructions from brutal truncations of
+cochain complexes. It also exposes the derived tensor product, the tensor product
+of abelian sheaves, and sequential homotopy colimits presented by telescope triangles.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

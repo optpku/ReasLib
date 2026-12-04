@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.BinaryWeights
 public import ReasLib.Optimization.LagrangianRelaxation
 public import ReasLib.Optimization.MixedInteger
 public import ReasLib.Optimization.Optimality.OptimalValue
+
+/-!
+# Dantzig–Wolfe decomposition with finite generators
+
+A master coefficient pair represents a point by a convex combination of point
+generators plus a nonnegative combination of ray generators. The continuous
+master imposes the linking inequalities on this projected point. When the
+generators describe the convex hull of the base set exactly, the master value
+equals the extended-real optimal value of the convex-hull relaxation.
+
+The integral reformulation adds coordinatewise integrality of the projected
+point to the continuous master constraints.
+-/
 
 @[expose] public section
 

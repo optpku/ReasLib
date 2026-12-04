@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -12,6 +13,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Gauss–Newton for a scalar quadratic residual
+
+The residual map `x ↦ (x + 1, λ x² + x - 1)` gives a one-dimensional
+least-squares problem. Its Jacobian yields the strictly positive scalar normal
+matrix `1 + (2 λ x + 1)²`. The explicit rational update solves the normal
+equation, so iterating it produces a Gauss–Newton orbit. When `λ = 0`, the
+update sends every starting point to zero in one step.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 @[expose] public section
 

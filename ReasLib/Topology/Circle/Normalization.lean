@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Circle
+
+/-!
+# Normalization onto the unit circle
+
+Dividing a nonzero complex number `z` by its norm gives a point of the unit
+circle. This normalization preserves products and leaves powers of unit
+complex numbers unchanged. Applied pointwise to a continuous nowhere-zero
+complex-valued function, it gives a continuous map to the circle.
+-/
 
 public section
 

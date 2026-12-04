@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.DirectionalClosure
@@ -7,6 +13,24 @@ import ReasLib.Analysis.Convex.SubdifferentialExistence
 import ReasLib.Analysis.Convex.Topology
 import ReasLib.Analysis.Convex.Conjugate.Homogeneity
 import ReasLib.Data.EReal.PositiveScaling
+
+/-!
+# Directional derivatives on the relative interior
+
+For a proper convex function on a finite real coordinate space, the
+subdifferential is nonempty at each relative-interior point of the effective
+domain. There the right directional derivative is closed and proper and
+equals the support function of the subdifferential.
+
+The subdifferential is empty outside the effective domain. It is nonempty
+and bounded exactly on the ordinary interior, where all directional
+derivatives are finite. At any point of the effective domain, the support
+formula also holds in directions whose positive rays reach the interior.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 public section
 

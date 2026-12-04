@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coho
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 
+/-!
+# Relative pseudo-coherence on affine schemes
+
+This module combines relative pseudo-coherence and restriction to affine charts with
+the associated sheaf construction and the derived category of modules with quasi-coherent
+cohomology. It reexports derived sections on opens and the algebra on global functions
+induced by a morphism to an affine base.
+-/
+
 @[expose] public section
 
 open CategoryTheory RingedSpace.Hom.IsFlat

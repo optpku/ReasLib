@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.OutputLeastSquares
@@ -5,6 +11,20 @@ public import ReasLib.LinearAlgebra.Matrix.Diffusion
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Output least squares for path diffusion
+
+A strictly positive conductivity sample specifies the stiffness matrix of a
+one-dimensional grid. Its inverse applied to the experiment's right-hand side
+gives the discrete state, and the observation matrix maps that state to the
+predicted data. A conductivity estimate minimizes the sum of half the squared
+observation residual and the weighted penalty over the positive samples.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 6.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.QuadraticIntegerFeasibility.ArithmeticExpression
@@ -6,6 +12,22 @@ public import ReasLib.NumberTheory.Hilbert10.PolynomialCode
 public import Mathlib.Computability.Partrec
 import ReasLib.Computability.Primrec.Int
 import Mathlib.Data.List.GetD
+
+/-!
+# Polynomial roots as quadratic feasibility instances
+
+A sparse integer polynomial is evaluated by straight-line gates, with a final
+equation setting its output to zero. The resulting quadratic instance is
+solvable exactly when the polynomial has an integer root. A second construction
+enforces nonnegativity on the source slots and fixes the first slot to a given
+input. It specializes a fixed polynomial computably and tests for a natural
+root with that input.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 @[expose] public section
 

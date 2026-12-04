@@ -8,6 +8,15 @@ module
 
 public import ReasLib.NumberTheory.Transcendental.LindemannWeierstrass.ExponentialBounds
 
+/-!
+# Polynomial bounds from a complex exponential relation
+
+If a finite sum of complex exponentials equals the negative of an integer
+`C`, a uniform pointwise approximation gives a bound on the corresponding
+sum of scaled integer-polynomial evaluations shifted by the scaled
+constant `C`. The bound is the number of terms times the pointwise error.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

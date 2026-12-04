@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Affine
 public import ReasLib.RingTheory.Kaehler.Polynomial
 
+/-!
+# Affine de Rham coefficients and polynomial differentials
+
+This module re-exports the coefficient ringed space and base-ring map for relative
+de Rham theory on affine schemes, together with the theory of Kähler differentials
+for polynomial rings. These are the ingredients for working with relative forms on
+the affine line over an affine base.
+-/
+
 @[expose] public section
 
 noncomputable section

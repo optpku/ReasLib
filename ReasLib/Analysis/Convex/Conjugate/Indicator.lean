@@ -15,6 +15,25 @@ public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
 public import Mathlib.Analysis.Convex.Cone.Dual
 
+/-!
+# Fenchel conjugates of indicators and support functions
+
+The conjugate of an extended indicator is the support function of its set. On
+real coordinate space, the extended-real support function of a convex set
+conjugates to the indicator of its closure. With a bilinear pairing, the
+indicator of a cone conjugates to the indicator of its polar under the
+nonpositive pairing convention. For a subspace with the dot product, this
+becomes the indicator of its orthogonal complement.
+
+Consequently, the extended-real support function determines a closed convex
+coordinate set, and more generally it determines the closure of a convex set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 12–14.
+-/
+
 @[expose] public section
 
 universe u

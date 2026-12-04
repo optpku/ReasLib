@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.InverseUpdate.Compact
 public import ReasLib.Optimization.DFP.InverseUpdate.ColumnFormula
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Self-scaling inverse Broyden updates
+
+The ordinary inverse Broyden family is an affine combination of inverse DFP
+and BFGS. The self-scaling family scales the inverse DFP update and its
+parameterized rank-one correction together, and adds a step outer product
+with coefficient proportional to one minus the scale. For a symmetric input
+with nonzero inverse-metric quadratic form, unit scale recovers the ordinary
+inverse Broyden update.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,14 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.RingHom.Flat
 
+/-!
+# Base change for divided-power envelope presentations
+
+This module re-exports the envelope presentation imports alongside tensor-product maps,
+ideal quotients, and flat ring homomorphisms. It also makes available the scope for the
+algebra action from the right tensor factor.
+-/
+
 public section
 
 open scoped TensorProduct Algebra.TensorProduct.Right

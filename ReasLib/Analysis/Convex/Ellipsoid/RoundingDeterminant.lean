@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.RoundingUpdate
@@ -9,6 +14,24 @@ import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.OneSidedRounding
 import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# Determinant gains in ellipsoid rounding
+
+For centrally symmetric and one-sided rounding, the determinant ratio of
+the updated matrix to the original matrix is expressed using the dimension,
+the dual norm of the added vector, and the step parameter. The logarithms
+of these ratios give scalar potentials.
+
+In dimension at least two, the module identifies a maximizing step on
+`[0, 1)` under the respective dual-norm conditions, evaluates the
+potential there, and gives logarithmic and rational lower bounds.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 public section
 

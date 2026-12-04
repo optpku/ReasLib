@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
@@ -11,6 +17,22 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local convergence with a Lipschitz Hessian
+
+Suppose the Hessian is globally `M`-Lipschitz and its quadratic form at a
+stationary point is bounded below by `μ` and above by `L` times the squared
+norm. A gradient step of size `2 / (L + μ)` gives a distance bound with a
+linear term from the Hessian and a quadratic term from the Taylor remainder.
+
+Starting at distance less than `2 μ / M` keeps the iterates within that radius
+and gives geometric decay with factor `1 - 2 μ / (L + 3 μ)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 1.
+-/
 
 public section
 

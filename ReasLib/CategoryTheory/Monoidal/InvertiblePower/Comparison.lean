@@ -9,6 +9,23 @@ module
 public import ReasLib.CategoryTheory.Monoidal.InvertiblePower
 public import ReasLib.CategoryTheory.Monoidal.Invertible.Duality
 
+/-!
+# Integral powers under monoidal functors
+
+For a monoidal functor `F` and an invertible object `L`, `InvertiblePower.objectMapIso`
+identifies the image of each integral tensor power of `L` with the corresponding power
+of `F.obj L`. The comparison in nonnegative degrees uses the unit and tensor
+isomorphisms of `F`. In degree `-1`, transporting the exact pairing for `L` along `F`
+identifies the image of its tensor inverse with the chosen inverse of `F.obj L`.
+Tensoring this comparison recursively gives the comparisons in all negative degrees.
+
+`InvertiblePower.mapIso` extends the comparison to powers evaluated at a base object
+`A`, where evaluation is isomorphic to tensoring `A` on the right by the power.
+`InvertiblePower.mapIsoOf` also allows the image of the base to be replaced along
+a specified isomorphism. For nonnegative powers, `InvertiblePower.factorIsoNat`
+gives the comparison induced by an isomorphism between the invertible factors.
+-/
+
 @[expose] public section
 
 noncomputable section

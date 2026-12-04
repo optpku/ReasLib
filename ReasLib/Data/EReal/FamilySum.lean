@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Sums of families of extended-real functions
+
+`ERealFunction.familySum` takes the ordinary pointwise sum for a finite index type.
+For an infinite index type it takes the pointwise supremum of sums over nonempty
+finite subsets of indices. The resulting value is nonnegative wherever all summands
+are nonnegative and is zero wherever all summands vanish.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

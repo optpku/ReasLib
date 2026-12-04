@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Analysis.Asymptotics.ParabolicRecurrence.DecrementBounds
 public import ReasLib.Analysis.Asymptotics.ParabolicRecurrence.UniformTailError
+
+/-!
+# Power-tail bounds from parabolic recurrence residuals
+
+A uniform two-term recurrence with leading decrement `a * ε^(p+1)`
+gives a lower decrement bound with coefficient `a - δ` when the
+higher-order terms fit within the margin `δ < a`. This makes the
+shifted `q`-power tails summable for `q ≥ p + 1`, with a uniform
+bound `ε^(q-p) / (a - δ)` in terms of the term at the start of the tail.
+
+For sequences that tend to zero, the two-sided decrement bound places
+the critical `(p + 1)`-power tail between `ε / (a + δ)` and
+`ε / (a - δ)` and gives an error bound about `ε / a`.
+-/
 
 public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.ConvexProgram.KuhnTucker
 import Mathlib.Tactic.Ring
+
+/-!
+# Minimizers of the Kuhn–Tucker objective
+
+For fixed multipliers, `BookOrdinaryConvexProgram.IsKuhnTuckerObjectiveMinimizer`
+expresses attainment of the weighted objective's infimum over the program's ambient
+constraint set. The predicate is equivalent to membership in that set together with
+`IsMinOn` for the weighted objective.
+
+Nonnegative inequality multipliers preserve convexity of their weighted constraint
+terms, and the weighted equality terms are affine. If the original objective is
+strictly convex on the ambient set, the weighted objective remains strictly convex
+there and its minimizer is unique whenever the infimum is attained.
+-/
 
 public section
 

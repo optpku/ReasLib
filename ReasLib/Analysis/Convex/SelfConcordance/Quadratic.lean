@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.QuadraticAffine
 public import ReasLib.Analysis.Convex.SelfConcordance
 import Mathlib.Tactic.NormNum
+
+/-!
+# Self-concordance of quadratic-affine functions
+
+A quadratic-affine function with positive semidefinite Hessian is
+self-concordant with constant zero, since its third derivative
+vanishes. Adding such a term preserves the self-concordance constant
+of an objective. The barrier inequality additionally constrains the
+gradient in directions of zero curvature, so an affine function on
+the real line with nonzero slope violates it.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 5.
+-/
 
 public section
 

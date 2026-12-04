@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.List.GetD
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.FractionFree
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.PivotData
 import ReasLib.Data.List.OfFn
+
+/-!
+# Fraction-free elimination using certified leading rows
+
+Once the first 48 midpoint rows have been certified, their frozen
+entries give the coefficients for a recurrence on the remaining
+entries. The module proves that this recurrence reproduces the
+full matrix elimination through step 48.
+
+The same recurrence checks explicit lists of row entries one step
+at a time. Each entry stops changing as soon as its row or column
+reaches its pivot position.
+-/
 
 @[expose] public section
 

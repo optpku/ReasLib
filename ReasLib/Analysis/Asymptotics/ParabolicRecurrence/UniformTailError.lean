@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Asymptotics.ParabolicRecurrence.UniformTail
+
+/-!
+# Uniform error bounds for critical power tails
+
+For positive sequences tending to zero, decrements between
+`(a - δ) * ε^(p+1)` and `(a + δ) * ε^(p+1)` bound the sum of the
+`(p + 1)`-powers along each tail. The sum differs from `ε / a`, with
+`ε` the starting value, by at most `δ * ε / (a * (a - δ))`.
+The same bound holds throughout a family with common decrement coefficients.
+-/
 
 public section
 

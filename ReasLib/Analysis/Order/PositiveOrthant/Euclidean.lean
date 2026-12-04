@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -8,6 +13,19 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Order.PositiveOrthant
+
+/-!
+# Strictly positive Euclidean vectors
+
+A vector in a finite real Euclidean space is strictly positive when every coordinate
+is positive. For vectors indexed by `Fin n`, this condition is equivalent to membership
+of the underlying coordinate function in the positive orthant.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 9.
+-/
 
 public section
 

@@ -15,6 +15,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# The planar gauge given by the norm plus the first coordinate
+
+The Euclidean norm plus the first coordinate defines a closed gauge on
+the plane. At a dual vector (a, b) with a > 0, its polar gauge equals
+(a + b² / a) / 2. The polar is zero at the origin and infinite on the
+rest of the closed half-plane a ≤ 0. Both gauges fail to be even.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped BigOperators Matrix Pointwise

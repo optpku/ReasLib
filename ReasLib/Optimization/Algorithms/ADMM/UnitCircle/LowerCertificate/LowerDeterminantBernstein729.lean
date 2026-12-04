@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
@@ -10,6 +16,18 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lower determinant positivity from 729/1024 to 730/1024
+
+The affine substitution `t ↦ (729 + t) / 1024` turns this interval into the domain of
+a degree-512 Bernstein expansion. After clearing denominators, the file checks a
+single integer equality of homogeneous Horner evaluations. Bounds on the
+coefficients let that equality certify the entire change of basis.
+
+Strict positivity of every Bernstein weight yields positivity of the rational
+lower determinant polynomial on the closed interval.
+-/
 
 @[expose] public section
 

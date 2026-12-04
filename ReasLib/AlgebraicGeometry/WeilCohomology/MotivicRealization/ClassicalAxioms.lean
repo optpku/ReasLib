@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.AlgebraicGeometry.WeilCohomology.MotivicRealization
 
+/-!
+# Imports for classical axioms of motivic realization
+
+This module re-exports the motivic realization interface, varieties, and
+equidimensionality. Equidimensionality expresses that all irreducible
+components have the same Krull dimension, as used in dimension-dependent
+formulations of the cohomological axioms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

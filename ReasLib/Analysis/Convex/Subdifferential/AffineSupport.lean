@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Set.Graph
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Data.EReal.Operations
+
+/-!
+# The subdifferential as affine support
+
+For a function on a real inner-product space with values coercing to
+`EReal`, the subdifferential at `x` collects the vectors `u` for which
+`y ↦ f x + ⟪y - x, u⟫` is a global affine minorant. A point is
+subdifferentiable exactly when it is in the domain of this set-valued
+operator.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 16.
+-/
 
 @[expose] public section
 

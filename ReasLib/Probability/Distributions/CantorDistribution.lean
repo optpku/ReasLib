@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.BinaryExpansion
@@ -5,6 +11,22 @@ public import ReasLib.MeasureTheory.Measure.Lebesgue.CantorSet
 public import ReasLib.Probability.CDF
 public import Mathlib.MeasureTheory.Measure.MutuallySingular
 import Mathlib.Analysis.Real.Cardinality
+
+/-!
+# The base-four Cantor distribution
+
+Replace the binary digits of a uniform point on `[0, 1]` with the
+corresponding base-four digits `0` and `3`, using the eventually-one
+binary expansion at interior dyadic rationals. The resulting probability
+law is also obtained from independent fair binary digits. Its cumulative
+distribution function is continuous because the law has no atoms, and
+the law is singular with respect to Lebesgue measure because it is
+concentrated on the base-four Cantor set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 7.
+-/
 
 public section
 

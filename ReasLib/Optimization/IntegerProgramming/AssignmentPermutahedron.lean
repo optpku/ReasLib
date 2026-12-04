@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Assignment
 public import ReasLib.Optimization.IntegerProgramming.Permutahedron
+
+/-!
+# The assignment projection for the permutahedron
+
+Multiplying an assignment matrix by the ascending value vector gives a linear
+map whose coordinates are weighted row sums. On a permutation matrix, the map
+returns the corresponding permutation of the ascending vector. These vectors
+are the generators of the permutahedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 open scoped BigOperators
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein.Dyadic32
@@ -8,6 +14,16 @@ public import ReasLib.Algebra.Polynomial.IntCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant numerator positivity on $[-3/4,-23/32]$
+
+The affine substitution $x=(-24+t)/32$ uses a verified table of powers
+of $-24$. A homogeneous Horner identity, together with bounds for
+decoding the coefficients, certifies the degree-512 Bernstein expansion
+after clearing denominators. Its positive weights give strict positivity of
+the lower determinant numerator throughout the interval.
+-/
 
 @[expose] public section
 

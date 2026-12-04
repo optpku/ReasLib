@@ -13,6 +13,21 @@ public import ReasLib.Analysis.Convex.Conjugate.Semicontinuity
 import ReasLib.Analysis.Convex.Conjugate.Sublevel
 import ReasLib.Order.Sublevel
 
+/-!
+# Polarity of zero sublevel cones
+
+For a proper lower semicontinuous convex function with positive finite value
+at the origin and negative infimum, the closed conic hulls of the zero
+sublevels of the function and its Fenchel conjugate are mutual polars. The
+primal space is finite-dimensional, Hausdorff, and locally convex, and the
+closure on the algebraic dual uses the topology of pointwise evaluation.
+The module also gives the inclusions that yield the polar equalities.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 14.
+-/
+
 public section
 
 namespace ERealFunction

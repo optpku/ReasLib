@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero.Const
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Curve.Constant
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Curve.DenseOpen
 
+/-!
+# Extension by zero for smooth curves
+
+This module re-exports the étale cohomology setup for constant coefficients
+on smooth curves and the extension-by-zero setup for open immersions. The
+dense-open and constant-coefficient imports share the curve vanishing and
+finiteness predicates.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

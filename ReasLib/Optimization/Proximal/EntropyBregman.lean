@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Bregman
@@ -7,6 +13,20 @@ import ReasLib.Analysis.Convex.MulLog
 import ReasLib.Analysis.Convex.Softmax
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Ring
+
+/-!
+# Entropy Bregman proximal mapping on the simplex
+
+For the entropy potential `log n + ∑ i, xᵢ log xᵢ`, a positive simplex base
+point `z`, and a dual direction with coordinates `gᵢ`, the linearly tilted
+Bregman objective has a unique minimizer. It is the softmax of
+`log zᵢ - gᵢ`, so its coordinates are the weights `zᵢ exp(-gᵢ)`
+normalized to sum to one.
+
+## References
+
+* Yurii Nesterov, *Smooth minimization of non-smooth functions*, Section 5.
+-/
 
 public section
 

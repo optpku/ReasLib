@@ -9,6 +9,13 @@ module
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Dimension
 
+/-!
+# Imports for divisor dimension and discrete valuation rings
+
+This module brings together the discrete valuation ring API and the dimension-theoretic
+imports for effective Cartier and prime divisors on locally Noetherian schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

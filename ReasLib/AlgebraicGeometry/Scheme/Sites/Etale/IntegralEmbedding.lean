@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SheafPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianSupport
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 
+/-!
+# Étale sheaves on the complement of an integral image
+
+An integral morphism has closed image. This module defines the condition on a
+set-valued étale sheaf that its inverse image along the open complement of
+that image is isomorphic to the terminal sheaf. The condition says that the
+restriction has exactly one section over each object of the complement’s
+small étale site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.CoordinateAdjoint
@@ -6,6 +12,19 @@ public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.Bifunction.Closure
 import ReasLib.Analysis.Convex.Bifunction.AdjointProperties
 import ReasLib.Analysis.Convex.Bifunction.InverseAdjoint
+
+/-!
+# Biadjoints and graph closure
+
+The biadjoint applies the concave adjoint to the adjoint of a convex
+bifunction, or the convex adjoint to the adjoint of a concave bifunction.
+The resulting bifunction is the corresponding graph closure. The proof
+uses Fenchel biconjugation and the signed swap of the coordinate blocks.
+
+The module also records closedness of the adjoint, preservation of
+properness and polyhedrality, and recovery of the original bifunction
+when graph closure fixes it.
+-/
 
 @[expose] public section
 

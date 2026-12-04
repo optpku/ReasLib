@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.MirrorDescent.BregmanForm
@@ -16,6 +22,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# One-step and finite-horizon bounds for mirror descent
+
+The fundamental inequality bounds the step-size-weighted objective gap by the
+decrease in Bregman distance to an optimizer plus a correction proportional to
+the squared step size and squared subgradient norm. Summing these inequalities
+telescopes the Bregman terms. A uniform subgradient bound then gives a
+running-best objective gap estimate, and a constant step size chosen for the
+given horizon yields an `O(1 / √(N + 1))` bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9
+-/
 
 public section
 

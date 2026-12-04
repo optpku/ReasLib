@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Guangxuan Pan
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -5,6 +11,29 @@ import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.Bounded
+
+/-!
+# Bounded sets, sequences, and function families
+
+A subset of a pseudometric space is bounded exactly when it is empty or
+lies in an open ball. In a nonempty space this is equivalent to having
+a center from which all distances to the set are uniformly bounded.
+The module also obtains bounded ranges from bounds on squared distances
+and from convergence of the distances to one point.
+
+For a family of functions, pointwise boundedness bounds the values at
+each fixed input. Uniform boundedness for a real-valued family gives a
+single two-sided bound across all indices and inputs in the set.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Chapter 1.
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis, Volume I* (2025), Chapter 7.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces* (2017), Chapter 2.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
 
 @[expose] public section
 

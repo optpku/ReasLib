@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.ClosedBox
 public import Mathlib.Order.Interval.Set.ProjIcc
 import ReasLib.Analysis.InnerProductSpace.BoxProjection
 import Mathlib.Topology.MetricSpace.Lipschitz
+
+/-!
+# Closed cubes in real Euclidean space
+
+`euclideanClosedCube` is the compact coordinate cube `[-T, T]^d`. The cubes
+are monotone in the radius, contain the origin for nonnegative radii, and
+reduce to the singleton origin at radius zero.
+
+For nonnegative radii, coordinatewise interval projection gives a retraction
+onto the cube. This clipping map is nonexpansive for both distance and
+extended distance.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

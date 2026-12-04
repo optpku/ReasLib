@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/BFGSMinimumQOrder_Liu_2026/README.md (formalization contributor).
@@ -14,6 +15,20 @@ public import ReasLib.Optimization.BFGS.PlanarGradient.Recurrence
 public import ReasLib.Optimization.BFGS.PlanarGradient.ScaleBounds
 public import ReasLib.Optimization.BFGS.PlanarGradient.SeparationBounds
 public import Mathlib.Data.Nat.EvenOddRec
+
+/-!
+# Alternating scales in the planar gradient recurrence
+
+The construction alternates a near cancellation of the parallel component
+with a step that retains a fixed fraction of that component. It produces
+nonzero gradients with summable consecutive norm ratios and perturbations
+that decay faster than every power of the gradient norm.
+
+The gradient sequence converges Q-superlinearly to zero. On odd-to-even
+transitions the ratio of the logarithms of consecutive norms tends to one,
+ruling out every eventual power bound of exponent greater than one and
+giving exact Q-order one.
+-/
 
 noncomputable section
 

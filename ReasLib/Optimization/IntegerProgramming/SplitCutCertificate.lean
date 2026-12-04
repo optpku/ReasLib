@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitDisjunction
@@ -6,6 +12,24 @@ import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 import ReasLib.Optimization.Constraints.ValidInequality.Separation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Split-cut certificates
+
+The cut-generating cone encodes an inequality together with nonnegative row
+multipliers for each split branch. When both branches are nonempty, the cone
+certifies exactly the inequalities valid on the split hull. A point lies outside
+the hull exactly when some certificate has negative slack at that point.
+
+An inequality that cuts a point of the base polyhedron must use a positive
+multiplier for each split bound. The module defines normalizations using the sum
+of the two split multipliers or the sum of all multipliers.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.5.
+-/
 
 public section
 

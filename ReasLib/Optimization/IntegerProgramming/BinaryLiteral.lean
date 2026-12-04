@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Binary literals
+
+A literal names a coordinate or its complement. Its value at a real vector is
+`x j` for the positive literal and `1 - x j` for the complemented literal.
+The predicate `binaryLiteralIsOne` expresses that a literal is active at a
+given point by requiring its value to equal one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 9.
+-/
 
 @[expose] public section
 

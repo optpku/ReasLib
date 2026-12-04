@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -9,6 +10,22 @@ module
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Logic.Function.Iterate
+
+/-!
+# The Richardson–Lucy iteration
+
+The Richardson–Lucy update for a finite forward matrix `K` backprojects the
+componentwise ratios of observed data to the current predictions using `Kᵀ`.
+It multiplies each current component by the corresponding backprojected value
+divided by the column sum. The iterates are repeated applications of this update.
+
+If the column sums and current predictions are positive, the total mass of the
+updated forward prediction equals the total observed mass.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

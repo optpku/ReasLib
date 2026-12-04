@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -12,6 +13,22 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Probability.Notation
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+/-!
+# Optional stopping with continuous square variation
+
+A continuous square-variation process starts at zero, has continuous
+nondecreasing paths, and compensates the square of the original process
+to give a continuous local martingale. Stopping a continuous local
+martingale strictly before its terminal time preserves its initial
+expectation when the stopped square variation is integrable. With a
+square-integrable initial value the stopped process is a martingale
+with uniformly bounded `L²` seminorms.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

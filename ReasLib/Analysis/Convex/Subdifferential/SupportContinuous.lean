@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.Predicate
+
+/-!
+# Continuity of algebraic supporting functionals
+
+If a real-valued function on a normed space is continuous at a base point,
+every algebraic linear functional that gives a global affine support there
+is continuous. Evaluating the supporting inequality at displacements in
+both directions bounds the functional between two quantities tending to
+zero.
+-/
 
 @[expose] public section
 

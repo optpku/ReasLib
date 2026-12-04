@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -12,6 +13,24 @@ import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import Mathlib.Data.Fintype.Sort
 import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 import ReasLib.Analysis.Convex.Function.Pointwise
+
+/-!
+# Subdifferential sum rule with polyhedral summands
+
+The subdifferential of a finite sum of proper convex functions on a real
+coordinate space is the Minkowski sum of their subdifferentials at each point,
+provided there is a common point in the effective domains of the designated
+polyhedral summands and in the relative interiors of the other effective domains.
+
+To split a subgradient of the sum, the proof uses an attained infimal convolution
+formula for the conjugate of the sum. Fenchel–Young equality then gives a
+subgradient of each summand. For the reverse inclusion, the individual
+supporting inequalities add to a supporting inequality for the sum.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 public section
 

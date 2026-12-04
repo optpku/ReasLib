@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RelativeInterior.Regularity
 import ReasLib.Analysis.Convex.RelativeInterior.Comparison
 import Mathlib.Topology.Algebra.Group.Pointwise
+
+/-!
+# Strong relative interiors of successive differences
+
+For a finite ordered family of convex sets in a real Hilbert space,
+subtract the intersection of the preceding sets from each set after
+the first. The origin belongs to the strong relative interior of each
+such difference under any of several regularity conditions, including
+closedness of the differences as linear subspaces or a common relative
+interior point in finite dimensions.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and
+  Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 public section
 

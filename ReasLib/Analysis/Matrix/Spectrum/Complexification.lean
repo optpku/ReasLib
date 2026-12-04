@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.Algebra.Polynomial.Eval.Coeff
+
+/-!
+# Real eigenvalues under complexification
+
+A real eigenvalue of a matrix multiplication endomorphism belongs to the complex
+spectrum of the same matrix with its entries cast to ℂ, since the characteristic
+polynomial and its roots are preserved by the cast. If that complex spectrum is
+contained in the real image of a closed interval, every real eigenvalue lies in the
+interval.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 5.
+-/
 
 public section
 

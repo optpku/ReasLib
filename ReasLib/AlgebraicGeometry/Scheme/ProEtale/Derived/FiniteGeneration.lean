@@ -14,6 +14,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Constant.AdicCompletion
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.CategoryTheory.Sites.WeaklyContractible
 
+/-!
+# Finite coproducts for pro-étale module sheaves
+
+This module establishes existence of finite coproducts of sheaves of modules on the
+small pro-étale site. The private existence proof uses colimits of modules and the
+corresponding sheaf colimits. The module also reexports infrastructure for adic
+completion, finite locally constant sheaves, and weakly contractible objects.
+-/
+
 @[expose] public section
 
 open CategoryTheory

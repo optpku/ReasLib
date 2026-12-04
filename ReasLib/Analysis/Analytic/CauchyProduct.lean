@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -6,6 +11,19 @@ import Mathlib.Tactic.Linarith
 
 public import ReasLib.Analysis.Series.CauchyProduct
 public import ReasLib.Analysis.Analytic.Subtype
+
+/-!
+# Products of real-analytic functions
+
+The pointwise product of two real-valued functions on a subset of `ℝ` is real
+analytic at each point where both functions are real analytic. Locally, one takes
+the smaller of the two expansion radii and multiplies the series there.
+
+When both functions have summable expansions about the same center on a common
+open interval, their product is represented throughout that interval by the
+Cauchy product. Its coefficient of degree `n` is the sum of `c k * d (n - k)`
+over `0 ≤ k ≤ n`.
+-/
 
 @[expose] public section
 

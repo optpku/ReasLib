@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -21,6 +22,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Consecutive endpoint angle gaps in DFP orbits
+
+The two gradient angle changes in a cycle have leading terms `-2 * ε ^ 2`
+and `-ε ^ 2`. A bound on the difference between gradient and polar angle
+lifts transfers these estimates to the endpoints measured about the limiting
+center. On sufficiently small invariant slow-curve orbits, the lifted polar
+angles strictly decrease, with each drop between `(1 / 2) * ε ^ 2` and
+`(5 / 2) * ε ^ 2` in the scale of that cycle.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
 public import ReasLib.RingTheory.AdicCompletion.AnalyticallyUnramified
 
+/-!
+# Normalization and analytically unramified local rings
+
+This module brings together the prerequisites for normalizing locally
+Noetherian schemes with the theory of finite and étale morphisms. It
+also re-exports analytical unramifiedness for local rings and their prime
+quotients, defined by reducedness of the maximal-ideal adic completion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

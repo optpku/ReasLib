@@ -9,6 +9,15 @@ module
 public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 
+/-!
+# Invertible objects and tensor powers
+
+This module re-exports the theory of invertible objects and the construction of tensor powers in
+a monoidal category. The imports characterize invertibility by tensoring equivalences and by the
+existence of a two-sided tensor inverse, and provide functorial iterated tensor products with a
+choice of degree-zero object.
+-/
+
 @[expose] public section
 
 universe u v

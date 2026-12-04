@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Feasibility.FiniteIntersectionProjection
@@ -9,6 +15,23 @@ public import ReasLib.Optimization.Applications.Denoising
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Tactic
 public import ReasLib.Optimization.Algorithms.ProximalGradient.AcceleratedDual
+
+/-!
+# Dual proximal gradient for polyhedral projection
+
+To project a point `d` onto `{x | A x ≤ b}`, the dual method recovers the primal point
+as `Aᵀ y + d` and uses a proximal step realized by clamping each coordinate to its
+upper bound. The module verifies that this explicit recursion satisfies the dual
+proximal-gradient trajectory laws and gives an accelerated version with FISTA momentum.
+
+A second accelerated formulation treats each row halfspace as a separate block.
+Its primal point is the sum of the extrapolated blocks plus `d`, and the block
+updates are expressed through individual halfspace projections.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 open WithLp (toLp)
 

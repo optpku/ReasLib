@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.FDeriv.Matrix
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Forward finite-difference Newton iteration
+
+The forward finite-difference Newton recurrence subtracts the inverse
+approximate Jacobian applied to the residual, using a prescribed
+difference increment at each iterate. The module defines the recursive
+orbit and characterizes sequences that follow this update.
+
+It also records when a generated sequence stays in a given set with an
+invertible approximate Jacobian at every iterate, and defines the
+positive, uniformly bounded increment schedules used in the local theory.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

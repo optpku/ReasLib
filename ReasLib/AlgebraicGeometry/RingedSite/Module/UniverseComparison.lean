@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.LocallyQuasiCoherent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.CommRing
 
+/-!
+# Comparison of coefficient presentations on a ringed site
+
+On a fixed Grothendieck site, an isomorphism between two sheaves of rings induces an
+equivalence between their categories of sheaves of modules. The functors in the two
+directions restrict scalars along the isomorphism and its inverse. This specializes the
+coefficient equivalence for equivalent sites to the identity equivalence of the site.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
@@ -11,6 +17,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Separating the five-cycle theta body from the semidefinite closure
+
+A Gram matrix built from pentagon vectors puts the constant point
+`1 / √5` in the theta body of the five-cycle. The semidefinite
+Lovász–Schrijver relaxation of the fractional stable-set polytope
+satisfies the odd-cycle inequality that the coordinate sum is at most
+two. The test point has sum `√5`, so this relaxation is a proper
+subset of the theta body.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.3.
+-/
 
 public section
 

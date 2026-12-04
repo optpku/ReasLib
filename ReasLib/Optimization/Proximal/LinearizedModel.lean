@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Analysis.InnerProductSpace.Basic
+
+/-!
+# Linearized quadratic proximal models
+
+At a base point `b`, the model adds a linear term with slope `p` and
+a squared-norm term with coefficient `a / 2` to the cost `f`. Both terms
+are evaluated on the displacement `u - b`. The correction is finite,
+so a value of `+∞` in the original cost remains `+∞` in the model.
+-/
 
 public section
 

@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.BoxIntegral.Basic
 public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+
+/-!
+# Riemann box integration on real intervals
+
+The box associated to `a < b` represents `(a, b]` and has closed hull
+`[a, b]` under the unique-coordinate identification. Riemann integrability on
+the unit interval is expressed by lifting the integrand to this box and weighting
+its integral sums by volume.
+
+The module also shows that replacing tags by points in their respective closed
+subboxes preserves the Riemann base-set condition at constant radius.
+-/
 
 public section
 

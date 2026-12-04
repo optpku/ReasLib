@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.GeometricRate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Geometric bounds for level-method exact values
+
+Comparisons between successive exact and estimated level values give
+a one-step factor of `1 / (2 (1 - ε))` for the selected exact values.
+An initial estimate bounded by the initial level gap gives a
+pointwise geometric bound. When `0 < ε < 1 / 2`, a logarithmic
+iteration threshold ensures that the selected exact value is at most
+`ε`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 3.
+-/
 
 public section
 

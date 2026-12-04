@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 public import ReasLib.Analysis.Convex.HessianPerturbation
 public import ReasLib.Analysis.InnerProductSpace.OperatorBounds
+
+/-!
+# Hessian bounds for perturbed squared distance
+
+The Hessian of half the squared distance to a fixed point plus a twice
+continuously differentiable perturbation is the identity plus the perturbation
+Hessian. If the latter has operator norm at most `η`, the sum has Loewner bounds
+`(1 - η) I` and `(1 + η) I`. The bounds are pointwise or global according to
+the hypothesis. A uniform bound on the second Fréchet derivative of the
+perturbation also gives the global form.
+-/
 
 public section
 

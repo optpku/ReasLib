@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Pullback.KFlat.Monoida
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Adjunction
 public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 
+/-!
+# Imports for tensor comparisons under de Rham direct image
+
+This module collects tensor products of de Rham coefficient complexes and
+pullback on de Rham cohomology. It also reexports the tensor comparison for
+derived functors, monoidal pullback via K-flat complexes, and the derived
+pullback and direct image adjunction on ringed sites.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape
 open RingedSite.Hom

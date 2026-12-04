@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.Intersection
 
+/-!
+# Weights of special-fibre components
+
+For a scheme over a discrete valuation ring, `componentWeight` assigns a
+natural number to each reduced irreducible component of the closed fibre.
+It is the finrank of the component's algebra of global sections over the
+residue field, using the algebra structure induced by the component's map
+to the residue field spectrum.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

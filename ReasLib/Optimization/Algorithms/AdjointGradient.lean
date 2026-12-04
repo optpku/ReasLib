@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Order.Minimizer
+
+/-!
+# Adjoint gradient mappings
+
+On a real Hilbert space, the adjoint gradient step maximizes a model over the
+feasible set. At each base point, the model is the gradient paired with the
+displacement, minus a multiple of the squared displacement norm.
+
+An adjoint gradient mapping sends each feasible point to a maximizer of its
+model. The module characterizes this property by membership in the feasible
+argmax set and by the pointwise maximum condition.
+-/
 
 @[expose] public section
 

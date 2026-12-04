@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.ConvexMultiplier
@@ -8,6 +14,25 @@ public import ReasLib.Data.EReal.SaddlePoint
 import ReasLib.Analysis.Convex.Conjugate.Envelope
 import ReasLib.Data.EReal.Infimum
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Perturbation Lagrangians and saddle points
+
+The perturbation Lagrangian takes the infimum over perturbations of the
+objective plus the multiplier pairing, with the decision held fixed.
+For a closed proper jointly convex bifunction, a saddle point consists
+of a supporting multiplier for the marginal value and a finite minimizer
+of the zero-perturbation objective. An interior qualification or
+polyhedrality with zero in the primal domain supplies a multiplier for
+each such minimizer.
+
+Matching primal and adjoint values at zero perturbation also certify a
+saddle point, by the weak-duality bounds on the Lagrangian.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 30.
+-/
 
 public section
 

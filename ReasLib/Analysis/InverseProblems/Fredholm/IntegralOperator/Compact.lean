@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Fredholm.IntegralOperator
 public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 public import Mathlib.MeasureTheory.SetAlgebra
+
+/-!
+# Compactness of Fredholm integral operators
+
+A square-integrable real kernel on the product space induces a compact operator
+on real `L²`. Finite sums of kernels supported on measurable rectangles give
+finite-rank approximations. The product `L²` error controls the operator norm
+error, so compactness passes to the limit.
+
+The module also proves compactness for the operator obtained by pairing each
+value of an `L²` field of `L²) vectors with the input. Simple fields give
+finite sums of rank-one operators.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 public section
 

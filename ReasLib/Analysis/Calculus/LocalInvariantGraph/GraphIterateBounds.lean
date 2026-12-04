@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,22 @@ public import ReasLib.Analysis.Calculus.ContDiff.SupportBounds
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.OrderedPartitionBounds
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ArzelaAscoliRegularity
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+/-!
+# Derivative bounds for graph-transform iterates
+
+The iterates of the truncated graph transform start at the zero graph. Inverting
+the scalar center coordinate preserves finite smoothness, so each iterate is
+smooth to the available order and all iterates have support in a common compact
+interval.
+
+An ordered-partition expansion separates the highest derivative from the
+lower-order terms. Bunching makes the coefficient of the highest derivative
+strictly contractive and yields uniform derivative bounds by induction.
+Bunching through order eight gives a seven-times continuously differentiable
+limit for a proper fiber space, with the fixed graph equation and tangency at
+the origin.
+-/
 
 public section
 

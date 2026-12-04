@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -55,6 +56,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingRows.Row92
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingRows.Row93
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingRows.Row94
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingRows.Row95
+
+/-!
+# Verification of the recorded elimination midpoint
+
+After 48 fraction-free steps on `2K - I₉₆`, the row certificates verify
+the three trailing groups of 16 rows against the recorded midpoint matrix.
+The rows whose entries have already stopped changing are verified separately.
+Together these identities give equality of the full matrices, allowing the
+remaining elimination to start from the recorded midpoint.
+-/
 
 public section
 

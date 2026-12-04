@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
+
+/-!
+# Symmetric restrictions to eigenspaces
+
+If a symmetric real linear operator commutes with an endomorphism, it preserves
+each eigenspace of that endomorphism. Its restriction to each eigenspace remains
+symmetric for the induced inner product.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 section
 

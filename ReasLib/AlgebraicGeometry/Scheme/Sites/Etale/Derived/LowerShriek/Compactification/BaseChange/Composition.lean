@@ -10,6 +10,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.C
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Compactification.Transport
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Compactification.BaseChange
 
+/-!
+# Base change for composites of compactified étale pushforwards
+
+For composable separated finite-type morphisms, the compactification diagram
+gives models for pushforward with proper support along the factors and their
+composite. Given two cartesian squares, this module sets up comparison with
+base change along the pasted rectangle.
+
+The module also transports sheafification on the interior and its slice sites
+to the presentation of the same scheme as a compactification ambient, and
+reuses its derived category with the same localization data.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.GrothendieckTopology

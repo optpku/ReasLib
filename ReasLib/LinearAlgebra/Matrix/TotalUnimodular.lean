@@ -1,5 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
+
+/-!
+# Total unimodularity and matrix operations
+
+This module proves that flipping selected row signs, duplicating rows, and
+adjoining negated rows or columns preserve total unimodularity. It also
+characterizes total unimodularity by the full-row minors of the matrix augmented
+with identity columns. For integer matrices, total unimodularity forces every
+entry to be `0`, `1`, or `-1`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 4.2 and 4.12.
+-/
 
 @[expose] public section
 

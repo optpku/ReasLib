@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.Module.Torsion.Free
 public import ReasLib.RingTheory.Depth
 
+/-!
+# Torsion-free modules and depth
+
+This module re-exports the theory of torsion-free modules and the definition
+of module depth in terms of regular sequences in an ideal. It also exports
+the specialization to the maximal ideal of a local ring.
+-/
+
 @[expose] public section
 
 universe u v

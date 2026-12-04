@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic
 public import Mathlib.CategoryTheory.Category.Cat
 
+/-!
+# Tensor maps and contractions for adic connections
+
+A linear map of coefficient modules over the completed ring induces a map on their
+completed tensor products with completed one-forms. A linear functional on the completed
+one-forms also defines a contraction on the ordinary tensor product, sending a pure
+tensor to the coefficient multiplied by the value of the functional on the form.
+-/
+
 @[expose] public section
 
 noncomputable section

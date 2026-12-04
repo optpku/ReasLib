@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.Modules
 public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsAdjunction
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 
+/-!
+# Adjunctions for fppf modules
+
+This module brings together fppf modules and their image functors on categories
+fibred in groupoids, the sheaf direct image adjunction for morphisms with small
+sections, and the topos interface for internal modules and change of rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory AlgebraicGeometry.GroupoidsOver

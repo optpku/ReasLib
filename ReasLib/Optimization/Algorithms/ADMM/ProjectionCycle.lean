@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+/-!
+# Support conditions for consensus ADMM projection cycles
+
+Two cyclic families indexed by `ZMod N` give the second-block vertices and
+multipliers. Scaled multiplier differences give the residuals, which determine
+the first-block vertices and the two support normals. The module forms the
+two convex hulls by adjoining the origin and defines the associated sequences.
+
+The projection-cycle predicates test the normals against the origin and
+vertices at other phases, with strict inequalities in the strict variant.
+A common orthogonal phase shift reduces the strict tests to phase zero.
+In scaled multiplier coordinates the residual stays fixed as the relaxation
+factor varies, and the support pairings are affine in that factor.
+-/
 
 @[expose] public section
 

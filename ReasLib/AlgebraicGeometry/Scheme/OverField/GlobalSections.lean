@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Spectra of global sections over a field
+
+For a scheme `X` over `k`, the structure morphism induces a ring map
+`k → Γ(X, 𝒪_X)`. Taking its spectrum gives the morphism to `Spec k` that
+`globalSectionsSpec` uses to view the spectrum of the global section ring
+as a scheme over `k`.
+-/
+
 @[expose] public section
 
 noncomputable section

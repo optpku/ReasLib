@@ -18,6 +18,15 @@ public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Notation
 
+/-!
+# Module Tor and multivariate polynomial ideals
+
+This module reexports the construction of Tor in monoidal categories and the notation
+for Tor of modules over a commutative ring. It also brings together change of rings,
+tensor products and projective modules with the ideal and quotient API for multivariate
+polynomial rings.
+-/
+
 @[expose] public section
 
 noncomputable section

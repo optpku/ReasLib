@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -17,6 +18,21 @@ import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Mixed-binary representations and a common recession cone
+
+A nonempty subset of the mixed lattice is mixed-binary linear representable
+exactly when it is a finite union of nonempty mixed-integer slices of
+rational polyhedra with a common ambient recession cone. Fixing the binary
+variables gives the slices in one direction. In the other direction, a
+binary selector activates one component, and the shared recession cone
+accounts for contributions from inactive components.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Chapter 4.
+-/
 
 public section
 

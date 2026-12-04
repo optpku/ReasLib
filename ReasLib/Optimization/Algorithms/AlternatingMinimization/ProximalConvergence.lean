@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.ProximalRun
@@ -10,6 +15,20 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Topology.MetricSpace.Sequences
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of exact proximal alternating minimization
+
+Each block update minimizes its exact slice plus a quadratic displacement
+penalty. Uniform positive lower and upper bounds on the penalties give
+sufficient descent and, with Lipschitz gradient of the coupling on bounded
+sets, a subgradient residual controlled by the step length.
+
+For a bounded run with an initially proper first-block slice and a
+lower-bounded objective satisfying the Kurdyka–Łojasiewicz property, these
+estimates give convergence to a point whose limiting subdifferential
+contains zero.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 
+/-!
+# Small étale sheaf context for extension by zero
+
+The public imports provide restriction on the small étale site, sheafification
+for module-valued presheaves, and the categorical site pullback and module
+sheaf constructions. The local context fixes schemes and a coefficient ring
+for working with these constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,15 @@ public import Mathlib.FieldTheory.IsSepClosed
 public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.GeometricallyUnibranch
 
+/-!
+# Unramified extensions of a scheme's function field
+
+For an integral scheme and a finite extension of its function field,
+`UnramifiedIn` says that the normalization morphism in that extension is unramified.
+For a normal integral scheme, `maximalUnramifiedExtension` is the supremum, inside
+a separable closure, of the finite intermediate fields satisfying this condition.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

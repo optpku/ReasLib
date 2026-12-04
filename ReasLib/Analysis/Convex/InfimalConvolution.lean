@@ -21,6 +21,28 @@ import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Algebra.BigOperators.Fin
 
+/-!
+# Infimal convolution
+
+The infimal convolution of two extended-real functions takes the infimum of
+the sum of their values over decompositions of the argument into two summands.
+The finite-family version uses one summand per index. The empty family gives
+the extended indicator of zero. Exactness records attainment of the infimum,
+and partial infimal convolution holds the first coordinate fixed.
+
+The module proves convexity under hypotheses controlling the value `⊥` and
+shows that the effective domain of the binary convolution of two functions
+avoiding `⊥` is the Minkowski sum of their effective domains. It also gives
+formulas for convolution with indicators, positive scaling, and the
+unit-scale slice of the sum of two scaled epigraphs.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 12.
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 5 and 20.
+-/
+
 @[expose] public section
 
 universe u

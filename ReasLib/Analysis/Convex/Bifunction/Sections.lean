@@ -1,7 +1,38 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Closure
 public import ReasLib.Analysis.Convex.Function
+
+/-!
+# Convexity of fixed-parameter sections
+
+A joint Jensen inequality for an extended-real-valued bifunction
+implies convexity of the real-height epigraph of every fixed-parameter
+section. Applying the joint inequality to two points with the same
+parameter preserves that parameter under convex combination and gives
+the section inequality.
+
+The module also defines fiberwise convexity through these epigraphs. A jointly proper
+convex bifunction gives a globally proper bifunction with convex decision slices.
+Global properness requires a finite value somewhere on the product, while the
+effective parameter domain may be a proper subset of the parameter space.
+
+A jointly convex real-height epigraph restricts to each decision slice by affine
+preimage. Inversion swaps the variables and negates the values, giving a
+fiberwise proper convex bundle for the inverse of a closed proper concave
+bifunction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 38, for the
+  fiberwise proper convex bifunction framework.
+-/
 
 @[expose] public section
 

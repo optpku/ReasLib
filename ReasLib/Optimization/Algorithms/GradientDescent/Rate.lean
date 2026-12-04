@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Algebra.Order.WeightedPotential
@@ -10,6 +16,23 @@ public import ReasLib.Analysis.Convex.FirstOrder
 public import ReasLib.Optimization.Algorithms.GradientDescent.Descent
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 import all ReasLib.Optimization.Algorithms.GradientDescent.Descent
+
+/-!
+# Objective-value rates for fixed-step gradient descent
+
+For a convex smooth objective and a constant step `a > 0` with
+`La ≤ 1`, telescoping squared distances gives an inverse-iteration
+objective-gap bound against any comparison point. At a minimizer this
+gives an explicit iteration budget for a prescribed accuracy.
+
+The module also gives a rational gap bound in terms of the initial
+gap and distance to a minimizer for `0 ≤ h ≤ 2 / L`. For the step
+`1 / L`, it includes the bound `2 L ‖x₀ - x⋆‖² / (k + 4)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 2.
+-/
 
 @[expose] public section
 noncomputable section

@@ -9,6 +9,21 @@ module
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
 public import Mathlib.Algebra.Category.ModuleCat.Descent
 
+/-!
+# Flat base change for module-valued functors
+
+For an algebra map `B → B'`, the semilinear transition from `G(B)` to
+`G(B')` corresponds by the extension–restriction of scalars adjunction to a
+`B'`-linear map from `B' ⊗[B] G(B)` to `G(B')`.
+`ModuleValuedFunctor.HasFlatBaseChange` requires this comparison to be an
+isomorphism for every flat algebra map.
+
+## References
+
+* Johan de Jong and the Stacks Project contributors, *The Stacks Project*,
+  Adequate Modules, [Adequate functors](https://stacks.math.columbia.edu/tag/06US).
+-/
+
 @[expose] public section
 
 open CategoryTheory RingHom

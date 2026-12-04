@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Smooth
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.InfinitesimalNeighbourhood
 
+/-!
+# Étale morphisms and infinitesimal neighbourhoods
+
+This module re-exports the pointwise theory of étale, smooth, and unramified
+morphisms together with the imports for infinitesimal neighbourhoods and
+infinitesimal lifting for smooth morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

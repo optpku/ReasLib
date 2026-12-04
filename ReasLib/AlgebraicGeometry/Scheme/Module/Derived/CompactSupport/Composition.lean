@@ -13,6 +13,16 @@ public import ReasLib.CategoryTheory.Pro.Sequential.Diagonal
 public import ReasLib.CategoryTheory.InverseSystem.Positive.Sequential
 public import ReasLib.CategoryTheory.Pro.RepresentedHom
 
+/-!
+# Pro-object models for compact-support pushforward
+
+The functor `pushforwardModel` sends a bounded coherent complex to the
+pro-object presented by its given inverse system of bounded coherent complexes
+on the target. The system is indexed by the positive integers. On morphisms
+the construction uses the supplied maps of pro-objects, with the functor laws
+provided by their compatibility with identities and composition.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

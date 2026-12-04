@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# A quartic objective from a quadratic form
+
+For a real matrix `A` on a finite Euclidean space and a scalar `σ`,
+`Optimization.quarticObjective` is half the squared Euclidean norm plus
+`σ / 4` times the square of the quadratic form `⟪x, A x⟫`. The evaluation
+lemma expresses the form using the Euclidean linear map of the matrix.
+-/
 
 public section
 

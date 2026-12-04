@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
@@ -8,6 +14,25 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Separation by hyperplanes
+
+A nonzero normal and a level separate two sets when the sets lie in opposite
+closed half-spaces. Proper separation requires a point off the hyperplane,
+strict separation uses opposite open half-spaces, and strong separation
+requires a uniform positive gap between the inner products on the two sides.
+
+In a nontrivial proper real inner product space, disjoint closed convex sets
+admit strong separation when the upper set is nonempty and bounded. If both
+sets are nonempty, two strict thresholds can be placed within the gap, and
+their midpoint gives a strictly separating hyperplane.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 public section
 

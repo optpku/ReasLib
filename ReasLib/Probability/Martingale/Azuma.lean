@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Concentration.Hoeffding
@@ -9,6 +15,20 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Azuma's inequality for martingales
+
+For a real discrete-time martingale with almost surely bounded increments, a conditional
+exponential estimate controls each step. Starting at zero, iteration bounds the
+moment-generating function at time `n` by that of a centered Gaussian whose variance
+is the sum of the squared increment bounds through time `n`. This yields the two-sided
+Azuma tail bound for the absolute value of the martingale.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

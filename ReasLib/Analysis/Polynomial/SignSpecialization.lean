@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Sign.Defs
 import Mathlib.Data.Finset.Union
+
+/-!
+# Signs under real polynomial specialization
+
+Two ring homomorphisms into the reals that agree on the signs of a polynomial's
+coefficients through its natural degree give specializations with the same natural
+degree and leading coefficient sign. For a finite family, a single finite set of
+coefficients suffices to control both quantities for every member. A real polynomial
+of natural degree zero has the sign of its leading coefficient at every point.
+-/
 
 public section
 

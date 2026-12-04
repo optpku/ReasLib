@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Restricted
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.EpigraphHull.CompactGraph
 import ReasLib.Analysis.Convex.AffineMinorant.Proper
 import ReasLib.Analysis.Convex.Compactness
+
+/-!
+# Conjugation on a compact coordinate domain
+
+A real function continuous on a nonempty compact coordinate set has a finite
+restricted Fenchel conjugate in every direction. Conjugating again gives the
+convex hull function of the original function extended by positive infinity
+off the set. For this extension, the affine-minorant envelope already equals
+the convex hull function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
 
 public section
 

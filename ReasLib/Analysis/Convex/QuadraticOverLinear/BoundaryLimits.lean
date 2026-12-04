@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -5,6 +11,24 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Tactic.Linarith
+
+/-!
+# Boundary limits of a quadratic perspective with a square-root term
+
+Along the specified interior segments toward the nonnegative
+horizontal axis, the function `y² / (2x) - 2√y` tends to zero.
+Along a horizontal segment toward the positive vertical axis it
+tends to positive infinity.
+
+The horizontal-axis calculation uses a squeeze estimate for a
+positive numerator tending to zero whose denominator is at least
+as large. The vertical-axis calculation uses the reciprocal limit
+at zero from above.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 public section
 

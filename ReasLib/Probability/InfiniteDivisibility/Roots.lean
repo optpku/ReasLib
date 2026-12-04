@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.InfiniteDivisibility.CharacteristicFunction
@@ -15,6 +21,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exact roots of characteristic functions
+
+If a function on the real line has characteristic-function roots of every
+positive integer order, it is nowhere zero. Given a continuous logarithm `Ψ`
+normalized by `Ψ 0 = 0`, the root of order `n` is `exp (Ψ / n)`.
+The roots converge to the constant function `1` uniformly on compact sets,
+and their representing probability laws converge weakly to the Dirac law at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 16.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HalfspaceSystem
@@ -9,6 +15,21 @@ import ReasLib.Analysis.Convex.Sublinear.EReal
 import ReasLib.Analysis.Convex.WithTopFunction
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Linarith
+
+/-!
+# Epigraphs of feasible halfspace systems
+
+The vertical cone of a system of coordinate halfspaces defines a function by taking
+the infimum of the heights above each normal. For a feasible system, the closure
+of the cone equals the epigraph of the convex closure of this height function and
+the epigraph of the support function of the feasible set. In particular, the
+normal and offset of any halfspace containing the feasible set lie in the closed
+vertical cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
 
 public section
 

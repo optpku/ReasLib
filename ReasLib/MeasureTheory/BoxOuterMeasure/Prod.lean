@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -12,6 +13,19 @@ import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Products for box outer measure
+
+Concatenating the endpoints of two open coordinate boxes represents their
+Cartesian product and multiplies their volumes. Pairing cover indices
+gives corresponding product bounds for cover costs.
+
+The box outer measure of a Cartesian product is at most the product of
+the factor outer measures. A factor of zero outer measure makes the
+product null, even when the other factor has infinite outer measure.
+The bound also covers zero-dimensional factors.
+-/
 
 @[expose] public section
 

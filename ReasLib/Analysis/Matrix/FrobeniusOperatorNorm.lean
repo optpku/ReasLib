@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Frobenius
 public import ReasLib.Analysis.Matrix.LpOperatorNorm
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.GCongr
+
+/-!
+# Frobenius and Euclidean operator norms
+
+For a real rectangular matrix, the squared Frobenius norm is the sum of the squared
+Euclidean column norms. This identity gives a product bound using the Frobenius norm of
+either factor and the Euclidean operator norm of the other factor.
+
+The module also bounds the Frobenius norm by the Euclidean operator norm times the square
+root of the number of columns. It bounds both norms by the maximum absolute entry times
+the square root of the number of entries.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapters 1 and 5.
+-/
 
 @[expose] public section
 

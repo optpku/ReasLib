@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.Topology.Connected.Basic
 
+/-!
+# Connected open subsets of scheme fibers
+
+`Scheme.Hom.HasConnectedFiberOpens` requires every nonempty open subset of every
+scheme-theoretic fiber of a morphism to be connected. For a nonempty fiber this
+is equivalent to irreducibility of its underlying topological space, since any
+two disjoint nonempty opens would disconnect their union. Empty fibers satisfy
+the condition vacuously.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

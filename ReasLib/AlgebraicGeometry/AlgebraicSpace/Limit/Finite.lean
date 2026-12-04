@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Finite morphisms and inverse limits of algebraic spaces
+
+This module sets up notation for studying finite morphisms under base change
+along an inverse system of algebraic spaces with affine transition maps. It
+fixes a quasi-compact stage and two quasi-compact algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

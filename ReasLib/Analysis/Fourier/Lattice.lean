@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -6,6 +11,22 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fourier orthogonality on an integer lattice
+
+The integer lattice is embedded coordinatewise into Euclidean space. Its Fourier
+characters factor into one-dimensional exponentials on the half-open frequency
+cube `[-π, π)^d`, whose volume is `(2π)^d`.
+
+Integrating a character over the cube gives its volume at zero frequency and zero
+at every other integer frequency. The coordinate product measure and this
+orthogonality identity give the integral needed for lattice Fourier inversion.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

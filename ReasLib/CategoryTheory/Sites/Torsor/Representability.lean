@@ -9,6 +9,14 @@ module
 public import ReasLib.CategoryTheory.Presheaf.Representability
 public import ReasLib.CategoryTheory.Sites.Torsor.GlobalSections
 
+/-!
+# The underlying sheaf of a torsor
+
+For a fixed sheaf of groups on a site, torsors and their equivariant maps form a
+category. The functor `carrierFunctor` sends a torsor to its underlying sheaf of sets
+and an equivariant map to its underlying sheaf morphism.
+-/
+
 @[expose] public section
 
 noncomputable section

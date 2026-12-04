@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.CoordinateAdjoint
@@ -5,6 +11,19 @@ public import ReasLib.Analysis.Convex.Conjugate.Envelope
 import ReasLib.Analysis.Convex.Polyhedral.Function.Conjugate
 import ReasLib.Analysis.Convex.Polyhedral.Function.LinearMap
 import ReasLib.Analysis.Convex.ProperFunctionOn.LinearPrecomp
+
+/-!
+# Properness and polyhedrality of bifunction adjoints
+
+The adjoint of a convex bifunction is closed concave, and the adjoint of a concave
+bifunction is closed convex. In either direction, the adjoint is proper exactly
+when the original bifunction is proper. Polyhedrality passes to the adjoint
+through Fenchel conjugation and the linear change of coordinates.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 30.
+-/
 
 @[expose] public section
 

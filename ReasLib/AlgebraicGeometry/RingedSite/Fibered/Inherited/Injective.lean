@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.LiftedStructureSheaf
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 public import ReasLib.CategoryTheory.Adjunction.Abelian
 
+/-!
+# Inherited ringed topoi and injectivity
+
+This module re-exports the construction of ringed topoi along fibred projections,
+modules on ringed topoi, and direct images of modules on ringed sites. It also
+collects lifted structure sheaves on scheme sites, morphisms of fibred groupoids,
+and results on exactness and injective objects for abelian adjunctions.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry FiberedCategoryOver.Groupoids

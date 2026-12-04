@@ -14,6 +14,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Homogeneous polars of mixed convex hulls
+
+A vector pairs nonpositively with every element of a generated cone exactly
+when it pairs nonpositively with every generator. For a mixed convex hull with
+a nonempty point set, the corresponding polar is the intersection of the
+homogeneous closed half-spaces for all point and direction generators.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 public section
 
 open scoped Pointwise

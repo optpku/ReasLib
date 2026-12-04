@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LagrangianRelaxation
 public import ReasLib.Optimization.LinearProgramming.Duality
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Partial Lagrangian duality over a polyhedron
+
+This module keeps one block of linear inequalities as a feasible region and
+relaxes the other block with nonnegative multipliers. The partial Lagrangian
+dual takes the infimum of the resulting extended-real maximization values.
+
+If the stacked linear program or its dual is feasible, the partial
+Lagrangian dual value equals the value with both blocks imposed. The module
+also relates the dual value over a set to linear programming on its convex
+hull when that hull has a suitable matrix presentation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 8.1.
+-/
 
 open scoped BigOperators Matrix
 

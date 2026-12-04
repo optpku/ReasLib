@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -8,6 +9,19 @@ module
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ContractionData
 import ReasLib.Analysis.Calculus.LocalInvariantGraph.Germ
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.Tangent
+
+/-!
+# Invariant graphs from explicit cutoff contractions
+
+The quantitative cutoff graph transform supplies a fixed Lipschitz graph.
+If fixed graphs are `C^ν` at the origin and the cutoff map has the center-stable
+block derivative there, the fixed graph passes through the origin and has
+zero Fréchet derivative. The local invariance equation transfers to maps
+with the same germ at the origin.
+
+The block derivative follows when the rescaled cutoff is differentiable at
+zero and the nonlinear remainder has zero value and derivative there.
+-/
 
 public section
 

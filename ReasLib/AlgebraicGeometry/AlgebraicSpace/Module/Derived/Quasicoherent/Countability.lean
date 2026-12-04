@@ -18,6 +18,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Restrictio
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.GlobalSections.Abelian
 
+
+/-!
+# Imports for countability in the quasi-coherent derived category
+
+This module re-exports separation and quasi-compactness for algebraic spaces and the affine
+étale site. Its module-theoretic imports cover locally projective modules, perfect complexes,
+restriction, derived tensor products, abelian-group-valued derived global sections, and
+extension groups in derived categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

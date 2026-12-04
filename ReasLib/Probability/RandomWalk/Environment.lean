@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -11,6 +17,23 @@ public import Mathlib.Probability.Kernel.Irreducible
 import ReasLib.Probability.Process.Markov.Restart
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.Positivity
+
+/-!
+# Nearest-neighbor walks in a fixed environment
+
+An environment assigns each integer a right-jump probability. The left jump
+has the complementary probability, giving a stochastic matrix and a Markov
+kernel. In an elliptic environment both jumps have positive probability at
+every site, so the kernel is irreducible and each site has positive hitting
+probability from any starting point.
+
+The module also defines the local left-to-right probability ratio and the
+two Solomon series built from products of these ratios and their reciprocals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

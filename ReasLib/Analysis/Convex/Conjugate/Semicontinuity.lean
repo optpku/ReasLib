@@ -11,6 +11,20 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+/-!
+# Lower semicontinuity of Fenchel conjugates
+
+A real bilinear pairing gives a lower semicontinuous Fenchel conjugate whenever
+each section in the target variable is continuous. This applies to the weak
+topology induced by the pairing. For evaluation against the algebraic dual,
+it also applies on the primal side in a finite-dimensional Hausdorff real
+topological vector space.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 14.
+-/
+
 public section
 
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]

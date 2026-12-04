@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
@@ -12,6 +17,16 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Lean.PrivateAccess
+
+/-!
+# Proximal mapping of a quadratic-affine function
+
+For a positive semidefinite real matrix `A` and linear coefficient `b`,
+the proximal point of `y ↦ ⟪A y, y⟫ / 2 + ⟪b, y⟫` at `x` is the unique
+solution of `(A + I) u = x - b`. Completing the square around this point
+expresses the objective gap as the sum of the nonnegative quadratic form
+of `A` and half the squared distance to `u`, which gives uniqueness.
+-/
 
 @[expose] public section
 

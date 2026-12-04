@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -11,6 +12,17 @@ public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.FourierRealiz
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Fourier formulas for the period-1024 Gram matrix
+
+The real inner product of two normalized Fourier vectors depends on their cyclic
+phase displacement. Squaring the normalization leaves the mode multiplicity
+divided by the period, with multiplicity one at the Nyquist mode and two elsewhere.
+After accounting for the common coefficient denominator, the eta and scaled
+multiplier diagonal blocks are cosine sums with rational coefficients. Their cross
+block also includes a sine sum, with its sign fixed by complex conjugation.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Optimization.Constraints.MixedConstraint
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Stationarity for nonsmooth exact penalties
+
+The stationarity condition asks whether the weighted adjoint image of a
+subgradient of the penalty kernel at zero cancels the objective gradient.
+For a nonnegative weight, the condition bounds the gradient norm by the
+weight times the operator norm of the violation derivative times the greatest
+subgradient norm. A strict violation of this bound rules out stationarity.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.6.
+-/
 
 @[expose] public section
 

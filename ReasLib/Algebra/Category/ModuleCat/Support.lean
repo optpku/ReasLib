@@ -12,6 +12,14 @@ public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 
+/-!
+# Modules supported on a subset of the prime spectrum
+
+For a commutative ring `A` and a subset `T` of `PrimeSpectrum A`, `supportedOn T`
+is the object property on `ModuleCat A` requiring the support of a module to be
+contained in `T`. Equivalently, the module localizes to zero at every prime outside `T`.
+-/
+
 @[expose] public section
 
 universe u v w

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 /-
@@ -8,6 +14,15 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRecord
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedSemantics
+
+/-!
+# Finite observables of stopped LALM attempts
+
+For a fixed horizon, the observable records the sample rows and base steps before
+the terminal index and the primal and multiplier paths through that index. The
+observable is measurable, and membership in the success-record set is equivalent
+to success of the stopped attempt.
+-/
 
 public section
 

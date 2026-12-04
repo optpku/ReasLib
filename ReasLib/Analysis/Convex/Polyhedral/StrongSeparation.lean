@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.MatrixPresentation
 public import ReasLib.Analysis.Convex.HyperplaneSeparation
 import ReasLib.Analysis.Convex.MatrixPolyhedron.ClosedSum
 import ReasLib.Analysis.Convex.Polyhedral.LinearMap
+
+/-!
+# Strong separation of polyhedra
+
+Two nonempty disjoint polyhedra in real coordinate space admit a strongly
+separating hyperplane. The result also applies to a polyhedron and a
+nonempty disjoint closed convex set when every common recession direction
+belongs to the lineality space of the closed convex set.
+
+In both cases the Minkowski difference is closed and omits the origin,
+which gives strong separation.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 19 and 20.
+-/
 
 public section
 

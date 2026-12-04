@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Seminorm.Separated
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
+
+/-!
+# Seminorms pulled back along a row map
+
+A finite family of vectors in a real inner-product space defines a linear map
+whose coordinates are the inner products with those vectors. Pulling back
+the Euclidean norm gives the square root of the sum of the squared inner
+products. If the family spans the space, only the zero vector is orthogonal
+to every row, so the pullback seminorm is a norm.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 public section
 

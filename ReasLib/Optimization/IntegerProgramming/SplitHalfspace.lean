@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -11,6 +17,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Optimization.IntegerProgramming.IntegerHyperplane
 import ReasLib.Optimization.IntegerProgramming.IntegralPolyhedron
+
+/-!
+# Integer points and rounding in split halfspaces
+
+For a split normal supported on the integer coordinates, relatively prime
+coefficients guarantee an integer point on every integer level of its linear
+form. The convex hull of the mixed-integer points satisfying `π · x ≤ δ`
+is the real halfspace `π · x ≤ ⌊δ⌋`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.
+-/
 
 public section
 

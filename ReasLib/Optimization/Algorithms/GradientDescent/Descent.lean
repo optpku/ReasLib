@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Algebra.Order.WeightedPotential
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Convex.FirstOrder
+
+/-!
+# Descent estimates for a gradient step
+
+For a globally `L`-smooth objective, the quadratic upper bound controls the
+change in value after a step of size `a` by
+`-a (1 - L a / 2) ‖∇f(x)‖²`. With a positive smoothness constant and the
+reciprocal step size, this gives a decrease of at least `‖∇f(x)‖² / (2 L)`.
+
+Under convexity, a nonnegative step with `L a ≤ 1` also bounds the weighted gap
+at the new point by the decrease in squared distance to any comparison point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapters 1 and 2.
+-/
 
 @[expose] public section
 

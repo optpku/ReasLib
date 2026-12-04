@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.DescentPair
 import ReasLib.Order.Sublevel
 import Mathlib.Order.Monotone.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Backtracking along negative-curvature paths
+
+The search samples the quadratic path `x + a • d + a² • s` at geometrically
+decreasing step lengths. Its sufficient-decrease test uses the gradient
+paired with the quadratic direction and the Hessian quadratic form in the
+linear direction. With descent pairs, accepting the first passing trial
+makes the objective values nonincreasing and keeps the iterates in the
+initial sublevel set within the domain.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

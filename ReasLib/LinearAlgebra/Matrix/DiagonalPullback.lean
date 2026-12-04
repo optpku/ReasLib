@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Pullbacks of diagonal forms
+
+For a matrix `B` and diagonal weights `d`, the bilinear form of
+`Bᵀ * diagonal d * B` is the weighted dot product of the images under `B`.
+Over the reals, this gives a symmetric linear map for any coordinate
+equivalence `A` whose quadratic form at `x` is the weighted sum of the
+squares of the coordinates of `A x`.
+-/
 
 public section
 

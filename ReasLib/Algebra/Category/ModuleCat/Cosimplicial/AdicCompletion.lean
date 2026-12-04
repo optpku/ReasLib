@@ -10,6 +10,23 @@ public import ReasLib.Algebra.Category.ModuleCat.Cosimplicial.Module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 
+/-!
+# Adic completion of cosimplicial modules
+
+A `CosimplicialIdeal` assigns an ideal `Iₙ` to each degree of a cosimplicial ring,
+with each structure map carrying the source ideal into the target ideal.
+For a cosimplicial module `K`, `CosimplicialModule.adicCompletion` takes the inverse
+limit of the quotients `Kₙ / Iₙ^k Kₙ` in each degree. The cosimplicial structure
+maps induce compatible semilinear maps on these quotients.
+
+Completion also acts degreewise on module morphisms. This file exposes the underlying
+additive cosimplicial objects and maps, with formulas for their components.
+
+## References
+
+* The Stacks Project, [Cosimplicial algebra](https://stacks.math.columbia.edu/tag/07KP).
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.EmbeddedPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 
+/-!
+# Imports for irreducibility of projective closed subschemes
+
+This module re-exports the coordinate ideal reconstructed from the affine
+charts of a projective closed subscheme and the ideal-sheaf construction of
+closed subschemes. It also exposes the theory of embedded associated points
+and the definition of a curve as a variety of Krull dimension one.
+-/
+
 @[expose] public section
 
 open CategoryTheory Set TopologicalSpace

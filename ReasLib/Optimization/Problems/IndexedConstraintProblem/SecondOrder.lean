@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -11,6 +12,23 @@ public import ReasLib.Optimization.Problems.IndexedConstraintProblem.NullDirecti
 import ReasLib.Optimization.LineSearch.TaylorTrace
 import ReasLib.Analysis.Calculus.TangentCone.LocalMin
 import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Second-order sufficient conditions for indexed constraints
+
+At a Karush–Kuhn–Tucker point, a nonzero linearized feasible direction with
+nonpositive objective derivative must annihilate every tight inequality with a
+positive multiplier. For a twice continuously differentiable objective and
+constraints, strict positivity of the Lagrangian Hessian on these linearized null
+directions yields a strict local minimum on the feasible set.
+
+A second criterion tests the Hessian on every nonzero direction that annihilates
+the equality constraints and the tight inequalities with positive multipliers.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 8.
+-/
 
 public section
 

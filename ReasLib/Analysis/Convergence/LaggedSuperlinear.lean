@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import ReasLib.Analysis.Convergence.SuperlinearErrorBound
+
+/-!
+# Local lagged superlinear convergence
+
+For every starting point within a common radius, the trajectory must start
+at that point and converge to the target. Eventually the next norm error
+is bounded by a common positive constant times the product of the current
+error and the error a fixed number of steps earlier. The starting index
+for the estimate may depend on the trajectory and must be at least the lag.
+-/
 
 @[expose] public section
 

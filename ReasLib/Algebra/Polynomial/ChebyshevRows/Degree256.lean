@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficients in degree 256
+
+`chebyshevRow256` contains the integer coefficients of the first-kind
+Chebyshev polynomial `T_256`, from the constant term to the coefficient of
+`X^256`. The odd powers have zero coefficients.
+-/
 
 @[expose] public section
 

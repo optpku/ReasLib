@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Acceptance tests for regularized Newton steps
+
+At a fixed point `x`, a regularization parameter `M` passes the model test
+when the objective at the trial point `T_M(x)` is at most the model value.
+The admissible accepted parameters are those that also lie in the closed
+interval `[L₀, 2L]`. The membership lemmas express both sets as inequalities.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 4.
+-/
 
 public section
 

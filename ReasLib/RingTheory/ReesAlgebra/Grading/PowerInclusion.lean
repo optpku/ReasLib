@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Cohomolog
 public import ReasLib.RingTheory.MvPolynomial.StandardGrading
 public import ReasLib.RingTheory.ReesAlgebra.Presentation
 
+/-!
+# Inclusion of positive ideal powers
+
+For an ideal `I` of a commutative ring `A` and a positive exponent `c`, this
+module proves that `I ^ c` is contained in the comap of `I` along the identity
+ring homomorphism of `A`. The identity comap equals `I`, so the statement
+expresses the usual containment of every positive power of an ideal in the
+ideal itself.
+-/
+
 @[expose] public section
 
 noncomputable section

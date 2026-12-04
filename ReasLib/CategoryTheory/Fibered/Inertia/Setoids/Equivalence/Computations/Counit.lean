@@ -8,6 +8,14 @@ module
 
 public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Equivalence.Construction
 
+/-!
+# Counit of the inertia equivalence for categories fibred in setoids
+
+This module re-exports the construction module for inertia equivalences of categories fibred in
+setoids. Its exports include the section of the inertia forgetful functor, equivalences for
+categories fibred in setoids, and the bicategorical equivalence calculus.
+-/
+
 @[expose] public section
 
 universe u v vS w uY vY

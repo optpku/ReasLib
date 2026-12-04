@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
@@ -13,6 +19,22 @@ import Mathlib.Tactic.NormNum
 import ReasLib.Probability.RandomWalk.FairSigns
 import ReasLib.Probability.RandomWalk.Martingale
 import ReasLib.Probability.RandomWalk.PartialSum
+
+/-!
+# Asymptotics of symmetric simple random walks
+
+An integer walk with independent symmetric Rademacher increments almost
+surely has extended-real limsup `+∞` and liminf `-∞`. Thus almost every path
+fails to converge in the extended reals.
+
+The real-valued positions also fail to be uniformly integrable in `L¹`.
+Uniform integrability would pass to the walk centered at its initial
+position and give martingale convergence, contradicting the oscillation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 11.
+-/
 
 public section
 

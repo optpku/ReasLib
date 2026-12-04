@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib
 public import ReasLib.Combinatorics.Quiver.Path
+
+/-!
+# Bidirected graphs and weighted walks
+
+The bidirected digraph replaces each undirected edge by two opposite arcs with
+the same real weight. Orienting each step of an undirected walk and forgetting
+the orientations of a directed walk both preserve total weight.
+
+For nonnegative edge weights, the infimum of directed walk lengths equals
+the infimum of undirected path lengths between the same endpoints. A negative
+edge makes the directed walk lengths between its endpoints unbounded below,
+since the edge can be traversed back and forth repeatedly.
+-/
 
 public section
 

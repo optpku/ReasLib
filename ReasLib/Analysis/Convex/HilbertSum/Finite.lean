@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HilbertSum
 public import ReasLib.Analysis.Convex.GammaZero
 public import ReasLib.Analysis.Normed.Lp.CoordinateSlice
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Convex functions on finite Hilbert direct sums
+
+Summing the coordinate functions on a finite Hilbert direct sum gives a function
+whose effective domain consists of vectors with every coordinate in the corresponding
+effective domain. Finite sums preserve lower semicontinuity and membership in
+`Γ₀`. For proper coordinate functions, Jensen convexity on the effective domain
+and strict convexity each hold for the sum exactly when they hold in every
+coordinate.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

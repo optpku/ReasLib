@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijverFRAC
 public import ReasLib.Optimization.IntegerProgramming.ThetaBody
 import Mathlib.Tactic.Linarith
+
+/-!
+# From semidefinite Lovász–Schrijver witnesses to the theta body
+
+The semidefinite Lovász–Schrijver relaxation of the fractional
+stable-set region of a graph is contained in its theta body.
+A Lovász–Schrijver witness supplies the positive semidefinite matrix
+and the required diagonal entries. The fractional stable-set
+constraints force the entries corresponding to edges to vanish.
+For graphs on `Fin n`, the result also follows by reindexing the
+usual lifted matrix as a theta-body witness.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.3.
+-/
 
 public section
 

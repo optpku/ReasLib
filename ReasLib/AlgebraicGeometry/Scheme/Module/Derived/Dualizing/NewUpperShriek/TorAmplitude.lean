@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpper
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 
+/-!
+# Relative Tor amplitude and fiber dimension
+
+This module re-exports relative Tor dimension for complexes on ringed spaces
+alongside the exceptional inverse image imports on fiber dimension. It also
+exposes pointwise flatness, upper bounds on local fiber dimension, and the
+constant relative dimension condition for locally finite-type morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

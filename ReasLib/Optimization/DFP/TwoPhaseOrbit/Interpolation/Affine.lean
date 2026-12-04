@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,21 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointCorrection
 public import ReasLib.Optimization.DFP.Polar.AffineInterpolation
+
+/-!
+# Affine bump interpolation at DFP orbit endpoints
+
+The endpoint objective adds a sum of localized affine corrections to a
+centered quadratic. For disjoint endpoint balls and vanishing cycle scales,
+eventual linear bounds on the radial excess, quadratic bounds on the ball
+radii, and cubic bounds on the corrections give a twice continuously
+differentiable objective with a globally half-Hölder Hessian.
+
+At every endpoint the objective has the quadratic value, the prescribed
+orbit gradient, and the identity Hessian. The same hypotheses give bounds
+on the size, Lipschitz constants, and half-Hölder constants of the
+individual bump Hessians.
+-/
 
 public section
 

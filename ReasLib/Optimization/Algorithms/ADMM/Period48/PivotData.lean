@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Notation
+
+/-!
+# Integer pivot and midpoint data for period 48
+
+The table `pivotTable` records all 96 expected diagonal pivots of
+fraction-free elimination on the matrix `2K - I₉₆`, where `K` is
+the period-48 Gram matrix used in the integer certificate.
+The matrix `stageMid` records all 96 rows after the first 48 steps.
+These integer data are the comparison targets for the elimination
+certificate.
+-/
 
 @[expose] public section
 

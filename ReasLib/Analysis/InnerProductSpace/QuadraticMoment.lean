@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +10,18 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic moment coordinates
+
+The quadratic lift records both a vector and its outer product, with one
+coordinate for every ordered pair of indices. The Riesz representative of a
+continuous linear functional gives its vector and matrix coefficients.
+Evaluating the functional on a lifted vector gives a linear term plus a
+matrix quadratic form. Evaluating it on the moment with zero vector part
+and matrix part equal to the identity divided by the dimension gives the
+trace of the coefficient matrix divided by the dimension.
+-/
 
 @[expose] public section
 

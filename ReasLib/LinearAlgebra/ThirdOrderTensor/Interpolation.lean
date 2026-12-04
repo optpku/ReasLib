@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.ThirdOrderTensor
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Diagonal interpolation by third-order tensors
+
+The interpolation constraints prescribe the vector obtained by contracting a tensor
+with each sample vector in both input slots. The squared Gram matrix of the sample
+vectors is the Gram matrix of their self outer products, so it is positive definite
+when the sample vectors are linearly independent.
+
+The columns of the data matrix times the inverse squared Gram matrix give the
+coefficients of a sum of rank-one tensors. The resulting tensor satisfies the
+constraints and has minimum Frobenius norm because its difference from any other
+interpolant is orthogonal to it.
+-/
 
 noncomputable section
 

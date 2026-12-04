@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.NumericalType.Diagonal
 public import ReasLib.AlgebraicGeometry.NumericalType.IntersectionBounds
 public import ReasLib.AlgebraicGeometry.NumericalType.ProperSubgraphClassification
 
+/-!
+# Invariants and configurations of numerical types
+
+This module re-exports the genus, minimality, and topological genus defined
+from the intersection graph. It also brings together matrix tools for
+intersection data, the condition for a genus-zero component to be a
+`(-2)`-index, and configurations of proper subgraphs.
+-/
+
 @[expose] public section
 
 namespace NumericalType

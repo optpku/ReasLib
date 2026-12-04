@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGraded.GradedModule.EvaluationKernels
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.ColimitWitness
 
+/-!
+# Imports for evaluating cokernels of graded modules
+
+This module re-exports background for studying how evaluation at a fixed degree interacts with
+cokernels of graded modules over a differential graded algebra on a ringed site. Its imports
+provide access to graded-module limits and kernel preservation, exactness of tensor products,
+and colimits of sheaves of modules.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped SheafOfModules.RingedSite.DifferentialGradedAlgebra

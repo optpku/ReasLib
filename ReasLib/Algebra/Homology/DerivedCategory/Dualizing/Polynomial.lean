@@ -10,6 +10,14 @@ public import Mathlib.RingTheory.Polynomial.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 
+/-!
+# Imports for dualizing complexes over polynomial rings
+
+This module brings together polynomial ring theory, the dualizing property
+defined using derived internal Hom, and derived extension of scalars along
+maps of commutative rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

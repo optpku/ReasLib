@@ -11,6 +11,20 @@ public import Mathlib.FieldTheory.Normal.Closure
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Embeddings and normal field extensions
+
+An algebraic extension `E/F` is normal exactly when all `F`-embeddings of `E`
+into an algebraic closure of `F` have the same image. For a tower `K ⊆ M ⊆ L`
+with `L/K` normal, the module also constructs a `K`-automorphism of `L` extending
+a given `K`-embedding of `M` into `L`.
+
+## References
+
+* The Stacks Project, [Normal extensions](https://stacks.math.columbia.edu/tag/09HQ),
+  for the characterization in terms of images.
+-/
+
 @[expose] public section
 
 universe u v w

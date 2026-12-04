@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LeafPositivity
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalPolynomial
+
+/-!
+# Strict positivity of the shifted diagonal on the unit circle
+
+The seven Bernstein interval certificates establish strict positivity of the
+diagonal test polynomial on $[-1,1]$. Evaluating at the real part of a point
+on the complex unit circle then shows that the real part of the diagonal
+Laurent quotient exceeds the margin \(\kappa\).
+-/
 
 public section
 

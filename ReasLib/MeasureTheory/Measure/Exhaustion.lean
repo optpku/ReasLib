@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Set.FiniteExhaustion
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+
+/-!
+# Measurable exhaustions and finite subfamilies
+
+An infinite σ-finite measure admits an increasing exhaustion by measurable
+sets whose disjoint increments have finite mass and exceed any prescribed
+positive finite threshold. The exhaustion comes from a subsequence of the
+finite spanning sets.
+
+For a countable disjoint family of measurable sets with finite union
+measure, a finite subfamily already has total mass above any target
+strictly below the union measure.
+-/
 
 public section
 

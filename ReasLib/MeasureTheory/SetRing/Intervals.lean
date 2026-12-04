@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.SetAlgebra
@@ -7,6 +13,24 @@ public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.UpperLower.Closure
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Rings and algebras of intervals
+
+Order-connected sets, and their bounded versions in a nonempty linear
+order, form semirings of sets. On the real line, half-open intervals of
+the form `(a, b]` can have a union outside that family, so they fail to
+form a ring of sets.
+
+Finite unions of bounded intervals form a ring but fail to form an algebra
+because their complements can be unbounded. Allowing unbounded intervals
+gives an algebra. Its generated σ-algebra also contains the set of natural
+numbers, which cannot be written as a finite union of intervals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 1.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.ArmijoBacktracking
@@ -15,6 +21,22 @@ import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Quantitative decrease for Armijo steps
+
+For a globally twice continuously differentiable objective with strongly
+monotone gradient of modulus `η` and Hessian bounds `0 < m < M`, an Armijo
+step along a descent direction decreases the objective by at least
+`ρ * η / (1 + Real.sqrt (M / m))` times the squared displacement, where
+`0 < ρ < 1 / 2` is the Armijo coefficient. The same bound holds under
+`η`-strong convexity.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

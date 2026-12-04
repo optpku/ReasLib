@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.Groupoid.Covering.Morphisms
@@ -6,6 +11,25 @@ public import ReasLib.Topology.Covering.Automorphisms
 public import Mathlib.Algebra.Group.Action.Pretransitive
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Topology.Homeomorph.Defs
+
+/-!
+# Deck transformations and orbit spaces
+
+Automorphisms over the base act by evaluation and preserve each fiber.
+For a path-connected covering, transitivity of the deck action on one fiber
+implies normality of the induced fundamental-group image. If the base is
+path-connected, transport along paths shows that all fibers are deck orbits,
+and the orbit quotient is homeomorphic to the base.
+
+For a universal covering with locally path-connected total space, the base
+fundamental group acts freely through deck transformations. Each fixed group
+element acts continuously, and each point has a neighborhood disjoint from
+all its nontrivial translates.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 3.8.
+-/
 
 public section
 

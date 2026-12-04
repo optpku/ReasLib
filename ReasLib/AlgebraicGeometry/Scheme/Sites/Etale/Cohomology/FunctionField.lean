@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Field
 public import ReasLib.FieldTheory.Galois.Cohomology.BrauerVanishing
 public import ReasLib.Algebra.CentralSimple.BrauerGroup.Curve
 
+/-!
+# Étale cohomology of function fields and Brauer groups
+
+This module re-exports the field étale cohomology setup, including Galois
+modules and the cohomology of units. It brings together the Brauer group
+and crossed-product constructions with Tsen's theorem for function fields
+of curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

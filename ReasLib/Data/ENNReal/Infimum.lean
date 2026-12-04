@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.ENNReal.Real
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Positivity
+
+/-!
+# Zero infima in the extended nonnegative reals
+
+A family in `ℝ≥0∞` has infimum zero exactly when some value is strictly
+below every given positive real tolerance. A single extended nonnegative
+real is zero if it is bounded above by all reciprocals `1 / (k + 1)`.
+
+The first criterion converts cutoff infima into tolerance estimates for
+uniform integrability. The reciprocal bound is used to show that a
+measure approximation has zero excess.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020),
+  Chapters 1 and 6, for the measure approximation and uniform integrability
+  applications, respectively.
+-/
 
 public section
 

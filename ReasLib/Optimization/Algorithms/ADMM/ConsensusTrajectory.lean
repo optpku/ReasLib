@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Data.EReal.Operations
 import Mathlib.Data.Nat.Find
+
+/-!
+# Unit-penalty consensus ADMM trajectories
+
+A trajectory for the consensus constraint `x = y` alternately minimizes
+the two augmented block objectives and updates the multiplier by the
+relaxation parameter times the new residual. Global uniqueness of the
+finite block minimizers implies uniqueness of each block update along a
+trajectory.
+
+The module also studies periods of the combined post-update state.
+Whenever it has a positive period, its least positive period divides
+every positive period.
+-/
 
 @[expose] public section
 

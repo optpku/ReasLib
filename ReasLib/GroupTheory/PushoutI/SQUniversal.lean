@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.GroupTheory.BlockingPair
@@ -7,6 +13,23 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 import ReasLib.Algebra.Group.FreeGroup.CountableRank
 import Mathlib.GroupTheory.FreeGroup.Reduce
+
+/-!
+# SQ-universality of amalgamated free products
+
+A group is SQ-universal if every countable group embeds in one of its
+quotients. For an amalgamated free product, two distinct nontrivial
+left cosets of the amalgamated subgroup in one factor and an element
+outside the amalgamated subgroup in the other yield a free subgroup of
+countable rank. The resulting criterion applies when the first
+amalgamated subgroup admits a blocking pair and the second is proper.
+It also applies in the stated case of a finitely generated infinite-index
+subgroup of a free group amalgamated with a proper subgroup.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 5.
+-/
 
 public section
 

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,16 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedSchedule
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedOutput
+
+/-!
+# Certificates for stopped correction schedules
+
+A finite corrected SPIDER schedule with horizon at least two admits a stopped-attempt
+certificate when its path budget, estimator-error coefficient, and exit threshold satisfy
+the prescribed bounds. The certificate bounds the success-restricted squared KKT residual
+relative to the probability of success. A specialization uses the normalized stochastic
+complexity scale when the numerator satisfies the corresponding mean-square bound.
+-/
 
 public section
 

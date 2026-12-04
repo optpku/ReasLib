@@ -12,6 +12,15 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
+/-!
+# Adic topologies for formal module cohomology
+
+This module gathers the ingredients for studying cohomology of coherent formal
+modules with a topology on the inverse limit. It re-exports the limit topology
+from discrete module stages, adic topologies from powers of an ideal, ideal
+sheaves on affine spectra, and bounds on local cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Real.Basic
+
+/-!
+# A three-inequality convex hull formulation
+
+The module provides a theorem for using a hypothesized perfect formulation
+of a set of real pairs. Its convex hull is the intersection of the halfspaces
+`x - y ≤ β`, `x - y / (1 - f) ≤ ⌊β⌋`, and `0 ≤ y`. The theorem takes
+this hull equality as an assumption.
+-/
 
 namespace ReasLib.Optimization.IntegerProgramming
 

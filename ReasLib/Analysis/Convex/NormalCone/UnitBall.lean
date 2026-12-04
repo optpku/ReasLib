@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.NormalCone
 public import ReasLib.Analysis.Normed.Dual
+
+/-!
+# Normal cone to the closed unit ball
+
+In a finite-dimensional real normed space, a linear functional `y` belongs to the
+normal cone of the closed unit ball at a point `x` of the ball exactly when
+`dualNorm y ≤ y x`. The dual norm is attained on the ball, so this condition says
+that `y` attains its maximum there at `x`. The normal cone is empty outside the ball.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

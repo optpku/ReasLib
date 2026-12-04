@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.OverField.Commutation
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.ProductMap
 
+/-!
+# Background for cap products on exterior products over a field
+
+This module brings together bivariant commutation for schemes over a field
+and maps between their products. These imports give the setting for
+comparing cap operations on a product with operations on its factors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

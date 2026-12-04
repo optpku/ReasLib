@@ -25,6 +25,15 @@ public import ReasLib.RingTheory.CompleteIntersection.Basic
 public import ReasLib.RingTheory.CompleteIntersection.OverField
 public import ReasLib.RingTheory.FittingIdeal.Basic
 
+/-!
+# Complete intersections over a field and smoothing
+
+This module re-exports global and local complete intersections, complete intersections over a
+field, and the intrinsic Fitting ideals of finite modules. It also makes available the algebra
+used to study smoothing over a field, including flat, smooth, and étale algebras, Kähler
+differentials, and power series and Laurent series.
+-/
+
 @[expose] public section
 
 universe u v

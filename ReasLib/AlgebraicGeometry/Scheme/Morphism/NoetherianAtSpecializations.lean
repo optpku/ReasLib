@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import ReasLib.RingTheory.RingHom.FaithfullyFlat.Noetherian
 
+/-!
+# Noetherian stalks at specializations of image points
+
+A scheme morphism has `NoetherianAtSpecializations` if the target stalk
+at every specialization of an image point is a Noetherian ring. This
+condition applies to the stalk at each image point and at every point in
+its closure.
+-/
+
 @[expose] public section
 
 universe u

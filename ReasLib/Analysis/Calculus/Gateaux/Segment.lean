@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gateaux.LineDeriv
@@ -5,6 +10,18 @@ public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
+
+/-!
+# Mean-value estimates along segments for Gâteaux derivatives
+
+On a convex set, a Gâteaux derivative field gives the derivative of the
+restriction to a segment by applying the field to the endpoint displacement.
+This formula holds within the closed parameter interval, including at its
+endpoints. The one-variable mean-value inequality then bounds the function
+increment by the segment length times a bound on the derivative norm.
+Applying it after subtracting a fixed linear map bounds the first-order
+remainder by the length times a bound on the deviation from that map.
+-/
 
 public section
 

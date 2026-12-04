@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathSpace.Tightness
@@ -14,6 +20,24 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Kolmogorov bounds for continuous path laws
+
+Common Kolmogorov increment moment bounds give uniform control of
+oscillation probabilities on each compact time interval. Together
+with tight time-zero laws, they imply that a family of continuous
+path laws has compact weak closure.
+
+The increment bounds pass from measurable path-valued maps to their
+pushforward laws. With the compactness criterion in place, convergence
+of the finite-dimensional marginals to those of a target path law
+implies weak convergence to that law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

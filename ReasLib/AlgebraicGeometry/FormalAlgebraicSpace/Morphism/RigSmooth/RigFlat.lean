@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.RigSmooth
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.RigFlat
 
+/-!
+# Rig-smooth and rig-flat morphisms of formal algebraic spaces
+
+This module re-exports the rig-smoothness and rig-flatness modules for
+morphisms of locally Noetherian formal algebraic spaces. These modules
+bring together the corresponding affine frameworks and the étale-local
+infrastructure for formal algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.FormalAlgebraicSpace

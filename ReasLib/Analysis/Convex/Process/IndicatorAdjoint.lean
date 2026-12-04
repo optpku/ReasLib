@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Process.Adjoint
@@ -6,6 +11,20 @@ public import ReasLib.Analysis.Convex.Bifunction.ConvolutionAdjoint
 public import ReasLib.Analysis.Convex.Bifunction.IndicatorPairing
 import ReasLib.Analysis.Convex.Conjugate.Indicator
 import ReasLib.Analysis.Convex.InfimalConvolution.Indicator
+
+/-!
+# Adjoints of convex process indicators
+
+The infimal convolution of two indicator bifunctions equals the indicator of the
+fiberwise Minkowski sum of their convex processes. When the relative interiors of
+the process domains intersect, the coordinate adjoint of this indicator is the
+supremum convolution of the two indicator adjoints in the second variable, using
+concave extended-real addition.
+
+For a single process, the coordinate adjoint of its indicator is the negative
+indicator of the supremum-oriented adjoint fiber. The algebraic-dual formula
+evaluates the bifunction adjoint at the negatives of the two dual vectors.
+-/
 
 @[expose] public section
 

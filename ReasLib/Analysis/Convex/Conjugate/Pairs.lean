@@ -10,6 +10,20 @@ public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Linarith
 
+/-!
+# Minimal pairs in the generalized Fenchel inequality
+
+A generalized Fenchel pair consists of two extended-real functions on real
+coordinate space whose sum bounds the dot product at every pair of arguments.
+For any such pair, each function bounds the Fenchel conjugate of the other.
+A pair is minimal in the pointwise product order exactly when the two functions
+are Fenchel conjugates of each other.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
+
 @[expose] public section
 
 open scoped Matrix

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Inva
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommInvariants
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 
+/-!
+# Global sections and germs of étale module sheaves
+
+For a connected scheme and a finite coefficient ring, `sections` evaluates a module
+sheaf on the identity object of the small étale site. A geometric point gives a
+pointing of this object, and `sectionGerm` sends a global section to its germ in
+the stalk at that point.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.GeometricPoint

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.IntLaurent
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.L
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Integer convolution for shifted Laurent determinants
+
+The determinant numerator is the convolution of the two diagonal numerator lists
+after subtracting the margin at exponent zero, minus the convolution of the cross
+numerator list with its reversal. The direct coefficient formula agrees with this
+dense computation. At a nonzero complex point, the convolution evaluates to the
+corresponding difference of products of rational Laurent values.
+-/
 
 @[expose] public section
 

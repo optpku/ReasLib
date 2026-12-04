@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionLocalization
@@ -5,6 +10,20 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticComplexity
 public import ReasLib.Optimization.StochasticOracle
 import Mathlib.Tactic.Positivity
+
+/-!
+# Constants for the stochastic analysis of corrected LALM
+
+The initial step budget combines the squared step radius with a scaled
+Lyapunov potential gap. The positive error-to-step coefficient converts
+squared gradient error into an allowance for squared base steps. Together
+with the oracle noise level, these quantities define the constants for the
+average gradient error and base-step energy bounds.
+
+The residual comparison constant controls the contributions of base steps
+and gradient errors to the squared KKT residual. Combining it with the
+two average bound constants gives the stochastic complexity constant.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Optimization.EntropyBregman
@@ -16,6 +22,24 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.Softmax
 import ReasLib.Analysis.Normed.Lp.Dual
 import ReasLib.Optimization.Algorithms.Subgradient.FundamentalInequality
+
+/-!
+# Entropy mirror descent on the simplex
+
+Negative entropy gives a multiplicative update on the standard simplex. Each
+positive coordinate is multiplied by an exponential of its scaled negative
+subgradient component, then the coordinates are normalized to sum to one.
+Starting at the uniform point preserves positivity and bounds the initial
+Bregman distance by the logarithm of the dimension.
+
+The one-step Bregman decrease yields a fixed-horizon bound on the best
+objective gap using the sup norm of subgradients. The module compares this
+bound with the Euclidean bound and estimates their ratio.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 public section
 

@@ -12,6 +12,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.LocallyOf
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
 public import ReasLib.RingTheory.AdicCompletion.Noetherian
 
+/-!
+# Normalization and adic completion
+
+This module brings together prerequisites for normalizing locally
+Noetherian schemes, finite morphisms, and the open complement of the
+closed point in the spectrum of a local ring. It also re-exports
+quasi-separatedness for locally finite type morphisms over locally
+Noetherian bases and the ring-theoretic results on Noetherian adic
+completions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -13,6 +18,18 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.WithTop
 import ReasLib.Optimization.Proximal.WithTop.Optimality
+
+/-!
+# Proximal-gradient steps for functions with infinite values
+
+A forward–backward step first subtracts the gradient of the smooth
+perturbation scaled by the reciprocal of the quadratic penalty parameter,
+then applies the set-valued proximal mapping. Completing the square
+identifies this set with the minimizers of the penalty plus the linearized
+perturbation and the quadratic term. For a step from `u` to `v` with inverse
+stepsize `t > 0` and an `L`-Lipschitz gradient, the module constructs a
+Fréchet subgradient of the sum at `v` of norm at most `(t + L) ‖v - u‖`.
+-/
 
 public section
 

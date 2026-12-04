@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.IdentDistrib
@@ -7,6 +13,23 @@ import Mathlib.Probability.IdentDistribIndep
 import Mathlib.Data.Fin.Tuple.Embedding
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Logic.Equiv.Fintype
+
+/-!
+# Exchangeable families of random variables
+
+A family is exchangeable when permuting any finite tuple of distinct
+coordinates preserves its joint law. Equivalently, any two tuples indexed
+by injections from the same finite set have identical distributions.
+In particular, all coordinates have the same marginal law.
+
+Exchangeability is preserved by injective reindexing, by applying a common
+measurable function to the coordinates, and by pulling the family back
+along a map with the prescribed law. Every i.i.d. family is exchangeable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

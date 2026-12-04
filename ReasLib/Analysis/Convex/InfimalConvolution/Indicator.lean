@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.InfimalConvolution
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+
+/-!
+# Sums and infimal convolutions of indicators
+
+The pointwise sum of finitely many extended-real indicator functions is
+the indicator of the intersection, since every constraint must hold at
+the same point. Their infimal convolution is the indicator of the
+Minkowski sum, since each component of a decomposition must satisfy its
+own constraint. For the empty family the Minkowski sum is the singleton
+at zero.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 16.
+-/
 
 public section
 

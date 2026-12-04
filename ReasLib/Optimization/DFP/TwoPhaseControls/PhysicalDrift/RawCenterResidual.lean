@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawCenterFrame
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterResidual
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.BracketQuotient
 import Mathlib.Tactic.Ring
+
+/-!
+# Raw bracket control of the physical center residual
+
+The physical center residual subtracts the prescribed quadratic drift from the first
+coordinate of the full center displacement along the canonical input path. A raw-frame
+bracket certificate expresses this residual as the control scale times the radius
+times the bracket with its linear term removed.
+
+A quadratic remainder for the bracket therefore gives a cubic remainder for the
+center, including at zero radius or zero control scale. On a compact parameter set,
+a uniform bracket expansion and local certificate witnesses bound the resulting
+zero-filled cubic quotient.
+-/
 
 public section
 

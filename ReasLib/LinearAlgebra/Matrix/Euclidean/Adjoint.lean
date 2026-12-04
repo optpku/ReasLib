@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -7,6 +8,22 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Euclidean
+
+/-!
+# Transpose and adjoint for real Euclidean matrix actions
+
+The transpose moves a real matrix action across the Euclidean inner product.
+This rewrites the pairing of a multiplier with the affine residual `Aᵀ x - b`
+as the pairing of `x` with the matrix applied to the multiplier, minus the
+pairing of `b` with the multiplier. The module also shows that a vector
+orthogonal to the kernel of a matrix action lies in the range of the transpose
+action.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006).
+-/
 
 @[expose] public section
 

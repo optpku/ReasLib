@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTopLocalization
@@ -8,6 +13,20 @@ import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Weighted sum rules for extended-real subdifferentials
+
+For two closed convex functions, the subdifferential of their weighted sum at an
+interior point of its effective domain is the Minkowski sum of the scaled
+subdifferentials. The pointwise formula applies to positive weights. The
+restricted-domain operation `weightedAdd` retains the intersection of the
+summands' effective domains and gives a formula that also allows zero weights.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 public section
 

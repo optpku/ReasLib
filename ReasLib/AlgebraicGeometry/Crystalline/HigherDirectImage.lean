@@ -15,6 +15,15 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectiv
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Interfaces for crystalline higher direct images
+
+This module groups the interfaces for right-derived direct image on ringed
+sites, evaluation of crystalline pushforwards, and restriction of modules to
+localized sites. It also reexports crystals of modules and the scheme-morphism
+classes for finite type, quasi-compactness and quasi-separatedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

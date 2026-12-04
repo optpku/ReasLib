@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.AffineSpace.Hyperplane
 public import ReasLib.LinearAlgebra.Matrix.DirectedIncidence
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Flows on finite directed graphs
+
+Edges are indexed and specified by their tails and heads, allowing parallel edges
+and loops. The incidence matrix sends a real edge flow to the net incoming flow
+at each vertex. An edge contributes positively at its head and negatively at its
+tail, so the two contributions of a loop cancel.
+
+The cycle space is the kernel of this incidence map, consisting of flows with
+zero net flow at every vertex. The tension space consists of edge vectors whose
+dot product with every flow in the cycle space is zero.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -5,6 +11,18 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Set.Function
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Bounds for affine recurrences on invariant sets
+
+For a self-map of an invariant set, the inequality
+`F x ≤ p * F (step x) + g x` with `p ≥ 0` can be iterated along a
+finite orbit. The resulting bound is the sum of a weighted terminal value
+and the forcing terms weighted by successive powers of `p`.
+
+When `p < 1`, `F` is bounded above, and `g ≤ e`, taking a supremum
+gives the bound `F ≤ e / (1 - p)` on the invariant set.
+-/
 
 public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge
 public import ReasLib.Analysis.Convex.RecessionCone.Topology
 public import ReasLib.Analysis.Convex.FunctionClosure
 import Mathlib.Analysis.LocallyConvex.Basic
+
+/-!
+# Sublevels of a convex gauge
+
+For a closed convex absorbent set containing the origin, the sublevel of its
+gauge at a positive height is the corresponding dilate of the set. In a normed
+space the zero set of the gauge is the ray recession cone. On finite real
+coordinate spaces these formulas also give lower semicontinuity of the gauge,
+which is convex as an extended-real function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
 
 public section
 

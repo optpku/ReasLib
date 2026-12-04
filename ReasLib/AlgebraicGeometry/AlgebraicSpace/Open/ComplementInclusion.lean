@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.Complement
 
+/-!
+# Imports for open complement inclusions
+
+This module re-exports the open complement interface for algebraic spaces. For a morphism
+into an algebraic space with a closed subset, the pullback of the open complement inclusion
+gives the inverse image open subspace and its projection to the original complement.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite

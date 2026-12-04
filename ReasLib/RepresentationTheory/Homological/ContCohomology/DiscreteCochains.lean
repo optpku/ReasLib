@@ -9,6 +9,16 @@ module
 public import Mathlib.RepresentationTheory.Homological.ContCohomology.Basic
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 
+
+/-!
+# Continuous linear actions on discrete modules
+
+In a discrete module over a discrete topological ring, the linear map given by
+the action of any fixed group element is continuous because the carrier has the
+discrete topology. The definition `actionContinuousLinearMap` packages that
+action as a continuous linear endomorphism for use with continuous cochains.
+-/
+
 @[expose] public section
 
 universe u v

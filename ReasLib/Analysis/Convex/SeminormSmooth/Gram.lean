@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SeminormSmooth.Hessian
 public import ReasLib.Analysis.InnerProductSpace.GramSeminorm
+
+/-!
+# Gradient bounds in a Gram seminorm
+
+If a `C²` function on Euclidean space has Hessian quadratic form between
+zero and `2p - 1` times the squared Gram seminorm, the difference of two
+gradients pairs against each vector in the Gram unit ball with an upper
+bound of `2p - 1` times the Gram seminorm of the displacement. This yields
+an extended dual seminorm bound even in the degenerate case, and a real
+dual norm bound when the Gram seminorm is a norm.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import ReasLib.Analysis.Calculus.LeastSquares
+
+/-!
+# The Newton step for nonlinear least squares
+
+For the half-squared residual norm, the gradient is `Jᵀ r` and the full
+Hessian is `Jᵀ J` plus the residual-weighted sum of the component Hessians.
+When the full Hessian is invertible, the Newton update subtracts its inverse
+applied to the gradient from the current point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 @[expose] public section
 

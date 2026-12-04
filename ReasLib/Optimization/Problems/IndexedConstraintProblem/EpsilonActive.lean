@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -7,6 +8,19 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem
+
+/-!
+# Approximately active inequalities
+
+For constraints written as `c i x ≥ 0`, an inequality is selected at tolerance
+`ε` when `c i x ≤ ε`. Every tight inequality is selected at any nonnegative
+tolerance. At an inequality-feasible point, the tight set is both the set at
+zero tolerance and the intersection of the sets over all positive tolerances.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 8.
+-/
 
 @[expose] public section
 

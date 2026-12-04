@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Broyden's rank-one secant update
+
+The update adds the outer product of the secant residual and the
+displacement, divided by the squared displacement norm. For a nonzero
+displacement the new matrix satisfies the secant equation. Relative to
+a reference matrix, the new error is the old error composed with
+orthogonal projection away from the displacement, plus a rank-one term
+from the reference secant residual.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

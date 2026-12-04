@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.Algebra.GCDMonoid.Finset
@@ -10,6 +15,16 @@ import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.Data.Real.Basic
 public import ReasLib.InformationTheory.EncodingSize
+
+/-!
+# Clearing denominators of rational vectors
+
+The least common multiple of the coordinate denominators is positive and
+scales a rational vector to an integer vector. Casting the result back to the
+rationals or reals recovers that scalar multiple. The integer vector's binary
+encoding size is bounded by the dimension times the rational vector's encoding
+size.
+-/
 
 public section
 

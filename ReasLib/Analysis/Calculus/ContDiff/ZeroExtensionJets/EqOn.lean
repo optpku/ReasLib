@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,20 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.EuclideanPlaneZeroExtensionJets
+
+/-!
+# Vanishing derivatives on the zero set of an extension
+
+These lemmas state vanishing properties of a zero extension as `Set.EqOn`
+identities on the closed set across which the function is extended. For a
+function differentiable on the complement, little-o decay of its value
+relative to distance implies that the Fréchet derivative vanishes on the set,
+as does the gradient in the scalar-valued Hilbert space case. Little-o decay
+relative to squared distance also implies the first-order decay. For a
+`C²` function on the complement, this stronger value decay together with
+first derivative decay gives vanishing of the second Fréchet derivative and,
+in the Euclidean plane, the operator-valued Hessian.
+-/
 
 public section
 

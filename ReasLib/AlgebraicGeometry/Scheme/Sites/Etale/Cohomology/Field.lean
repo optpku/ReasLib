@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.UniqueFactorization
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Affine
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
+/-!
+# Étale and Galois cohomology of fields
+
+This module collects the Galois action on étale stalks at a separable closure,
+discrete Galois modules of coefficients including the units of the separable
+closure, and derived invariants for such modules. It also re-exports material
+on étale cohomology comparisons, Picard groups of schemes associated to unique
+factorization domains, and affine scheme cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

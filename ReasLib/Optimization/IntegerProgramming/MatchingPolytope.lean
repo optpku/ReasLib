@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.SubgraphIncidence
@@ -7,6 +13,21 @@ public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Analysis.Convex.Topology
 import ReasLib.Optimization.IntegerProgramming.ZeroOneCube
 import Mathlib.LinearAlgebra.Pi
+
+/-!
+# Matching and perfect matching polytopes
+
+The matching polytope is the convex hull of the edge incidence
+vectors of matchings in a graph. Restricting the generators to
+perfect matchings gives the perfect matching polytope. The module
+also records the incidence vectors of matchings of a specified
+cardinality. For a finite graph, every matching incidence vector is
+an extreme point of the matching polytope, and the polytope is compact.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Sections 4.4 and 4.12.
+-/
 
 public section
 

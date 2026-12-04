@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Topology.OpenCover.FiniteIntersections
@@ -6,6 +12,24 @@ public import ReasLib.AlgebraicTopology.FundamentalGroupoid
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import Mathlib.Tactic
+
+/-!
+# The van Kampen theorem for fundamental groupoids
+
+For an open cover by path-connected sets that is closed under intersections
+of nonempty finite subfamilies, the fundamental groupoid of the space is the
+colimit of the diagram of the fundamental groupoids of the cover members.
+
+The factorization through the fundamental groupoid sends a path to the
+composite of the images of its subpaths in cover members. Refining subdivisions
+and subdividing the square of a homotopy shows that the composite depends only
+on the path class. The factorization is uniquely determined by its restrictions
+to the cover members.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Section 2.7.
+-/
 
 @[expose] public section
 

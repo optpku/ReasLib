@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
 public import ReasLib.Optimization.Optimality.LinearObjective
+
+/-!
+# Linear objectives on split hulls
+
+A linear inequality valid on both branches of an integer split remains valid on
+the convex hull of their union. When the branch and hull maxima are attained,
+`SplitObjective.hullValue_eq_max_branchValues` identifies the hull optimum with
+the larger of the two branch optima.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.5.
+-/
 
 public section
 

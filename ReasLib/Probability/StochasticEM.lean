@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Probability.StochasticJointPMF
 public import Mathlib.Order.Filter.Extr
 import ReasLib.Analysis.Convex.MulLog
 import Mathlib.Tactic.Ring
+
+/-!
+# Expectation–maximization for a stochastic matrix
+
+A column-stochastic matrix specifies the observation law conditional on each
+hidden state. At a current hidden-state distribution, the E-step computes
+posterior weights by normalizing the joint mass at each observation.
+The M-step averages these posteriors using the observed frequencies, giving a
+multiplicative update of the current distribution.
+
+The module proves that the update stays in the simplex when the model assigns
+positive mass to every observation of positive frequency. With positive model
+mass at every observation, the update maximizes the EM Q-function over simplex
+candidates positive on the hidden states that receive positive weighted posterior mass.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

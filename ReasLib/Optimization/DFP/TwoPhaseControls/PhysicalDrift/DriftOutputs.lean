@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -12,6 +13,18 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.SecondGrad
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.ObservableGerms
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterDrift
 import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.ObservableGermTransport
+
+/-!
+# Assembled physical drift estimates
+
+A physical drift certificate combines an amplitude path, a raw frame
+slope factor, and a center residual certificate on the mixed parameter
+set. It gives a quadratic amplitude-ratio germ with zero linear term,
+a frame-angle germ with slope `-3`, and a uniform bound on the center
+residual by the absolute control scale times the cube of the absolute
+radius. The assembly lemmas also accept raw or projection domain covers
+near zero radius.
+-/
 
 public section
 

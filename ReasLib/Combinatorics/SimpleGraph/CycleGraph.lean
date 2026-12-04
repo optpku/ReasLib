@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Logic.Equiv.Fin.Rotate
+
+/-!
+# Cyclic indexing of cycle graph edges
+
+For a cycle graph on `n ≥ 3` vertices, the edge indexed by `j : Fin n`
+joins `j` to its cyclic successor. The module characterizes incidence
+with that edge and proves that this indexing is a bijection, so the
+graph has exactly `n` edges. Two vertices are adjacent precisely when
+one is the cyclic successor of the other.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 public section
 

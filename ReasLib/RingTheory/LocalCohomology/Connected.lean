@@ -14,6 +14,15 @@ public import Mathlib.Topology.Sets.Closeds
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import ReasLib.RingTheory.Completion.LocalRing
 
+
+/-!
+# Local cohomology and connectedness
+
+This module brings together local-cohomological dimension, complete local rings, and the
+topology of prime spectra. The public imports also provide the theory of connected spaces,
+closed subsets, and topological Krull dimension.
+-/
+
 @[expose] public section
 
 noncomputable section

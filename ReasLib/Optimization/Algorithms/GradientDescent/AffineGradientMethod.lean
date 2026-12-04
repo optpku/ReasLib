@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Logic.Function.Iterate
+
+/-!
+# Gradient iteration for an affine field
+
+For a linear map `A` and an offset `b` on a real module, the method subtracts
+a fixed positive multiple of `A x + b` at each step. The update is an affine
+self-map, and its repeated composition gives the trajectory from any initial point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

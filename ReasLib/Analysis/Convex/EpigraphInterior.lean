@@ -14,6 +14,20 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Relative interior of a Euclidean epigraph
+
+A point belongs to the relative interior of the epigraph of a convex function exactly when
+its base lies in the relative interior of the effective domain and its real height strictly
+exceeds the function value there. The module uses this description to transfer strict
+sublevel witnesses to the relative interior and extend lower bounds to closures. It also
+shows that agreement on a common relative interior yields identical epigraph closures.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 7.
+-/
+
 public section
 
 noncomputable section

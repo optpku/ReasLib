@@ -10,6 +10,16 @@ public import ReasLib.RingTheory.DividedPowers.TrivSqZeroExt.Submodule
 public import ReasLib.RingTheory.DividedPowers.Category
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 
+/-!
+# First-order divided-power differentials
+
+For a homomorphism of commutative rings `A →+* B` and a divided-power ideal
+`J` of `B`, this module equips the relative divided-power differentials with
+a right `B`-module structure using commutativity. It also defines the
+`B`-submodule spanned by the images of elements of `J` under the universal
+divided-power derivation.
+-/
+
 @[expose] public section
 
 noncomputable section

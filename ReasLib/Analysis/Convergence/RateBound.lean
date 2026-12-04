@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Error rates and inverse-square-root bounds
+
+An error rate bounds a nonnegative null sequence eventually by a positive
+multiple of a comparison sequence, yielding a big-O estimate. The module also
+defines power-law bounds at positive indices. An inverse-square-root bound
+gives a power-law exponent of one half and sufficient index thresholds for
+a prescribed positive tolerance.
+-/
 
 @[expose] public section
 

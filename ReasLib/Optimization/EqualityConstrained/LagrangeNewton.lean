@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Lagrange–Newton runs with quartering
+
+A recorded run stops when the merit of the current primal point and
+multiplier is at most the tolerance. At a continuing stage, the paired
+directions solve the recorded direction equation. Backtracking starts
+at step size one and divides by four until the trial merit is at most
+`(1 - β * α)` times the current merit. The first accepted step size
+updates both the primal point and the multiplier.
+-/
 
 @[expose] public section
 

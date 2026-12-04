@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.ComplexRotation
 public import ReasLib.Analysis.InnerProductSpace.FourierFamily
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle.Counterexample
+
+/-!
+# Fourier certificates for strict projection cycles
+
+For complex Fourier families satisfying a unit-norm phase law, a common
+diagonal plane rotation advances both families by one phase. The squared
+norm of the displacement between consecutive phases is the sum of the
+squared coordinate displacements.
+
+For a cycle of at least two phases and a relaxation factor in `(0, 2)`,
+strict support at phase zero for both blocks together with a nonzero
+multiplier displacement places the factor above the uniform ADMM
+convergence endpoint.
+-/
 
 public section
 

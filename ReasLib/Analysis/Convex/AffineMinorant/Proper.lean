@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.AffineMinorant.Envelope
@@ -9,6 +15,21 @@ public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import ReasLib.LinearAlgebra.Matrix.Dual
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.Linarith
+
+/-!
+# Affine lower bounds for proper convex functions
+
+A proper extended-real convex function on a finite real coordinate space admits a
+global affine lower bound. At an intrinsic interior point of the effective domain,
+a touching minorant separates a point of lower height from the closed epigraph.
+For a closed proper convex function, each point strictly below the function is
+strictly separated by an affine minorant. This gives equality with the
+`clConv` envelope.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Coalescent
@@ -17,6 +23,23 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Coalescent coupling of the lazy integer walk
+
+The walk has increments `-1`, `0`, and `1` with equal probability. Its self-loop
+makes the kernel aperiodic. The free difference of two independent walks has an
+integrable, mean-zero step law and hits zero almost surely from every starting
+displacement.
+
+Under the coalescent coupling the two coordinates move independently until they
+meet and then move together. Their difference follows the free difference walk
+until hitting zero, so the coupling succeeds almost surely.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

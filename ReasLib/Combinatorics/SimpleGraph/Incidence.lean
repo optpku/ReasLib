@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.IncMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Maps
+
+/-!
+# Edge-indexed incidence matrices
+
+`SimpleGraph.edgeIncMatrix` is the unsigned incidence matrix with one
+column for each edge of the graph. In an integer submatrix obtained by
+restricting the rows, a column has a one at each retained endpoint of
+its edge and zeros elsewhere.
+
+Graph isomorphisms preserve vertex-edge incidence. Reindexing by the
+induced vertex and edge equivalences therefore preserves the matrix.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.4.
+-/
 
 public section
 

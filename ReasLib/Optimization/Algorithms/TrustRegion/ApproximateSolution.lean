@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,25 @@ module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.CauchyPoint
 import Mathlib.Tactic.NormNum
+
+/-!
+# Approximate solutions of trust-region subproblems
+
+A feasible step qualifies by attaining a quadratic model value at most
+that of the Cauchy point or by achieving a prescribed fraction of the
+Cauchy decrease. For a fraction in `(0, 1]`, either condition gives a
+lower bound on predicted reduction in terms of the gradient norm, the
+radius, and the Hessian operator norm.
+
+When the Hessian operator norm vanishes, the bound uses the full radius.
+A nonzero gradient then gives strictly positive predicted reduction, as
+it does in the case of a nonzero Hessian operator norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

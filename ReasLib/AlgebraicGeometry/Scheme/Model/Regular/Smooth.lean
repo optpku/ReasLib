@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Existence
 
+/-!
+# Smooth models of curves over discrete valuation rings
+
+This module reexports the existence setup for regular models. That setup
+collects the material on regular and minimal models of curves over discrete
+valuation rings and on global sections of schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

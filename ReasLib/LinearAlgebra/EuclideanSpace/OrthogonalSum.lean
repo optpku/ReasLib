@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Orthogonal sums of Euclidean coordinate spaces
+
+The left embedding into an orthogonal sum fills the right coordinates with
+zeros and preserves inner products and norms. A real square matrix extends
+to the sum by acting as the original matrix on the left and as the identity
+on the right.
+
+The extended quadratic form is the original quadratic form plus the sum of
+the squares of the right coordinates. Extending by the identity preserves
+and reflects positive definiteness and positive semidefiniteness.
+-/
 
 public section
 

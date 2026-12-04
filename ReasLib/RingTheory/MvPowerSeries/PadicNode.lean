@@ -11,6 +11,16 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import ReasLib.RingTheory.Module.SectionsWithSupport
 
+/-!
+# The p-adic node and its reductions
+
+For a prime `p`, the node is presented by the relation `xy - p` in the
+two-variable formal power series ring over the p-adic integers. Its
+`n`-th reduction adds the relation `p ^ n = 0`. The module also defines the
+closed support locus cut out by `(p, x)` in the ambient prime spectrum
+and the class of `y` in the first reduction.
+-/
+
 @[expose] public section
 
 noncomputable section

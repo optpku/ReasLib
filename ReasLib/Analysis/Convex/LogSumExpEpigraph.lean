@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LogSumExp
 public import ReasLib.Analysis.Convex.Perspective
 public import ReasLib.Analysis.Convex.WithTopFunction
+
+/-!
+# The positive-scale log-sum-exp epigraph
+
+The perspective of finite-family log-sum-exp sends a vector `x` and a positive
+scale `τ` to `τ * logSumExp (τ⁻¹ • x)`. This module defines the set of triples
+`(x, t, τ)` for which this value is at most `t` and gives the corresponding
+membership formula.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Section 5.4.7.
+-/
 
 @[expose] public section
 

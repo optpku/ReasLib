@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming.CappedSimplex
@@ -8,6 +14,24 @@ import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Benders decomposition for uncapacitated facility location
+
+With the binary opening vector fixed, the assignment subproblem separates
+by customer. For each customer its value is the cheapest open facility's
+assignment cost when at least one facility is open. The optimality cuts
+express these customer values as lower bounds on the corresponding master
+variables.
+
+The master problem minimizes the sum of those variables and the opening
+costs, with a covering constraint requiring an open facility. For a
+nonempty customer set, the master and original problem have the same value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 8.5.
+-/
 
 public section
 

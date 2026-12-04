@@ -9,6 +9,19 @@ Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
 public import ReasLib.Analysis.Convex.FunctionOn
 import Mathlib.Analysis.Convex.Slope
 
+/-!
+# Constancy of convex functions on affine subspaces
+
+A convex real function on the whole real line is constant if it is bounded above.
+Applying this fact to the affine line through each pair of points shows that an
+extended-real convex function is constant on any affine subspace where it is finite
+and has a uniform real upper bound.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 8.
+-/
+
 public section
 
 /-- A convex real function bounded above on `ℝ` is antitone. -/

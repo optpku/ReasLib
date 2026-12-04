@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -9,6 +14,19 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Differentiation along affine segments
+
+The pullback of a twice continuously differentiable function along a segment
+is twice continuously differentiable on the unit interval. In a real
+Hilbert space, its derivative at the initial endpoint pairs the gradient
+with the segment direction. Its second derivative at an interior point
+evaluates the bilinear Hessian twice on that direction.
+
+For the segment from `x - v` to `x + v`, the second derivative at the
+midpoint is four times the Hessian quadratic form at `x` in direction `v`.
+-/
 
 @[expose] public section
 

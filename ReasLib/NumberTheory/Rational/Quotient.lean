@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
+
+/-!
+# A quotient presentation of the rational numbers
+
+Pairs of an integer numerator and a positive natural denominator are
+equivalent when their cross products agree. The quotient by this relation
+is equivalent to `ℚ`. The equivalence sends a pair to the quotient of
+its entries, and its inverse uses the canonical numerator and denominator
+of a rational number.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 0.3.
+-/
 
 @[expose] public section
 

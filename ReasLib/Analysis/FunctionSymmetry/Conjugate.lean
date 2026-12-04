@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -8,6 +14,21 @@ public import Mathlib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.FunctionSymmetry.AbsoluteSymmetry
 import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
 import ReasLib.Analysis.Convex.Conjugate.Proper
+
+/-!
+# Orthogonal symmetry of Fenchel conjugates
+
+On a finite real coordinate space, precomposing a function by an
+orthogonal matrix acts by the same matrix on the conjugate variable,
+using the dot product to identify the dual. Consequently, invariance
+under a family of orthogonal matrices passes to the conjugate. In
+particular, conjugation preserves absolute permutation symmetry for
+convex functions.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

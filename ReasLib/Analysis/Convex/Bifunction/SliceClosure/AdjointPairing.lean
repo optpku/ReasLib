@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.Bifunction.Graph
 public import ReasLib.Analysis.Convex.Bifunction.Pairing
 public import ReasLib.Analysis.Convex.Conjugate.Concave.Biconjugate
 import ReasLib.Analysis.Convex.LinearImage
+
+/-!
+# The adjoint pairing as a first-section closure
+
+For a jointly Jensen-convex bifunction that avoids negative infinity,
+the second-variable Fenchel conjugate is concave in the first variable.
+This follows by projecting the joint objective after subtracting the
+dual linear pairing. The coordinate adjoint pairing is the concave
+biconjugate of that first-variable section, hence its canonical
+concave closure.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

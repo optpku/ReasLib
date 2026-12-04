@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.Cylinders
@@ -7,6 +12,17 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.MeasureTheory.SetAlgebra
 public import ReasLib.MeasureTheory.MeasurableSpace.Pi
 public import ReasLib.Set.FamilyClosure
+
+/-!
+# Cylinders in product measurable spaces
+
+Rectangular cylinders with finite bases generate the product σ-algebra when
+their coordinate families generate the factor σ-algebras. Finite unions of
+measurable rectangular cylinders form a set algebra. The module gives a
+measure uniqueness criterion using such unions and a cylinder cover of finite
+mass. It also shows that each product-measurable event, or countable family of
+such events, can be pulled back from a common countable subproduct.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,16 @@ module
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Exact morphisms of sites
+
+For a continuous functor between sites, `IsExactMorphismOfSites` requires the
+induced pullback on sheaves of types to preserve finite limits. The pullback is
+defined using left Kan extension along the opposite functor followed by
+sheafification on the target site. The instance `IsExactMorphismOfSites.mk'`
+packages continuity and finite-limit preservation into this class.
+-/
+
 @[expose] public section
 
 universe u₁ u₂ u₃ v₁ v₂ v₃ w

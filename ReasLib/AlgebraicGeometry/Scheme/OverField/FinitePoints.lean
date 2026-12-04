@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Imports for finiteness of points over a field
+
+This module gathers schemes over a field, scheme pullbacks, and the affine-local
+and quasi-compactness interfaces for finite-type morphisms. It also re-exports
+finite types and finite-dimensional vector spaces for formulating finiteness
+of points and field extensions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

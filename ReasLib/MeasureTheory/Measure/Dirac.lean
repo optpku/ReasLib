@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Dirac
@@ -5,6 +10,19 @@ public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import ReasLib.MeasureTheory.MeasurableSpace.Generate
+
+/-!
+# Dirac measures and weighted atomic measures
+
+If the supporting singleton is measurable, a Dirac measure evaluates every set
+by membership of its point, and its completion makes every set measurable. For
+the trivial σ-algebra, all Dirac measures coincide and the completion gives the
+same σ-algebra.
+
+A sum of weighted Dirac measures on `ℝ` is locally finite exactly when the
+weights of the atoms in each bounded interval are summable. Summability of all
+the weights gives finite total mass.
+-/
 
 public section
 

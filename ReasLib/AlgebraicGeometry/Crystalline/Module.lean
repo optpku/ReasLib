@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Module sheaves and crystals on crystalline categories
+
+A `CrystallineModuleSheaf.ModuleSheaf` assigns a sheaf of modules to each
+thickening. A morphism of thickenings gives a comparison from the pulled-back
+target sheaf to the source sheaf, with identity and composition laws given by
+the canonical pullback isomorphisms. Local quasi-coherence means that each
+assigned sheaf is quasi-coherent. The crystal condition requires all comparison
+morphisms to be isomorphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

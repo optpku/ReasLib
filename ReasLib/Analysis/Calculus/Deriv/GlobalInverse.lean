@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+/-!
+# Global inverses from a positive derivative lower bound
+
+A differentiable function from the reals to the reals whose derivative is
+bounded below by a positive constant is strictly increasing and tends to
+the corresponding infinity at each end of the line. It is therefore
+bijective, with inverse Lipschitz constant bounded by the reciprocal of
+the derivative lower bound. If the function is `C^n` for a positive
+finite order `n`, its inverse is also `C^n`.
+-/
 
 public section
 

@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Pseudoinverse
+
+/-!
+# Residual bound for a pseudoinverse correction
+
+The bound compares an effective radius with the norm of the correction
+`(A⁺)ᵀ c`. If the radius reaches that norm, the residual tolerance must
+be zero. For a smaller radius, the tolerance is bounded by the norm of
+the residual obtained by subtracting the image under `Aᵀ` of the correction
+scaled to that radius.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 public section
 

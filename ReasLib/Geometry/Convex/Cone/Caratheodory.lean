@@ -23,6 +23,26 @@ import ReasLib.Analysis.Convex.FiniteCombination
 import ReasLib.Geometry.Convex.Conic
 import ReasLib.LinearAlgebra.LinearIndependent
 
+/-!
+# Conic Carathéodory theorem
+
+A point in the pointed cone hull of a linearly dependent finite family remains in the
+hull after some generator is removed. Consequently a subfamily of least cardinality
+whose hull contains the point is linearly independent.
+
+In finite dimension, every point in the pointed cone hull of a set is a nonnegative
+combination of linearly independent generators, with at most as many terms as the
+dimension of the set's linear span. For a union of convex sets in `ℝⁿ`, a nonzero
+point admits such a representation using at most one generator from each labeled set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
+
+
 @[expose] public section
 noncomputable section
 open Finset Set

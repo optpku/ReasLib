@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fini
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldGeometricAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualDirectImageSections
 
+/-!
+# Imports for finite geometric cochain models
+
+This module re-exports three-term cochain models of discrete representations
+and the finite-quotient projective replacement interface. It brings these
+together with arithmetic dual coefficient sheaves and étale direct image,
+both to the base field and along a morphism of schemes over that field.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

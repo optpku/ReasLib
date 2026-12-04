@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomMeasure.Poisson.CompactLaplace
@@ -5,6 +11,24 @@ public import ReasLib.Probability.Kernel.MeasureComp
 import ReasLib.MeasureTheory.Function.TestFunction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Mark projection of Poisson point processes
+
+A kernel-colored realization is witnessed by a Poisson point process on the
+product of the base and mark spaces. Its first marginal agrees almost surely
+with the base process, and its second marginal is the colored measure. The
+projection preserves the combined multiplicity of points with the same mark.
+
+The projected intensity is obtained by integrating the marking kernel
+against the base intensity. If it is finite on bounded measurable mark
+sets, the projection is a random measure with the Poisson law of that
+intensity, as shown by its Laplace functional.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

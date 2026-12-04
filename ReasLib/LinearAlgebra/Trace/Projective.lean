@@ -10,6 +10,14 @@ public import ReasLib.LinearAlgebra.Determinant.Projective
 public import Mathlib.RingTheory.Trace.Defs
 public import Mathlib.RingTheory.Flat.EquationalCriterion
 
+/-!
+# Imports for finite-projective traces
+
+This module re-exports the determinant of an endomorphism of a finite projective
+module, constructed using a split finite free presentation. It also re-exports
+Mathlib's algebra trace definitions and equational criterion for flatness.
+-/
+
 @[expose] public section
 
 noncomputable section

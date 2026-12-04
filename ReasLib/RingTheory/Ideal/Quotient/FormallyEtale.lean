@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.RingHom.Flat
 
+/-!
+# Formally étale algebras and ideal quotients
+
+This module re-exports the theory of formally étale algebras, including unique lifting across
+quotients by nilpotent ideals, and operations on ideal quotients such as the Chinese remainder
+equivalence for pairwise comaximal ideals. It also re-exports basic properties of local rings and
+the stability of flat ring homomorphisms under composition and base change.
+-/
+
 @[expose] public section
 
 universe u

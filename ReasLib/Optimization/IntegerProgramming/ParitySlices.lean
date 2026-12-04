@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ParityPolytope
@@ -7,6 +13,23 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import all ReasLib.Optimization.IntegerProgramming.ZeroOne
+
+/-!
+# Last-coordinate slices of parity polyhedra
+
+Fixing the last coordinate at `t` rewrites the parity inequalities as two
+families on the preceding coordinates, indexed by even and odd subsets.
+At `t = 0` and `t = 1`, the slices reduce to the lower-dimensional
+parity polyhedra, with the two families interchanged at the second endpoint.
+For interior slices, the module proves that endpoint combinations with weights
+`1 - t` and `t` satisfy the slice inequalities and develops bounds for
+splitting a prefix vector into two scaled box vectors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.9.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -9,6 +10,20 @@ module
 public import ReasLib.Topology.Covering.PathConnected
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.Algebra.Group.Subgroup.Ker
+
+/-!
+# Regular covering maps
+
+A path-connected covering map `p : E → B` is regular at `e : E` when the
+image of the induced homomorphism from `π₁(E, e)` to `π₁(B, p e)` is
+normal. The regular covering condition gives surjectivity and the
+ordinary covering property, which supplies continuity for bundling
+`p` as a continuous map.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 3.2.
+-/
 
 @[expose] public section
 

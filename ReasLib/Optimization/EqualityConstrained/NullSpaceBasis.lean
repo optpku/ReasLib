@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.QuadraticKKT
+
+/-!
+# Null-space bases for linearized equality constraints
+
+`EqualityConstrained.NullSpace.IsBasisFor A Z` requires the range of `Z`
+to equal `ker Aᵀ` and the coordinate map of `Z` to be injective. Thus the
+columns span the feasible directions and each such direction has unique
+coordinates in those columns.
+-/
 
 @[expose] public section
 

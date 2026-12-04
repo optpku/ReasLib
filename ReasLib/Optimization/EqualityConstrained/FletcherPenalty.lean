@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.LinearAlgebra.Matrix.Pseudoinverse
+
+/-!
+# Fletcher's penalty for equality constraints
+
+The multiplier estimate applies a chosen Moore–Penrose inverse of the
+matrix of constraint gradients to the objective gradient. The penalty
+subtracts the pairing of the multiplier estimate with the constraint
+residual and adds half the weighted sum of squared residuals. A common
+weight gives the scalar version using the squared Euclidean norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), as credited at the ReasBook project level.
+-/
 
 @[expose] public section
 

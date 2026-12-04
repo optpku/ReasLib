@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -13,6 +18,19 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.MetricSpace.Cauchy
 public import ReasLib.MeasureTheory.Function.ConvergenceInMeasure
 public import ReasLib.MeasureTheory.Measure.WithDensity
+
+/-!
+# Weighted truncated metrics and convergence in measure
+
+Integrating the pointwise distance truncated at one against a measure with integrable
+density gives a pseudometric on almost-everywhere classes of strongly measurable
+functions. A density that is positive almost everywhere gives a metric.
+
+Convergence for the weighted distance is equivalent to convergence in measure for
+the weighted measure. For a positive density it is also equivalent to convergence
+in the original measure on every measurable set of finite measure. The metric is
+complete when the target metric space is complete.
+-/
 
 public section
 

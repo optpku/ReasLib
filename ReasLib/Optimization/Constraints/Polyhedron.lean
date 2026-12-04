@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -7,6 +13,22 @@ import Mathlib.Algebra.Order.Field.Pi
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Matrix polyhedra and feasible directions
+
+A finite-dimensional Euclidean set is polyhedral exactly when it can be
+written as `Aᵀ x ≥ b` with finitely many componentwise inequalities.
+At a feasible point, the directions of norm at most one that point
+weakly inward on every tight constraint form a convex set. Each such
+direction preserves feasibility for all sufficiently small nonnegative
+steps.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 11.
+-/
 
 @[expose] public section
 

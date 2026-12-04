@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Comparison maps between scheme pullbacks
+
+Given `X ⟶ Y`, `V ⟶ Y`, and `e : V' ⟶ V`, the map `baseChangeMap` is the
+canonical morphism `X ×ᵧ V' ⟶ X ×ᵧ V`, with `V'` viewed over `Y` by composition.
+Its composites with the projections to `X` and `V` are the original projection
+to `X` and the projection to `V'` followed by `e`, respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

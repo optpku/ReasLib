@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Topology.Order.Real
 public import ReasLib.Analysis.Convex.ClosedProperFunction
 public import ReasLib.Optimization.Algorithms.ADMM.Trajectory
+
+/-!
+# Uniform convergence of exact two-block ADMM
+
+Rank-free convergence means vanishing primal residuals and second-block
+increments, convergence to the optimal objective value, and convergence
+to an optimal multiplier. Full convergence asks for a joint primal-dual KKT
+limit. Uniform convergence at a given relaxation factor requires the rank-free
+conclusions for every eligible convex problem and positive penalty, and the
+full conclusion when both constraint maps are injective.
+
+The endpoint is the supremum of positive factors below which every positive
+relaxation has uniform convergence. A failure at any positive factor bounds
+this set of factors from above.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
+
+/-!
+# A scalar big-M formulation of a fixed charge
+
+The inequality `y ≤ M * x` links nonnegative usage `y` to a binary activation
+variable `x`. A feasible activation exists exactly for usage in `[0, M]`.
+Minimizing over the activation variable yields zero cost at zero usage and
+the fixed charge plus the variable cost at positive usage.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.10.
+-/
 
 public section
 

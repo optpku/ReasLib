@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for eta flattening on divisor charts
+
+This module re-exports the divisor-chart imports, derived pullback, and the interfaces for
+finite-free cohomology of perfect complexes and of the derived eta functor. It also brings
+together ideal subobjects, factorization through their closed subschemes, and morphisms of
+finite presentation.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory RingedSpace.ModuleDerived

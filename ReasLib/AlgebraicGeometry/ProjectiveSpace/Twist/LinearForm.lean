@@ -12,6 +12,14 @@ public import Mathlib.Algebra.Field.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
 
+/-!
+# Imports for linear forms on projective space
+
+This module re-exports the projective coordinate and twisting sheaf interface
+and finite biproducts of module sheaves on schemes. It also exports field
+basics, linear independence, and the topology of the projective spectrum.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

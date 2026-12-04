@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Quadratic-form and adjoint bounds
+
+An operator-norm bound `‖B‖ ≤ η` gives the two-sided quadratic-form bound
+`|⟪B v, v⟫_ℝ| ≤ η * ‖v‖ ^ 2`. A lower bound `σ * ‖v‖ ≤ ‖A v‖` with
+`σ > 0` also gives `‖A v‖ ≤ ‖A† (A v)‖ / σ`.
+
+For a finite-dimensional damped normal equation with damping `β > 0`,
+penalty `ρ ≥ 0`, and an adjoint bounded below by `σ > 0`, the solution
+estimate separates the two forcing terms. The denominators are `β` for
+the direct forcing and `β + ρ * σ ^ 2` for the adjoint forcing.
+-/
 
 public section
 

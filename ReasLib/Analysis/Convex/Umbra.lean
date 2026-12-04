@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Action.Pointwise.Set
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+
+/-!
+# Umbra and penumbra of a set
+
+The umbra slice from a base point consists of the extrapolations through
+points of a set, with extrapolation parameter at least one. The umbra is
+the intersection of the slices and the penumbra is their union. A convex
+target set gives convex slices and a convex umbra. A convex set of base
+points then gives a convex penumbra.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 3.
+-/
 
 @[expose] public section
 

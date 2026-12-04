@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -10,6 +11,24 @@ public import Mathlib.Order.Interval.Set.Defs
 public import ReasLib.Analysis.Order.PositiveOrthant.Euclidean
 public import ReasLib.Optimization.InteriorPoint.PrimalDual
 public import ReasLib.Optimization.Problems.StandardFormQuadratic
+
+/-!
+# Primal-dual interior-point runs for convex quadratic programs
+
+Strict feasibility combines the primal and dual equations with positive
+primal and slack coordinates. The Newton system linearizes these equations,
+including the Hessian action on the primal direction in the dual equation,
+and imposes a centered complementarity correction.
+
+A run records the centering parameters, Newton directions, and step lengths
+for affine updates that retain strict positivity. Its complementarity
+average is the primal-slack dot product divided by the dimension.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 public section
 

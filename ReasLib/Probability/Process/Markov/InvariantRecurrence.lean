@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.ReturnCycle
 public import ReasLib.Probability.Process.Markov.InvariantUniqueness
+
+/-!
+# Invariant distributions and positive recurrence
+
+An irreducible discrete Markov chain on a nonempty state space is
+positive recurrent exactly when it has an invariant probability
+distribution. That distribution is unique and gives each state
+positive mass equal to the reciprocal of its expected first positive
+return time. In particular, the existence of an invariant probability
+distribution implies recurrence for such a chain.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17 and 20.
+-/
 
 public section
 

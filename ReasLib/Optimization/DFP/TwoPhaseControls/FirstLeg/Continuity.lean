@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
+
+/-!
+# Continuity of the canceled first-leg formulas
+
+At the zero-scale base point `(0, 2, 1)`, every entry of the first-leg
+output metric and oriented eigenframe, and every coordinate of the output
+gradient, is continuous. Consequently the pair of gradient coordinates
+expressed in the output eigenframe is continuous there as well.
+-/
 
 public section
 

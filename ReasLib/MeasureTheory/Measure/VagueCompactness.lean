@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.VagueConvergence
@@ -7,6 +13,21 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.Topology.Metrizable.Urysohn
+
+/-!
+# Vague sequential compactness of subprobability measures
+
+On a locally compact separable metric space with its Borel σ-algebra, the
+finite measures of mass at most one form a sequentially compact set in the
+vague topology on Radon measures. The proof adds the missing mass at infinity
+in the one-point compactification and extracts a weakly convergent subsequence
+there. Compactly supported continuous tests extend by zero at infinity, so
+restricting the limit back to the original space gives vague convergence.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

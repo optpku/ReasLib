@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.CoordinateEnergy
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagOperator
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Causal supply and forcing bounds for ADMM
+
+The supply pairs the zero-extended coordinates of the discounted input minus
+the output with the lag-filtered output. Splitting the input into a zero-state
+feedback term and a disturbance splits the supply into the feedback supply
+and a forcing pairing.
+
+If the total supply is nonnegative and the feedback supply is bounded above
+by minus a positive margin times the output energy, the output energy norm
+is bounded by the disturbance energy norm times the lag-operator bound divided
+by that margin.
+-/
 
 @[expose] public section
 

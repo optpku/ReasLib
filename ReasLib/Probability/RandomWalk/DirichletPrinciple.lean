@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Dirichlet
@@ -8,6 +13,22 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The Dirichlet principle on finite networks
+
+An electrical potential with boundary values zero and one minimizes the
+Dirichlet energy among potentials with those values. Its energy equals the net
+outward current through the boundary at voltage one, identifying that current
+with effective conductance when the two boundary sets are disjoint and nonempty.
+
+Rayleigh monotonicity then follows by comparing the energies for each admissible
+potential under a pointwise increase in conductances.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

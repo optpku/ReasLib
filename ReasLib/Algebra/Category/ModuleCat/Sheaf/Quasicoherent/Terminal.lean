@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Quasi-coherent sheaves of modules
+
+This module re-exports presentations of sheaves of modules by generators and
+relations, including finite presentations. A sheaf is quasi-coherent if its
+restrictions to a family of objects covering the terminal sheaf admit such
+presentations, with no finiteness requirement.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

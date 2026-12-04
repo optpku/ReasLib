@@ -13,6 +13,15 @@ public import Mathlib.Topology.Sheaves.Abelian
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
+/-!
+# Sheaf cohomology and the real numbers
+
+This module re-exports basic sheaf cohomology, Ext in Grothendieck abelian
+categories, and topological lemmas about the real numbers. It also re-exports
+Grothendieck category infrastructure for abelian sheaves on sites and sheafification
+of abelian-group-valued presheaves on topological spaces.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory.Sheaf

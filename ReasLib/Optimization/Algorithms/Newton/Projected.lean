@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -6,6 +11,17 @@ public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.Constraints.ReducedHessian
 public import ReasLib.Optimization.Duality.FeasibleSet
 public import ReasLib.Optimization.LineSearch.Profile
+
+/-!
+# Projected Newton iteration on the nonnegative orthant
+
+The reduced Newton direction applies the negative inverse of the reduced
+Hessian to the gradient at the current iterate. The update projects the
+affine step along that direction. The exact line-search condition compares
+the objective after projection at the chosen step with its value at every
+positive trial step. A valid trajectory starts in the nonnegative orthant
+and satisfies the direction, search, and update conditions at each stage.
+-/
 
 public section
 

@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.FourthOrderTensor
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Minimum-norm interpolation by fourth-order tensors
+
+The quartic Gram matrix of interpolation sites has entries equal to the
+fourth powers of the pairwise inner products. For linearly independent sites
+it is positive definite. Solving the corresponding Gram system gives the
+coefficients of a linear combination of the pure fourth powers of the sites.
+
+The resulting symmetric tensor interpolates the prescribed data by diagonal
+contraction at each site. Its difference from any other feasible tensor is
+orthogonal to it in the Frobenius inner product, so it minimizes the Frobenius
+norm among symmetric interpolants.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 6.
+-/
 
 public section
 

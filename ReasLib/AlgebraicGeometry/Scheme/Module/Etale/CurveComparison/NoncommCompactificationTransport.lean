@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedCochainTransport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactificationChange
 
+/-!
+# Inputs for change of compactification
+
+Collects geometric cochain pullback, the completed group-ring cochain setup, and
+the pullback formalism for comparing compactifications. The geometric pullback
+uses the base change of a morphism over the ground field, while the change of
+compactification is formulated using a Cartesian square over the open subscheme.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

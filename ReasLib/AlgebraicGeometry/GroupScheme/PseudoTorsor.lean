@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.CategoryTheory.Monoidal.Cartesian.PseudoTorsor
 
+/-!
+# Pseudo-torsors for group schemes
+
+This module re-exports scheme pullbacks and the definitions of pseudo-torsors
+and trivial actions in cartesian monoidal categories. For an action of a group
+scheme `G` on an `S`-scheme `X`, the pseudo-torsor condition says that the map
+`(g, x) ↦ (g • x, x)` from `G ×ₛ X` to `X ×ₛ X` is an isomorphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

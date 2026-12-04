@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFiniteP
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 
+/-!
+# Imports for Noetherian descent of algebraic spaces
+
+This module collects the locally Noetherian and Noetherian conditions on algebraic spaces,
+along with flatness, local finite presentation, and surjectivity for their morphisms.
+It also re-exports the categorical framework for inheriting object properties along morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.ObjectProperty

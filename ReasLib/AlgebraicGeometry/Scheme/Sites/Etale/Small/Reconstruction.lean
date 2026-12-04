@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Small.RingedTopos
 
+/-!
+# Ringed-site imports for the small étale topos
+
+This module re-exports the small étale ringed-topos import bundle. It makes
+available the scheme-site structure sheaves and their lifts, together with
+constructions of morphisms and 2-morphisms of ringed topoi.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

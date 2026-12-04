@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.LinearizedFeasibility
 public import ReasLib.Optimization.Algorithms.TrustRegion.NullSpace
+
+/-!
+# Working sets for null-space trust-region methods
+
+A mixed equality- and inequality-constrained run records a working set of
+active inequalities at each positive stage. The stored null-space basis
+parametrizes directions that satisfy the homogeneous equality and
+working-set linearizations. The trial step satisfies the radius bound and
+the affine linearizations, with equalities on the working set and weak
+inequalities outside it.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -6,6 +12,21 @@ public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import Mathlib.LinearAlgebra.Matrix.Integer
 public import Mathlib.Data.Rat.Lemmas
 public import ReasLib.InformationTheory.EncodingSize
+
+/-!
+# Encoding size of rational matrix inverses
+
+A single polynomial bounds the binary encoding size of the inverse of
+any nonsingular square rational matrix in terms of the input matrix's
+encoding size. The proof clears denominators and uses Cramer's rule to
+express each inverse entry as a ratio of integer determinants. Bounds on
+the determinants' bit lengths give an entrywise estimate, and the input
+size also bounds the matrix dimension.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Chapter 1.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Moments.Basic
 public import ReasLib.Analysis.Convex.Conjugate.Restricted
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Probability.Moments.MGF
+
+/-!
+# Rate functions from cumulant-generating functions
+
+The supremum over real `t` of `t * x - cgf X P t` defines the Legendre rate
+at `x`. The module identifies it with the whole-space convex conjugate of the
+ordinary cumulant-generating function. It also shows that the conjugate of the
+extended log-moment-generating function is zero everywhere when the probability
+law has finite exponential moments only at the zero tilt.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 open scoped ProbabilityTheory
 

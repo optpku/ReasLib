@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -13,6 +19,25 @@ import Mathlib.Tactic.Positivity
 public import Mathlib.Algebra.Order.Ring.Basic
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Matrix formulations of linear programs
+
+This module defines the feasible region of a finite system `A *ᵥ x ≤ b`
+and its variants with equality constraints, nonnegative variables, or rational
+data. It describes containment by validity of each target row and shows how
+to encode nonnegativity by appending negative identity rows.
+
+It also defines primal and dual objective-value sets, optimal solutions for
+nonnegative programs, and lifted systems with auxiliary variables. Evaluating
+the row slacks at a family of points gives a slack matrix whose homogenized
+factorization bounds its rank by the ambient dimension plus one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Sections 1.3, 3.3, and 4.10.
+-/
 
 open scoped Matrix
 

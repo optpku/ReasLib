@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint
 
+/-!
+# Postcomposition of geometric points
+
+`GeometricPoint.map` sends a geometric point of `X` to a geometric point
+of `Y` by composing its map from the spectrum of an algebraically closed
+field with a morphism `X ⟶ Y`. The image point uses the same source field.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

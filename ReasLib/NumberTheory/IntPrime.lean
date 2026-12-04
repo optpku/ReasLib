@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.RingTheory.Int.Basic
+
+/-!
+# Prime divisors of integers greater than one
+
+Every integer greater than one has a prime integer divisor. The lower bound implies
+that the integer's natural absolute value exceeds one, so the prime-divisor theorem
+in `ℤ` applies.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 1.6.
+-/
 
 public section
 

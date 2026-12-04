@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import ReasLib.Analysis.Calculus.TangentCone.Convex
 public import ReasLib.Analysis.Convex.Homogeneity
+
+/-!
+# Line derivatives at constrained minima
+
+At a local minimizer, a within-set line derivative is nonnegative in any
+direction whose positive ray remains feasible for sufficiently small steps.
+For convex feasible sets, this applies to displacements toward other
+feasible points and extends to directions in the positive tangent cone.
+The module gives the corresponding conditions for global minimizers.
+-/
 
 public section
 

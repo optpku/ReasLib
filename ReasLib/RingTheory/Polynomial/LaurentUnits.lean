@@ -12,6 +12,15 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.Algebra.Polynomial.Laurent
 
+/-!
+# Monomial units in integer Laurent polynomials
+
+`LaurentPolynomial.monomialUnit` forms a unit of `ℤ[T;T⁻¹]` from an integer
+unit and an integer exponent. It multiplies the image of the coefficient
+unit under the constant embedding by the corresponding power of the Laurent
+variable, whose inverse is the power with the opposite exponent.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.Huang
 public import ReasLib.Optimization.Broyden.CorrectionDirection
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# Positive definiteness of inverse Broyden updates
+
+For a positive-definite inverse approximation and a nonnegative Broyden parameter,
+positive secant curvature ensures the updated matrix is positive definite.
+The scaled correction outer product is positive semidefinite, so it preserves
+the positive definiteness of the inverse DFP update. When the secant pairing is
+nonzero, the inverse secant equation also makes positive curvature necessary.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 public import Mathlib.GroupTheory.GroupExtension.Basic
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+
+/-!
+# Splitting group extensions with free quotient
+
+A group extension with free quotient splits. Choosing a lift of each free
+generator along the quotient map and using the universal property of the free
+group gives a homomorphic section. Under the resulting semidirect product
+equivalence, the inclusion of the quotient factor agrees with the chosen
+splitting.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 noncomputable section
 

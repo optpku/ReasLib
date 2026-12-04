@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.GeneralizedElimination
 public import ReasLib.Optimization.LineSearch.FeasibleStep
+
+/-!
+# Runs of generalized elimination
+
+A one-based run records the elimination graphs, nonbasic coordinates,
+multipliers, directions, and step sizes. At each active stage the graph
+lifts the nonbasic coordinate to a feasible point, and the reduced
+gradient equals the nonbasic part of the Lagrangian stationarity
+residual. The run continues when its reduced-gradient norm exceeds the
+tolerance. A continuing stage takes a feasible reduced descent direction,
+uses exact line search over positive feasible parameters, and lifts the
+resulting trial point to obtain the successor iterate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 11.
+-/
 
 @[expose] public section
 

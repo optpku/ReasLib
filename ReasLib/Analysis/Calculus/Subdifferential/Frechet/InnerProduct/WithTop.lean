@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.EReal
@@ -5,6 +10,16 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Fréchet subgradients for objectives taking positive infinity
+
+For an objective into `WithTop ℝ`, the Fréchet subgradient condition for
+its lift to `EReal` is equivalent to the lower support inequality in
+`WithTop ℝ` at a finite point. Adding a real-valued function with a
+gradient at that point translates the subdifferential by that gradient
+in a complete real inner product space.
+-/
 
 public section
 

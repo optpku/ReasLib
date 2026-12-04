@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsoOverOpen
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable
 
+/-!
+# Triples for Artin contractions
+
+This module collects the standing contraction data and the theory of proper
+morphisms that are isomorphisms over an open complement. It also re-exports
+categorical pullbacks and representability by algebraic spaces, which tests
+a presheaf morphism by pulling it back along maps from schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite TopologicalSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ZeroOnePoints
@@ -6,6 +12,23 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Linarith
+
+/-!
+# Truncated Sherali–Adams moments
+
+For a subset of the coordinates of size at most `t + 1`, the moment coordinate is
+the product of those entries. Higher-degree coordinates are set to zero. The module
+defines the lift as the convex hull of these moment vectors over the binary points
+of a set `P`.
+
+The lifted coordinates lie in `[0, 1]` and decrease under inclusion of the index sets.
+A coordinate vanishes when no point of `P` has every indexed entry equal to one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 public section
 

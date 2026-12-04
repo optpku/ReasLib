@@ -10,6 +10,17 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Weighted paths on two vertices
+
+`NumericalType.IsLinearTwoConfiguration` specifies three configurations for
+an ordered pair of distinct indices. The second weight is one, two, or
+three times the first. The intersection between the vertices equals the
+second weight, and each self-intersection is minus twice the corresponding
+weight. The multiplicity inequalities in each case bound the ratio of the
+first multiplicity to the second.
+-/
+
 @[expose] public section
 
 /-- The three possible weighted linear configurations obtained by restricting a

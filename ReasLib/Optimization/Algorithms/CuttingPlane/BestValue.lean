@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -6,6 +12,24 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 public import ReasLib.Data.Nat.FeasibleSubsequence
 public import ReasLib.Optimization.BestValue.ClosedBall
+
+/-!
+# Best-value bounds for cutting-plane queries
+
+For a Lipschitz objective minimized at the center of a closed ball, a
+distance bound for a feasible query yields a bound on the best objective
+gap over the prefix through that query. The bound multiplies the geometric
+distance estimate by the Lipschitz constant and retains its dimension-dependent
+decay factor and volume ratio.
+
+The raw-query version locates a feasible query in the feasible subsequence
+by counting earlier feasible queries.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

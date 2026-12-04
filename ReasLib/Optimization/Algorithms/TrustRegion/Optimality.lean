@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.Subproblem
@@ -9,6 +15,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Global optimality for the Euclidean trust-region subproblem
+
+A feasible step globally minimizes the quadratic model on the radius ball
+exactly when it admits a nonnegative multiplier satisfying shifted
+stationarity and complementary slackness, with `B + λ I` positive
+semidefinite. The quadratic difference identity proves sufficiency, and
+the necessity proof derives the multiplier and curvature condition from
+optimality on the ball.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
+/-!
+# Crystalline bases
+
+For a prime `p`, let `A` be a `ℤ₍ₚ₎`-algebra and let `I` be an ideal of `A`
+equipped with divided powers. A ring homomorphism `f : A →+* C` satisfies
+`DividedPowers.IsCrystallineBase` when it kills `I` and the image of `p` in `C`
+is nilpotent.
+-/
+
 @[expose] public section
 
 universe u v

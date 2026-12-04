@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.SelfScaling
@@ -8,6 +14,24 @@ public import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Spectral bounds for self-scaling Broyden updates
+
+With the same vector in both secant slots, the unit-scale update of a
+real Hermitian matrix preserves an eigenvalue interval with positive
+lower endpoint containing one, under the stated nonzero denominator
+conditions and for an interpolation parameter in the unit interval.
+The proof bounds the update between the DFP and BFGS endpoint matrices
+in the positive semidefinite order. An explicit similarity transfers
+the interval bound to the complex spectrum of an inverse Broyden
+update multiplied by a matrix.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Order.LiminfLimsup
 import Mathlib.Order.Filter.AtTopBot.Basic
+
+/-!
+# Liminf and limsup of sets
+
+The liminf of a sequence of sets consists of points belonging to all but finitely
+many terms. The limsup consists of points belonging to infinitely many terms.
+
+Along a nontrivial filter, taking the indicator with a fixed nonnegative value
+commutes with both set liminf and set limsup. The corresponding function limits
+are taken pointwise in a conditionally complete lattice with zero.
+-/
 
 namespace ReasLib
 

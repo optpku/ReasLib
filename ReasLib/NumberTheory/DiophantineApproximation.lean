@@ -10,6 +10,21 @@ public import Mathlib.NumberTheory.Transcendental.Liouville.Measure
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Instances.Irrational
 
+/-!
+# Diophantine approximation of real numbers
+
+A real number has Diophantine exponent `τ` if its distance from every rational
+`p/q` with positive denominator is bounded below by `c / q^τ` for a single
+constant `c > 0`. A real number is Diophantine exactly when it has such a bound
+for some exponent greater than one.
+
+For every fixed `τ > 2` the bound holds for Lebesgue-almost every real number.
+Any exception is either rational or admits Liouville approximation of exponent
+`τ`. Both sets have measure zero. The module also gives a measure-zero result
+on the unit interval for points with infinitely many approximating pairs of
+positive numerators and denominators at this rate.
+-/
+
 @[expose] public section
 
 namespace Real

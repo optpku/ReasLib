@@ -8,6 +8,16 @@ module
 public import ReasLib.LinearAlgebra.ExteriorPower.Forms
 public import ReasLib.LinearAlgebra.ExteriorPower.RestrictScalars
 
+/-!
+# Semilinear maps on exterior powers
+
+A map semilinear over an algebra map `R → S` becomes `R`-linear after
+restricting scalars on its target. It induces a semilinear map on exterior
+forms in each degree. In degree zero this is the algebra map on scalars,
+in degree one it is the original semilinear map, and in higher degrees it
+is constructed from the exterior-power map with restricted scalars.
+-/
+
 @[expose] public section
 universe u
 namespace exteriorPower.form.Semilinear

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Order.LiminfLimsup
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Glivenko–Cantelli theorem
+
+The empirical distribution functions of an independent, identically distributed
+real sequence converge uniformly almost surely to the common distribution
+function. The theorem states this as a zero limit superior of the Kolmogorov
+distance. The proof applies the strong law to open and closed lower rays on
+finite quantile grids, which also control the error at jumps of the
+distribution function.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

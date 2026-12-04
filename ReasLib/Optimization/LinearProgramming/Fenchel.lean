@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.Subdifferential.Supergradient
 import Mathlib.Tactic.Linarith
 public import ReasLib.LinearAlgebra.Matrix.Dual.Adjoint
+
+/-!
+# Fenchel formulation of linear programming
+
+Extended-real indicators encode the primal constraints `0 ≤ x` and
+`a ≤ A x` in a minimization problem with cost `dotProduct c x`.
+On the dual side, a multiplier `v` must satisfy `0 ≤ v` and
+`A.coordinateAdjoint v ≤ c`, and its objective is `dotProduct v a`.
+Infeasible inputs have value `⊤` in the primal and `⊥` in the dual.
+
+The module also computes the coordinate subdifferential of the primal
+cost term and the superdifferential of the concave constraint conjugate.
+Their formulas combine coordinate bounds with equality of the relevant pairings.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 31.
+-/
 
 @[expose] public section
 

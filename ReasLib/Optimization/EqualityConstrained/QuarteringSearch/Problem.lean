@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Optimization.EqualityConstrained.QuarteringSearch
 public import ReasLib.Optimization.EqualityConstrained.LinearProblem
+
+/-!
+# Linear equality problems for quartering search
+
+A linearly constrained quartering-search method provides a constraint matrix and a
+right-hand side. Pairing those data with an objective gives a
+`LinearEqualityConstrainedProblem`. The associated lemmas identify its feasible
+set and its pointwise feasibility condition with those of the method.
+-/
 
 @[expose] public section
 

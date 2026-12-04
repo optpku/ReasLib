@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Complexity.QuerySolver
 public import ReasLib.LinearAlgebra.Matrix.RationalBasis
 import ReasLib.Algebra.Module.ZLattice.ShortestVector
+
+/-!
+# Shortest vectors for rational lattice bases
+
+A certificate specifies integer basis coefficients that realize a nonzero
+lattice vector of minimum coordinate sup norm. Every positive-dimensional
+rational basis admits such a certificate. The module also selects
+certificates noncomputably in an abstract query-solver interface with a
+recorded runtime of zero.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.5.
+-/
 
 @[expose] public section
 

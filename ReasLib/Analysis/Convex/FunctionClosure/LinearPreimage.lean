@@ -12,6 +12,23 @@ public import ReasLib.Analysis.Convex.RecessionFunction.Pointwise
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import ReasLib.Analysis.Convex.LinearImage
 
+/-!
+# Convex closure under linear precomposition
+
+Precomposing with a linear map between finite real coordinate spaces preserves
+closed convexity and pulls back the effective domain. For a proper convex
+function, if the range of the map meets the relative interior of the effective
+domain, the relative interior also pulls back and convex closure commutes with
+precomposition.
+
+For a closed proper convex function finite at some point of the range, the
+recession function commutes with the same precomposition.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
+
 public section
 
 noncomputable section

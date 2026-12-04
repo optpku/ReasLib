@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit
 public import ReasLib.Topology.MetricSpace.Sphere
 public import ReasLib.Topology.Sequences
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# The endpoint sequence and its limiting circle
+
+The endpoint sequence interleaves cycle-boundary points at even indices
+and intermediate points at odd indices. The limiting circle with center
+`C` and scale `G` is the image of the unit sphere under `v ↦ C + G • v`.
+For positive `G` it is a nonempty compact metric sphere. Its union with
+the range of the endpoint sequence is closed if every cluster point of the
+sequence belongs to the circle.
+-/
 
 public section
 

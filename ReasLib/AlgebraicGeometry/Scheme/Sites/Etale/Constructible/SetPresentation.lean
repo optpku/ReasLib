@@ -15,6 +15,16 @@ public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.Data.Finite.Defs
 
+/-!
+# Finite presentations by sheafified representables
+
+For sheaves of sets on the small étale site, this module defines two presentation
+predicates. The first asks for an isomorphism to a finite coproduct of sheafified
+representables attached to quasi-compact, quasi-separated étale objects. The
+second asks for an isomorphism to the coequalizer of two parallel arrows between
+such finite coproducts.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.FDeriv.Estimates
@@ -8,6 +13,20 @@ public import ReasLib.Analysis.Matrix.FrobeniusOperatorNorm
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
+
+/-!
+# Error bounds for forward-difference Jacobians
+
+For a differentiable map on an open convex set with `γ`-Lipschitz
+Fréchet derivative, a forward difference along a unit basis vector has
+column error at most `(γ / 2) * |h|` when the step is nonzero and both
+sample points lie in the set.
+
+The column estimate gives the same bound in the induced `ℓ¹` matrix norm
+for standard `ℓ¹` coordinates. For maps between Euclidean spaces of
+dimension `n` on a ball, it also bounds the maximum entry and yields an
+operator norm estimate with the factor `√(n * n)`.
+-/
 
 public section
 

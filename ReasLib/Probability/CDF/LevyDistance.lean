@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Probability.CDF.Convergence
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.Topology.Algebra.Module.Cardinality
+
+/-!
+# The Lévy distance for distribution functions
+
+The Lévy distance is the infimum of the radii for which one CDF lies between
+two copies of the other shifted horizontally and vertically by that radius.
+The distance is symmetric, vanishes exactly when the functions agree, and
+satisfies the triangle inequality. It is bounded above by the Lévy–Prokhorov
+distance of the associated measures.
+
+Convergence to zero in Lévy distance is equivalent to weak convergence of the
+distribution functions, meaning pointwise convergence at continuity points of
+the limit. The module also relates this convergence to weak convergence of the
+associated probability measures.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -17,6 +18,19 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 import Mathlib.Probability.Notation
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Tactic.NthRewrite
+
+/-!
+# Stopping continuous martingales
+
+Stopping preserves continuity of the sample paths. A continuous martingale remains a
+martingale when stopped at a countable-range or deterministically bounded stopping time.
+The bounded-time result uses `L¹` convergence of the dyadic approximations. A bounded
+continuous martingale remains a martingale under arbitrary stopping.
+
+The stopped value has its initial expectation when the stopping time is bounded, or
+when the process is bounded and the stopping time is finite. Stopping also preserves
+the local martingale property for continuous local martingales.
+-/
 
 public section
 

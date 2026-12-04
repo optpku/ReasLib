@@ -8,6 +8,14 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 
+/-!
+# Restriction of scalars along an isomorphism of ring sheaves
+
+On each object of the site, the ring homomorphism induced by a sheaf isomorphism
+followed by the one induced by its inverse is the identity. This identifies the
+composite coefficient map for the corresponding round trip of scalar restrictions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

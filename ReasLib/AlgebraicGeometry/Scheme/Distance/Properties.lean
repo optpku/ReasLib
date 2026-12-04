@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.Catenary.Basic
 public import ReasLib.Topology.Specialization.Dimension
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Distance chains, specialization and dimension
+
+This module collects distance chains on Noetherian schemes and the reduced
+closed subschemes given by point closures. It also exports tools for studying
+such chains through Noetherian open subschemes, catenarity of prime spectra,
+dimension functions on specialization orders, and topological Krull dimension.
+-/
+
 @[expose] public section
 
 open Set TopologicalSpace

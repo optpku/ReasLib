@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Independence.IID
@@ -9,6 +15,23 @@ import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 import Mathlib.Probability.BorelCantelli
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Large jumps in i.i.d. sequences
+
+For an i.i.d. real sequence with a nonintegrable common law, the absolute
+tail probabilities summed over positive integer thresholds diverge. The
+corresponding events are independent, so the second Borel–Cantelli lemma
+gives infinitely many exceedances almost surely, also at every fixed
+positive integer multiple of the thresholds.
+
+For nonnegative i.i.d. variables with infinite mean, this yields an almost
+sure extended-real limit superior of `+∞` for `Xₙ / n`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

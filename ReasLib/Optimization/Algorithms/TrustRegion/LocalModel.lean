@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import ReasLib.Analysis.Convex.PartialInfimum
+
+/-!
+# Local-model decrease on a closed ball
+
+At a center `x`, the decrease is the objective value `f x` minus the
+infimum of the local model over the closed ball about `x`. The definition
+uses the extended-real partial infimum and restricts to centers where it
+is finite. A lower bound on the model over the ball suffices for finiteness
+and gives the corresponding formula with the real infimum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 4.
+-/
 
 @[expose] public section
 

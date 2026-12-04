@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.FeasibleRegion
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
 public import ReasLib.Optimization.MixedInteger
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Mixed-integer split hulls and closures
+
+A split uses an integer linear form on the integer block and two consecutive
+integer thresholds. The split hull is the convex hull of the two parts of the
+set on opposite sides of the resulting open slab. Concatenating the two
+coordinate blocks sends it to the ordinary split hull with zero coefficients
+on the continuous block.
+
+The mixed split closure intersects these hulls over all nonzero integer
+normals and integer thresholds. With an empty integer block the family is
+empty and the closure is the whole space.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.
+-/
 
 open scoped Matrix
 

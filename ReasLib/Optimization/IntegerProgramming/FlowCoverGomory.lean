@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
@@ -7,6 +13,21 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A Gomory mixed-integer representation of a flow-cover inequality
+
+A flow-cover bound is equivalent to a single normalized Gomory mixed-integer
+inequality evaluated on two blocks. The integer block consists of the complemented
+selectors and the continuous block consists of the capacity slacks. The tableau
+row has right-hand side `1 / 2`, with coefficients determined by the cover excess
+and equal to zero off the cover.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 7.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.AffineMinorant.Proper
@@ -9,6 +15,20 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Jensen inequalities for extrema over balls
+
+A convex combination of points in two open balls of equal radius lies in the ball
+of that radius centered at the same combination of their centers. This gives
+Jensen concavity for the local supremum of a Jensen-concave extended-real function
+and bounds the local infimum at a combined center by the infimum of weighted
+values from the two original balls.
+
+The module also relates Jensen convexity on the whole space to epigraph convexity,
+treats extension by positive infinity outside a convex set, and gives estimates
+for local extrema when infinite values occur or an affine lower bound is available.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.QuadraticAffine
@@ -7,6 +12,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+
+/-!
+# Convexity of quadratic-affine functions
+
+For a symmetric real matrix `Q`, the function
+`x ↦ (1 / 2) * xᵀQx + aᵀx + α` is convex exactly when `Q` is positive
+semidefinite. Convexity forces the quadratic form to be nonnegative by testing
+the midpoint of `x` and `-x`. Positive semidefiniteness also implies convexity
+of the set defined by the corresponding quadratic inequality.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4.
+-/
 
 public section
 

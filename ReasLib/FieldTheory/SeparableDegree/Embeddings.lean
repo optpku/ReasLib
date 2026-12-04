@@ -9,6 +9,15 @@ module
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Separable degree and field embeddings
+
+For a finite extension `K/F`, `Field.sepDegree_eq_natCard_algHom_of_isAlgClosed`
+identifies the cardinal-valued separable degree with the number of `F`-embeddings
+of `K` into an algebraically closed extension `L` of `F`. The result passes through
+`finSepDegree`, the natural-number-valued separable degree.
+-/
+
 @[expose] public section
 
 universe u v w

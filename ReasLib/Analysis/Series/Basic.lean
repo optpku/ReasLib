@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# One-based infinite series
+
+`partialSumsFromOne` sums a sequence from index one. The convergence
+predicates use Mathlib's `HasSum` and `Summable` on the shifted sequence.
+The Cauchy condition on consecutive partial sums is equivalent to
+uniform smallness of finite tail sums far enough along the series.
+
+For nonnegative real terms, boundedness of the partial sums
+characterizes convergence. Termwise comparison transfers convergence
+to smaller nonnegative series, and absolute convergence implies
+convergence in a complete normed additive group.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 2, Section 2.5.
+-/
 
 namespace ReasLib
 

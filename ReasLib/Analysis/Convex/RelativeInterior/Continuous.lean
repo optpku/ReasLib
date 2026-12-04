@@ -13,6 +13,22 @@ import ReasLib.Analysis.Convex.ImproperFunction
 import ReasLib.Topology.Instances.EReal.Function
 import Mathlib.Topology.Instances.EReal.Lemmas
 
+/-!
+# Continuity on relative interiors of effective domains
+
+An extended-real convex function on a finite-dimensional real coordinate
+space is continuous on the relative interior of its effective domain
+and on every relatively open convex subset of that domain. For a proper
+function the proof uses the continuity of its real part. In the improper
+case the function is constant at negative infinity on the relative
+interior. A convex real-valued function on the whole coordinate space is
+therefore continuous everywhere.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 7 and 10.
+-/
+
 public section
 
 /-- If the real part of an extended-real function is convex on its effective domain, it is

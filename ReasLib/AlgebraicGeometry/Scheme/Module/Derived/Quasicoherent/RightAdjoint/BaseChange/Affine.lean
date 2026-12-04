@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocallyOfType
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
 public import ReasLib.RingTheory.RingHom.Perfect.Basic
 
+/-!
+# Affine inputs to right-adjoint base change
+
+This module collects the affine-scheme and commutative-algebra inputs for base change
+of right adjoints on derived categories with quasicoherent cohomology. It re-exports
+derived pullback, perfect ring maps, and finite Tor dimension for morphisms of ringed
+spaces, along with the scheme-theoretic finiteness and flatness conditions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory DerivedCategory.Plus.CohomologyIn

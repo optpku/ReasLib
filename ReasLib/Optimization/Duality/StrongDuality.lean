@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -9,6 +14,20 @@ public import ReasLib.Optimization.Duality.FeasibleSet
 public import ReasLib.Optimization.Duality.Lagrangian
 public import ReasLib.Optimization.Problems.ConvexProgram
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
+
+/-!
+# Strong Lagrangian duality for convex inequalities
+
+Weak duality bounds the dual objective at every nonnegative multiplier by
+the primal optimum. Under the Slater condition, the perturbation value
+function has a subgradient at zero. Taking its negative coordinates
+gives a feasible multiplier whose dual value equals the primal optimum,
+proving both strong duality and dual attainment.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

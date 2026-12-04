@@ -9,6 +9,16 @@ module
 public import Mathlib.SetTheory.ZFC.VonNeumann
 public import Mathlib.ModelTheory.Substructures
 
+/-!
+# Reflection of set-theoretic formulas
+
+The first-order language of set theory has a single binary relation symbol for
+membership, interpreted by membership on `ZFSet`. Each set determines a
+substructure whose elements are the members of that set. A formula is reflected
+by the set if its truth in the substructure agrees with its truth in `ZFSet`
+for every assignment of its free variables from the substructure.
+-/
+
 @[expose] public section
 
 universe u v w

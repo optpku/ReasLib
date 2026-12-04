@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Objective gaps and global minima
+
+If `xStar` globally minimizes a real-valued objective `f`, then the gap from
+`f (x hatK)` to the minimum is at least the difference between `f (x hatK)`
+and `f (x (N + 1))`. The bound follows by comparing the minimum with the
+objective value at `x (N + 1)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 4.
+-/
 
 public section
 

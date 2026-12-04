@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Vec
+
+/-!
+# Vectorizing rectangular matrices
+
+Column-stacked vectorization indexes each matrix entry by its column followed by
+its row. Reconstructing the matrix by swapping these indices is inverse to
+vectorization in both directions.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

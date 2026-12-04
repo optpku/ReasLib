@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.GramCacheSoundness
+
+/-!
+# Positive Gram bounds for the period-1024 support tests
+
+The cached intervals have positive lower endpoints for all 1024 comparisons in
+each block, including the comparisons with the origin. The interval for the
+scaled multiplier displacement paired with itself also has a positive lower
+endpoint. Cache soundness transfers these inequalities to the direct integer
+Gram evaluator.
+-/
 
 public section
 

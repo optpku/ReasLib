@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import ReasLib.Optimization.NonnegativeOrthant.CriticalPoint
 public import ReasLib.Analysis.InnerProductSpace.OrthantProjection
 public import ReasLib.Optimization.Algorithms.GradientDescent.Projected
+
+/-!
+# Projected-gradient stationarity on the nonnegative orthant
+
+A critical point on the orthant is fixed by every projected-gradient step with
+positive step size. Coordinatewise, a positive coordinate has zero gradient,
+and a zero coordinate with nonnegative gradient is projected back to zero.
+The fixed-point equation also holds at feasible local minimizers under the
+first-order hypotheses.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

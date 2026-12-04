@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Affine
 
+/-!
+# Scheme limit setup for closed immersions
+
+This module re-exports the affine-transition limit setup for morphisms between
+quasi-compact, quasi-separated schemes over a fixed stage. The setup describes
+base change to later stages and to the inverse limit.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

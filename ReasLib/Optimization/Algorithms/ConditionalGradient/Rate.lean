@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Stepsize
@@ -8,6 +14,19 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Step-size estimates for conditional-gradient rates
+
+The diminishing step size `2 / (k + 2)` lies in the unit interval at every iteration.
+For a nonnegative gap, the adaptive step size minimizes the quadratic upper model of
+the objective change over that interval. When the quadratic coefficient vanishes,
+a full step minimizes the resulting linear model.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
 public import ReasLib.Analysis.Convex.ProperFunctionOn
+
+/-!
+# The subgradient supporting inequality
+
+`SatisfiesSubgradientInequality` expresses affine lower support for an extended-real-valued
+function, and `subgradientInequalitySet` collects all algebraic slopes that satisfy it.
+This set agrees with the algebraic subdifferential on the effective domain. If the
+effective domain is nonempty, the supporting inequality forces the base point to lie in
+it, so the two sets agree everywhere. For a proper convex function on a real coordinate
+space, a supporting slope forces the value at the base point to be finite.
+
+The zero functional satisfies the supporting inequality exactly at global minimizers.
+At the origin, supporting the function with a negative slope is equivalent to making
+the origin a global minimizer by adding the corresponding linear functional.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.OrthogonalGroup
 public import ReasLib.Analysis.FunctionSymmetry.SymmetricFunction
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
+
+/-!
+# Norm-dependent functions
+
+An extended-real-valued function is norm-dependent if it factors through
+the norm via a proper scalar profile that is infinite at negative
+arguments. On a finite-dimensional Euclidean coordinate space with a
+nonempty index type, this is equivalent to properness and invariance under
+all orthogonal matrices. The equivalence uses the fact that vectors of
+equal norm lie in the same orthogonal orbit.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Curve duality and cohomology vanishing
+
+This module combines the curve duality imports with tools for coherent and
+invertible sheaves, generation by sections, and exactness. The cohomology
+imports cover the global-section ring action and higher-cohomology vanishing
+for coherent sheaves with zero-dimensional support.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

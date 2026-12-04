@@ -11,6 +11,20 @@ public import ReasLib.Analysis.Convex.Conjugate.FamilySupremum
 public import ReasLib.Analysis.Convex.ExtendedIndicator.Intersection
 public import ReasLib.Analysis.Convex.AffineFunction
 
+/-!
+# Support functions of unions and intersections
+
+The support function of the convex hull of a union is the pointwise supremum
+of the individual support functions. For a nonempty family of nonempty convex
+sets, the support of the intersection of their closures is the closure of
+the convex hull of their support functions. A common point of the closures
+gives a linear minorant for that convex hull and ensures it is proper.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 16.
+-/
+
 public section
 
 open scoped Matrix

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Data.Finset.Piecewise
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.IntegerProgramming.CornerPolyhedron
 public import ReasLib.Optimization.IntegerProgramming.GomoryMixedInteger
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Tactic.Linarith
+
+/-!
+# Gomory mixed-integer cuts for the corner polyhedron
+
+A basic tableau row with fractional right-hand side yields a valid cut for the
+corner polyhedron. The first `p` coordinates are treated as integer variables,
+and the tableau row is extended by zero outside the nonbasic indices. The cut is
+identified with the normalized Gomory mixed-integer halfspace for those data.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 6.
+-/
 
 open scoped BigOperators Matrix
 

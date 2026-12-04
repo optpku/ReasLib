@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.Exact
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.Comparison
 
+/-!
+# Derived coherator tools for Mayer–Vietoris arguments
+
+This module reexports the triangulated functor interface for the derived
+coherator and the comparison tools for restricting to open subschemes and
+applying derived pushforward.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

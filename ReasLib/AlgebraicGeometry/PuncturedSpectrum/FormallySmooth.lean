@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FormallySmooth
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.Purity
 
+/-!
+# Formal smoothness and purity of punctured spectra
+
+This module re-exports the scheme-level module on formal smoothness and finite étale covers
+together with purity for a local ring. The local purity condition says that restriction from
+the spectrum to its punctured open is essentially surjective on finite étale covers.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

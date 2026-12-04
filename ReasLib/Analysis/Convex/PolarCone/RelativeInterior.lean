@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolarCone.Coordinate
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import ReasLib.Analysis.Convex.InfimalConvolution.Indicator
 import ReasLib.Analysis.Convex.SupportFunction.Coordinate
 import ReasLib.Analysis.Convex.SupportFunction.FiniteConvolution
+
+/-!
+# Polars of cone intersections
+
+For a finite family of nonempty convex cones with a common Euclidean relative interior
+point, the negative polar of the intersection is the Minkowski sum of the negative
+polars. The proof uses the infimal convolution formula for the support function of
+the intersection and the identification of a cone's support function with the
+indicator of its negative polar.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 16.
+-/
 
 public section
 

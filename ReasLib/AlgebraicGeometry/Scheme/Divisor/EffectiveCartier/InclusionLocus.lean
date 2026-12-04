@@ -18,6 +18,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Avoiding generic points in fibres
+
+For schemes `X` and `T` over a field `k`, this module defines
+`AlgebraicGeometry.Curve.avoidsGenericPointOnFibers` for a closed subscheme of
+`X ×ₖ T`. The condition says that on every fibre of the projection to `T`,
+the restricted ideal sheaf defines a closed subscheme whose support omits
+every generic point of that fibre.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

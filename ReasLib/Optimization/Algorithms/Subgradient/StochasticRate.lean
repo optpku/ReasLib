@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.Notation
@@ -17,6 +23,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.SpecialFunctions.HarmonicTail
 import ReasLib.Optimization.Algorithms.Subgradient.FundamentalInequality
+
+/-!
+# Diameter-based rate for stochastic projected subgradient
+
+For a constrained convex problem, the step sizes use the half squared
+diameter bound of the feasible set and the oracle's second-moment bound.
+Conditional expectation turns the one-step squared-distance estimate into
+a bound on weighted expected objective gaps. Summing over the latter half of
+the run gives an explicit bound on the expected running-best gap proportional
+to `1 / √(k + 2)` for `k ≥ 2`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 namespace StochasticProjectedSubgradient
 

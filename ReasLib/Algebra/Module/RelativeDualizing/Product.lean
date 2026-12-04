@@ -13,6 +13,19 @@ public import Mathlib.RingTheory.Finiteness.Prod
 public import ReasLib.Algebra.Category.ModuleCat.Product
 public import ReasLib.Algebra.Module.RelativeDualizing
 
+/-!
+# Products of algebras in relative duality
+
+The `Algebra.Product` scope gives a product of two algebra extensions its
+coordinatewise algebra structure and the corresponding scalar tower over a
+common base. On spectra this product map is an open immersion when the two
+component maps are open immersions.
+
+The product of two finite-type quasi-finite algebras over the same base is
+again finite-type quasi-finite. The proof identifies each fiber of the product
+with the product of the two fibers.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

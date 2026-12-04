@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.ForwardDiff
@@ -9,6 +14,21 @@ public import ReasLib.Analysis.InverseProblems.TSVD.Objective
 public import ReasLib.Analysis.InverseProblems.TSVD.Reconstruction
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# One-mode changes in TSVD estimation risk
+
+Adding a singular mode removes the squared right singular coefficient of
+the signal from the error and adds the squared left singular coefficient
+of the noise divided by the squared singular value. For square-integrable
+noise the expected increment uses the noise coefficient's second moment.
+Exact algebraic decay and a mode second moment of `σ² / n` give power-law
+formulas for the backward and forward differences of the estimation risk.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

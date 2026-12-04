@@ -1,9 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import ReasLib.MeasureTheory.BorelSpace.Pi
 
 import Mathlib.Data.Fintype.Order
+
+/-!
+# Uniqueness of probability measures
+
+Two probability measures agreeing on a generating π-system agree on the whole
+σ-algebra, since both have total mass one. On a finite product of Borel real
+lines, this gives uniqueness from the masses of all closed lower orthants.
+-/
 
 public section
 

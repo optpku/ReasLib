@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IntegerHalfspace
@@ -6,6 +12,22 @@ public import ReasLib.Optimization.MixedInteger.LatticeConvexHull
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Normed.CoordinateDual
+
+/-!
+# Convex hulls of mixed-integer halfspaces
+
+A single weak inequality with a nonzero continuous coefficient has the
+original real halfspace as the convex hull of its mixed-integer points.
+If the continuous row vanishes, the hull is a cylinder over the rounded
+integer halfspace obtained by normalizing the integer row by its gcd.
+When both rows vanish, the sign of the bound determines whether the hull
+is empty or the whole space.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

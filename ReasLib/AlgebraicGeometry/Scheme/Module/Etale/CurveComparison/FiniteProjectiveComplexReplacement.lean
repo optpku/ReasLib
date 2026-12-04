@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteFreeModuleResolution
 
+/-!
+# Initial stage of a projective chain complex replacement
+
+A stage for replacing a chain complex `K` of modules records a projective
+module, its outgoing differential, and its comparison map to the corresponding
+term of `K`. In degree zero the projective module is free on the elements of
+`K.X 0`. Its comparison map evaluates each basis vector at the element indexing
+it, and its differential has zero target.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open scoped ZeroObject

@@ -8,6 +8,14 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 
+/-!
+# Split equalizers and coequalizers
+
+This module re-exports split equalizers and split coequalizers from Mathlib.
+The splitting data give the corresponding limit and colimit universal
+properties, and every functor preserves these splittings.
+-/
+
 @[expose] public section
 
 universe v u

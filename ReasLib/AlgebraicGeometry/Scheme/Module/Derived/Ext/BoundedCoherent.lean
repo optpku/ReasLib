@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import ReasLib.CategoryTheory.GradedObject.Duality
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Derived Ext and bounded coherent cohomology
+
+This module re-exports the affine-base module structure on derived Ext groups,
+perfect complexes, and the derived categories with bounded or quasicoherent
+cohomology. It also exposes coherent scheme modules, proper morphisms, and
+duality pairings of graded vector spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

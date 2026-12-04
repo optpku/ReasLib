@@ -15,6 +15,18 @@ public import Mathlib.RingTheory.Artinian.Defs
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
+/-!
+# Residue-field duals of local rings
+
+The submodule of a module annihilated by the maximal ideal carries a natural
+action of the residue field. The residue field also acts on its dual over the
+local ring by precomposition with multiplication.
+
+For a self-injective Artinian local ring, this dual is one-dimensional over the
+residue field. An embedding of the residue field into the ring spans the dual by
+the extension property of injective modules.
+-/
+
 @[expose] public section
 
 universe u v w

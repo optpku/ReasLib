@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.GeometricGenus
 
+/-!
+# Numerical and genus data for special fibres
+
+This module re-exports the numerical-type setup for special fibres of regular
+models and the topological genus of a numerical type, given by the edge count
+plus one minus the vertex count. The imports also expose global-sections
+cohomology, properness of fibres, and the geometric genus API for curves and
+their components.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

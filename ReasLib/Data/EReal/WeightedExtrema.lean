@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Data.EReal.PositiveScaling
 public import ReasLib.Data.EReal.Supremum
+
+/-!
+# Weighted infima and suprema in the extended reals
+
+Multiplication by a positive real scalar is an order isomorphism of `EReal`, so it
+commutes with indexed infima and suprema. For independently indexed families, the
+module bounds a weighted sum of suprema by the supremum over pairs. It also bounds
+the infimum of pairwise sums by the sum of the separate infima when those infima
+are not opposite infinities.
+
+Negation interchanges suprema and infima, including nested suprema of infima.
+The module also records the one-sided inequality for negating a sum in `EReal`.
+-/
 
 @[expose] public section
 

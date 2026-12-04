@@ -8,6 +8,13 @@ module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite
 
+/-!
+# Acyclicity of finite filtered cochain complexes
+
+A cochain complex of finite filtered objects in an abelian category is filtered acyclic
+when its associated graded cochain complex has zero cohomology in every degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

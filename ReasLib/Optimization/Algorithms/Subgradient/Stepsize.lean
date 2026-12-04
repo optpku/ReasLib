@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import Mathlib.Data.Real.Sqrt
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+
+/-!
+# Stepsizes for projected subgradient methods
+
+The half-squared-diameter rule uses `√(2 Θ) / (L √(k + 1))`. Its
+adaptive version replaces `L` by the selected direction norm when that
+norm is positive. The dynamic rule uses `1 / (‖v‖ √(k + 1))` for a
+nonzero direction and `1 / L` at zero.
+
+For nonnegative stepsizes tending to zero whose prefix sums diverge,
+the ratio of the prefix sum of squares to the prefix sum of the
+stepsizes tends to zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

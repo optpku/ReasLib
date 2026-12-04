@@ -19,6 +19,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Units
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.EtaleOrders
 
+/-!
+# Closed-point sheaves for the étale fundamental exact sequence
+
+For a smooth curve over an algebraically closed field, this file defines
+the skyscraper sheaf of integers on the small étale site at each closed
+point. It is the direct image of the constant integer sheaf along the
+map from the spectrum of the point's residue field.
+
+The file forms the coproduct of these sheaves and defines its comparison
+map to the product. The map from each summand to the corresponding
+factor is the identity, and all other components are zero.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Etale.Small

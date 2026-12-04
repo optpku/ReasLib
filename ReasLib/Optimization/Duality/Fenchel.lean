@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
+
+/-!
+# Fenchel dual objectives
+
+Splitting the primal sum `f x + g x` introduces the equality constraint
+`x = z`. For proper extended-real functions, taking the infimum of the split
+Lagrangian gives the Fenchel dual objective `-f*(y) - g*(-y)`. Its supremum over
+the algebraic dual space is the dual problem value. The module also defines a
+dual objective for a composite primal function and proves that every dual
+evaluation bounds every primal evaluation from below.
+-/
 
 @[expose] public section
 

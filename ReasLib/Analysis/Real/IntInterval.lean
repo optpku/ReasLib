@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Real.RatInterval
 import Mathlib.Tactic.SimpRw
+
+/-!
+# Interval arithmetic with integer endpoints
+
+An integer endpoint pair represents a rational interval after division by a
+common denominator. On a positive grid, the product bounds are the minimum
+and maximum of the four integer endpoint products divided by the square of the
+denominator.
+
+The enclosure lemmas cover addition, negation, subtraction, integer scaling,
+and list sums. Multiplying the common denominator by a positive integer
+encloses the original value divided by that integer.
+-/
 
 @[expose] public section
 

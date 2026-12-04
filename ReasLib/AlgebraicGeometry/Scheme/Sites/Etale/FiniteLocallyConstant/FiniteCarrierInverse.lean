@@ -9,6 +9,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant
 public import Mathlib.Algebra.Category.Grp.ZModuleEquivalence
 public import Mathlib.CategoryTheory.Sites.Adjunction
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Coproduct
+
+/-!
+# Integer-module sheafification for finite locally constant sheaves
+
+The equivalence between integer modules and abelian groups transports weak
+sheafification from abelian presheaves to presheaves of integer modules.
+The forgetful functors from integer modules to abelian groups and to types
+preserve sheafification.
+
+These instances accompany the small étale contexts for finite abelian
+sheaves, linear frames, and sheaves of modules over a finite ring on a
+connected scheme with a chosen geometric point.
+-/
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite AlgebraicGeometry
 open AlgebraicGeometry.Scheme

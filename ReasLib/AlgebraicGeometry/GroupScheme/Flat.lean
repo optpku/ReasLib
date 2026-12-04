@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
+/-!
+# Flatness of group scheme multiplication
+
+If `T` is flat over `S` and `ψ : T ⟶ G` is a morphism over `S` to a group
+scheme, the map `T ×ₛ G ⟶ G` given by left multiplication by `ψ` is flat. It is
+the composite of a translation automorphism of `T ×ₛ G` and the projection to
+`G`, which is a base change of `T ⟶ S`. Taking `ψ` to be the identity gives
+flatness of the multiplication morphism of a flat group scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

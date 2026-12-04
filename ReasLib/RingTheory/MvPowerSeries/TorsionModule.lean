@@ -13,6 +13,16 @@ public import ReasLib.Algebra.Module.IdealPower.Predicate
 public import ReasLib.Algebra.Module.Injective.Hull
 public import ReasLib.RingTheory.MvPowerSeries.Derivation
 
+
+/-!
+# Imports for torsion modules over multivariate power series rings
+
+This module re-exports tools for ideal-power torsion and injective hulls,
+together with module direct sums and residue fields of local rings. It also
+re-exports multivariate power series inversion and the coefficient formula
+for formal partial derivatives.
+-/
+
 @[expose] public section
 
 universe u v w

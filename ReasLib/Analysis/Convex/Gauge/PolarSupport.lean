@@ -12,6 +12,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Polar gauges, support functions, and polar sets
+
+The polar gauge of an extended-real gauge is the coordinate support
+function of its unit sublevel. Consequently, the unit sublevel of the
+polar gauge is the unit polar of the original unit sublevel.
+
+For a nonempty set whose nonnegative dilates cover the space, its
+coordinate support equals the polar of its real Minkowski gauge.
+The module also relates mutual polarity of sets to mutual polarity
+of their real gauges under the stated closedness, convexity, and
+covering hypotheses.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped Matrix Pointwise

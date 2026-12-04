@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Leading digits in a natural-number base
+
+The leading digit of a nonzero natural number `n` in base `p > 1` is the natural
+quotient of `n` by the largest power of `p` at most `n`. It equals a digit
+`d` with `1 ≤ d < p` exactly when the fractional part of `Real.logb p n`
+lies in the half-open interval from `Real.logb p d` to `Real.logb p (d + 1)`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20, for the
+  application to the leading digits of powers.
+-/
 
 public section
 

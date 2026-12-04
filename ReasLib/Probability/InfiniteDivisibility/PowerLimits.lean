@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.InfiniteDivisibility.CharacteristicFunction
@@ -17,6 +23,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Limits of powers of characteristic functions
+
+For a sequence of characteristic functions on the real line, pointwise convergence
+of the `n`th powers to a limit continuous at zero is equivalent to pointwise
+convergence of the increments from one multiplied by `n` to a limit continuous
+at zero. The power limit is nonvanishing and is the exponential of the scaled
+increment limit. This gives a characterization of infinitely divisible
+characteristic functions by power limits and shows that infinite divisibility
+of probability laws is preserved under weak sequential limits.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

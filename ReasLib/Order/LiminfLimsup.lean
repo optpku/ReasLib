@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.Order.LiminfLimsup
 public import ReasLib.Data.Set.MonotoneSequence
+
+/-!
+# The cofinite limsup along a finite exhaustion
+
+For a family in a complete lattice, the supremum over the complement of a discarded
+set decreases as that set grows. Any finite set of indices is contained in some
+stage of an increasing exhaustion. Consequently, the cofinite limsup is the
+infimum of the complementary suprema along any increasing exhaustion by finite sets.
+-/
 
 public section
 

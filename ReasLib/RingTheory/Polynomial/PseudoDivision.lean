@@ -11,6 +11,20 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Sign.Basic
 import Mathlib.Tactic.Ring
 
+/-!
+# Sign-preserving polynomial pseudo-division
+
+The cancellation steps multiply the dividend by the square of a chosen divisor
+coefficient and subtract a multiple of the divisor to eliminate a prescribed
+term. They use only ring operations and commute with coefficient specialization.
+
+Given a bound on the specialized dividend degree and a fixed positive specialized
+divisor degree, iteration produces a single remainder over the coefficient ring.
+Under every real specialization satisfying those degree conditions, the remainder
+has smaller degree than the divisor and preserves the dividend's sign at each
+root of the divisor.
+-/
+
 @[expose]
 public section
 

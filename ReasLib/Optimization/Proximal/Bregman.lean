@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Optimization.BregmanFDeriv
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Bregman proximal minimization
+
+At a feasible base point `z`, the Bregman proximal objective adds the
+dual pairing `g(x - z)` to the divergence from `z) to `x`. The map
+`bregmanProx` selects a minimizer over the feasible set when one exists
+and returns `z` otherwise.
+-/
 
 @[expose] public section
 

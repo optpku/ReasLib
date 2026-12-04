@@ -11,6 +11,16 @@ public import ReasLib.LinearAlgebra.ExteriorAlgebra.Prod
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+/-!
+# Homogeneous projections and descent on exterior powers
+
+`ModuleCat.exteriorPower.homogeneousProjection` uses the graded direct-sum
+decomposition of the exterior algebra to extract its degree-`n` component.
+Given a surjective induced map on degree-`n` exterior powers,
+`ModuleCat.exteriorPower.descOfSurjective` factors a linear map through that
+surjection when it vanishes on the kernel.
+-/
+
 @[expose] public section
 
 open CategoryTheory

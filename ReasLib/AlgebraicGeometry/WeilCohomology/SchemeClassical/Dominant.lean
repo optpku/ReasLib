@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Nontrivia
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Pushforward
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 
+/-!
+# Dominant morphisms and classical Weil cohomology
+
+Dominance of a scheme morphism means that its image on the underlying
+spaces is dense. This module brings the underlying maps of scheme
+morphisms into the classical cohomology setting, alongside the imports
+for nontriviality and cohomological pushforward.
+-/
+
 @[expose] public section
 
 noncomputable section

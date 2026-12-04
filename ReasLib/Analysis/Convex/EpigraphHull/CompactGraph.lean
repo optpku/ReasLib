@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EpigraphHull
@@ -8,6 +14,19 @@ import Mathlib.Analysis.Convex.Combination
 import Mathlib.Topology.Algebra.Group.Pointwise
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Linarith
+
+/-!
+# Convex envelopes from compact graphs
+
+Extend a continuous real-valued function on a nonempty compact subset of a finite-dimensional
+coordinate space by positive infinity outside that subset. Its convex hull function is closed
+and proper. Its epigraph is the sum of the convex hull of the restricted graph and the upward
+vertical ray.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 17.
+-/
 
 public section
 

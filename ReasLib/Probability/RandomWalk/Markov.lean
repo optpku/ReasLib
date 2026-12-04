@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.PartialSum
@@ -12,6 +18,24 @@ import ReasLib.Probability.Kernel.MapWithInput
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Probability.HasLawExists
 import Mathlib.Probability.Kernel.CondDistrib
+
+/-!
+# Translation-invariant Markov chains as integer walks
+
+A translation-invariant transition matrix on the integers is determined by
+its row at zero. Adding independent increments with this law gives a process
+whose conditional next-step law is the origin row translated by the current
+position.
+
+The module constructs a walk with the initial state carried as a separate
+coordinate and compares its finite histories with direct partial sums and
+random-mapping trajectories. These constructions recover the finite-dimensional
+laws of a chain with the given transition matrix.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

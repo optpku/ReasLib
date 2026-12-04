@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Geome
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Normal.FiberCriterion
 public import ReasLib.AlgebraicGeometry.Scheme.Normal.Connected
 
+/-!
+# Geometrically integral fibers and étale neighborhoods
+
+This module gathers geometric integrality and the setup for geometrically connected fibers
+over étale neighborhoods. It also re-exports the fiber criterion for normal morphisms and
+the relation between connectedness and integrality for normal schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

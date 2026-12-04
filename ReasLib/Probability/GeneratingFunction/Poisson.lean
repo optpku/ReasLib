@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GeneratingFunction.Convergence
@@ -13,6 +19,21 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Poisson approximation by probability generating functions
+
+The Poisson law of rate `λ` has generating function `exp (λ * (z - 1))`.
+For laws whose generating functions are countable products of Bernoulli
+factors, convergence of the row sums of the Bernoulli parameters to `λ`
+and of the row suprema to zero gives pointwise convergence on `[0, 1]`.
+A logarithmic error estimate controls the products, and convergence of
+the generating functions then gives convergence of each singleton mass.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 public section
 

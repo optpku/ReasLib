@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.CategoryTheory.GradedObject
 public import ReasLib.AlgebraicGeometry.Scheme.Module.TensorPower
 
+/-!
+# Modules for relative Proj
+
+This module re-exports sheaves of modules on schemes, graded objects in a category, and
+integer-indexed tensor powers of invertible sheaves. These imports provide the language of
+sheaves, gradings, and tensor twists for relative Proj.
+-/
+
 @[expose] public section
 
 noncomputable section

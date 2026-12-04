@@ -20,6 +20,16 @@ public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Sites.Subcanonical
 
+/-!
+# Relocalization on étale sites of algebraic spaces
+
+This module collects results on localization at scheme charts, adjunctions
+on étale sheaves, and the comparison map into a pullback associated to a
+commutative square with étale vertical maps. It also exports the induced
+morphisms of ringed sites built from étale algebraic spaces and the
+inverse-image construction for modules.
+-/
+
 public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

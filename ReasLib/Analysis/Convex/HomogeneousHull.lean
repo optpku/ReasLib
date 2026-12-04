@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -5,6 +10,25 @@ public import ReasLib.Analysis.Convex.PartialInfimum
 public import ReasLib.Analysis.Convex.RightScalarMultiple
 public import Mathlib.Geometry.Convex.Cone.Basic
 import ReasLib.Analysis.Convex.Sublinear.EReal
+
+/-!
+# Positively homogeneous convex hulls of functions
+
+For an extended-real function on a finite real coordinate space,
+the construction adjoins the origin to the convex cone generated
+by the real epigraph and takes the infimum in each vertical fiber.
+For convex input, the resulting function is the greatest positively
+homogeneous convex minorant whose value at the origin is at most zero.
+
+When the input is convex and takes some value below positive infinity,
+the hull is the pointwise infimum of its nonnegative right scalar
+multiples. Positive scalars alone suffice away from the origin or
+when the original value at the origin is below positive infinity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 5 and 9.
+-/
 
 @[expose] public section
 

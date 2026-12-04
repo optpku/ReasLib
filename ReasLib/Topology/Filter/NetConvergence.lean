@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
@@ -6,6 +12,23 @@ public import Mathlib.Topology.ClusterPt
 import Mathlib.Order.Filter.AtTopBot.Tendsto
 import Mathlib.Topology.Continuous
 import Mathlib.Topology.ClusterPt
+
+/-!
+# Convergence and cluster points of nets
+
+A net converges to a point when it is eventually in every neighborhood of that point.
+A cluster point has a net value in every neighborhood on every tail, or equivalently
+is the limit of a subnet obtained by monotone, cofinal reindexing.
+
+Every neighborhood filter is the pushforward of a net's tail filter. The module also
+characterizes continuity at a point by preservation of net limits and membership in
+the closure of a set by the existence of a convergent net with values in that set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 1.
+-/
 
 namespace Filter
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.CoordinateDual
@@ -5,6 +10,17 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Coordinate gradients on real finite products
+
+For a scalar field on `Fin n → ℝ`, `euclideanGradientAt` collects the values of the Fréchet
+derivative on the standard coordinate vectors. The derivative in any direction is the dot
+product with this vector. At a differentiability point, that pairing also gives the derivative
+of the corresponding affine line restriction at zero. Under the coordinate equivalence
+with `EuclideanSpace`, the vector agrees with the coordinates of the inner-product gradient
+of the pulled-back function.
+-/
 
 @[expose] public section
 

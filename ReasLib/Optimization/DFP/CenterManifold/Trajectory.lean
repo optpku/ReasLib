@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.CenterManifold.OrbitGeometry
+
+/-!
+# Trajectories initialized on the DFP slow curve
+
+A single invariant `C⁷` curve yields exact two-stage DFP cycles for all
+sufficiently small positive initial scales. The cycle centers converge,
+and the cycle amplitudes and endpoint gradient norms tend to the same
+positive limit. The endpoints accumulate on the circle given by that
+center and radius. The estimates quantify the radial excess, the cubic
+gradient correction, and the leading step lengths in both phases.
+-/
 
 public section
 

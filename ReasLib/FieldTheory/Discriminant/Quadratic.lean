@@ -12,6 +12,19 @@ public import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 public import ReasLib.FieldTheory.Discriminant
 public import ReasLib.FieldTheory.IntermediateField.SimpleExtension
 
+/-!
+# Discriminants of quadratic field extensions
+
+An inseparable quadratic extension is purely inseparable, has characteristic
+two, and has discriminant square class zero. In characteristic two, a
+separable quadratic extension has a trace-one Artin–Schreier generator and
+discriminant square class one.
+
+In characteristic different from two, a quadratic extension is separable
+and has a trace-zero generator whose square belongs to the base field. That
+square represents the discriminant square class, which is nontrivial.
+-/
+
 @[expose] public section
 
 open scoped IntermediateField

@@ -8,6 +8,17 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CotangentSite.Category
 
+/-!
+# Affine realization of cotangent-site presentations
+
+A presentation on the cotangent site of an algebraic space over `Spec Λ`
+is an étale chart equipped with a map to a polynomial affine scheme over
+the base. The functor `affineScheme` sends each presentation to its
+affine target and each morphism to the induced map between affine targets.
+The map `homToAffine` recovers the scheme morphism from the chart to
+its target.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 noncomputable section

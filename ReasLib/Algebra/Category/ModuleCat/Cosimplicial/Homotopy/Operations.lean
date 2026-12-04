@@ -13,6 +13,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
 
+/-!
+# Homotopy and operations on cosimplicial modules
+
+This module collects the homotopy relation for maps of cosimplicial modules
+alongside change of rings and degreewise adic completion. It also re-exports
+the monoidal structure on module presheaves and the constructions of exterior
+and symmetric powers of their sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite PresheafOfModules

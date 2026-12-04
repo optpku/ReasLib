@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,23 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 public import ReasLib.Optimization.EqualityConstrained.GeneralizedReducedGradient.Trial
 public import ReasLib.Optimization.EqualityConstrained.GeneralizedReducedGradient.Run
 import Mathlib.Tactic.NormNum
+
+/-!
+# The generalized reduced-gradient method
+
+On a split space, the method moves the nonbasic variables along the
+negative reduced gradient and uses a bounded correction loop for the
+basic variables. Backtracking selects a positive step whose corrected
+trial point meets the constraint residual tolerance and strictly
+decreases the objective. The module records the stopping test on the
+reduced-gradient norm and provides run structures that retain the
+stage data or the accepted steps for subsequent analysis.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 11.
+-/
 
 @[expose] public section
 

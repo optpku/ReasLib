@@ -14,6 +14,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Perfect complexes and crystalline cohomology
+
+This module collects the crystalline cohomology imports over an affine base,
+crystals of modules and perfect complexes, together with properness, smoothness
+and adic completion. A complex over a ring is perfect if it is isomorphic in
+the derived category to a bounded complex of finite projective modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

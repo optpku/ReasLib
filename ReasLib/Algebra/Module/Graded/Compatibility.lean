@@ -9,6 +9,17 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.Algebra.GradedMulAction
 
+/-!
+# Compatibility of graded modules and algebras
+
+`GradedModule.IsCompatible` expresses compatibility between a natural-number grading on
+an algebra `B` over `A` and an integer grading on a `B`-module `M` given by a direct sum
+decomposition into `A`-submodules. It requires the `A`- and `B`-actions on `M` to form a
+scalar tower over `A → B`. It also requires a homogeneous element of `B` of degree `n`
+to send the degree-`d` component of `M` into the degree-`(n + d)` component, with `n`
+viewed as an integer.
+-/
+
 @[expose] public section
 
 namespace GradedModule

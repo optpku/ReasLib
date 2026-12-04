@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.LocalizedExtension.Commutation
 public import ReasLib.AlgebraicGeometry.LocalizedChern.ClosedCover
 
+/-!
+# Imports for commutation of localized Chern classes over closed covers
+
+This module gathers the imports for commutation of localized extensions of bivariant
+classes and restriction in Chow cohomology. It also re-exports the closed-cover setup
+for localized Chern classes, bringing together Chow groups of closed covers and
+derived pullback of perfect complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

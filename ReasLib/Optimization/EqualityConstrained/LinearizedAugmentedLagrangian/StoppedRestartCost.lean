@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 /-
@@ -11,6 +17,20 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import ReasLib.Data.ENat.PrefixSum
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRestartBounds
 import Mathlib.Tactic.Ring
+
+/-!
+# Work bounds for safeguarded LALM restarts
+
+A uniform bound on the cost of each stopped attempt bounds the total cost through
+the first accepted attempt. The stochastic gradient count charges one refresh
+batch at each executed refresh and two inner batches at each other executed
+transition. At horizon `K`, refresh period `Q`, and batch sizes `B` and `b`, this
+gives a per-attempt bound of `⌈K/Q⌉ B + 2 K b`.
+
+The expected attempt-count bound gives expected costs for iterations, gradient,
+constraint and Jacobian evaluations, linear system solves, and localization
+membership tests.
+-/
 
 public section
 

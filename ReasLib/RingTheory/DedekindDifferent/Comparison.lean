@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import ReasLib.RingTheory.DedekindDifferent.Integrality
 public import ReasLib.RingTheory.DedekindDifferent.TraceDual
 
+/-!
+# Imports for comparing the Dedekind different and relative duality
+
+This module collects the relative dualizing module and trace element imports
+alongside the Dedekind different and its trace-dual description. It also exports
+the right-factor algebra structure on tensor products and the étale algebra
+setup used after extending scalars to the total ring of fractions.
+-/
+
 @[expose] public section
 
 open scoped Algebra.DualModule TensorProduct Algebra.TensorProduct.Right

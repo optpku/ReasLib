@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import ReasLib.Algebra.GroupAction.Transitivity
+
+/-!
+# The orbit category of a group
+
+The objects of `OrbitCategory G` are indexed by subgroups `H` of `G`. The object
+indexed by `H` represents the left coset space `G ⧸ H` with its transitive
+left `G`-action. Morphisms are equivariant maps of these coset spaces, with
+identity and composition inherited from equivariant maps.
+
+When `G` has a topology, the coset spaces also carry the quotient topology.
+-/
 
 @[expose] public section
 

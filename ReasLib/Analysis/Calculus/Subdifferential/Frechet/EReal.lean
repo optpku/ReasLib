@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Tactic.FieldSimp
@@ -6,6 +12,21 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Defs
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Smooth
+
+/-!
+# Fréchet subgradients of extended-real functions
+
+At a point with finite function value, a Fréchet subgradient gives a local
+affine lower bound up to any positive multiple of the displacement norm.
+The inequality is taken in the extended reals. The subdifferential is
+empty at either infinite value and agrees with the real-valued construction
+for a function coerced from the reals.
+
+A finite-valued local minimum has zero as a Fréchet subgradient. Adding a
+differentiable real-valued term translates the subdifferential by its
+derivative, and multiplying the objective by a positive scalar scales
+the subgradients accordingly.
+-/
 
 @[expose] public section
 

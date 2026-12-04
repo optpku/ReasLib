@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -9,6 +10,15 @@ module
 public import ReasLib.Analysis.Complex.IntBox
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.GramIntervals
+
+/-!
+# Cached Gram intervals for the period-1024 Fourier data
+
+A lookup tree stores 4096 integer numerator intervals, one for each ordered pair
+of vertex types and each cyclic lag. A Gram entry uses the types of its two
+vertices and the second phase minus the first modulo 1024. Sparse pairings sum
+the cached intervals weighted by products of the signed integer coefficients.
+-/
 
 @[expose] public section
 

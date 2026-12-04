@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Restart
 public import ReasLib.Probability.Process.EntranceTime
 public import ReasLib.Probability.Process.GreenFunction
 import Mathlib.Tactic
+
+/-!
+# Laws of successive entrance times
+
+Successive entrances at a state `y` count visits at strictly positive
+times. For a Markov realization started at `x`, the probability that the
+`k`th entrance is finite is the first-hit probability from `x` to `y`
+times the return probability from `y` to itself raised to `k - 1`.
+The positive-time Green function also has a series representation obtained
+by summing the probabilities of these finite entrance events.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

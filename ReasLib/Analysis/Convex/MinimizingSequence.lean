@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Bornology.Basic
@@ -9,6 +14,25 @@ import ReasLib.Analysis.Convex.Sublevel
 import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Minimizing sequences for extended-real functions
+
+A minimizing sequence stays in the effective domain and its function values
+converge to the infimum of the range. If a real sublevel set at a threshold
+strictly above this infimum is bounded, the sequence has bounded range because
+its tail lies in the sublevel set and its initial segment is finite.
+
+For a closed proper convex function on a real coordinate space, a trivial recession
+cone implies boundedness of sequences whose values approach the infimum, and every
+cluster point is a minimizer. When the minimizer is unique, the sequence converges
+to it.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapters 1 and 11, for the definition and the bounded-sublevel argument.
+-/
 
 @[expose] public section
 

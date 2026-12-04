@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SheraliAdams
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+
+/-!
+# Conditioning in the Sherali–Adams hierarchy
+
+Subset moments are conditioned on a variable being one by inserting its
+index and dividing by the singleton moment. Conditioning on zero instead
+takes the difference of the original and inserted moments and divides by
+one minus the singleton moment.
+
+If the corresponding denominator is positive and the original moments
+satisfy the inequalities obtained by multiplying the presented lower-level
+inequalities by `x_h` or `1 - x_h`, the conditioned moments satisfy that
+lower-level relaxation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.4.2.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Sum
@@ -21,6 +27,22 @@ import ReasLib.Data.EReal.IndependentSum
 import ReasLib.Data.EReal.Supremum
 import ReasLib.Data.Fin.Split
 import Mathlib.Tactic.FinCases
+
+/-!
+# Fenchel conjugates of sums with polyhedral summands
+
+For a nonempty finite family of proper convex functions, the conjugate of
+the sum is the infimal convolution of the conjugates when the effective
+domains of the polyhedral summands and the relative interiors of the other
+domains have a common point. Every dual vector then admits an attaining
+decomposition. The corresponding qualification on conjugate domains
+ensures that the infimal convolution of the original closed proper convex
+functions is closed, proper, convex, and attained everywhere.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 20.
+-/
 
 public section
 

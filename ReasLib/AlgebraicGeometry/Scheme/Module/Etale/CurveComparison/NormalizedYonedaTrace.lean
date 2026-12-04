@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NormalizedKummerTrace
 
+/-!
+# Étale cohomology imports for the Yoneda trace
+
+This module reexports the normalized Kummer trace prerequisites for smooth
+curves over algebraically closed fields. They include étale cohomology,
+extension by zero along open immersions, and maps on sheaves of units.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Abelian
 open AlgebraicGeometry.Scheme.AssociatedModule

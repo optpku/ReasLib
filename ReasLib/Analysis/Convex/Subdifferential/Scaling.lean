@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
+
+/-!
+# Positive scaling of extended-real subdifferentials
+
+Multiplying an extended-real function by a positive real scalar multiplies
+its algebraic subdifferential by the same scalar. The membership criterion
+divides the candidate supporting functional by the scalar. The formula
+holds at all base points, including points outside the effective domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

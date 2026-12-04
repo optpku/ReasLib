@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
@@ -13,6 +19,20 @@ import ReasLib.Probability.CentralLimit.LindebergFeller
 import ReasLib.Probability.ConvergenceInDistribution
 import ReasLib.Probability.Process.PartialSum.Filtration
 import ReasLib.Probability.Series.Independent
+
+/-!
+# Almost-sure convergence of bounded independent series
+
+For independent, measurable, uniformly bounded real random variables, summable
+variances imply almost-sure convergence of the centered partial sums. The original
+partial sums also converge almost surely when the partial sums of the expectations
+converge. Conversely, almost-sure convergence of the original partial sums implies
+summable variances, via a Lindeberg central limit argument for normalized tails.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

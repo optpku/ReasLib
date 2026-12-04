@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
@@ -8,6 +13,23 @@ public import ReasLib.Analysis.Normed.Dual
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Bounded subdifferentials and Lipschitz estimates
+
+Lipschitz bounds on the real values of an extended-real function give norm bounds
+for its continuous-dual subgradients. For convex functions with finite values on
+their effective domains in finite-dimensional spaces, the norm bound and the
+Lipschitz bound are equivalent on open subsets of the domain.
+
+The subdifferential is bounded at each interior point of the effective domain,
+and a single bound works for all subgradients over a compact subset of the
+interior.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3 and Chapter 8.
+-/
 
 @[expose] public section
 

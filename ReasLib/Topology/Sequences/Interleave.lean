@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,15 @@ module
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Defs.Filter
+
+/-!
+# Convergence of interleaved sequences
+
+A sequence in a topological space converges to a point if its even and odd
+subsequences both converge to that point. For each neighborhood of the common
+limit, the two eventual membership bounds yield a single bound beyond which
+every term lies in the neighborhood.
+-/
 
 public section
 

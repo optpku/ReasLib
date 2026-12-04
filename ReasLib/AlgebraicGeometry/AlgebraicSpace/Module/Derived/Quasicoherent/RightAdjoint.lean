@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
 
+/-!
+# Adjunctions and derived quasi-coherent modules on algebraic spaces
+
+This module re-exports the basic theory of adjunctions and the derived-module
+framework for complexes with quasi-coherent cohomology. It also re-exports
+quasi-compactness and absolute separation properties of algebraic spaces,
+including absolute quasi-separatedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -10,6 +10,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Comp
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.Tactic
 
+/-!
+# The cochain sign for Hom into degree two
+
+The four-periodic sign `phase i` implements the differential sign for Hom into a
+complex concentrated in degree two. The product of the signs in consecutive
+degrees `i` and `i + 1` is `(-1)^(i+1)`.
+
+Multiplication by the appropriate sign in each degree gives an isomorphism
+from any cochain complex in a preadditive category to its version with the
+rescaled differentials. Its component in degree two is the identity, as
+required for the top trace.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

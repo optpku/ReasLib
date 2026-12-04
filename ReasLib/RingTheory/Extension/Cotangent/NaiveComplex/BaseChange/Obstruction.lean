@@ -17,6 +17,21 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Sin
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.ExtendScalars
 public import ReasLib.RingTheory.RingHom.SquareZero.Fiber
 
+/-!
+# Connecting Ext classes for square-zero extensions
+
+Let `A' → A` be a square-zero extension, let `B` be an `A)-algebra, and let
+`N` be a `B)-module. The ordinary tensor product of the naive cotangent complex
+of `A` over `A'` with `B` over `A` defines an object of the derived category
+of `B)-modules.
+
+Given a connecting morphism from the naive cotangent complex of `B` over `A` to
+the shift by one of this tensor object, `RingHom.SquareZeroExtension.connectingExtTwo`
+composes it with an `Ext¹` class of the tensor object with coefficients in `N`.
+The composite is an `Ext²` class of the naive cotangent complex of `B` over `A`
+with the same coefficients.
+-/
+
 universe u
 
 @[expose] public section

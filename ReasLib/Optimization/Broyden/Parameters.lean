@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Parameters for the inverse and Hessian Broyden updates
+
+The conversion from the inverse-form parameter to the Hessian-form
+parameter uses the product of the inverse and Hessian quadratic
+forms on the secant pair, divided by the squared curvature pairing.
+Writing this scalar as `μ`, the conversion denominator
+`φ - 1 - φ * μ` vanishes exactly at `φ = 1 / (1 - μ)` when `μ ≠ 1`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

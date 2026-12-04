@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
+
+/-!
+# Complex phase factors and periodicity
+
+The phase factor is `z / ‖z‖` away from zero and `1` at zero. It is unitary
+and recovers `z` when multiplied by the modulus. If `u ≠ 0` and
+`exp (i u x) = exp (i θ)`, then `x` lies in the affine integer lattice with
+offset `θ / u` and step `2π / u`.
+-/
 
 @[expose] public section
 

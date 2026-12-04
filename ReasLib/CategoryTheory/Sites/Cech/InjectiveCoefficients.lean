@@ -9,6 +9,15 @@ module
 public import ReasLib.CategoryTheory.Sites.Cech.DeltaFunctor
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
+/-!
+# Čech cohomology and injective coefficients
+
+This module re-exports the Čech cohomology API and the cohomological delta functor
+machinery, together with Mathlib's API for injective objects. These imports provide the
+setting for studying Čech cohomology with coefficients in injective presheaves of abelian
+groups.
+-/
+
 @[expose] public section
 
 noncomputable section

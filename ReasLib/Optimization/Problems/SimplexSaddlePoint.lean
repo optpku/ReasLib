@@ -14,8 +14,27 @@ import ReasLib.Analysis.Convex.StdSimplexMax
 
 /-
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
+-/
+
+/-!
+# Saddle-point problems on simplices
+
+A matrix and two linear terms define a bilinear-affine payoff on the
+product of two standard simplices. Maximizing over the dual simplex
+gives a primal objective expressed using the maximum over rows.
+Minimizing over the primal simplex gives a dual objective expressed
+using the minimum over columns.
+
+The module constructs the corresponding structured objective and shows
+that the infimum of the primal objective equals the matrix-game value,
+which bounds the supremum of the dual objective from above.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 6.
 -/
 
 @[expose] public section

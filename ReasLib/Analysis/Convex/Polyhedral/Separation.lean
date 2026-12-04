@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HyperplaneSeparation
@@ -14,6 +20,22 @@ import ReasLib.Analysis.Convex.Polyhedral.CoordinateOperations
 import ReasLib.Analysis.Convex.Polyhedral.LinearMap
 import ReasLib.Analysis.Convex.Polyhedral.StrongSeparation
 import ReasLib.Analysis.Convex.SupportingHyperplane
+
+/-!
+# Separation with a polyhedral set
+
+Let `C₁` be a nonempty polyhedron and `C₂` a nonempty convex set. A hyperplane
+properly separates them and misses some point of `C₂` exactly when `C₁` is
+disjoint from the relative interior of `C₂`.
+
+Equivalently, `C₁` meets that relative interior precisely when every direction
+in which the support of `C₁` is bounded above by the negated support of `C₂`
+in the opposite direction gives equal support values in the original direction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 20.
+-/
 
 public section
 

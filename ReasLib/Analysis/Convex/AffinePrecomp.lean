@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure
 import ReasLib.Analysis.Convex.LinearImage
 import Mathlib.Tactic.Ring
+
+/-!
+# Affine changes of variables for convex functions
+
+On a finite real coordinate space, precomposition by a linear equivalence and
+translation of the input preserve proper convexity of extended-real-valued functions.
+Translation of the input also commutes with the convex function closure.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 public section
 

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Convergence under injective matrix multiplication
+
+An injective real matrix induces a closed embedding between
+finite-dimensional coordinate spaces. If the images of a sequence
+converge, their limit has a preimage, and the original sequence
+converges to that preimage. The module also gives the convergence
+implication when the preimage is specified in advance.
+-/
 
 public section
 

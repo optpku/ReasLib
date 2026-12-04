@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.RingTheory.Polynomial.Basic
+
+/-!
+# Krylov submodules
+
+The Krylov submodule `Krylov.submodule f x k` is spanned by the first `k` iterates
+of the endomorphism `f` on `x`, starting with `x` when `k` is positive. A vector
+belongs to this submodule exactly when it is obtained by applying `p(f)` to `x`
+for a polynomial `p` of degree less than `k`.
+-/
 
 @[expose] public section
 

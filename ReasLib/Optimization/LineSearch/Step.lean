@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.LineSearch.Profile
+
+/-!
+# Exact and inexact line-search steps
+
+A line-search step has positive length and strictly reduces the objective
+from its value at zero. An exact step additionally minimizes the profile
+over positive lengths, while an inexact step satisfies a supplied acceptance
+predicate. A separate exactness predicate permits zero and minimizes over
+the nonnegative ray. Every strictly decreasing exact step also satisfies
+this nonnegative-ray predicate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

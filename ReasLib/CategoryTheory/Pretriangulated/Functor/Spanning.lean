@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 
+/-!
+# Functors between pretriangulated categories
+
+This module re-exports results on adjoints of triangulated functors and compatibility of
+adjunctions with shifts. It also re-exports shifted morphisms from an object to a shift of
+another object, together with their composition, and the theory of full and faithful
+functors, which induce bijections on hom-sets when they are both full and faithful.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

@@ -13,6 +13,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQu
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Forget
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 
+/-!
+# Compactification setup for étale sheaves of modules
+
+For a separated quasi-finite morphism between quasi-compact,
+quasi-separated schemes, this module sets up the comparison of direct
+image with compact support with extension by zero into a chosen
+compactification followed by proper direct image. The assumptions cover
+sheafification and the left Kan extensions along the open immersion,
+including their compatibility with forgetting the coefficient module
+structure.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

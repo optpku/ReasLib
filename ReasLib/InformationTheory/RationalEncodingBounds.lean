@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import ReasLib.InformationTheory.EncodingSize
+
+/-!
+# Exponential bounds from rational encoding size
+
+If a positive rational number has binary encoding size at most `L`, then
+its real value is strictly between `exp (-L)` and `exp L`. The encoding
+bound controls the bit lengths of the numerator and denominator
+separately, and comparison of powers of two with the exponential gives
+the two strict inequalities.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
+
 
 public section
 

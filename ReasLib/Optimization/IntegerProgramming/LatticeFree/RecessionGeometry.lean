@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
@@ -13,6 +19,22 @@ public import ReasLib.Analysis.Convex.AsymptoticCone
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree
 import ReasLib.Optimization.MixedInteger
 public import Mathlib.NumberTheory.WellApproximable
+
+/-!
+# Recession directions of maximal lattice-free sets
+
+A full-dimensional maximal lattice-free convex set is closed, and its
+recession directions preserve the interior under forward translation. For a
+recession direction outside the lineality space, the module gives an interior
+point whose backward ray exits the set and locates the first exit on the
+boundary. It also provides separating functionals for exterior points and
+constructs a lattice-free coordinate strip just beyond the exit.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.2.
+-/
 
 public section
 

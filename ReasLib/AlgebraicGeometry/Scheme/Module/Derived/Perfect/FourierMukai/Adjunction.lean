@@ -12,6 +12,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Gorenstein
 
+/-!
+# Adjunctions for Fourier–Mukai transforms
+
+This module collects the imports for Fourier–Mukai transforms on perfect
+complexes and the left-adjoint framework for transforms on derived categories
+with quasi-coherent cohomology. It also re-exports proper, flat, and Gorenstein
+morphisms, whose defining conditions provide geometric hypotheses for these
+constructions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

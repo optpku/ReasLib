@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.ResidualPath
@@ -6,6 +12,23 @@ import Mathlib.Data.List.Chain
 import Mathlib.Data.Multiset.Count
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Shortest augmenting paths
+
+A shortest augmenting-path step augments a feasible flow by the bottleneck capacity
+of a residual source-to-sink path having the fewest arcs. The residual distances
+from the source and to the sink cannot decrease under this step.
+
+The source-to-sink distance and the number of original arcs on shortest residual
+paths give a strictly increasing integer rank. A terminating execution on a
+finite digraph makes at most `Fintype.card V * Fintype.card A` augmentations.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.3.3.
+-/
 
 public section
 

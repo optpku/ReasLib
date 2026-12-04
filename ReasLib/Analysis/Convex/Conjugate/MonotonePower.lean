@@ -12,6 +12,19 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Monotone conjugates of normalized powers
+
+For conjugate exponents `p > 1` and `q`, the monotone conjugate of
+`t ↦ t ^ p / p` on the nonnegative ray is `s ↦ s ^ q / q`. The formula
+includes zero and positive infinity. The module also verifies monotonicity
+and the finite and infinite values used to apply the ray conjugation rules.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 /-- For `p > 1`, the normalized power profile `z ↦ (1 / p) * phiPow p z` is monotone,

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+
+/-!
+# Joint and conditional probability mass functions
+
+The two marginals of a probability mass function on a product are its
+pushforwards under the coordinate projections, with masses given by sums over
+the corresponding fibers. A fiber of nonzero mass can be normalized to obtain
+the conditional law of the other coordinate. The module gives Bayes' formula
+for these conditional masses and the product and conditional-marginal
+identities under independence.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,17 @@ public import ReasLib.Analysis.Calculus.EuclideanPlaneSmoothCutoff
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointBump
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointCorrection
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointIsolation.SlowCurve
+
+/-!
+# Uniform bounds for individual endpoint bumps
+
+Let `ε` be the cycle scale of an endpoint and `r` its interpolation radius.
+On the support of the associated affine cutoff bump, its value, first
+derivative, and second derivative are bounded in norm by constant multiples
+of `ε * r ^ 2`, `ε * r`, and `ε`, respectively. The constants work at every
+endpoint of a sufficiently small slow-curve orbit with the stated center and
+amplitude limits.
+-/
 
 public section
 

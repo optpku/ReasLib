@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Broyden.SelfScaling
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.QuasiNewton.InverseUpdateLaws
 public import ReasLib.Optimization.QuasiNewton.Huang
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Broyden inverse updates as Huang updates
+
+The affine combination of DFP and BFGS preserves their common inverse
+secant equation and preserves symmetry for symmetric input. With both
+secant denominators nonzero, explicit coefficients in the two-vector
+Huang formula realize the Broyden family at generalized secant parameter
+one.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 namespace Broyden

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Period.Irreducible
@@ -7,6 +13,25 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Irreducibility and recurrence of lattice difference walks
+
+The difference walk has increments given by subtracting independent steps of the
+base walk. If the base lattice walk is translation invariant, irreducible, and
+aperiodic, every displacement can reach zero in the difference walk. Translation
+invariance then gives irreducibility.
+
+If the base walk is also recurrent, the difference walk is recurrent. Its
+probability of being at zero after `n` steps from zero is the sum of the squares of
+the base walk's `n`-step point probabilities. For a recurrent difference walk,
+positive-time reachability of zero gives almost sure hitting of zero from every
+displacement.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

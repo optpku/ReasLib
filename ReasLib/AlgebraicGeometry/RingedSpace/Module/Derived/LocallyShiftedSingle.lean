@@ -9,6 +9,14 @@ module
 public import ReasLib.Topology.LocallyConstant.Clopen
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 
+/-!
+# Clopen fibers and derived restriction
+
+This module re-exports the construction of clopen fibers of locally constant
+natural-valued functions. It also re-exports derived categories of modules on open
+subspaces and the restriction of derived objects to those subspaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory DerivedCategory

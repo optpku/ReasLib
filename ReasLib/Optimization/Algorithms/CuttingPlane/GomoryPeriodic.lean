@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.CuttingPlane.Gomory
+
+/-!
+# Periodic Gomory fractional cutting planes
+
+The run adds a fractional Gomory cut at every nonterminal stage and satisfies the
+lexicographic progress rules at positive multiples of a fixed period. Each later
+checkpoint satisfies the cuts from earlier checkpoints. If the run continued
+indefinitely, the checkpoint sequence and the relaxations defined by these cuts
+would give a lexicographic Gomory run, whose finite termination supplies a
+contradiction.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 5.
+-/
 
 @[expose] public section
 

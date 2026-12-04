@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.InjectiveTargetAugmentation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualNormalizedRootsTrace
 
+/-!
+# Geometric stalks for roots-of-unity coefficients
+
+The abbreviation `FieldTraceStalkResolution.stalk` specializes the geometric
+stalk on the small étale site of a field to modules over the coefficient ring
+for `n`th roots of unity. The imports supply the trace setup and the homotopy
+comparison of an injective target with its resolution via the augmentation.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

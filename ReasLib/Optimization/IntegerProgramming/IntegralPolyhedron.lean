@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -34,6 +35,23 @@ public import ReasLib.Optimization.IntegerProgramming.IntegerHull
 public import ReasLib.Optimization.IntegerProgramming.RationalLinearSystem
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Optimization.MixedInteger
+
+/-!
+# Integral rational polyhedra
+
+A rational polyhedron is integral if and only if each minimal face contains a lattice
+point. Equivalently, every linear objective with a finite maximum attains it at a
+lattice point, or every integral linear objective with a finite maximum has an
+integer optimal value.
+
+The supporting results give finite integral generators for rational recession cones
+and use recession directions and integer translations to describe the integer hull.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.1.
+-/
 
 public section
 

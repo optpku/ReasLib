@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Affine
 public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+
+/-!
+# Orthogonal symmetry of Fenchel conjugates
+
+Fenchel conjugation on finite real coordinate spaces commutes with
+precomposition by a dot-product-preserving isometry. Invariance under
+a set of these isometries therefore passes to the conjugate. Biconjugation
+gives the converse for lower semicontinuous convex functions that never
+take negative infinity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 @[expose] public section
 

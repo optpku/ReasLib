@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Realization
@@ -8,6 +14,24 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Probability.Kernel.CondDistrib
 import ReasLib.Probability.Kernel.Trajectory
 import ReasLib.Probability.Process.Markov.OneStep
+
+/-!
+# Path laws and transition semigroups of Markov processes
+
+A path kernel specifies the law of the whole process for each initial
+state. Its coordinate projections give the transition kernels. For a
+time-homogeneous Markov process these kernels satisfy the
+Chapman–Kolmogorov equation and give a state-kernel realization.
+
+Conversely, a one-step Markov kernel defines a natural-time path law
+via the Ionescu–Tulcea construction with a Dirac initial law. On a
+standard Borel state space, the coordinate process under these laws
+realizes the powers of the kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

@@ -12,6 +12,18 @@ public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Convex
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 
+/-!
+# Strong limiting subgradients of convex functions
+
+For a real-valued convex function on the whole normed space, the strong
+limiting subdifferential equals the convex subdifferential. Fréchet
+subgradients along the approximating sequence give global supporting
+inequalities. These inequalities pass to the limit using convergence of
+the base points, function values, and dual functionals. The reverse
+inclusion uses the equality of the convex and Fréchet subdifferentials
+and the constant sequence.
+-/
+
 @[expose] public section
 
 section

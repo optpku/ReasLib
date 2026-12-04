@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yi Yuan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.Contraction
 import Mathlib.Tactic.Linarith
+
+/-!
+# Stability of fixed points of strict contractions
+
+Suppose two strict contractions on a complete metric space differ uniformly by at most
+`ε`. The distance between their fixed points is bounded by `ε / (1 - min c c')`,
+where `c` and `c'` are their contraction constants. The triangle inequality
+gives a bound using either contraction constant.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 6, Section 6.6.
+-/
 
 /-- The triangle inequality through `f y₀` bounds the distance between fixed points
 using the uniform discrepancy and the contraction coefficient of `f`. -/

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Push
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Adjunction
 
+/-!
+# Open immersions and Deligne systems on compactifications
+
+If a structure morphism is an open immersion, the composite of the interior
+immersion of its compactification with the proper structure morphism is
+again an open immersion. The compactification triangle identifies that
+composite with the original morphism.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

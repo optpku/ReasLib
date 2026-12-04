@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
@@ -5,6 +10,23 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.EReal
 public import ReasLib.Analysis.Convex.ProperFunction
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Jensen convexity for extended-real functions
+
+This module defines Jensen convexity and strict Jensen convexity for
+functions with values in `(-∞, +∞]`. It relates convexity to the real-height
+epigraph, gives convexity of the effective domain, and relates the
+extended-real inequalities to convexity of the real restriction.
+
+Strict convexity is equivalent to finite Jensen's inequality for points
+of the effective domain and weights in `(0, 1)` summing to one, with
+equality exactly when all the indexed points coincide.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 8 and 10.
+-/
 
 @[expose] public section
 

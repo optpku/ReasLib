@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subgradient
 public import ReasLib.Optimization.LineSearch.DescentDirection
+
+/-!
+# Ascent along a subgradient
+
+For a whole-space subgradient `s` of a real-valued function at `x`, the affine
+support bounds the function at `x + t • s` below by its value at `x` plus
+`t * (s ⬝ᵥ s)`. Thus a nonzero subgradient is a strict local ascent
+direction, and every subgradient is excluded as a strict local descent direction.
+-/
 
 public section
 

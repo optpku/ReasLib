@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Pi
@@ -7,6 +13,24 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import ReasLib.Analysis.Convex.FreeSet
 public import ReasLib.Optimization.MixedInteger
 import ReasLib.Analysis.Convex.Topology
+
+/-!
+# Lattice-free and mixed-integer-free convex sets
+
+A lattice-free set has no integer point in its interior. A mixed-integer-free
+set has no interior point whose designated integer coordinates are all integral.
+Maximality is taken among convex supersets with the corresponding property.
+
+The cylinder over a lattice-free set is mixed-integer-free. Conversely, a
+full-dimensional maximal mixed-integer-free convex set is the cylinder over
+its projection onto the integer coordinates, and the projection is maximal
+lattice-free.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.2.
+-/
 
 public section
 

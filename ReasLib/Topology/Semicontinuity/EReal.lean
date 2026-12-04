@@ -16,6 +16,20 @@ public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
 import ReasLib.Order.Minimizer
 
+/-!
+# Semicontinuity of extended-real-valued functions
+
+Lower semicontinuity is equivalent to closedness of the epigraph at real heights
+and to closedness of all real sublevel sets. The sequential counterparts use
+sequentially closed sets and liminf inequalities along convergent sequences.
+On sequential spaces, the sequence inequalities also characterize lower semicontinuity.
+
+The module relates the neighborhood liminf to closures of real sublevel sets
+and proves closure properties for finite positive weighted sums. It also gives
+minimum-attainment results on compact sets and for proper functions with bounded
+real sublevel sets on proper pseudometric spaces.
+-/
+
 universe u
 
 /-- Coercing a real-valued lower semicontinuous function to extended real values preserves

@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Fin.Basic
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Centered windows and circulant indexing
+
+For positive `n`, `Fin.centeredWindowIndex` maps the signed offsets from
+`-(n - 1)` to `n - 1` into a window of length `2 * n - 1`. It returns
+`none` outside that range and for all offsets when `n = 0`.
+
+On the doubled grid, `Fin.circulantEmbeddingIndex` places the nonnegative
+offsets first and the wrapped negative offsets last. The intervening index
+`n` returns `none` to mark the zero-padding position.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

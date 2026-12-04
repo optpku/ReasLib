@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Profile
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Set.Operations
+
+/-!
+# Polynomial interpolation of line-search profiles
+
+A real polynomial interpolates the line profile when its evaluation
+agrees with the objective at the affine trial point for every step length
+in a finite sample. The interpolation predicate exposes these pointwise
+equations for use in constructing and analyzing trial models.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

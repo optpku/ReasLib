@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.MatrixFactorization
@@ -7,6 +13,16 @@ import ReasLib.Analysis.Calculus.LeastSquares
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.NormNum
+
+/-!
+# Block gradients of the Frobenius factorization loss
+
+Fixing either factor in `‖XY - A‖² / 2` gives a least-squares objective in the
+entries of the other factor. For residual `R = XY - A`, the block gradients are
+`R Yᵀ` and `Xᵀ R`. Each slice is continuously differentiable with a globally
+Lipschitz gradient, bounded by the Frobenius norm of the corresponding Gram
+matrix `YYᵀ` or `XᵀX`.
+-/
 
 public section
 

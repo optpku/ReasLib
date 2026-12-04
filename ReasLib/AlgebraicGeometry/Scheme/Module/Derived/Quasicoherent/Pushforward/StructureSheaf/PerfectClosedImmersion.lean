@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocallyOfType
 public import ReasLib.RingTheory.RingHom.Perfect.Basic
 
+/-!
+# Perfect complexes and closed immersions
+
+This module reexports perfect derived modules on ringed spaces and the
+derived category of modules with quasicoherent cohomology over a
+pushed-forward structure sheaf, including restriction of scalars to the
+base scheme. It also exposes closed immersions and perfect ring maps,
+which combine pseudo-coherence with finite Tor dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory

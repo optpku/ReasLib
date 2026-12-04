@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
 public import ReasLib.Data.EReal.WeightedExtrema
+
+/-!
+# Negation and partial closure of bifunctions
+
+Swapping the arguments of an extended-real bifunction and negating its values
+turns concave closure in the first variable into convex closure in the second.
+Negation exchanges the infima and suprema in the two local ball envelopes.
+-/
 
 @[expose] public section
 

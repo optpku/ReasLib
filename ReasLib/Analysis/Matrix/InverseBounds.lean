@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/BFGSMinimumQOrder_Liu_2026/README.md (formalization contributor).
@@ -14,6 +15,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 import ReasLib.Analysis.Matrix.EuclideanAction
+
+/-!
+# Inverse bounds for real matrices
+
+A Hermitian matrix lies between the positive and negative scalar multiples
+of the identity given by its operator norm. For a matrix within operator
+norm distance `θ < 1` of the identity, the inverse has norm at most
+`(1 - θ)⁻¹` and differs from the identity by at most `θ / (1 - θ)`.
+In the Hermitian case its order bounds are `(1 + θ)⁻¹ I` and
+`(1 - θ)⁻¹ I`. A strictly positive lower bound `μ` on the quadratic form
+per squared vector norm also gives invertibility and an inverse norm
+bound of `μ⁻¹`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 7 (quadratic-form lower bound).
+-/
 
 public section
 

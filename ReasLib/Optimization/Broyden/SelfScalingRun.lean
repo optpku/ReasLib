@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.Run
 public import ReasLib.Optimization.Broyden.SelfScaling
+
+/-!
+# Self-scaling variable-metric runs
+
+A self-scaling Broyden run records the iterates, gradients, inverse approximations,
+search directions, step sizes, and scales. At a stage where the gradient norm is
+within tolerance, the iterate stays fixed. Otherwise the step size and scale
+are positive, and the next inverse approximation satisfies the inverse secant
+equation and the self-scaling matrix update with a fixed nonnegative parameter.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 

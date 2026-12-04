@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.ResetRecurrence
@@ -13,6 +19,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Recurrence examples for the reset walk
+
+At state `n` the reset walk advances to `n + 1` with probability `pₙ` and otherwise
+returns to zero. Reciprocal-square defects `1 - pₙ` give a transient walk, harmonic
+defects give a null recurrent walk, and constant `pₙ = 1 / 2` gives a positive recurrent
+walk. A fourth example sets `pₙ = 1 / 3` at powers of two against the reciprocal-square
+background. Its series of prefix products converges, giving positive recurrence,
+while the series of exponentials of the negative cumulative defects diverges.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

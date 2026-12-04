@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Data.EReal.Supremum
+
+/-!
+# Supremum with a parameter-dependent perturbation
+
+For an extended-real bifunction with a real perturbation depending only on
+the parameter, the supremum over the product can be evaluated by first taking
+the supremum of each section, adding the perturbation to that section's value,
+and then taking the supremum over parameters.
+-/
 
 @[expose] public section
 

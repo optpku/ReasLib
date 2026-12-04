@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.MixedConstraint
@@ -7,6 +13,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Minimizing a concave quadratic on a triangle
+
+The triangle is defined by `x₀ ≤ 8`, `x₁ ≤ 8`, and `x₀ + x₁ ≥ 1`.
+The point `(2, 2)` satisfies all three inequalities strictly and supplies
+a starting point for an inverse penalty method. Coordinate bounds and
+a factorization of the objective gap show that the negative sum of
+squared coordinates has the unique minimizer `(8, 8)`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

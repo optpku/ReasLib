@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ProjectiveSpace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Blowup.Admissible
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
 
+/-!
+# Imports for Chow's lemma for Noetherian algebraic spaces
+
+This module re-exports the theory of Noetherian algebraic spaces and the support of their
+open subspaces. It also re-exports projective space, admissible blowups, and proper
+morphisms of algebraic spaces.
+-/
+
 @[expose]
 public section
 

@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Integer solutions of matrix equations
+
+For a finite integer matrix `A` and integer right-hand side `b`,
+`IntegerLinearSystem.solutionSet` collects the integer vectors `x`
+satisfying `A *ᵥ x = b`. The membership lemma exposes this equation
+directly.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.PolyakRun
@@ -11,6 +17,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Linear convergence for relaxed Polyak steps
+
+A bound on subgradient norms and a linear lower bound on the objective gap in
+terms of distance to the minimizer set give a one-step contraction of that
+distance. For relaxation `λ ∈ (0, 2)`, the contraction factor is
+`√(1 - λ (2 - λ) (cHat / cBar)²)`, where `cHat` is the error-bound constant
+and `cBar` is the norm bound. In finite dimensions the iterates converge to a
+minimizer with a geometric bound on their norm error.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

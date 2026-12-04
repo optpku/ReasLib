@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Minimal
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Curvature
+
+/-!
+# Sufficient decrease along a quadratic trial arc
+
+At a trial parameter `α = γ ^ i`, the arc adds a linear displacement
+`α • s` and a quadratic displacement `α² • d` to the base point.
+The sufficient-decrease test compares the objective change with a scaled
+model using the gradient pairing in direction `s` and the Hessian
+quadratic form in direction `d`, weighted by `α` and `α⁴ / 2`,
+respectively. The first accepted index is the least one passing the test.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

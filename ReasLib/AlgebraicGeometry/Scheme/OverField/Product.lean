@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
 
+/-!
+# Dimension of varieties and products over a field
+
+For a variety over a field, `dimension` evaluates the relative dimension
+function of its structure morphism at the variety's generic point and
+converts the result to a natural number. The base spectrum carries the
+constant zero dimension function. The module also re-exports interfaces
+for relative dimension, base change, and products of varieties.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

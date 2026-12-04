@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -8,6 +14,21 @@ public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Order.Minimal
 public import Mathlib.Order.WellFoundedSet
+
+/-!
+# Finite augmentation sets for integer programs
+
+For integer equality constraints with lower and upper bounds, a finite set of
+integer kernel directions suffices to improve any nonoptimal feasible point.
+The set depends only on the constraint matrix. The proof encodes each coordinate
+by its positive and negative parts, obtains finitely many minimal nonzero kernel
+vectors in this order, and uses sign-compatible steps to stay within the bounds.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.6.
+-/
 
 open scoped BigOperators Matrix
 

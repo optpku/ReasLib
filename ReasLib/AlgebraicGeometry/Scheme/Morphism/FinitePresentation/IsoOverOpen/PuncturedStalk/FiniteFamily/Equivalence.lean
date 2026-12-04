@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.IsoOverOpen.PuncturedStalk.FiniteFamily
 
+/-!
+# Base change at a finite family of closed points
+
+This module re-exports the finite-family base-change setup for morphisms of finite
+presentation that are isomorphisms over an open subscheme. The setup groups the
+categories at the chosen closed points in a dependent product category.
+-/
+
 open CategoryTheory
 open scoped AlgebraicGeometry
 

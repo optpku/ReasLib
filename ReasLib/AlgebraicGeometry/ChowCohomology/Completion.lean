@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology
 public import ReasLib.AlgebraicGeometry.BivariantClass.OpenRestriction.Completion
 
+/-!
+# Background for completed Chow cohomology
+
+This module re-exports operational Chow cohomology and the bivariant
+open-restriction completion module. These imports provide the graded
+Chow setting for working with families of classes in nonnegative degrees.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Linear equivalence of divisors on curves
+
+This module re-exports ideal-sheaf presentations of effective Cartier divisors,
+the comparison between the Picard group and the Weil divisor class group, and
+global sections of sheaves as vector spaces over the base field. It also brings
+together the theory of curves over a field, smooth morphisms, algebraically
+closed fields, and the properness of projective morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

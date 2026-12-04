@@ -8,6 +8,13 @@ module
 
 public import Mathlib.Algebra.Ring.Subring.Basic
 
+/-!
+# Basic subring theory
+
+This module re-exports Mathlib's basic theory of subrings. This includes the subring
+structure and membership lemmas for zero, one, sums, additive inverses, and products.
+-/
+
 @[expose] public section
 
 namespace Subring

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -15,6 +20,20 @@ import Mathlib.Tactic.Linarith
 
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Regularity for equality-constrained optimization
+
+The constraint gradient is the adjoint of the Fréchet derivative of the
+constraint map. In finite dimensions, an injective limiting constraint gradient
+gives an eventual uniform lower norm bound along converging points.
+
+`EqualityConstrained.Regularity` packages differentiability, a lower bound for
+the objective, uniform bounds and Lipschitz estimates for the gradients, and
+a positive modulus for linear independence of the constraint gradients on an
+open region. The module derives derivative estimates and supplies measurable
+extensions by zero of the constraint map and selected derivative data.
+-/
 
 public section
 

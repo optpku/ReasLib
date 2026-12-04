@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunxi Duan, Zaiwen Wen, Ziyu Wang, Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.Finset.Filter
 public import Mathlib.Data.Set.Lattice
+
+/-!
+# Selecting from and simplifying indexed unions
+
+For a family of points in an indexed union, one can choose an index of a
+member set containing each point. A finite union is unchanged by deleting
+empty members. In an indexed union with a fixed member, replacing each empty
+member by that fixed member also preserves the union.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 6 and 9.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.9.
+-/
 
 public section
 

@@ -20,6 +20,23 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+/-!
+# Recession functions of infimal linear images
+
+Taking the infimum of a closed proper convex function on each fiber of a
+linear map gives a closed proper convex function under a recession
+condition on the kernel. The kernel must exclude directions with
+nonpositive forward recession value and positive reverse recession value.
+Under this condition every finite fiber infimum is attained and the new
+recession profile is obtained by the same infimum over fibers. The module
+also gives criteria based on strict positivity of the recession profile
+or boundedness of the effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
+
 public section
 
 open scoped Pointwise

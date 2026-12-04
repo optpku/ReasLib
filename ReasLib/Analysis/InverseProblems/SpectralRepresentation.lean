@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
@@ -11,6 +17,24 @@ public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.UnitaryGroup
+
+/-!
+# Spectral representations of reconstruction and influence matrices
+
+A reconstruction matrix has diagonal weights `w (s i ^ 2) / s i` between
+orthogonal singular bases, with `w 0 = 0`. For a matching forward matrix, the
+two composition orders act with weights `w (s i ^ 2)` in the data and solution
+bases, respectively. The influence matrix is symmetric, and reconstruction
+outputs are orthogonal to the forward kernel.
+
+The diagonal formulas express traces, including traces of squared residual and
+Gram matrices, as sums of scalar weights. The normalized squared residual also
+has a sum formula in singular coordinates.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

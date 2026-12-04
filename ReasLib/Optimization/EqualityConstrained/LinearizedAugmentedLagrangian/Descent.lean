@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Run
@@ -6,6 +11,16 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# One-step augmented Lagrangian descent for LALM
+
+Model optimality gives the exact change in the linearized model at a fixed
+multiplier. It contributes negative squared terms for the primal step and its
+image under the constraint derivative. When the step segment lies in the
+regularity region, bounds on the step radius and effective multiplier control
+the objective and constraint Taylor remainders by a multiple of the squared step.
+-/
 
 public section
 

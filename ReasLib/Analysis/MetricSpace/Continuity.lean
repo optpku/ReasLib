@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
+
+/-!
+# Punctured criteria for continuity
+
+A function between metric spaces is continuous at a point exactly when the
+epsilon–delta condition for its value holds at points of positive distance from
+that point. Requiring this condition everywhere characterizes continuity. For real
+points, a property that holds eventually in a punctured neighborhood holds at all
+points of positive absolute distance below some positive radius.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 3, Section 3.1.
+-/
 
 @[expose] public section
 

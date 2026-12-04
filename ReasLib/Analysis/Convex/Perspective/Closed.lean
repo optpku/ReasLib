@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -16,6 +22,26 @@ import ReasLib.Analysis.Convex.RecessionFunction.Sublinear
 import ReasLib.Data.EReal.PositiveScaling
 import ReasLib.Topology.Semicontinuity.EReal
 import ReasLib.Topology.Semicontinuity.EnvelopeEpigraph
+
+/-!
+# The closed perspective of a convex function
+
+The closed perspective of `f` takes the value `t * f (x / t)` at positive
+scale `t`, the recession value in direction `x` at zero scale, and `⊤` at
+negative scales. For a proper lower semicontinuous convex function on a real
+Hilbert space it is the lower semicontinuous envelope of the ordinary
+perspective and is again proper, lower semicontinuous, and convex. An affine
+composition retains these properties when the range meets the effective domain.
+
+In finite real coordinates, taking the scale-one slice of the closed
+perspective epigraph recovers the original epigraph. The height-one slice
+records the perspective unit sublevel set in vector and scale coordinates.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 @[expose] public section
 

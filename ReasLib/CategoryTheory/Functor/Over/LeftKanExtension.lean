@@ -15,6 +15,24 @@ import Mathlib.CategoryTheory.Limits.IsConnected
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.CategoryTheory.Limits.Types.Limits
 
+/-!
+# Left Kan extension of type-valued presheaves from a slice
+
+Left Kan extension along the opposite of the slice forgetful functor evaluates at
+`V` as a disjoint union of presheaf values indexed by the arrows `V ⟶ U`. The
+module proves this using a final discrete subcategory and describes the fibers,
+the unit, restriction maps, and the action on morphisms of presheaves in these
+coordinates.
+
+Connectedness forces each compatible family in a limit to use a single summand.
+This gives preservation of finite connected limits, including pullbacks and
+equalizers.
+
+## References
+
+* The Stacks Project, *Sites and Sheaves*, section on localization, [Tag 0494](https://stacks.math.columbia.edu/tag/0494).
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

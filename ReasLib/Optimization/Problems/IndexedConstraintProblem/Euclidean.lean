@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.LinearizedFeasibility
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Euclidean coordinates for indexed constraints
+
+The objective and constraints on `Fin n → ℝ` are transported to `EuclideanSpace`
+using the coordinate equivalence. Differentiability and Fréchet derivative
+pairings are preserved by this transport. In Euclidean coordinates each
+linearized constraint pairing can be written as an inner product with the
+corresponding gradient.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 8.2.
+-/
 
 @[expose] public section
 

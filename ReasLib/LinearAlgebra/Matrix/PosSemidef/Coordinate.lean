@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Coordinate sums of positive semidefinite quadratic forms
+
+Let `M` be a real positive semidefinite matrix and let `Z i` be a real
+coordinate vector for each matrix index `i`. The sum of
+`M i j * Z i a * Z j a` over coordinates `a` and matrix indices `i, j` is
+nonnegative. For each fixed coordinate, the inner sum is the quadratic form
+of `M` evaluated on the vector `i ↦ Z i a`.
+-/
 
 public section
 

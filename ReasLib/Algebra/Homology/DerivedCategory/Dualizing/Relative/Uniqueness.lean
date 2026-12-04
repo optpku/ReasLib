@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Relative
 import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Functoriality.Perfect
 
+/-!
+# Imports for uniqueness in relative duality
+
+This module reexports the relative dualizing imports and uses a separate
+dependency for the comparison of derived tensor product and internal Hom
+under perfectness hypotheses.
+-/
+
 @[expose] public section
 
 open CategoryTheory

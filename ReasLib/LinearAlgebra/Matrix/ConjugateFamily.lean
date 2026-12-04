@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import ReasLib.LinearAlgebra.Matrix.PosDef.BilinearForm
+
+/-!
+# Conjugate families of vectors
+
+A family is conjugate with respect to a real matrix `G` when its vectors are
+nonzero and the pairing `d iᵀ G d j` vanishes for distinct indices. Positive
+definiteness of `G` makes such a family linearly independent. For the identity
+matrix, the pairing is the ordinary dot product.
+-/
 
 public section
 

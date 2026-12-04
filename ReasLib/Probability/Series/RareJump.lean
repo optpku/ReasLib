@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -14,6 +20,20 @@ import Mathlib.Tactic.NormNum
 import ReasLib.Probability.Distributions.RareJump
 import ReasLib.Probability.Process.PartialSum.Convergence
 import ReasLib.Probability.Process.PartialSum.Filtration
+
+/-!
+# A convergent independent series with nonsummable variances
+
+An infinite product of rare-jump laws gives independent, centered real random
+variables with variance one at every index. The probabilities of nonzero jumps
+are summable, so Borel–Cantelli gives almost surely only finitely many nonzero
+terms. The partial sums therefore converge almost surely even though the series
+of variances diverges.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+-/
 
 public section
 

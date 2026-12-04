@@ -8,6 +8,15 @@ module
 
 public import ReasLib.CategoryTheory.Pro.Presentation
 
+/-!
+# Morphisms to constant pro-objects
+
+For a functor `F : A ⥤ Pro B`, the sets of morphisms from `F.obj a` to the constant
+pro-object on `L : B` form a bifunctor, contravariant in `a` and covariant in `L`.
+For any pro-object `X`, morphisms from `X` to the constant pro-object on `L` are
+equivalent to the value at `L` of the functor `B ⥤ Type` realizing `X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

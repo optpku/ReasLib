@@ -10,6 +10,16 @@ public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 
+/-!
+# Derived adjunction setup for étale inverse image
+
+This module re-exports the construction of unbounded derived adjunctions
+with exact left adjoint, étale inverse image for module sheaves, and derived
+étale direct image. For a scheme morphism `h`, the setup uses the
+Grothendieck abelian category of module sheaves on the source and the
+total right derived functor `Rh_*`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

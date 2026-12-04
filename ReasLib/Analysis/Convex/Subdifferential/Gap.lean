@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
@@ -6,6 +11,15 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import ReasLib.Analysis.Convex.Subdifferential.Optimality
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Objective gap bounds from subgradients
+
+When a real-valued function has a global minimizer, the difference between its value at
+a point and the minimum is bounded by the operator norm of any continuous subgradient
+at that point times the distance to a minimizer. Taking the infimum over all minimizers
+gives the corresponding bound with the distance to the solution set.
+-/
 
 public section
 

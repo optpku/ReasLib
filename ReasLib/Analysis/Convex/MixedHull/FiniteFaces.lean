@@ -14,6 +14,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Finite generation of closed convex sets with finitely many faces
+
+A nonempty convex set in real coordinate space is finitely generated if its
+projection along the lineality space is finitely generated and the kernel is
+finitely generated as a cone. This reduction is used to show that a closed
+convex set with finitely many faces is a mixed convex hull of finitely many
+points and directions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 public section
 
 open scoped Pointwise

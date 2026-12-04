@@ -13,6 +13,16 @@ public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.Limits
 
+/-!
+# Direct and inverse images for self-maps fixing opens
+
+If the preimage of every open under a continuous self-map is that open itself, then the
+induced map on opens is naturally isomorphic to the identity. This gives a natural
+isomorphism between direct image and the identity functor on sheaves of abelian groups.
+Inverse image is left adjoint to direct image, so uniqueness of left adjoints gives a
+natural isomorphism between inverse image and the identity as well.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace TopCat

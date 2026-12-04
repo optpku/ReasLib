@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.Blowup
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.AssociatedSheaf
 
+/-!
+# Ingredients for cycle classes of closed subschemes
+
+This module brings together the pre-Weil cohomology setting, Chow theory of
+blowups, Picard groups, and the invertible sheaves associated to effective
+Cartier divisors.
+-/
+
 @[expose] public section
 
 noncomputable section

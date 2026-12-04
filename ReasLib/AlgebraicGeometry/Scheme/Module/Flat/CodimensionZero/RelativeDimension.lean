@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.CodimensionZero
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 
+/-!
+# Flatness in codimension zero and relative dimension
+
+This module re-exports the setting for module flatness in codimension zero,
+support of modules on ringed spaces, and the flat point-closure context for
+relative associated points. It also exposes pointwise bounds on fibre
+dimension, relative dimension specified by equidimensional nonempty fibres,
+and the induced extensions of residue fields.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

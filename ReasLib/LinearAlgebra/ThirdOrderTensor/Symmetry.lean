@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.ThirdOrderTensor
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+
+/-!
+# Symmetry of third-order tensors
+
+A symmetric third-order tensor is invariant under all permutations of its three
+coordinate slots. Invariance under the two adjacent swaps suffices because they
+generate the permutation group.
+
+For a symmetric tensor, the two vector arguments of `mulVecVec` can be interchanged.
+Pairing its output with a third vector by the dot product gives a scalar that is
+also invariant under swapping that vector with the first contraction argument.
+-/
 
 public section
 

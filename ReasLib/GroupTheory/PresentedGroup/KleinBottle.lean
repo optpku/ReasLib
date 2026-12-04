@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.Tactic.DeriveFintype
+
+/-!
+# The Klein bottle group
+
+This file defines the Klein bottle group by the presentation
+`⟨a, b | aba⁻¹b = 1⟩`, in which conjugation by `a` inverts `b`.
+`KleinBottle.relator_eq_one` verifies that the quotient map sends the defining
+relator to the identity.
+-/
+
 
 @[expose] public section
 

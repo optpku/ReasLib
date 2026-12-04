@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Differentiability
@@ -18,6 +24,24 @@ import ReasLib.Data.EReal.PositiveScaling
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.GCongr
+
+/-!
+# Subgradients under affine changes of convex functions
+
+Adding a real constant preserves subgradients. Translating a function by a finite
+anchor and subtracting its value there shifts the subgradient sets by the same
+change of coordinates. This normalization preserves proper convexity and closedness,
+and sends a relative-interior anchor of the effective domain to zero.
+
+Pointwise inclusion of subgradient sets passes to normalized functions, to scalar
+linear restrictions under a relative-interior hypothesis, and to fixed positive-step
+secant quotients at finite anchors and endpoints. Equality of the normalized values at
+a target then transfers the additive difference at the anchor to that target.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 24.
+-/
 
 public section
 

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Partial infima over compact factors
+
+For a lower semicontinuous extended-real-valued function on a product, taking the
+infimum over a nonempty compact right factor gives a lower semicontinuous function
+on the left factor. Every fiber attains its infimum. Attainment identifies the
+new epigraph with the projection of a closed set along the compact factor.
+-/
 
 public section
 

@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Defs
 public import Mathlib.Topology.MetricSpace.Bounded
+
+/-!
+# The Cantor intersection theorem
+
+In a complete metric space, a decreasing sequence of nonempty closed sets has
+singleton intersection if its first set is bounded and its diameters tend to zero.
+Nesting gives nonempty finite intersections and passes boundedness to each set.
+Vanishing diameters force any two points in the total intersection to coincide.
+
+The theorem is stated both for antitone sequences and for sequences in which
+each set is contained in its predecessor.
+-/
 
 public section
 

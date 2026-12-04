@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,19 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import ReasLib.Analysis.Asymptotics.NormRecurrence
+
+/-!
+# Derivatives from fixed-section secant limits
+
+A fixed-section secant certificate represents the translated difference quotients
+of a function from the real line by evaluations of bounded continuous sections
+with a common scalar factor. When the sections converge uniformly, the scaled
+limit gives a bounded continuous derivative and hence continuous differentiability.
+
+The module also relates translated little-o estimates to Fréchet derivatives
+and derives such estimates from a remainder bound uniform in the base point.
+-/
+
 public section
 
 open Filter

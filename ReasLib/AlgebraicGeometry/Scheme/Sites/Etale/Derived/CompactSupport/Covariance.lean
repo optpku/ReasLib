@@ -16,6 +16,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Trace.Weighting.Deriv
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Weighting.FiberLength
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Weighting.GenericSeparableDegree
 
+/-!
+# Covariance setup for compactly supported étale cohomology
+
+This module brings together compactification composition, compact-support
+comparisons, and weighted traces for étale sheaves. Its setup concerns separated
+quasi-finite maps between separated schemes of finite type over a field. It
+specifies compactification diagrams for the maps and their composites with the
+structure morphisms, together with the pullback and direct-image hypotheses
+for comparing the diagrams after extension of the base field.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

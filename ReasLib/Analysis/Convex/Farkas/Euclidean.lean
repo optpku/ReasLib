@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -12,6 +13,24 @@ public import ReasLib.Analysis.Convex.InnerPolarCone
 import ReasLib.Analysis.Convex.Farkas
 import ReasLib.Geometry.Convex.Cone.Closed
 import ReasLib.Geometry.Convex.Cone.Hull
+
+/-!
+# Farkas' alternative for Euclidean matrices
+
+Exactly one of two systems is feasible for a real matrix A and a vector c.
+The first asks for a vector x with Ax coordinatewise nonpositive and with
+positive inner product against c. The second asks for nonnegative coefficients
+y with Aᵀy = c.
+
+The cone of nonnegative row combinations is closed, and its negative polar is
+the intersection of the row half-spaces. Every vector in the row cone has a
+nonnegative representation on a linearly independent subset of rows.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 1.
+-/
 
 @[expose] public section
 

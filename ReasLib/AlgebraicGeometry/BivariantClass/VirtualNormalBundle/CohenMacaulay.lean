@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.Close
 public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Cycle
 public import ReasLib.RingTheory.CohenMacaulay.Ring
 
+/-!
+# Imports for virtual normal bundles over Cohen–Macaulay bases
+
+This module re-exports the modules on virtual normal bundles of closed
+immersions and cycles graded by a relative dimension function. It also
+re-exports the Cohen–Macaulay condition for Noetherian rings, expressed
+using their localizations at prime ideals.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

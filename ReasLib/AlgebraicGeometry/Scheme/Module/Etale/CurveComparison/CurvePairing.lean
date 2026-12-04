@@ -8,6 +8,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactIntrinsicHomComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommIdentityCompactification
 
+/-!
+# Geometric curve pairings and compactification
+
+This module reexports the geometric comparison tools for derived Hom and
+character pairings with finite coefficients. It also exposes compactification
+transport and the properness of projective morphisms.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

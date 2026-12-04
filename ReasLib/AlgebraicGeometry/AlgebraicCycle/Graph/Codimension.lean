@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.Topology.KrullDimension.PureCodimension
 
+/-!
+# Degree-zero correspondences by support codimension
+
+For a cycle on the fiber product of two schemes over a field,
+`IsDegreeZeroCorrespondence` tests its geometric support over a family of
+opens of the first factor indexed by natural numbers. For each index `d`,
+the support intersected with the inverse image of the corresponding open
+under the first projection must have pure codimension `d` in the product.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

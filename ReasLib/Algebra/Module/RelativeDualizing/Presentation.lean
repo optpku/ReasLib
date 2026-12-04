@@ -11,6 +11,19 @@ public import ReasLib.Algebra.Module.RelativeDualizing.Comparison
 public import ReasLib.Algebra.Module.RelativeDualizing.Localization
 public import ReasLib.RingTheory.RingHom.FiniteType.QuasiFinite
 
+/-!
+# Finite models for relative dualizing modules
+
+`Algebra.RelativeDualizingModule.Presentation` packages a factorization
+`A ⟶ C ⟶ B` of a ring homomorphism with `C` finite as an `A)-module
+and `Spec B ⟶ Spec C` an open immersion.
+
+The file equips localizations of the target away from an element with
+algebra structures over both the base and the finite model. It also
+provides the underlying ring maps and composition of refinement maps
+between finite models over the same base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

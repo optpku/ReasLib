@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
@@ -12,6 +18,30 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Order.Compact
+
+/-!
+# Norms and norm attainment in the real continuous dual
+
+The norm of a continuous real-linear functional is the supremum of its
+signed evaluations on the closed unit ball or unit sphere, and also
+of its absolute evaluations on the sphere. In finite dimensions the
+supremum on the closed unit ball is attained. The points that attain it
+are the primal counterparts of the functional, and they lie on the
+unit sphere when the functional is nonzero.
+
+The module also gives the operator norm of a dual-valued linear map
+as a supremum over two unit spheres, a limit rule for pairings with
+convergent functionals and points, and the decomposition of a functional
+on a product with the real line.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 3, 4, 10, and 14.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapters 4, 6, and 7.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 12.
+-/
 
 @[expose] public section
 

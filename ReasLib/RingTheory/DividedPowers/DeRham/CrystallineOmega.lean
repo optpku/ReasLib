@@ -11,6 +11,19 @@ public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.QuotientSystem
 public import ReasLib.RingTheory.AdicCompletion.QuotientSystem.Limits
 import Mathlib.Data.Nat.Prime.Basic
 
+/-!
+# Completed relative divided-power differentials
+
+For a ring map `A →+* D` and a divided-power ideal of `D`, this module defines
+`crystallineOmegaD` as the `p`-adic completion of the relative divided-power
+differential module. The completed derivation is the relative divided-power
+derivation followed by the canonical map to the completion.
+
+The module also defines the inverse system of differential modules modulo
+positive powers of `p` with its first `2 * n` stages removed, and constructs
+the restriction map from the full inverse limit to the limit over this tail.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

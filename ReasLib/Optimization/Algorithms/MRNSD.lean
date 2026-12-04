@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Bounds.Basic
+
+/-!
+# Modified residual norm steepest descent
+
+For nonnegative least squares, the state records the current solution `x`,
+the residual gradient `g = Kᵀ (K x - d)`, and the scalar
+`γ = ∑ i, xᵢ gᵢ²`. The direction `p` has components `-xᵢ gᵢ`.
+An admissible step clips the residual-minimizing length `γ / ‖K p‖²` at the
+first boundary encountered among the decreasing coordinates. The recurrence
+updates both the solution and the gradient using this step.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

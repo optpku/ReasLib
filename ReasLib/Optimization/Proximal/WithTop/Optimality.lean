@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -7,6 +12,17 @@ public import ReasLib.Optimization.Proximal.WithTop
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# Optimality inequalities for WithTop proximal minimizers
+
+For a proper `WithTop ℝ` objective, a proximal minimizer `p` at center
+`x` has finite value. Comparing quadratic penalties gives a global
+lower bound on the objective with affine slope `t • (x - p)` and a
+quadratic error. For a convex objective and a nonnegative parameter,
+comparison along segments gives the affine support inequality on the
+effective domain.
+-/
 
 public section
 

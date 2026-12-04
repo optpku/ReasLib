@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
@@ -6,6 +12,21 @@ public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Equivalent descriptions of a four-variable binary knapsack
+
+On binary vectors, the knapsack with weights `(90, 35, 26, 25)` and capacity
+`138` has the same feasible set as the knapsack with weights `(2, 1, 1, 1)`
+and capacity `3`. Adding the three inequalities that bound the sum of the
+first coordinate and any two of the other coordinates by two leaves this
+binary feasible set unchanged.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 open scoped Matrix
 public section

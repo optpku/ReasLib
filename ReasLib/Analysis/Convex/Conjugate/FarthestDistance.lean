@@ -11,6 +11,21 @@ import ReasLib.Analysis.Convex.Conjugate.FamilySupremum
 import ReasLib.Analysis.Convex.Distance
 import ReasLib.Data.EReal.FiniteSum
 
+/-!
+# Fenchel conjugate of the farthest-distance function
+
+For finitely many centers in a real coordinate space, the farthest-distance
+function takes the maximum of the sup-norm distances to the centers. Its
+Fenchel conjugate at a given dual vector minimizes a weighted sum of pairings
+with the centers. The dual vectors lie in the closed ℓ¹ unit ball, and their
+barycenter under the same weights must equal the given vector. The infimum
+is attained whenever the constraints are feasible.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
+
 public section
 
 open scoped BigOperators

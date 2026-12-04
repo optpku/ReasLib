@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Lagrangian relaxation of facility location
+
+Dualizing the assignment equalities leaves binary opening and assignment
+variables with linking constraints. Each open facility can independently serve
+every customer with positive multiplier-adjusted profit. The joint optimum
+opens precisely those facilities whose total positive adjusted profit exceeds
+their opening cost.
+
+For a fixed binary opening vector, the same assignment rule gives a best
+response for arbitrary opening costs, since their contribution is constant
+over the feasible assignments.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 8.1.1 and 8.5.
+-/
 
 open scoped BigOperators
 

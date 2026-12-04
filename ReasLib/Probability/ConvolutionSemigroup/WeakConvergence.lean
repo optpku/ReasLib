@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.ConvolutionSemigroup
@@ -15,6 +21,23 @@ import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Order.Filter.AtTopBot.Map
+
+/-!
+# Weak convergence at subdivision times of convolution semigroups
+
+For a convolution semigroup of laws on a finite-dimensional Euclidean space
+or on the real line, the laws at times `t / n` converge weakly to the Dirac
+law at zero for fixed `t ≥ 0`. The subdivision laws are exact convolution
+roots. The proof studies their characteristic functions in scalar
+projections using a continuous logarithm along frequency segments.
+
+For real semigroups supported on the nonnegative half-line, monotonicity of
+upper tails extends the subdivision limit to weak continuity at time zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 open Filter MeasureTheory
 open scoped Topology MeasureTheory ComplexConjugate

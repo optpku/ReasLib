@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Category.FGTorsionFreeModuleCat.Kernels
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.CategoryTheory.Abelian.Images
 
+/-!
+# Multiplication by two on the torsion-free integer module
+
+This module defines `FGTorsionFreeModuleCat.mulTwo`, the endomorphism of `ℤ` given by
+multiplication by two. It illustrates why the category of finitely generated torsion-free
+`ℤ`-modules fails to be abelian. The map is monic by injectivity and epic because
+multiplication by two is injective in every torsion-free target. It has no inverse, since
+`1` is outside its image.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

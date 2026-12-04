@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein.Dyadic32
@@ -7,6 +13,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.L
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant positivity on `[-31/32, -15/16]`
+
+The substitution `x = (-31 + t) / 32` uses the degree-512 denominator-32
+normalization. The certificate uses bounded integer encodings to verify the
+affine polynomial's Bernstein expansion. The positive weights give strict
+positivity of the lower determinant polynomial on the closed interval.
+-/
 
 @[expose] public section
 

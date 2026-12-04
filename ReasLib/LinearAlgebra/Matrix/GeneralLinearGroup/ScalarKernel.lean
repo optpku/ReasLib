@@ -8,6 +8,15 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
+/-!
+# Scalar matrices in the kernel of the projective quotient
+
+Over a commutative ring, each unit gives an invertible scalar matrix. The map
+`Matrix.ProjGenLinGroup.scalarToKer` sends a unit to that scalar matrix equipped
+with the proof that its class in the projective general linear group is the
+identity.
+-/
+
 @[expose] public section
 
 universe u

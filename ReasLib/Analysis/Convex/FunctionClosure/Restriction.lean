@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function.Pointwise
 public import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration
+
+/-!
+# Restricting a closed convex function to a polyhedron
+
+Adding the extended-real indicator of a polyhedron keeps the original
+function values on the feasible set and assigns positive infinity
+outside it. The resulting function is closed, proper, and convex when
+the original function is closed, proper, and convex and is finite at
+some feasible point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 27.
+-/
 
 public section
 

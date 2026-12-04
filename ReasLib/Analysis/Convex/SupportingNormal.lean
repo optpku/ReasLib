@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+/-!
+# Supporting normals at a stationary origin
+
+If a real function on a real inner product space has zero Fréchet derivative
+at the origin, every global affine lower bound touching the function there
+has zero slope. Subtracting the supporting linear functional gives a local
+minimum at the origin, so its derivative vanishes there as well.
+-/
 
 @[expose] public section
 

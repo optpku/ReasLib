@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,20 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseCubicJet
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondOrderJet
+
+/-!
+# Component expansions in the signed-scale chart
+
+At fixed shape and height, the first-leg low gradient factor has quadratic
+germ `(1, 0, 0)` in the signed scale. The first-leg spectral and gradient
+expansions also give the second-leg metric and gradient entries needed in the
+low-gradient chart.
+
+With positive height, a nonzero base denominator, and three derivatives at
+zero, this chart gives a vanishing second scale derivative of the second-leg low
+gradient factor. The first-leg germ also transfers to this factor whenever
+they agree near zero and the second-leg factor is continuous there.
+-/
 public section
 noncomputable section
 namespace DFP.SecondLeg

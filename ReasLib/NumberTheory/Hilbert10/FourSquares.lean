@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.NumberTheory.SumFourSquares
 import Mathlib.Tactic
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCodeAlgebra
+
+/-!
+# Reducing natural polynomial solvability to integer solvability
+
+The four-square transformation squares the original polynomial and adds a
+squared constraint for each original variable. Each constraint makes that
+variable equal to a sum of four squares at any integer zero, so the original
+coordinates are nonnegative. Conversely, Lagrange's four-square theorem supplies
+the auxiliary witnesses for each coordinate of a natural-number zero.
+
+The transformed polynomial is therefore solvable over the integers exactly
+when the original is solvable over the natural numbers. For a polynomial of
+arity `n`, the transformed code has arity at most `5 * n`.
+-/
 
 @[expose] public section
 

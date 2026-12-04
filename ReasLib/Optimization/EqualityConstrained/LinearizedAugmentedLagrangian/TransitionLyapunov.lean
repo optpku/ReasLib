@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseStep
@@ -11,6 +16,20 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Lyapunov descent from adjacent base transitions
+
+For a minimizing step computed with a supplied gradient, Taylor bounds
+on the regular segment control the change in the augmented Lagrangian.
+Subtracting the perturbed optimality equations for adjacent steps and
+using the constraint-gradient lower bound controls the multiplier increment.
+
+Combining these estimates gives descent of the augmented Lagrangian with a
+preceding-step correction. The descent term is one quarter of the proximal
+coefficient times the current squared step, with an allowance for the squared
+errors in the two supplied gradients.
+-/
 
 public section
 

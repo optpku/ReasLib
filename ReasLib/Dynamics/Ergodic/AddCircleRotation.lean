@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.AddCircle
@@ -7,6 +13,23 @@ import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Birkhoff averages for irrational circle rotations
+
+Under translation by an irrational angle on the unit additive circle, the
+Birkhoff averages of a continuous complex-valued function converge in the
+supremum norm to the constant given by its integral. For a continuous real-valued
+function the module gives convergence to the integral at every starting point.
+
+Translation acts on each Fourier character by a phase. The averages of the
+nonzero modes vanish by a geometric-sum estimate, and uniform approximation by
+trigonometric polynomials extends convergence to continuous functions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

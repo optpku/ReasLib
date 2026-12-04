@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -6,6 +11,15 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Fréchet derivative of the inner product space norm
+
+In a real inner product space, the derivative of the norm at a nonzero
+point `x` is the functional that pairs a displacement with the unit
+vector in the direction of `x`. At any point `y`, the error of this
+linearization is bounded in absolute value by `‖y - x‖² / (2 * ‖x‖)`.
+-/
 
 public section
 

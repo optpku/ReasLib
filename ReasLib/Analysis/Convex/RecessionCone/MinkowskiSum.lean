@@ -16,6 +16,21 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.FinCases
 import ReasLib.Analysis.Convex.RecessionCone.Calculus
 
+/-!
+# Recession cones of Minkowski sums
+
+Closure commutes with finite Minkowski sums of nonempty convex sets when every
+zero-sum tuple of recession directions of the closures lies componentwise in
+the corresponding lineality spaces. Under this condition, the recession cone
+of the closed sum is the sum of the recession cones of the closures. The module
+also treats sums of convex cones and shows that a difference of nonempty closed
+convex sets is closed when they share only the zero recession direction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 9 and 11.
+-/
+
 public section
 
 noncomputable section

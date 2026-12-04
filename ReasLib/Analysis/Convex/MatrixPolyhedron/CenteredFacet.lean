@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
@@ -14,6 +20,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Facet presentations normalized at an interior point
+
+A centered presentation writes each facet inequality as
+`normal ⬝ᵥ (x - center) ≤ 1` and indexes each facet exactly once.
+An irredundant description can be put in this form at an interior point.
+For a full-dimensional polyhedron the normalized normals at a fixed center are
+unique up to reindexing. Directions with strictly negative pairing against every
+normal lie in the interior of the recession cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 6.2.2 and 6.3.2.
+-/
 
 public section
 

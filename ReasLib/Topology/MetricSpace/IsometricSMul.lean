@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Data.List.Induction
+
+/-!
+# Displacement under successive isometric scalar actions
+
+Applying a finite list of scalars in order in a pseudometric space displaces
+a point by at most the sum of the individual displacements measured at the
+original point. The estimate follows by the triangle inequality and the fact
+that each scalar preserves distances.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 3.
+-/
 
 set_option autoImplicit false
 

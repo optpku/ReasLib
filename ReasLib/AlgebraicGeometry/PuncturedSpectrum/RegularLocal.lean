@@ -13,6 +13,15 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.Algebra.Module.Torsion.Free
 
+/-!
+# Purity for punctured spectra of regular local rings
+
+This module gathers the imports for studying when finite étale covers of a
+punctured spectrum extend over the closed point. It re-exports that purity
+condition along with normality, regular local rings, Krull dimension, and the
+theory of finite and torsion-free modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

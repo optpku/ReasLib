@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.IntCoefficients
@@ -7,6 +13,17 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Positivity
+
+/-!
+# Integer certificates for Bernstein positivity
+
+Integer coefficient lists represent the change from Bernstein to monomial basis.
+A scaled coefficient identity with positive Bernstein weights certifies that the
+original polynomial is positive on an affine image of the closed unit interval.
+Explicit coefficient bounds allow the identity to be checked by comparing integer
+encodings in a sufficiently large base, with a homogeneous Horner evaluation
+formulation for those comparisons.
+-/
 
 @[expose] public section
 

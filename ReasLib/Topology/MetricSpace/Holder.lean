@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Holder
 import Mathlib.Topology.MetricSpace.HolderNorm
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+
+/-!
+# Local and global Hölder continuity
+
+This module defines Hölder continuity on a set and within a set at a point
+using pairwise Hölder bounds with an exponent in `(0, 1]`. It also defines
+a pointwise estimate relative to the center of a ball and local pairwise
+Hölder continuity with a fixed exponent.
+
+Local Hölder continuity with positive exponent implies continuity. On a
+compact metric domain, a Lebesgue number gives a uniform Hölder estimate for
+nearby pairs, and the diameter of the image extends it to all pairs.
+-/
 
 @[expose] public section
 

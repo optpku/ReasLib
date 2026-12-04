@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.SubtypeDerivative
@@ -15,6 +21,25 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Real analytic functions on subsets of the real line
+
+Real analyticity on a subtype is defined by a convergent scalar power
+series on an interval centered at an interior point. On open sets this
+agrees with analyticity of the zero extension within the set. A series
+representation gives derivatives of every order by termwise differentiation,
+and the derivatives at the center determine the coefficients by Taylor's
+formula. In particular, the coefficients are unique.
+
+The module also translates a convergent series to a new center inside
+its interval of convergence. The binomial coefficient formula gives an
+absolutely summable expansion on a smaller interval about the new center.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.2.
+-/
 
 @[expose] public section
 

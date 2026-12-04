@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.Data.Nat.BinarySubmask
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Nat.Choose.Lucas
 public import Mathlib.Algebra.Ring.Parity
+
+/-!
+# Parity of binomial coefficients and binary submasks
+
+The binomial coefficient `n.choose k` is odd exactly when every set bit of `k`
+is also set in `n`. Lucas's theorem modulo two reduces the coefficient to the
+product of the binomial coefficients of the corresponding binary digits. Each
+factor is one precisely when the bit of `k` is at most the bit of `n`.
+-/
 
 @[expose] public section
 

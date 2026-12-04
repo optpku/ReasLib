@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Properties
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 
+/-!
+# Compact-support direct image and torsion étale sheaves
+
+This module re-exports compact-support direct image of abelian étale
+sheaves along locally quasi-finite morphisms. It also re-exports the
+torsion condition for abelian sheaves, which says that every section
+has finite additive order after restriction to a covering family.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf

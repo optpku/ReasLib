@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -13,6 +14,22 @@ public import Mathlib.Data.Matrix.Mul
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Space-dilation subgradient method
+
+The direction is the negative matrix-scaled subgradient `-H g` divided by
+`√(gᵀ H g)`. Each iteration also applies a rank-one correction to the
+dilation matrix and rescales it. The trajectory starts with a positive scalar
+multiple of the identity and uses dimension-dependent constants for the
+step size and matrix update. The module also defines the dimension-dependent
+rate factor.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

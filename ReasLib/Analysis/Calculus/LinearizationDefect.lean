@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
+
+/-!
+# First-order linearization defect for extended-real functions
+
+At a base point in the interior of the effective domain, the defect
+`ℓ[f, x, y]` subtracts the gradient pairing with `x - y` from the
+extended-real difference `f x - f y`. The gradient is taken of the
+real-valued representative at `y`. The defect vanishes when the
+evaluation point equals the base point if the function never takes
+the value `⊥`.
+-/
 
 @[expose] public section
 

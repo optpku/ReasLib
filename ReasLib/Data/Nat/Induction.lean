@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Nat.Init
+
+/-!
+# Induction starting at one
+
+Ordinary induction on the positive natural numbers uses a base case at one
+and a step from each index to its successor. The strong induction principle
+allows the successor step to use all cases from one through the current index.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 0.3.
+-/
 
 @[expose] public section
 

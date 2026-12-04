@@ -23,6 +23,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Reduced components of the special fibre
+
+For a scheme over the spectrum of a discrete valuation ring, `component` equips
+an irreducible component of the closed fibre with its reduced subscheme structure.
+The maps `componentInclusion` and `componentToResidueField` compose the inclusion
+into the fibre with the fibre's maps to the total space and to the spectrum of
+the residue field, respectively.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

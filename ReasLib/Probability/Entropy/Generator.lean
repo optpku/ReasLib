@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy.Dynamical
@@ -12,6 +18,22 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Generating partitions and Kolmogorov–Sinai entropy
+
+A finite measurable partition generates when the preimages of its atoms
+under all nonnegative iterates of the map generate the ambient σ-algebra.
+Every measurable event can then be approximated in measure by a union
+of atoms of a single finite block of the partition.
+
+For a probability-preserving map, the dynamical entropy of such a generating
+partition equals the Kolmogorov–Sinai entropy of the map.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

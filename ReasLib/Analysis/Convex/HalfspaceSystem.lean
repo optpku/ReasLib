@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
@@ -7,6 +13,21 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Systems of closed half-spaces
+
+A system of coordinate inequalities defines a closed convex feasible set.
+The coordinate support function characterizes containment in a half-space,
+and full dimensionality gives an interior point under the stated hypotheses.
+Interior points have positive slack for each nonzero row. Nonnegative
+combinations of rows certify additional half-space inequalities on the
+feasible set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 17.
+-/
 
 public section
 

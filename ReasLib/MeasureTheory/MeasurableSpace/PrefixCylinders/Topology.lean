@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.MeasurableSpace.PrefixCylinders
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Compactness.Compact
+
+/-!
+# Topology of prefix cylinders
+
+A prefix cylinder in a sequence space fixes a finite initial word. Over a discrete
+alphabet these cylinders are open and closed in the product topology. For a finite
+alphabet they are also compact, so a countable cover of one prefix cylinder by
+prefix cylinders admits a finite subcover.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

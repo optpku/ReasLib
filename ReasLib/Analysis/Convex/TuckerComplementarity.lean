@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.IntervalBoxSeparation
@@ -9,6 +15,21 @@ import Mathlib.Data.Set.Card
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Tucker complementarity for subspaces
+
+For a subspace of a finite real coordinate space and its orthogonal
+complement, there are nonnegative vectors with disjoint supports that
+together cover all coordinates. The two supports are uniquely determined by
+the subspace. The existence argument starts with a nonnegative vector of
+maximal support and uses interval-box separation to find its orthogonal
+partner.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 22.
+-/
 
 open scoped BigOperators
 

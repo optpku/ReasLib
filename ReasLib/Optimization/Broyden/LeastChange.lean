@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.FrobeniusCoordinates
 public import ReasLib.Optimization.Broyden.RankOne
 public import ReasLib.Optimization.QuasiNewton.LeastChange
 import Mathlib.Tactic.NormNum
+
+/-!
+# Frobenius least change for the rank-one Broyden update
+
+For a nonzero step `s`, the rank-one Broyden update is the unique closest matrix
+to the current approximation in Frobenius norm among matrices mapping `s` to
+the secant vector `y`. Its correction is the outer product of the secant residual
+with the step, divided by the squared norm of the step.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,20 @@ public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Calculus.Deriv.ZPow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Asymptotics of parabolic recurrences
+
+Suppose a positive sequence `ε` tends to zero and satisfies
+`ε (n + 1) = ε n - a * ε n ^ (p + 1) + O(ε n ^ (p + 2))`, where
+`a > 0` and `p` is a positive integer. The normalized decrement tends
+to `a`, and the ratio of successive terms tends to one. The forward
+differences of `(ε n ^ p)⁻¹` then tend to `a * p`, so telescoping
+gives the asymptotic equivalent `(a * p * n)^(-1/p)` for `ε n`.
+
+The module includes the quadratic and quartic cases, with decay rates
+`n⁻¹` and `n^(-1/3)` respectively.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +10,20 @@ public import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Squared-norm identities in real inner product spaces
+
+The parallelogram and polarization identities relate squared norms of sums
+and differences to inner products. Other identities expand squared distances
+about a midpoint, under affine changes of variable, and under reflection.
+A four-point identity turns an inequality between two sums of squared
+distances into a sign condition on the inner product of two displacements.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 2 and 20.
+-/
 
 public section
 

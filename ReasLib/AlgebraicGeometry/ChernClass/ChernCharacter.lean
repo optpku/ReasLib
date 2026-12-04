@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.PowerSeries.Exp
 public import ReasLib.AlgebraicGeometry.ChernClass.Total
 
+/-!
+# The formal exponential for the Chern character
+
+For an element `a` of a `ℚ`-algebra `R`,
+`AlgebraicGeometry.ChernClass.ChernCharacter.exp` is the power series
+in `R⟦X⟧` whose coefficient in degree `n` is `a^n / n!`. The reciprocal
+factorial is formed in `ℚ` and mapped into `R` by the algebra map.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
@@ -5,6 +11,21 @@ import ReasLib.Analysis.LocallyConvex.WeakDual
 public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.Linarith
+
+/-!
+# The finite sum rule for Clarke differentials
+
+For a finite family of real-valued functions locally Lipschitz at a common
+point, the Clarke differential of their sum is contained in the Minkowski
+sum of their Clarke differentials. The proof uses the subadditivity of the
+Clarke directional derivative and the compactness of the set sum in the
+weak-* topology.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Section 14.1.
+-/
 
 public section
 

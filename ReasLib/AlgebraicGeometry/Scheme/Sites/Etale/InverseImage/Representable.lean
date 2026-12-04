@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Pullback
 
+/-!
+# Inverse image of sheafified representables on small étale sites
+
+For a scheme morphism and an étale object over its target, the inverse image
+of the sheafified representable is canonically isomorphic to the sheafified
+representable of the base-changed object. The isomorphism specializes the
+general comparison for sheafified representables to small étale base change,
+assuming weak sheafification and the required left Kan extensions.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

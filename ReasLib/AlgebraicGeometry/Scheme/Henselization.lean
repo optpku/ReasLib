@@ -12,6 +12,18 @@ public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.Henselian.StrictHenselization
 public import Mathlib.AlgebraicGeometry.Spec
 
+/-!
+# Henselization and strict henselization of schemes
+
+The henselization at a point is the spectrum of a chosen henselization of its Zariski local
+ring. At a geometric point, this module takes the spectrum of an intrinsic strict
+henselization of the local ring at its image. The geometric point supplies the underlying
+point, and the construction requires no choice of a compatible embedding of residue fields.
+
+The canonical map from the strict henselization to the original scheme factors through the
+spectrum of the Zariski local ring.
+-/
+
 open CategoryTheory AlgebraicGeometry
 
 universe u v

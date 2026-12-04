@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedPrefix
@@ -10,6 +15,20 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Lyapunov bounds for finite stopped attempts
+
+The stopped potential is the augmented Lagrangian plus a weighted squared
+preceding base step. The finite states are extended to natural indices so that
+the one-step descent estimate applies on consecutive active transitions.
+The active-prefix invariant supplies the segment, step, and multiplier bounds
+needed for that estimate.
+
+The module bounds the first and final potential values and compares the
+potential with the objective at points with bounded multipliers. Both the
+step and estimator-error integrands vanish after the active prefix.
+-/
 
 public section
 

@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.StageConnection
 public import ReasLib.Algebra.Category.ModuleCat.ReindexedLimit
 
+/-!
+# Algebra structures on mapped divided power envelopes
+
+A divided power morphism between the envelopes of two completed crystalline
+objects gives the target envelope the structure of an algebra over the source
+envelope. The definition `CrystallineCrossStage.envelopeMapAlgebra` equips the
+target with this structure via the underlying ring homomorphism.
+-/
+
 @[expose] public section
 open KaehlerDifferential.DeRham
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

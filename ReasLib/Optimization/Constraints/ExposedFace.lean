@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen, Zichen Wang, Wanli Ma, Suwan Wu, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Exposed
@@ -5,6 +11,22 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Normed.CoordinateDual
 public import ReasLib.Optimization.Constraints.ValidInequality
+
+/-!
+# Exposed faces and supporting hyperplanes
+
+A coordinate linear equation cuts out an equality section of a set. When the corresponding
+inequality is valid, this section is an exposed face. The module relates this description
+to Mathlib's continuous-linear-functional definition and represents every nonempty exposed
+face in finite coordinates. It also characterizes supporting hyperplanes and defines proper
+faces as nonempty exposed faces strictly contained in the ambient set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 2.7, 3.8, 5.2.2, 6.2, and 7.7.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 11.
+-/
 
 open scoped Matrix
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.IdentDistrib
@@ -11,6 +17,24 @@ import ReasLib.MeasureTheory.MeasurableSpace.Pi
 import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import Mathlib.Data.Finset.Pi
 import Mathlib.Probability.IdentDistribIndep
+
+/-!
+# Stationary processes and increments
+
+A process is stationary when additive shifts preserve its whole path law.
+Stationary increment laws require the law of an increment to be invariant under
+translation of its endpoints. This module also defines the joint condition of
+stationary and independent increments.
+
+On natural-time path space, stationarity of the coordinate process is equivalent
+to the one-sided shift preserving the path measure. An independent and identically
+distributed process on a countable left-cancellative additive semigroup is
+stationary.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 9 and 20.
+-/
 
 public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.DiscountedFeedback
 public import ReasLib.Optimization.Algorithms.ADMM.InitializedRecursion
 import Mathlib.Tactic.FinCases
+
+/-!
+# Discounted stability of initialized ADMM orbits
+
+The two proximal graph relations identify the discounted block outputs with
+the discounted proximal operator. Uniqueness on each finite prefix then
+identifies the inputs of the initialized orbit with the causal feedback
+solution driven by the initial second block and multiplier.
+
+For a discount strictly between zero and one, a uniform square-summability
+estimate along the feedback homotopy yields square-summable discounted
+outputs and multiplier, for arbitrary initial states.
+-/
 
 @[expose] public section
 

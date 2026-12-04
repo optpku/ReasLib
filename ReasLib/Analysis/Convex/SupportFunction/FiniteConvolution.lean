@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.FiniteConvolution
@@ -6,6 +12,24 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import ReasLib.Analysis.Convex.Conjugate.Sum
 import ReasLib.Analysis.Convex.InfimalConvolution.Indicator
 import ReasLib.Analysis.Convex.ProperFunctionOn
+
+/-!
+# Support functions of finite sums and intersections
+
+Coordinate support takes finite Minkowski sums to pointwise sums. For a
+finite family of nonempty convex sets, the support of the intersection
+of their closures is the convex-function closure of the infimal
+convolution of their support functions.
+
+A common relative interior point gives the infimal convolution formula
+for the intersection itself, with attainment at each finite value.
+For a nonempty family, an attaining decomposition also exists at
+value `⊤`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

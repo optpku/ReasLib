@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality
@@ -7,6 +13,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.SpecialFunctions.TrigonometricIntegrals
+
+/-!
+# Orthogonality of Chebyshev polynomials of the second kind
+
+The measure `Polynomial.Chebyshev.measureU` on `[-1, 1]` has
+density `(2 / π) * √(1 - x²)` with respect to Lebesgue measure.
+Under the substitution `x = cos θ`, integration against this measure
+uses the weight `(2 / π) * sin² θ` on `[0, π]`. The trigonometric
+formula for the second-kind Chebyshev polynomials then reduces their
+orthonormality to the integral of a product of sines.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

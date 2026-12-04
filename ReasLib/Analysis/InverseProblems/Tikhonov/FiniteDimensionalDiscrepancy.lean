@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.Tikhonov
@@ -10,6 +16,25 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite-dimensional Tikhonov discrepancy
+
+An orthogonal singular value decomposition gives coordinate formulas for the
+fitted data and residual. For a square matrix with positive singular values,
+the squared residual is a sum of squared left-singular data coordinates weighted
+by `(α / (s i ^ 2 + α)) ^ 2`. For nonzero data this sum grows strictly from zero
+toward the squared data norm, yielding a unique nonnegative discrepancy
+parameter for every noise level `0 ≤ δ < ‖d‖`.
+
+The selected reconstruction has norm at most that of any reference vector with
+residual norm `δ`. If the reference vector is `Kᵀ z`, the squared reconstruction
+error is bounded by `4 * δ * ‖z‖`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 1.
+-/
 
 public section
 

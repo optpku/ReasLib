@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Countable.Defs
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# SQ-universality
+
+`IsSQUniversal G` means that every countable group embeds into a quotient of
+some subgroup of `G`. The property is invariant under group isomorphism.
+A group containing a free subgroup on countably infinitely many generators
+is SQ-universal, since that subgroup surjects onto every countable group.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 2.
+-/
+
 
 @[expose] public section
 

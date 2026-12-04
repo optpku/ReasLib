@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.Purity
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
 public import ReasLib.RingTheory.Depth
 
+/-!
+# Imports for finite étale covers and formal power series
+
+The exports combine multivariate formal power series and their inversion theory
+with scheme pullbacks, finite étale covers, and module depth. They include the
+punctured spectrum of a local ring, obtained by removing its closed point, and
+the purity condition that every finite étale cover of the punctured spectrum
+extends to the whole spectrum up to isomorphism.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

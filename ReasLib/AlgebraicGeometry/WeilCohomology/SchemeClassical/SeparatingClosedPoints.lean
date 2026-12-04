@@ -13,6 +13,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
 
+/-!
+# Degree-zero cohomology and separation of closed points
+
+The instance `moduleHgrade_of_degreeZero` makes each homogeneous
+cohomology group a module over the degree-zero cohomology ring.
+Multiplication by a degree-zero element preserves degree by the
+graded multiplication law.
+
+The imports also supply the geometric setting for separation of closed
+points, including point closures, base change, and graded cycle classes.
+-/
+
 @[expose] public section
 
 noncomputable section

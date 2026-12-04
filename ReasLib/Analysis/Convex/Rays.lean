@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
@@ -10,6 +15,22 @@ import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Tactic.Basic
 import Mathlib.Tactic.Ext
 import Mathlib.Tactic.Linarith
+
+/-!
+# Rays, lines, and unbounded sublevel sets
+
+A ray consists of the nonnegative multiples of a nonzero vector, and
+a line consists of all its real multiples. An affine upper bound with
+negative slope along a forward ray makes the objective unbounded below.
+If the objective stays at or below its initial value on the ray, the
+whole ray lies in the corresponding sublevel set. In a real normed
+space a nonzero ray direction makes that sublevel set unbounded and infinite.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 @[expose] public section
 

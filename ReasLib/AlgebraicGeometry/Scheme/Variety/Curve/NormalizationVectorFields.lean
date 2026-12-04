@@ -13,6 +13,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.FiniteTyp
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.VectorFields
 
+/-!
+# Vector fields and normalization
+
+For a scheme over a field with an `Algebraic` instance,
+`normalizationExceptionalPoints` selects the closed points of its
+normalization where the normalization map fails to induce an isomorphism
+of local rings. The predicate `normalizationDerivationExtends` expresses
+that a relative derivation on the normalization extends a relative
+derivation on the original scheme. On each open of the original scheme,
+applying the normalized derivation after pulling back a section agrees
+with pulling back its derivative.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

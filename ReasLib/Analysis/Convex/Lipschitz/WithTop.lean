@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Lipschitz
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Local bounds for convex functions with values in `WithTop ℝ`
+
+Suppose the finite part of a function on Euclidean space is convex on its
+effective domain. Each interior point has an open coordinate ℓ₁ ball
+contained in the effective domain on which the change in value from the
+center is bounded by a constant times the ℓ₁ distance to the center.
+Consequently the finite part has bounded image on such a ball.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 3.
+-/
 
 open scoped WithTopConvexAnalysis
 

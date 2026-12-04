@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -9,6 +10,18 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Homeomorph.Lemmas
+
+/-!
+# Differentiability of real-valued bifunctions in coordinates
+
+`Bifunction.packedRealKernel` represents a real-valued bifunction on the concatenation
+of its two coordinate blocks. Fréchet differentiability at a pair is equivalent to
+Fréchet differentiability of the packed kernel at the concatenated point, since
+packing and splitting are continuous linear maps.
+
+`Bifunction.packedRealGradientAt` evaluates the packed Fréchet derivative on the
+coordinate basis vectors and returns the resulting components in two blocks.
+-/
 
 @[expose] public section
 

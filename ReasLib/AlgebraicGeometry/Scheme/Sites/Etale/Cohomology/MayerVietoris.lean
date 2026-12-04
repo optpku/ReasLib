@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris
 public import ReasLib.CategoryTheory.ComposableArrows.ZeroPrecomp
 public import ReasLib.CategoryTheory.Sites.Cohomology.Map
 
+/-!
+# Cohomology maps for étale Mayer–Vietoris squares
+
+The inclusions of two opens of a scheme give arrows to the terminal object
+of its small étale site. A morphism of coefficient sheaves induces a map on
+cohomology at any object of the site. The module also packages the two maps
+at the middle objects of a Mayer–Vietoris square as a biproduct map.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

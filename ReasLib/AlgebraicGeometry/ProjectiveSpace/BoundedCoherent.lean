@@ -17,6 +17,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import ReasLib.CategoryTheory.GradedObject.Duality
 
+/-!
+# Imports for bounded coherent complexes on projective space
+
+This module re-exports twisting sheaves on projective space and background on
+coherent sheaves, perfect complexes, and complexes with quasi-coherent cohomology.
+It also exposes bounded derived categories with prescribed cohomology, derived
+tensor products and Ext for scheme modules, results on flat pullback and global
+sections of perfect complexes, and duality for graded objects.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

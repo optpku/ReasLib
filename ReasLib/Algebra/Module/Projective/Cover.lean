@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Module.Projective
 public import ReasLib.LinearAlgebra.LinearMap.EssentialSurjection
 
+/-!
+# Projective covers of modules
+
+A projective cover of a module is a surjective linear map from a projective module
+such that every submodule mapping onto the codomain is the whole domain.
+`LinearMap.IsProjectiveCover` packages projectivity of the domain with essential
+surjectivity, and `LinearMap.IsProjectiveCover.of` assembles these two conditions.
+-/
+
 @[expose] public section
 
 universe u v w x

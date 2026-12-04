@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+
+/-!
+# Rectangular grid graphs
+
+The rectangular grid `gridGraph n_x n_y` is the Cartesian product of two finite
+path graphs, with vertices indexed by row and column. The degree at a grid vertex
+is the sum of the degrees in the two path factors, and the grid is connected when
+both dimensions are positive. The path lemmas bound the degree by two, and by one
+at the first vertex.
+-/
 
 public section
 

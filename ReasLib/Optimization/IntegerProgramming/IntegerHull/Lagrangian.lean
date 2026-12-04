@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IntegerHull.Polyhedral
 public import ReasLib.Optimization.IntegerProgramming.NonnegativePolyhedron
 public import ReasLib.Optimization.IntegerProgramming.TotalUnimodularity
 public import ReasLib.Optimization.LinearProgramming.PolyhedralLagrangian
+
+/-!
+# Lagrangian duality over integer hulls
+
+Let the base set consist of the integer points of a nonnegative system
+with integral data. Its convex hull admits a rational polyhedral
+description. When that hull meets the additional constraints, the
+Lagrangian dual value for relaxing those constraints equals the linear
+objective supremum over the intersection.
+
+This dual value lies between the integer-program value and the continuous
+relaxation value. Total unimodularity gives equality with the linear
+relaxation for the base system under its integral right-hand side.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.1.
+-/
 
 open scoped Matrix
 

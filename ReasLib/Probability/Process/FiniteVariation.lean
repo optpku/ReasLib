@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.ContinuousMap.Algebra
@@ -5,6 +11,22 @@ public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import ReasLib.Topology.EMetricSpace.BoundedVariation
 import Mathlib.Analysis.Normed.MulAction
 import Mathlib.Tactic.Ring
+
+/-!
+# Variation of continuous paths
+
+For a continuous real path on nonnegative time, `ContinuousMap.variationProcess`
+records the total variation accumulated from zero. The module characterizes
+locally bounded variation by finiteness on every initial interval and proves
+continuity of the variation process under that condition. It also describes
+the submodules of paths with bounded or locally bounded variation and gives
+the decomposition of a locally bounded variation path into a difference of
+two continuous nondecreasing paths.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

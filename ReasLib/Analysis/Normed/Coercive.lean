@@ -22,6 +22,27 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+/-!
+# Coercive and supercoercive functions
+
+Coercivity means that function values tend to positive infinity as the norm of
+the argument tends to infinity. For extended-real-valued functions it is
+equivalent to bounded real sublevel sets and gives bounded minimizing sequences.
+On a proper normed space, a lower semicontinuous coercive function attains a
+minimum on a closed set that meets its effective domain.
+
+Supercoercivity requires the same divergence for the function value divided by
+the norm. It implies coercivity and yields divergence of the corresponding
+scaled values along nonconstant rays.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapters 9 and 11.
+-/
+
 @[expose] public section
 
 universe u

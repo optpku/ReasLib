@@ -16,6 +16,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Associat
 public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 
+/-!
+# Clopen complements and imports for Chern class theory
+
+`AlgebraicGeometry.ChernClass.clopenComplement` takes a clopen subset of
+a scheme, given as a scheme open with a proof of closedness and openness,
+and returns its complement as a scheme open. The complement is open
+because the original subset is closed.
+
+The module also re-exports the Chern class projective-bundle module,
+effective Cartier divisors and their associated sheaves, and pullback
+on Picard groups and vector-bundle Grothendieck rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

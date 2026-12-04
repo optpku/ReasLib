@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.MixedConstraintOptimality
@@ -9,6 +15,21 @@ import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Second-order sufficiency for exact penalties
+
+For a problem with equality and inequality constraints, the second-order sufficient
+condition at a multiplier point yields strict local minimality of the nonsmooth exact
+penalty over the ambient Euclidean space. The result assumes that the penalty kernel
+dominates δ times the ℓ₁ norm of the violation vector for some δ > 0, and that the
+penalty weight times δ exceeds the ℓ∞ norm of the multiplier.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 public section
 

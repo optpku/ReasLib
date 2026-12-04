@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.MixedConstraint
@@ -5,6 +10,22 @@ public import ReasLib.Optimization.EqualityConstrained.QuadraticKKT
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Data.Matrix.Block
+
+/-!
+# Nonlinear problems with equality constraints
+
+An equality-constrained problem consists of an objective and a finite family
+of constraints whose simultaneous zeros form the feasible set. The module
+constructs the Lagrangian, constraint linearization, and gradient matrix,
+and assembles the block KKT matrix for a Lagrange–Newton step. A KKT pair
+combines feasibility with Lagrangian stationarity. The conversion to a mixed
+problem with an empty inequality block preserves feasibility.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 12.1.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.ZMod.QuotientGroup
+
+/-!
+# Additive generators of `ZMod n`
+
+For nonzero `n`, the residue of a natural number `r` generates the additive
+group of `ZMod n` exactly when `r` and `n` are coprime. The proof compares
+the additive order of the residue with the cardinality of `ZMod n`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

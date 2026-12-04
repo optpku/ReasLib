@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import ReasLib.Analysis.Convex.Sublinear
+
+/-!
+# Subadditivity of real rounding functions
+
+The integer ceiling, viewed as a real-valued function, is subadditive.
+The remainder `t * Int.fract (x / t)` is also subadditive for a positive
+integer period `t`, by applying subadditivity of fractional parts to
+the rescaled arguments.
+-/
 
 namespace Int
 

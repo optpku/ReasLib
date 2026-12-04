@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Affine.AsymptoticCone
+
+/-!
+# Affine rays and asymptotic cones
+
+An affine ray with nonzero direction yields a nonzero element of the
+asymptotic cone of any set containing the ray. For closed convex sets,
+the converse holds. In a finite-dimensional real normed space, a
+closed convex set is therefore bounded exactly when it contains no
+affine ray with nonzero direction.
+-/
 
 @[expose] public section
 

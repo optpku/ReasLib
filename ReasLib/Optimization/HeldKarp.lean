@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -6,6 +12,25 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic
+
+/-!
+# The Held–Karp one-tree bound
+
+Given a finite family of one-trees, the edge-space formulation intersects the
+convex hull of their incidence vectors with the degree-two equations away from
+a distinguished root. The Dantzig–Wolfe formulation uses a nonnegative weight
+for each listed tree, with weights summing to one, and imposes the degree equations
+on the weighted tree degrees.
+
+The weighted incidence map preserves the objective, and every feasible edge
+vector admits a representation by such weights. Both formulations therefore
+attain the same set of objective values and have the same infimum.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.2.
+-/
 
 open scoped BigOperators
 

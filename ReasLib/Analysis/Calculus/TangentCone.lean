@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -11,6 +12,24 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Sequential descriptions of the positive tangent cone
+
+A direction belongs to the positive tangent cone when it is the limit of
+directions that give feasible increments with positive step sizes tending
+to zero. On the unit sphere, the same cone is characterized by limits of
+normalized secants to distinct feasible points approaching the base point.
+
+For a real-valued function, `levelSetTangentDirections` specializes the
+unit-direction construction to the equality level set through the base
+point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 8.2.
+-/
 
 open Filter
 open scoped Pointwise Topology

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -13,6 +14,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.ReducedTrajectory
 import Mathlib.Tactic.Module
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.Algebra.Module.Basic
+
+/-!
+# Convergence from square-summable ADMM residuals
+
+For two closed proper convex objectives with a reduced KKT point, square summability of
+the constraint residual implies joint convergence of the two primal blocks and multiplier
+for any positive relaxation. The limit satisfies the reduced KKT conditions, the residuals
+tend to zero, and the extended-real objective gaps above the limiting supporting planes
+also tend to zero. Square summability can be assumed from iterate one or from iterate zero.
+-/
 
 public section
 

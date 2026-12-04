@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Optimization.LineSearch.NormSquared
+
+/-!
+# A bundle subgradient method with serious and null steps
+
+The method chooses nonnegative bundle weights that sum to one, meet a bound on
+the weighted linearization error, and minimize the norm of the weighted
+subgradient. The search direction is the negative of that subgradient.
+
+A serious step gives sufficient decrease, moves to the trial point, and adjusts
+the old linearization errors. A null step keeps the current iterate and the old
+errors while adding the trial subgradient with its linearization gap. The
+iterates stay fixed after the direction norm meets the stopping tolerance.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

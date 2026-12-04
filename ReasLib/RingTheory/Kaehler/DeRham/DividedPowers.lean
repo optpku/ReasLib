@@ -11,6 +11,17 @@ public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.RingTheory.DividedPowers.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Divided-power differentials
+
+For a ring map `A → B` and divided powers `γ` on an ideal of `B`, the module
+of relative divided-power differentials is the quotient of the Kähler differentials
+by the relations `d(γₙ(x)) = γₙ₋₁(x) • dx` for elements of the ideal and
+positive `n`. Composing the Kähler derivation with the quotient map gives the
+divided-power derivation. Higher forms are exterior powers over `B` of this
+quotient module.
+-/
+
 @[expose] public section
 
 noncomputable section

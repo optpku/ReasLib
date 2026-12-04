@@ -15,6 +15,16 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.RingTheory.DedekindDomain.Dvr
 
+/-!
+# Localizations and intermediate fields for Milnor K-theory norms
+
+For a field `k`, each monic irreducible polynomial `p` determines a discrete valuation ring
+by localizing `k[X]` at `(p)`. This module identifies its fraction field with the rational
+function field `k(X)` and singles out the prime `(X)` at the origin.
+For a finite field extension `L/k`, it also defines the intermediate fields generated
+over `k` by successive initial segments of a chosen basis of `L`.
+-/
+
 @[expose] public section
 
 noncomputable section

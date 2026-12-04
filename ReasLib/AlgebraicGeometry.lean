@@ -288,3 +288,13 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower.Comparison
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
 public import ReasLib.AlgebraicGeometry.RingedSpace.Skyscraper
+
+/-!
+# Algebraic geometry
+
+This module re-exports ReasLib's results on schemes and their morphisms, including
+finiteness conditions, fibres, base change, and geometric properties over fields.
+It also exports constructions such as relative spectra, relative projective spectra,
+and projective bundles. The sheaf theory exports cover modules on schemes, ringed spaces,
+and ringed sites, including ampleness, Čech cohomology, and derived functors.
+-/

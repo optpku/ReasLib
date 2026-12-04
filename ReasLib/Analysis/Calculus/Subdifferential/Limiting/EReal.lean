@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.EReal
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.FiniteDimensional
+
+/-!
+# Limiting subgradients of extended-real functions in the dual
+
+At a finite base value, the norm-sequential and weak-star-sequential
+constructions use Fréchet subgradients along points whose objective
+values converge to the base value. Both subdifferentials are empty
+at infinite base values and coincide in finite dimensions.
+
+Adding a real-valued perturbation translates the subdifferential by its
+Fréchet derivative when the derivative field is continuous at the base
+point in the corresponding dual topology.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.Order.CompleteLatticeIntervals
+
+/-!
+# The critical percolation parameter
+
+The critical parameter is the infimum in the unit interval of the parameters
+at which the origin-percolation probability is positive, with value one
+when that set is empty. For a monotone percolation probability it also equals
+the supremum of the parameters where the probability vanishes. The module
+gives equivalent formulas using a zero-one function and inequalities from
+pointwise positivity or vanishing below a given parameter.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

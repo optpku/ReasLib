@@ -10,6 +10,16 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived.Pushforward
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.CocontinuousPushforward
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Sites.DerivedComparison
 
+/-!
+# Right Kan extensions for pushforward on algebraic stack sites
+
+For a morphism of categories fibred in groupoids over a scheme, this module
+supplies the pointwise right Kan extension of an abelian presheaf along the
+opposite of the induced functor on total categories. This is the presheaf-level
+construction used in pushforward. The coefficient universe must be large enough
+for the limits that compute the extension at each object.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
+
+/-!
+# Markov properties of finitely presented groups
+
+A Markov property is an isomorphism-invariant property of finitely
+presented groups with two witnesses. Some finitely presented group has
+the property, and some finitely presented group embeds in no finitely
+presented group with the property. The class `Group.IsMarkovProperty`
+packages these conditions and gives an equivalence for transporting the
+property across group isomorphisms.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 4.
+-/
 
 public section
 

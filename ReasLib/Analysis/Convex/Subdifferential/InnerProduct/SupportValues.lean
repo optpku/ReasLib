@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -6,6 +7,21 @@ module
 
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProductExistence
+
+/-!
+# Affine support values of a convex function
+
+`subgradientSupportValues f x y` collects the values at `x` of affine supports obtained
+from vector subgradients at `y`. For a globally convex real-valued function on a
+finite-dimensional inner-product space, each such value is at most `f x`. The supports
+based at `x` attain `f x`, so taking the supremum over base points and subgradients
+recovers the function.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

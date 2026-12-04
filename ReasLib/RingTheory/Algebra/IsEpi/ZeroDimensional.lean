@@ -20,6 +20,24 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+/-!
+# A nonsurjective epimorphism of zero-dimensional local rings
+
+Over a field `k`, `ZeroDimEpi.hom` maps a quotient of `k[xᵢ, zᵢ]` to a quotient of
+`k[xᵢ, yᵢ]` by sending `xᵢ` to `xᵢ` and `zᵢ` to `xᵢ yᵢ`. All the generators
+are nilpotent, so each quotient is local of Krull dimension zero with residue field `k`.
+
+The relation `yᵢ = xᵢ₊₁ yᵢ₊₁²` makes the two canonical maps into the tensor square
+over the source agree on the target generators, proving that the comparison is an
+epimorphism. With weights `-1` on `xᵢ` and `1` on `yᵢ`, the image is concentrated
+in nonpositive degrees. The element `y₁` has degree one and survives in a quotient
+of the monoid algebra on the nonnegative rationals, so the map is nonsurjective.
+
+## References
+
+* The Stacks Project, [Tag 06RI](https://stacks.math.columbia.edu/tag/06RI).
+-/
+
 @[expose] public section
 
 universe u

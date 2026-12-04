@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetRealization
+
+/-!
+# Uniqueness of top coefficients of fixed graph jets
+
+If two bounded jets are fixed by the differentiated cutoff graph transform
+and agree at every lower order, the top-order bunching inequality bounds
+their uniform top-coefficient distance by a strict multiple of itself.
+The distance therefore vanishes. For holonomic jets, the normalized Taylor
+coefficients recover the iterated Fréchet derivatives, so the graph functions
+have equal derivatives at the top order at every center.
+-/
 
 public section
 

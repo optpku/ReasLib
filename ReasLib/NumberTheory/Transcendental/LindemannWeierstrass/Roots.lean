@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.RingTheory.SimpleRing.Principal
 
+/-!
+# Finite enumerations of complex polynomial roots
+
+The multiset of complex roots of an integer polynomial can be enumerated
+by a function on `Fin n`, retaining multiplicities. Every member of the
+multiset occurs at some index. For a nonzero polynomial, this applies
+to every complex number at which its evaluation vanishes.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

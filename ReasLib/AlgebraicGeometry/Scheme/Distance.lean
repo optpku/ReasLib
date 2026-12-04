@@ -11,6 +11,18 @@ public import Mathlib.Topology.Connected.Basic
 public import ReasLib.Topology.Catenary
 public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
 
+/-!
+# Distance chains on Noetherian schemes
+
+A `Distance.Chain Z y` is a finite zigzag of irreducible point closures from a closed
+subset `Z` to a point `y`. The first lower point lies in `Z` and the last upper point
+is `y`. Each lower closure is contained in the corresponding upper closure, which also
+contains the next lower closure whenever there is one.
+
+`Distance.Chain.ofPoints` constructs a chain from its lower and upper points and the
+incidence and endpoint conditions.
+-/
+
 @[expose] public section
 
 universe u

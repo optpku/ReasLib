@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -11,6 +12,16 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.UrysohnsLemma
 import Mathlib.Tactic.Linarith
+
+/-!
+# Continuous approximation of measurable indicators
+
+The indicator of a Borel subset of the real line of finite Lebesgue measure can
+be approximated in L¹ by continuous functions with values in the unit interval.
+The cutoff is one on a compact subset of the set and zero on a closed subset of
+its complement. These two sets can be chosen so that the integral of the
+absolute approximation error is arbitrarily small.
+-/
 
 open Set
 open scoped ENNReal Topology

@@ -11,6 +11,14 @@ public import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Algebra.Module.FinitePresentation
 
+/-!
+# Rank over a fraction field
+
+Extending scalars from an integral domain to its fraction field turns a
+module into a vector space. Its dimension over the fraction field equals the
+original module's cardinal rank, with no finite generation hypothesis.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

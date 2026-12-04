@@ -8,6 +8,14 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek.BaseChange.Perfect
 
+/-!
+# Base change imports for relative dualizing complexes
+
+This module re-exports the upper shriek base change setup for perfect ring maps.
+The exported material includes scalar extension of polynomial presentations,
+Tor independence for flat maps, and results on perfect ring maps and flatness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

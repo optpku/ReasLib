@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Sets.OpenCover
@@ -5,6 +10,21 @@ public import Mathlib.Topology.Category.TopCat.Opens
 public import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Finset.Lattice.Union
+
+/-!
+# Finite intersections of open cover members
+
+For an indexed family of opens closed under nonempty finite intersections,
+every finite subfamily can be enlarged to a finite subfamily with the same
+closure property. A nonempty subfamily can be enlarged to a nonempty one.
+The index category has inclusions as morphisms, and taking unions defines
+a functor from the nonempty finite intersection-closed subfamilies, ordered
+by inclusion, to the index category of their open unions.
+
+## References
+
+* J. P. May, *A Concise Course in Algebraic Topology*, Chapter 2, Section 7.
+-/
 
 @[expose] public section
 

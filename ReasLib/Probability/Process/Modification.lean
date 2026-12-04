@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+
+/-!
+# Modifications and indistinguishability
+
+Two processes are modifications if they agree almost surely at each
+fixed time. Indistinguishability requires agreement at all times
+outside a single measurable null set, and its bounded-time form
+requires simultaneous agreement through a prescribed time. On a
+countable time set, the union of the timewise disagreement sets has a
+measurable null superset, so modifications are indistinguishable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.MixedPenalty.Power
@@ -8,6 +14,22 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic penalties on a parabola
+
+This module minimizes the two linear objectives `-2x + y` and `x + y`
+subject to `y = x²`. Completing the square gives the constrained
+minimizers `(1, 1)` and `(-1 / 2, 1 / 4)`, respectively. Adding
+`σ (y - x²)²` with `σ > 0` gives unconstrained minimizers obtained
+by shifting these points downward by `1 / (2σ)`. The module also
+proves convergence of the first penalty path as `σ` tends to infinity.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

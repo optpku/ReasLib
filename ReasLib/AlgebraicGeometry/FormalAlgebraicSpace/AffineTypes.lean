@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.PowerStages
 public import ReasLib.RingTheory.Topology.Adic.Complete
 
+/-!
+# Adic* and Noetherian affine formal algebraic spaces
+
+Both `IsAdicStarAffine` and `IsNoetherianAffine` express that a presheaf over a
+base scheme is a directed colimit of the affine thickenings
+`Spec (A ⧸ I^(n+1))` for an ideal of definition `I` in an adic ring `A`.
+The adic* condition requires `I` to be finitely generated. The Noetherian
+condition requires `A` to be Noetherian. The corresponding `spec` and `iff`
+lemmas give the existence and characterization of these presentations.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

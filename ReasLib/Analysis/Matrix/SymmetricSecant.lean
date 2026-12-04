@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.FrobeniusCoordinates
@@ -8,6 +14,20 @@ import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Symmetric secant corrections
+
+Given a nonzero vector `z` and a target vector `r`, the explicit symmetric rank-two
+correction sends `z` to `r`. It is Frobenius-orthogonal to every symmetric matrix
+annihilating `z`. Differences between feasible matrices annihilate `z`, so this
+orthogonality proves that the correction has minimum Frobenius norm among symmetric
+matrices satisfying the secant condition.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 5.
+-/
 
 public section
 

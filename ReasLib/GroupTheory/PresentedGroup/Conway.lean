@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -9,6 +10,21 @@ module
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.Data.PNat.Notation
 public import Mathlib.Data.ZMod.Defs
+
+/-!
+# Conway's cyclic group presentations
+
+Conway's Fibonacci group has generators indexed modulo a positive integer
+`n`, with relations `x_i x_{i+1} = x_{i+2}`. The generalized presentation
+equates the ordered product of `r` successive generators starting at
+`x_i` with `x_{i+r}`. The module proves these equations for the canonical
+generators of the quotient and identifies the case `r = 2` with the
+original presentation.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 2.
+-/
 
 @[expose] public section
 

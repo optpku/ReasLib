@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.Axioms
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Minkowski metrics and norms
+
+A Minkowski metric on a real vector space is translation invariant and scales
+linearly along affine segments. Evaluating a norm on differences gives such a
+metric, and taking the distance to zero recovers the norm. These constructions
+are inverse. A closed ball of positive radius is a translated dilate of the
+unit ball of the recovered norm.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 @[expose] public section
 

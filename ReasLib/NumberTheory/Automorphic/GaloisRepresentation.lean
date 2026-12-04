@@ -20,6 +20,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Frobenius
 public import ReasLib.NumberTheory.Automorphic.UnramifiedHecke
 public import ReasLib.RepresentationTheory.Matrix
 
+/-!
+# The unit condition on Hecke eigenvalues
+
+For an eigenform over the algebraic closure of the ℓ-adic numbers,
+`Eigenform.u_mem_integer` expresses the condition that the multiplicative
+valuation of its `U)-eigenvalue at each closed point is exactly one.
+`Eigenform.u_mem_integer_iff` gives the pointwise form of this condition.
+-/
+
 @[expose] public section
 noncomputable section
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

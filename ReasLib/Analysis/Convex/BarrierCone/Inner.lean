@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.InnerPolarCone
 import ReasLib.Analysis.Convex.PositiveCone.Convexity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Barrier cones in real inner-product spaces
+
+The barrier cone is the effective domain of the support function, consisting of the
+directions whose inner products with points of the set are bounded above. It is a
+convex cone invariant under translation, and it contains the negative polar cone.
+For a bounded set it is the whole space, and for a positive cone it equals the
+negative polar cone.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, second edition (2017), Chapter 6.
+-/
 
 @[expose] public section
 

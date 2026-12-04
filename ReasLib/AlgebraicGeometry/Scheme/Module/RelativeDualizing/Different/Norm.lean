@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Differen
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.TraceSection
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Norm.Discriminant
 
+/-!
+# Imports for the different and the discriminant
+
+This module re-exports the imports for the different and the trace
+section of the relative dualizing sheaf. It also exports the
+determinantal norm and discriminant theory used to study the
+discriminant ideal on affine opens.
+-/
+
 @[expose] public section
 
 noncomputable section

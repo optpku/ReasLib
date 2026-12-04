@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Order.CompleteLatticeIntervals
 public import Mathlib.Topology.Instances.Nat
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.Real
+
+/-!
+# The nonnegative real half-line
+
+`Real.HalfLine` is the subtype of nonnegative real numbers with its inherited order and
+topology. The natural numbers embed as a closed discrete subspace. The module also names
+the left endpoint zero, the intervals from zero to a natural number, and their right
+endpoints as elements of those intervals.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
@@ -8,6 +14,26 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import ReasLib.Analysis.InnerProductSpace.Orthogonal
 import ReasLib.Analysis.InnerProductSpace.Orthonormal
+
+/-!
+# Orthogonal projection onto subspaces
+
+For a submodule admitting orthogonal projection, the projected point is
+characterized by membership in the submodule and a residual in its
+orthogonal complement. It is the unique best approximation. The distance
+to either submodule is the norm of the component projected onto the other.
+
+Finite-dimensional submodules of a real Hilbert space are Chebyshev.
+For the span of a finite real orthonormal family, the projection is the
+sum of the family vectors weighted by their inner products with the
+input. The squared distance to the span is the squared norm of the
+input minus the sum of the squared coefficients.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 public section
 

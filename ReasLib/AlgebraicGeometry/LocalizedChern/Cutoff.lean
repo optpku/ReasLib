@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.Cutoff.Basic
 public import ReasLib.AlgebraicGeometry.ChowCohomology.Completion
 
+/-!
+# Degree cutoffs for localized Chern classes
+
+This module re-exports homogeneous bivariant classes with a degree cutoff,
+which use ambient classes below the cutoff and relative classes at and above it.
+It also gathers the Chow cohomology completion interface and its open restriction
+setting for working degree by degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

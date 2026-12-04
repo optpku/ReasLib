@@ -9,6 +9,14 @@ module
 public import ReasLib.RingTheory.CohenMacaulay.Module
 public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Scalar.Multiplicity
 
+/-!
+# Cohen-Macaulay modules and scalar multiplicity
+
+This module brings together the local and primewise Cohen-Macaulay conditions for finite
+modules and the finite-length and multiplicity theory of two-periodic scalar endomorphism
+complexes. The complexes have one zero differential and one given by scalar multiplication.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

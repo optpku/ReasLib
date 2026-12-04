@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
 public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.Bidual
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 
+/-!
+# Duality with a dualizing complex
+
+This module brings together dualizing complexes and derived Hom cohomology over Noetherian
+rings. It re-exports the inclusions from bounded variants of the derived category into the
+unbounded derived category with the same cohomology condition, as well as the canonical
+map from an object to its double dual for a right internal Hom.
+-/
+
 @[expose] public section
 
 open CategoryTheory

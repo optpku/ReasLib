@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen, Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.OneVariable.Darboux
@@ -7,6 +13,24 @@ public import ReasLib.Analysis.Calculus.Darboux
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Sequences
 public import Mathlib.Tactic.NormNum
+
+/-!
+# The Dirichlet function
+
+The indicator of the rationals is discontinuous everywhere because rationals
+and irrationals are both dense. On `[0, 1]` its lower and upper Darboux
+integrals are zero and one respectively. Rational and irrational choices of
+tags also give distinct Riemann sums on arbitrarily fine partitions.
+
+The complementary indicator cannot be the derivative of an everywhere
+differentiable function, since derivatives have the intermediate value property.
+
+## References
+
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis*, Sections 3.2,
+  5.1, 6.2 and 6.3.
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 4.
+-/
 
 public section
 

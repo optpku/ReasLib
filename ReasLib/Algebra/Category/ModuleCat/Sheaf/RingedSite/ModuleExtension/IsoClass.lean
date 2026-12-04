@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Abelian.Extension.Ext
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening
 
+/-!
+# Module extensions and fixed-endpoint extension classes
+
+This module re-exports the theory of module extensions over first-order thickenings
+alongside the abelian-category theory of extensions with fixed endpoints. The latter
+includes Baer sums, the identification of extension classes with degree-one Ext,
+and the additive maps induced by pullback and pushout.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

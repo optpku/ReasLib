@@ -15,6 +15,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.RelativeVery
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Very ampleness in dimension one
+
+This module re-exports the relative very ampleness and projective-bundle APIs
+alongside global generation and regular sections of module sheaves. It also
+brings in global sections and sheaf cohomology for use on proper schemes over a field.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

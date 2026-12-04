@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Injective
 
+/-!
+# Étale base change and injective resolutions
+
+This module re-exports the étale base-change interface from `BaseChange.Injective`.
+The exports include inverse image, direct image, and the underived base-change map for
+abelian sheaves on small étale sites, together with sheaf constructions for ℓ-torsion and
+for forgetting module coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

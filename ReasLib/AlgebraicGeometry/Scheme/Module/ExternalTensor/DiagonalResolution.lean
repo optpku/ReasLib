@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.Single
 
+/-!
+# Imports for resolutions of the diagonal
+
+This module re-exports the external tensor resolution imports and the
+theory of finite locally free morphisms of schemes. It also exports
+quasi-isomorphisms and complexes concentrated in a single degree.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

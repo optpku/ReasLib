@@ -19,6 +19,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfec
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Differentials
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# The direct image square for relative de Rham theory
+
+For a scheme morphism `f : X ⟶ S`, `DerivedPushforward.pushforwardSquare f`
+uses `f` twice and the identity of `S` twice to form the commutative square
+used for direct image on the de Rham coefficient sheaves. The imports provide
+the setting for derived base change and for relative differentials of smooth
+morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

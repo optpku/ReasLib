@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Basic
 public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Data.Set.Image
+
+/-!
+# Uniform bounds for sequences bounded away from zero
+
+A sequence of nonnegative reals has positive uniform bounds when its
+range is contained in a single closed interval with strictly positive
+lower endpoint. `NNReal.hasPositiveUniformBounds_iff` expresses this
+as a common lower and upper bound valid at every index.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
@@ -9,6 +15,23 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A local quadratic error bound for Newton iteration
+
+Suppose the Hessian is `M`-Lipschitz and dominates `μ I` at a stationary
+point `xStar`, with `μ, M > 0`. The Hessian remains invertible in the
+closed ball of radius `2 μ / (3 M)` about `xStar`.
+
+For a starting point in this ball the module constructs the Newton orbit
+for the stationarity equation. The orbit stays in the ball, and each
+successive error is bounded by the square of the current error times
+`M / (2 (μ - M ‖x - xStar‖))`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 1.
+-/
 
 public section
 

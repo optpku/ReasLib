@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.GroupScheme.Subgroup
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Centers of group schemes
+
+For a group scheme over a base scheme, `IsCenter` expresses that a closed subgroup scheme
+represents its central generalized points. A point over a test scheme is central exactly when
+it factors uniquely through the subgroup inclusion.
+-/
+
 @[expose] public section
 
 universe u

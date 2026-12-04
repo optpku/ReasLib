@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.SmoothLift.DividedPowers
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Coefficients
 
+/-!
+# Divided-power and coefficient imports for smooth lifts
+
+This module brings together the closed-fibre construction for a smooth
+scheme over an affine divided-power base and the sheaf imports for
+crystalline coefficients. The coefficient imports provide sections of
+crystalline module sheaves and families of sheaves on thickenings.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Scheme.Crystalline

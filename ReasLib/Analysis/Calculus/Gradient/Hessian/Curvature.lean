@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
+
+/-!
+# Hessian quadratic forms and negative curvature
+
+The Hessian quadratic form pairs a direction with its image under the derivative of the
+gradient. Its change between two base points is bounded by the operator norm of the
+Hessian difference times the squared norm of the direction.
+
+A negative eigenvalue supplies a negative curvature direction. The predicate
+`IsIndefinitePoint` means that some direction has a strictly negative quadratic value,
+which also implies differentiability of the gradient. Where the gradient is differentiable,
+positive semidefiniteness is equivalent to the absence of such directions.
+-/
 
 public section
 

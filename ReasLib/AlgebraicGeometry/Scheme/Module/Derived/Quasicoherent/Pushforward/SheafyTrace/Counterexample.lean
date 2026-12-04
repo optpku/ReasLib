@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Stru
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.SheafyTrace
 public import ReasLib.CategoryTheory.DerivedCategory.Limit.Products
 
+/-!
+# Tools for sheaf-level trace examples
+
+This module reexports the sheaf-level trace interface, the degree-zero
+structure sheaf in the derived quasicoherent category, and constructions
+of products in derived categories. It also exposes polynomial rings and
+the Grothendieck abelian structure on categories of sheaves of modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

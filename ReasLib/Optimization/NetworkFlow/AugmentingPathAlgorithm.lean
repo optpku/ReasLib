@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.ShortestAugmentingPath
@@ -6,6 +12,23 @@ import Mathlib.Data.Nat.Find
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The augmenting-path algorithm
+
+An augmenting-path run starts at the zero flow and augments along a residual source-to-sink
+path by its bottleneck amount at each nonterminal stage. At termination the flow is maximum,
+and the vertices reachable from the source in the residual digraph determine a minimum cut.
+
+A common denominator for the positive capacities makes each augmentation increase the flow
+value by at least its reciprocal, which forces termination. Integral capacities yield an
+integral maximum flow.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.3.3.
+-/
 
 public section
 

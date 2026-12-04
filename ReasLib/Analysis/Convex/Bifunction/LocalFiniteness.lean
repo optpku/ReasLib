@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ImproperFunction.Midpoint
@@ -9,6 +14,23 @@ import Mathlib.Analysis.Normed.Affine.Isometry
 import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.Abel
+
+/-!
+# Local finiteness of extended-real bifunctions
+
+`Bifunction.FiniteNear` means that a kernel avoids both infinities on a neighborhood
+of a point in the product space. This is equivalent to membership in the interior of
+its joint finite domain. Every such interior point of `Bifunction.saddleFinitenessDomain`
+lies in a product of open convex neighborhoods on which the kernel is finite.
+
+For a kernel that is concave in the first variable and convex in the second, finiteness
+at the four axis points of a reflected rectangle forces any infinite corner to give an
+alternating pattern of positive and negative infinities around the corners. The pattern
+persists under shrinking in either coordinate when the corresponding slice midpoints
+have finite values. If the central slices are locally finite and finiteness at the four
+axis points implies finiteness at the corner, the kernel is finite on an open convex
+rectangle about the center.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Nat.Digits.Lemmas
 public import Mathlib.Data.Nat.Digits.Defs
+
+/-!
+# Binary expansion of natural numbers
+
+Every natural number has a unique normalized list of binary digits, ordered from
+least to most significant. The digits are zero or one, and the last digit of a
+nonempty list is one. Summing the digits weighted by the corresponding powers of
+two recovers the number.
+
+For a positive number `n`, its highest binary exponent is `Nat.log2 n`, so
+`n` lies between that power of two and the next, with a strict upper bound.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.
+-/
 
 @[expose] public section
 

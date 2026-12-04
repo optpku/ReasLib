@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 
+/-!
+# Viewing schemes over a base as algebraic spaces
+
+For a base scheme `S`, `ofOverFunctor S` sends a scheme over `S` to the
+algebraic space represented by its functor of points. On morphisms it uses the
+natural transformation given by the Yoneda embedding. In the other direction,
+`ofOverPreimage` uses full faithfulness of Yoneda to recover the unique
+morphism of schemes over `S` inducing a given morphism between these
+representable algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

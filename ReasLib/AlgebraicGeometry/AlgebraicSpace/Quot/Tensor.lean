@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent.Tens
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.InvertiblePullback
 public import Mathlib.CategoryTheory.Types.Basic
 
+/-!
+# Quot functors and tensoring with invertible modules
+
+This module gathers the Grothendieck Quot functor of flat, finitely presented
+quotients with proper support and the tensor product framework for
+quasi-coherent modules on algebraic spaces. It reexports the tensor and unit
+comparisons for pullback, which allow a tensor inverse to be pulled back
+alongside its module.
+-/
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

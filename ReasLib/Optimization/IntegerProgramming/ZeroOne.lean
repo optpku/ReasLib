@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -6,6 +12,21 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Binary families and vectors
+
+A binary family takes only the values `0` and `1`. For real vectors, the module
+provides basic coordinate bounds, indicator vectors, and conversions to natural
+and integer vectors. It also proves the standard product linearization for
+binary factors `a` and `b`, using the bounds `a + b - 1 ≤ y`, `y ≤ a`, and
+`y ≤ b` to characterize their binary product `y`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 7 and 9.
+-/
 
 open scoped BigOperators
 

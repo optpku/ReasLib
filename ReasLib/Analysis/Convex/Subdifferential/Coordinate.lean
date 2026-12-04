@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 public import Mathlib.LinearAlgebra.Matrix.Dual
 import ReasLib.Analysis.Convex.SubdifferentialExistence
+
+/-!
+# Subgradients in real coordinates
+
+The dot-product equivalence identifies algebraic dual functionals on a finite real
+coordinate space with coordinate vectors. The set of functionals satisfying the
+subgradient inequality is nonempty exactly when its pullback along this equivalence
+is nonempty. In particular, a convex extended-real function has a coordinate
+supporting slope at a finite-valued point in the relative interior of its effective
+domain.
+
+The zero coordinate slope satisfies the subgradient inequality exactly at global
+minimizers.
+-/
 
 public section
 

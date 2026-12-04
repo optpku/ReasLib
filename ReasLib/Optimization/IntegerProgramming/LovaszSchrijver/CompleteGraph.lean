@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CompleteGraphPacking
@@ -7,6 +13,23 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lovász–Schrijver relaxations of the five-vertex complete graph
+
+Starting from the edge relaxation of the stable-set polytope of the
+complete graph on five vertices, both the linear Lovász–Schrijver step
+and the full coordinate lift-and-project closure impose the triangle
+inequalities. The semidefinite Lovász–Schrijver step gives the clique
+relaxation, where the sum of all five coordinates is at most one.
+
+The proofs use a moment matrix with zero off-diagonal entries in
+its vertex block and characterize when it is positive semidefinite.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.6.
+-/
 
 open scoped BigOperators Matrix LovaszSchrijverNotation
 

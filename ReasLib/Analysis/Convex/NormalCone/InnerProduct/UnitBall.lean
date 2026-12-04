@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.NormalCone.InnerProduct
@@ -6,6 +12,20 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Convex.TangentCone.UnitBall
+
+/-!
+# Normal cone of the closed unit ball
+
+At a boundary point of the closed unit ball in a real inner product space,
+the normal cone is the ray of nonnegative multiples of that point. At an
+interior point, the normal cone consists only of zero. The proof uses the
+nonpositive polar of the tangent cone.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapter 6.
+-/
 
 open scoped InnerProductSpace Pointwise
 

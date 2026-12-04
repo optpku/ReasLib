@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
@@ -7,6 +13,26 @@ public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.Convex.Cone.Local
+
+/-!
+# Normal cones in real inner product spaces
+
+A vector is normal at a point of a set if it pairs nonpositively with
+every feasible displacement. Equivalently, it belongs to the polar cone
+of the translated set. A nonzero normal gives a supporting hyperplane
+through the point. Convex sets that agree near a common point have the
+same normal cone there.
+
+For a convex positive cone in a Hilbert space, its normal cone at a point
+is the intersection of its nonpositive polar with the vectors orthogonal
+to that point. For an affine subspace, it is the orthogonal complement of
+the subspace's direction.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapters 6 and 17.
+-/
 
 @[expose] public section
 

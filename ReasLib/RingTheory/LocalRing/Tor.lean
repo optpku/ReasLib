@@ -16,6 +16,15 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Notation
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.Basic
 
+/-!
+# Tor and associated graded modules over local rings
+
+This module re-exports notation for the derived functors `Tor` of tensor
+product, along with the abelian and projective module theory used to study them.
+It also provides the residue field of a local ring, finite-dimensional rank, and
+the associated graded ring and modules for an ideal-adic filtration.
+-/
+
 @[expose] public section
 
 noncomputable section

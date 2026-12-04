@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedLyapunov
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedEstimatorMoments
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedExit
 import Mathlib.Tactic.Linarith
+
+/-!
+# Construction of finite stopped paths
+
+The prefix invariant of a stopped attempt supplies its SPIDER moment recursion
+and certifies the Lyapunov descent, the initial potential bound, and the
+terminal lower bound on the actual active prefix. For a positive horizon
+these data construct a stopped path with the canonical step budget and
+error coefficient.
+
+Telescoping the Lyapunov inequalities bounds the objective at the first exit
+in terms of accumulated clipped estimator error. This yields an exit control
+whose threshold is the scheduled error bound divided by the positive
+confidence parameter.
+-/
 
 public section
 

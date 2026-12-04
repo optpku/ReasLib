@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.Restriction
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.LocallyQuasiCoherent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent
 
+/-!
+# Imports for quasi-coherent module restrictions
+
+This module re-exports étale restriction of modules and local quasi-coherence
+for modules on categories fibered in groupoids. It also brings into scope
+quasi-coherent modules on algebraic spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.ComponentRestriction.CapT
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FiberEulerCharacteristic.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Characterization
 
+/-!
+# Virtual rank imports for derived Chern classes
+
+This module brings together the residue-field Euler characteristic of derived
+fibers, its pullback setting, and the characterization of perfect complexes.
+It also re-exports the Chern class interfaces for rank decompositions and
+envelope descent, along with binomial operations and componentwise cap
+transport.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

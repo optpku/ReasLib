@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Ladder
@@ -9,6 +15,23 @@ import ReasLib.Probability.Kernel.Matrix.Integral
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Effective conductance and escape on the crossed ladder
+
+On the seven-column crossed ladder with unit edge conductances, put voltage
+zero and one at the upper and lower endpoints of the central rung and one
+half elsewhere. This potential satisfies Kirchhoff's law away from the
+terminals and gives effective conductance three between them.
+
+For simple random walk started at the upper endpoint, averaging the voltage
+over its five neighbors gives probability `3 / 5` of reaching the lower
+endpoint before the first positive return to the upper endpoint.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

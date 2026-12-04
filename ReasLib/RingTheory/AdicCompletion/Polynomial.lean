@@ -10,6 +10,19 @@ public import ReasLib.RingTheory.AdicCompletion.LimitTopology
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 public import Mathlib.RingTheory.Polynomial.Quotient
 
+/-!
+# Adic restricted power series
+
+For an ideal `I` of a commutative ring `A`, the restricted power series ring in
+variables indexed by `σ` is the completion of `MvPolynomial σ A` at the extension
+of `I`. At stage `n`, its canonical projection takes values in polynomials over
+`A ⧸ I ^ n`. Compatibility of a family of such polynomials means that reducing
+coefficients from stage `n` to any earlier stage recovers the polynomial there.
+
+The module also defines the extension of `I` to the completed ring and equips
+the ring with an inverse-limit topology via a separate definition.
+-/
+
 @[expose] public section
 
 noncomputable section

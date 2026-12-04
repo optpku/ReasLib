@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+/-!
+# Integer linear combinations and the greatest common divisor
+
+The equation `a * x + b * y = c` has an integer solution exactly when the gcd
+of `a` and `b` divides `c`. For a nonzero pair, the gcd is the least positive
+value of such a linear combination. Bézout coefficients also give a
+determinant-one integer matrix that sends the row `[a, b]` to `[gcd(a, b), 0]`
+by right multiplication.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 1.5 and 1.6.
+-/
 
 public section
 

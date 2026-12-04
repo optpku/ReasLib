@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Hypercohomology.InverseSystem
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
+/-!
+# Structure maps for base change in étale hypercohomology
+
+An inverse system of schemes over a fixed scheme `S` comes with a
+compatible map from each stage to `S`. This module names those maps and
+constructs a map from the cone point to `S` by composing the projection
+to a chosen stage with that stage's structure map. These are the maps
+along which a coefficient complex on the small étale site of `S` can
+be pulled back.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 public import ReasLib.Algebra.Group.BlockUpdate
+
+/-!
+# Primal representation of dual block proximal gradient
+
+A primal point maximizes the pairing with the sum of the current dual blocks minus the
+primal objective term. A proximal update then changes only the selected dual block, using
+the reciprocal of the strong convexity parameter. A trajectory records this argmax and
+one-block update at every iteration, and the cyclic selector takes the iteration index
+modulo the positive block count.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

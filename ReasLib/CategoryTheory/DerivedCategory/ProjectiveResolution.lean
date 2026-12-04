@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedAbove
 public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
 public import ReasLib.Algebra.Homology.DerivedCategory.KProjective.Bounded
 
+/-!
+# Bounded-above complexes of projectives in the derived category
+
+For an abelian category with a derived category,
+`CategoryTheory.HomotopyCategory.Minus.Projective.toDerived` sends a bounded-above complex
+of projective objects to its image in the bounded-above derived category. It is the
+composite of the inclusion of the full subcategory of termwise projective complexes
+in the bounded-above homotopy category and localization at quasi-isomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

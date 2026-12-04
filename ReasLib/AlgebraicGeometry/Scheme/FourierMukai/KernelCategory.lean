@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.FourierMukai.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RelativeDiagonal
 public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
 
+/-!
+# Smooth proper schemes and products for kernel convolution
+
+A `FourierMukaiObject S` is a scheme over a fixed base `S` whose
+structure morphism is smooth and proper. For three such objects, this
+module constructs the iterated fiber product used for convolution of
+relative kernels, together with its projections to the product of the
+first two factors and to the third factor.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurentNormalization
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagLaurent
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LagData
+
+/-!
+# Laurent normalization of the lag multipliers
+
+For each of the two blocks, the normalization sums the constant contributions,
+keeps the lag terms with negated weights, and sorts by exponent. The stored
+rational Laurent lists are proved equal to this normalization and evaluate to the
+corresponding lag multipliers at every complex point.
+-/
 
 @[expose] public section
 

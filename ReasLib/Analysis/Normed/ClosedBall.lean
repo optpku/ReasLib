@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunxi Duan, Zaiwen Wen, Ziyu Wang, Xuanzhi Ren, Suwan Wu
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -10,6 +16,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Tactic.Positivity
+
+/-!
+# Closed balls and thickenings in normed spaces
+
+Euclidean closed balls can be obtained by translating and scaling the unit ball.
+These representations describe neighborhoods, closure, and interior by thickening
+sets. In a real normed space, two nonempty sets admit disjoint thickenings of a
+common positive radius exactly when their pairwise distances have positive infimum.
+
+The module also studies radial clipping into a closed ball and extends norm
+minimality on the intersection with a ball centered at zero to the whole set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 6 and 11.
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 9.5.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 @[expose] public section
 

@@ -8,6 +8,16 @@ module
 
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
 
+/-!
+# Factoring the right edge of a pseudo-pullback cone
+
+In a bicategory, a pseudo-pullback cone over `z : T ⟶ Z` and a composite
+`f ≫ g` with `f : X ⟶ Y` and `g : Y ⟶ Z` gives a cone over `z` and `g`.
+`CategoryTheory.Bicategory.PseudoPullbackCone.factorRight` keeps the cone point and the
+leg to `T`, composes the leg to `X` with `f`, and uses the inverse associator to
+rebracket the comparison isomorphism.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

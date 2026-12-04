@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
@@ -11,6 +17,20 @@ import Mathlib.Tactic.NormNum
 import ReasLib.MeasureTheory.Function.L2
 import ReasLib.Probability.Martingale.PartialSum
 import ReasLib.Probability.Moments.Variance
+
+/-!
+# Convergence of independent random series
+
+The partial sums of independent, centered, square-integrable real random variables
+with summable variances converge almost surely to a square-integrable limit.
+The partial sums are a martingale, and the variance bound gives the uniform
+second-moment estimate used for its convergence. The module also gives a
+measurable representative of the limit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 6 and 7.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.PairwisePacking
@@ -8,6 +14,23 @@ import Mathlib.Analysis.Convex.Combination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Packing relaxations for complete graphs
+
+The edge relaxation uses pairwise packing inequalities, the triangle
+relaxation bounds each sum over three distinct vertices by one, and the
+clique relaxation is the simplex of nonnegative vectors with total sum at most
+one. On five vertices these sets are nested, with the triangle relaxation
+between the simplex and the edge relaxation. The binary points of the edge
+relaxation are the origin and the coordinate unit vectors, whose convex hull
+is the clique relaxation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 10.
+-/
 
 open scoped BigOperators
 

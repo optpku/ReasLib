@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.DividedPowers.AdicCompletion
 
+/-!
+# Nilpotence indices for principal divided power completions
+
+For a natural number `p` whose image in the quotient ring `B ⧸ J` is nilpotent,
+`DividedPowers.PrincipalCompletion.nilpotenceIndex` selects the least exponent
+at which that image vanishes. The associated `stableOffset` is twice the
+nilpotence index plus two and gives an explicit offset for the quotient-power tower.
+-/
+
 @[expose] public section
 
 universe u

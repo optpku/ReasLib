@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,20 @@ public import ReasLib.Analysis.Calculus.ContDiff.SupportBounds
 
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+/-!
+# Smooth cutoffs on inner product spaces
+
+A centered smooth bump takes values in `[0, 1]` and equals one on its
+inner closed ball. Its function support is the outer open ball, and its
+topological support is the outer closed ball. In finite dimensions that
+support is compact and each fixed order of Fréchet derivative is globally
+bounded.
+
+A separate existence theorem gives a smooth scalar cutoff that equals one
+on the topological support of a Euclidean vector field and vanishes
+outside a prescribed open set containing that support.
+-/
 
 public section
 

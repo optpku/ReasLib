@@ -18,6 +18,26 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Recession functions of real-valued functions
+
+The recession value in direction `y` is the extended-real supremum of
+`f (x + y) - f x` over base points. For a closed convex function on real
+coordinate space this value is also the supremum and the limit of the
+positive-step directional difference quotients along any ray in direction
+`y`.
+
+The recession function gives the least bound depending only on displacement
+in inequalities of the form `f z ≤ f x + h (z - x)`. A nonpositive
+recession value characterizes directions in which the function is
+nonincreasing along every parallel line. The function is constant along
+those lines when both opposite directions have nonpositive recession values.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 8 and 10.
+-/
+
 public section
 
 open scoped Topology

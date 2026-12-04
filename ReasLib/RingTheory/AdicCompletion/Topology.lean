@@ -11,6 +11,16 @@ public import ReasLib.RingTheory.Topology.Adic.Complete
 public import ReasLib.RingTheory.Topology.WeaklyAdmissible
 public import ReasLib.RingTheory.Topology.Adic.Weakly
 
+/-!
+# Evaluation kernels in the adic completion
+
+For an ideal `I` of a commutative ring `A`, the `I`-adic completion with its
+inverse limit topology has evaluation maps to the quotients by powers of `I`.
+`AdicCompletion.WithLimitTopology.evalKernel I n` is the kernel ideal of the
+map to `A / I ^ (n + 1)`. Its elements are the completion elements whose
+`(n + 1)`st quotient coordinate is zero.
+-/
+
 @[expose] public section
 
 noncomputable section

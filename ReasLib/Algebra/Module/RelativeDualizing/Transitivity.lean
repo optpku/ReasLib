@@ -9,6 +9,16 @@ module
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import ReasLib.Algebra.Module.RelativeDualizing.BaseChange
 
+/-!
+# Composition of relative linear duals
+
+For a tower of commutative algebras `A → B → C`,
+`Algebra.RelativeDual.comp` sends a `B`-linear functional `C →ₗ[B] B`
+and an `A`-linear functional `B →ₗ[A] A` to their composite in
+`Module.Dual A C`. The construction restricts scalars on the first
+functional to `A` before composing.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

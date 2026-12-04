@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
 public import ReasLib.RingTheory.Extension.Cotangent.JacobiZariski
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived tools for transitivity of the naive cotangent complex
+
+This module collects transitivity for the naive cotangent complex, the derived category of
+module sheaves on a ringed space, and the homology sequence of a distinguished triangle.
+It also exports the presentation-level Jacobi–Zariski sequences and the tools for expressing
+local complete intersection conditions on affine section-ring maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Pretriangulated DerivedCategory

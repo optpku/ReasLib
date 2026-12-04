@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Ring
+
+/-!
+# Midpoints of extended-real convex functions
+
+If an epigraph-convex function takes the value `-∞` at one endpoint of a
+segment and the other endpoint lies below `+∞`, then its midpoint value is
+`-∞`. Indeed, the epigraph height at the first endpoint can be chosen low
+enough to put the midpoint below any prescribed real height.
+-/
 
 public section
 

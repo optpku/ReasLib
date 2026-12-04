@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower
 public import ReasLib.AlgebraicTopology.SimplicialObject.Evaluation
 public import ReasLib.CategoryTheory.Sites.CategoryHomology.Module
 
+/-!
+# Symmetric powers and category homology
+
+This module re-exports symmetric and exterior powers of modules, flatness of modules, and
+isomorphism classes of objects. It also re-exports simplicial and derived evaluation on
+cosimplicial objects, along with category homology with module coefficients, defined by
+left-deriving colimits of module-valued presheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

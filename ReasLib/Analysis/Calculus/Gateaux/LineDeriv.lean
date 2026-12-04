@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+
+/-!
+# Gâteaux derivatives via within-set line derivatives
+
+A continuous linear map is a Gâteaux derivative within a set when it gives
+the line derivative in every direction, with the scalar parameter restricted
+to the preimage of the set along that line. An ambient Fréchet derivative has
+this property on any set, and on an open set the two derivatives agree when
+both exist at a point of the set.
+
+For real normed spaces the line derivative formulation also gives rules for
+subtracting a continuous linear map and postcomposing with one.
+-/
 
 @[expose] public section
 

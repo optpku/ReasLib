@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.PerfectDerived.PullbackTensor
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.PerfectDerived.Sibling
 
+/-!
+# Automorphisms of perfect derived categories
+
+This module collects the pullback and tensor constructions used to study
+autoequivalences of perfect derived categories over a field. It also re-exports
+coherent module and triangulated functor infrastructure, along with the
+geometric notions of support, regularity, properness, and Krull dimension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

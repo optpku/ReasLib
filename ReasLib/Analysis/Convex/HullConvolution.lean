@@ -11,6 +11,20 @@ import Mathlib.Algebra.BigOperators.Fin
 public import ReasLib.Analysis.Convex.EpigraphHull
 public import ReasLib.Analysis.Convex.InfimalConvolution
 
+/-!
+# Convex hulls of functions by infimal convolution
+
+The convex hull of a finite nonempty family of proper extended-real convex
+functions is the pointwise infimum, over weights in the unit simplex, of the
+infimal convolutions of the corresponding right scalar multiples. For two
+functions on real coordinate space, the hull value is also the infimum of
+heights in the unit-scale slice of the sum of the scaled epigraphs.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 5.
+-/
+
 public section
 
 /-- The convex hull of a finite family of proper convex functions is the pointwise

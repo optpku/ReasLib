@@ -12,6 +12,17 @@ public import Mathlib.Topology.Sober
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 public import ReasLib.Topology.Specialization.Dimension
 
+/-!
+# Compatibility of dimension functions under flat morphisms
+
+For a flat morphism `g : S' ⟶ S` between universally catenary schemes,
+`IsDimensionFunctionCompatible` compares a dimension function `δ'` on `S'`
+with a dimension function `δ` on `S`. At each generic point of the
+scheme-theoretic fiber over `s`, the value of `δ'` at its image under the fiber
+inclusion must equal `δ s + c`. The same integer shift `c` is used over every
+base point and for every generic point of its fiber.
+-/
+
 @[expose] public section
 
 open CategoryTheory

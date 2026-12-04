@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.Iteration
 import Mathlib.Tactic.Abel
+
+/-!
+# Certified inverse DFP orbits
+
+A certified orbit consists of iterates, gradients of the objective at those
+iterates, inverse Hessian approximations, and positive step lengths satisfying
+the point and matrix recurrences. Positive secant curvature ensures that every
+secant denominator is nonzero. An orbit with positive-definite inverse
+Hessians and nonzero secant denominators determines an inverse DFP iteration
+with the same objective and sequences.
+-/
 
 public section
 

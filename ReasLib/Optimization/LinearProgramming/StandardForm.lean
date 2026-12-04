@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Pi
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Nonnegative equality form
+
+The standard equality form consists of the vectors satisfying `A *ᵥ x = b`
+and coordinatewise nonnegativity. Over the reals, intersecting this set with
+the condition that a chosen family of coordinates is integral gives the
+corresponding mixed-integer feasible set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 3.14.
+-/
 
 public section
 

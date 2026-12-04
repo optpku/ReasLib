@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -17,6 +18,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of the deterministic corrected method
+
+Descent of the lifted energy and a bound on its gradient in terms of two
+consecutive base steps give finite length for a localized corrected
+linearized augmented Lagrangian run. The proof uses compactness of the
+corrected sublevel and the gradient Kurdyka–Łojasiewicz property at all
+lifted cluster points.
+
+A bound on the correction transfers summability of the base steps to
+summability of the actual primal displacements. The primal and multiplier
+iterates converge jointly to a Karush–Kuhn–Tucker pair.
+-/
 
 public section
 

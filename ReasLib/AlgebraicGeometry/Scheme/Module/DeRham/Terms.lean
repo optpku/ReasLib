@@ -14,6 +14,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeOne
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationMonoidal
 
+/-!
+# Relative de Rham forms over an affine base
+
+For a scheme over `Spec A`, `oneForms` is the sheaf of relative differentials,
+constructed from the universal relative derivation by sheafification. The
+constructions `asBaseSheaf` and `baseFunctor` regard the local sections of an
+`𝒪_Y`-module as `A`-modules via the structure map, with the same restriction
+maps.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 universe u

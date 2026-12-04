@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.FenchelPairing
+
+/-!
+# Common-domain extrema for the Fenchel pairing
+
+For extended-real functions on a finite-dimensional real coordinate space, the primal
+supremum of the concave conjugate of `g` minus `f` can be restricted to the
+intersection of the effective domain of `f` and the concave domain of that conjugate.
+If `f` never takes negative infinity, the discarded terms are all negative infinity.
+Dually, the infimum of the convex conjugate of `f` minus `g` can be restricted to
+the intersection of the concave domain of `g` and the effective domain of that
+conjugate. If `g` never takes positive infinity, the discarded terms are all
+positive infinity.
+
+Under these two hypotheses, whenever `fenchelPairing f g` returns a value, that
+value equals both restricted extrema.
+-/
 
 public section
 

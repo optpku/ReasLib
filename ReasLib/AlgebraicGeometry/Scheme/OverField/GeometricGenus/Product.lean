@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Nonconstant
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.GeometricGenus
 public import ReasLib.CategoryTheory.Limits.Over.Products
 
+/-!
+# Imports for geometric genus and products of curves
+
+This module reexports the geometric genus of curves, binary products in slice
+categories, and closed immersions. It also provides nonconstancy of scheme
+morphisms in terms of their action on points and field-extension criteria for
+geometric irreducibility.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

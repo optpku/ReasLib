@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.GramCacheCorrectness
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.GramCacheValidation
 import Mathlib.Tactic.IntervalCases
+
+/-!
+# Agreement of cached and direct Gram intervals
+
+The cached interval equals the interval computed by the Fourier sum for each of
+the four ordered pairs of vertex types and all 1024 cyclic lags. The equality
+extends to all flattened vertex indices by reducing the lag modulo 1024, and
+then to pairings of integer-weighted sparse vectors by summing entrywise.
+-/
 
 public section
 

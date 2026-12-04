@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.DomainOfAttraction
 public import ReasLib.Probability.Distributions.Stable
 public import ReasLib.Probability.Distributions.Tail
+
+/-!
+# Domains of attraction of stable laws
+
+This module defines attraction to a broadly stable real probability law of a
+specified index. It gives names to three propositions about stable attraction.
+The first expresses the necessity of an absolute-tail ratio criterion for
+attraction to a non-Dirac limit. The second expresses sufficiency at index two
+for non-Dirac laws. For indices strictly between zero and two, the third
+expresses the characterization by the tail ratio and the limiting proportion
+of the absolute tail on the positive side.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 @[expose] public section
 

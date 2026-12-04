@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Worst-case comparison with a static decision
+
+For each scenario, compare the payoff of a scenario-dependent decision rule
+with that of a single fixed decision. If the range of these payoff gaps has
+least upper bound `Δ`, then every scenario realizes a gap at most `Δ`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 public section
 

@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.Secant
+
+/-!
+# Least-change quasi-Newton updates
+
+A least-change inverse Hessian update minimizes a prescribed real-valued
+measure of the matrix change among matrices satisfying `H₊ y = s`.
+The corresponding Hessian update minimizes its change subject to
+`B₊ s = y`. The lemmas expose the secant equations and comparison
+inequalities in both operator and matrix-vector form.
+-/
 
 public section
 

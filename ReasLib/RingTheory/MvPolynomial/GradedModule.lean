@@ -10,6 +10,15 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import ReasLib.Algebra.Module.Rees
 public import ReasLib.RingTheory.MvPolynomial.StandardGrading
 
+/-!
+# Graded polynomial modules
+
+Given an `R`-module `M`, `MvPolynomial.GradedModule` is the direct sum over
+all degrees of the tensor product of the corresponding homogeneous polynomial
+submodule with `M`. The map `MvPolynomial.GradedModule.of` inserts a tensor into
+its summand, and `MvPolynomial.GradedModule.grade` is the range of that insertion.
+-/
+
 @[expose] public section
 
 noncomputable section

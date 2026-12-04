@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver.AffineLine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback.Flat
 
+/-!
+# Upper shriek and the affine line
+
+This module re-exports the compactification-based upper shriek functor, the
+theory of separated finite type schemes over the affine line, and derived
+pullback for flat morphisms on complexes with quasi-coherent cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

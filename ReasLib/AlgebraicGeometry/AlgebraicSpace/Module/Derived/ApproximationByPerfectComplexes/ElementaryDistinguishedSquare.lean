@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ElementaryDistinguishedSq
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 
+/-!
+# Perfect approximation and elementary distinguished squares
+
+This module collects the imports for approximation by perfect complexes on
+algebraic spaces and elementary distinguished squares. In such a square, the
+étale map is an isomorphism over the reduced complement of the open immersion.
+The module also re-exports affine algebraic spaces, affine morphisms, and
+fibre products of algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Limits

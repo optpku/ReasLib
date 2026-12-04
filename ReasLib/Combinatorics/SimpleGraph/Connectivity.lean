@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 public import Mathlib.Data.Set.Card.Arithmetic
+
+/-!
+# Connected components and spanning paths
+
+When one vertex set in a finite graph is larger than another, some connected
+component meets the first set in more vertices than it meets the second.
+
+In a finite graph of maximum degree at most two, the two path neighbors of an
+internal vertex exhaust its neighbors in the graph. A vertex of degree one
+starts a path spanning its connected component, and the other endpoint has
+only its predecessor as a neighbor.
+-/
 
 public section
 

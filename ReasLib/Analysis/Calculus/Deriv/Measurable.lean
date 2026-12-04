@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+
+/-!
+# Measurability of a real derivative
+
+A function that gives the derivative of a real function at every point is
+Borel measurable. Uniqueness identifies the prescribed derivative with
+`deriv f`, whose measurability is available in Mathlib.
+-/
 
 public section
 

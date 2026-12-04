@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
@@ -6,6 +12,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Lower bounds for factorials
+
+For every natural number `n`, the factorial `n!` is at least
+`(n / 2)^(n / 2)` with real division and exponentiation. Counting the larger
+factors gives the basic bound, with an additional factor accounting for odd
+`n`. Taking base-two logarithms gives the lower bound
+`(n / 2) * log₂ (n / 2)` for `log₂ (n!)`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.FinitePresentation
 public import Mathlib.RingTheory.QuasiFinite.Basic
 public import Mathlib.Topology.ExtremallyDisconnected
 
+/-!
+# Background on extremally disconnected spaces and quasi-finite algebras
+
+This module re-exports the theory of spaces in which closures of open sets are
+open. It also exposes separably closed fields, finitely presented algebras, and
+quasi-finite algebras, whose fibers are finite-dimensional over the corresponding
+residue fields.
+-/
+
 @[expose] public section
 
 universe u v

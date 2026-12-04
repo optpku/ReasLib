@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -15,6 +16,20 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Descent along a corrected LALM step
+
+Taylor estimates on the base and correction segments bound the objective
+change and the constraint remainder by quadratic terms in the base step.
+For an admissible step with bounded size and effective multiplier, these
+estimates compare the corrected augmented Lagrangian change at a fixed
+multiplier with the change in the linearized model.
+
+Minimizing the model with a supplied gradient gives a decrease of
+`beta / 2` times the squared base-step norm, up to `2 / beta` times the
+squared gradient error.
+-/
 
 public section
 

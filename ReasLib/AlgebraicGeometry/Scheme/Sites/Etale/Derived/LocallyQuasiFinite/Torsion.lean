@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQu
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LocallyQuasiFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 
+/-!
+# Torsion and derived exceptional direct image
+
+This module re-exports the sheaf-level torsion setup for exceptional direct
+image, its derived adjunction for locally quasi-finite morphisms, and the
+condition of locally torsion cohomology after forgetting module structure.
+The setup uses the module and underlying abelian sheaves on the source and
+target of a locally quasi-finite, locally finite type morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ConstrainedProblem
 public import ReasLib.Optimization.Algorithms.Subgradient.Projected
 public import ReasLib.Optimization.Algorithms.Subgradient.FundamentalInequality
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Finite-horizon bounds for projected subgradient iterates
+
+For nonnegative step sizes, summing the one-step inequalities bounds the
+step-size-weighted objective gaps plus half the terminal squared distance to
+a minimizer. The upper bound is half the initial squared distance plus half
+the sum of squared step lengths. Discarding the terminal distance gives a
+bound on the weighted gaps alone.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 universe u
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Power
@@ -7,6 +12,21 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Monomial level charts for the Kurdyka–Łojasiewicz inequality
+
+A monomial level chart writes a positive objective gap as a monomial in
+positive coordinates times a factor bounded away from zero. Bounds on
+coordinate derivatives give a power bound on the norms of Fréchet
+subgradients. A finite cover of the small positive levels by these charts
+yields a power desingularizer at a point with nonempty limiting
+subdifferential.
+
+The module also transports charts through level-preserving maps and uses
+power changes of coordinates to turn smooth finite-feature level images
+into charts with bounded coordinate derivatives.
+-/
 
 public section
 

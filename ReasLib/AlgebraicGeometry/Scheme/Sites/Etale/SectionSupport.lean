@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint
 
+/-!
+# Vanishing and geometric germs on the small étale site
+
+A section of an abelian sheaf over an étale `S`-scheme vanishes on an open subset
+when its restriction to the corresponding étale subobject is zero. A geometric
+point of the étale scheme determines a point of the small étale site of `S`
+and hence a germ of the section in its geometric stalk.
+-/
+
 open CategoryTheory Opposite
 open AlgebraicGeometry
 

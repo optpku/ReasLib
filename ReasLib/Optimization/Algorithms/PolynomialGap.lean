@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Inverse-eighth objective-gap bound
+
+An upper bound on the objective gap by a constant times the eighth power of
+the distance to a reference point combines with an inverse-linear distance
+bound to give an explicit `N⁻⁸` estimate. The lemma isolates this scalar
+calculation for the iterate `x (N + 1)`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 4.
+-/
 
 universe u
 

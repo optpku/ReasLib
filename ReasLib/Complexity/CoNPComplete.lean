@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Complexity.CoNP
 public import ReasLib.Complexity.AnswerReduction
+
+/-!
+# Co-NP-hard and co-NP-complete decision problems
+
+A decision problem is co-NP-hard if every problem in co-NP admits a
+polynomial-time many-one reduction to it. It is co-NP-complete if it
+is also in co-NP. The module packages these two conditions as a
+witness and gives an equivalent statement using the universal
+reduction property directly.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 @[expose] public section
 

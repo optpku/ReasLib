@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Cosimplicial.Module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+/-!
+# Change of rings for cosimplicial modules
+
+A morphism of cosimplicial commutative rings induces a morphism of ring
+presheaves on the opposite simplex category. `commRingMap` constructs this
+morphism by reindexing along the functor that removes the two opposites.
+`commRingMap_app` identifies each component with the original ring map at
+that simplex.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function.Pointwise
@@ -6,6 +11,21 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import ReasLib.Analysis.Convex.RecessionFunction.Calculus
 import ReasLib.Analysis.Convex.RecessionCone.Calculus
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Recession functions and pointwise operations
+
+For closed proper convex functions on real coordinate spaces, taking the
+recession function commutes with finite pointwise sums and pointwise
+suprema when the resulting function is finite somewhere. It also
+commutes with precomposition by a linear map whose range meets the
+effective domain.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 9 (linear precomposition).
+-/
 
 public section
 

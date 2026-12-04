@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Abelian.Injective.Ext
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
+/-!
+# Ext from the Hom complex of an injective resolution
+
+Fix an object of an abelian category as the source of the covariant additive
+Hom functor. Given an injective resolution of a target object, the degree-`n`
+cohomology of the Hom complex from the source concentrated in degree zero to
+that resolution is isomorphic, as an abelian group, to `Ext` in degree `n`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite ComplexShape
 noncomputable section

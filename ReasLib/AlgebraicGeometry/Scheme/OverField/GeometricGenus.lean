@@ -13,6 +13,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.GeometricallyIrred
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.GeometricGenus
 
+/-!
+# One-dimensional components for geometric genus
+
+For a scheme over a field, `oneDimensionalComponent` views a chosen irreducible
+component of Krull dimension one as a scheme over the same field. It equips the
+component with its reduced induced scheme structure and obtains its structure
+morphism by composing the component inclusion with the original structure morphism.
+The module also imports the geometric genus of curves and the interfaces for
+extension to an algebraic closure.
+-/
+
 @[expose] public section
 
 open CategoryTheory

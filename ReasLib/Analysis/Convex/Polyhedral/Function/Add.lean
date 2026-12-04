@@ -14,6 +14,19 @@ import ReasLib.Analysis.Convex.Polyhedral.LinearMap
 import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 import ReasLib.Data.EReal.RealBounds
 
+/-!
+# Addition of polyhedral convex functions
+
+The pointwise sum of two proper polyhedral convex functions is polyhedral.
+The epigraph of the sum is a linear image of the constraints that put each of
+two real height variables above its corresponding function value at the same
+point. The image adds the heights.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 public section
 
 /-- A real upper bound on the sum of two proper function values splits into

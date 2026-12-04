@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Order.WithBot
+
+/-!
+# Semialgebraic extended-real-valued functions
+
+A function from finite real coordinate tuples to `WithTop ℝ` is semialgebraic
+if its finite-valued graph is a semialgebraic set. The graph is indexed by
+`Option ι`, with `some` indexing the input coordinates and `none` indexing the
+real output. Inputs with value `⊤` contribute no graph points.
+-/
 
 public section
 

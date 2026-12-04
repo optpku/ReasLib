@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +11,23 @@ public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 import ReasLib.Analysis.InnerProductSpace.Orthogonal
+
+/-!
+# Orthogonality to a set
+
+`Set.orthogonalSet S` consists of the vectors orthogonal to every point
+of `S`. It agrees with the orthogonal complement of the closed linear span
+of `S` and specializes to the usual orthogonal complement for a submodule.
+
+In a real Hilbert space, the sum of `S` and its orthogonal set consists
+precisely of the points whose orthogonal projection onto the closed span
+belongs to `S`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 @[expose] public section
 

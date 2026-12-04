@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.L2
@@ -6,6 +12,21 @@ public import ReasLib.Probability.Kernel.Matrix.Reversibility
 import Mathlib.Probability.Moments.Variance
 import Mathlib.Probability.ProbabilityMassFunction.Monad
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Reversible matrix kernels on L²
+
+For a stochastic matrix on a countable discrete space, detailed balance with
+respect to `π` gives a self-adjoint contraction on `L²(π)` acting by row averages.
+The contraction follows from the rowwise square bound and detailed balance. Pairing
+the operator on singleton indicators recovers the balance equations from
+self-adjointness. Hence reversibility is equivalent to the existence of a
+self-adjoint realization of the kernel action.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Hypercube
@@ -10,6 +16,22 @@ import Mathlib.InformationTheory.Hamming
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Escape between opposite corners of the four-dimensional cube
+
+The voltage between the all-false and all-true vertices depends only on Hamming
+weight. It has boundary values zero and one and satisfies Kirchhoff's law at
+every other vertex for unit edge conductances.
+
+Each of the four neighbors of the all-false corner has voltage `3 / 8`.
+Averaging their voltages gives the probability that simple random walk reaches
+the all-true corner before its first positive return to the all-false corner.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

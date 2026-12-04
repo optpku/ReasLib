@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGr
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 
+/-!
+# Exactness for differential graded modules on ringed sites
+
+This module re-exports graded module evaluation on ringed sites, along with Mathlib's
+abelian category structure for homological complexes and lemmas on the homology sequences
+associated to short exact sequences.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open scoped SheafOfModules.RingedSite.DifferentialGradedAlgebra

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AffineSpace.MorphismProperties
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Operations
 
+/-!
+# Affine space and separated finite-type schemes
+
+This module gathers affine space and smooth morphisms together with
+operations on finite-type morphisms and the category of separated
+finite-type schemes over a Noetherian base. The affine line is the
+one-dimensional case of the affine-space construction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawObservable
@@ -18,6 +23,17 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Physical amplitude and frame-angle germs
+
+The physical projections along the mixed independent-radius path agree
+locally with scalar formulas obtained from the raw gradient and frame.
+The amplitude ratio has constant term one, zero linear term, and an
+explicit quadratic coefficient. The signed frame angle has leading term
+`-3 * r`. On the prescribed mixed parameter sets these expansions have
+uniform cubic and quadratic remainders, respectively.
+-/
 
 public section
 

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+/-!
+# Supremum and reciprocal infimum on the positive reals
+
+For a set of strictly positive real numbers, the infimum of the
+reciprocals equals the reciprocal of the supremum. Both sides are
+zero when the set is empty or unbounded above, using the real
+supremum and inverse conventions.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 6.2.1.
+-/
 
 public section
 

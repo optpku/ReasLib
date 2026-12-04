@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Basic
+
+/-!
+# The initial sublevel set
+
+A starting point `x0` determines a sublevel set at height `f x0`. Its
+members are exactly the points whose objective value is at most that of
+the starting point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 2.
+-/
 
 @[expose] public section
 

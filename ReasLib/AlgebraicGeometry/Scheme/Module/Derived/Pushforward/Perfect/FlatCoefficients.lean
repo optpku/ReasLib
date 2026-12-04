@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfect.Tensor
 
+/-!
+# Perfect pushforward with flat coefficients
+
+This module re-exports the tensor-product interface for perfect
+pushforward. That interface brings together bounded cochain complexes,
+modules flat over the base, and tensor pushforward in cohomology and base
+change. It also exports finiteness and determinant results for use with
+perfect complexes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

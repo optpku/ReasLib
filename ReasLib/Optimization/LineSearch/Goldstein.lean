@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Order.WithBot
+
+/-!
+# Goldstein line search
+
+The Goldstein rule bounds the objective change on a line above and below by
+multiples of the initial linear prediction. The search bisects a finite bracket
+after a rejected trial. When the lower Goldstein inequality fails and there is
+no finite upper endpoint, the search increases the trial by a multiplicative
+factor. A finite run ends at a trial satisfying both inequalities.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

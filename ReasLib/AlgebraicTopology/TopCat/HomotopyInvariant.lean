@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Homotopy.TopCat.Basic
+
+/-!
+# Homotopy-invariant functors
+
+`CategoryTheory.Functor.IsHomotopyInvariant` expresses that a functor from topological
+spaces to a category sends homotopic continuous maps to equal morphisms.
+`CategoryTheory.Functor.map_eq_of_homotopy` gives this equality from a specified homotopy.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 1.
+-/
 
 @[expose] public section
 

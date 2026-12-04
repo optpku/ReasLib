@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Reference values for nonmonotone Armijo search
+
+The reference value at an iterate is the maximum objective value over a
+finite window of recent iterates. The window includes the current iterate
+and truncates the requested memory at the available history, so the maximum
+is always defined. This is the reference level used in the nonmonotone
+Armijo sufficient-decrease test.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

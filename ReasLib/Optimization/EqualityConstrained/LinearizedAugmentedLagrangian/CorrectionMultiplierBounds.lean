@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionPrefixBounds
@@ -7,6 +12,17 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Multiplier increments in corrected LALM
+
+Subtracting consecutive corrected stationarity identities expresses the image of a
+multiplier increment under the constraint gradient in terms of the two base steps,
+their nonlinear constraint errors, and changes in the gradients. On an admissible
+prefix, the step radius bounds the scaled nonlinear errors. The constraint-gradient
+lower bound then controls the squared multiplier increment by a constant times the
+sum of the two squared base-step norms.
+-/
 
 public section
 

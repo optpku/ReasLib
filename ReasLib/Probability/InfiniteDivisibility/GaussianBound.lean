@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.InfiniteDivisibility.CharacteristicFunction
@@ -12,6 +18,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Gaussian lower bounds for characteristic functions
+
+The modulus of the characteristic function of an infinitely divisible real law is
+bounded below by `(1 / 2) * exp (-γ * t^2)` for some positive `γ` and all real
+`t`. The proof transfers a local modulus bound to exact convolution roots and
+extends it to larger frequencies by doubling. The bound rules out
+`t ↦ exp (-|t|^α)` as a characteristic function when `α > 2`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 16.
+-/
 
 public section
 

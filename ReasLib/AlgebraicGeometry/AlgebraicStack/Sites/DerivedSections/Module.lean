@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Underlying
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived sections of module sheaves for algebraic stack sites
+
+This module collects the abelian derived-sections machinery for algebraic stack
+sites and the unbounded derived global and objectwise sections of module sheaves on
+ringed sites. It also re-exports the comparison with sections of the underlying
+abelian sheaf, where the scalar action on the sections is forgotten.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.GroupoidsOver CategoryTheory

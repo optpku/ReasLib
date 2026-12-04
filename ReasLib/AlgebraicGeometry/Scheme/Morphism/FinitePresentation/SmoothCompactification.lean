@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Finite.Coproduct
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Scheme morphisms for smooth compactification
+
+This module re-exports smooth, étale, proper, and universally injective morphisms, along
+with geometric connectedness and restriction to open subschemes. It also gathers finite
+presentation, thickenings, the generic points of irreducible components, and the
+finiteness of the morphism induced by finitely many finite morphisms with a common target.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

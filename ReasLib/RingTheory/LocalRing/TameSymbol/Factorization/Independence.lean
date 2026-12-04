@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.LocalRing.TameSymbol.Factorization
 
+/-!
+# Tame symbols from local factorizations
+
+This module re-exports the data of chosen factorizations of two nonzerodivisors
+at the maximal ideals of a finite algebra over a one-dimensional Noetherian local ring.
+It also exports the associated tame-symbol candidate, a product of residue-field norms
+of signed local terms raised to powers given by lengths of local quotients.
+-/
+
 @[expose] public section
 
 universe u v w

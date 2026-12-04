@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
 public import ReasLib.AlgebraicGeometry.Crystalline.Topos
 
+/-!
+# Functoriality imports for the small crystalline site
+
+This module re-exports morphisms of prime-local divided-power scheme setups
+and the crystalline topos imports. A setup morphism records maps on the
+ambient schemes and their closed fibres, with compatibility for the
+defining ideals. The topos imports provide the site-theoretic setting for
+maps on sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

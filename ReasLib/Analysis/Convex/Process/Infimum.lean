@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Process
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Infimal images under convex processes
+
+The infimal image of a function valued in `WithTop ℝ` takes the conditional
+infimum over each inverse fiber of a convex process. Empty fibers and value sets
+unbounded below both give positive infinity.
+
+For a convex input function, convexity of the infimal image is equivalent to
+lower boundedness of the inverse-fiber values at convex combinations of points
+with finite epigraph heights. An equivalent formulation uses convexity of the
+finite-height domain and lower boundedness on that domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 39.
+-/
 
 @[expose] public section
 

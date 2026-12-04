@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.FiniteProbabilityMeasure
 public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.Tactic.Positivity
+
+/-!
+# First moments on a finite alphabet
+
+A vector realization of the alphabet sends a law to the weighted sum of the
+vectors, with weights given by the singleton masses. This first-moment map
+is continuous on the space of laws on a finite discrete alphabet, measurable,
+and affine. The attainable moments of laws absolutely continuous with respect
+to a reference law form the convex hull of the vectors at its positive-mass atoms.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23, for the
+  finite-alphabet large-deviation application of the first-moment map.
+-/
 
 public section
 

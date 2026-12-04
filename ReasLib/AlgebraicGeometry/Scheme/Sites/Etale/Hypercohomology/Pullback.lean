@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.CategoryTheory.Localization.Predicate
 
+/-!
+# Pullback setup for étale hypercohomology
+
+The public imports collect affine étale sites, complexes of abelian étale sheaves
+over inverse systems, and derived sections and homology sequences. The local
+setup assumes that direct image of abelian sheaves along every scheme morphism
+is a right adjoint, so that an inverse image is available as its left adjoint.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

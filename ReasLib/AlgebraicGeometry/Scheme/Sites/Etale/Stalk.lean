@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint
 
+/-!
+# Geometric stalks on the small étale site
+
+A geometric point, given by a morphism from the spectrum of an
+algebraically closed field, determines a point of the small étale site.
+The stalk of a presheaf of sets is its fiber at that site point, computed
+as the colimit of its values over pointed étale neighborhoods.
+-/
+
 open CategoryTheory Opposite
 open AlgebraicGeometry
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -23,6 +24,25 @@ import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.LinearAlgebra.Basis.Submodule
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+/-!
+# Mixed-integer hulls of polyhedra
+
+The mixed-integer hull is the convex hull of the feasible points whose first
+coordinate block is integral. A rational mixed polyhedron equals its hull
+exactly when every minimal face contains a mixed-integer point. Equivalently,
+every attained linear maximum can be attained at a mixed-integer point.
+
+The hull of a rational mixed polyhedron is rational polyhedral. For rational
+constraint matrices with real right-hand sides, the hull is still a polyhedron.
+In both settings, the recession cone is preserved when a mixed-integer point
+exists.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 1.4, 4.1, and 4.8.
+-/
 
 public section
 

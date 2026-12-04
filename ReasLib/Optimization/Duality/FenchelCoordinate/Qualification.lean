@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
+
+/-!
+# Relative-interior qualification for Fenchel duality
+
+For extended-real functions on `Fin n → ℝ`, `ERealConvex.guardedPrimalDifference`
+agrees with `f - g` on the common effective domain of `f` and `-g` and takes
+the value `⊤` elsewhere. This gives an extended-real objective for minimizing
+the difference over the common domain.
+
+`ERealConvex.RelativeInteriorQualification` requires the effective domains of
+`f` and `-g` to have intersecting relative interiors in Euclidean coordinates.
+Each relative interior is taken in the affine hull of its own domain, so the
+condition applies to domains of lower dimension as well.
+-/
 
 namespace ERealConvex
 

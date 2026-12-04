@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Descent.MorphismProperty
 
+/-!
+# Separated and quasi-finite morphisms in descent
+
+This module re-exports separatedness, local and global quasi-finiteness, and the
+scheme precoverages used for descent of morphism properties. The global
+quasi-finiteness condition combines finite type with local quasi-finiteness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

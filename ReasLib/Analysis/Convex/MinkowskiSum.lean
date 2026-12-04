@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -5,6 +10,19 @@ public import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Topology.Algebra.Group.Pointwise
 import ReasLib.Analysis.Convex.WeakClosed
 import ReasLib.Analysis.InnerProductSpace.WeakTopology
+
+/-!
+# Closed Minkowski sums in Hilbert space
+
+The Minkowski sum of two norm-closed convex subsets of a real Hilbert space
+is norm-closed when one summand is bounded. The proof uses weak closedness of
+closed convex sets and weak compactness of the bounded summand.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 3.
+-/
 
 public section
 

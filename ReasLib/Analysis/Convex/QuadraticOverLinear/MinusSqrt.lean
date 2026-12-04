@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.QuadraticOverLinear.PlusSquare
@@ -16,6 +22,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic perspective with a negative square-root term
+
+The extended-real function equals `y² / (2x) - 2√y` for `x > 0`
+and `y ≥ 0`, takes value zero at the origin, and takes positive
+infinity elsewhere. It is proper, convex, and lower semicontinuous.
+Its effective domain has the open positive quadrant as its interior.
+
+On that quadrant the function has an explicit gradient, and its
+subgradient set is the singleton consisting of the corresponding
+linear functional.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 @[expose] public section
 

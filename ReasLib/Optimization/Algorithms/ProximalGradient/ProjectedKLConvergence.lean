@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Optimization.Algorithms.ProximalGradient.ProjectedIndicator
 public import ReasLib.Optimization.Algorithms.ProximalGradient.WithTopKLConvergence
 public import ReasLib.Topology.Semicontinuity.WithTop
+
+/-!
+# Kurdyka–Łojasiewicz convergence of projected gradient
+
+For a smooth objective on a nonempty closed nonconvex subset of Euclidean space,
+metric projection after a gradient step is a proximal-gradient step for the objective
+augmented by the set indicator.
+
+If the augmented objective has the Kurdyka–Łojasiewicz property, the orbit is bounded,
+and the inverse step sizes are uniformly bounded above and separated above the
+gradient Lipschitz constant, the entire orbit converges. At its limit the limiting
+subdifferential on the effective domain contains zero.
+-/
 
 public section
 

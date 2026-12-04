@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.Serre
 public import Mathlib.Order.WithBotTop
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Associated points and global sections in affine algebraization
+
+This module re-exports the stalkwise definition of associated points of a scheme module
+and the construction of the closed subscheme attached to the closure of a point. It also
+exports the comparison from sections on open neighborhoods to sections on infinitesimal
+neighborhoods, including the map from global sections to the infinitesimal inverse limit.
+-/
+
 @[expose] public section
 
 open CategoryTheory

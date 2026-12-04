@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Determinant
 public import ReasLib.Algebra.Homology.CochainComplex.TwoTerm
 public import Mathlib.RingTheory.Finiteness.Prod
 
+/-!
+# Two-term models for the determinant of a perfect complex
+
+`CanonicalRingDeterminant.Model` records a cochain complex supported in degrees
+`-1` and `0`, with finitely generated projective modules in both degrees.
+`CanonicalRingDeterminant.refinementDifferential` adjoins a contractible summand
+to such a complex by taking the direct sum of its differential with the identity
+on the degree `-1` module of a second model.
+-/
+
 @[expose] public section
 
 open CategoryTheory

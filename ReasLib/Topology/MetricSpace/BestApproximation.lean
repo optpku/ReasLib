@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Set.Graph
+
+/-!
+# Best approximations in pseudometric spaces
+
+A best approximation to a point from a set is a member of the set that attains
+the infimum of the distances to that point. The set-valued projector assigns to
+each point the set of all its best approximations.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Convex.Function
 public import ReasLib.Analysis.SpecialFunctions.Logarithm
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+/-!
+# Concavity and gradients of logarithmic transforms
+
+Taking the logarithm of a concave function that is strictly positive on its domain
+preserves concavity. At a point where the original function has a gradient and its
+value is nonzero, the transformed gradient is the original gradient divided by
+that value.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 public section
 

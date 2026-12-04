@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Group.Abs
 public import ReasLib.LinearAlgebra.Matrix.Reducibility
+
+/-!
+# Diagonal dominance
+
+A square matrix is diagonally dominant when the sum of the absolute values of the
+off-diagonal entries in each row is bounded by the absolute value of the diagonal
+entry. Strict diagonal dominance requires a strict inequality in every row.
+Irreducible diagonal dominance combines the weak row bounds with subset
+irreducibility and requires a strict bound in at least one row.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006).
+-/
 
 @[expose] public section
 

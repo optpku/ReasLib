@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Analysis.Analytic.Constructions
+
+/-!
+# Polynomial graph jets for the two-leg DFP map
+
+`graphJetPath` parameterizes graphs through `(0, 2, 1)` with independent cubic
+and quartic coefficients in the shape and high-eigenvalue coordinates. The
+parameterization is jointly analytic in the coefficients and signed scale at
+zero scale for every coefficient tuple.
+
+`slowGraphJetPath` specifies the polynomial approximation to the invariant slow
+graph through degree four. Its shape coordinate has cubic coefficient `198 / 5`
+and quartic coefficient `-9 / 5`, and its high coordinate has cubic coefficient
+`8` and zero quartic coefficient.
+-/
 
 public section
 

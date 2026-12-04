@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
@@ -5,6 +10,18 @@ public import Mathlib.Tactic.Linarith
 public import ReasLib.Algebra.BigOperators.SummationByParts
 public import ReasLib.Analysis.Series.SummationByParts
 public import ReasLib.Lean.PrivateAccess
+
+/-!
+# Summability from telescoping decrements
+
+A nonnegative real sequence is summable if its terms are bounded above
+by consecutive decrements of a potential bounded below. The partial sums
+are bounded by the initial potential minus its lower bound.
+
+A second criterion allows a lagged term. An estimate of the form
+`2 * a (n + 1) ≤ a n + C * (V n - V (n + 1))` gives summability by
+applying the decrement criterion to the potential `a + C * V`.
+-/
 
 @[expose] public section
 

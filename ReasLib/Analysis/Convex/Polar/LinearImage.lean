@@ -14,6 +14,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Coordinate polars under linear maps
+
+The unit polar of a linear image is the preimage of the original unit
+polar under the adjoint map. This follows by moving the linear map
+across the dot product.
+
+For a convex set whose closure contains zero, the unit polar of the
+linear preimage of that closure is the closure of the adjoint image
+of the original unit polar.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
+
 public section
 
 namespace Set

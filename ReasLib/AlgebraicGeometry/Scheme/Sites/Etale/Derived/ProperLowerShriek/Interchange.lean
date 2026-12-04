@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Functor.TwoSquare
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ProperLowerShriek
 
+/-!
+# Interchange data for proper direct image and lower shriek
+
+The interchange diagram consists of four commutative squares in a
+three-by-three grid. The vertical maps are proper, and the horizontal
+maps are separated, locally quasi-finite and locally of finite type.
+This module records the small étale module sheaf and derived category
+hypotheses at each vertex for comparing the two orders of pasting.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.KrullDimension.Finite
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Localizing transition maps of sequential inverse systems
+
+For a sequential inverse system of `A`-modules and indices `m ≤ k`,
+`localizedModuleTransitionMap` localizes the transition map from stage `k`
+to stage `m` at a prime `p`. The result is a morphism of modules over the
+local ring `Aₚ`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Set TopologicalSpace

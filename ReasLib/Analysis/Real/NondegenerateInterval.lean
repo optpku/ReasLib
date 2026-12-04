@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Bounded nondegenerate real intervals
+
+`Real.IsNondegenerateInterval` describes open, closed, and half-open
+bounded intervals whose endpoints are strictly ordered. The chosen
+endpoints determine the length and a closed enlargement that moves
+each endpoint outward by `ρ` times the length for nonnegative `ρ`.
+Every such interval has nonempty interior, and the distance between
+any two of its points is bounded by its length.
+-/
 
 @[expose] public section
 

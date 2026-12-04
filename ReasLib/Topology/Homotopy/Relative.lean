@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Homotopy.Path
+
+/-!
+# Tracks of homotopies relative to a point
+
+A homotopy relative to a singleton fixes the image of that point throughout
+the homotopy. After identifying the initial and final images with a common
+basepoint, the path traced by the point is the constant path there.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 2, Section 4.
+-/
 
 public section
 

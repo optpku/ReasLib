@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -14,6 +15,25 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Directional derivatives and support of gradient limits
+
+For a lower semicontinuous proper convex function on a finite-dimensional
+coordinate space, consider a direction from an effective-domain point that
+enters the interior. The upper directional derivative is either `-∞` or is
+attained by pairing the direction with a vector in the closure of the
+gradient-limit set. The support function of the closed convex hull of gradient
+limits therefore bounds the derivative from above.
+
+The proofs select interior realizers along the ray and extract a convergent
+subsequence using coordinate bounds. Bounded gradient limits also ensure that
+the hull's support stays below `+∞` in every direction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970).
+-/
 
 public section
 

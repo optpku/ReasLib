@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -20,6 +25,16 @@ public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.SetNotationForOrder
+
+/-!
+# Cardinality constraints for bounded variables
+
+Binary activation variables give an exact mixed-integer formulation for nonnegative
+bounded vectors with at most a prescribed number of nonzero coordinates. Relaxing
+the activation variables to the unit interval projects onto the convex hull of
+those vectors. The proof normalizes the bounds and shows that the extreme points
+of the resulting unit-box relaxation are binary.
+-/
 
 open scoped BigOperators
 

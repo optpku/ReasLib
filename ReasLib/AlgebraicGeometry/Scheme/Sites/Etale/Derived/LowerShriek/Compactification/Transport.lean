@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.InverseImage.
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero.LowerShriek
 
+/-!
+# Transport between isomorphic compactifications
+
+An isomorphism between two ambient schemes can identify both the open
+immersions from the interior and the structure maps to the base. The
+triangle lemmas give the corresponding identities for the inverse
+isomorphism. The rest of the module records the small étale sheafification,
+derived category and Kan extension hypotheses for the two factorizations.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits AlgebraicGeometry

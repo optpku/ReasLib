@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MixedSplitClosure
@@ -6,6 +12,23 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Mixed Gomory cuts and the mixed split closure
+
+A mixed Gomory fractional cut is valid on the split hull for the integral
+normal obtained from its row multiplier and the threshold given by the floor
+of the multiplied right-hand side. To compare the mixed and flattened
+formulations, the split normal is extended by zeros on the continuous
+coordinates. When the integer block is nonempty, the split closure is exactly
+the relaxation obtained by imposing all mixed Gomory fractional cuts whose
+multipliers have linearly independent support rows.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.1.
+-/
 
 open scoped Matrix
 

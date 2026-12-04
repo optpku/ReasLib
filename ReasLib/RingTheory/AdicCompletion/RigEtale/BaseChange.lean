@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Category.CommAlgCat.TopologicallyFiniteType.BaseCh
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 public import ReasLib.RingTheory.Topology.Noetherian.BaseChange
 
+/-!
+# Imports for base change of rig-étale maps
+
+This module re-exports rig-étale algebras and continuous maps, defined by the
+vanishing of the homology of the completed naive cotangent complex in degrees
+zero and one after inverting the ideal of definition locally. It also re-exports
+base-change results for topologically finite type algebras and Noetherian
+topological rings, together with the basic theory of prime spectra.
+-/
+
 @[expose] public section
 
 universe u

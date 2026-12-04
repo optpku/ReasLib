@@ -9,6 +9,16 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+/-!
+# Real L² on the unit interval
+
+`UnitL2` is the real `L²` space for Lebesgue measure on the line restricted
+to `(0, 1]`. The canonical linear inclusion into almost-everywhere
+equivalence classes of measurable functions agrees with the usual function
+coercion, and equality of the included classes characterizes equality in
+`UnitL2`.
+-/
+
 @[expose] public section
 
 noncomputable section

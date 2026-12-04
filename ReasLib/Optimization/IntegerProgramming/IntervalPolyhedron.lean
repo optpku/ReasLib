@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.TotalUnimodularity
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Action.Pi
 import Mathlib.Tactic.Linarith
+
+/-!
+# Interval polyhedra and total unimodularity
+
+For an integer matrix `A`, an interval polyhedron imposes both lower and upper
+bounds on the rows of `A x` and on the coordinates of `x`. Translating by the
+coordinate lower bound gives a nonnegative system with row blocks `A`, `-A`,
+and the identity.
+
+The interval polyhedron is integral for every choice of integral bounds if and
+only if `A` is totally unimodular.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.2.
+-/
 
 public section
 

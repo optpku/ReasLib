@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PenaltyShift
 public import ReasLib.Optimization.EqualityConstrained.QuadraticKKT
+
+/-!
+# Positive definiteness from a quadratic penalty
+
+If `Z` parametrizes `ker Aᵀ`, positive definiteness of the reduced
+Hessian `Zᵀ H Z` makes the quadratic form of `H` strictly positive
+on every nonzero vector of that kernel. For symmetric `H`, this
+implies that the full matrix `H + σ A Aᵀ` is positive definite for
+some nonnegative penalty parameter `σ`.
+-/
 
 namespace Matrix
 

@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Groupoid
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Basic
 public import ReasLib.CategoryTheory.Functor.MappingPath.InGroupoids
 
+/-!
+# Right-edge factorization in locally groupoidal bicategories
+
+This module re-exports dotted-arrow categories and the constructions for factoring a
+square's right edge, together with the mapping-path interface for functors between
+groupoids. The dotted-arrow exports include the square with right edge `f` determined
+by a filler of the square with right edge `g`, for an original right edge `f ≫ g`.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

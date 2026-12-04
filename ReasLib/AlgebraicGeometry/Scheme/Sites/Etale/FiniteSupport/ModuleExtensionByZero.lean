@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Extensi
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Forget
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 
+/-!
+# Extension by zero for étale sheaves of modules
+
+The imports provide extension by zero on the small étale site and the functor
+that forgets module sheaves to sheaves of abelian groups. The local setup is for
+an étale, locally quasi-finite morphism and a fixed coefficient ring. It assumes
+that forgetting the module structure preserves the left Kan extensions and
+sheafification used in the extension-by-zero construction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

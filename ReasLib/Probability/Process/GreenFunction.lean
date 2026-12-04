@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Measure.Count
 public import ReasLib.Probability.Process.Basic
 public import ReasLib.Probability.Process.EntranceTime
+
+/-!
+# Green functions and visit counts
+
+For a discrete-time process with a family of starting laws, the Green
+function from time `N` is the expected number of visits to a specified state
+at times at least `N`, allowing infinite values. It equals the sum of the
+corresponding one-time visit probabilities. In particular, the Green function
+from time one is positive exactly when there is a positive probability of
+ever hitting the state at a strictly positive time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

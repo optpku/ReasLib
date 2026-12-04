@@ -12,6 +12,15 @@ public import ReasLib.RingTheory.Algebra.TensorProduct.FinitePresentation
 public import ReasLib.RingTheory.Algebra.TensorProduct.Flat
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Relative
 
+/-!
+# Base change for relative dualizing complexes
+
+This module re-exports the relative dualizing complex setup and the flat
+base-change comparison for Tor over tensor-product algebras. It also exposes
+linearity of derived categories and the tensor-product APIs for flatness and
+finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

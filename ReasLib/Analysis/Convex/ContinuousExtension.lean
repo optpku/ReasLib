@@ -12,6 +12,22 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Continuous extensions of convex functions
+
+A finite convex function on the relative interior of a locally simplicial
+convex set extends to a finite continuous convex function on the whole set
+if it is bounded above on every bounded subset of the relative interior.
+The extension is unique on the set. For a coordinatewise nondecreasing
+convex function on the positive orthant, monotonicity supplies the upper
+bounds and gives a unique continuous convex extension to the nonnegative
+orthant.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
+
 public section
 
 /-- Let `C` be a locally simplicial convex set, and let `f` be a finite convex

@@ -10,6 +10,13 @@ public import ReasLib.RingTheory.RegularLocalRing.Parameters
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Embedded
 public import Mathlib.RingTheory.Artinian.Defs
 
+/-!
+# Local algebra imports for dimension one
+
+This module re-exports systems of parameters in local rings, embedded associated
+primes of modules and rings, and the definitions for Artinian rings and modules.
+-/
+
 @[expose] public section
 
 universe u

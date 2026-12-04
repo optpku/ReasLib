@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -9,6 +14,21 @@ public import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Sharpness after Kurdyka–Łojasiewicz reparameterization
+
+The reparameterized objective applies a desingularizer to finite gaps in
+the half-open level window above a reference value and takes value
+`⊤` elsewhere. On the strict positive window, dividing a limiting
+subgradient of the reparameterized objective by the derivative of the
+desingularizer gives a limiting subgradient of the original objective.
+
+For a proper lower semicontinuous Euclidean objective, a
+Kurdyka–Łojasiewicz bound near a critical base point therefore gives a
+unit lower bound on the limiting slope of the reparameterized objective
+on the strict window.
+-/
 
 public section
 

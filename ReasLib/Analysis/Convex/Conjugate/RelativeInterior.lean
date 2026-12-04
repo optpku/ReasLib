@@ -10,6 +10,20 @@ public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.TopExtension
 import ReasLib.Analysis.Convex.FunctionClosure.RelativeInterior
 
+/-!
+# Computing Fenchel conjugates on the relative interior
+
+For an extended-real convex function on a finite real coordinate space,
+the supremum defining its Fenchel conjugate can be taken over the relative
+interior of its effective domain. The proof extends the restriction by
+positive infinity and uses the fact that taking convex-function closure
+leaves the conjugate unchanged.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
+
 public section
 
 open scoped Matrix

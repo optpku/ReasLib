@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.CompletionMap
 public import ReasLib.Algebra.Homology.DerivedCategory.Completeness.SpectralSequence.Cohomology
 public import ReasLib.CategoryTheory.Filtration.Derived.RightDerived.SpectralSequence.Truncation
 
+/-!
+# Global sections and derived completion
+
+This module gathers the imports for studying global sections of sheaves of modules over a
+sheaf of algebras, together with base ideals and derived completion on ringed sites. It
+re-exports the cohomology spectral sequence for derived completion of modules and the
+truncation spectral sequence for right-derived functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

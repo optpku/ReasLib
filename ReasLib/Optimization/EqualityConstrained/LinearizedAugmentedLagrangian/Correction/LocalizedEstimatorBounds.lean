@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.LocalizedObservables
@@ -6,6 +11,21 @@ import ReasLib.Optimization.Algorithms.SPIDER.BatchMoments
 import ReasLib.Probability.Independence.IntegralBound
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Localized SPIDER estimator bounds for corrected runs
+
+Independence of the localized pre-batch state and fresh samples lifts
+statewise SPIDER moment bounds to expected squared errors restricted to
+surviving paths. A refresh contributes the oracle variance divided by
+the refresh batch size. Between refreshes the bound accumulates the
+expected squared corrected displacements, weighted by the squared
+mean-square Lipschitz constant divided by the update batch size.
+
+Radial clipping can only reduce the error. Summing over the horizon
+bounds the stopped gradient-error energy by a refresh term and a
+multiple of the stopped base-step energy.
+-/
 
 public section
 

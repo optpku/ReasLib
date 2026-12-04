@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -8,6 +9,17 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Tactic.Linarith
+
+/-!
+# Iterated derivatives at a point and on a neighborhood
+
+`HasIteratedDerivNeighborhoodAt` expresses finite-order differentiability at
+a real point for a function taking values in a real normed space. The lower
+derivatives have to exist throughout a common open interval around the point,
+and the derivative at the highest order only has to exist at the point itself.
+The condition passes to lower orders and, with the order reduced by one, to
+the first derivative.
+-/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 

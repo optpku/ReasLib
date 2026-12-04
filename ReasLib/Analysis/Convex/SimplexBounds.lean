@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Simplex
 public import ReasLib.Analysis.Convex.FunctionOn
 import ReasLib.Analysis.Convex.FiniteCombination
+
+/-!
+# Upper bounds on a simplex
+
+An extended-real convex function on a real coordinate space has a uniform real upper
+bound on any simplex contained in its effective domain. A common upper bound for
+the vertex values bounds the whole simplex by the convex combination inequality.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.ConsensusTrajectory
 public import ReasLib.Data.EReal.Function
 import ReasLib.Optimization.Proximal.AffineQuadratic
 import Mathlib.Tactic.Abel
+
+/-!
+# Consensus ADMM cycles from supporting planes
+
+If two real-valued objectives admit the prescribed supporting planes along a
+projection cycle, their extended-real lifts realize that cycle as a consensus
+ADMM trajectory for positive relaxation. The affine support inequalities and
+the quadratic penalties make each prescribed primal update the unique block
+minimizer.
+-/
 
 @[expose] public section
 

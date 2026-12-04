@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvex
@@ -5,6 +11,16 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+
+/-!
+# Attained conjugates of strongly convex functions
+
+A continuous strongly convex function on a finite-dimensional real inner product
+space, normalized and minimized at zero, has a quadratic lower bound. Each linear
+tilt has a unique minimizer, which is the gradient of the resulting real-valued
+conjugate. The conjugate is convex and continuously differentiable, and for
+strong convexity modulus `m > 0` its gradient is `m⁻¹`-Lipschitz.
+-/
 
 @[expose] public section
 

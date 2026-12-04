@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Support
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.GlobalSections.Linear
 
+/-!
+# Support of perfect complexes on schemes
+
+This module re-exports perfectness and support for derived modules on ringed
+spaces. A derived module is supported on a subset when each cohomology sheaf
+is supported there. The other imports supply quasi-coherence, topological
+quasi-separatedness, and linearity over global functions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

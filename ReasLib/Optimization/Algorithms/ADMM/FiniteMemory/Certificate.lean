@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -8,6 +14,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+/-!
+# Positive semidefinite tests for finite-memory ADMM certificates
+
+A finite-memory certificate combines a quadratic storage function on
+recent ADMM states with weighted lag terms and directed convex
+interpolation gaps. One positive semidefinite matrix tests whether the
+drop in storage dominates the supply expression on each scalar history.
+The other, together with a balance identity for the gap weights, gives a
+lower bound that controls the newest state.
+
+Both test matrices are jointly affine in the multiplier step size and
+the storage matrix when the other certificate data are fixed. This
+allows certificates with common weights at two endpoints to certify
+the whole closed interval.
+-/
 
 @[expose] public section
 

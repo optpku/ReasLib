@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
@@ -5,6 +10,20 @@ public import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# From line derivatives to Fréchet derivatives
+
+If a field of continuous linear maps represents every line derivative in a
+neighborhood and is continuous in operator norm at the base point, its
+value there is the Fréchet derivative. The proof bounds the linearization
+error along short segments.
+
+Within a set, line derivatives are characterized by limits of directional
+difference quotients along admissible nonzero times. The totalized quotient
+has value zero at time zero, so including zero forces any limit to be zero
+when the base point belongs to the set.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -9,6 +15,17 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Bregman divergence via the Fréchet derivative
+
+For a real potential on a finite-dimensional real normed space,
+`bregmanDivergence d z x` subtracts the affine approximation at `z` from the
+value at `x`. On a convex set where the potential is differentiable and
+strongly convex with modulus `σ`, this gap is at least
+`(σ / 2) * ‖x - z‖²`. The bound follows by taking a one-sided limit of
+secant slopes along the segment from `z` to `x`.
+-/
 
 @[expose] public section
 

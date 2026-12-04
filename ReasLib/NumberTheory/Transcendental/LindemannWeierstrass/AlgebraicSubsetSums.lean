@@ -8,6 +8,19 @@ module
 
 public import ReasLib.NumberTheory.Transcendental.LindemannWeierstrass.Algebraic
 
+/-!
+# Integer polynomials for subset sums of complex roots
+
+Given an enumeration of the complex roots of a nonzero integer polynomial
+with multiplicity, every sum over a subset of the indices is algebraic over
+the rationals. Each such sum therefore has a nonzero integer polynomial
+that vanishes at it.
+
+There are finitely many subsets of the index set. Taking the product of
+their polynomials gives one nonzero integer polynomial that vanishes at
+every subset sum and hence at every entry of any finite family of such sums.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

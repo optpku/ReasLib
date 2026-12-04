@@ -8,6 +8,18 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Descent
 
+/-!
+# Pushforward of module descent data
+
+For a homomorphism of commutative rings, `ModuleCat.descentPushforward`
+is the right adjoint to the comparison functor from modules over the source
+ring to coalgebras for the extension–restriction of scalars comonad.
+
+The module constructs the equalizer of the restricted coaction and the unit
+of the scalar extension adjunction. It supplies the limit property of this
+equalizer fork and constructs its image under extension of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory

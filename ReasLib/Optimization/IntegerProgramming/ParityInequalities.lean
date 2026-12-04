@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -15,6 +16,22 @@ import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Finset.Piecewise
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Tactic.Linarith
+
+/-!
+# A row lower bound for even-parity integer points
+
+A linear inequality valid at every even-parity binary vector can exclude at
+most one odd-parity binary vector. For two distinct odd supports, transferring
+one differing coordinate gives two even supports with the same sum of
+indicator vectors. In positive dimension `n`, there are `2 ^ (n - 1)`
+odd supports. A facet-row system whose integer points are exactly the
+even-parity binary vectors therefore needs at least that many rows.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 open scoped IntegerVectorNotation Matrix
 

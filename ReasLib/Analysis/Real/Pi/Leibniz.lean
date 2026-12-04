@@ -16,6 +16,20 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
+/-!
+# The Leibniz series for π
+
+The partial sums of the alternating odd reciprocals converge to `π / 4`.
+The conditional summation filter records this order of summation.
+The absolute values form a divergent series by comparison with the
+harmonic series, so Lean's default unconditional `tsum` is zero.
+The first two truncations give the strict bounds `4 - 4 / 3 < π` and `π < 4`.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 4, Section 4.7.
+-/
+
 @[expose] public section
 
 namespace Real

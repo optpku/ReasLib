@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Lattice
@@ -6,6 +11,19 @@ import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Pi
+
+/-!
+# Finite lattice boxes
+
+The radius-`L` box in the integer lattice consists of points with all coordinates
+in `[-L, L]`. Its edge set consists of the lattice edges with both endpoints
+inside the box, and its boundary shell is the part outside the box of radius
+`L - 1`. All three sets are finite.
+
+The boxes are nested and any pair of lattice points lies in a common box.
+For positive radius, a lattice edge leaving the box must start in its boundary
+shell, since a neighbor of an interior point still lies inside the box.
+-/
 
 @[expose] public section
 

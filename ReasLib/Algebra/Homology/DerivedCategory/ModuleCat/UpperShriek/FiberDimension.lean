@@ -13,6 +13,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 public import ReasLib.RingTheory.RingHom.Fiber.Local
 public import ReasLib.Topology.KrullDimension.Local
 
+/-!
+# Fiber dimension imports for upper shriek
+
+This module re-exports the upper shriek construction together with local rings of
+residue-field fibers and local topological Krull dimension. A point of the target
+spectrum selects a prime in the fiber over its image, and localization at that prime
+gives the local fiber ring. The imports also provide module localization at primes and the
+embedding of modules into the derived category.
+-/
+
 @[expose] public section
 
 open CategoryTheory

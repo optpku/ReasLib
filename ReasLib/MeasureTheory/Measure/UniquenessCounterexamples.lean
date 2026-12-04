@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Dirac
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 import ReasLib.MeasureTheory.MeasurableSpace.Generate
 import Mathlib.Tactic.FinCases
+
+/-!
+# Counterexamples to uniqueness on generating families
+
+On a four-point space, the sets `{0, 1}` and `{1, 2}` generate the full
+σ-algebra but fail to form a π-system. Two distinct probability measures,
+supported on the even and odd points respectively, agree on both generators.
+
+On a two-point space, the mass of `{0}` determines a probability measure
+because the total mass is fixed. The zero measure and the Dirac measure
+at `1` illustrate failure of uniqueness for finite measures even on this
+generating π-system.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 1.
+-/
 
 @[expose] public section
 

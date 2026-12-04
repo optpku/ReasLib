@@ -15,6 +15,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import ReasLib.RingTheory.Depth
 
+/-!
+# Formal algebraization and local cohomological dimension
+
+This module re-exports canonical extension from an affine open, completion and
+restriction of coherent formal modules, and the local rings and ideals used to
+describe completion at a point. It also gathers dualizing complexes, depth, and
+bounds on the derived local cohomology supported in an ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.RelativeContinuity
 public import ReasLib.Analysis.Convex.PointwiseLimit
 import Mathlib.Tactic
+
+/-!
+# Bounds and limits for concave-convex families
+
+Consider real bifunctions on a product of relatively open convex sets, concave
+in the first variable and convex in the second. Pointwise boundedness on a
+product whose closed convex hull covers the domain yields uniform bounds and a
+common Lipschitz bound on each closed bounded subset of the domain. Pointwise
+convergence on a dense product extends to a concave-convex limit on the full
+domain, with uniform convergence on each such subset. Continuity in a compact
+parameter also gives the pointwise bounds needed for the family theorem.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 35.
+-/
 
 @[expose] public noncomputable section
 

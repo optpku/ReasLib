@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen, Zhiyan Wang, Siyuan Shao, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
@@ -14,6 +20,21 @@ import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.LinearAlgebra.Matrix.Dual
 import Mathlib.Topology.Instances.Matrix
+
+/-!
+# Extended-real indicator functions
+
+The extended indicator of a set is zero on the set and positive infinity off it.
+Its real-height epigraph is the product of the set with the nonnegative ray. Convexity and
+closedness of the set correspond to convexity and lower semicontinuity of the indicator.
+Adding the indicator to an objective imposes the set constraint, and real affine minorants
+of the indicator describe halfspaces containing the set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 4, 12, and 13.
+-/
 
 @[expose] public section
 

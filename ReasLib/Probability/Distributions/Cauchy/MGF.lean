@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Cauchy
@@ -9,6 +15,20 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Exponential moments of the Cauchy law
+
+A nondegenerate Cauchy law has an integrable exponential tilt only at
+zero. For either sign of a nonzero tilt, exponential growth in one tail
+outweighs the quadratic decay of the density. The extended logarithmic
+moment-generating function is consequently zero at zero and infinite
+elsewhere.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

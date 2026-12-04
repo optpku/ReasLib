@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -6,6 +7,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+/-!
+# Shifted sample paths
+
+For a process `X`, shifting by `s` sends a sample to the path with value
+`X (t + s)` at time `t`. The module also forms finite tuples of shifted
+coordinates. Both maps are measurable for the respective product σ-algebras
+when the coordinates of the original process are measurable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

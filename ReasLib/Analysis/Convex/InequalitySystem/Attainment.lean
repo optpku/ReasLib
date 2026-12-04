@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.InequalitySystem
@@ -6,6 +12,22 @@ public import ReasLib.Analysis.Convex.RecessionFunction.Sublevel
 import ReasLib.Analysis.Convex.Helly.Recession
 import ReasLib.Data.EReal.Infimum.Attainment
 import Mathlib.Tactic
+
+/-!
+# Attainment for convex inequality systems
+
+A closed proper convex objective attains its infimum on a nonempty
+feasible set of closed proper convex inequalities when the objective and
+constraints have only the zero recession direction in common. Attainment
+also holds if a finite polyhedral block makes every common recession
+direction a direction of constancy for the objective and all constraints
+outside the block. The argument applies a recession form of Helly's
+theorem to a family of objective sublevels and constraint zero sublevels.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 27.
+-/
 
 @[expose] public section
 

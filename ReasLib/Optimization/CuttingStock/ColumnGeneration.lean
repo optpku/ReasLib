@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.CuttingStock
@@ -6,6 +12,22 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.Bounds.Basic
+
+/-!
+# Column generation for cutting stock
+
+A restricted master problem uses only the active cutting patterns, with
+nonnegative pattern weights that cover demand. Each recorded stage solves
+the restricted primal and dual problems and maximizes the dual value of
+a pattern over the full pattern family. A pricing value at most one
+certifies full-master optimality. A value above one adds the maximizing
+pattern to the active family.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.3.
+-/
 
 open scoped BigOperators
 

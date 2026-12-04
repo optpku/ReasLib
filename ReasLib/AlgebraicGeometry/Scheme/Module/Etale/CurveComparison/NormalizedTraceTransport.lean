@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactificationChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NormalizedKummerTrace
 
+/-!
+# Imports for normalized trace under compactification change
+
+This module re-exports étale inverse image along a change of compactification
+and the normalized Kummer trace interface. The trace setup uses roots of
+unity of positive order invertible in the base field, with extension by
+zero from the open curve.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.AssociatedModule

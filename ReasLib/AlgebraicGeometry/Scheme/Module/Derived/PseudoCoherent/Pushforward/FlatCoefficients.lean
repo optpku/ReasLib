@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Pushforward.Tensor
 
+/-!
+# Pseudo-coherent pushforward and tensor products
+
+This module re-exports the tensor-product interface for pseudo-coherent
+pushforward. Its public import brings together cohomology and global
+sections of pseudo-coherent complexes and the tensor-product interface
+for perfect pushforward.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

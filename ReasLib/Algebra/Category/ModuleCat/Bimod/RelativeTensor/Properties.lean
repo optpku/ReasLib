@@ -11,6 +11,17 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import ReasLib.Algebra.Category.ModuleCat.Bimod.RelativeTensor.ModuleFunctor
 public import ReasLib.Algebra.Category.ModuleCat.Bimod.RelativeTensor.Adjunction
 
+/-!
+# Relative tensor products and preservation properties
+
+This module re-exports the relative tensor and tensor–Hom constructions for
+ordinary modules. For an `(A, B)`-bimodule `K`, the relative tensor product over
+`A` pairs a right `A`-module `M` with `K` to produce a right `B`-module.
+
+The public imports also provide Mathlib's results on preservation of colimits by
+left adjoints and its definitions of left exact, right exact, and exact functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

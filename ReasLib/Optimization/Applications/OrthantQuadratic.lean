@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.QuadraticProgram
@@ -7,6 +13,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A diagonal quadratic program in the nonnegative orthant
+
+This two-variable program minimizes a diagonal quadratic subject to
+nonnegative coordinates and two additional affine lower bounds.
+Completing the square writes the objective as the squared distance to
+`(500, 500)` minus `500000`. The center satisfies all four inequalities
+and attains the minimum.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

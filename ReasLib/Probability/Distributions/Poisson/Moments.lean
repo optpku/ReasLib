@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
@@ -8,6 +14,20 @@ public import Mathlib.Probability.Moments.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Moments of the Poisson distribution
+
+Viewed as a real-valued variable, a Poisson count of rate `r` has mean and variance
+`r` and second raw moment `r² + r`. The same integrability and variance formulas
+apply to random variables with this law. Its moment-generating function at
+`u` is `exp (r * (exp u - 1))`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

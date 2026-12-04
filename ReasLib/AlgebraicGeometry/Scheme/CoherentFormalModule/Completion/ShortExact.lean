@@ -10,6 +10,14 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Neighborhood
 
+/-!
+# Short exactness and sections near a closed subscheme
+
+This module re-exports the short-exact-sequence interface for short complexes
+alongside the nested-ideal setup for affine algebraization. It also exports the
+sections diagram over open neighborhoods of the support of an ideal sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory

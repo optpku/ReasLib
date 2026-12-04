@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree.QuotientPolyhedrality
+
+/-!
+# Lattice points in the relative interiors of facets
+
+For a bounded full-dimensional maximal free polyhedron with a locally finite
+forbidden set, each irredundant facet row has a forbidden point that is tight
+on that row and interior to the system with that row removed.
+
+When the recession cone of a full-dimensional maximal lattice-free convex set
+equals its lineality space, the bounded quotient gives polyhedrality and
+lifts the facet witnesses to lattice points in the relative interiors of the
+original facets.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.2.
+-/
 
 public section
 

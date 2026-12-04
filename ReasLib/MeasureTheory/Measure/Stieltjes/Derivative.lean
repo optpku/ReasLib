@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Monotone
 public import ReasLib.MeasureTheory.Measure.RadonNikodym
+
+/-!
+# Derivatives on Stieltjes-null sets
+
+A real Stieltjes function has derivative zero Lebesgue-almost everywhere
+on any set of zero mass for its Stieltjes measure. The result uses the
+almost-everywhere identification of the ordinary derivative with the
+Radon–Nikodym derivative with respect to Lebesgue measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

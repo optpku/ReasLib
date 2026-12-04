@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ExternalTensor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Kunneth.GlobalSections
 
+/-!
+# Künneth imports for sheaves in degree zero
+
+This module gathers the global-sections Künneth imports, external tensor products
+of sheaves of modules on a fiber product of schemes, and the construction of
+derived tensor products by localizing K-flat complexes at quasi-isomorphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

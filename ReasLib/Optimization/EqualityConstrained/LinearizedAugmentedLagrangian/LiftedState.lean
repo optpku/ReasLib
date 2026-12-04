@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -9,6 +14,19 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lifted states and energy for LALM
+
+The lifted Hilbert space pairs the primal point and multiplier with the
+preceding primal step. The lifted energy adds a weighted squared step norm
+to the augmented Lagrangian. On the lifted regularity region its gradient
+has three components: stationarity at the penalty-shifted multiplier, the
+constraint value, and the scaled preceding step.
+
+Convergence of the lifted iterates to a state with zero step implies
+convergence of the point and multiplier sequences by continuous projection.
+-/
 
 public section
 

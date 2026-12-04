@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Homology.CochainComplex.KInjective.Over
 public import ReasLib.Algebra.Homology.CochainComplex.KInjective.Construction
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
 
+/-!
+# Internal Hom in derived categories of modules on a ringed site
+
+This module re-exports the ingredients for derived internal Hom. These include internal
+Hom for sheaves of modules, tensor exactness, and the closed monoidal structure on
+cochain complexes. It also re-exports K-injective replacement and localization of
+the derived module category to slice sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

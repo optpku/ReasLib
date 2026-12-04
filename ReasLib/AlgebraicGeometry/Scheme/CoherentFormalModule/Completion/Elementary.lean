@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.F
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.IdealPowerTorsion
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Inequalities
 
+/-!
+# Local conditions for coherent completion
+
+This module re-exports local completion and depth infrastructure, including
+the depth conditions along chains of primes used in algebraization. It also
+collects uniform ideal-power torsion for coherent formal modules, where one
+exponent annihilates all stages on all affine opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

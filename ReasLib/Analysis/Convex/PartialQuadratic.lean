@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunctionOn
@@ -9,6 +14,24 @@ import ReasLib.Analysis.Convex.AffinePrecomp
 import ReasLib.Analysis.Convex.FunctionOnOperations
 import ReasLib.Analysis.InnerProductSpace.Quadratic.Spectral
 import ReasLib.LinearAlgebra.Matrix.DiagonalPullback
+
+/-!
+# Partial quadratic convex functions
+
+A partial quadratic convex function is a positive semidefinite quadratic
+plus an affine term on an affine subspace, with value `⊤` off that
+subspace. An elementary partial quadratic has a nonnegative diagonal
+quadratic and a linear subspace as domain.
+
+The module shows that elementary partial quadratics are proper convex
+functions. It characterizes general partial quadratics by an invertible
+linear change of coordinates after translation, applied to an elementary
+partial quadratic, and the addition of a finite affine term.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 @[expose] public section
 

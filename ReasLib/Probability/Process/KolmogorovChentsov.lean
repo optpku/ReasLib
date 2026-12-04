@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.DyadicConvergence
@@ -13,6 +19,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Kolmogorov–Chentsov on a finite interval
+
+A real process satisfying the Kolmogorov moment bound on `[0, T]` has a
+modification with Hölder paths of any fixed exponent `q` in `(0, β / α)`.
+The construction takes limits of clipped dyadic samples and uses an
+almost-sure bound on sufficiently fine dyadic increments. Convergence in
+measure identifies the limit with the original process at each fixed time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 open MeasureTheory TimePartition
 open scoped ENNReal NNReal

@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Sign.Defs
 import Mathlib.Data.Finset.Union
 import Mathlib.Data.Fintype.Pi
+
+/-!
+# Finite certificates for sign partitions
+
+A finite family of sign tests partitions the domain into finitely many sign patterns.
+If agreement on a finite certificate implies a relation within each pattern, one
+certificate works on the entire domain. It consists of the original tests together
+with the union of the certificates for all patterns.
+-/
 
 public section
 

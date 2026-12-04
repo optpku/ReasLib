@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
@@ -8,6 +14,23 @@ public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Algebra.Order.Field
 public import ReasLib.Analysis.Convex.FunctionClosure
 import Mathlib.Tactic.NormNum
+
+/-!
+# The positive reciprocal barrier
+
+The reciprocal barrier takes the value `1 / x` for `x > 0` and `+∞` elsewhere.
+Its real-height epigraph is the closed convex set of pairs `(x, y)` with
+`x > 0` and `x * y ≥ 1`. The function is proper and lower semicontinuous,
+while its effective domain is the open positive ray. It also arises as the
+perspective of the square evaluated at a fixed numerator of one, formalized
+as the adjoint of the square.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 7.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

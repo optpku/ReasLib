@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import Mathlib.LinearAlgebra.Determinant
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.LocalCohomology
 
+/-!
+# Imports for changing generators in principal-open Čech cohomology
+
+This module collects the principal-open Čech local cohomology interface
+alongside ideal sheaves on schemes and determinants of linear endomorphisms.
+These are the ingredients for comparing constructions associated with
+different families of generators.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace SheafOfModules.ClosedSubset

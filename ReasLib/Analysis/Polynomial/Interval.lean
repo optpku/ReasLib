@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.ContinuousMap.Weierstrass
+
+/-!
+# Polynomial functions on closed intervals
+
+A polynomial function on an ordered closed real interval is the restriction
+of a real polynomial. The degree predicate records a witness with the
+specified natural degree and a nonzero leading coefficient. Polynomial
+restrictions are dense among bounded continuous functions on the interval
+in the supremum norm. The Weierstrass approximation theorem is also stated
+as a uniform pointwise error bound on a nondegenerate interval.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 3, Section 3.8.
+-/
 
 public section
 

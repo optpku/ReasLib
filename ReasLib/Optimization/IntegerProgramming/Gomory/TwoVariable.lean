@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Notation
@@ -7,6 +13,21 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Gomory cuts for a two-variable integer program
+
+This example compares the Gomory mixed-integer cut `5 x₁ + 2 x₂ ≤ 11` with the
+fractional cut `x₂ ≤ 3` from the same tableau row. The first mixed-integer cut
+implies the fractional cut on the original relaxation and removes its fractional
+optimum `(1.3, 3.3)`. Together with `3 x₁ + x₂ ≤ 6` it bounds the objective
+`5.5 x₁ + 2.1 x₂` by `59 / 5`, attained at the integer-feasible point `(1, 3)`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.3.
+-/
 
 open scoped Matrix
 

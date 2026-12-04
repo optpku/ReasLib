@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.QuotientGe
 import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterCancellationBridge
 import all ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.SlowGraphRemainder
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.QuotientGerm
+
+/-!
+# Full-center displacement along the polynomial slow graph
+
+This module expands the two coordinates of the normalized full-center displacement
+along the polynomial slow graph. The low coordinate has polynomial part
+`-(116 / 5) * ε ^ 6 + (38 / 5) * ε ^ 7` with an eighth-order remainder.
+The high coordinate has leading term `-(508 / 5) * ε ^ 8` with a ninth-order remainder.
+The calculation uses a nonsingular expression that agrees with the observable near zero.
+-/
 
 public section
 

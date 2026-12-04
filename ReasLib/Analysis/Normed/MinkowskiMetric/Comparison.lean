@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Ball
@@ -8,6 +14,20 @@ import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Comparison of Minkowski and Euclidean distances
+
+Suppose the closed balls of a Minkowski metric are translates and dilates
+of a bounded set containing zero in its interior. Enclosing the set between
+two positive dilates of the Euclidean unit ball yields two-sided distance
+bounds with reciprocal dilation factors. The Minkowski and Euclidean
+distances then have the same open sets, closed sets, and Cauchy sequences.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

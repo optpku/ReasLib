@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.RiemannRoch
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.CohenMacaulay
 
+/-!
+# Dualizing complexes and Riemann–Roch on curves
+
+This module re-exports the Riemann–Roch and Cohen–Macaulay dualizing-complex
+modules. Their imports bring together duality for proper morphisms, dualizing
+modules, and the degree and arithmetic genus of curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

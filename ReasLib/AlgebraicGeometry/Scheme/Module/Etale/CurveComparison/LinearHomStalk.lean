@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Sites.Point.OverFiber
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.PointedChart
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 
+/-!
+# Constant module charts at geometric stalks
+
+Restricting a constant module sheaf along a map of étale neighborhoods
+preserves its constant model. Given an identification of a sheaf with a
+constant module sheaf on a pointed étale neighborhood, the model module maps
+to the geometric stalk by taking constant sections and then their germs.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
+
+/-!
+# Cubic norm bounds for factored Fréchet derivatives
+
+For a map on a product with a real first coordinate, a derivative of the form
+`ε ^ 3 • A (ε, z)` has norm at most `C * |ε| ^ 3` wherever the coefficient has
+norm at most `C`. If the factorization holds near a point and the coefficient is
+continuous there, a single positive constant gives this bound near that point.
+-/
 
 public section
 

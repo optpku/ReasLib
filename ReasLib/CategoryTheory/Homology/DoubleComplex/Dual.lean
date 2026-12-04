@@ -11,6 +11,15 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.Matress
 
+/-!
+# Forgetting the scalar action on a double complex
+
+For a double cochain complex of modules over a field, `HomologicalComplex₂.forgetModule`
+gives a double cochain complex of abelian groups. In every bidegree it takes the
+underlying additive group, and the two differentials are the underlying additive
+group homomorphisms of the original linear maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

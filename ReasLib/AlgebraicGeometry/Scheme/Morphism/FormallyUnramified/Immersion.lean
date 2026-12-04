@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 
+/-!
+# Immersions and formally unramified morphisms
+
+This module re-exports the theory of immersions and formal unramifiedness for schemes.
+An immersion is a locally closed embedding on underlying spaces with surjective stalk
+maps. Formal unramifiedness is expressed on the coordinate rings of compatible affine opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory

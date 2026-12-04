@@ -10,6 +10,18 @@ public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 
+/-!
+# Order along affine rays
+
+A function is antitone along the lines in a fixed direction exactly when each
+nonnegative step in that direction weakly decreases its value. For real-valued
+functions this is equivalent to nonpositive forward difference quotients.
+
+Antitonicity in both opposite directions gives constancy along the lines. For
+real-valued functions, upper bounds with opposite slopes instead give an affine
+formula along each line.
+-/
+
 public section
 
 namespace Function

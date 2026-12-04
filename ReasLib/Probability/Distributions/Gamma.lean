@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -6,6 +7,17 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 module
 
 public import Mathlib.Probability.Distributions.Gamma
+
+/-!
+# Positivity of unit-rate gamma variables
+
+A unit-rate gamma measure with positive shape gives full mass to the positive
+half-line. The proof uses the vanishing density on the nonpositive half-line.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -13,6 +14,19 @@ public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.RationalData
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Tactic.NormNum
+
+/-!
+# Fourier realization of the period-1024 ADMM data
+
+The first image and the scaled multiplier are represented in 75 complex coordinates,
+viewed as a real inner product space. Each coordinate is a rational complex amplitude
+times a cyclic character, normalized by the square root of its Fourier multiplicity
+divided by 1024. Advancing the phase applies a common orthogonal map to both
+families, and the resulting real Gram matrix is positive semidefinite.
+
+Strict phase-zero supports for both blocks and a nonzero multiplier displacement
+suffice to place the uniform convergence endpoint strictly below the upper test factor.
+-/
 
 @[expose] public section
 

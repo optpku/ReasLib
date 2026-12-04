@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
@@ -6,6 +11,21 @@ public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Analysis.Convex.FunctionScaling
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
+
+/-!
+# The proximal-point method
+
+A proximal-point trajectory starts from a prescribed point and chooses each
+successor from the scaled proximal set at the current iterate. For a proper
+lower semicontinuous convex objective on a proper real inner-product space,
+this set is a singleton. The module defines its point-valued operator,
+identifies its output as the minimizer of the Moreau penalized objective,
+and shows that iteration of the operator gives a proximal-point trajectory.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

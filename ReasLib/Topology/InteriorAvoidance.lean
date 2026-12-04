@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Set.Disjoint
 public import Mathlib.Topology.Basic
+
+/-!
+# Sets with interiors disjoint from a forbidden set
+
+A set `K` is `S`-free if its interior is disjoint from the forbidden
+set `S`. The equivalent pointwise condition rules out every point of
+`S` from the interior of `K`, while allowing points of `S` on its boundary.
+-/
 
 public section
 

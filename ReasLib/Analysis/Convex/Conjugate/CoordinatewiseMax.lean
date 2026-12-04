@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Indicator
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.StdSimplex
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Tactic
+
+/-!
+# Fenchel conjugate of the coordinate maximum
+
+On a nonempty finite coordinate space, the maximum of the coordinates has
+Fenchel conjugate equal to the extended indicator of the standard simplex.
+Simplex weights bound the dot product by the maximum. Off the simplex, a
+negative weight or a sum of weights different from one makes the supremum
+infinite.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 open Matrix

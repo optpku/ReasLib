@@ -8,6 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 
+/-!
+# Stalk maps of lifts through open immersions
+
+A scheme morphism whose image is contained in the image of an open immersion
+factors through that immersion. If the original morphism induces isomorphisms on
+all stalks, the lift does too: the original stalk map factors as the stalk map
+of the open immersion followed by that of the lift, and the first map is an
+isomorphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -13,6 +13,18 @@ public import Mathlib.Topology.Constructible
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Constructible sheaves on the small pro-étale site
+
+A sheaf is constructible relative to a given local constancy predicate if each
+affine open admits a finite partition into constructible locally closed strata
+on which the sheaf satisfies that predicate. The restriction to a stratum uses
+its reduced locally closed subscheme structure.
+
+For sheaves of modules over a Noetherian ring, the same definition takes a
+predicate expressing local constancy and finite type on each stratum.
+-/
+
 @[expose] public section
 
 open CategoryTheory

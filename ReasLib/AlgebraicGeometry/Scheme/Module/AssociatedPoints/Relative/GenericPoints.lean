@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative
 
+/-!
+# Generic points and relative associated points
+
+This module collects quasi-coherent sheaves and the fibrewise associated
+point context for studying generic points. It re-exports the reduced scheme
+structure on the closure of a point and the maps between such closures
+induced by scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

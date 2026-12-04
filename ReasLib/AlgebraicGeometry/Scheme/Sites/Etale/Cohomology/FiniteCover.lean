@@ -16,6 +16,15 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.ConstantPullback
 
+/-!
+# Background for finite morphisms in étale cohomology
+
+This module collects finite and integral morphisms, closed immersions, finite
+presentation, and the affine étale site. It also re-exports abelian sheaf
+cohomology and the result that inverse image preserves constant abelian étale
+sheaves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

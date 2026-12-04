@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.Product
 public import ReasLib.AlgebraicGeometry.FiniteHilbertStack.Forgetful
 public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
 
+/-!
+# Imports for relative restriction of scalars in finite Hilbert stacks
+
+This module re-exports the finite Hilbert stack framework for forgetful morphisms
+and the two-fibre-product machinery for categories fibred in groupoids. It also
+re-exports groupoid-fibred Yoneda evaluation, which represents an object of a fibre
+by a morphism from the corresponding slice.
+-/
+
 @[expose] public section
 
 universe u

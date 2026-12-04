@@ -10,6 +10,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
 -/
 
+/-!
+# Extension by positive infinity
+
+Extending a real function by positive infinity outside a set makes that set
+its effective domain. For a convex function finite on a nonempty convex
+domain, this extension is proper and convex. The lemmas also track effective
+domains under restriction to relative interiors and transport between
+Euclidean space and coordinate functions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 12.
+-/
+
 public section
 
 noncomputable section

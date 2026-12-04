@@ -8,6 +8,15 @@ module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 
+/-!
+# Recession cones of dependent products
+
+The recession cone of a full dependent product of nonempty sets is the
+dependent product of their recession cones. A recession direction is tested
+coordinatewise by translating each coordinate by the same nonnegative scalar
+multiple of its direction.
+-/
+
 public section
 
 /-- The real-ray recession cone of a full dependent product of nonempty sets is the

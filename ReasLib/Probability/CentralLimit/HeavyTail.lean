@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -16,6 +17,21 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Independence.InfinitePi
 import ReasLib.Probability.Process.PartialSum.Convergence
 import ReasLib.Probability.Process.PartialSum.Filtration
+
+/-!
+# A Gaussian limit with infinite absolute first moments
+
+There are independent real random variables with infinite absolute first
+moments whose uncentered partial sums, scaled by the square root of the
+number of terms, converge in distribution to a standard Gaussian. The
+construction adds rare heavy-tailed spikes to independent standard Gaussian
+variables. The spike probabilities are summable, so almost surely only
+finitely many spikes occur and their contribution after scaling tends to zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 open Filter MeasureTheory
 open scoped BigOperators NNReal Topology

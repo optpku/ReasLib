@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DantzigWolfe
 import Mathlib.Tactic.Ring
+
+/-!
+# Pricing and optimality for the Dantzig–Wolfe master problem
+
+For each generalized assignment block, pricing maximizes column profit minus the
+charges from the linking and block dual multipliers over capacity-feasible binary
+patterns. Nonpositive pricing maxima make the restricted dual multipliers feasible
+for the full master. Weak duality then certifies full-master optimality when the
+restricted optimum attains the dual objective. An attaining pattern for a positive
+pricing maximum supplies a column with positive reduced cost.
+-/
 
 @[expose] public section
 

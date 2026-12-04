@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fini
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RelativeCohomologyUnderlying
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricSheafCohomologyAction
 
+/-!
+# Higher comparison and equivariance for finite coefficients
+
+This module re-exports the finite-coefficient higher site comparison, the
+comparison for underlying relative cohomology, and the geometric sheaf
+cohomology action. These imports collect the small étale site and
+geometric base change constructions used in comparing cohomology with
+finite coefficients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

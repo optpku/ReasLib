@@ -12,6 +12,15 @@ public import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.ModuleSystem.
 public import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.ModuleSystem.Finiteness
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Finite module approximations and directed module systems
+
+This module brings together finite module approximations and the finiteness
+theory of directed module systems. It re-exports the setting in which finite
+stage modules over Noetherian target rings are finitely presented and in which
+stagewise finite presentation passes to the limit by base change.
+-/
+
 @[expose] public section
 
 universe u v x y

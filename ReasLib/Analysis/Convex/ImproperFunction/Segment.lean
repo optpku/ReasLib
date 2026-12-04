@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.DirectionalDerivative.EReal
 import ReasLib.Data.EReal.PositiveScaling
+
+/-!
+# Negative infinity along a convex function's segment
+
+If an extended-real convex function is finite at one endpoint of a segment
+and takes the value `−∞` at the other, it takes the value `−∞` everywhere
+on the segment at a positive distance from the finite endpoint.
+`ERealConvex.eq_bot_on_short_ray` proves this using monotonicity of the
+directional secant quotients.
+-/
 
 public section
 

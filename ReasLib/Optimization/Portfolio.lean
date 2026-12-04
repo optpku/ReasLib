@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Portfolio returns and constant-share benchmarks
+
+The return in each period is the dot product of the price relatives and the
+simplex weights for that period. Their product is cumulative return, and their
+geometric mean is average growth. The module defines the optimal constant-share
+portfolios over a feasible set and shows that any such maximizer attains both
+the optimal cumulative return and the corresponding average growth rate.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 @[expose] public section
 

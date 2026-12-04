@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Scheme
 public import ReasLib.RingTheory.DualNumberPair
 
+/-!
+# The pushout diagram for two dual-number thickenings
+
+For a commutative ring `R`, the coefficient projection of the dual-number ring
+induces a closed immersion from `Spec R` into the dual-number spectrum. The maps
+`DualNumberPair.inl` and `DualNumberPair.inr` come from the two projections of the
+ring with two square-zero directions. They give the maps from the two copies of the
+dual-number thickening to the spectrum of the fiber product ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

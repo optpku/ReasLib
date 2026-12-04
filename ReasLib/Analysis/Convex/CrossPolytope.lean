@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
@@ -9,6 +15,23 @@ import Mathlib.Algebra.Order.Group.MinMax
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cross-polytopes and their coordinate lifts
+
+The unit cross-polytope is the `ℓ¹` unit ball, equivalently the intersection
+of the halfspaces given by bounding every signed coordinate sum by one.
+In positive dimension it is the projection of a lift that writes a vector
+as the difference of two nonnegative blocks whose total mass is one.
+
+The module also describes the ball centered at the point with all
+coordinates equal to one half and shows that translating it to the
+origin gives the unit cross-polytope dilated by half the dimension.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Sections 3.15 and 6.5.
+-/
 
 @[expose] public section
 

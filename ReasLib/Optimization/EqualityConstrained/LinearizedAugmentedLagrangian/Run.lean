@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.FDeriv.Estimates
@@ -6,6 +11,20 @@ public import ReasLib.Optimization.EqualityConstrained.Regularity
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+
+/-!
+# Deterministic fixed-penalty LALM runs
+
+Each step minimizes the quadratic linearized model. The primal update
+adds the step, and the multiplier update uses the constraint at the
+new point. The minimizer is unique, so the update laws determine the
+run from its initial data.
+
+The model optimality equation gives a multiplier identity with a
+constraint linearization remainder. On admissible segments, the norm of
+this remainder is bounded by a constant times the squared step norm.
+A run is admissible exactly when all its finite prefixes are admissible.
+-/
 
 public section
 

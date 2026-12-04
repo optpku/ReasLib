@@ -8,6 +8,14 @@ module
 
 public import ReasLib.RingTheory.Depth.Localization
 
+/-!
+# Depth and localization imports
+
+This module re-exports the setup for comparing the depth of a finite module
+over a local ring with its depth after localization at a prime. The imports
+provide module depth, localization at primes, and Krull dimension for modules.
+-/
+
 @[expose] public section
 
 open scoped ENat

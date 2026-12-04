@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction
@@ -5,6 +10,20 @@ public import ReasLib.Data.EReal.SaddlePoint
 import ReasLib.Data.EReal.WeightedExtrema
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Upper and lower saddle conjugates
+
+For an extended-real coordinate bifunction, the affine tilt subtracts the
+bifunction from the sum of the coordinate pairings. Taking the maximin and
+minimax of this tilt gives the lower and upper saddle conjugates, respectively,
+with the lower conjugate bounded above by the upper one.
+
+At zero dual coordinates the conjugates are the negatives of the primal minimax
+and maximin, respectively. Thus their agreement at zero implies primal minimax
+equality. The lower conjugate of the inverse bifunction is the negative of the
+upper conjugate at the swapped and negated dual coordinates.
+-/
 
 @[expose] public section
 

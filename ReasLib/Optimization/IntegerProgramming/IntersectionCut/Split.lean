@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IntersectionCut
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.IntegerProgramming.SplitSlab
 import ReasLib.Optimization.IntegerProgramming.SplitRay
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Intersection cuts from split slabs
+
+For a tableau apex strictly inside a split slab, the sign of the split normal
+applied to a ray determines its exit point. A negative value gives an intersection
+with the lower boundary, a positive value gives one with the upper boundary, and
+a parallel ray has infinite exit parameter. The resulting intersection cut uses
+reciprocal exit parameters as coefficients, with coefficient zero for parallel rays.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 open scoped BigOperators Matrix
 

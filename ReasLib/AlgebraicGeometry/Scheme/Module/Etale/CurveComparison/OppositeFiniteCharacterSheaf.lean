@@ -9,6 +9,18 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant.Equivalence
 public import Mathlib.Algebra.Module.CharacterModule
 
+/-!
+# Opposite-ring actions on additive characters
+
+The additive characters of a left `R`-module `M` are additive maps from
+`M` to the rational circle `ℚ/ℤ`. They form a right `R`-module, expressed
+as a left module over `Rᵐᵒᵖ`, by precomposing characters with left scalar
+multiplication on `M`. Precomposition by an `R`-linear map gives an
+`Rᵐᵒᵖ`-linear map in the reverse direction. The module also shows that
+`Rᵐᵒᵖ` is finite when `R` is finite and sets up the small étale site
+and sheafification hypotheses for using these coefficients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat AlgebraicGeometry AlgebraicGeometry.Scheme
 noncomputable section

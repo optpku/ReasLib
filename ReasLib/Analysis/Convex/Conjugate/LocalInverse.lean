@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -10,6 +15,16 @@ import Mathlib.Analysis.Convex.Continuous
 public import ReasLib.Analysis.Convex.Conjugate.Restricted
 import ReasLib.Analysis.Convex.Conjugate.Primal
 import ReasLib.Analysis.Convex.SubdifferentialBounded
+
+/-!
+# A local gradient formula for restricted conjugates
+
+Suppose the gradient of a real function agrees locally with an open partial
+homeomorphism. If the conjugate restricted to a set is represented near the
+dual point by the finite pairing difference at the inverse image, then its
+real part is differentiable there and its gradient is the inverse map. The
+argument uses local supporting affine functions of the conjugate.
+-/
 
 public section
 

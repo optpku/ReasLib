@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Taylor coefficients of centered real polynomials
+
+For a real polynomial of degree `k + 1` with zero coefficient at `k`, the
+coefficient at `k` after a Taylor shift is `k + 1` times the leading coefficient
+times the shift. This follows by evaluating the linear Hasse derivative of
+order `k` at the new center.
+
+A nonzero shift therefore gives a nonzero coefficient below the leading degree.
+If the original polynomial already has a nonzero lower coefficient, this
+property holds at every center, including zero.
+-/
 
 public section
 

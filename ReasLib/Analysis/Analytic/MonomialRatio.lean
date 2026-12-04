@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Analytic.Order
@@ -6,6 +11,21 @@ public import ReasLib.Analysis.Analytic.MonomialFeatures
 import ReasLib.Algebra.Polynomial.Taylor
 import ReasLib.Analysis.Analytic.Polynomial
 import Mathlib.Tactic.Ring
+
+/-!
+# Monomial ratio coordinates for vertical expansions
+
+Substituting a signed ratio times a common monomial scale for the ordinary
+variable exposes a common power of the scale. The remaining expression is
+analytic in features for the scale and the exponent differences, including
+at zero scale.
+
+On a zero-scale fiber the residual is a polynomial in the ratio. When the
+penultimate coefficient vanishes and a lower coefficient at the least exponent
+survives, its analytic order at every ratio center is strictly below its degree.
+The complementary expansion factors out the ordinary power and bounds the
+remaining lower terms by the size of a small signed ratio.
+-/
 
 public section
 

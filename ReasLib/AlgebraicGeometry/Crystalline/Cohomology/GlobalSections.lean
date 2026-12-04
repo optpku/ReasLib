@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.CategoryTheory.Sites.GlobalSections.Additive
 
+/-!
+# Abelian global sections for crystalline coefficients
+
+This module reexports global sections of module sheaves on thickenings as
+abelian groups, with maps induced by morphisms of thickenings and module
+comparisons. It also exports additivity of global sections and derived-category
+infrastructure for abelian sheaves.
+-/
+
 @[expose] public section
 
 noncomputable section

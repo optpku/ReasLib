@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Convex.PartialInfimum
 public import ReasLib.LinearAlgebra.LinearMap
+
+/-!
+# The perturbation value function of a constrained problem
+
+The perturbation value at `(u, t)` is the infimum of the objective over base
+points satisfying the inequality bounds `gᵢ(x) ≤ uᵢ` and the affine equality
+`Ax + b = t`. For fixed `t`, relaxing the inequality bounds can only decrease
+the value. When the objective, inequality functions, and base set are
+convex, the value function is convex as the partial infimum of the jointly
+convex constrained objective.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.QOrder
 import Mathlib.Analysis.Normed.Group.Continuity
 import Mathlib.Tactic.Abel
+
+/-!
+# Step lengths under Q-superlinear convergence
+
+The reverse triangle inequality bounds the deviation of step length divided
+by current norm error from one by the first-order Q-error ratio. Under
+Q-superlinear convergence the normalized step lengths therefore tend to one
+along indices with nonzero error. The convergence holds along `atTop` when
+the current error is eventually nonzero.
+-/
 
 public section
 

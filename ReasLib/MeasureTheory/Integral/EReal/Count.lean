@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Integral.EReal
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Tactic.Linarith
+
+/-!
+# Extended-real integrals for weighted counting measures
+
+For an extended-real function on a discrete measurable space, integrability under
+weighted counting measure is equivalent to finiteness of the weighted sum of
+absolute values. Under this condition the signed integral is the sum of the
+weighted atomic values, and taking real parts commutes with that sum.
+-/
 
 public section
 

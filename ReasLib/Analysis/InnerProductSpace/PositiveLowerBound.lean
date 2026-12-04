@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -8,6 +9,15 @@ Upstream source: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930b
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
+
+/-!
+# Loewner lower bounds for bounded operators
+
+A bounded real Hilbert space endomorphism with a Loewner lower bound
+`m • 1 ≤ H` is positive if `m ≥ 0`. When `m > 0`, the operator is invertible
+and satisfies an inverse distance bound with constant `1 / m`. The resulting
+trivial kernel and full range give a continuous linear equivalence.
+-/
 
 public section
 

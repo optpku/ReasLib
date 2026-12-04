@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.TangentCone.Convex
 public import ReasLib.Analysis.Convex.NormalCone.Inward
+
+/-!
+# Polarity of tangent and inward normal cones
+
+At a point of a convex set in a real Hilbert space, a direction belongs to
+the positive tangent cone exactly when it pairs nonnegatively with every
+inward normal. The proof identifies the inward normals with the inner dual
+of the closed conical hull of feasible displacements and applies bipolarity.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 1.3.1.
+-/
 
 public section
 

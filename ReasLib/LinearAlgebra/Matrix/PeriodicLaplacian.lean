@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Circulant
 public import Mathlib.Data.Real.Basic
+
+/-!
+# The finite-difference Laplacian on a periodic grid
+
+`Matrix.periodicLaplacian` represents the negative Laplacian on a rectangular
+periodic grid as a block circulant matrix with circulant blocks. Its entries
+depend on the modular row-column offset. The five-point stencil adds four at
+the center and subtracts one for each wrapped nearest neighbor, counting each
+contribution even when offsets coincide on a small grid. Entries outside these
+offsets vanish.
+-/
 
 public section
 

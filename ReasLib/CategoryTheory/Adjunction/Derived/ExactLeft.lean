@@ -12,6 +12,17 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.H
 public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
 
+/-!
+# Cochain comparisons for derived adjunctions with an exact left functor
+
+Let `L : C ⥤ D` be exact and let `R : D ⥤ C` be additive with a total right
+derived functor. On cochain complexes over `C`, `leftRightFactor` compares
+applying the derived functor of `L` after localization with applying `L`
+degreewise before localization, then applies the total right derived functor
+of `R` to that comparison. On cochain complexes over `D`, `rightLeftUnit`
+postcomposes the cochain right-derived unit of `R` with the derived functor of `L`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

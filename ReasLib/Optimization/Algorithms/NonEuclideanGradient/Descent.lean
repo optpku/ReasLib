@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.StrongDual
@@ -7,6 +13,21 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Sufficient decrease for a non-Euclidean gradient step
+
+Scaling a primal counterpart of the derivative gives a step whose
+derivative pairing is the negative squared dual norm divided by the
+trial curvature `L`. The norm of the step is at most the dual norm
+divided by `L`. Combining these estimates with the quadratic upper
+bound for an `L_f`-smooth objective yields decrease of at least
+`(L - L_f / 2) / L²` times the squared dual norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10
+-/
 
 @[expose] public section
 

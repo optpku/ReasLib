@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,18 @@ module
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 public import ReasLib.Analysis.Asymptotics.UniformRemainder.Scalar
 public import ReasLib.Analysis.Asymptotics.UniformRemainder.ExplicitBound
+
+/-!
+# Explicit bounds from Big-O estimates
+
+A Big-O estimate on a product filter gives a positive coefficient and one
+radius valid for every parameter. For a finite nonempty family, separate
+natural-power Big-O estimates can also be combined into a common bound.
+
+An order-`(n + 1)` bound gives an order-`n` uniform remainder modulus.
+After normalization by `|ε| ^ n`, the extra power bounds the modulus
+linearly in its radius.
+-/
 
 public section
 

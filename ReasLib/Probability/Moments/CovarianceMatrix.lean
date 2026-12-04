@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -8,6 +14,24 @@ public import ReasLib.Probability.Moments.Covariance
 public import ReasLib.Probability.Moments.SecondMomentMatrix
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import ReasLib.Probability.Expectation
+
+/-!
+# Covariance matrices of real random vectors
+
+The covariance and cross-covariance matrices collect centered covariances of
+the coordinates. For square-integrable vectors under a probability measure,
+the covariance matrix is symmetric and positive semidefinite. Independent
+coordinates give a diagonal matrix. Centering relates these matrices to second
+moments and cross-correlations.
+
+For a linear observation `Z = K X + N` with independent signal and noise,
+the cross-covariance of `X` and `Z` is `C_X Kᵀ` and the covariance of `Z`
+is `K C_X Kᵀ + C_N`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

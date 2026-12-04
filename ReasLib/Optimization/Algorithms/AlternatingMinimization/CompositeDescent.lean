@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.PrefixState
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.CompositeDecomposition
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Descent in composite alternating minimization
+
+Starting in the effective domain of a smooth term plus a block-separable
+penalty, each intermediate state of an exact cyclic sweep stays in that domain
+and has objective value at most the starting value.
+
+Successive composite sweeps therefore form an exact alternating-minimization
+trajectory for the full objective. The trajectory remains bounded when the
+real sublevel sets of that objective are bounded.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 public section
 

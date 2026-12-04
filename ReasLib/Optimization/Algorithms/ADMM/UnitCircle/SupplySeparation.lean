@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.SupplyParseval
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# From spectral coercivity to discounted supply separation
+
+Parseval's identity equates the time-domain state energy, including
+discounted differences, with its Fourier integral. A pointwise
+positive-semidefinite lower bound on the supply matrix then bounds the
+time-domain supply above by negative state dissipation. For discounts below
+one, this gives an upper bound by a negative multiple of the sum of the two
+squared point-signal norms.
+-/
 
 @[expose] public section
 

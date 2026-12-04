@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Newton.Projected
 public import ReasLib.Optimization.Applications.Tikhonov.LeastSquares
 public import ReasLib.Analysis.Calculus.LeastSquares
 public import ReasLib.Probability.Likelihood.Poisson.Shifted
+
+/-!
+# Projected Newton iteration for inverse problems
+
+The projected Newton recurrence is specialized to two quadratically
+regularized inverse problems. Linear least squares uses the constant
+Hessian `Kᵀ K + α I`. The shifted Poisson likelihood with clipped data
+uses `Kᵀ D(f) K + α I`, where the diagonal curvature matrix `D(f)`
+depends on the current iterate.
+
+For each objective, the module characterizes valid iterate sequences by
+the projected Newton relation for the stated Hessian family.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

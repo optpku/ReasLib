@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Composition
@@ -8,6 +14,25 @@ import ReasLib.Analysis.Convex.ProperFunctionOn.Jensen
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Failure of Jensen convexity under infimal composition
+
+The indicator of the open positive half-space and the first-coordinate functional
+are jointly proper convex bifunctions. Their infimal composition is negative
+infinity at positive parameters, where the intermediate coordinate is unbounded
+below, and positive infinity at nonpositive parameters.
+
+The composition has a convex real-height epigraph. At the midpoint of the
+parameters `1` and `-1`, its value is positive infinity, while the extended-real
+average of the endpoint values is negative infinity. This violates the two-point
+Jensen inequality.
+
+The indicator's primal middle marginal at the negative coordinate functional is
+identically negative infinity. The first-coordinate kernel's dual middle marginal
+at the coordinate functional is identically positive infinity. These give failures
+of proper convexity and proper concavity, respectively, for the middle marginals.
+-/
 
 @[expose] public section
 

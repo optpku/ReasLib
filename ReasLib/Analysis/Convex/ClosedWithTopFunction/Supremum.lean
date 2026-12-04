@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ClosedWithTopFunction
 public import ReasLib.Order.ConditionallyCompleteLattice.Pointwise
+
+/-!
+# Pointwise suprema of closed convex functions
+
+The real-height epigraph of a nonempty pointwise supremum is the
+intersection of the epigraphs of its slices. This proves preservation
+of closed convexity both on a common constraint set restricted to
+finite supremum values and with each slice on its own effective domain.
+The module also treats suprema over nonnegative weight vectors of
+finite weighted sums and defines the active indices that attain a
+supremum at a given point.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 3.
+-/
 
 @[expose] public section
 

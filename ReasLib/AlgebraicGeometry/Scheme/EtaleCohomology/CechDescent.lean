@@ -15,6 +15,17 @@ public import ReasLib.CategoryTheory.Homology.SpectralSequence.FiniteAbutment
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Acyclicity
 
+/-!
+# Čech descent data for abelian étale sheaves
+
+For a scheme morphism `f : X ⟶ Y` with Čech nerve `X_•`, this module
+records the structure maps `fₙ : Xₙ ⟶ Y`, the sheaves `fₙ* fₙ⁻¹ F`,
+and the adjunction units that give the augmentation and terms of the
+augmented Čech complex. It also names the cohomology groups
+`H^q_étale(Xₚ, fₚ⁻¹ F)` and `H^n_étale(Y, F)` that serve as the first-page
+and abutment targets for Čech descent.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

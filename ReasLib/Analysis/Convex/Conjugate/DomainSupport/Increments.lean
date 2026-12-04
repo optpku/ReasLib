@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.DomainSupport
+
+/-!
+# The support of a conjugate domain via increments
+
+For a proper closed convex function on `Fin n → ℝ`, the support function of the effective
+domain of its Fenchel conjugate in a direction `w` is the supremum of the increments
+`f (v + w) - f v` over base points `v` in the effective domain of `f`. The formula
+expresses the support function as the recession function of `f`.
+-/
 
 @[expose] public section
 

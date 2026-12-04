@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.ChosenMap
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.NormalCone.Comparison
 
+/-!
+# Deformation and virtual normal bundles for closed immersions
+
+This module re-exports the ingredients for deformation to the normal cone
+of a closed immersion. These include blowups, the map from the normal cone
+to the normal bundle induced by the conormal algebra, and base change of
+virtual normal bundles. It also imports the Gysin construction at infinity
+and the cartesian-square lemma for proper pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

@@ -15,6 +15,15 @@ public import ReasLib.Algebra.Module.ContentIdeal
 public import ReasLib.LinearAlgebra.QuotientByIdeal
 public import ReasLib.LinearAlgebra.UniversallyInjective
 
+/-!
+# Ingredients for spreading out pure module maps
+
+This module re-exports finite presentation, localization, projectivity, and flatness
+for working with modules over a ring and its localizations. It also provides access
+to content ideals, maps induced on quotients by ideal multiples, and universal
+injectivity of linear maps, meaning injectivity after tensoring with any module.
+-/
+
 @[expose] public section
 
 universe u v w x y z

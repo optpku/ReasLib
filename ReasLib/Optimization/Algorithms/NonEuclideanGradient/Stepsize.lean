@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.ExactLineSearch
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Backtracking
 public import ReasLib.Optimization.Algorithms.Stepsize.ProximalGradient
+
+/-!
+# Stepsize rules for non-Euclidean gradient descent
+
+An admissible schedule uses constant curvature, B4 backtracking, or exact
+line search. Each rule supplies a positive coefficient that bounds the
+objective drop below by that coefficient times the squared dual norm
+of the derivative.
+
+For globally `L_f`-smooth objectives, fixed curvature `L̄ > L_f / 2`
+gives the coefficient `(L̄ - L_f / 2) / L̄²`. Exact line search gives
+`1 / (2 L_f)` when `L_f` is positive.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

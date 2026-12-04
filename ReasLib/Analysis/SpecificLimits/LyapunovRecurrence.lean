@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -8,6 +13,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Inverse-linear bounds from Lyapunov recurrences
+
+A Lyapunov sequence that decreases by at least a positive multiple of an
+antitone gap and dominates that gap at successor indices gives an
+inverse-linear upper bound on the gap. The proof telescopes the decreases
+and bounds the gap's prefix sum below by the number of terms times its
+last term.
+
+The same coefficient `p / (p + k + 1)` bounds a sequence relative to
+its initial value when the one-step contraction factors are
+`(p + n) / (p + n + 1)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 11 and 12.
+-/
 
 public section
 

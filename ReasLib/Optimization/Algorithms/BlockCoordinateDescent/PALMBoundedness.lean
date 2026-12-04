@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.BlockCoordinateDescent.PALMDescent
 import ReasLib.Analysis.Convex.ProperFunction
 import ReasLib.Optimization.Algorithms.Descent.SufficientDecrease
+
+/-!
+# Boundedness of PALM iterates
+
+Once the first sweep has finite objective value, descent keeps the tail in
+a fixed real sublevel set. This bounds the run when the full objective has
+bounded real sublevel sets.
+
+Alternatively, lower bounds on the two block terms and on the coupling along
+the run place the tail in a product of block sublevel sets. If these sets are
+bounded, adjoining the initial point gives a bounded run even when its
+initial objective value is infinite.
+-/
 
 public section
 

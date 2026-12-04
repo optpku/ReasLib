@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Analysis.Calculus.LocalCutoff
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.Tangent
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.MeanValue
+
+/-!
+# Small Lipschitz cutoffs for invariant-graph remainders
+
+A map on a finite-dimensional real normed space that is `C^ν` near the
+origin, with `ν ≥ 1` and vanishing value and derivative there, admits a
+globally `C^ν`, compactly supported extension of its germ. The Lipschitz
+constant can be made arbitrarily small. The construction shrinks a smooth
+bump and uses the zero first-order jet to control the derivative of the
+product uniformly.
+-/
 
 public section
 

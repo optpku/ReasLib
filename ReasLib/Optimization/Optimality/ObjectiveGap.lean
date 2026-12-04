@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Bounds on a composite objective gap
+
+If a point globally minimizes the real-valued sum of two objectives, the difference
+between the sum at any candidate and the minimum is nonnegative. A pointwise upper
+bound on this difference therefore gives a two-sided bound on the gap at each candidate.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+-/
 
 public section
 

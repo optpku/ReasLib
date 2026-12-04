@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 import Mathlib.Analysis.Calculus.MeanValue
+
+/-!
+# Lipschitz gradients and bounded Hessians
+
+A differentiable gradient on a real Hilbert space is globally `L`-Lipschitz
+exactly when the Hessian operator norm is at most `L` everywhere. The mean
+value inequality gives Lipschitz continuity from the uniform bound, and a
+Lipschitz constant bounds the derivative at each point. The equivalence
+applies in particular to twice continuously differentiable functions.
+-/
 
 public section
 

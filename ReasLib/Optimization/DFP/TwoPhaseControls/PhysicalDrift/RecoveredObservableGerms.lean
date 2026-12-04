@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.ObservableGermTransport
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet.UniformTransport
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
+
+/-!
+# Radius expansions of the recovered amplitude and frame angle
+
+The first recovery factor is jointly three times continuously differentiable in
+the parameters and radius at zero radius. Where the amplitude ratio agrees locally
+with that factor, its radius expansion has constant term one and the recovered
+linear and quadratic coefficients.
+
+Joint local agreement with an angle normal form likewise transfers the given
+two-term expansion of that form to the frame-angle increment. The module packages
+the two expansions on the same parameter set.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FirstOrder.Gradient
@@ -14,6 +20,26 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Derivatives of prox-regularized maxima
+
+When the penalized dual supremum is attained, strong convexity of the prox
+term gives uniqueness and bounds how the maximizer moves with the primal
+point. For positive smoothing weight `μ` and prox modulus `σ`, the
+Fréchet derivative of the smoothed maximum is the coupling evaluated at
+the maximizing dual point, and its Lipschitz constant is bounded by
+`‖A‖ ^ 2 / (μ * σ)`. The module also treats derivatives within a primal
+feasible set, differentiable offsets, and affine lower bounds obtained
+from a selected maximizer.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 6.
+* Yurii Nesterov, *Smooth minimization of non-smooth functions* (2005),
+  Section 2.
+-/
 
 public section
 

@@ -7,6 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.DerivedResolutionComparison
 
+/-!
+# The comparison map to a bounded-below right derived functor
+
+For an additive functor `F` between abelian categories with enough injectives
+in the source, `unit` compares termwise application of `F` on a bounded-below
+cochain complex with the value of its right derived functor. The comparison
+is induced by the identity cochain map on the input complex.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

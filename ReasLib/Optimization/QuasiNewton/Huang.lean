@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.Secant
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
+
+/-!
+# Huang inverse quasi-Newton updates
+
+The Huang update adds two outer products to an inverse Hessian
+approximation `H`, with left factors `s` and `H y`. The right factors
+`u` and `v` are linear combinations of `s` and `Hᵀ y`. The conditions
+`uᵀ y = ρ` and `vᵀ y = -1` make the updated matrix send `y` to `ρ • s`.
+For symmetric `H`, both right factors can be expressed using `H y`.
+-/
 
 public section
 

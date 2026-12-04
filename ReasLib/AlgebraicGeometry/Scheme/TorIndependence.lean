@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Scheme
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 
+/-!
+# Tor independence over a scheme
+
+Two schemes over a common base are Tor independent if, at every pair of points
+with the same image, the two stalk rings have vanishing positive-degree Tor over
+the stalk ring at that image. Each stalk ring is viewed as a module over the
+base stalk via the corresponding structural morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

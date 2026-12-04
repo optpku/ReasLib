@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LogarithmicTransform
 public import ReasLib.Optimization.Algorithms.Subgradient.Barrier
 import ReasLib.Analysis.Convex.FirstOrder.Gradient
+
+/-!
+# Subgradients of a negative logarithmic transform
+
+On the interior of a feasible set, the logarithm of a positive differentiable
+concave function `ψ` is concave. Its gradient gives an upper affine support
+for `log ∘ ψ`, so the negative gradient is a constrained subgradient of
+`-log ∘ ψ`.
+
+If the dual norm of the gradient of `ψ` is at most `ψ` in each pointwise
+norm, dividing by `ψ` yields a subgradient with dual norm at most one. This
+certifies membership in `barrierSubgradientClass` with bound one.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

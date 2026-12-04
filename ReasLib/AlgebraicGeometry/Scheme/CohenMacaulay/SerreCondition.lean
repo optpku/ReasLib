@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Depth
 
+/-!
+# Cohen-Macaulay schemes and Serre conditions
+
+This module re-exports the affine-local definition of Cohen-Macaulay schemes
+and the stalkwise definitions of depth and Serre's condition `(S_k)`.
+For a locally Noetherian scheme, `(S_k)` requires the depth of each local ring
+to be at least the minimum of `k` and its dimension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 
+/-!
+# Ingredients for derived formal functions
+
+This module gathers the completion-map and derived pushforward interfaces for modules
+on ringed sites and ringed spaces. On the scheme side it re-exports the basic derived
+category of modules, pullback of ideal subobjects, and finite-type ideal sheaves,
+whose ideals of sections on affine opens are finitely generated.
+-/
+
 @[expose] public section
 
 open CategoryTheory SheafOfModules.RingedSite

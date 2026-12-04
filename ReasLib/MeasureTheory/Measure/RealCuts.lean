@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
@@ -6,6 +12,21 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import ReasLib.MeasureTheory.Measure.NullSingleton
+
+/-!
+# Cuts of measures on the real line
+
+A measure on the real line that vanishes on singletons is σ-finite if every cut
+has an open ray of finite mass. The proof covers the line by countably many
+finite-mass rays, together with a possible singleton at the transition point.
+Consequently, a measure on a standard Borel space that vanishes on singletons
+and fails to be σ-finite admits a cut along its measurable embedding into the
+real line with infinite mass on both sides.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

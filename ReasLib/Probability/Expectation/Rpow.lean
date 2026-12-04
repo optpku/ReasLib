@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RpowAdd
@@ -6,6 +12,20 @@ public import Mathlib.Probability.Notation
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+/-!
+# Jensen's inequality for sums of roots
+
+For `p > 1`, the map taking two nonnegative numbers to the `p`-th power
+of the sum of their `p`-th roots is concave. For two integrable, almost
+surely nonnegative random variables, its expectation is bounded above by
+the value of the map at their expectations. The proof establishes
+integrability by bounding the map by `2^(p - 1)` times the sum of its inputs.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+-/
 
 open MeasureTheory
 open scoped ProbabilityTheory

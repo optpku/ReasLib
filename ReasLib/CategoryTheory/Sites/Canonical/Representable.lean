@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Canonical
 
+/-!
+# Representable sheaves and the canonical topology
+
+This module re-exports the canonical Grothendieck topology, the finest topology
+on a category for which every representable presheaf is a sheaf. A topology is
+subcanonical exactly when it lies below the canonical topology. On a subcanonical
+site, the Yoneda embedding factors through the category of sheaves as a fully
+faithful functor.
+-/
+
 @[expose] public section
 
 universe u v

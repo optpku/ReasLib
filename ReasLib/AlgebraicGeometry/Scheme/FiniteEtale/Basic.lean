@@ -13,6 +13,15 @@ public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Finite étale schemes over a base
+
+`FiniteEtale X` is the category of schemes finite and étale over `X`, with all
+morphisms over `X` between them. Pullback along a morphism of base schemes defines
+the base-change functor. The category has finite limits, obtained from the identity
+cover and pullbacks of finite étale covers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

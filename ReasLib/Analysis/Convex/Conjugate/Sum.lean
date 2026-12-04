@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.AdjointImage
@@ -13,6 +19,24 @@ import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Data.EReal.Supremum
 import ReasLib.Data.Fin.Split
 import Mathlib.Tactic.FinCases
+
+/-!
+# Fenchel conjugacy for sums and infimal convolutions
+
+The conjugate of the infimal convolution of a finite family of proper convex
+functions is the sum of their conjugates. In the other direction, the conjugate
+of the sum of the closures is the closure of the infimal convolution of the
+conjugates.
+
+The module gives domain conditions for applying the formula to the original
+sum, removing the closure, and attaining the infimum at a dual decomposition.
+It treats common relative-interior points and several qualifications involving
+polyhedral summands.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 16.
+-/
 
 public section
 

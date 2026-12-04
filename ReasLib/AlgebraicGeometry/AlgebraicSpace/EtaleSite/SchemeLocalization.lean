@@ -15,6 +15,15 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.AlgebraicGeometry.RingedSite.Localization
 
+/-!
+# Scheme charts and localization of étale ringed sites
+
+This module re-exports the functor from schemes over the base to algebraic spaces
+and restriction of small étale sheaves along étale morphisms. It also brings together
+the small étale ringed site of an algebraic space, maps of ringed sites, and localization
+of sites to the slice over an object.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite

@@ -13,6 +13,20 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 
+/-!
+# Universal finite free commutative algebras
+
+For each positive integer `d`, `UniversalFiniteFreeAlgebra.CoefficientRing` is the
+quotient of the integer polynomial ring in the structure constants for products of
+basis vectors. Its defining relations impose associativity and commutativity and make
+the first basis vector the multiplicative unit.
+
+`UniversalFiniteFreeAlgebra.UniversalAlgebra` uses these constants to define
+multiplication on the free module with its standard basis indexed by `Fin d`.
+The module gives the basis product formula and proves
+`UniversalFiniteFreeAlgebra.finrank_eq`, the rank formula over the coefficient ring.
+-/
+
 @[expose] public section
 
 noncomputable section

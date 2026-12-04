@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 import all ReasLib.Analysis.Asymptotics.UniformRemainder
+
+/-!
+# Linear bounds for the uniform remainder modulus
+
+A uniform power bound of order `q + 1` with coefficient `C` bounds the canonical
+order-`q` modulus at radius `η` by `C * η`. Dividing by the order-`q` power
+leaves a factor of the increment's absolute value, which is at most `η`.
+The module also gives natural-power and sufficiently-small-radius versions of the estimate.
+-/
 
 public section
 

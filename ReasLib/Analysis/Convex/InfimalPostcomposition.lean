@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.FiberInfimum
 public import ReasLib.Order.Minimizer
+
+/-!
+# Exactness of infimal postcomposition
+
+Infimal postcomposition along a map takes the infimum of a function over
+each fiber. For functions with values strictly above `⊥`, exactness at a
+point means that a point in the fiber attains the infimum with finite
+value. The module gives equivalent formulations in terms of a fiber
+minimizer and defines exactness on the entire effective domain.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 12.
+-/
 
 @[expose] public section
 

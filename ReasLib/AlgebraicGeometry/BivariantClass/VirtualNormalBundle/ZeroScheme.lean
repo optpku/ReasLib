@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.VirtualNormalBund
 public import ReasLib.AlgebraicGeometry.BivariantClass.ZeroScheme
 public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.ClosedImmersion
 
+/-!
+# Virtual normal bundles and Gysin maps for zero schemes
+
+This module re-exports the canonical rank-one virtual normal bundle on the
+zero scheme of a section of an invertible module. Its underlying module is
+the restriction of the invertible module to the zero scheme. The other
+imports cover closed-immersion deformation and the compatibility of zero
+scheme Gysin maps with proper pushforward and flat pullback.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

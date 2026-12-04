@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Geometry.Euclidean.SphericalCoordinates
@@ -17,6 +23,20 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Longitude and signed latitude on the sphere
+
+The uniform law on the unit sphere in three dimensions is normalized surface
+measure. In meridian coordinates its image is the product of uniform longitude
+on `[0, π]` and signed latitude with density `|cos φ| / 4` on `[-π, π]`.
+The conditional distribution of either coordinate given the other is almost
+everywhere its marginal law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 @[expose] public section
 

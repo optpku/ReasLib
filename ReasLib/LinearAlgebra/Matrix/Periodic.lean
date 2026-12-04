@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import ReasLib.Algebra.Ring.Periodic
 public import ReasLib.Data.Fin.Periodic
+
+/-!
+# Periodic extensions of finite matrices
+
+`Matrix.IsPeriodic` describes an integer-indexed array with separate periods in
+its two coordinates. It is equivalent to invariance under replacing either
+index by a congruent integer modulo its period. For a matrix with positive side
+lengths, `Matrix.periodicExtension` reduces both indices modulo their side
+lengths, giving a periodic array that agrees with the original matrix on its
+finite index ranges.
+-/
 
 public section
 

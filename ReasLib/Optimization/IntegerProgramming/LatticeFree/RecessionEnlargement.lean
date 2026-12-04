@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree.FacetContact
+
+/-!
+# Enlarging lattice-free sets along recession directions
+
+A full-dimensional closed convex lattice-free set admits a strict
+convex lattice-free enlargement if it has a recession direction outside
+its lineality space. The proof extends the set along the entire line
+spanned by that direction. Recurrence modulo the integer lattice rules
+out interior lattice points in the enlarged set. The module also
+derives an enlargement from the first exit along the opposite ray.
+-/
 
 public section
 

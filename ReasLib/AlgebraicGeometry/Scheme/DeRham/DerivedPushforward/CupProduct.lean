@@ -17,6 +17,14 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Coefficient sheafed squares for derived de Rham cup products
+
+`coefficientSheafedSquare` sends a commutative square of schemes to a commutative
+square of their underlying sheafed spaces. This supplies the square of coefficient
+spaces used with derived direct images and their monoidal structure.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape

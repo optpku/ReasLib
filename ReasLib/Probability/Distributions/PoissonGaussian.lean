@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Distributions.Poisson.Basic
+
+/-!
+# Single-pixel Poisson–Gaussian noise
+
+`Blur2D.pixelNoiseLaw` models a real-valued pixel observation as the sum
+of a Poisson count and independent centered Gaussian noise. The Poisson
+parameter is the pixel intensity and the Gaussian variance controls the
+additive noise. The law is the convolution of the Poisson measure pushed
+forward to `ℝ` and the Gaussian measure.
+-/
 
 public section
 

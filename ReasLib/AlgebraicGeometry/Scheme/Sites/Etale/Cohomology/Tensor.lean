@@ -15,6 +15,14 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
+/-!
+# Derived constant sheaves on the small étale site
+
+`AlgebraicGeometry.Scheme.Etale.underlineDerived` sends a bounded-below complex of
+abelian groups to an object of the derived category of étale abelian sheaves. It applies
+the functor on derived categories induced by the exact constant sheaf functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory

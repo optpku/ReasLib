@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
@@ -5,6 +10,18 @@ import Mathlib.Tactic.PNatToNat
 public import Mathlib.Data.Setoid.Partition
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
+
+/-!
+# Finite measurable partitions and orbit blocks
+
+A finite measurable partition has a simple function recording the atom of each
+point, and a simple function gives a partition by its nonempty fibers. For a
+measurable self-map, the first `n` visits to partition atoms give a block
+code and its associated partition. If an observable factors through a block of
+length `N`, its first `n` iterates factor through a block of length
+`N + n - 1`. A generating partition is defined by requiring that all
+iterated preimages of its atoms generate the ambient σ-algebra.
+-/
 
 @[expose] public section
 

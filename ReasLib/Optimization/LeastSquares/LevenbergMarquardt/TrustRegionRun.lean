@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LeastSquares
 public import ReasLib.Optimization.Algorithms.TrustRegion.ApproximateSolution
 public import ReasLib.Optimization.Algorithms.TrustRegion.LeastSquares
+
+/-!
+# Trust-region Levenberg–Marquardt runs
+
+Each active iteration approximately minimizes the linearized least-squares
+model within a trial radius. The ratio of actual to predicted reduction
+determines acceptance. Rejected trials shrink the radius and are retried at
+the same iterate. An accepted boundary step with sufficiently high agreement
+expands the radius up to a cap. The run laws imply feasibility and strictly
+positive predicted reduction for the trial steps at active iterations.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 @[expose] public section
 

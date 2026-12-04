@@ -17,6 +17,21 @@ public import Mathlib.Analysis.Convex.Extreme
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Algebra.CharP.Invertible
 
+/-!
+# Lineality and rank of convex sets
+
+The lineality space consists of the directions whose two signs lie in the
+recession cone. For a nonempty convex set this is the subspace of
+translation-invariant directions. The rank is the affine dimension minus
+the dimension of this subspace. Rank zero characterizes nonempty affine
+subspaces among convex sets, and a nonzero lineality direction rules out
+extreme points.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
+
 public section
 
 open scoped Pointwise

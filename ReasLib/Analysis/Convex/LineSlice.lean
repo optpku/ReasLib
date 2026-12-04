@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Closed convex subsets of the line and infima along lines
+
+A closed convex subset of the real line is empty, a closed bounded interval
+(possibly a singleton), a closed ray, or the whole line. A function with values
+in a complete linear order attains its global infimum if it is lower
+semicontinuous on a nonempty compact set and takes the top value outside it.
+
+Reversing the direction of an affine line preserves the infimum of the
+restriction to that line. `HasLinewiseInfimumAttainment` requires attainment on
+every nondegenerate affine line. For a fixed line, attainment is equivalent
+under real scalar and single-coordinate parametrizations.
+-/
 
 public section
 

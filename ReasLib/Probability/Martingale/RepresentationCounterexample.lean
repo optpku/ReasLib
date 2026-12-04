@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
@@ -6,6 +12,22 @@ public import Mathlib.Probability.Martingale.Basic
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# A counterexample to martingale representation
+
+On a uniform three-point space with two observation times, the process `X`
+starts at zero and ends at one of `-1`, `0`, or `1`. In its natural filtration
+the process `Y` starts at zero and ends with values `-1`, `-1`, and `2`, so it
+is a martingale. Every predictable coefficient for the sole increment is
+constant because the initial sigma-algebra is trivial. The terminal value of
+`Y` is nonzero on the state where the increment of `X` vanishes, which rules
+out representation as a predictable transform of `X`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

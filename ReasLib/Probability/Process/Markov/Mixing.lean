@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -9,6 +15,21 @@ import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Total variation bounds from successful Markov couplings
+
+For a successful coupling, the total variation distance between two
+`n`-step laws is bounded by the probability that the coupled chains
+disagree at time `n`, averaged over independently drawn starting states
+from the two initial laws. Since the disagreement probability tends to
+zero for each pair of starting states, dominated convergence yields
+vanishing total variation distance for arbitrary initial distributions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

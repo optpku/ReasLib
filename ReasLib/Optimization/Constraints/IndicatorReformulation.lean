@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Indicator reformulation of inequality constraints
+
+`indicatorReformulationObjective` represents a real-valued objective with finitely
+many real-valued inequality constraints as a single extended-real objective.
+Each constraint contributes zero on its feasible set and positive infinity
+elsewhere. The resulting objective agrees with the original at every feasible
+point and takes value positive infinity whenever any constraint is violated.
+-/
 
 @[expose] public section
 

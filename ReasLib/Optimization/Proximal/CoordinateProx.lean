@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.CoordinateMoreau
@@ -7,6 +13,24 @@ import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Ball
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Proximal maps on real coordinate spaces
+
+For a closed proper convex function `f`, `ERealConvex.coordinateProx` sends
+`z` to the unique minimizer of `f x + ‖z - x‖² / 2), using the Euclidean norm.
+The residual is the proximal point of the Fenchel conjugate at `z` and is
+a subgradient of `f` at the primal proximal point. This pair is the unique
+point of the subdifferential graph whose components sum to `z`.
+
+The proximal map is nonexpansive in Euclidean distance. Addition gives a
+homeomorphism from the subdifferential graph to the coordinate space, with
+inverse given by the proximal point and its residual.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 31.
+-/
 
 @[expose] public section
 

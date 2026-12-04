@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Homo
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersection.Finiteness
 
+/-!
+# Upper shriek and perfectness
+
+This module re-exports the theory of coherent cohomology and homothety
+maps for upper shriek. It also exposes local Tor dimension for complexes
+on ringed spaces and finiteness properties of local complete intersection
+morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

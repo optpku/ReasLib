@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -14,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Iteration cap for the level method
+
+Given a bound on the length of each block in which the gap stays
+above a fixed fraction of its starting value, the level-method
+history has a stopping index by the floor-plus-one cap
+`⌊M_f² D² / (ε² α (1 - α)² (2 - α))⌋ + 1`.
+If the recorded lower estimates bound the true optimum from below,
+any stopping index gives an objective gap of at most `ε`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 3.
+-/
 
 public section
 

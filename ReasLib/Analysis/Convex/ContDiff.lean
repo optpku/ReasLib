@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+
+/-!
+# Continuously differentiable convex functions
+
+`ConvexC1On` combines continuous differentiability and convexity on a set.
+Its concave counterpart applies the same predicate to the negative function.
+The module proves preservation of `C¹` convexity under nonnegative linear
+combinations and precomposition by continuous affine maps on the preimage
+of the original set.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 2.
+-/
 
 @[expose] public section
 

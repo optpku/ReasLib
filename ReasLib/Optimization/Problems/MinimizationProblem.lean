@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Set.Basic
+
+/-!
+# Objectives and feasible sets
+
+`ReasLib.MinimizationProblem` bundles an objective with its feasible set.
+Function application evaluates the objective, and membership expresses
+feasibility. The unconstrained constructor uses the entire decision space as
+its feasible set.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge.Function
@@ -9,6 +15,20 @@ import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Norm gauges and Minkowski metrics
+
+On a finite real coordinate space, norm gauges are continuous and have symmetric,
+closed, bounded, convex unit balls containing the origin in their interiors. The
+unit-sublevel operation is a bijection, with inverse given by the real gauge of
+the ball coerced to the extended reals. Each such ball also determines a unique
+Minkowski metric whose positive-radius closed balls are translates of its dilates.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

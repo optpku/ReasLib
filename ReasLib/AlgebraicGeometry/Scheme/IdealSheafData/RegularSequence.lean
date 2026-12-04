@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.IdealStalk
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import Mathlib.RingTheory.Regular.RegularSequence
 
+/-!
+# Ideal subobjects and regular sequences
+
+This module re-exports the passage from a closed subscheme's ideal-sheaf data to
+its ideal subobject and module sheaf. It also brings the stalk-module API together
+with regular sequences, whose successive elements act as nonzerodivisors on
+the successive quotients.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

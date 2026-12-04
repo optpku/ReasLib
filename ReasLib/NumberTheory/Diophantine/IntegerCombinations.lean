@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Int.Basic
+
+/-!
+# Nonnegative integer combinations of seven and nine
+
+Every integer `n > 40` with `n ≠ 47` can be written as `7 * a + 9 * b`
+with nonnegative integers `a` and `b`. The construction takes `b` to be
+the remainder of `4 * n` modulo `7` and computes `a` from the corresponding
+quotient. Thus a failure of representability above `40` forces `n = 47`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.6.
+-/
 
 public section
 

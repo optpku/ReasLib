@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.EmpiricalMean
@@ -5,6 +11,21 @@ public import ReasLib.Probability.LargeDeviations.FiniteAlphabetRate
 public import ReasLib.Probability.Sanov
 public import ReasLib.Probability.LargeDeviations.Basic
 import Mathlib.Tactic.Positivity
+
+/-!
+# Cramér's theorem for a finite alphabet
+
+Let independent, identically distributed observations take values in a
+finite alphabet, with each letter realized as a vector in a finite-dimensional
+real space. The laws of the empirical means of the first `n + 1` realized
+vectors satisfy a large deviations principle at speed `n + 1`. The proof
+contracts Sanov's principle along the first-moment map and identifies the rate
+with the Legendre transform of the log moment generating function.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -7,6 +13,23 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 public import ReasLib.Analysis.Convex.InnerPolarCone
 public import ReasLib.Analysis.Matrix.Symmetric
 import ReasLib.LinearAlgebra.Matrix.PosSemidef.Trace
+
+/-!
+# The positive semidefinite cone
+
+The positive semidefinite real symmetric matrices form a closed convex cone
+that is self-dual for the trace inner product. Testing against rank-one
+positive semidefinite matrices recovers the quadratic form criterion for
+cone membership. The module also characterizes positive definiteness by strict
+positivity of the pairing against nonzero cone elements and defines nonnegative
+real powers on the cone.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapters 3 and 5.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 public section
 

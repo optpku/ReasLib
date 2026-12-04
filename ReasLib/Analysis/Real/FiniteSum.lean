@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Sqrt
 public import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Inequalities for finite real sums
+
+Finite Cauchy–Schwarz bounds the absolute value of a sum of products by
+the product of the two Euclidean lengths. Expanding the sum of squares
+of a pointwise sum gives the Euclidean triangle inequality. A separate
+estimate bounds the square of a sum of two weighted terms and two errors.
+
+The module also shows how to reach a smaller prescribed sum by lowering
+one component or by lowering every component of a nonempty finite family.
+A strict gap at one component gives a strict inequality of sums when
+it exceeds the total slack at the other components.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 1, Section 1.1.
+-/
 
 @[expose] public section
 

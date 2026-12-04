@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.InverseImage
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.HigherDirectImage
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Base change for pushforward on categories fibred in groupoids
+
+This module re-exports abelian inverse image and its comparison isomorphism for a
+2-fibre product, together with higher direct images of abelian sheaves and sheaves of
+modules on the associated sites. It also re-exports the objectwise construction of
+base-change maps as right mates of squares of left adjoints.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.ConcreteCategory CategoryTheory.Limits

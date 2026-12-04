@@ -13,6 +13,15 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.Order.WithBotTop
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Cohomology stabilization on punctured spectra
+
+This module re-exports punctured-spectrum cohomology comparisons involving inverse limits
+of cohomology of ideal-power quotients. It also brings together dualizing complexes
+in derived categories, depth via regular sequences, Krull dimension, orders with
+adjoined bottom and top elements, and adic completion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -14,6 +14,21 @@ public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 
+/-!
+# Locally topologically ringed spaces
+
+A locally topologically ringed space is a topological space with a sheaf of topological
+commutative rings. After forgetting the topology on sections, each stalk of the resulting
+ring-valued presheaf must be a local ring. A morphism is a morphism of the sheafed spaces
+whose induced ring homomorphism from the stalk at the image point to the stalk at the source
+point is local.
+
+The module constructs the category `LocallyTopologicallyRingedSpaceCat` and its forgetful
+functor to sheafed spaces of topological commutative rings. Restriction along an open
+embedding preserves locality because the restricted stalk is isomorphic to the original
+stalk at the image point.
+-/
+
 @[expose] public section
 
 universe u

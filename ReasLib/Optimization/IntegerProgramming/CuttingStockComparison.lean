@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CuttingStock
 public import ReasLib.Optimization.MixedIntegerProgram
 public import Mathlib.Data.Fin.Tuple.Basic
+
+/-!
+# Mixed-integer encoding of roll-indexed cutting stock
+
+This module encodes a roll-indexed cutting stock instance as a mixed-integer
+linear program with an empty continuous block. It flattens the cut-count
+matrix into the integer coordinates and represents width limits, demand
+coverage, and the binary roll-use bounds by rows of the system. Feasible
+solutions correspond in both directions and have the same objective values
+after casting the roll counts to the reals.
+-/
 
 open scoped BigOperators Matrix MixedIntegerNotation
 

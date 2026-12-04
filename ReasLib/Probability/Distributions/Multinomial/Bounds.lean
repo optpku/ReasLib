@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Combinatorics.Multinomial
@@ -5,6 +11,22 @@ public import Mathlib.Probability.ProbabilityMassFunction.Binomial
 import Mathlib.Tactic.FieldSimp
 import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.Ring
+
+/-!
+# Multinomial histogram bounds
+
+The multinomial weights of histograms of size `n` sum to one. For a
+histogram on `m` categories, the probability of seeing that histogram
+under sampling from its own empirical frequencies is at least
+`(n + 1)⁻ᵐ` for positive `n`. The proof splits off one category at a
+time and bounds the binomial mass at the count that matches its mean.
+This is the lower bound for empirical distributions in the case when
+the sampling law equals the target empirical law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

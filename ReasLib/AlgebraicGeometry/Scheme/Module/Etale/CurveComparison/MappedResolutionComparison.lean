@@ -10,6 +10,16 @@ public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Applying a coefficient functor to an injective resolution
+
+`ActualMappedResolution.complex` applies a coefficient functor between
+abelian categories to the cochain complex of an injective resolution.
+Its terms and differentials are the images of those of the original
+resolution. The resulting complex is the input for comparing the mapped
+resolution with an injective resolution of the image object.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

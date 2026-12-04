@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Module
 
+/-!
+# Underlying abelian sheaves of étale sheaves of modules
+
+This module re-exports the forgetful constructions used in the compact-support
+direct image for étale sheaves of modules. They give the underlying abelian
+étale sheaf and the image of a module section in that sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

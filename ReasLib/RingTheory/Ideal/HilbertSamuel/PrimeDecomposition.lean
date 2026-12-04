@@ -10,6 +10,14 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Filtration
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.Exact
 
+/-!
+# Prime filtrations and Hilbert--Samuel functions
+
+This module re-exports prime filtrations of modules, whose successive factors are
+prime quotients of the base ring, and the Hilbert--Samuel API for short exact
+sequences. It also makes finite products available.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

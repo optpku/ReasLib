@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Cauchy–Schwarz for positive definite matrices
+
+A real positive definite matrix `A` induces the inner product `xᵀ A y`.
+The squared mixed term is bounded by the product of `xᵀ A x` and `yᵀ A y`.
+The Euclidean-space formulation bounds `|xᵀ A y|` by the product of the
+square roots of the two quadratic values.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 public section
 

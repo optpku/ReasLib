@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -28,6 +29,18 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Polar representation of slow-curve endpoints
+
+For both endpoint phases, the displacement from the limiting center is the
+current amplitude times the unit polar direction up to an error that is
+little-o of the squared cycle scale. The lifted polar angle differs from the
+accumulated frame angle by at most a constant times the squared scale
+asymptotically. The principal angle from the low vector to the even endpoint
+displacement is smaller than `π / 8` in absolute value at every cycle and
+also satisfies an eventual quadratic bound.
+-/
 
 public section
 

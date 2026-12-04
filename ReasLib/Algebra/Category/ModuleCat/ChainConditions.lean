@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Subobject.NoetherianObject
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Noetherian.Basic
 
+/-!
+# Artinian and Noetherian modules
+
+For a commutative ring `R`, `ArtinianModuleCat R` and `NoetherianModuleCat R` are full
+subcategories of `ModuleCat R`. Their objects satisfy the descending and ascending chain
+conditions on submodules, respectively, and their morphisms are the usual `R`-linear maps.
+Objects in either subcategory coerce to their underlying carrier types.
+-/
+
 @[expose] public section
 
 universe u

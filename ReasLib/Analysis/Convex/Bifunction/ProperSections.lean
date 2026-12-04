@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import ReasLib.Analysis.Convex.ProperFunction
+
+/-!
+# Parameter domains and proper sections
+
+The parameters whose sections have nonempty effective domain form the
+projection of the joint effective domain. This parameter set is convex
+whenever the joint effective domain is convex. For a section that avoids
+negative infinity, membership in the parameter set is equivalent to properness.
+-/
 
 @[expose] public section
 

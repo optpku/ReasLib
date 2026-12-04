@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import ReasLib.Analysis.Convex.Subdifferential.Basic
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
+
+/-!
+# Global minimizers and zero subgradients
+
+For an extended-real function with nonempty effective domain, a point is a
+global minimizer exactly when its algebraic subdifferential contains zero.
+For real-valued functions on real normed spaces, the same equivalence holds
+for the continuous-dual subdifferential. The supporting inequality with zero
+slope is precisely the global minimum inequality.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

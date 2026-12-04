@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.QCohStack
 public import Mathlib.CategoryTheory.FiberedCategory.Cartesian
 
+/-!
+# Strongly cartesian morphisms and quasi-coherent sheaves
+
+This module re-exports schemes over a fixed base equipped with quasi-coherent sheaves,
+along with the general categorical notion of a strongly cartesian morphism. Such a morphism
+has a unique lifting property for maps whose images factor through its image in the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

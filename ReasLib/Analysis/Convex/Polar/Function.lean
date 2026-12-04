@@ -14,6 +14,24 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 
+/-!
+# Polar functions
+
+The polar at a dual vector is the extended-real infimum of the nonnegative
+multipliers for which the dot product with each primal vector is at most
+one plus the multiplier times the primal function value. The polar is
+nonnegative and vanishes at the origin.
+
+This construction recovers the polar gauge of a gauge and sends the
+extended indicator of a set to the extended indicator of its unit polar.
+The module also proves the dot-product bound using the polar value as
+multiplier when both relevant function values are below `⊤`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped BigOperators Matrix Pointwise

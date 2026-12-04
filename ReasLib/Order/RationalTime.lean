@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Rat.Cast.Order
@@ -5,6 +10,16 @@ public import Mathlib.Data.Rat.Denumerable
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Interval.Set.Infinite
+
+/-!
+# Enumerating rational times in the unit interval
+
+`rationalTimeEquiv` enumerates the rational points of the open unit interval by natural
+numbers, and `rationalTime` views that enumeration in the reals. The real sequence is
+injective and visits every rational point of the interval. Every nonempty open subinterval
+of the unit interval contains terms with arbitrarily large indices, so every tail is dense
+in the unit interval.
+-/
 
 /-- The rational points strictly between `0` and `1`. -/
 public abbrev RationalTime : Type := Set.Ioo (0 : ℚ) 1

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
@@ -5,6 +11,22 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
 public import Mathlib.Probability.Martingale.Convergence
 public import Mathlib.Probability.Process.PartitionFiltration
 public import ReasLib.MeasureTheory.Function.ConditionalExpectation.Partition
+
+/-!
+# Radon–Nikodym derivatives from finite partitions
+
+On a countably generated measurable space, the stagewise approximation to the
+Radon–Nikodym derivative is the ratio of the two measures of the partition atom
+containing the point. For absolutely continuous probability measures, these
+approximations agree almost everywhere with conditional expectations of the
+full derivative and with the derivatives of the measures restricted to the
+stagewise sigma-algebras. They converge almost everywhere and in `L¹` to the
+full derivative.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

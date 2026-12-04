@@ -13,6 +13,15 @@ public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Sheaves.Stalks
 
+/-!
+# Generic and spatial fibers in the cofinite topology
+
+For the natural numbers with the cofinite topology, the generic fiber functor on opens
+assigns a singleton to each nonempty open and the empty type to the empty open. The
+spatial stalk functor at a point sends a sheaf of types to the stalk of its underlying
+presheaf at that point.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits GrothendieckTopology TopCat TopologicalSpace

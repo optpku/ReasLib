@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import ReasLib.Algebra.Category.Ring.Limits
 
+/-!
+# The terminal object of the small Zariski site
+
+The identity open immersion of a scheme is terminal in its small Zariski site.
+This module constructs the terminal object by reflecting terminality from the
+slice category of schemes over the base. Evaluation at this object gives global
+sections on the small Zariski site.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

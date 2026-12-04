@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
 public import ReasLib.Data.EReal.Function
+
+/-!
+# Lower and upper simple extensions
+
+Both simple extensions agree with the kernel on the constraint product. The
+lower extension gives priority to negative infinity off the first constraint
+set, and the upper extension gives priority to positive infinity off the
+second set. The lower extension is pointwise below the upper one. For real
+kernels the module identifies the corresponding section domains under
+nonemptiness hypotheses and gives a midpoint obstruction to first-section
+convexity of the upper extension.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

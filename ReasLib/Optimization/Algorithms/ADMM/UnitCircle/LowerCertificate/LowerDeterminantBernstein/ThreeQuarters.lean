@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SixPowerCache
@@ -7,6 +13,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantCoefficients
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant positivity on `[3/4, 7/8]`
+
+The substitution `x = (6 + t) / 8` reduces positivity to a degree-512 Bernstein
+certificate on the unit interval. Bounds ensure that equality of the integer
+encodings certifies the polynomial identity after clearing denominators.
+The strictly positive Bernstein weights prove positivity throughout the closed
+interval.
+-/
 
 @[expose] public section
 

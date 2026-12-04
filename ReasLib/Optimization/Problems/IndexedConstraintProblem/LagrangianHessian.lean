@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.EuclideanKKT
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+/-!
+# Hessian of the indexed Lagrangian
+
+At a fixed multiplier, the Euclidean Lagrangian Hessian is the derivative of
+the gradient with respect to the primal variable. The associated quadratic
+form pairs each direction with its image under this Hessian. If the objective
+and every constraint are `C²` at the base point, so is the Euclidean
+Lagrangian.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 8.
+-/
 
 @[expose] public section
 noncomputable section

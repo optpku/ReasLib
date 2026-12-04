@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Basic
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Positive interval bounds for nonnegative real sequences
+
+`NNReal.HasPositiveIntervalBounds` says that a sequence lies in a common
+closed interval with a strictly positive lower endpoint. This is equivalent
+to pointwise upper and lower bounds with the same endpoints. The file also
+shows that a positive lower bound gives a positive real product with a
+positive coefficient, and that flooring a nonempty family at a given
+value bounds the infimum of its range from below.
+-/
 
 public section
 

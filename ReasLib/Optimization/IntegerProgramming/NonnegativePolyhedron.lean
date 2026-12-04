@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
@@ -10,6 +16,21 @@ import ReasLib.Analysis.Convex.RecessionCone.Set
 public import ReasLib.Optimization.IntegerProgramming.IntegerHull
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Optimization.MixedInteger
+
+/-!
+# Nonnegative matrix polyhedra
+
+This module studies `Ax ≤ b` in the nonnegative orthant of real coordinate space.
+It represents the nonnegativity constraints by appending the rows of `-I`,
+establishes rationality for integral and rational data, and proves that the
+lineality space is trivial. For integral `A`, flooring a real right-hand side
+coordinatewise preserves the nonnegative integer feasible set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.2 and 4.12.
+-/
 
 public section
 

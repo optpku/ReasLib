@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
+/-!
+# Finiteness via Zariski's main theorem
+
+This module re-exports Zariski's main theorem in the form that the quasi-finite locus of a
+separated morphism of finite type maps by an open immersion into the relative normalization.
+It also re-exports the corollary that a proper, quasi-finite morphism is finite.
+-/
+
 @[expose] public section
 
 open CategoryTheory

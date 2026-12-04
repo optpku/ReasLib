@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Normalization
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Normalization
 
+/-!
+# Lifting function-field automorphisms to the normalization
+
+Let `X` be an integral scheme and `L` an extension of its function field. A
+function-field algebra automorphism of `L` induces a map of `Spec L` over `X`.
+The universal property of the normalization then gives an endomorphism of
+the normalization of `X` in `L`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

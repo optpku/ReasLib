@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.RootsOfUnity.GroupScheme
 public import ReasLib.CategoryTheory.Monoidal.PresheafSlice
 
+/-!
+# Roots of unity and algebraic spaces
+
+This module re-exports the group-valued functor of points that sends a scheme over the base to
+its group of `n`th roots of unity in global sections, with pullback along morphisms. It also
+re-exports the functor-of-points description of algebraic spaces, commutative group objects in
+Cartesian monoidal categories, and the Cartesian monoidal structure on slices of presheaf categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Limits Opposite

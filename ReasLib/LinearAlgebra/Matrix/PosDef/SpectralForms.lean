@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
 import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport
+
+/-!
+# Quadratic forms in a positive definite eigenbasis
+
+The inverse of a real positive definite matrix `G` is diagonal in the orthonormal
+eigenbasis of `G`, with reciprocal eigenvalues on the diagonal. In that basis,
+the squared Euclidean norm and the quadratic forms of `G` and `G⁻¹` are sums of
+squared coordinates weighted by ones, eigenvalues, and reciprocal eigenvalues,
+respectively.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Stable
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Basic
 
+/-!
+# Stable reduction for curves
+
+This module collects the prerequisites for stable reduction: stable families of
+a prescribed genus, base change of schemes along field extensions, and
+properness of locally projective morphisms. It also re-exports the algebra of
+separable field extensions, integral closures, and extensions of discrete
+valuation rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

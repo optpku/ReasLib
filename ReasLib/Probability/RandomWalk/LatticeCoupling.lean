@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Absorption
@@ -5,6 +11,23 @@ public import ReasLib.Probability.Process.Markov.Coalescent
 public import ReasLib.Probability.Process.Markov.PathLaw
 public import ReasLib.Probability.RandomWalk.LatticeDifference
 import Mathlib.Tactic.FunProp
+
+/-!
+# Coalescent couplings of lattice walks
+
+Two copies evolve independently until they meet and then move together.
+Subtracting their positions gives the difference walk, absorbed at zero.
+The same projection identifies disagreement probabilities with probabilities
+that the absorbed difference is still nonzero.
+
+For a translation-invariant, irreducible, aperiodic recurrent lattice walk,
+the probability of disagreement at or after time `n` tends to zero from
+every starting pair.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

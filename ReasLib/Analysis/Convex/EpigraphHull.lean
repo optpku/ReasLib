@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -14,6 +20,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+
+/-!
+# Convex hulls of epigraphs
+
+Taking the infimum of each vertical section of a convex hull of epigraphs gives the greatest
+convex minorant of a function or a family of functions. The module gives formulas using finite
+convex combinations, treats extended-real boundary cases, and relates the construction to
+positive homogeneity. The epigraph of `x ↦ 1 / (1 + |x|)` shows that convex hull and closure
+can yield different sets when applied in opposite orders.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 5.
+-/
 
 namespace ReasLib.Analysis.Convex
 

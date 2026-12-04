@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero.Finit
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.RingTheory.Noetherian.Basic
 
+/-!
+# Ingredients for generators of the étale derived category
+
+This module re-exports homology calculations for shifted single-term
+complexes, constructibility on finite stratifications, and the setup for
+finite sums of extensions by zero. The étale derived category in view is
+that of module sheaves over a commutative Noetherian ring on a quasi-compact,
+quasi-separated scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf

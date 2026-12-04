@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Linarith
+
+/-!
+# Integer avoidance and endpoint displacement
+
+If a continuous real function avoids all integers and its values at 0 and 1 differ by
+an integer, the two values are equal. A nonzero integer displacement places an
+integer between the endpoint values, which the intermediate value theorem forces
+the function to attain on the unit interval.
+-/
 
 public section
 

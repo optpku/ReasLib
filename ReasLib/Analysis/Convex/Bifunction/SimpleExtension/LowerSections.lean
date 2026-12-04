@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SimpleExtension
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Linarith
 public import ReasLib.Topology.Semicontinuity.BallEnvelope.FixedPoint
+
+/-!
+# Sections of the lower simple extension
+
+For a continuous concave-convex real kernel on a constraint product, a closed
+convex second constraint set gives convex lower semicontinuous second sections
+at parameters in the first set. Convexity of the first constraint set gives
+concavity of every first section. Closedness of that set fixes the first
+sections under the upper ball envelope, using continuity for sections indexed
+by a point in the second constraint set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 37.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,17 @@ public import Mathlib.CategoryTheory.Limits.Connected
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Finite connected limits and colimits
+
+A category has finite connected limits if every diagram indexed by a finite connected category
+admits a limit. Finite connected colimits require colimits for the same shapes.
+
+This file defines `HasFiniteConnectedLimits` and `HasFiniteConnectedColimits`. The classes
+quantify over shapes in `Type`, and equivalences of finite categories give instances for shapes
+in any universe. Finite limits and finite colimits imply the respective connected versions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,21 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import ReasLib.Algebra.Module.Graded.HomogeneousMap
 public import ReasLib.Algebra.Module.IdealPower.Submodule
 
+/-!
+# Rees modules of ideal-power filtrations
+
+For an ideal `I` of a commutative semiring and an `R`-module `M`,
+`Ideal.ReesModule I M` is the direct sum of the submodules `I ^ n • ⊤`.
+The degree inclusions identify these submodules with the homogeneous pieces
+and give the canonical graded decomposition.
+
+For `1 ≤ c`, the inclusions `(I ^ c) ^ n • ⊤ ≤ I ^ n • ⊤` induce a
+degree-preserving map from the Rees module for `I ^ c` to the one for `I`.
+The file also constructs degree-`n` elements for a mapped ideal power by
+letting the images of coefficients in `I ^ (n * c)` act on a module over
+the target semiring.
+-/
+
 @[expose] public section
 
 noncomputable section

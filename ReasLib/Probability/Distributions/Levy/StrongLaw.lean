@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Levy
 public import ReasLib.Probability.StrongLaw
+
+/-!
+# Empirical averages for the Lévy distribution
+
+For an independent sequence with the common distribution function `levyCDF`,
+the empirical averages almost surely have no finite limit. The Lévy law is
+supported on the nonnegative reals and has infinite mean. The strong law
+for nonnegative, nonintegrable variables gives divergence to positive infinity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 16.
+-/
 
 public section
 

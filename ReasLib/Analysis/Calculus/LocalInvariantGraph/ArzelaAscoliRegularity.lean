@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,19 @@ public import ReasLib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import ReasLib.Analysis.Calculus.ContDiff.DerivativeChain
 public import ReasLib.Analysis.Calculus.IteratedDeriv
 public import ReasLib.Analysis.Calculus.ArzelaAscoli
+
+/-!
+# Arzelà–Ascoli regularity for invariant-graph limits
+
+A uniformly bounded sequence with a common Lipschitz constant on a compact
+pseudometric space has a uniformly convergent subsequence when the target is
+proper. On a real interval, bounds on the next derivative give the Lipschitz
+estimates needed to apply this compactness argument to derivative jets.
+
+Uniform limits of consecutive derivatives on an open set retain the derivative
+relations. In particular, pointwise convergence on a closed interval and
+uniform bounds through order `m + 1` imply that the limit is `Cᵐ` on the interior.
+-/
 
 public section
 

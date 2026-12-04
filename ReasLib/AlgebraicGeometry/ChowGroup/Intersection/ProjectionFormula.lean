@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowGroup.Intersection.Completed
 public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Graph
 
+/-!
+# Completed Chow groups and graph Gysin maps
+
+This module re-exports the intersection theory of dimension-completed Chow
+groups of smooth schemes over a field, together with the graph construction
+for Gysin maps. The graph module uses the factorization of a morphism through
+its graph in the product to package its Gysin action on total Chow homology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

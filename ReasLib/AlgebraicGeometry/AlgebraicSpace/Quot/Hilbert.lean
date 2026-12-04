@@ -15,6 +15,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 
+/-!
+# Imports for Hilbert polynomials of Quot families
+
+This module re-exports the Quot tensor setup and the passage from étale charts
+of an algebraic space over a field to schemes over that field. It also exports
+integral powers of tensor autoequivalences and numerical polynomials, described
+by eventual expansions in the binomial basis.
+-/
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

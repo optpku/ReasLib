@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
+
+/-!
+# Properness of Fenchel conjugates
+
+A finite primal value gives a finite lower bound on every conjugate value.
+A subgradient gives a finite upper bound at its dual slope, so the conjugate
+of a proper convex function on a finite-dimensional real normed space has
+nonempty effective domain and is proper. The module also gives properness
+for the conjugate realized on a proper real inner-product space via the
+Riesz map.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 universe u
 

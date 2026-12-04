@@ -19,6 +19,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Positive homogeneity and coordinate support functions
+
+A closed proper convex function on a finite real coordinate space takes only
+zero and positive infinity exactly when its Fenchel conjugate is positively
+homogeneous. The module characterizes support functions of nonempty convex
+sets and of bounded convex sets, and recovers a closed supporting set as
+the zero sublevel of the conjugate. It also represents the closed convex
+envelope of a positively homogeneous convex function as a support function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 13.
+-/
+
 public section
 
 open scoped Matrix

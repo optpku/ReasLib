@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Reindex.Explicit.Con
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Construction
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Explicit reindexing and pointwise pullback pseudofunctors
+
+This module re-exports the explicit reindexing functors for categorical
+pullbacks of fibers, together with their identity and composition comparisons.
+It also re-exports the construction module for pointwise categorical pullbacks
+of category-valued pseudofunctors and their indexed projections.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

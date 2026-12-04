@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.FunProp
+
+/-!
+# Continuity of the LALM correction
+
+The linear independence constraint qualification makes the continuous Gram operator
+invertible at each point of the regularity region. At a regular trial point its
+inverse gives the same correction as the algebraically chosen Gram inverse.
+
+Continuity of the derivative and of operator inversion gives continuity of both the
+correction and the corrected next point on the domain where the base point and
+trial point lie in the regularity region.
+-/
 
 public section
 

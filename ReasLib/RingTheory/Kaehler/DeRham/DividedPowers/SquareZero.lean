@@ -9,6 +9,18 @@ public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 public import ReasLib.RingTheory.DividedPowers.TrivSqZeroExt
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+/-!
+# The closed fibre of a divided power square-zero extension
+
+Let `J` be an ideal of a commutative `A`-algebra `B` with divided powers.
+The left and right actions of `B` agree on the module of relative divided power
+one-forms, which serves as the square-zero summand of the trivial extension of
+`B`. Projection from this extension onto `B ⧸ J` is surjective. Its kernel
+consists of pairs whose first coordinate belongs to `J`, with any one-form
+as the second coordinate. Quotienting by this divided power ideal therefore
+recovers the closed fibre `B ⧸ J`.
+-/
+
 @[expose] public section
 open KaehlerDifferential.DeRham
 universe u

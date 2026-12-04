@@ -18,6 +18,15 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Subobject.Lattice
 public import Mathlib.CategoryTheory.Subobject.Limits
 
+/-!
+# Logarithmic forms and residue sequence prerequisites
+
+This module re-exports the logarithmic de Rham setup, functorial maps and wedge
+products for relative de Rham complexes, and the invertible sheaves associated to
+effective Cartier divisors. It also brings together generated subsheaves, tensor
+products on sections, and the tools for shifting complexes and stating short exactness.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

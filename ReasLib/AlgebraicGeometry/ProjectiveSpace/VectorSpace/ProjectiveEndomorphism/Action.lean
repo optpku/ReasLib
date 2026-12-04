@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ProjFromSections
 
+/-!
+# Imports for projective endomorphism actions
+
+This module re-exports the symmetric-algebra construction of the projective
+scheme of a vector space and the interface for morphisms to projective spectra
+from sections of an invertible module.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

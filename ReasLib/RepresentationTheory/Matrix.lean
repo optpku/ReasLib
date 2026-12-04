@@ -12,6 +12,18 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.RepresentationTheory.Irreducible
 
+/-!
+# Matrix representations of groups
+
+A homomorphism from a group to the general linear group over a commutative
+ring acts linearly on the module of coordinate vectors. Two matrix
+representations are conjugate if one is obtained from the other by conjugating
+every matrix by the same invertible matrix.
+
+Over a field, absolute irreducibility means that the linear representation
+obtained by extending scalars to an algebraic closure is irreducible.
+-/
+
 @[expose] public section
 
 noncomputable section

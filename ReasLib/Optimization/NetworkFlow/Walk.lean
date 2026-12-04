@@ -1,4 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
+
+/-!
+# Directed walks given by arc lists
+
+A list of arcs forms a walk between specified vertices when the arc
+endpoints match in order. The empty walk starts and ends at the same
+vertex. The visited vertex list is the starting vertex followed by the
+head of each successive arc.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 4.3.1.
+-/
 
 public section
 

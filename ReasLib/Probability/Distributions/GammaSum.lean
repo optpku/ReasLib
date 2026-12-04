@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -9,6 +10,16 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import ReasLib.Probability.Distributions.BetaGamma
 import Mathlib.Tactic.FunProp
+
+/-!
+# Sums of independent Gamma variables
+
+The sum of a nonempty finite family of independent unit-rate Gamma variables with
+positive shape parameters again has unit rate, with shape equal to the sum of the
+individual shapes. `hasLaw_sum_piGamma` states this for the coordinate sum under
+the product measure. The two-variable case follows from the Beta–Gamma
+factorization of the ratio and sum.
+-/
 
 public section
 

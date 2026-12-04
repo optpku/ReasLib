@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Goldstein
 public import Mathlib.Order.Interval.Set.Basic
+
+/-!
+# Backtracking on merit profiles
+
+A merit backtracking search starts at step length one and tests each trial
+against a sufficient-decrease bound using that trial's merit profile and
+initial slope. The accepted prefix records an admissible penalty at every
+attempt and requires each rejected step to be followed by a trial in a
+scaled interval. The last trial is the first to satisfy sufficient decrease.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 12.
+-/
 
 @[expose] public section
 

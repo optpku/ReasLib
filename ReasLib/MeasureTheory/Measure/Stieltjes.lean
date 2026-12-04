@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
@@ -5,6 +11,24 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 public import ReasLib.MeasureTheory.Measure.Dirac
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.Order.AtTopBotIxx
+
+/-!
+# Lebesgue–Stieltjes measures on the real line
+
+A Stieltjes function determines a unique σ-finite Borel measure with the
+prescribed increments on half-open intervals. Left limits give the mass of
+closed intervals and singletons. The measure is a probability measure when
+`F x - F (-x)` tends to one at positive infinity.
+
+Conversely, the cumulative mass of a locally finite Borel measure, anchored
+at zero, defines a Stieltjes function that recovers the measure. For a weighted
+sum of Dirac measures, local finiteness is equivalent to summability of the
+weights in each bounded interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 1 and 14.
+-/
 
 public section
 

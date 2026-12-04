@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.AveragedMap
 public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
+
+/-!
+# Monotone operators from averaged maps
+
+A firmly nonexpansive map on a subset of a real inner product space
+defines a monotone set-valued operator by taking singleton values on
+its domain. The same conclusion holds for an `α`-averaged map with
+`α ≤ 1 / 2`, since this bound gives firm nonexpansiveness.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 public section
 

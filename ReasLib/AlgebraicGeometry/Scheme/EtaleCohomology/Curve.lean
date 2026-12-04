@@ -19,6 +19,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Kummer
 
+/-!
+# Imports for étale cohomology of smooth curves
+
+This module gathers the background for studying smooth curves over an
+algebraically closed field. It re-exports sheaf cohomology and the setup for
+Kummer theory on the small étale site, along with the theory of Picard classes,
+torsors under the sheaf of units, and relative Picard groups.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

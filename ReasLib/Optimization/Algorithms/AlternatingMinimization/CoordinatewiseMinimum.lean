@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
@@ -5,6 +11,21 @@ public import ReasLib.Order.Minimizer
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Logic.Function.Basic
+
+/-!
+# Coordinatewise minima
+
+A coordinatewise minimum lies in the effective domain of an extended-real
+objective and minimizes every slice obtained by varying a single block.
+In particular, replacing any one block cannot lower the objective value.
+
+In the product space with the `PiLp 2` norm, the same condition gives a
+minimum along every additive perturbation supported on a single block.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

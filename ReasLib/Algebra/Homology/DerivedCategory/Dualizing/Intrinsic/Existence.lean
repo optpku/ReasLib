@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 public import ReasLib.RingTheory.Completion.LocalRing
 
+/-!
+# Intrinsic dualizing complexes and complete local rings
+
+This module re-exports the intrinsic dualizing complex predicate and the class
+of complete local rings. Here completeness is adic completeness with respect to
+the maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Adapted from Arthur742Ramos/KuroshSubgroupTheorem, GraphCoveringTheory/SchreierCover.lean,
 revision 911707126c8b9bb0c764bf853008fe1053c0aad9.
 Licensed under the Apache License, Version 2.0 (see LICENSE).

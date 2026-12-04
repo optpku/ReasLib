@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
@@ -9,6 +15,21 @@ import ReasLib.Analysis.Convex.Conjugate.Scaling
 import ReasLib.Analysis.Convex.Conjugate.Sum
 import ReasLib.Analysis.Convex.FunctionOnOperations
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Effective domain of the conjugate of a weighted objective
+
+Suppose the objective and constraint functions are proper convex and the
+relative interior of the objective's effective domain is contained in that of
+each constraint. For nonnegative multipliers, the conjugate of the weighted
+objective is finite exactly on the Minkowski sum of the objective's conjugate
+domain and the scaled conjugate domains of the constraints.
+
+The proof uses attained infimal convolution of the conjugates under a common
+relative interior condition. A zero multiplier contributes only the origin
+to the domain sum, and a positive multiplier scales its constraint's
+conjugate domain.
+-/
 
 public section
 

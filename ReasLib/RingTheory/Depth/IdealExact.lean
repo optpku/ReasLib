@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import ReasLib.RingTheory.Depth.IdealExt
 
+/-!
+# Imports for ideal depth and short exact sequences
+
+This module re-exports short complexes of modules together with the depth and
+ideal-power predicates for studying depth along an ideal. It also exports the
+module Ext and local cohomology APIs.
+-/
+
 @[expose] public section
 
 open CategoryTheory

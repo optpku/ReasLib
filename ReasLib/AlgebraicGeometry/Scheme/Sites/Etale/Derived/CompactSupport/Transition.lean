@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Compactification
 
+/-!
+# Change of compactification for compactly supported étale cohomology
+
+This module re-exports the compactification approach to derived exceptional
+direct image. The transition setup fixes a separated scheme of finite type
+over a field and a morphism between two of its compactifications. It collects
+the coefficient hypotheses for extension by zero on both compactifications
+and derived global sections on the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits CategoryTheory.Sheaf

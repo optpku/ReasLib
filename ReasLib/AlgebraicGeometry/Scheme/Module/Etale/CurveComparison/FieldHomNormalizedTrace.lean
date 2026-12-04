@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Loca
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualNormalizedRootsTrace
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldHomTargetAcyclicity
 
+/-!
+# Normalized roots-of-unity trace for field Hom comparisons
+
+This module re-exports the cochain and local Hom target comparisons over a
+field, the acyclicity inputs for the Hom target, and the normalized residual
+trace with roots-of-unity coefficients. The setup is a compactification of a
+smooth geometrically connected curve, with the order of the roots of unity
+invertible in the field and a central map to the coefficient ring.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

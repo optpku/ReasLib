@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
+/-!
+# Coproducts for derived quasi-coherent modules
+
+This module reexports the basic derived-module imports for algebraic spaces together with
+Mathlib's machinery for preservation of products and coproducts by functors. These imports
+provide the setting for studying coproducts of complexes with quasi-coherent cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

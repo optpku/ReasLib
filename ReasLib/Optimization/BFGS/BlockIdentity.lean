@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton
 public import ReasLib.LinearAlgebra.Matrix.BlockIdentity
+
+/-!
+# Invariant subspaces under BFGS updates
+
+Suppose a BFGS matrix preserves a subspace and acts as the identity on
+its orthogonal complement. An update whose step and gradient difference
+both lie in the subspace preserves these properties. The rank-two
+correction takes values in the subspace and vanishes on its orthogonal
+complement.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen,
+  *The Minimum Q-Order of BFGS with Exact Line Search Is One* (2026).
+-/
 
 public section
 

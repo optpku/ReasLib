@@ -21,6 +21,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product
 import ReasLib.AlgebraicGeometry.Correspondence.Transpose.Graph
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.Jacobson
 
+/-!
+# Imports for endomorphisms of curves
+
+This module brings together graphs of morphisms, diagonals, cycle intersections,
+and degrees of cycles on products of varieties. It also re-exports the theory of
+nonconstant curve morphisms and the degree given by a finite extension of function
+fields.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

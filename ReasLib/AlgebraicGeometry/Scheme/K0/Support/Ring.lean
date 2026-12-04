@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.K0.Ring
 public import ReasLib.AlgebraicGeometry.Scheme.K0.Support
 
+/-!
+# Imports for products in Grothendieck groups with support
+
+This module re-exports the ring interface for the Grothendieck group of perfect
+complexes and the framework for perfect complexes with prescribed support.
+The multiplication comes from derived tensor product, which confines the
+support of a product to the intersection of the supports of its factors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

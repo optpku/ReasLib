@@ -13,6 +13,17 @@ public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 
+/-!
+# Pushforward and inverse image on complexes of abelian sheaves
+
+For a continuous and cocontinuous functor of sites, this file gives two functors
+from homotopy categories to derived categories of abelian sheaves. The
+pushforward uses the additive sheaf functor from cocontinuity, and the inverse
+image in the opposite direction uses the additive sheaf functor from
+continuity. Each applies the corresponding sheaf functor to cochain complexes
+and then localizes at quasi-isomorphisms in the target.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
 public import ReasLib.Optimization.Problems.AlternatingMinimization
+
+/-!
+# Composite alternating-minimization steps
+
+The objective for a single block adds its penalty to the coupled term with
+all other blocks frozen. Earlier blocks use their updated values and later
+blocks use their values at the start of the sweep.
+`IsAlternatingMinimizationCompositeStep` records the minimization of these
+slices together with the standing composite model assumptions.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

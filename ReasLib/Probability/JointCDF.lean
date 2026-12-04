@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -12,6 +13,20 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import ReasLib.Probability.DiscreteLaw
 public import ReasLib.Probability.PMF.Real
+
+/-!
+# Joint cumulative distribution functions
+
+`jointCdf` evaluates the real mass of a closed lower orthant in a finite real
+product. For a random vector, this is the mass of the event that every
+coordinate is at or below its threshold. Under independence it factors into
+the product of the marginal CDFs, and for a discrete law it is the sum of the
+point masses in the orthant.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4.
+-/
 
 public section
 

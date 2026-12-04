@@ -16,6 +16,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Gauges from pairing inequalities
+
+Given a weighted family of vectors, `innerMulGauge` takes the infimum of
+the nonnegative multipliers for which every dot product with the family
+is bounded by the corresponding scaled weight. For finite nonnegative
+weights, its epigraph is an intersection of closed half-spaces, and the
+resulting function is a gauge.
+
+If two nonnegative finite weight functions bound the pairings between
+their domains by their product, this construction gives a closed gauge
+bounded by the first function on its domain, with polar gauge bounded by
+the second on its domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped BigOperators Matrix Pointwise

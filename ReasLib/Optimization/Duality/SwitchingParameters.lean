@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Action.Prod
@@ -5,6 +10,18 @@ public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Alternating primal-dual parameters
+
+At each step the parameter pair contains the current and predecessor values
+of one sequence. Parity determines their order, and the sequence starts at
+index `-1` to include the predecessor at step zero.
+
+Scaling the pair between consecutive steps gives a recurrence relating the
+successor to the predecessor. The step-size lemmas express a squared
+step-size bound as an inequality in three consecutive parameter values.
+-/
 
 namespace ReasLib.Optimization.Duality
 

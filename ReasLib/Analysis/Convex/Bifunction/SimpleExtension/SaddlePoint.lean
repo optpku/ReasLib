@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SimpleExtension.LowerSections
 public import ReasLib.Analysis.Convex.Minimax
+
+/-!
+# Saddle points and the lower simple extension
+
+The lower simple extension of a continuous real concave-convex kernel
+on a product of nonempty closed convex sets is fixed by both partial
+closures. Its effective coordinate domains are the two constraint
+sets, and any saddle point of the extension belongs to their product.
+When both sets are also bounded, the kernel on the product attains a
+saddle point by Sion's minimax theorem.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 37.
+-/
 
 @[expose] public noncomputable section
 

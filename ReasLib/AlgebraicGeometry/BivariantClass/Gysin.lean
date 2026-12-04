@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 
+/-!
+# The Gysin factorization property
+
+For a morphism between schemes over a fixed base, `HasGysinMap` means that
+it factors over the base as an immersion followed by a smooth morphism.
+Both properties are tested on the underlying scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Ideal
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Pushforward
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived completeness for modules on ringed topoi
+
+This module collects the imports for derived completeness on ringed sites, ideal sheaves on
+ringed topoi, and derived direct image for morphisms of ringed topoi. The completeness
+imports provide access to localization away from sections and to homotopy limits.
+-/
+
 @[expose] public section
 
 open CategoryTheory

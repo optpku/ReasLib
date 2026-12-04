@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical
 
+/-!
+# The classical Weil cohomology setting for degree
+
+This module re-exports the classical setting for graded Chow rings and
+cohomology algebras over smooth projective varieties. The standing cycle
+data include pushforward and the degree-zero Chow class of a point.
+-/
+
 @[expose] public section
 
 open CategoryTheory

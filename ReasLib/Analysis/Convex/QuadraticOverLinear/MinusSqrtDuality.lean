@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.QuadraticOverLinear.MinusSqrt
@@ -11,6 +16,25 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Legendre duality for a quadratic perspective minus a square root
+
+On the positive quadrant the primal function is
+`(x, y) ↦ y² / (2x) - 2√y`. It is of Legendre type there, and it has no
+algebraic subgradient outside that quadrant, including on the finite
+horizontal boundary ray. Its gradient maps the quadrant onto
+`{(u, v) | u < 0 ∧ v < √(-2u)}`, with an explicit inverse.
+
+On this open dual domain the Fenchel conjugate has value
+`1 / (√(-2u) - v)`. Its extension by positive infinity is of Legendre
+type there, and the two gradient maps give an involutive Legendre
+transformation.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 @[expose] public section
 

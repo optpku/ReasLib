@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IntersectionCut
@@ -6,6 +12,21 @@ public import ReasLib.Optimization.IntegerProgramming.LatticeTriangle
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import ReasLib.Optimization.IntegerProgramming.SplitRay
+
+/-!
+# An intersection cut from the axis triangle
+
+For the triangle with vertices `(0, 0)`, `(2, 0)`, and `(0, 2)`, each of the three
+rays of the fixed corner tableau leaves the triangle at parameter `2` from the
+apex `(1/2, 1/2)`. Taking reciprocals gives the cut with coefficient `1/2` on
+each slack variable and right-hand side `1`. In the tableau coordinates this
+is the inequality `y ≤ 0`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 open scoped Matrix
 

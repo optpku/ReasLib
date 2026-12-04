@@ -11,6 +11,17 @@ public import ReasLib.Topology.Sheaf.GlobalSections
 public import ReasLib.Topology.Opens.Instances
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 
+/-!
+# The constant integer sheaf and global sections
+
+On the opens site of a topological space, the whole space is the terminal open.
+When weak sheafification is available, `constantIntegerSheaf` is the constant
+abelian sheaf associated to the integers. The equivalence
+`constantIntegerHomEquivTopSection` identifies morphisms from this sheaf to an
+abelian sheaf with sections of that sheaf over the whole space. The correspondence
+takes a morphism to the image of the global section determined by `1 : ℤ`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace

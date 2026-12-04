@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-!
+# Sums of block prefixes
+
+Partition the natural numbers into consecutive blocks of length `q > 0`.
+For each `k < K`, sum the weights from the start of its block up to and
+excluding `k`. Each index occurs in at most `q` such prefixes, so the
+total for nonnegative weights is at most `q` times their sum over
+`Finset.range K`.
+-/
 
 public section
 

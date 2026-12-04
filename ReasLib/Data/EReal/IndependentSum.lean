@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Data.EReal.FiniteSum
 public import ReasLib.Data.EReal.Supremum
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Supremum of a finite sum over independent choices
+
+When each summand depends on its own coordinate of a finite tuple, the
+supremum over all tuples is the sum of the separate suprema. Negation also
+distributes over a finite sum of extended reals whose summands all avoid
+`⊥`. These identities support the Fenchel conjugacy formula for finite
+infimal convolutions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16,
+  for the conjugacy application.
+-/
 
 public section
 

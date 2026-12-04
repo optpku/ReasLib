@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Group.Abelian
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 
+/-!
+# Abelian varieties
+
+An abelian variety over a field is a group scheme whose underlying variety is proper
+and whose structure morphism is geometrically integral. The class provides both
+properties as instances, from which the commutativity of the group law follows.
+-/
+
 @[expose] public section
 
 universe u

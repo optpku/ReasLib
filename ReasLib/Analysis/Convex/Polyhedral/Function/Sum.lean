@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.Function.Add
 import ReasLib.Analysis.Convex.Function.Pointwise
 import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Data.Fintype.EquivFin
+
+/-!
+# Finite sums of polyhedral convex functions
+
+A nonempty finite family of proper polyhedral convex functions has a polyhedral
+pointwise sum if their effective domains share a point. This also applies to
+a nonempty selection of the summands when the selected effective domains have
+a common point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 20.
+-/
 
 public section
 

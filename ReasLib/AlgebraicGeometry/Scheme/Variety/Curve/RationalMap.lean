@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
+/-!
+# Rational maps and normal curves
+
+This module re-exports rational maps of schemes and normality, expressed as
+normality of the local ring at each point. It also brings together the imports
+for valuative extension on curves, including function fields and discrete
+valuation rings.
+-/
+
 public section
 
 open CategoryTheory

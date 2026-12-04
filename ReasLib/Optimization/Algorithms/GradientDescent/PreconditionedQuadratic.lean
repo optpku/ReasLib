@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.QuadraticError
@@ -7,6 +13,23 @@ public import ReasLib.Optimization.LineSearch.Step
 import ReasLib.Analysis.Matrix.Symmetric
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Exact preconditioned steps for positive-definite quadratics
+
+For a quadratic with Hessian `G`, a preconditioner `H` gives the search direction
+`-H g`. When both matrices are positive definite, changing coordinates by
+`H⁻¹ᐟ²` around the minimizer converts the exact line search into an ordinary
+steepest-descent line search for a quadratic with Hessian `H¹ᐟ² G H¹ᐟ²`.
+
+The extreme eigenvalues of `H G` give a Kantorovich contraction factor for both
+the objective gap and the quadratic error energy.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

@@ -12,6 +12,19 @@ public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GeometricPointSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsPullback
 
+/-!
+# Restriction of étale sections to a geometric fiber
+
+A lift of a geometric point of the base to an étale neighborhood induces a map from the
+geometric fiber of a scheme morphism to the pullback of that neighborhood. Pulling back
+along the projection from the geometric fiber gives a map of étale objects from the
+identity object of the fiber.
+
+For a set-valued sheaf on the source, the adjunction unit and this map of étale objects
+restrict a section of the direct image on the pointed neighborhood to a global section
+of the inverse-image sheaf on the geometric fiber.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

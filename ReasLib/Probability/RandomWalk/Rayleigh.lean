@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.BoundaryConductance
 public import ReasLib.Probability.RandomWalk.EffectiveResistance
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 import Mathlib.Data.Set.Finite.Basic
+
+/-!
+# Rayleigh monotonicity and recurrence
+
+Decreasing the edge conductances of a weighted network decreases its
+effective conductance to infinity. Since recurrence is equivalent to
+vanishing effective conductance to infinity, reducing weights preserves
+recurrence of the associated walk.
+
+The module also compares unit-conductance walks on a graph and on a subgraph
+of an induced graph. Recurrence of the ambient walk implies recurrence of
+the subgraph walk.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

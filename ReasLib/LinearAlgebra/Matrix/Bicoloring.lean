@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Tactic.MkIffOfInductiveProp
 import Mathlib.Tactic.Ring
+
+/-!
+# Equitable bicolorings of integer matrices
+
+A column bicoloring partitions the columns into red and blue sets. It is
+equitable when the difference between the red and blue sums in each row lies
+in `{-1, 0, 1}`. Applying the same definition to the transpose gives equitable
+row bicolorings.
+
+The lemmas describe how bicolorings behave under reindexing and restriction.
+They also identify equitable row bicolorings with assignments of signs to rows
+whose signed column sums lie in `{-1, 0, 1}`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.2.
+-/
 
 open scoped BigOperators
 

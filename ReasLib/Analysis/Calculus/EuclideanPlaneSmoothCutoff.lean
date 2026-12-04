@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+
+/-!
+# A smooth cutoff on the Euclidean plane
+
+The cutoff is the canonical smooth bump composed with dilation by three. It equals
+one on the closed ball of radius one third and has compact support contained in the
+open unit ball. The supremum of the norm of each iterated Fréchet derivative is
+finite and bounds that derivative everywhere, including the value at order zero.
+-/
 
 public section
 

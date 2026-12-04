@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -9,6 +10,23 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.Linarith
+
+/-!
+# Collinear scaling for inverse BFGS
+
+`collinearScalingBFGSMatrixUpdate` multiplies the inverse BFGS update for a secant pair
+by the square of the scaling factor. `BFGS.CollinearScaling.Trajectory` records the
+line-search parameters, scaled secant vectors, and inverse Hessian approximations
+along a run of the algorithm.
+
+The trajectory lemmas show that the line-search denominator is positive, identify the
+objective value at the next iterate, and prove that the scaling factor is nonzero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

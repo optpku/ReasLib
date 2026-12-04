@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.MixedZeroOne
+
+/-!
+# Binary linear programs as mixed-integer linear programs
+
+A binary linear program with integer coefficient data is encoded as a mixed-integer
+linear program with zero continuous coordinates. Nonnegative integer coordinates
+become binary after adjoining the identity block imposing the upper bound of one.
+
+The encoding preserves feasibility and pointwise objective values, so the two
+formulations attain the same set of objective values.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.14.
+-/
 
 open scoped Matrix MixedIntegerNotation
 

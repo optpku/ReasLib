@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -18,6 +19,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Directional limits of saddle bifunctions
+
+For an extended-real bifunction that is globally concave in its first variable and
+convex in its second, `Bifunction.exists_split_directionalKernel` gives a finite
+right directional limit at each point of an open convex product where the
+bifunction is finite. The resulting function of the two directions is positively
+homogeneous, concave in the first direction, and convex in the second.
+
+The mixed limit equals the sum of the limits obtained by varying one coordinate
+at a time. The estimates bound moving-coordinate secant quotients using the
+corresponding axis limits, and positive rescaling extends the result from
+directions that stay in the product for steps up to one to arbitrary directions.
+-/
 
 public section
 

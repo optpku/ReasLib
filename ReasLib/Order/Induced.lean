@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Order.Basic
 
+/-!
+# The preorder induced by a function
+
+Given a function into a preordered type, `Order.Induced` equips its source with the
+preorder obtained by comparing the images. The maps `Order.Induced.of` and
+`Order.Induced.val` move between the source and the type carrying this preorder.
+-/
+
 @[expose] public section
 
 namespace Order

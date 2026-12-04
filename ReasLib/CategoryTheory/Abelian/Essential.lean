@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Subobject
 
+/-!
+# Essential subobjects and epimorphisms
+
+In an abelian category a subobject is essential if it has nonzero
+intersection with every nonzero subobject of the same object. An
+epimorphism is essential if a subobject of its source can have image equal
+to the whole target only when it is the whole source. The class
+`CategoryTheory.IsEssentialEpi` supplies the ordinary epimorphism instance.
+-/
+
 @[expose] public section
 
 noncomputable section

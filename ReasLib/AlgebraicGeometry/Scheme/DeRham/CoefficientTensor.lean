@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.DifferentialGradedAlgebra
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Tensor.Bifunctor
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
 
+/-!
+# Derived tensor of de Rham coefficients
+
+This module collects the imports for tensoring de Rham coefficient complexes.
+It re-exports the two-variable derived tensor for sheaves of modules and its
+comparison with the functor obtained by fixing a representative of the right factor.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape
 open RingedSite.Hom

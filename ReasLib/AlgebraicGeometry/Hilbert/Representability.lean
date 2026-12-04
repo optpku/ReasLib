@@ -18,6 +18,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.QuasiProjecti
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.RelativeVery
 
+/-!
+# Affine neighborhoods of finite families in fibers
+
+For the study of Hilbert functor representability, `FiberPointsContainedInAffineOpen`
+expresses that every family of a fixed finite size in a single fiber of `X ⟶ S`
+is contained in a common affine open of `X`. The condition holds when `X` is affine
+or quasi-affine. The quasi-affine case uses prime avoidance to find a principal open
+around the family inside the image of `X` in the spectrum of its global sections.
+The condition also holds for a quasi-affine morphism by working over affine opens
+of the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory

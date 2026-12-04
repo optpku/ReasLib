@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.LocalizedExtension.Pushforward
 public import ReasLib.AlgebraicGeometry.LocalizedChern.ClosedCover
 
+/-!
+# Proper pushforward for localized extensions on closed covers
+
+This module re-exports the closed-cover setting for localized Chern classes with the
+imports for proper pushforward of localized bivariant extensions. These bring together
+proper pushforward of bivariant classes, vanishing, and the properness of closed
+immersions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

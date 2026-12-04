@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocalCompleteInt
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.LocalCompleteIntersection
 
+/-!
+# Syntomic and local complete intersection morphisms
+
+This module re-exports flatness and syntomicity for morphisms of algebraic spaces,
+both tested on commutative squares with étale vertical arrows from schemes. It
+also re-exports the modules on local complete intersections for algebraic spaces
+and on the relation between syntomic and local complete intersection morphisms
+of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

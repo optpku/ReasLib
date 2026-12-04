@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.MultiplicativeGroup
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.GroupScheme.Action
 
+/-!
+# The affine line as a scheme over a field
+
+The abbreviation `affineLine` specializes affine space to a single coordinate
+over the spectrum of a field. The abbreviation `affineLineOver` packages that
+scheme and its structural morphism as an object of the slice over the field's
+spectrum.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

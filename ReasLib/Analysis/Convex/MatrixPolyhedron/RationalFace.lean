@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.Constraints.ExposedFace
 import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Rationality of nonempty exposed faces
+
+A nonempty face exposed by a valid linear inequality on a rational polyhedron
+is rational even when the exposing coefficients and level are real. In a rational
+matrix description the face is obtained by making a subset of the original rows
+tight. Appending the negatives of those rows enforces the equalities while
+retaining rational coefficients.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 5.2.2.
+-/
 
 open scoped Matrix
 

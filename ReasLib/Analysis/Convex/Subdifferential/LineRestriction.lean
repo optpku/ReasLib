@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LineRestriction
@@ -7,6 +13,21 @@ import ReasLib.Analysis.Convex.Measure
 import ReasLib.Analysis.Convex.SubdifferentialExistence
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
+
+/-!
+# Comparing convex functions along a line by their subgradients
+
+For two closed proper convex scalar functions that vanish at zero, inclusion of the
+first function's supporting slopes in the second's gives agreement on an open segment
+where the first function is finite. The shared slopes identify the derivatives almost
+everywhere, so integrating gives equal increments. Closedness gives equality at one
+when the open segment is the unit segment.
+
+For convex functions on real coordinate spaces, the module uses a line restriction
+from a common finite anchor to a target in the first function's effective domain.
+When the anchor lies in the relative interior of that domain, inclusion of the
+subgradient sets of the normalized functions gives equal increments to the target.
+-/
 
 public section
 

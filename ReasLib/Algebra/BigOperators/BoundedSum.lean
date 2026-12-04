@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -5,6 +11,21 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
+
+/-!
+# Bounds for finite sums of nonnegative reals
+
+Every real number between zero and the sum of a finite vector of nonnegative
+weights can be realized by a vector with each coordinate between zero and its
+corresponding weight. For a nonnegative sequence, summing adjacent pairs of terms
+within a finite prefix gives at most twice the sum over that prefix.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3. The bounded-weight construction is used in the ReasBook
+  formalization of flow cover inequalities.
+-/
 
 public section
 

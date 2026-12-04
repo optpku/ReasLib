@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw, Xuran Sun
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
@@ -7,6 +13,23 @@ public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Topology.Order.LeftRight
 import Mathlib.Tactic.Linarith
+
+/-!
+# Derivatives of real convex functions
+
+At an interior point of the domain, the slopes of supporting affine lines
+fill the interval between the left and right derivatives. The one-sided
+derivative maps have the corresponding one-sided continuity, and equality
+of the two derivatives characterizes differentiability at the point.
+
+A differentiable convex function on an open domain has a continuous
+derivative. For a twice continuously differentiable function on an open
+interval, convexity is equivalent to nonnegativity of the second derivative.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 4, 24, and 25.
+-/
 
 public section
 

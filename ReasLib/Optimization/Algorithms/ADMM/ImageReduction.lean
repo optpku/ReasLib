@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.ImageReduction
@@ -7,6 +13,21 @@ public import ReasLib.Optimization.Proximal.Coordinate
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Image reduction of exact ADMM trajectories
+
+For the constraint `A x + B y = b`, the reduced trajectory uses the images
+`A x` and `B y - b` and divides the multiplier by the penalty parameter `β`.
+An original KKT point induces a reduced KKT point, and the reduced optimal
+value is the original optimal value divided by `β`.
+
+At each attained block update, the original objective, its fiber infimum,
+and the Fenchel biconjugate of the fiber infimum agree at the corresponding
+points. The supporting subgradients give the proximal updates in image
+space. Together with the scaled multiplier recurrence, these updates define
+`ADMM.FiniteMemory.ReducedTrajectory.ofOriginal`.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Kunneth.InternalHo
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Kunneth.TorIndependence
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 
+/-!
+# Internal Homs and perfect complexes in the Künneth comparison
+
+This module re-exports the internal-Hom Künneth comparison, which relates the
+tensor product of two derived direct images of internal Homs to the derived
+direct image of the internal Hom between external tensor products. It also
+exports perfectness on ringed spaces, Tor independence of scheme morphisms,
+and the full subcategory of derived modules with quasi-coherent cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

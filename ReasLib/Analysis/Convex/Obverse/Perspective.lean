@@ -15,6 +15,25 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+/-!
+# The obverse and the closed perspective
+
+For a nonnegative closed convex function vanishing at the origin, the zero
+sublevel of its obverse is the unit sublevel of its recession function.
+The real-height epigraph of the obverse is the unit sublevel of the closed
+perspective with the spatial coordinate first.
+
+The scale-one and height-one slices of the closed perspective epigraph
+recover the epigraphs of the original function and of the obverse,
+respectively. The positive-height part is dense in the whole epigraph,
+which is the least closed convex cone containing the height-one lift of
+the obverse epigraph.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open ERealFunction

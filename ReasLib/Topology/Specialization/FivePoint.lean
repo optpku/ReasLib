@@ -15,6 +15,20 @@ public import Mathlib.Topology.Sober
 public import ReasLib.Topology.Sober.Finite
 public import ReasLib.Topology.Specialization.Dimension
 
+/-!
+# A five-point specialization diagram
+
+This file defines a five-vertex diagram with specialization arrows `x ⤳ y`,
+`y ⤳ z`, `x ⤳ u`, `v ⤳ u`, and `v ⤳ z`. On the abstract vertices,
+`FivePointSpecialization.Point.le` encodes the reflexive-transitive closure in
+the reverse direction, so a vertex is below every vertex that specializes to it.
+The upper-set type synonym on these vertices inherits their finite enumeration.
+
+A `FivePointSpecialization X` is an injective labeling of the vertices in a
+topological space `X` that realizes the five specified arrows. The space may
+have additional specializations among the labeled points.
+-/
+
 @[expose] public section
 
 noncomputable section

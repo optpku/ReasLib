@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.RelativeDimension
 
+/-!
+# Relative dimension and base change in inverse systems
+
+This module re-exports the construction of stage and limit pullbacks of a
+scheme morphism in a directed inverse system with affine transition maps.
+It also brings together the theory of finite-type morphisms and relative
+dimension in that inverse-limit setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

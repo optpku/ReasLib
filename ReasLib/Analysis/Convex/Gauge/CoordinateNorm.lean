@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge.NormPolar
@@ -10,6 +16,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.Convex.Gauge.PolarEpigraph
+
+/-!
+# Coordinate norms and their polar gauges
+
+On finite real coordinate spaces, the support functions of the ℓ∞ and ℓ₁ unit
+balls are the ℓ₁ and ℓ∞ norms, respectively. The same norms are polar to one
+another as extended-real gauges. For conjugate exponents p and q with p > 1,
+the coordinate ℓp and ℓq norms are closed norm gauges and are polar to one
+another.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
 
 public section
 

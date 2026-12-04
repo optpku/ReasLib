@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteDualStalkComparison
 
+/-!
+# Finite dual sheaves on the geometric base change
+
+This module reexports the intrinsic dual-stalk constructions and roots-of-unity
+character coefficients used on the base change of a scheme to an algebraic
+closure. The imports also give this base change its structure as a scheme over
+the algebraic closure and carry over its connectedness instance.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

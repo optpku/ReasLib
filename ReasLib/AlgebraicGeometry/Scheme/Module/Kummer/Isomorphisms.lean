@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
+/-!
+# Imports for Kummer isomorphisms
+
+This module brings together scalar operations and tensor-invertible modules on
+schemes, tensor powers of module sheaves on ringed spaces, and the algebra of
+roots of unity.
+-/
+
 @[expose] public section
 
 open CategoryTheory

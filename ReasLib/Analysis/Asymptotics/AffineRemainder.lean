@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Tactic.Abel
+
+/-!
+# Little-o remainders for affine displacements
+
+If a moving center differs from a fixed center by little-o of a given
+scale, and the radial approximation about the moving center has a
+little-o error at the same scale, then the approximation about the fixed
+center has that error bound as well. When the radial identity holds
+eventually, the center displacement alone supplies the remainder.
+-/
 
 public section
 

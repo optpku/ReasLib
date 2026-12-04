@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.QuadraticProgram
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.ScalarQuadratic
 import Mathlib.Order.Interval.Set.ProjIcc
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Diagonal quadratic minimization on a box
+
+The diagonal quadratic program on `[-1, 1]^n` splits into scalar objectives
+`h i * (x i)² / 2 + g i * x i`. The module realizes the box as two blocks of
+coordinate inequalities in a quadratic program. When every diagonal entry
+is positive, clipping each scalar critical point `-g i / h i` to `[-1, 1]`
+gives a global minimizer.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 9.
+-/
 
 @[expose] public section
 

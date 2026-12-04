@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Closure
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
+/-!
+# Descent tools for constructible étale sheaves
+
+This module re-exports inverse image on small étale sites and the categorical tools
+for filtered-colimit generation and closure properties of constructible sheaves.
+It also brings together étale and quasi-separated morphisms for descent questions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

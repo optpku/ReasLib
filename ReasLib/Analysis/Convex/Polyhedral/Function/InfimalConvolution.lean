@@ -17,6 +17,22 @@ import ReasLib.Analysis.Convex.Polyhedral.Function.LinearMap
 import ReasLib.Analysis.Convex.Polyhedral.Function.Sum
 import ReasLib.Data.EReal.RealBounds
 
+/-!
+# Infimal convolution of polyhedral convex functions
+
+For two proper polyhedral convex functions, the real-height epigraph of the
+infimal convolution is the Minkowski sum of their epigraphs. The convolution
+is polyhedral, and every finite value is attained by a decomposition of the
+argument. If the convolution is proper, attainment holds at every argument.
+
+Polyhedrality and attainment at finite values also hold for nonempty finite
+families. The empty-family convolution is the indicator of the origin.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 public section
 
 open scoped BigOperators Pointwise

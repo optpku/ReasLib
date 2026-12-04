@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -5,6 +10,22 @@ public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import ReasLib.Analysis.Normed.StrongDual
+
+/-!
+# Fenchel conjugates on the continuous dual
+
+On a real normed space, the continuous-dual Fenchel conjugate is the
+restriction of the algebraic-dual conjugate to continuous linear functionals.
+It is convex and lower semicontinuous for the operator norm topology. If a
+real-valued function satisfies `f x ≤ f 0 + L * ‖x‖`, the finite-value domain
+of its conjugate lies in the closed dual ball of radius `L` centered at zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+-/
 
 @[expose] public section
 

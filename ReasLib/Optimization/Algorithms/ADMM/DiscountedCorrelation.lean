@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Bilateral
@@ -7,6 +12,17 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Data.Complex.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Bilateral correlations of discounted ADMM sequences
+
+Weighted square summability makes the complex coordinate correlations of
+the zero-extended sequences summable at every integer lag. For a
+nonnegative lag `j`, delaying either slot in a one-sided weighted pairing
+gives the corresponding bilateral correlation multiplied by `α ^ j`.
+At lag zero, summing the coordinate correlations recovers the weighted
+dot-product pairing.
+-/
 
 /-
 Authors: Qiming Dai

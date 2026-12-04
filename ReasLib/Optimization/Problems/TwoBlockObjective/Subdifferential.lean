@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.WithTop
@@ -6,6 +12,17 @@ import ReasLib.Analysis.Calculus.Gradient.Add
 import ReasLib.Analysis.Calculus.Gradient.ProdL2
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
+
+/-!
+# Limiting subdifferentials of two-block objectives
+
+For proper lower semicontinuous block penalties and a continuously
+differentiable coupling, the limiting subdifferential in Euclidean product
+coordinates is the Cartesian product of the block subdifferentials shifted
+by the respective partial gradients. Equivalently, the two factors can be
+taken as the limiting subdifferentials of the objective's one-block slices.
+Both product identities also hold outside the effective domain.
+-/
 
 public section
 

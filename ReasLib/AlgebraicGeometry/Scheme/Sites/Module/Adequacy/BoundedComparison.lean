@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Adequacy.Property
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Comparison.Plus
 
+/-!
+# Bounded-below comparison for adequate cohomology
+
+This module re-exports the object-property framework for adequate module sheaves
+and the bounded-below derived comparison for weak Serre classes. The comparison
+relates bounded-below complexes in the subcategory to ambient derived objects with
+cohomology in the specified class.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

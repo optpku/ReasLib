@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.FixedSectionDerivativeBridge
+
+/-!
+# Scalar derivatives from translated secant defects
+
+For a normed-space-valued function on the real line, a translated remainder
+`f (u + h) - f u - h • d u` that is little-o of `h` proves that `d u` is
+the derivative at `u`. The bridge applies the Fréchet remainder criterion
+to the continuous linear map taking a scalar to its multiple of `d u`.
+-/
 
 public section
 

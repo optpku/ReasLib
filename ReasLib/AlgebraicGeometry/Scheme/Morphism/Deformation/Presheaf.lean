@@ -9,6 +9,15 @@ module
 public import Mathlib.Topology.Sheaves.Sheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Deformation
 
+/-!
+# Sheaf imports for local deformations
+
+This module re-exports the sheaf framework on topological spaces and the
+restriction of a candidate local deformation along an inclusion of open
+subschemes. Together these imports provide the setting for comparing lifts on
+overlaps.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Artanh
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Curie–Weiss free energy
+
+The mean-field free energy per particle combines a quadratic energy with an
+external-field term and the binary entropy of the spin fraction `(1 + m) / 2`.
+For positive inverse temperature `β` and magnetization `m ∈ (-1, 1)`, its
+stationarity equation is equivalent to `m = tanh (β (m + h))`. The linearized
+equation gives `m = h / (β⁻¹ - 1)` when `β` is nonzero and differs from `1`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Affine
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+/-!
+# Base change for classical scheme cohomology
+
+This module collects the imports for dimension-zero cohomology, base change
+of affine schemes, and maps between tensor products of algebras. It sets
+these in the context of a classical theory with graded cohomology and Chow
+rings and with pullback and pushforward on cycles.
+-/
+
 @[expose] public section
 
 noncomputable section

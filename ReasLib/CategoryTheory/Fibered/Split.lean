@@ -10,6 +10,20 @@ public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
 public import Mathlib.CategoryTheory.Category.Cat
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Split cleavages and split fibred functors
+
+A cleavage of a functor `p : S ⥤ C` chooses a strongly cartesian lift into each object
+over a specified arrow into its image. In a split cleavage, the chosen lift over an
+identity is the identity, and the chosen lift over a composite is the composite of
+the successive chosen lifts. The arrow equalities use the corresponding equalities
+of reindexed objects to identify their sources.
+
+`Functor.Cleavage.IsSplit` expresses these laws, and `Functor.SplitCleavage` bundles a
+cleavage with them. `Functor.IsFibered.Split` asserts that a functor admits a split
+cleavage.
+-/
+
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂

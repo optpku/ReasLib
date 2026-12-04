@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Natural-valued random sums
+
+At each sample point, the random count determines how many terms of a
+natural-valued sequence are added. A measurable count and measurable
+summands give a measurable sum. The proof decomposes each level set of
+the random sum by the count and uses measurability of the fixed-length
+finite sums on those pieces.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 public section
 

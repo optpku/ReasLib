@@ -10,6 +10,25 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.EReal.Operations
 import ReasLib.Data.EReal.PositiveScaling
 
+/-!
+# Powers of extended real numbers
+
+The profile `phiPow r` takes the real power of the positive part at a
+finite input, sends `⊥` to zero, and fixes `⊤`. It is monotone for
+nonnegative exponents. On nonnegative inputs, scaling by a positive
+real `t` scales the output by `t ^ r`.
+
+For a positive exponent, its reciprocal gives an inverse on nonnegative
+extended reals. Consequently the sublevel at `1 / p` of a nonnegative
+function becomes the unit sublevel after scaling by `p` and applying
+the reciprocal power.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15,
+  for the applications to positively homogeneous functions.
+-/
+
 public section
 
 /-- The extended-real power profile of exponent `r` sends `⊥` to zero and `⊤` to `⊤`.

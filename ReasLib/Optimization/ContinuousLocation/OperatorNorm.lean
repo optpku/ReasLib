@@ -7,9 +7,25 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
+-/
+
+/-!
+# Operator norm for the continuous location smoothing map
+
+The population weights define a tuple seminorm by scaling each component
+by the square root of its weight and taking the Euclidean product norm.
+For a nontrivial finite-dimensional real inner-product space, the
+primal-dual norm of the weighted pairing is the square root of the total
+population weight. The signed supremum over the two unit spheres has
+the same value.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 6.
 -/
 
 @[expose] public noncomputable section

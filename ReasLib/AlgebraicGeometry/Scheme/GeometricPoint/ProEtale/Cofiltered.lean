@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Sites.Proetale
 public import Mathlib.CategoryTheory.Functor.TypeValuedFlat
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+/-!
+# Pro-étale sites and cofiltered categories of elements
+
+This module re-exports Mathlib's big and small pro-étale sites and the basic
+theory of algebraically closed fields. It also re-exports the criterion that
+a type-valued functor has a cofiltered category of elements if its source
+has finite limits and the functor preserves them.
+-/
+
 open CategoryTheory Opposite
 
 universe u

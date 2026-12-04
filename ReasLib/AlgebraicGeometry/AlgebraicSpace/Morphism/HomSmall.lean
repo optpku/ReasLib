@@ -8,6 +8,16 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AtlasCharts
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 
+/-!
+# Small hom sets for algebraic spaces
+
+Étale covers are fppf covers, so the functor of points of an algebraic space is
+also an étale sheaf. Étale local surjectivity of the chosen atlas and sheaf
+separatedness show that a morphism `X ⟶ Y` is determined by its restriction to
+the atlas of `X`. By Yoneda, this restriction is a section of `Y` over the atlas.
+The resulting injection into a small set of sections proves local smallness.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry Opposite
 open AlgebraicGeometry.AlgebraicSpace AlgebraicGeometry.AlgebraicSpace.SmallEtale.AtlasCharts

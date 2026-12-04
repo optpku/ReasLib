@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.ExactKernel
 
+/-!
+# Triple fiber products for Fourier–Mukai kernels
+
+For schemes `T`, `X`, and `Y` over `Spec R`, `triplePullback` forms
+`(T ×_{R} X) ×_{R} Y`. The maps `pr12`, `pr23`, and `pr13` project
+to `T ×_{R} X`, `X ×_{R} Y`, and `T ×_{R} Y` respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Module.FinitePresentation
 public import ReasLib.RingTheory.AdicCompletion.Exactness.ShortComplex
 
+/-!
+# Short exact sequences and adic completion
+
+This module brings together the APIs for short exact sequences, finitely
+presented modules, and exactness of adic completion. Its imports provide the
+setting for studying what happens to a short complex of modules when each term
+is completed with respect to an ideal.
+-/
+
 @[expose] public section
 
 universe u

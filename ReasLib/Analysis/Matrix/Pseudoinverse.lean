@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Diag
 public import ReasLib.Analysis.Matrix.EuclideanAction
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Prod
+
+/-!
+# The Moore–Penrose matrix pseudoinverse
+
+The Moore–Penrose pseudoinverse acts by projecting onto the range of the
+matrix and taking the unique preimage orthogonal to its kernel. The module
+computes the pseudoinverse of a complex rectangular diagonal matrix by
+transposing the diagonal and taking reciprocals of its nonzero entries.
+It also proves the transformation rules for left and right unitary factors,
+giving the pseudoinverse formula for a singular value decomposition.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapters 1 and 10.
+-/
 
 public section
 

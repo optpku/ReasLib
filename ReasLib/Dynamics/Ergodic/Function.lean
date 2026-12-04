@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.Ergodic.Function
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import ReasLib.MeasureTheory.MeasurableSpace.Invariants
+
+/-!
+# Ergodicity and invariant observables
+
+For a measure-preserving self-map of a probability space, ergodicity is
+equivalent to every real function measurable with respect to the invariant
+σ-algebra being almost surely constant. Indicators of invariant events give
+the converse implication.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 open scoped MeasureTheory
 

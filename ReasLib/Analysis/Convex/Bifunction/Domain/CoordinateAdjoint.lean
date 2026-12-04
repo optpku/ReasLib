@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.CoordinateAdjoint
 public import ReasLib.Analysis.Convex.Bifunction.Domain
 public import ReasLib.Analysis.Convex.Bifunction.Sections
 public import Mathlib.Analysis.Convex.Intrinsic
+
+/-!
+# Domains of coordinate adjoints
+
+The signed dot-product equivalence identifies coordinate vectors with algebraic dual
+vectors. For proper convex bifunctions, this identification expresses the
+bottom-excluding domain of the coordinate adjoint and the domain of the inverse
+coordinate adjoint as preimages of their evaluation-pairing counterparts, or
+equivalently as images under the inverse identification.
+
+Fullness of either domain transfers in both directions. If both domains are full,
+their intrinsic interiors intersect in the shared coordinate space.
+-/
 
 @[expose] public section
 

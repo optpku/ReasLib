@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.SmallToBig
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable
 
+/-!
+# Imports for open restriction of crystalline sites
+
+This module brings together morphisms of divided-power setups, crystalline
+and Zariski comparison imports, and the tools for restriction along open
+immersions. The categorical imports restrict functors to full subcategories
+and sheafify representable presheaves. The Zariski imports relate the small
+and big topoi.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.ClosedImmersion.InternalHom
 
+/-!
+# Upper shriek for closed immersions
+
+This module re-exports the compactification and derived quasicoherent functor interfaces
+used for upper shriek, together with the bounded-below internal-Hom interface for
+pseudo-coherent closed immersions and its affine coextension inputs.
+-/
+
 @[expose] public section
 
 open CategoryTheory

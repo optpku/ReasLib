@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 
+/-!
+# Source indexing in local Hom complexes
+
+For the local Hom indexing with a chain complex as source and a cochain
+complex as target, `sourceIndex` identifies the degree obtained by decreasing
+the positive source index `i` by one with that obtained by increasing the
+total index `n` by one. The identity uses subtraction in the natural numbers.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

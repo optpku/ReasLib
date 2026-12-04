@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Data.EReal.Function
@@ -6,6 +12,17 @@ import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Unique minimizers of augmented block objectives
+
+An augmented block objective adds a multiplier pairing and a unit quadratic
+penalty, both in the displacement from an arbitrary center. In a
+finite-dimensional real inner product space, a continuous convex cost
+with minimum value zero at the origin yields a unique finite minimizer
+for every center and multiplier. The quadratic supplies coercivity and
+strict convexity.
+-/
 
 @[expose] public section
 

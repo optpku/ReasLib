@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +10,18 @@ public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.KurdykaLojasiewicz.Limiting
 import Mathlib.Tactic.Linarith
 import ReasLib.Topology.MetricSpace.InfDist
+
+/-!
+# Kurdyka–Łojasiewicz inequalities from uniform convexity
+
+A proper lower semicontinuous objective with convex epigraph satisfies a
+power Kurdyka–Łojasiewicz inequality if its limiting subgradients support
+a first-order growth term `c * ‖y - x‖ ^ p`, with `c > 0` and `p ≥ 1`.
+At every finite base value the desingularizer is
+`s ↦ p * c ^ (-1 / p) * s ^ (1 / p)`. The inequality holds for every
+positive finite gap. For strong convexity, `p = 2` gives a square-root
+desingularizer.
+-/
 
 public section
 

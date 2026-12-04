@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosDef
@@ -5,6 +11,25 @@ public import ReasLib.Analysis.Matrix.SpectrumExtrema
 import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
 import ReasLib.Analysis.Matrix.EuclideanAction
+
+/-!
+# Spectral bounds for matrix energy norms
+
+The energy norm of a real positive-definite matrix is the square root
+of its quadratic form. It lies between the Euclidean norm multiplied
+by the square roots of the infimum and supremum of the real spectrum,
+respectively. For a nonempty index type these spectral endpoints are
+the least and greatest eigenvalues.
+
+The coordinate version gives the same lower and upper bounds for
+the ellipsoid norm using attained extreme eigenvalues.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006),
+  Chapter 1.
+-/
 
 public section
 

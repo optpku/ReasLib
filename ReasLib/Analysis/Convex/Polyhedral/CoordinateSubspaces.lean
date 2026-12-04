@@ -1,9 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.CoordinateHalfspaces
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.Quotient.Basic
+
+/-!
+# Polyhedrality of coordinate subspaces
+
+Every real submodule of a finite coordinate space is a polyhedral convex set.
+The proof expresses the kernel of the quotient map by finitely many linear
+equations, one for each coordinate of a basis of the quotient.
+-/
 
 public section
 

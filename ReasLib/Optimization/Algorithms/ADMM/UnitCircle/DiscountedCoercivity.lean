@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Coercivity
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.RadialRemainder
 import ReasLib.LinearAlgebra.Matrix.PosSemidef.LowerBound
 import Mathlib.Tactic.Linarith
+
+/-!
+# Coercivity for strict discounts near one
+
+A positive coercivity bound at unit discount and balanced first moments give
+a uniform lower bound for the discounted Hermitian supply symbol on the unit
+circle when the discount is sufficiently close to one from below. The margin
+is a positive constant times the sum of the squared norm of the discounted
+delay symbol and the discount deficit. The radial remainder supplies the
+bound near zero frequency, and compactness gives uniform control away from it.
+-/
 
 public section
 

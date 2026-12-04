@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtremePoints
@@ -19,6 +25,25 @@ import ReasLib.Optimization.FeasibleRegion
 import all ReasLib.Optimization.LinearProgramming
 import ReasLib.Optimization.LinearProgramming.Duality
 import ReasLib.Set.FunctionLaws
+
+/-!
+# Benders cuts for linear subproblems
+
+Fixing the master variable leaves a linear subproblem with residual right-hand
+side `b - A x`. Extreme rays of the dual cone give feasibility cuts describing
+the projection of the original feasible set onto the master variables. On this
+projection, extreme points of the dual polyhedron give optimality cuts describing
+the subproblem value.
+
+With representative families of these rays and points, the Benders master and
+the original problem have equal values. The feasibility-only reformulation is
+also treated.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 8.3 and 8.5.
+-/
 
 public section
 

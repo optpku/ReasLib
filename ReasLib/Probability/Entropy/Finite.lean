@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy
@@ -10,6 +16,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.GCongr
+
+/-!
+# Shannon entropy on finite alphabets
+
+The Shannon entropy of a finite probability mass function is at most the
+logarithm of the alphabet size, with equality for the uniform law.
+Pushing a law forward along a function cannot increase its entropy, and
+injective maps preserve it.
+
+For an optional value, the entropy is bounded by the binary entropy of
+presence plus the probability of presence times the logarithm of the
+number of possible present values.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,20 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionFaaDiBruno
+
+/-!
+# Differentiating the metric fixed-graph equation
+
+For a `C^m` graph fixed by the metric graph transform, the invariance equation
+expresses its composition with the center map as the sum of the stable linear
+action on the graph and the fiber remainder evaluated along the graph.
+
+The order-`m` Faà di Bruno expansion separates the term in which every block
+is a singleton. This term is the order-`m` graph derivative at the updated
+center, scaled by the `m`th power of the first derivative of the center map.
+The resulting identity keeps that power as a factor and holds even when the
+first derivative of the center map vanishes.
+-/
 
 public section
 noncomputable section

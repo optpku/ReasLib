@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.EuclideanPlane
 public import ReasLib.Analysis.Calculus.Gradient.OrthogonalSum.Hessian
+
+/-!
+# Hessian bounds for a planar objective with an orthogonal complement
+
+Suppose a `C²` planar objective has Hessian matrix bounded below by half the
+identity and above by three halves of the identity in the positive-semidefinite
+order. Extending the objective by adding half the squared norm on any finite
+orthogonal complement preserves these bounds. The extended Hessian quadratic
+form is thus bounded by `(1 / 2) * ‖v‖²` and `(3 / 2) * ‖v‖²` in every direction `v`.
+-/
 
 public section
 

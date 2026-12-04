@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 
+/-!
+# Products of schemes over a field
+
+The projections from the product of two schemes over `k` exhibit its underlying scheme
+as the pullback of their structure morphisms to `Spec k`. The lemma `productIsPullback`
+expresses this square using the forgetful functor from schemes over `k` to schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

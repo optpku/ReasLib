@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Moments.ComplexMGF
 public import ReasLib.Probability.Moments.Determinacy
+
+/-!
+# Moment determinacy of real Gaussian laws
+
+A Gaussian law on `ℝ` has finite exponential moments of the absolute value at
+every real rate. It is therefore determined by its raw moments among probability
+laws with all absolute moments finite. Its characteristic function is real
+analytic everywhere, and its complex moment-generating function is entire.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

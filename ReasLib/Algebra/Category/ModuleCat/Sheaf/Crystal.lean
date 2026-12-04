@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Crystals in quasi-coherent and finite locally free modules
+
+For a sheaf of modules over a ring sheaf on a site, this file defines
+`SheafOfModules.IsCrystalInQuasiCoherentModules` by quasi-coherence over the
+ambient ring sheaf. The finite locally free variant adds finite local
+freeness. The two predicates come with instances and characterizations in
+terms of these properties.
+-/
+
 open CategoryTheory
 
 universe u v w

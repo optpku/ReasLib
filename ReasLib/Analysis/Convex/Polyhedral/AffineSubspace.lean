@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.AffineSpace.Matrix
 public import ReasLib.Analysis.Convex.Polyhedral.CoordinateHalfspaces
+
+/-!
+# Polyhedrality of affine subspaces
+
+Every affine set in a finite-dimensional real coordinate space is polyhedral.
+A matrix equation describes the affine set, and each row equation splits into
+two opposite closed halfspace inequalities. In particular, the affine span of
+any set is polyhedral.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 20.
+-/
 
 public section
 

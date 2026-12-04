@@ -17,6 +17,23 @@ import ReasLib.Topology.Semicontinuity.Envelope
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 import ReasLib.Data.EReal.RealBounds
 
+/-!
+# Fenchel biconjugation and closed convex envelopes
+
+On a finite real coordinate space, the Fenchel biconjugate is the supremum
+of the affine minorants of the original extended-real function. Taking the
+closed convex envelope leaves the conjugate unchanged. For convex functions,
+the module relates biconjugation to convex-function closure and shows that
+conjugation is an involution on closed proper convex functions.
+
+For that class, conjugation preserves evenness and the property of attaining
+the infimum at the origin.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
+
 public section
 
 open scoped Matrix

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Pi
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.Convex.Gauge
 public import ReasLib.Analysis.Convex.CrossPolytope
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Gauges of cross-polytopes
+
+The gauge of the unit cross-polytope is the sum of the absolute coordinates.
+Translating the half-centered cross-polytope to the origin gives a gauge
+equal to `2 / p` times that sum in dimension `p`. The formula covers the
+zero-dimensional case, where the gauge vanishes.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 6.5.
+-/
 
 public section
 

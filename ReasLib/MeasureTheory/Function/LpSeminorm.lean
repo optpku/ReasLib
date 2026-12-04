@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Seminorm
@@ -9,6 +14,19 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ReasLib.Topology.Algebra.Support
+
+/-!
+# Real `Lᵖ` seminorms
+
+The real-valued `Lᵖ` seminorm for `p ≥ 1` is bundled on the submodule of
+functions satisfying `MemLp`. For an essentially bounded function, an
+interpolation estimate controls the higher-exponent seminorm using a
+lower-exponent seminorm and the essential bound. If a function belongs to
+`Lᵖ` for some positive finite exponent, its extended seminorms converge to
+the essential supremum as the exponent tends to infinity. The module also
+gives an `L¹` formula for indicators and an error bound for cutting off an
+approximant by a function equal to one on the target’s support.
+-/
 
 @[expose] public section
 

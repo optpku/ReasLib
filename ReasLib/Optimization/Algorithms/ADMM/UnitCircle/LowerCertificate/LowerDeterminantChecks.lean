@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantConvolution
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentLookup
+
+/-!
+# Exact checks of lower determinant Laurent coefficients
+
+The determinant coefficients are obtained by convolving the fixed diagonal with the
+lower second diagonal and subtracting the convolution for the squared cross term.
+Kernel computations verify that the stored integer numerators agree with this
+formula on the three index blocks 160–167, 328–335, and 1000–1007.
+-/
 
 public section
 

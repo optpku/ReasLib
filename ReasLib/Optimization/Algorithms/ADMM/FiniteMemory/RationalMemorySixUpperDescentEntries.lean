@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrices
+
+/-!
+# Rational entries for memory-six upper-endpoint descent
+
+The upper-endpoint descent candidate is a rational matrix on sixteen
+coordinates, ordered by the rank `2 * i + a` of the pair `(i, a)`.
+The lookup lemmas evaluate each descent entry and each entry of the two
+zero-padded embeddings of the storage matrix.
+-/
 
 @[expose] public section
 

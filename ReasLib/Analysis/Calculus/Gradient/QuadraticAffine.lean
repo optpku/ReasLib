@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
@@ -6,6 +11,17 @@ import ReasLib.Analysis.Calculus.Gradient.Add
 import ReasLib.Analysis.Calculus.Gradient.Quadratic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Calculus of quadratic-affine objectives
+
+The objective `x ↦ α + ⟪a, x⟫ + (1 / 2) ⟪A x, x⟫` is three times
+continuously differentiable for every continuous linear operator `A`.
+Its restriction to any affine line is a quadratic polynomial, so its third
+directional derivative vanishes. On a complete real inner product space,
+self-adjointness of `A` gives the gradient `x ↦ a + A x` and the constant
+Hessian `A`.
+-/
 
 public section
 

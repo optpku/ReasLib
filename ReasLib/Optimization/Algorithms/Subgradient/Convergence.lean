@@ -12,6 +12,25 @@ public import ReasLib.Optimization.BestValue
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
+/-!
+# Running-best convergence of subgradient methods
+
+For an unprojected subgradient run with uniformly bounded selected subgradients,
+nonnegative steps that tend to zero and have divergent total weight force the
+running-best objective values to converge to the value of any comparison point
+that bounds the trajectory's values from below.
+
+For projected subgradient on a constrained convex problem, the finite-prefix
+best-value gap is bounded by the initial squared distance divided by twice the
+total step weight, plus a term proportional to the ratio of squared-step sum to
+step sum. With positive steps, a vanishing ratio implies convergence to the
+optimal value.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
+
 @[expose] public section
 noncomputable section
 open Set Filter Topology Finset

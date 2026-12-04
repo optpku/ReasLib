@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Imports for vanishing cycles of proper morphisms
+
+This module collects the imports for geometric stalks of vanishing cycles and
+proper morphisms. It also re-exports locally torsion abelian sheaves and the
+construction of the full derived subcategory whose cohomology objects satisfy
+a specified property.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf AlgebraicGeometry

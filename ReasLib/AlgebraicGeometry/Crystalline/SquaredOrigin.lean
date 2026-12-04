@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.GlobalSections
 
+/-!
+# The squared origin in crystalline geometry
+
+The squared origin is the closed subscheme of the affine plane over
+`𝔽ₚ` cut out by the square of the origin ideal. This module defines its
+Frobenius endomorphism by descending the `p`th-power map on the polynomial
+ring to the quotient and taking spectra. It also equips the spectrum of
+the `p`-adic integers with its structure map over the `p`-local integers.
+-/
+
 @[expose] public section
 
 noncomputable section

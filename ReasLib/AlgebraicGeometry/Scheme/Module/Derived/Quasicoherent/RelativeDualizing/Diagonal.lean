@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint
 
+/-!
+# The diagonal for relative dualizing complexes
+
+For a morphism `f : X ⟶ S`, `topDiagonal` presents the diagonal of
+`f` as a morphism from `X` to the open subscheme given by the entire
+fiber product `X ×[S] X`. It composes the usual diagonal with the inverse
+of the canonical isomorphism from that open subscheme to the fiber product.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

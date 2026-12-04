@@ -21,6 +21,26 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic.Choose
 
+/-!
+# Recession and attainment for infimal convolution
+
+For a finite family of closed proper convex functions, a condition on
+zero-sum tuples of recession directions ensures that infimal convolution
+is closed and proper and attains its value at every point. Its recession
+function is the infimal convolution of the component recession functions.
+For two functions, strict positivity of the combined recession value on
+nonzero opposite directions suffices.
+
+Convolution with the indicator of a negated set gives an infimum over
+translates of that set. Taking the set to be the nonnegative orthant
+gives the greatest coordinatewise monotone minorant, with attained
+infima under strict recession positivity on nonzero nonnegative directions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
+
 public section
 
 open scoped BigOperators

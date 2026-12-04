@@ -13,6 +13,15 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Fitting ideals, locally free modules, and étale algebras
+
+This module re-exports intrinsic Fitting ideals and the theory of modules that become free
+on a standard-open cover, including finite locally free modules of constant rank. It also
+re-exports the basic theory of étale algebras, localization away from an element, and
+finitely generated ideals.
+-/
+
 @[expose] public section
 
 open scoped FittingIdeal

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup.Wedge
@@ -8,6 +13,18 @@ import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 import Mathlib.Topology.Algebra.Affine
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Fundamental group of a wedge of circles
+
+`Circle.wedge ι` is the coproduct of copies of the circle based at `1).
+Its fundamental group is the free group on `ι`. The comparison
+`Circle.wedgeFundamentalGroupComparison` sends each generator to the class of the
+positive once-around loop in its summand.
+
+The proof cuts each circle at its antipode to obtain a neighborhood that contracts
+while fixing the basepoint, then applies the free product theorem for wedge sums.
+-/
 
 open CategoryTheory Limits
 open unitInterval

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Integer powers of fifteen for determinant certificates
+
+A lookup tree stores $15^m$ for exponents $0$ through $512$. The initial
+value and power recurrence certify the table. The resulting evaluator
+agrees with integer exponentiation for every natural exponent, using ordinary
+exponentiation beyond the table.
+-/
 
 @[expose] public section
 

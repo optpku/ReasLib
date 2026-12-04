@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Homogenization
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Constraints.ExposedFace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.SupportingHyperplane
+
+/-!
+# Exposed faces under homogenization
+
+A valid inequality `c · x ≤ δ` on a set induces the homogeneous inequality
+`c · tail y ≤ δ * y 0` on its homogenized cone. When the original equality
+face is nonempty, every cone point where the lifted inequality is tight
+belongs to the homogenized cone of that face. At height zero the cone point is
+the origin, which the nonempty face also contributes.
+-/
 
 public section
 

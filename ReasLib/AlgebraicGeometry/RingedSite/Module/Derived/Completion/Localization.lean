@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.CompletionMap
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
 public import Mathlib.CategoryTheory.Subobject.Limits
 
+/-!
+# Derived completion and localization on ringed sites
+
+This module reexports the ringed-site completion map module together with
+Mathlib's results on generators of sheaves of modules and on subobjects and
+limits. These imports provide background for studying derived completion
+under localization.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

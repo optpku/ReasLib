@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -17,6 +18,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exit probability for scheduled corrected LALM attempts
+
+The corrected SPIDER schedule bounds the expected sums of squared estimation
+errors and squared base steps over the active prefix. At the first localization
+exit, Lyapunov control and sublevel containment force the accumulated squared
+estimation error above the error allowance divided by confidence.
+
+Markov's inequality bounds the probability of exit by the horizon by
+`confidence`. The complementary survival probability is at least
+`1 - confidence`.
+-/
 
 public section
 

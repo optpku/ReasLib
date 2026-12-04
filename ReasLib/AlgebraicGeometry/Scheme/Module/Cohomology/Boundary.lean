@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Exact
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
 
+/-!
+# Ingredients for boundary maps in scheme cohomology
+
+This module re-exports global sections, the module structure on scheme
+cohomology, stalkwise exactness, and derived-category Ext classes. A short
+exact sequence of sheaves can be checked on stalks and gives rise to
+connecting maps between successive cohomological degrees.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Even
 public import Mathlib.RingTheory.Discriminant
 
+/-!
+# Discriminants of finite field extensions
+
+`SquareClassWithZero` is the quotient of the base field by multiplication by
+squares of units, with zero in a class of its own. A change of basis multiplies
+a basis discriminant by the square of the change-of-basis determinant. Thus the
+discriminant of a finite field extension defines a square class with zero
+computed by any basis.
+-/
+
 @[expose] public section
 
 universe u v w

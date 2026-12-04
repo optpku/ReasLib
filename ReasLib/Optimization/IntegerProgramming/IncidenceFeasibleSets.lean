@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SetFamily
@@ -5,6 +11,20 @@ public import ReasLib.LinearAlgebra.Matrix.Incidence
 public import ReasLib.Optimization.SetPacking
 public import ReasLib.Optimization.SetPartitioning
 public import ReasLib.Optimization.SetCovering
+
+/-!
+# Incidence-matrix formulations for set families
+
+For a family of finite sets, multiplying its incidence matrix by a binary
+selection vector gives the number of selected elements in each row. The packing,
+partitioning, and covering feasible sets therefore agree with their matrix
+formulations, whose row sums are respectively at most, equal to, and at least one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.
+-/
 
 public section
 

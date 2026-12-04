@@ -14,6 +14,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSuppor
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero
 
+/-!
+# Comparison setup for étale pushforward with compact support
+
+This file sets up the comparison of the compactification construction of
+derived pushforward with compact support with the sheaf-level construction for
+separated quasi-finite morphisms. The finite case assumes exactness of étale
+direct image. For a compactification with finite structural morphism, the
+setup combines this direct image with extension by zero on the open part and
+also singles out the case where the original morphism is an open immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

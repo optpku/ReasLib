@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -11,6 +12,24 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
+
+/-!
+# Primal–dual Newton steps for total variation
+
+The iteration starts from one primal vector and two dual vectors. Each
+stage forms diagonal weights and corrections from the current iterates,
+assembles a diffusion matrix and a residual, and uses them in the
+reduced primal Newton system. The two dual increments depend on the
+primal increment.
+
+The primal update takes the full increment. Both dual updates use the
+greatest common step in `[0, 1]` that keeps their trial pair in the dual
+feasible set.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 @[expose] public section
 

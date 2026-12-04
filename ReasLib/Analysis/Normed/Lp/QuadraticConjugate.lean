@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Constructions
@@ -9,6 +15,16 @@ import ReasLib.Analysis.Normed.Lp.Dual
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic conjugacy for finite ℓ¹ and ℓ∞ norms
+
+For a positive scale `L`, the supremum of a shifted coordinate pairing
+penalized by the squared ℓ∞ norm times `1 / (2 * L)` is the original pairing
+plus the squared ℓ¹ norm times `L / 2`. A maximizing shift saturates the
+coordinate bound `L * ‖h‖₁` with the sign of `h` at each nonzero coordinate
+of the paired vector `h`.
+-/
 
 public section
 

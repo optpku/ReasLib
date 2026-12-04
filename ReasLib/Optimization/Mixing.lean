@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.FeasibleRegion
+
+/-!
+# The mixing set and make-or-buy costs
+
+A mixing-set point consists of a nonnegative continuous production amount
+`y` and nonnegative integer purchases `x i`. Each demand `b i` is covered
+by `y + x i`. The module expresses these conditions as a mixed-integer
+linear feasible set.
+
+The make-or-buy objective adds production cost to the weighted purchase
+cost. The module gives its coordinate formula and the set of values
+attained on feasible points.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 2.9.
+-/
 
 open scoped IntegerVectorNotation
 

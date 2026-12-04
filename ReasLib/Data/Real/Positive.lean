@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Positive.Field
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Strictly positive real numbers
+
+`PosReal` is the subtype of real numbers greater than zero. It carries
+the multiplicative monoid structure and the usual addition, inverse,
+and division. Coercion lemmas express these operations in `ℝ`, and
+`PosReal.toNNReal` gives the same value as a nonnegative real.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapter 8.
+-/
 
 @[expose] public section
 

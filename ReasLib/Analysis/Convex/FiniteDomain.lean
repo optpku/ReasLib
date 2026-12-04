@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
@@ -6,6 +11,23 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Data.EReal.Operations
+
+/-!
+# Interiors of finite domains
+
+A convex extended-real-valued function with an interior point where its value is
+finite is proper. In particular, it never takes the value negative infinity.
+A finite family of convex functions with a common interior point of their finite
+domains has a convex sum with the same point in the interior of its finite domain.
+
+Interior membership also pulls back along affine maps with finite-dimensional
+source. The two-term finite-domain inclusion holds for arbitrary extended-real
+functions on a topological space.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

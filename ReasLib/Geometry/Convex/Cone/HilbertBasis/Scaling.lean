@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Geometry.Convex.Cone.HilbertBasis
@@ -15,6 +21,26 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Scaling generators to obtain Hilbert bases
+
+Taking integer parts of the coefficients in a conic representation leaves an integral
+remainder in a bounded coordinate box when the generators and the represented point
+are integral. The finitely many possible remainders, together with the original
+generators, give a finite integral Hilbert basis.
+
+Every finite rational family becomes a rational Hilbert basis after division by a
+suitable positive integer. Further division by a positive integer preserves this
+property, so one common denominator works for every subset of the rows of a rational
+matrix.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.6 and 4.12.
+-/
+
 
 public section
 

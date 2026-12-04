@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Isomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Diagonal
 
+/-!
+# Inverse-limit tools for monomorphisms of schemes
+
+The diagonal of a scheme morphism gives a criterion for being a
+monomorphism: the morphism is a monomorphism exactly when its diagonal is
+an isomorphism. This module brings together the inverse-limit base-change
+setup and the finite-presentation theory of diagonals.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

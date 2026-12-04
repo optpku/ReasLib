@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Blur.Deblurring
 public import ReasLib.Analysis.InverseProblems.GCV
 public import ReasLib.Analysis.InverseProblems.UPRE
+
+/-!
+# Trace-based parameter selection for image deblurring
+
+The unbiased predictive risk estimator (UPRE) adds a correction involving the
+trace of the Tikhonov influence matrix to the normalized squared residual.
+Generalized cross-validation (GCV) divides that residual quantity by the
+squared normalized trace of the identity minus the influence matrix.
+
+Both objectives accept parameter-dependent trace estimates. Using the exact
+traces recovers the exact objectives and gives the same minimizers on the
+parameter set.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -6,6 +12,25 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.ENat.Basic
 public import Mathlib.Data.PNat.Defs
+
+/-!
+# Singular systems for compact Hilbert space operators
+
+A singular system pairs a Hilbert basis of the orthogonal complement of the
+kernel with one of the closure of the range. The operator and its adjoint
+map the paired vectors to one another after scaling by positive, nonincreasing
+singular values. The index set can be finite or countably infinite.
+
+Infinite-dimensional range forces an infinite system, and compactness forces
+the singular values of an infinite system to tend to zero. An ordered
+orthonormal eigenbasis of the normal operator on the kernel complement gives
+an infinite singular system when its eigenvalues are positive. The singular
+values are the positive square roots of those eigenvalues.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+-/
 
 @[expose] public section
 

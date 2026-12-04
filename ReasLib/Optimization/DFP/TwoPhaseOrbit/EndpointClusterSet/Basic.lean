@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointSet
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Cluster points of the endpoint sequence
+
+A convergent sequence in a first-countable Hausdorff space has its limit as
+its only possible cluster point. In a pseudometric space, if a sequence's
+distance to a nonempty closed set tends to zero, every cluster point lies in
+that set. Applied to the alternating endpoint sequence, the second result
+puts its cluster set inside the limiting circle whenever the distances to
+that circle tend to zero.
+-/
 
 public section
 

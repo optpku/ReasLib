@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompletedTensorDerived
 
+/-!
+# Derived completed tensor input for compact homology
+
+This module re-exports the derived completed tensor product machinery
+used for homology pairings of compact representations over finite
+commutative coefficient rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Action.ModuleCat

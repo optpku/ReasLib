@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Linarith
+
+/-!
+# Residual monotonicity for quadratic penalties
+
+For each penalty parameter, choose a minimizer of the objective plus half the
+parameter times the squared residual norm on a fixed feasible set. Comparing
+the two minimizers at each pair of parameters shows that the residual norm is
+nonincreasing as the parameter grows. This applies to the residual term in
+Fletcher's smooth exact penalty subproblem.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 10.
+-/
 
 @[expose] public section
 

@@ -7,6 +7,17 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 
+/-!
+# Change of coefficients along an equivalence of sites
+
+Let an equivalence of categories be continuous in both directions, and identify
+the ring sheaf on the source with the pushforward of the ring sheaf on the target.
+The counit and the inverse coefficient isomorphism give the coefficient morphism
+for pushforward along the inverse equivalence. The two coefficient identities
+then give an equivalence of the categories of sheaves of modules. The inverse
+pushforward is left adjoint to the forward pushforward.
+-/
+
 @[expose] public section
 open CategoryTheory Opposite
 noncomputable section

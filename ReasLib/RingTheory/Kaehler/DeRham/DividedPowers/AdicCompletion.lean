@@ -13,6 +13,18 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 
+/-!
+# Adic completion and divided power differentials
+
+For a ring map `A → B`, this file names the relative Kähler modules of `B` and of its
+completion at the ideal `(p)`, viewing the latter as a `B`-module by restriction of
+scalars. It also defines the inverse system of quotients of the original divided power
+differential module by the positive powers of `(p)`.
+
+When `p` is nilpotent modulo the divided power ideal, `offsetIndex` shifts each positive
+index by the stable offset for the principal powers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

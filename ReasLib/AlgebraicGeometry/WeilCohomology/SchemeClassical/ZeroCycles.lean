@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical
 
+/-!
+# Classical Weil cohomology imports for zero-cycles
+
+This module re-exports the scheme-level classical Weil cohomology setting for
+work with zero-cycles. Its public import supplies fixed external Tate twists
+and the exterior product on them.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -16,6 +17,18 @@ import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet.Transport
 import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleSummability
 import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.GradientNormSmoothness
 import Mathlib.LinearAlgebra.UnitaryGroup
+
+/-!
+# Phase radii along the two-phase DFP orbit
+
+For a sufficiently small invariant slow-curve orbit with a limiting center, the
+distance from either phase endpoint to that center is the cycle amplitude up to a
+cubic error in the current scale. The estimate combines the tail bound for the
+centers with Taylor estimates for the normalized gradient norms. The resulting
+error is little-o of the squared scale. A common modulus tending to zero bounds
+the error divided by the squared scale uniformly over both phases and all cycles
+with sufficiently small initial scale.
+-/
 
 public section
 noncomputable section

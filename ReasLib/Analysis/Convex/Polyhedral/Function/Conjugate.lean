@@ -13,6 +13,20 @@ import ReasLib.Analysis.Convex.Polyhedral.CoordinateOperations
 import ReasLib.Algebra.Order.AffineBounds
 import Mathlib.Tactic
 
+/-!
+# Fenchel conjugates of polyhedral convex functions
+
+The Fenchel conjugate of an extended-real polyhedral convex function on a finite
+real coordinate space is polyhedral. The proof turns upper bounds on the
+conjugate into finitely many linear inequalities from the point and direction
+generators. The constant positive-infinity case gives the constant
+negative-infinity conjugate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 public section
 
 open scoped BigOperators Matrix Pointwise

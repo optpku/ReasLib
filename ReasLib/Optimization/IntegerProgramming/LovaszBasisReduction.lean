@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import ReasLib.LinearAlgebra.Matrix.RationalBasis
 public import ReasLib.Optimization.IntegerProgramming.BasisReduction
 public import ReasLib.Optimization.IntegerProgramming.RationalBasisReduction
+
+/-!
+# Abstract Lovász basis reduction
+
+A reduction run on a rational basis preserves the generated integer
+lattice and satisfies size reduction at every positive step. At the
+recorded termination index both reduction conditions hold. The run
+also records polynomial bounds in the input encoding size for the
+termination index and bit-operation count.
+
+Existence is proved by choosing a reduced basis in the same lattice
+for each input and using that basis at every positive index. The
+bounds in this construction concern the recorded data of the
+abstract run.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 9.1.1.
+-/
 
 open Module
 open ReasLib.Optimization.IntegerProgramming.BasisReduction

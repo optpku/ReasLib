@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,18 @@ module
 public import ReasLib.Analysis.Calculus.ContDiff.AffineCutoffBump.CenterJet
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumObjectiveInterpolation
 import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumPointwise
+
+/-!
+# Center interpolation with disjoint scaled linear bumps
+
+A cutoff supported in the unit ball yields scaled linear bumps supported
+in the corresponding closed balls. With pairwise disjoint balls, the
+pointwise sum vanishes at each center. If the cutoff is smooth and equals
+one at zero, the sum has the prescribed gradient there. Adding this sum to
+a translated squared norm divided by two gives the original quadratic
+values and adds the prescribed gradient corrections at centers outside the
+closed set containing the cluster points.
+-/
 
 public section
 

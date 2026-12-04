@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Diagonal
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Nontriviality
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
 
+/-!
+# Imports for classical Weil cohomology of the projective line
+
+This module gathers the classical Weil cohomology imports for the diagonal and
+nontriviality with the construction of standard projective space as a scheme
+over an affine base. The projective line over a field is the case of relative
+dimension one over the spectrum of that field.
+-/
+
 @[expose] public section
 
 noncomputable section

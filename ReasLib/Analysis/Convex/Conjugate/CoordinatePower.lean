@@ -18,6 +18,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.EReal.Lemmas
 
+/-!
+# Fenchel conjugates of sums of coordinate powers
+
+For `p > 1`, the normalized sum `(1 / p) * ∑ i, |x i| ^ p` is closed,
+proper convex, and positively homogeneous of degree `p`. Its Fenchel
+conjugate is the same normalized sum with the Hölder conjugate exponent
+`q`. Young's inequality gives the upper bound, and signed coordinate powers
+attain it.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped BigOperators Matrix

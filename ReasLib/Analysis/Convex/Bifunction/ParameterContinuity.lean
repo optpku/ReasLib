@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.RelativeFamily
 import Mathlib.Tactic
+
+/-!
+# Joint continuity of parameterized saddle functions
+
+Let `C` and `D` be relatively open convex subsets of finite-dimensional Euclidean spaces
+and let `T` be locally compact. A real-valued family `K u v t` that is concave in `u`
+and convex in `v` for each `t` is jointly continuous on `C × D × T` if it is continuous
+in `t` at every fixed pair in `C × D`. The parameter continuity assumption can be
+restricted to the product of dense subsets of `C` and `D`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 35.
+-/
 
 @[expose] public noncomputable section
 

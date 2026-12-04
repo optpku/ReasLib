@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -15,6 +20,23 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Scalar recurrences with diminishing step sizes
+
+Consider a nonnegative sequence `a` whose one-step change is bounded above
+by a dissipative term `-γₖ * b k` and a quadratic error
+`(A / 2) * γₖ^2`, where `a k ≤ b k` and `γₖ = 2 / (k + 2 * p)`.
+Weighted telescoping gives an explicit inverse-linear bound for `a k`.
+
+The weighted dissipation over an interval is also controlled. In particular,
+for `k ≥ 3` some index between `k / 2 + 2` and `k` has a dissipation
+value bounded by eight times the control constant divided by `k - 2`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 13.
+-/
 
 public section
 

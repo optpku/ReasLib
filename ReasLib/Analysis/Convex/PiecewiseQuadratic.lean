@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
 public import Mathlib.Analysis.Convex.Function
+
+/-!
+# Finite closed convex piecewise-quadratic functions
+
+This module defines real-valued convex functions with closed epigraphs that
+agree with quadratic-affine formulas on a finite polyhedral cover of a real
+inner product space. On each cell the quadratic part is given by pairing
+the image under a continuous linear map with the input, alongside a linear
+term and a constant. An equivalence exposes these conditions for use in
+consensus ADMM.
+-/
 
 @[expose] public section
 

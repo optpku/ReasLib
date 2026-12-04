@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Homotopy.Lifting
 public import ReasLib.Topology.Covering.PathConnected
+
+/-!
+# Unique path lifting and injective monodromy
+
+A path in the base of a covering map has a unique continuous lift once its
+starting point in the initial fiber is fixed. If the total space is simply
+connected, the endpoint of this lift determines the homotopy class of the
+base path relative to its endpoints. In that case two lifts with common
+endpoints are homotopic relative to those endpoints, and projection gives
+a homotopy between the base paths.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 2.
+-/
 
 public section
 

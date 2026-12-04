@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ReducedConvergence
@@ -5,6 +10,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.ReducedOrbitLimit
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Tactic.Module
+
+/-!
+# Reduced ADMM convergence from finite-memory certificates
+
+For closed proper convex reduced objectives with a KKT point, a finite-memory
+certificate gives joint convergence of the two image sequences and the
+multiplier to a reduced KKT state. The squared norms of the constraint residual
+and the second-image increment are summable from the initial index.
+
+Endpoint certificates with common lag coefficients, weights, and margins
+extend these conclusions to every fixed relaxation parameter in the closed
+interval. The two tilted extended-real objective gaps also tend to zero at the
+same limiting KKT state.
+-/
 
 public section
 

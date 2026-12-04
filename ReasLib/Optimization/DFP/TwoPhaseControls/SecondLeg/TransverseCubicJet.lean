@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.CubicVanishingUniform
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.PublicFactors
+
+/-!
+# Cubic bounds for the transverse low-gradient derivative
+
+The low second-leg gradient factor is analytic at the canceled base
+`(0, 2, 1)`, and its transverse Fréchet derivative is jointly `C³` in the
+transverse parameters and signed scale there. This derivative vanishes at
+scale zero on the positive slice. If its first and second scale derivatives
+also vanish at zero for nearby transverse parameters, Taylor's theorem gives
+a uniform bound by a constant times the absolute cube of the scale.
+-/
 
 public section
 

@@ -9,6 +9,16 @@ module
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
+/-!
+# Coefficients of formal partial derivatives
+
+This module defines the coefficient formula for formal partial
+differentiation of a multivariate power series over a commutative semiring.
+For differentiation in variable `i`, the coefficient at a multi-index `n`
+is obtained from the coefficient at `n + Finsupp.single i 1` by multiplying
+by the natural number `n i + 1`.
+-/
+
 public section
 
 universe u v

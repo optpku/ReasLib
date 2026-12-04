@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.Data.Complex.Basic
 
+/-!
+# Imports for the Nullstellensatz and complex numbers
+
+This module re-exports the basic field theory of the complex numbers and
+Mathlib's multivariate Nullstellensatz. For finitely many variables, the latter
+identifies the vanishing ideal of the common zero locus in an algebraically
+closed extension with the radical of the original ideal.
+-/
+
 @[expose] public section
 
 open MvPolynomial

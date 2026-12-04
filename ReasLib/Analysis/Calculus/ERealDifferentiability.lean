@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+
+/-!
+# Differentiability of extended-real-valued functions
+
+A function from a real normed space to the extended reals is differentiable
+at a point if it is finite on a neighborhood of that point and its
+real-valued representative is differentiable there. Equivalently, at an
+interior point of the finite domain, the representative has a Fréchet
+derivative given by a continuous real linear functional.
+-/
 
 @[expose] public section
 

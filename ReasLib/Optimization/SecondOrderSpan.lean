@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+
+/-!
+# Second-order oracle span sequences
+
+At each query point, `secondOrderOracleDirections` takes the closed convex hull
+of the solutions of the gradient equation whose operator interpolates between
+the Hessian and the identity. An `IsSecondOrderSpanSequence` has genuine gradient
+and Hessian data at every query. Each iterate is the initial point plus a vector
+in the span of the direction sets at the strictly earlier queries.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 4.
+-/
 
 @[expose] public section
 

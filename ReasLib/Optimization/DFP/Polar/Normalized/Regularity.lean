@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,22 @@ module
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Uniform
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.PeanoComparison
 public import ReasLib.Optimization.DFP.Polar.Normalized.Dynamics
+
+/-!
+# Regularity of the normalized polar map at zero scale
+
+The two stages and boundary rescaling use nine scalar denominators.
+Positivity of the initial normalization coordinate and the initial and
+limiting intermediate off-diagonal coordinates ensures joint analyticity
+at zero scale. On compact sets satisfying these conditions the denominators
+have a uniform positive lower bound for small scale, and the map has
+uniform Taylor jets of every finite order.
+
+For a single cycle stage with fixed states, the scale expansion has
+vanishing linear and quadratic terms. The regularized rotation and the
+feedback multiplier differ from their zero-scale values by cubic-order
+terms or smaller.
+-/
 
 public section
 

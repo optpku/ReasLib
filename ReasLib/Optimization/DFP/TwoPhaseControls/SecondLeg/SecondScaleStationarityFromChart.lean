@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,19 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.ResidualDataCh
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.SecondScaleTransverseTransport
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.ResidualDataChartGerm
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.SecondScaleTransverseTransport
+
+/-!
+# Second-scale stationarity from flat charts
+
+A flat scale-chart certificate records the low-gradient chart and the vanishing
+quadratic coefficient of its normalized low-gradient coordinate. Analyticity of
+the factor gives three derivatives on the signed-scale slice, so the chart proves
+that the second Fréchet derivative of this slice vanishes at scale zero.
+
+When such charts exist near the transverse base point `(2, 1)`, the pure
+scale identity can be differentiated in a transverse direction. This yields
+second-scale stationarity for the transverse derivative evaluated on each direction.
+-/
 
 public section
 

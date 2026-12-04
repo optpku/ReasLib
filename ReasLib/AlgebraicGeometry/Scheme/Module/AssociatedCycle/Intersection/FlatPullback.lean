@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedCycle.Intersection
 public import ReasLib.AlgebraicGeometry.CycleGroup.FlatPullback.AssociatedCycle.Variety
 
+/-!
+# Imports for associated-cycle intersections and flat pullback
+
+This module brings together associated cycles of coherent sheaves, algebraic cycle
+intersection, and Tor on regular schemes. It also reexports the flat pullback modules for
+associated cycles of varieties over a field, with their grading by dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory

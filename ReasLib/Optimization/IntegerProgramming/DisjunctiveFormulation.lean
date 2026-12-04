@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -15,6 +16,21 @@ public import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Linarith
+
+/-!
+# A mixed-integer formulation for a union of polytopes plus an integral cone
+
+A finite union of rational polytopes added to a common finitely generated integral
+cone has a rational mixed-integer linear formulation. Nonnegative integer selectors
+sum to one and scale the right-hand sides of the component inequalities. The projected
+point is the sum of the component vectors and a nonnegative integer combination of
+the cone generators.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.9.3.
+-/
 
 open scoped BigOperators Matrix Pointwise
 

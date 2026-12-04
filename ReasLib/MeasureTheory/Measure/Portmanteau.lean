@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -13,6 +14,21 @@ public import Mathlib.Topology.MetricSpace.ThickenedIndicator
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Tactic.TFAE
+
+/-!
+# Portmanteau theorem for subprobability measures
+
+For sequences of subprobability measures on a metric space, weak convergence is
+equivalent to several criteria involving integrals, open or closed sets with
+control of total mass, and measurable sets whose boundary has limit measure zero.
+The integral criteria use bounded Lipschitz tests or bounded measurable tests
+whose discontinuity sets have limit measure zero.
+
+On a locally compact Polish space, vague convergence together with convergence
+of total mass or the corresponding upper bound on its limsup is also equivalent
+to weak convergence. The theorem gives weak convergence of pushforwards by a
+measurable map whose discontinuity set has limit measure zero.
+-/
 
 public section
 

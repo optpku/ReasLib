@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.PMF.Convergence
@@ -10,6 +16,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
+
+/-!
+# Convergence of probability generating functions
+
+For probability laws on the natural numbers, convergence of every
+singleton mass and convergence on every subset are equivalent to
+pointwise convergence of the generating functions on `[0, 1]`. It also
+suffices to have pointwise convergence to the target generating function
+on one interval `[0, η)` with `0 < η < 1`. The proof of this last
+implication recovers the coefficients successively by splitting off
+initial terms and estimating the remaining tail near zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 public section
 

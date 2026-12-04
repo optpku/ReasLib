@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Definition
 public import ReasLib.CategoryTheory.Sites.AbelianTensor
 public import ReasLib.CategoryTheory.Sites.Simplicial.IntegerResolution
 
+/-!
+# Postnikov tools for the constant integer sheaf on simplicial sites
+
+This module re-exports the augmented alternating-face complex of the lower shriek
+images of the constant integer sheaves on the component sites. It also re-exports
+Postnikov towers from brutal truncations of cochain complexes, sequential homotopy
+colimits, and tensor constructions for abelian sheaves and derived categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

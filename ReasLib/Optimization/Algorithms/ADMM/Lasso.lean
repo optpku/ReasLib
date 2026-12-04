@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.SumComposition
@@ -5,6 +10,20 @@ public import ReasLib.Optimization.Proximal.L1
 public import ReasLib.Optimization.Proximal.Quadratic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Split ADMM for the Lasso
+
+The splitting of least squares with an ℓ¹ penalty introduces auxiliary
+variables `z = A x` and `w = x`. Each step solves a linear system for
+`x`, computes the quadratic proximal update for `z` by an affine
+formula, and updates `w` by soft thresholding at `λ / ρ`. The two
+multipliers are updated using their respective constraint residuals.
+
+Iteration from a prescribed five-component state gives a trajectory of
+the sum-composition ADMM scheme when the regularization weight is
+nonnegative.
+-/
 
 @[expose] public section
 

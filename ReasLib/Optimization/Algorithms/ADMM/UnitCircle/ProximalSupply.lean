@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.CausalSupply
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagSupplyInner
 import ReasLib.Optimization.Proximal.GraphInterpolation
+
+/-!
+# Nonnegative supply along the discounted proximal homotopy
+
+For square-summable input, scaling the discounted proximal map by a factor
+in `[0, 1]` produces block signals satisfying a convex graph inequality.
+When the objectives admit zero as a subgradient at the origin and each
+discount correction is bounded by half the supply weight, this inequality
+gives a nonnegative paired supply for the bilateral lag operators.
+-/
 
 public section
 

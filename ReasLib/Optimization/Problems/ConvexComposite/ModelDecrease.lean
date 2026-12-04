@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -9,6 +15,22 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Affine-model decrease for convex composites
+
+The model decrease `χ(x, d)` compares `h (f x)` with the value of the convex
+outer function at the affine step `f x + Df(x) d`. Its maximum `ψ_t(x)` over
+steps of norm at most `t` exists for nonnegative radii. At unit radius this
+maximum vanishes exactly when the first-order directional model is everywhere
+nonnegative. The module proves concavity of `χ` in the step and of `ψ_t` in the
+radius, and continuity of `ψ_t` in the base point for a continuously
+differentiable inner map.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 14.
+-/
 
 public section
 

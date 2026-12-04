@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,17 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRun
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedUniformOutput
+
+/-!
+# Stopped certificates from scheduled correction runs
+
+A scheduled stochastic correction run with horizon at least two induces a finite
+attempt stopped at the first exit from the localization set. The estimator-error
+and base-step energy bounds give the allowances for the stopped attempt. Under the
+localization and sample measurability hypotheses, a confidence parameter in
+`(0, 1)` yields a certificate with the normalized stochastic residual bound per
+unit of success probability.
+-/
 
 public section
 

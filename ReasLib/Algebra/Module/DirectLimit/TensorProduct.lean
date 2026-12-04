@@ -8,6 +8,16 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.DirectLimit
 
+/-!
+# Tensor products and direct limits of modules
+
+Over a commutative semiring `R`, tensoring on the left by a fixed module `M`
+commutes with direct limits. For a system of modules `G i` with transition maps `f`,
+`Module.DirectLimit.tensorProductRight` identifies the direct limit of `M ⊗[R] G i`
+with `M ⊗[R] DirectLimit G f`. The transition maps on the tensor products are obtained
+by tensoring the maps of the original system on the left by `M`.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Window
 public import ReasLib.Analysis.Fourier.Matrix
+
+/-!
+# Uniform-grid quadrature for the Fourier transform
+
+Sampling at `j * h` and evaluating at frequencies `i / (n * h)` turns the
+left-endpoint quadrature on `[0, n * h]` into the unnormalized DFT of the
+sampled signal multiplied by `h`.
+
+For an integrable signal and positive mesh width, the error relative to the
+continuous Fourier transform is bounded by the quadrature discrepancy on
+the window plus the integral of the signal norm outside the window.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Differentials
 
+/-!
+# Imports for vanishing of relative differentials
+
+This module re-exports the relative differentials framework and the definitions of
+immersions, open immersions, and closed immersions of algebraic spaces. It also re-exports
+the categorical theory of zero objects used to express vanishing of a sheaf of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry.AlgebraicSpace

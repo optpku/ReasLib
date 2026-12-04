@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.Compact
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
+
+/-!
+# Inner and outer radii of a support-function subdifferential
+
+For the real support function of a convex body, this module describes the subdifferential
+at zero by the global affine minorant inequality. The inner and outer radii are the
+supremum of the positive radii of closed balls centered at zero contained in the
+subdifferential and the infimum of those whose balls contain it, respectively.
+Their quotient is positive and at most one when the inner radius is positive and
+at most the outer radius.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 @[expose] public section
 

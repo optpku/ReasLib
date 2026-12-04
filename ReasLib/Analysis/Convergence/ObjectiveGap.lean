@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.GeometricRate
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Geometric bounds for objective gaps
+
+For a fixed-parameter objective, contraction of the gaps above its infimum by
+`1 - √qf` gives a geometric bound with coefficient twice the initial gap.
+If the infimum is nonnegative, the module bounds each gap by twice the
+initial objective value times `exp (-√qf * j)`.
+-/
 
 public section
 

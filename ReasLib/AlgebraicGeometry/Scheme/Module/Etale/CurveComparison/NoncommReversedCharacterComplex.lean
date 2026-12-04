@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CurveHomSign
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
 
+/-!
+# Inputs for reversing character-dual cochains
+
+Collects compact character duality and the completed group-ring setup for compact
+representations. The sign convention for Hom into degree two rescales consecutive
+differentials by `(-1)^(i+1)` for the differential out of degree `i`, with the
+comparison normalized to the identity in degree two. The exports also include
+homology comparison for additive functors that preserve homology.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 noncomputable section

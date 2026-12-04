@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.GlobalSections
 public import Mathlib.Algebra.Homology.Embedding.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 
+/-!
+# Affine setup for the completed smooth de Rham comparison
+
+This module fixes the setting for comparing crystalline cohomology with a de Rham complex
+from a smooth affine lift. It sets up a smooth algebra surjecting onto the special-fibre
+algebra, a divided-power envelope of the kernel, and compatibility with the affine scheme
+and its divided-power base.
+-/
+
 @[expose] public section
 
 noncomputable section

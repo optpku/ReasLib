@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -15,6 +16,21 @@ import ReasLib.Analysis.Convex.PolyhedralProjection
 import ReasLib.Set.FunctionLaws
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Mixed-binary linear projections
+
+A mixed-binary representation projects a rational linear system onto its
+original integer and real coordinates, eliminating auxiliary real and
+binary variables. Fixing the binary variables splits the projection into
+finitely many slices. Eliminating the auxiliary real block gives rational
+polyhedra with common left-hand-side matrices and assignment-dependent
+right-hand sides. The module also gives a representation of the empty set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Chapter 4.
+-/
 
 public section
 

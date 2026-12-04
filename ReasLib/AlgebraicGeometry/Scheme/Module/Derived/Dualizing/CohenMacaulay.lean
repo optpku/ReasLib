@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Lo
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Duality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.CohenMacaulay
 
+/-!
+# Dualizing complexes and Cohen–Macaulay loci
+
+This module re-exports duality for dualizing complexes, local concentration
+of cohomology, and the theory of Cohen–Macaulay modules. It also re-exports
+the Cohen–Macaulay locus of a locally Noetherian scheme, defined by the
+Cohen–Macaulay condition on its local rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -14,6 +15,22 @@ public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Module
 import ReasLib.Analysis.Matrix.Convergence
 import ReasLib.Optimization.Algorithms.ADMM.ReducedTransport
+
+/-!
+# ADMM convergence in the constraint images
+
+For closed proper convex objectives, an original KKT point, and positive
+penalty, a finite-memory certificate gives convergence of both constraint
+images and the scaled multiplier to a reduced KKT triple. Transporting the
+reduced limits gives vanishing residuals and second-image increments,
+convergence of objective values and multipliers, and full convergence to an
+original KKT triple when both constraint maps are injective.
+
+The primal residual and second-image increments are square summable. The
+reduced objective gaps above the limiting support planes tend to zero.
+Compatible endpoint certificates yield the image convergence and summability
+results at each fixed relaxation in the closed interval.
+-/
 
 public section
 

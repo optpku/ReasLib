@@ -13,6 +13,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Convex functions on the nonnegative ray
+
+A convex profile with closed epigraph and a finite value at a positive
+argument has value above `⊥` at zero. Closedness of the epigraph also gives
+lower semicontinuity on the ray, which ensures that a finite supremum of
+a nonempty real sublevel belongs to that sublevel. For a monotone convex
+profile, a strict increase above the value at zero gives upper boundedness
+of real sublevels. Convexity and a finite value at a positive argument
+ensure a positive point in each real sublevel strictly above the value
+at zero.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped Topology

@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 
+/-!
+# Morphisms of affine spectra as algebraic spaces
+
+A ring homomorphism `φ : A ⟶ B` induces a morphism from `Spec B` to `Spec A` as
+algebraic spaces over `Spec A`. The source has structure map `Spec.map φ`, and the
+target has the identity structure map. The lemma `Hom.specMap_eq` identifies this
+morphism with the one constructed from the underlying scheme map.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

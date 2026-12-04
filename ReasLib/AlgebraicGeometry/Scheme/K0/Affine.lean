@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
 public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup.Property.Functor
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Nested
 
+/-!
+# Grothendieck groups on affine schemes
+
+This module gathers the Grothendieck groups for perfect complexes and coherent
+sheaves together with the affine theory of perfect complexes, pullback of
+quasi-coherent complexes, and finite locally free sheaves. These imports
+provide the setting for comparing K-theory on an affine scheme with K-theory
+over its coordinate ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

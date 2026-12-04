@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Slice derivatives on a product with ℝ
+
+For a real-valued function on `E × ℝ`, where `E` is a complete real inner
+product space, `ReasLib.prodSliceDerivatives` pairs the gradient obtained
+by fixing the scalar variable with the scalar derivative obtained by fixing
+the `E` variable. The projection lemmas recover the two slice derivatives
+from the pair.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -10,6 +16,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.Omega
+
+/-!
+# The integer Helly bound for rational inequalities
+
+A rational system in dimension `n` with no integer solution and with an integer
+solution after deletion of any single row has at most `2 ^ n` rows. The proof
+clears denominators and constructs a tight integer witness for each row. Two
+witnesses with the same coordinate parities would have an integer midpoint that
+satisfies every row of the still-infeasible relaxation. The witnesses therefore
+have distinct parity vectors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

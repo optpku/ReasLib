@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
+
+/-!
+# Independence of event classes
+
+Independence of event classes is characterized by product formulas on finite
+selections. Measurable event classes closed under intersections after adjoining
+the empty event are independent exactly when their generated sigma-algebras are
+independent. Unions of classes over pairwise disjoint index blocks preserve
+independence. The generator criterion yields a singleton-event test for maps
+into a countable space with measurable singletons.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

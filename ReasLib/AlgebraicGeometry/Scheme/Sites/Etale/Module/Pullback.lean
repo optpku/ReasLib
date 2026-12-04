@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.DerivedSection
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 
+/-!
+# Inverse image of étale sheaves of modules
+
+For sheaves of modules over a fixed ring on the small étale site, the two
+composites of inverse-image functors around a cartesian square of schemes
+are naturally isomorphic. The module also constructs the comparison
+isomorphism between taking inverse image and forgetting the module structure
+when the forgetful functor preserves the relevant left Kan extensions and
+sheafification.
+-/
+
 @[expose] public section
 
 open CategoryTheory

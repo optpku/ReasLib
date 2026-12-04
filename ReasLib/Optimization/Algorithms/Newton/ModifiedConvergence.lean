@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Tactic.Linarith
 public import ReasLib.Optimization.Algorithms.Newton.Modified
 public import ReasLib.Optimization.LineSearch.ExactConvergence
+
+/-!
+# Gradient convergence for modified Newton iteration
+
+A positive-definite corrected Hessian makes the modified Newton direction
+a descent direction at each nonstationary iterate. A uniform lower bound
+on normalized descent keeps the directions at a fixed positive angle
+margin from orthogonality to the negative gradient. With exact line
+search, this implies that the gradients tend to zero when the iterates
+lie in an open twice continuously differentiable domain and the relative
+initial sublevel set is compact.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 3
+-/
 
 public section
 

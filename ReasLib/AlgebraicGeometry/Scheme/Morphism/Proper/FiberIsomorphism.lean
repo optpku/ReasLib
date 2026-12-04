@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Fibres and base change for proper morphisms
+
+This module reexports the maps on scheme-theoretic fibres induced by pullback squares,
+including the associated fibre stalk construction. It also makes available the theories
+of flat and proper morphisms and of locally Noetherian and Noetherian schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

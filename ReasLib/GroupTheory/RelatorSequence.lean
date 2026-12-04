@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
+
+/-!
+# Minimal sequences of relator conjugates
+
+An `R`-conjugate sequence is a finite list in which each element is conjugate
+to a relator in `R`. Its ordered product lies in the normal closure of `R`.
+The sequence is minimal if every shorter `R`-conjugate sequence has a
+different product.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 5.
+-/
+
 
 public section
 

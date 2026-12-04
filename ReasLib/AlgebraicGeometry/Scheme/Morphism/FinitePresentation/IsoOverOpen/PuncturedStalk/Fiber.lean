@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.IsoOverOpen.PuncturedStalk.FiniteFamily
 
+/-!
+# Scheme fibers and base change to punctured stalks
+
+This module re-exports scheme-theoretic fibers, formed by pullback along the spectrum of a
+point's residue field. It also gathers the finite-family setup for changing base to the
+punctured stalks at closed points for morphisms of finite presentation that are isomorphisms
+over an open subscheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

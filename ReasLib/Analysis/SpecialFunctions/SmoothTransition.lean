@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Tactic.FieldSimp
+
+/-!
+# A smooth exponential cutoff
+
+The function `exp (-1 / x)` for positive `x`, extended by zero on the
+nonpositive half-line, agrees with `expNegInvGlue`. It is infinitely
+differentiable, and every iterated derivative vanishes at zero. Its Taylor
+series at zero is identically zero, while the cutoff is positive immediately
+to the right, so it fails to be analytic at zero.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.5.
+-/
 
 public section
 

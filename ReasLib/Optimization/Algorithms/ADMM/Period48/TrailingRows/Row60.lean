@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,16 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointCertificate
+
+/-!
+# Midpoint certificate for elimination row 60
+
+The integer lists record columns 48 through 95 of row 60 of `2K - I₉₆`
+through the first 48 fraction-free elimination steps. Each successive list
+is checked using the pivot, preceding divisor, and corresponding pivot-row
+entries. The final list verifies the right half of the recorded midpoint row.
+Symmetry verifies the left half, giving equality in all 96 columns.
+-/
 
 @[expose] public section
 

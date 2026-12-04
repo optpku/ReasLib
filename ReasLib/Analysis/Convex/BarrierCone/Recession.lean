@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.BarrierCone.Inner
@@ -11,6 +17,19 @@ public import ReasLib.Analysis.Convex.RecessionCone.Basic
 public import ReasLib.Analysis.Convex.PolarCone
 import ReasLib.Algebra.Order.Archimedean
 import Mathlib.Analysis.LocallyConvex.Separation
+
+/-!
+# Barrier cone polarity and recession directions
+
+For a nonempty closed convex set in a real Hilbert space, the negative
+polar of its barrier cone is its translation recession cone. A functional
+bounded above on the set pairs nonpositively with every recession direction.
+Conversely, the residual of the projection detects translations that leave
+the set.
+
+In real locally convex spaces, the module proves the corresponding equality
+for the ray recession cone using the algebraic dual and negative evaluation.
+-/
 
 open scoped InnerProductSpace Pointwise
 

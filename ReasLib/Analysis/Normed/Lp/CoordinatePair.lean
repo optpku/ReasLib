@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.LpEquiv
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Pairing finite coordinate families in ℓ²
+
+Two real coordinate families `(x, y)` are continuously linearly equivalent
+to the finite exponent-two `lp` space of real pairs via the map
+`i ↦ (y i, x i)`. The inverse recovers the two families from the second and
+first components of each pair, respectively.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 public section
 

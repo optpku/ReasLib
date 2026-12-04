@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Specialization.Surjec
 public import ReasLib.Topology.Category.ProfiniteGrp.PrimeToP
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Imports for smooth proper specialization
+
+This module brings together étale fundamental group specialization, geometric
+reducedness, and smooth morphisms. It also re-exports the maximal prime-to-`p`
+quotient of a profinite group, constructed as the inverse limit of its finite
+quotients of order coprime to `p`.
+-/
+
 @[expose] public section
 
 noncomputable section

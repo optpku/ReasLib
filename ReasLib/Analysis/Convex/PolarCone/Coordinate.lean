@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -10,6 +15,24 @@ public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 import ReasLib.Algebra.Order.OrderedField
 import ReasLib.Analysis.Convex.InnerPolarCone.Bipolar
 import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Negative coordinate polars of sums and intersections
+
+A vector belongs to the negative coordinate polar when its dot product
+with every point of the set is nonpositive. For a finite family of
+nonempty convex cones, the negative polar of the Minkowski sum equals
+the intersection of their negative polars.
+
+The double negative polar of a nonempty convex cone recovers its closure.
+Consequently, the negative polar of the intersection of the closures
+of finitely many nonempty convex cones is the closure of the sum of
+their negative polars.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

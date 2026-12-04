@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Pullback.Complex
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.LeftDerived
 public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
 
+/-!
+# Cartesian modules, lower shriek, and tensor products on ringed simplicial sites
+
+This module re-exports restriction comparisons for cartesian modules and their derived categories,
+exactness results for lower shriek, and restriction morphisms of ringed topoi. It also exposes the
+monoidal module adjunction on cochain complexes and the interfaces for left-derived functors and
+derived adjunctions.
+-/
+
 set_option backward.privateInPublic true
 
 @[expose] public section

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Matrix form of an integer Euclidean step
+
+Right multiplication by a unimodular integer matrix sends the row `(a, b)` to
+`(b, a - ⌊a / b⌋ * b)` for nonzero `b`, using floor division. Each step matrix
+has determinant `-1` and an explicit integer inverse. A finite Euclidean-step
+sequence records the successive pairs up to a zero second entry and determines an
+ordered product of the step matrices.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.5.1.
+-/
 
 @[expose] public section
 

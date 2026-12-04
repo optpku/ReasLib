@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -11,6 +16,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Complexity of the canonical stopped restart
+
+For a confidence parameter in `(0, 1)`, the independent restart terminates
+almost surely and its expected attempt count is at most `1 / (1 - confidence)`.
+The returned pair's squared KKT residual has mean bounded by the stochastic
+complexity constant divided by `(1 - confidence) * (K - 1)`. Rounding up a
+confidence-adjusted horizon gives a stochastic `ε`-KKT pair.
+
+At fixed confidence, expected stochastic-gradient work is `O(ε⁻³)`.
+Expected active transitions, constraint and Jacobian evaluations, exact
+linear solves, and localization membership tests are each `O(ε⁻²)`.
+-/
 
 public section
 

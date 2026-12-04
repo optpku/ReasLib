@@ -9,6 +9,18 @@ module
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.FlatCompatibility
 
+/-!
+# Flat inverse systems and dimension functions
+
+This module sets up a directed inverse system of schemes affine over a common
+base, with flat transition maps. The dimension-function setup assumes that the
+base, stages, and limit are universally catenary and that the stage and limit
+maps to the base are flat. It uses the pullback of the base dimension function
+at each stage and assumes zero-shift compatibility for the stage, transition,
+and limit maps. This compatibility means the source and target dimension
+functions agree at the generic points of the fibers and their images.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Radon
+
+/-!
+# Radon's theorem
+
+A set with at least `finrank 𝕜 E + 2` points in a finite-dimensional
+ordered vector space can be partitioned into two disjoint subsets
+whose convex hulls intersect. The theorem applies to infinite sets
+as well. The proof partitions an affinely dependent finite subset
+and then assigns the remaining points to one part.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.14.
+-/
 
 @[expose] public section
 

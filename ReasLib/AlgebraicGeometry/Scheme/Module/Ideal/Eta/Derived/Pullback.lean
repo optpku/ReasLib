@@ -10,6 +10,14 @@ import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int.BaseChange.
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ideal.Eta.Derived
 
+/-!
+# Pullback of divisor complex charts and derived décalage
+
+This module re-exports the pullback framework for complex charts along effective Cartier divisors
+and derived décalage for ideal sheaves on schemes. The latter includes the comparison with
+ring-level derived décalage on principal affine schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

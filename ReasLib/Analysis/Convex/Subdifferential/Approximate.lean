@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -8,6 +14,22 @@ public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
 public import ReasLib.Analysis.Convex.Sublevel
 public import Mathlib.Tactic.Linarith
 public meta import Mathlib.Tactic.Eqns
+
+/-!
+# Approximate subgradients of convex functions
+
+An `ε`-subgradient at a finite point of a convex function gives a global
+affine minorant whose value at that point is lower by `ε`. In real
+coordinates the approximate subdifferential is a sublevel set of the
+Fenchel conjugate of the translated and normalized function. These sets
+are closed and convex, grow with `ε`, and intersect over all positive
+`ε` to give the ordinary subdifferential. Their support function is the
+supremum of the directional pairings with the approximate subgradients.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 @[expose] public section
 

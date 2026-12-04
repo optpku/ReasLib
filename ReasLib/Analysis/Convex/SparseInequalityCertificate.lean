@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionFunction.Sublevel
@@ -35,6 +41,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Push
 import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.Fintype.EquivFin
+
+/-!
+# Sparse infeasibility certificates for convex inequalities
+
+For a family of closed proper convex functions on `ℝⁿ`, consider the system
+`fᵢ(x) ≤ 0` on a nonempty closed convex set `C`. If `C` has no nonzero
+recession direction along which every `fᵢ` is nonincreasing, exactly one of
+two alternatives holds. The system is feasible, or a nonnegative weighted
+sum of at most `n + 1` constraints has a uniform positive lower bound on `C`.
+
+The file also relates finite and finitely supported representations of these
+certificates and derives feasibility from strict feasibility at every positive
+tolerance for subfamilies of size at most `n + 1`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 21.
+-/
 
 public section
 

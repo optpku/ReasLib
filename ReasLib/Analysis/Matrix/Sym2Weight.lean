@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Data.Sym.Sym2
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Edge weights from real matrices
+
+`Matrix.toSym2Weight` assigns a weight to an unordered pair of vertices by
+averaging the two orientations of the corresponding matrix entry. This
+recovers the original entries for symmetric matrices and gives nonnegative
+weights whenever all entries are nonnegative. On a complete simple graph
+the construction uses the off-diagonal entries as edge weights.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.2.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gateaux.Segment
@@ -6,6 +11,17 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FunProp
+
+/-!
+# Integrating Gâteaux derivatives along segments
+
+On a convex set, a linewise continuous field of continuous linear maps gives
+a continuous integrand when evaluated along the segment from `x` to `y`
+on the fixed displacement `y - x`. If the field is the within-set Gâteaux
+derivative of `F` and the codomain is complete, the integral of this
+integrand over `[0, 1]` equals `F y - F x`. The fundamental theorem of
+calculus applies to the restriction of `F` to the segment.
+-/
 
 public section
 

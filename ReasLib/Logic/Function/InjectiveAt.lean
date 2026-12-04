@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Set.Insert
 public import Mathlib.Logic.ExistsUnique
+
+/-!
+# Injectivity at a point
+
+A function is injective at a point when that point is the only preimage of its image.
+The module characterizes this condition by a singleton fiber, an existence and uniqueness
+statement, and the inequality of images for all other points. A globally injective function
+is injective at every point.
+-/
 
 @[expose] public section
 

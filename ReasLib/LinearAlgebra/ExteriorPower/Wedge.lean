@@ -8,6 +8,17 @@ module
 
 public import ReasLib.LinearAlgebra.ExteriorPower.FormWedge
 
+/-!
+# Exterior multiplication of forms
+
+The module defines pure exterior forms from tuples of module elements. In degree zero
+the empty tuple gives the scalar unit, in degree one a singleton gives its sole
+entry, and in higher degrees the tuple gives the usual exterior power generator.
+
+The wedge product is bilinear and sends two pure forms to the form of their
+concatenated tuples. The result is indexed by the sum of their degrees.
+-/
+
 @[expose] public section
 
 universe u

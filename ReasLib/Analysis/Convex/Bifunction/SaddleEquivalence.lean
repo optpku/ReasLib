@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Pairing
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
 public import ReasLib.Analysis.Convex.Bifunction.SaddleFunction
+
+/-!
+# Saddle equivalence of bifunctions
+
+Two extended-real concave-convex kernels on finite-dimensional real coordinate spaces
+are saddle equivalent when their concave closures in the first variable agree and
+their convex closures in the second variable agree. The module also defines the
+corresponding relation that allows either saddle orientation.
+
+A concave-convex kernel is closed if it is saddle equivalent to both of its partial
+closures. When both closures are concave-convex, closedness is characterized by two
+identities: applying the closures successively in either order gives the same result
+as applying the outer closure alone. Closedness is invariant under saddle equivalence.
+
+The class `omegaClassOfConvexBifunction F` consists of the kernels saddle equivalent to
+the sectionwise Fenchel pairing of `F`.
+-/
 
 @[expose] public section
 

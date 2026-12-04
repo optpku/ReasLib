@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.Sou
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Compactification
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint.Composition
 
+/-!
+# Common refinements of compactifications
+
+For a separated finite-type scheme over a field, `denseCommonCompactification`
+uses cofilteredness of the category of compactifications and initiality of the dense
+compactifications to choose a common refinement with dense interior.
+`denseCommonToLeft` and `denseCommonToRight` give its maps to the two
+compactifications. The ambient map of any refinement commutes with the structure
+morphisms to the base field spectrum.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open DerivedCategory.Bounded.CohomologyIn

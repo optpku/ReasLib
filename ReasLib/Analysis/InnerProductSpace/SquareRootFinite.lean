@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.LinearAlgebra.Matrix.PosDef.LowerBound
 public import ReasLib.LinearAlgebra.Matrix.PosDef.Sqrt
+
+/-!
+# Invertible square-root factors from matrix lower bounds
+
+A real matrix bounded below in Loewner order by a positive multiple of the
+identity defines a Euclidean operator with an invertible self-adjoint
+square-root factor. The operator is the pushforward of the identity by that
+factor, hence is its product with its adjoint.
+-/
 
 public section
 

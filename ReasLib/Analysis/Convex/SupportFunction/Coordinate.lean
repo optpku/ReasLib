@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction
@@ -16,6 +21,23 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.PolarCone.Coordinate
 import Mathlib.Analysis.Convex.Cone.Closure
 import ReasLib.Analysis.Convex.InnerPolarCone
+
+/-!
+# Support functions on real coordinate spaces
+
+The support in direction `p` is the supremum of the dot products with `p`.
+The extended-real form records unbounded directions and agrees with the real
+form on nonempty sets with bounded dot-product images. Its upper bounds
+describe containing half-spaces, and its unit sublevel is the polar set.
+
+The module relates support to boundedness and closure and gives formulas for
+Minkowski addition, translations, and reflection. The support function of a
+nonempty convex cone is the indicator of its negative polar cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 13, Section 15, and Section 20.
+-/
 
 open scoped Pointwise
 

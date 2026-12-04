@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Combination
@@ -8,6 +13,21 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import ReasLib.Optimization.Duality.Fenchel
 public import ReasLib.Optimization.Duality.PrimalDualGap
 public import ReasLib.Optimization.EstimatingCertificate
+
+/-!
+# Weighted primal-dual gap certificates
+
+The certificate is a weighted sum of inner products between sampled
+subgradients and displacements to a comparison point. For normalized
+nonnegative weights, the slice and aggregate inequalities bound the gap at
+the weighted dual average by the supremum of this certificate over the primal
+set.
+
+Bounds on certificate suprema or attained maxima also control the primal
+and dual deviations and give gap convergence when the bounds tend to zero.
+A normalized linear estimating certificate supplies a related bound for
+the Fenchel gap of a composite objective.
+-/
 
 noncomputable section
 

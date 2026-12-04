@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+
+/-!
+# Derivative of the inverse Hessian
+
+For a real-valued function on a real Hilbert space that is `C³` at a point
+with invertible Hessian, the inverse-Hessian field is Fréchet differentiable
+there. In direction `h` its derivative is `-H⁻¹ (DH[h]) H⁻¹`, where `H` is
+the Hessian at the point and multiplication denotes operator composition.
+-/
 
 public section
 

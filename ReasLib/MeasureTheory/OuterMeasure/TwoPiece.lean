@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Data.Set.TwoPiece
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
 public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Two-piece witnesses for failure of Carathéodory measurability
+
+A set `E` fails the Carathéodory criterion for an outer measure exactly
+when some test set `T` has strictly smaller outer measure than the sum
+of the outer measures of `T ∩ E` and `T \ E`. These two disjoint pieces
+give a finite witness to failure of additivity. Adding empty sets gives
+a countable witness with the same union and sum.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Chapter 7.
+-/
 
 public section
 

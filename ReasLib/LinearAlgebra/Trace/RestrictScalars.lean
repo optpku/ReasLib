@@ -12,6 +12,19 @@ public import Mathlib.RingTheory.Norm.Transitivity
 public import Mathlib.RingTheory.Trace.Defs
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Trace under restriction of scalars
+
+Let `S` be a commutative `R`-algebra that is free over `R`, and let `A` be a free
+`S`-module with compatible scalar actions. The `R`-linear trace of an endomorphism
+obtained by restricting scalars from `S` to `R` is the algebra trace of the original
+`S`-linear trace.
+
+For finite bases, this follows by replacing each matrix entry by its multiplication
+matrix over `R` and summing the traces of the diagonal blocks. The theorem also covers
+infinite bases using Mathlib's zero convention for the corresponding traces.
+-/
+
 @[expose] public section
 
 universe u v w

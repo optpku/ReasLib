@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import Mathlib.Data.Set.Pairwise.Basic
 public import Mathlib.Topology.DerivedSet
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Isolation distances and disjoint closed balls
+
+The isolation distance of a point is its infimum distance to the set with
+that point removed. Closed balls centered at distinct points of the set and
+with radii one quarter of their isolation distances are pairwise disjoint.
+Any two points in different balls are separated by at least half the distance
+between the centers. For a closed set, a ball of this radius also misses the
+derived set whenever the isolation distance at its center is positive.
+-/
 
 public section
 

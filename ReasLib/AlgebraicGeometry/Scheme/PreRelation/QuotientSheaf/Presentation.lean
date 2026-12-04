@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.Etale
 
+/-!
+# Étale presentations of quotient sheaves
+
+This module reexports the étale quotient-sheaf API, including étale equivalence relations
+on schemes over a base and the kernel-pair and local-surjectivity machinery used to
+describe presentations on the étale site.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry

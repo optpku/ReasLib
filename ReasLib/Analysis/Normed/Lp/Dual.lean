@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Data.ENNReal.Holder
@@ -13,6 +19,20 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Dual norms of finite ℓᵖ spaces
+
+The dot product with a coefficient vector defines a linear functional on finite real
+ℓᵖ space. For `1 ≤ p`, its dual norm, the supremum of the pairing over the closed
+unit ball, and the ball's support function all give the conjugate ℓᑫ norm. The
+formulas include the exchange of ℓ¹ and ℓ∞ at the endpoints. Coordinate sign
+vectors realize the ℓ¹ value in the ℓ∞ unit ball.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 1, 2, and 10.
+-/
 
 @[expose] public section
 

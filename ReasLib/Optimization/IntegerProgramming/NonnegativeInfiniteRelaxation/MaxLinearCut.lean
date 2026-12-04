@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.NonnegativeInfiniteRelaxation
@@ -5,6 +11,21 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A maximum-of-linear-forms cut for the nonnegative infinite model
+
+For the base point `f = (1/4, 1/2)`, the maximum of `4 r₁ + 4 r₂` and
+`4 r₁ - 4 r₂` is sublinear. Its shifted unit sublevel set is given by
+`x₁ + x₂ ≤ 1` and `x₁ ≤ x₂`. The interior contains no nonnegative
+integer point, so the function defines a valid inequality for the
+two-dimensional nonnegative infinite model.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

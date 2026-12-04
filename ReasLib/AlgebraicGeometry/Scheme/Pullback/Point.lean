@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 
+/-!
+# Points of scheme pullbacks
+
+For schemes `X` and `Y` over `S`, a pair of points `x ∈ X` and `y ∈ Y`
+lifts to a point of the scheme fiber product `X ×ₛ Y` exactly when the two
+points have the same image in `S`. The theorem `exists_point_iff` gives this
+criterion for the two projections of the pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

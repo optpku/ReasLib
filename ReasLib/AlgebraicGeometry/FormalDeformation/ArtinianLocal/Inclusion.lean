@@ -12,6 +12,20 @@ public import Mathlib.RingTheory.HopkinsLevitzki
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal
 
+/-!
+# Artinian local algebras as complete local algebras
+
+The maximal ideal of a commutative Artinian local ring is nilpotent, so its
+maximal-adic filtration eventually vanishes and the ring is complete for that
+filtration. This module registers completeness for the carrier of an
+`ArtinianLocalAlgCat Λ k` object.
+
+The construction `ArtinianLocalAlgCat.toComplete` uses this completeness and
+the Noetherian property of Artinian rings to view the same `Λ`-algebra as an
+object of `CompleteLocalAlgCat Λ k`, with the same identification of its
+residue field with `k`.
+-/
+
 @[expose] public section
 
 open CategoryTheory IsLocalRing

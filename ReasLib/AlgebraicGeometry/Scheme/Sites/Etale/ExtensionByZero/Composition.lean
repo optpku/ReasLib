@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
+/-!
+# Composition of étale extension by zero
+
+For composable étale maps `j : A ⟶ B` and `k : B ⟶ C`, the comparison for
+sheaves of modules relates extension by zero along `j ≫ k` to successive
+extension by zero along `j` and `k`. The setup uses weak sheafification on
+all three small étale sites and left Kan extensions along the opposites of
+the three étale restriction functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

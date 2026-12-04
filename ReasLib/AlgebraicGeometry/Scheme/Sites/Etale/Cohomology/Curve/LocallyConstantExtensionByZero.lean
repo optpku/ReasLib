@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Sites.LocallyConstant.Basic
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.Topology.Connected.Basic
 
+/-!
+# Locally constant étale coefficients and extension by zero on curves
+
+This module re-exports local constancy on a site, expressed by covers
+on which the sheaf is isomorphic to a constant sheaf. It brings this
+interface together with the extension-by-zero imports for modular
+coefficients and reduced schemes, and with finiteness and connectedness
+conditions.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

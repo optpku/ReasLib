@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Topology.Order.RealHalfLine
@@ -6,6 +11,20 @@ public import Mathlib.Topology.ContinuousMap.CompactlySupported
 
 import Mathlib.Topology.ContinuousMap.Ordered
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+
+/-!
+# Compactly supported continuous maps on the half-line
+
+The supremum metric on compactly supported continuous maps is induced by their
+inclusion into bounded continuous maps. On the nonnegative real half-line,
+restriction to `[0, n]` and extension by zero are inverse operations between
+maps vanishing on `[n, ∞)` and interval maps vanishing at the right endpoint.
+Extension by zero preserves the supremum distance.
+
+Each of these tail-vanishing subspaces is separable. Every compactly supported
+map vanishes on such a tail for some natural number `n`, so the full space
+of real-valued maps is separable in the supremum metric.
+-/
 
 public section
 

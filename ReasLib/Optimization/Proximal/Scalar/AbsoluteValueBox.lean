@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Scalar.Linear
@@ -8,6 +14,20 @@ public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.Distance
 public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.Data.Real.Sign
+
+/-!
+# Proximal mapping of absolute value on a symmetric interval
+
+The scalar penalty combines `λ |·|` with the extended indicator of a
+symmetric interval of radius `α`. Its unique proximal point is obtained by
+soft thresholding and clipping the resulting magnitude at `α`, keeping the
+input sign. An infinite radius gives ordinary soft thresholding. The proof
+reduces the minimization to the nonnegative radial variable.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

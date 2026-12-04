@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Order.Real
 public import ReasLib.Optimization.Problems.ADMM.MatrixProblem
+
+/-!
+# Reduced ADMM trajectories
+
+A reduced trajectory records the two constraint images and the scaled multiplier.
+At each step the new images satisfy two subgradient inclusions, and the multiplier
+is incremented by the relaxation factor times their sum. Taking a suffix preserves
+these update conditions.
+
+The reduced KKT conditions require the two images to sum to zero and the negative
+scaled multiplier to be a common subgradient. `HasConvergenceLimits` records
+convergence to such a triple, decay of the residual, and convergence to zero of
+both multiplier-tilted extended-real objective differences.
+-/
 
 @[expose] public section
 

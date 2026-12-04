@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseResidual
@@ -6,6 +11,17 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 import ReasLib.Algebra.BigOperators.BoundedSum
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# KKT residual bounds for stopped LALM
+
+At the endpoint of an active transition with an active predecessor, the squared
+Karush–Kuhn–Tucker residual is bounded by a constant times the squared steps and
+clipped estimator errors from those two transitions. Summing over the stopped
+prefix counts each energy term at most twice. Integrating this bound and applying
+the scheduled energy estimates gives a bound on the total expected residual
+energy.
+-/
 
 public section
 

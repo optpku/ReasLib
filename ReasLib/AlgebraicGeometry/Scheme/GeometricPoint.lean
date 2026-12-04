@@ -11,6 +11,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldValuedPoint
 public import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.CategoryTheory.Limits.Elements
 
+/-!
+# Geometric points and étale neighborhoods
+
+A geometric point of a scheme is a morphism from the spectrum of an
+algebraically closed field. The category `GeometricPoint` takes its morphisms
+from the category of field-valued points, so the forgetful functor is fully
+faithful.
+
+An étale neighborhood of a geometric point is an étale scheme over the base
+together with a chosen lift of the point. These neighborhoods form the category
+of elements of the lift functor, with morphisms over the base that preserve
+the chosen lifts.
+-/
+
 open CategoryTheory Opposite
 
 universe u

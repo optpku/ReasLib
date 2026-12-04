@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
@@ -5,6 +10,15 @@ public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Analytic.Polynomial
+
+/-!
+# Analytic order of real polynomials
+
+The analytic order of a real polynomial at a center is the least index with a
+nonzero coefficient in its Taylor translate, provided the translate is nonzero.
+Factoring the translate by the corresponding power of the indeterminate
+leaves a polynomial whose value at zero is nonzero.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IntersectionCut
@@ -7,6 +13,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Optimization.Constraints.ValidInequality.FiberSlack
+
+/-!
+# Periodic separation for intersection cuts
+
+A ray has a positive lattice period when a positive multiple of it has integral
+coordinates on the designated integer prefix. Reducing nonnegative ray coefficients
+modulo these periods bounds the region in which prefix discrepancies must be checked.
+
+For a valid normalized inequality with nonnegative coefficients, a single positive
+penalty on the prefix `L1` distance separates all lattice points from the ray
+representations at threshold one. The corresponding open convex tube has a closure
+that contains the closed coefficient sublevel set and has mixed-integer-free
+interior containing the apex.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 open Filter
 open scoped BigOperators Matrix

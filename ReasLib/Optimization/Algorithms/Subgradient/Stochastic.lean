@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
+
+/-!
+# Stochastic projected subgradient iterates
+
+All sample paths start at the same feasible point. At each stage, the direction
+depends on the index, the current feasible iterate, and the sample. The next
+iterate is the metric projection of the resulting trial point onto the
+feasible set. The module gives the recursion in both the feasible subtype and
+the ambient Hilbert space and defines positivity of the step-size schedule.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

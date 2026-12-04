@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Group.PosPart
@@ -5,6 +11,19 @@ public import Mathlib.Topology.ContinuousMap.Ordered
 public import ReasLib.Optimization.Constraints.FeasibleSet
 public import ReasLib.Optimization.Constraints.Penalty
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Penalty functions for inequality constraints
+
+For a finite family of continuous constraints `g i x ≤ 0`, the nonsmooth penalty sums the
+positive parts of the constraint values, while the quadratic penalty sums their squares.
+Both define nonnegative continuous functions whose zero set is exactly the feasible set.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 1.
+-/
 
 @[expose] public section
 

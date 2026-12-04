@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import ReasLib.Optimization.Constraints.LinearEquality
 public import ReasLib.Optimization.EqualityConstrained.NullSpace
+
+/-!
+# Projected gradient for linear equality constraints
+
+A run for `Aᵀ x = b` starts at a feasible point and uses a fixed full-column-rank
+matrix `Z` with `Aᵀ Z = 0`. The search direction `-Z Zᵀ ∇f(x)` lies in the
+constraint null space. A stage is active when this direction's norm exceeds
+the tolerance, and the next iterate takes the recorded positive step
+along it.
+-/
 
 @[expose] public section
 

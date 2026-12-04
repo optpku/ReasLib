@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 public import ReasLib.RingTheory.Depth
 public import Mathlib.GroupTheory.Torsion
 
+/-!
+# Picard torsion on punctured spectra
+
+This module re-exports punctured spectra, pullback on Picard groups, module
+depth, and group torsion. In the Picard group, torsion means that a positive
+tensor power of a line bundle is isomorphic to the trivial line bundle.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry.Scheme CategoryTheory

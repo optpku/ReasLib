@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
+
+/-!
+# Bias and noise in linear reconstruction
+
+For a bounded forward operator `K` and a bounded reconstruction operator
+`R`, the estimation error is the reconstruction of the noisy data minus
+the true input. It splits into the truncation error `(R ∘ K - I) fTrue`
+from noiseless data and the noise error obtained by applying `R` to the
+additive perturbation.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 1 and 7.
+-/
 
 public section
 

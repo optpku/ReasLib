@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Defs
@@ -7,6 +13,23 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import ReasLib.Probability.HasLaw
 
 import Mathlib.MeasureTheory.Measure.AEMeasurable
+
+/-!
+# Finite-dimensional laws
+
+Restricting a coordinatewise measurable real-valued family to a finite set
+of indices gives a joint law by pushforward. The mass of a closed lower orthant
+is the probability of the simultaneous coordinate bounds. Under a probability
+measure, the resulting joint distribution function takes values in `[0, 1]`.
+
+For a process indexed by nonnegative real times, evaluation at a time tuple
+factors through restriction to its finite set of times. The corresponding
+pushforward recovers the order and repetitions of the time tuple.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 2 and 21.
+-/
 
 public section
 

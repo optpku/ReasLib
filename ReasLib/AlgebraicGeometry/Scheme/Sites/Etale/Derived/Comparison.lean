@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites.Exactness
 public import ReasLib.CategoryTheory.Sites.Over.Derived.Unbounded
 
+/-!
+# Derived comparison tools for étale sites
+
+This module collects the comparison between restriction to the small étale site
+and base change on the big étale slices. It also re-exports derived inverse image
+for abelian sheaves, the sections comparisons for continuous functors of sites,
+and the unbounded derived functor framework on slice sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme

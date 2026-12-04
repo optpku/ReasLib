@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.InteriorPoint
@@ -14,6 +20,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Order.Field
+
+/-!
+# Barrier and augmented-Lagrangian minimizers on the orthant
+
+The objective `x₀ - x₁ + x₁²` on the two-dimensional nonnegative orthant is minimized at
+`(0, 1/2)`. This module computes the logarithmic barrier minimizer for every positive
+parameter and proves that it converges to the constrained optimizer as the parameter
+tends to infinity. It also computes an unconstrained minimizer of the augmented
+Lagrangian with initial multiplier `(1, 1)` and identifies when this minimizer equals
+the constrained optimizer.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 public section
 

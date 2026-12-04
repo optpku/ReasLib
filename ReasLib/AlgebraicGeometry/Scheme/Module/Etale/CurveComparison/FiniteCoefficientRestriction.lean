@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Dual
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCyclotomic
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+/-!
+# Finite coefficients, cyclotomic twists, and traces
+
+This module reexports change of rings for modules, including restriction of
+scalars. It also exposes cyclotomic twists of finite geometric inputs and the
+roots-of-unity trace infrastructure used in étale pairings.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

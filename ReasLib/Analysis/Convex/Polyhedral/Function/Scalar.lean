@@ -15,6 +15,19 @@ import ReasLib.Analysis.Convex.Polyhedral.Function.Indicator
 import ReasLib.Analysis.Convex.HomogeneousHull.Closure
 import ReasLib.Analysis.Convex.EpigraphHull.Recession
 
+/-!
+# Right scaling and recession of polyhedral convex functions
+
+A proper polyhedral convex function stays polyhedral under nonnegative right
+scalar multiplication. Positive scaling dilates its epigraph, and zero scaling
+gives the extended indicator of the origin. Its recession function is also
+polyhedral, since its epigraph is the recession cone of the original epigraph.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 public section
 
 open scoped Pointwise

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.GroupTheory.CyclicWord
 import all ReasLib.GroupTheory.CyclicWord
 public import Mathlib.GroupTheory.Commutator.Basic
+
+/-!
+# Single commutators in free groups
+
+A free-group element is a single commutator exactly when the reduced cyclic
+word of its conjugacy class has a representative of the form
+`u v w u⁻¹ v⁻¹ w⁻¹`. The three factors are lists of signed letters and may
+be empty. The module calls this pattern a Wicks triple factorization.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 public section
 

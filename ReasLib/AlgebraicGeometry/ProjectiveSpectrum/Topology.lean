@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
 public import Mathlib.Topology.Irreducible
 
+/-!
+# Zariski topology and irreducibility on the projective spectrum
+
+This module re-exports the Zariski topology on the projective spectrum, with its zero loci,
+vanishing ideals, and basic opens. It also re-exports the general theory of irreducible
+subsets and irreducible components in topological spaces.
+-/
+
 @[expose] public section
 
 universe u v

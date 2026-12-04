@@ -10,6 +10,13 @@ public import ReasLib.AlgebraicGeometry.GeneralLinear.GroupScheme
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Descent
 
+/-!
+# General linear group schemes and torsors
+
+This module brings together the general linear group scheme, the theory of group scheme torsors,
+and descent for finite locally free modules.
+-/
+
 @[expose] public section
 
 noncomputable section

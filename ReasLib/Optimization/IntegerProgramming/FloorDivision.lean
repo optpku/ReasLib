@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Bounds for a scaled floor quotient
+
+If the positive divisor `x` is at most `u`, then `⌊u / x⌋ * x` is strictly
+greater than `u / 2`. The module also bounds the remainder `u - ⌊u / x⌋ * x`
+by `u / 2` and provides both bounds together.
+-/
 
 public section
 namespace ReasLib.Optimization.IntegerProgramming

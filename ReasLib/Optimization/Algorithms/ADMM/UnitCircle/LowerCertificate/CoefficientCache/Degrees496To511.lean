@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -9,6 +10,15 @@ module
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientTree
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees481To496
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees497To512
+
+/-!
+# Chebyshev coefficient trees for degrees 496 through 511
+
+The integer monomial coefficients of the first-kind Chebyshev polynomials
+$T_{496}$ through $T_{511}$ are stored in lookup trees. Leaves are ordered by
+increasing exponent. Each row has a proof that it represents the corresponding
+coefficient list used in the lower determinant certificate.
+-/
 
 @[expose] public section
 

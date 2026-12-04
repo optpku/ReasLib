@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
@@ -17,6 +22,21 @@ import Mathlib.LinearAlgebra.Basis.SMul
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Normed.ClosedBall
+
+/-!
+# Reduced lattice bases
+
+The reduction conditions bound the off-diagonal Gram–Schmidt coefficients
+by one half and impose a norm comparison on adjacent vectors. In dimension
+two, integer shears and swaps produce a reduced basis with the same
+integer span. The module also gives angle bounds and a nonobtuse choice
+of basis in this dimension.
+
+In arbitrary finite dimension, the reduction inequalities control the
+first basis vector in terms of a shortest nonzero lattice vector, bound
+the integer coordinates of shortest vectors, and bound the product of
+basis norms in terms of the determinant.
+-/
 
 open scoped Matrix
 

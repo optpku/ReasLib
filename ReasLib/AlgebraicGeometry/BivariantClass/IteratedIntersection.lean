@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.Intersection
 public import ReasLib.AlgebraicGeometry.Scheme.IteratedIntersection
 
+/-!
+# Degrees of iterated intersections
+
+`IteratedIntersection.degree` sums the integer degrees of a nonempty ordered
+family indexed by `Fin (n + 1)`. The recursion adds the last degree to the degree
+of the preceding subfamily, with a singleton contributing its sole degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

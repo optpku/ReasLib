@@ -21,6 +21,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 
+/-!
+# Constant module coefficients on the small étale site
+
+This module brings together constant sheaves and the cohomology of module
+sheaves, computed using their underlying abelian sheaves. The geometric
+imports provide the small étale site and the finite-type, separated, proper,
+and dimension conditions used for schemes over an algebraically closed field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory GrothendieckTopology

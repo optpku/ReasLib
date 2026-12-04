@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -14,6 +15,15 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentR
 import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondGradientScaleSubstitution
 import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.FirstLegFactorTransport
 import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.ResidualDataChartGerm
+
+/-!
+# Low-gradient germ along the cubic mixed path
+
+Along `(ε, 2 + p * ε ^ 3, 1 + h * ε ^ 3)`, the removable second-leg low gradient
+factor equals the independent-radius low gradient coordinate evaluated at
+`r = ε ^ 2`. Its quadratic germ in `ε` has coefficients `(1, 0, 0)`, so its
+second scale derivative at zero vanishes.
+-/
 
 public section
 

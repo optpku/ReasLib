@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.Groupoids
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GlobalSections.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Algebraic
 
+/-!
+# Algebraicity prerequisites for flat proper algebraic spaces
+
+This module re-exports the framework for categories fibred in groupoids of
+algebraic spaces over schemes, including the finitely presented, flat, proper
+case. It also exposes the description of maps to affine schemes by ring maps on
+global sections and the conditions for algebraicity of stacks in groupoids.
+-/
+
 public section
 
 universe u

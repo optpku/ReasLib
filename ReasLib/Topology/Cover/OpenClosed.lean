@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Topology.ContinuousOn
+
+/-!
+# Finite covers by open or closed sets
+
+A `Set.FiniteOpenClosedCover` consists of finitely many subsets whose union is the
+whole space, with each subset either open or closed. `Set.ContinuousOnCover`
+expresses continuity on each subset. For the one-piece cover by the whole space,
+this condition is equivalent to continuity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 @[expose] public section
 

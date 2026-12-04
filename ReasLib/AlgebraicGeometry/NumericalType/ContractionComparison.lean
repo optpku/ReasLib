@@ -10,6 +10,18 @@ public import ReasLib.AlgebraicGeometry.NumericalType.Contraction
 public import ReasLib.AlgebraicGeometry.NumericalType.Picard
 public import Mathlib.Data.Rat.Cast.Order
 
+/-!
+# Genus and coordinate formulas for contraction
+
+The genus expression for a retained component is computed over the rationals from its
+original genus, the old and new weights, and its intersection with the contracted component.
+
+The integral linear map used for Picard comparison is defined on coordinate vectors.
+After reindexing, each new coordinate combines the original retained coordinate and the
+contracted coordinate, with coefficients given by the original weight and intersection
+entry divided by the new weight, respectively.
+-/
+
 @[expose] public section
 
 namespace NumericalType

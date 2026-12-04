@@ -12,6 +12,15 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import ReasLib.RingTheory.DividedPowers.Differential
 
+/-!
+# Divided-power de Rham theory
+
+This module collects the differential theory imports for divided-power polynomials
+and the algebraic machinery for organizing differential forms into complexes.
+It re-exports Kähler de Rham theory, tensor products, the monoidal category of
+modules, and the theory of homological complexes and their short complexes.
+-/
+
 @[expose] public section
 
 noncomputable section

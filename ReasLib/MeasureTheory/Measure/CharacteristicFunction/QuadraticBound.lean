@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Probability.Moments.Variance
 import ReasLib.Analysis.Complex.ExpTaylor
+
+/-!
+# A quadratic bound for characteristic functions
+
+For a square-integrable real random variable with mean zero, the characteristic
+function of its law differs from `1` in norm by at most `t ^ 2 / 2` times the
+variance at frequency `t`. Integrating the quadratic remainder bound for the
+complex exponential gives the estimate because the linear term has integral zero.
+-/
 
 public section
 

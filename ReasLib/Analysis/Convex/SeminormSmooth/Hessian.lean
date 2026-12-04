@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SeminormSmooth
@@ -8,6 +14,22 @@ import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Hessian criterion for convex smoothness in a norm
+
+For a globally `C²` function in finite dimensions, convexity and
+gradient Lipschitz continuity in the primal and dual norms are
+equivalent to requiring the Hessian quadratic form in each direction
+`h` to lie between zero and `L * (p h)^2`. A gradient pairing estimate
+on the seminorm unit ball also holds for possibly degenerate
+seminorms.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 2.
+-/
 
 public section
 

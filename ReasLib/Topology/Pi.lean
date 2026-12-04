@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Constructions
+
+/-!
+# The topology on a dependent product
+
+The canonical topology on a dependent product is the coarsest topology making every
+coordinate projection continuous. Any topology with continuous projections therefore
+makes the identity map to the canonical product continuous.
+-/
 
 public section
 

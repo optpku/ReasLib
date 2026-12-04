@@ -9,6 +9,23 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 
+/-!
+# Modules over cosimplicial rings
+
+For a cosimplicial commutative ring `A`, `moduleRingPresheaf A` presents its
+underlying ring diagram as a presheaf on the opposite simplex category. A
+`PresheafOfModules` over this ring presheaf gives an `Aₙ`-module in each degree
+and structure maps that are semilinear along the corresponding ring maps.
+
+`underlyingAb` forgets the scalar actions to give a cosimplicial abelian group.
+`underlyingHom` takes module morphisms to the corresponding morphisms of
+cosimplicial abelian groups.
+
+## References
+
+* The Stacks Project, [Cosimplicial algebra](https://stacks.math.columbia.edu/tag/07KP).
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite PresheafOfModules

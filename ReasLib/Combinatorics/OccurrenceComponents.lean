@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Logic.Relation
 public import Mathlib.Data.Setoid.Partition
 import Mathlib.Tactic
+
+/-!
+# Components of an occurrence relation
+
+An incidence relation between symbols and words partitions the words by
+chains in which consecutive words share a symbol. A symbol that occurs
+belongs to a unique word component, since any two words containing it share
+that symbol.
+
+The resulting partition of symbols consists of the nonempty symbol sets
+of the word components and, when nonempty, the set of all unused symbols.
+-/
 
 universe u v
 

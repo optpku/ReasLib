@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Relative.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Relative.GlobalSections
 
+/-!
+# Relative perfectness and derived global sections
+
+This module gathers perfect complexes in the derived category of a ring,
+relative perfectness along scheme fibers, and the relative pseudo-coherent
+global-sections interface. The latter brings in pseudo-coherence for
+projective space and for flat morphisms, together with derived restriction
+for Chow morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

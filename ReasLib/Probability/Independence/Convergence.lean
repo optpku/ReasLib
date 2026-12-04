@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
@@ -5,6 +11,21 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import ReasLib.Probability.Independence.IID
 import Mathlib.Probability.IdentDistribIndep
 import ReasLib.Probability.Independence.Dirac
+
+/-!
+# Convergence of coordinates of an i.i.d. sequence
+
+The tail sequence `X (n + 1)` converges in distribution to `X 0` because
+all coordinates have the same law. For a sequence in a second-countable
+metric space with a non-Dirac common law, the tail does not converge in
+probability to `X 0`. The distances from `X 0` to the tail coordinates
+have a common law, and convergence in probability would force this law to
+be concentrated at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

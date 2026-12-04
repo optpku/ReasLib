@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Proper
@@ -8,6 +14,21 @@ public import ReasLib.Optimization.Proximal.Defs
 public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Optimization.Proximal.Existence
 public import ReasLib.Optimization.Proximal.Affine
+
+/-!
+# Moreau decomposition
+
+For a proper lower semicontinuous convex function on a proper real inner
+product space, the proximal sets of the function and its primal Fenchel
+conjugate sum to the singleton containing the base point. The scaled identity
+uses reciprocal weights and evaluates the dual proximal mapping at the
+rescaled base point. In finite dimensions the Moreau envelopes of the
+function and its conjugate at reciprocal scales sum to the quadratic kernel.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 universe u
 

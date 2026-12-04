@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -12,6 +13,17 @@ public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Subgradient graphs in ADMM convergence
+
+Supporting-plane inequalities imply monotonicity of the coordinate subgradient
+relation. For a closed proper convex objective, limits of convergent graph
+pairs remain on the graph. Support inequalities at the sequence and limit
+points then give convergence of objective values along the graph. The module
+also bounds gaps above supporting planes and shows that consensus KKT pairs
+can exchange multipliers.
+-/
 
 public section
 

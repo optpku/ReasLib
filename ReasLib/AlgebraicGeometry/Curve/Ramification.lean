@@ -19,6 +19,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.FieldRamification
 
+/-!
+# Ramification imports for morphisms of curves
+
+This module collects function-field degrees and separability with
+ramification indices computed from maps on local rings. It also exports
+the Kähler different, defined by the zeroth Fitting ideal of relative
+differentials, and ramification theory over discrete valuation rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

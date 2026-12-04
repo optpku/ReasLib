@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Martingale.StoppedSquareVariation
@@ -10,6 +16,23 @@ import ReasLib.MeasureTheory.Function.L2
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Almost sure martingale convergence from square variation
+
+A real discrete-time martingale with square-integrable stages converges almost
+surely to its filtration limit when its predictable square variation is bounded
+along almost every path. The proof stops the martingale at square-variation
+thresholds to obtain square-integrable limits for the localized processes.
+
+When the increments are uniformly bounded almost surely, convergence, boundedness
+above, boundedness below, and boundedness of the square variation are equivalent
+along almost every path.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 open Filter ProbabilityTheory
 open scoped ENNReal MeasureTheory NNReal ProbabilityTheory Topology

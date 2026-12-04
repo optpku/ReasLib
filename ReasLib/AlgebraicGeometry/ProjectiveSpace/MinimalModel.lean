@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.MinimalModel
 
+/-!
+# The projective line and minimal models
+
+This module re-exports the projective line over a commutative ring, including its
+standard affine charts and structure morphism. It also re-exports the scheme-theoretic
+background for minimal models of curves over discrete valuation rings, including
+regular schemes and exceptional curves of the first kind.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

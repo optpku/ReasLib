@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SixteenPowerCache
@@ -7,6 +13,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.L
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant numerator positivity on $[5/8,11/16]$
+
+The substitution $x=(10+t)/16$ maps $[0,1]$ onto the target interval.
+An exact Horner encoding identity and coefficient bounds identify the
+scaled affine expansion with the degree-512 Bernstein expansion. Positivity
+of all 513 stored integer weights gives strict positivity of the lower
+determinant numerator throughout the interval.
+-/
 
 @[expose] public section
 

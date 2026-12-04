@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Combinatorics.SimpleGraph.LineGraph
 public import Mathlib.Combinatorics.SimpleGraph.Matching
+
+/-!
+# Proper edge labelings and line graph colorings
+
+Each label of an edge labeling determines a subgraph with the edges of
+that label and their endpoints. A labeling is proper when each of these
+subgraphs is a matching. Proper edge labelings correspond to vertex
+colorings of the line graph, where adjacency means that two distinct
+edges share an endpoint.
+
+The label classes have pairwise disjoint edge sets. In a finite graph, the
+edges incident to a vertex have distinct labels in a proper labeling, so
+the number of available labels is at least the maximum degree.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

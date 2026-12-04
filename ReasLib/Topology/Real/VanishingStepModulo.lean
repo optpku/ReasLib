@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import Mathlib.Algebra.Order.ToIntervalMod
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Sequences
+
+/-!
+# Decreasing sequences with vanishing steps modulo a period
+
+A strictly decreasing real sequence that tends to negative infinity with
+successive drops tending to zero approaches any prescribed real number along a
+subsequence after adding suitable integer multiples of a fixed positive period.
+The proof selects the first crossing of each of a series of levels spaced one
+period apart. Eventually each drop is smaller than the period, so the crossing
+indices increase strictly and the overshoot tends to zero.
+-/
 
 public section
 

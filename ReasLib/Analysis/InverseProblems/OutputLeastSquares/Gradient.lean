@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.OutputLeastSquares
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Gradient of regularized output least squares
+
+The forward output is the composition of a differentiable state map with a
+continuous linear observation operator. A gradient coordinate pairs the observed
+state derivative in the corresponding basis direction with the residual and adds
+the weighted penalty gradient coordinate. With complete real inner product state
+and observation spaces, the adjoint of the observation operator moves this pairing
+to the state space.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 6.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.DividedPowers.DeRham.Cosimplicial
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 
+/-!
+# Imports for exterior powers of cosimplicial divided-power differentials
+
+This module re-exports the cosimplicial de Rham setup for a polynomial
+presentation, including the degreewise adic completions of divided-power
+envelopes and their relative divided-power differential modules. It also
+re-exports the monoidal structure on presheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite PresheafOfModules

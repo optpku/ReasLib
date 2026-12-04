@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
 
+/-!
+# Pullback and bounded-below derived categories
+
+This module re-exports the quasi-coherent pullback setup and the functor
+from the bounded-below homotopy category to the bounded-below derived
+category induced by an additive functor. The latter comes with
+compatibility with cohomological shifts.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

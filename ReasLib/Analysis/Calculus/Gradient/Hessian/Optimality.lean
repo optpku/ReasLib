@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -20,6 +21,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Second-order conditions for a local minimum
+
+At a local minimum of a real-valued function on a real Hilbert space,
+differentiability of the function and its gradient at the point implies
+that the gradient vanishes and the Hessian quadratic form is nonnegative in
+every direction. Pointwise `C²` regularity also makes the Hessian a positive
+operator.
+
+Conversely, at a stationary point where the gradient is differentiable, a
+Hessian quadratic lower bound of `μ * ‖h‖²` for `μ > 0` gives a strict local
+minimum. The proofs use restrictions to affine lines through the point.
+-/
 
 open scoped Gradient Topology
 open Filter

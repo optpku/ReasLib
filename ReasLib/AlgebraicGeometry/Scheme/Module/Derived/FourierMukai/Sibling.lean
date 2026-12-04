@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Noetherian
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FourierMukai.ExactCoherent
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded.Sibling
 
+/-!
+# Coherent Fourier–Mukai functors and bounded derived categories
+
+This module brings together the imports for exact coherent Fourier–Mukai functors
+and sibling functors on bounded derived categories. It also re-exports the scheme
+theory of finite type morphisms and noetherian schemes used in this setting.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -17,6 +18,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.Convex.FirstOrder
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
+
+/-!
+# Gradients and subdifferentials for functions with positive infinity
+
+At an interior point of the effective domain, if the finite real part is
+convex and differentiable, the subdifferential is the singleton containing
+its gradient. The gradient supplies an affine lower support, and the
+support inequalities in opposite directions give uniqueness.
+
+If the finite real part is `C²` on the interior, an interior maximizer of
+`y ↦ ⟪s, y⟫ - f(y)` over the effective domain has gradient `s`. For a
+closed convex function, an interior point with gradient `s` also gives
+such a maximizer.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapters 3 and 5.
+-/
 
 public section
 

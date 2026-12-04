@@ -12,6 +12,23 @@ import ReasLib.Analysis.Convex.Cone.VerticalClosedness
 import ReasLib.Analysis.Convex.Cone.VerticalCombination
 import Mathlib.Tactic.Linarith
 
+/-!
+# Finite certificates for half-space containment
+
+In dimension n, a half-space containing the feasible set of a
+half-space system can be certified by a nonnegative combination of
+at most n constraints. The combination gives the desired normal
+and a right-hand side at most the desired bound. Equivalently, a
+subsystem indexed by n constraints suffices for containment.
+
+The results assume a nonempty, closed, bounded set of constraint
+pairs that excludes zero and a full-dimensional feasible set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
+
 public section
 
 open scoped BigOperators Matrix

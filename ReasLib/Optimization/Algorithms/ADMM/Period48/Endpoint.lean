@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.Trajectory
@@ -5,6 +11,19 @@ public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle.Counterexampl
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Upper bound on the uniform ADMM convergence endpoint
+
+At the critical relaxation factor, the period-48 Gram realization is a
+projection cycle with nonzero feasibility residual and strict
+second-block support. These properties allow the cycle to be
+strictified.
+
+The resulting counterexample bounds the positive initial intervals of
+uniform ADMM convergence from above. Strictification yields a strict
+upper bound on their supremum by the critical factor.
+-/
 
 public section
 

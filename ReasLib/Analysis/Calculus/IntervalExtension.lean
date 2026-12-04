@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+/-!
+# Extending derivative partial sums from a closed interval
+
+The fundamental theorem of calculus recovers function differences on a
+closed interval from the continuous ordinary derivative. To extend a finite
+partial sum, first extend its derivative sum by clamping the argument to the
+interval, then integrate from a base point and add the original sum there.
+If the derivatives are continuous on the interval, the result has a
+continuous derivative on ℝ. Under the interval differentiability hypotheses,
+it agrees with the original sum on the interval when the base point lies there.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Dynamics.BirkhoffSum.Barrier
@@ -14,6 +20,23 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.TFAE
 import Mathlib.Tactic.WLOG
 import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Positive drift of ergodic Birkhoff sums
+
+For an integrable real observable in an ergodic probability-preserving system,
+divergence of the orbit sums to positive infinity almost surely is equivalent to
+divergence with positive probability and to almost-sure convergence of the
+Birkhoff averages to the strictly positive integral of the observable.
+
+The implication from divergence to a positive integral uses a positive-measure
+barrier event. Its visit frequency gives a positive lower bound on the limiting
+Birkhoff average.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

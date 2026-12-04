@@ -21,6 +21,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Cohomological bounds for Fourier–Mukai kernels
+
+This module defines three vanishing conditions on the cohomology sheaves of a
+derived module. Cohomology can be confined to the central interval `[-m, m]`,
+to its shift `[-m-n, m-n]` by `-n`, or to the union of the two intervals.
+Each condition requires the cohomology sheaves in all other degrees to be zero.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

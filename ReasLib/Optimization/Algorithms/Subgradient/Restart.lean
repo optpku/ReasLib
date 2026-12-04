@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -7,6 +13,24 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Nat
 public import ReasLib.Optimization.Algorithms.MethodRadiusBound
+
+/-!
+# Block restarts for the relative-scale subgradient method
+
+Each restart applies a lower-level method for a prescribed block length
+using an a priori radius estimate at the current point. The stopping index
+is the first stage where the next objective value is at least `1 / e`
+times the current value.
+
+Before the stopping test is met, the values are bounded by the initial
+value times `exp (-t)`. If `α` and the initial value are positive and
+the minimum is at least `α` times the initial value, the stopping time
+of a terminating run is at most `1 + log (1 / α)`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

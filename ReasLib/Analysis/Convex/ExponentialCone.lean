@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -7,6 +12,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exponential cone and logarithmic barrier
+
+The positive-scale part of the exponential cone is defined by
+`τ > 0` and `τ exp (x / τ) ≤ y`. Its interior and the interior
+of its closure both correspond to strict inequality. The logarithmic
+barrier uses the slack `τ log (y / τ) - x` together with `y` and
+`τ`. It is continuous on the interior and tends to positive infinity
+along interior sequences converging to a boundary point of the closure.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 @[expose] public section
 

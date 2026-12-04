@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.Locali
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Decent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 
+/-!
+# Finiteness of pair fibres of algebraic spaces
+
+This module re-exports finite types and pair fibres, the sets of points of a
+common source that map to specified points in two targets. It also re-exports
+finite type and étale morphisms, locality criteria for quasi-finiteness, and
+decent algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits

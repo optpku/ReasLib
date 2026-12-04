@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import Mathlib.Combinatorics.SimpleGraph.Density
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Real weights of graph cuts
+
+Weights on the edges of a simple graph extend by zero to all unordered
+vertex pairs. For a finite graph, the weight of a cut can be summed over
+the ordered pairs from the chosen side to its complement, or equivalently
+over the unordered cut edges. Exchanging the two sides leaves the weight
+unchanged.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.4.
+-/
 
 open scoped BigOperators
 

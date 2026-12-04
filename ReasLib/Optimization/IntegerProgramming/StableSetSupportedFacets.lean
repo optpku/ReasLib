@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.StableSetCycleBounds
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.IntegerProgramming.StableSetPolytope
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.LinearAlgebra.Pi
 public import Mathlib.GroupTheory.Perm.Fin
+
+/-!
+# Facets of stable-set polytopes on vertex supports
+
+A clique inequality defines a facet of the stable-set polytope exactly when
+the clique is maximal. On the face obtained by setting coordinates outside an
+odd cycle to zero, the cycle inequality defines a facet exactly when the cycle
+is chordless. An induced odd antihole also gives a facet on its support, with
+right-hand side two. Setting a single vertex coordinate to zero gives a facet
+of the full polytope.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 3 and 7.
+-/
 
 @[expose] public section
 

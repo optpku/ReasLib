@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -8,6 +14,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Differentiability of the radial map into the unit ball
+
+The Fréchet derivative of x ↦ √(1 + ‖x‖²) is the inner-product functional
+represented by x / √(1 + ‖x‖²). Along each affine line the radial map has a
+derivative bounded by the norm of the line direction. This yields global
+nonexpansiveness of the radial map and a 1-Lipschitz Fréchet derivative for
+the square-root function.
+
+On the real line the radial map has the everywhere positive derivative
+1 / (√(1 + t²))³, and the square-root function is continuously differentiable
+with 1-Lipschitz gradient.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+-/
 
 @[expose] public section
 

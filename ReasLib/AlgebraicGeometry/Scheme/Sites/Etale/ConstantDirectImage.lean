@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 
+/-!
+# Direct image of a constant étale sheaf
+
+For a morphism of schemes `f : Y ⟶ X` and a coefficient object `E`,
+`CategoryTheory.Sheaf.pushforwardConstantSheaf` takes the direct image of the
+constant sheaf with value `E` on the small étale site of `Y`. Its sections over
+an étale `X`-scheme are the sections of that constant sheaf over the base change
+to `Y`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

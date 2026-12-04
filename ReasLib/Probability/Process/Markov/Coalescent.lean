@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Coupling
@@ -6,6 +12,21 @@ import ReasLib.Probability.Process.Markov.OneStep
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Probability.Kernel.Composition.Prod
+
+/-!
+# Independent coalescent couplings of Markov chains
+
+The coalescent kernel on pairs uses independent transitions with the
+base kernel off the diagonal and a common transition on the diagonal.
+Its realizations give Markov couplings of the base chain, with the two
+coordinate transitions identified by the marginal kernel formulas.
+For countable states, the probability of any disagreement from a given
+time onward is bounded by the probability of disagreement at that time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

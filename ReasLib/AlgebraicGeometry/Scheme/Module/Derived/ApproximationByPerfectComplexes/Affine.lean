@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ApproximationByPerfectComplexes
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.AffineCover
 
+/-!
+# Background for approximation by perfect complexes on affine schemes
+
+This module re-exports the framework for approximating derived objects by
+perfect complexes, together with cohomology for affine covers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

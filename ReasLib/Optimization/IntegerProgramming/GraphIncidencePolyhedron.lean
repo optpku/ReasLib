@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Incidence
@@ -18,6 +24,25 @@ import ReasLib.Combinatorics.SimpleGraph.IncidenceUnimodular
 import ReasLib.LinearAlgebra.Matrix.Rank
 import ReasLib.Optimization.IntegerProgramming.IntegralPolyhedron
 import ReasLib.Optimization.IntegerProgramming.NonnegativePolyhedron
+
+/-!
+# Integrality of graph-incidence polyhedra
+
+For a finite simple graph, consider real edge weights whose sum at each
+vertex is at most a prescribed bound. If all vertex bounds are even integers,
+this polyhedron is the convex hull of its integral edge vectors.
+
+The argument splits each edge weight into nonnegative positive and negative
+parts and studies an extreme maximizer. On the supported edges the square
+system of tight vertex constraints breaks into tree and odd unicyclic
+components. The respective determinant magnitudes are one and two, so the
+even right-hand side gives integral coordinates in both cases.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

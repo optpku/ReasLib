@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
@@ -17,6 +23,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Active rows at extreme points and rays
+
+A feasible point of a real matrix polyhedron with `n` columns is
+extreme exactly when it has `n` linearly independent tight rows.
+For a nonzero feasible direction in a homogeneous cone with zero
+lineality, the corresponding extreme-ray criterion requires `n - 1`
+linearly independent rows that annihilate the direction.
+
+Coordinate slices and a slice normalized by the sum of the rows relate
+extreme directions to extreme points. The module also characterizes
+extreme rays through conic decompositions and gives the independent-row
+criterion for extreme recession rays of pointed polyhedra.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Chapter 3.
+-/
 
 public section
 

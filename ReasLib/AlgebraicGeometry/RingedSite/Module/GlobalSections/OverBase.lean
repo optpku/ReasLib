@@ -14,6 +14,18 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.KInjectiveModel
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 
+/-!
+# Global sections over a base ring
+
+This file sets up the context for taking global sections of sheaves of modules
+on a site with a structure sheaf of commutative `A`-algebras, where `A` is a
+commutative ring. The `A`-algebra structure supplies the base scalars for
+viewing global sections as `A`-modules. The setup assumes that forgetting the
+algebra structure and then commutativity preserves the sheaf condition, and
+that sheafification of abelian-group presheaves is available with its weak
+equivalences characterized by locally bijective maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

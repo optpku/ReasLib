@@ -13,6 +13,15 @@ public import Mathlib.CategoryTheory.Galois.Action
 public import Mathlib.CategoryTheory.Galois.Topology
 public import Mathlib.Topology.Constructible
 
+/-!
+# Finite étale covers near a finite closed complement
+
+This module gathers the finite étale cover category and material on
+punctured spectra and strict henselization for studying covers near omitted
+closed points. It also re-exports constructible topology and the Galois
+category machinery for actions and the topology on automorphism groups.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.PreGaloisCategory

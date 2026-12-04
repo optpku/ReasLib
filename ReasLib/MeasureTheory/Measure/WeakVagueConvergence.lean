@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -15,6 +16,17 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.Tactic.TFAE
 import Mathlib.Topology.Order.LiminfLimsup
+
+/-!
+# Weak convergence from vague convergence
+
+For finite measures on a locally compact Polish metric Borel space, weak
+convergence is equivalent to vague convergence together with any of three
+conditions. The total masses may converge to the limit mass, their limsup may
+be at most the limit mass, or the entire sequence may be tight. Compactly
+supported cutoffs connect mass convergence to tightness, and Prokhorov
+compactness and uniqueness of vague limits recover weak convergence.
+-/
 
 public section
 

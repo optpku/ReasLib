@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.ExactStep
 public import ReasLib.Optimization.Problems.TwoBlockObjective
+
+/-!
+# Exact alternating minimization for a two-block composite objective
+
+For two proper lower semicontinuous block terms and a continuously differentiable
+coupling, a run of exact alternating minimization can be expressed by two
+whole-block minimization conditions. The first minimization fixes the old
+second block. The second minimization fixes the newly selected first block.
+
+The equivalence applies at every step of the prescribed trajectory.
+-/
 
 public section
 

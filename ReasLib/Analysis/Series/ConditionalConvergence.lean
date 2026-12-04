@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Series.SummationByParts
@@ -7,6 +13,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Conditional convergence and rearrangement of real series
+
+The forward differences of the alternating harmonic terms give a series
+whose ordered partial sums converge to `-1` and which fails to be
+unconditionally summable. With the constant sequence one as the other
+factor, this gives convergent inputs for summation by parts where one
+weighted difference is summable and the complementary one fails to be.
+
+The alternating series test gives convergence of ordered partial sums
+for nonnegative decreasing terms tending to zero. Absolute convergence
+ensures that every permutation is summable with the same sum.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.3.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 2.6.
+-/
 
 open scoped BigOperators
 open scoped Topology

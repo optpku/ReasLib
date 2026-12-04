@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Geom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.GeometricCohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
 
+/-!
+# Base change of a compactification's open immersion
+
+For a scheme over a field with a chosen compactification, this module defines the
+map from the geometric base change of the scheme to that of its compactification.
+It is the map between the two pullbacks over the algebraic closure induced by the
+original open immersion. This is the open immersion used for extension by zero
+in geometric compactly supported étale cohomology.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Henselization.Neighborhood
 public import ReasLib.CategoryTheory.Adjunction.BaseChange.HorizontalComposition
 
+/-!
+# Abelian étale sheaves and stalk base change
+
+This module sets up the left-exact sheafification of abelian-group presheaves
+on the small étale site and the resulting abelian category of sheaves. Its
+public imports supply étale sections, pointed étale neighborhoods, and
+horizontal composition of adjunction base-change maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits AlgebraicGeometry

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CycleGraph
@@ -14,6 +20,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Stable-set relaxations of the five-cycle
+
+The edge and clique relaxations agree. The stable-set polytope is strictly contained
+in the theta body, which is strictly contained in the clique relaxation. The constant
+`1 / √5` vector and the all-half vector witness the two strict inclusions, respectively.
+Fixing any coordinate to zero or one and taking the convex hull of the two branches
+recovers the stable-set polytope. One semidefinite Lovász–Schrijver step on the
+fractional relaxation therefore lies strictly inside the theta body.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 10.
+-/
 
 public section
 

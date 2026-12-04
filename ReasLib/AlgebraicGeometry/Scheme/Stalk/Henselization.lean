@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Stalk
 public import ReasLib.RingTheory.Henselian.Henselization
 
+/-!
+# The spectrum of a henselized stalk
+
+For a point `s` of a scheme `S`, a chosen henselization of the local ring
+at `s` gives a canonical morphism from its spectrum to `S`.
+`Scheme.Henselization.map` composes the spectrum map induced by the
+henselization algebra map with the canonical morphism from the stalk
+spectrum to `S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

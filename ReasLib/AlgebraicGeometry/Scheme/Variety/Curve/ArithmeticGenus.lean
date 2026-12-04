@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Cohomological setup for arithmetic genus
+
+This module brings together proper morphisms, dimension-one varieties over a
+field, and the module structure on sheaf cohomology over global sections.
+Restricting scalars along the structure morphism to the spectrum of the base
+field gives the vector-space structure used in taking cohomological dimensions
+for the arithmetic genus.
+-/
+
 @[expose] public section
 
 noncomputable section

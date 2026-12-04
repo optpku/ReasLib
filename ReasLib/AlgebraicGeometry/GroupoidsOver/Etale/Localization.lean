@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.InverseImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Arbitrary
 
+/-!
+# Étale localization for categories fibered in groupoids
+
+This module collects the small étale comparison for a representing algebraic space,
+represented sections, and étale sheafification. It also re-exports étale morphisms
+and inverse images of modules on algebraic spaces, together with two-morphisms
+of ringed topoi.
+-/
+
 public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor

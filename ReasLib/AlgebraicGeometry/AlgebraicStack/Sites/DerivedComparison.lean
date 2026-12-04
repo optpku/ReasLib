@@ -15,6 +15,15 @@ public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Square
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived.LowerShriek
 
+/-!
+# Derived comparison tools for algebraic stack sites
+
+This module re-exports abelian sheafification on the inherited fppf site, étale direct
+images, and pullback of sheaves of modules on categories fibred in groupoids. It also
+collects the site machinery for derived extension by zero, change of rings for sheaves
+of modules, and comparison of composites of exact functors on unbounded derived categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Cohomology.QuotientTwist
 
 @[expose] public section
 
+/-!
+# Transition maps for tensor products with ideal powers
+
+Let `I` be an ideal of `A` and `M` an `A ⧸ I ^ n`-module. For `r ≤ q`,
+`adicTensorInclusion` tensors the inclusion of `I ^ q` into `I ^ r` with the
+identity on `M`, viewed as an `A`-module via the quotient map. This gives the
+transition on the tensor sources used in comparing adic sections of blowup
+twists.
+-/
+
 open CategoryTheory
 open CategoryTheory.MonoidalCategory
 open AlgebraicGeometry

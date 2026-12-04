@@ -18,6 +18,15 @@ public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 public import ReasLib.AlgebraicGeometry.Scheme.EtaleEquivalenceRelation
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf
 
+/-!
+# Tools for affine quotients of étale equivalence relations
+
+This module re-exports affine schemes, étale equivalence relations, and the
+construction of quotient sheaves by sheafification. It also exposes the
+étale and fpqc topologies, local surjectivity, and representable morphism
+properties for studying when such quotients are represented by schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry

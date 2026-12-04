@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -16,6 +17,20 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Explosion of a pure-birth process
+
+A pure-birth path counts arrivals from a sequence of holding times and takes
+value `⊤` when infinitely many levels have been reached. For exponential holding
+times of rates `(n + 1)^2`, the mean time to reach level `n` is the sum of the
+first `n` reciprocal squares. Since the series converges, the total holding
+time is finite almost surely and the path reaches `⊤` at a finite time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

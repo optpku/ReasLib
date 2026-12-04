@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Functor.GroupoidAction.Associated
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
 public import ReasLib.CategoryTheory.Action.OrbitCategory
+
+/-!
+# Objects and arrows of orbit coverings
+
+For a subgroup `H` of the vertex group `End b`, an arrow `f : b ⟶ x` represents a
+point over `x` in the category of elements of the associated coset action. The point
+is the diagonal orbit of `f` paired with the identity coset.
+
+The arrows between points represented by `f` and `f'` project exactly to the composites
+`inv f ≫ h ≫ f'` with `h ∈ H`. In particular, the vertex-group image at the point
+represented by the identity arrow at `b` is `H`.
+-/
 
 public section
 

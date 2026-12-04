@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Geometry.Convex.Cone.Basic
+
+/-!
+# Smooth concavity with respect to a cone
+
+For a map between real normed spaces, `IsThreeTimesContDiffConcaveOnWith`
+packages a closed convex domain, three continuous derivatives on its interior,
+and concavity in the order determined by a closed convex cone. The differential
+condition puts the negative of the second directional derivative in the cone
+at every interior point and in every direction.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

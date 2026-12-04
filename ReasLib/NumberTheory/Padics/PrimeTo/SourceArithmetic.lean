@@ -9,6 +9,19 @@ module
 public import ReasLib.NumberTheory.Padics.PrimeTo.Basic
 import Mathlib.Tactic
 
+/-!
+# Recovering an integer from prime-to-`q` reductions
+
+In the product of the `p`-adic integer rings over primes that do not divide `q`,
+elements are determined by their reductions modulo positive integers coprime
+to `q`. The proof tests each component modulo powers of its prime.
+
+If a unit satisfies the degree-one point-count congruence at every such modulus,
+its product with `q` equals the image of the integer `q - Nat.card (S 1)`.
+The module also extends a family indexed by positive degrees to all natural
+degrees by taking its degree-zero type to be empty.
+-/
+
 @[expose] public section
 
 universe u

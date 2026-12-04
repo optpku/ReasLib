@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Int.Basic
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Bounds for Euclidean division of integers
+
+For a positive divisor `g`, the multiples of `g` at an integer's Euclidean
+quotient and its successor bound the dividend and the dividend plus one,
+respectively. These bounds follow because the remainder lies between zero
+and `g - 1`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 5.1.
+-/
 
 public section
 

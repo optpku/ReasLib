@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -17,6 +18,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Facets from lifted flow-cover inequalities
+
+For an ordered single-node flow cover with a cut at its excess,
+validity of a lifted inequality reduces to comparing each outside
+coordinate's affine cost with the lifting profile on the feasible
+flow interval. When outside capacities are positive, two distinct
+contacts per outside coordinate characterize when the valid inequality
+defines a facet. If the outside capacities are also bounded by the
+budget, this criterion is equivalent to admissibility of each pair
+of lifting coefficients.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 7.3.
+-/
 
 public section
 

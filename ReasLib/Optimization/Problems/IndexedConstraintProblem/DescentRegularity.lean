@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.Euclidean
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.LineSearch.DescentDirection
 public import Mathlib.Analysis.Calculus.TangentCone.Defs
 
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+/-!
+# Descent regularity for indexed constraints
+
+Descent regularity requires the positive tangent cone and the set of linearized
+feasible directions to agree when restricted to strict descent directions of
+the objective. At a local minimum of a differentiable objective the tangent
+intersection is empty. Descent regularity then rules out strict descent along
+linearized feasible directions as well.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 8.2.
+-/
 
 public section
 

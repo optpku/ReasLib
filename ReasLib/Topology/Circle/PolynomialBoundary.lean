@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Topology.Circle.ClosedUnitDisk
@@ -12,6 +17,24 @@ import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.Tactic.Ring
+
+/-!
+# Degree of normalized polynomial boundary maps
+
+A complex polynomial `p` with no zeros on the unit circle defines a circle map
+`z ↦ p(z) / ‖p(z)‖`. Its degree counts the roots of `p` in the open unit disk
+with multiplicity.
+
+For a polynomial without zeros on the closed disk, radial contraction gives a
+homotopy to a constant map. For a monic polynomial whose roots all lie in the
+open disk, a rescaled radial family gives a homotopy to the power map of exponent
+`p.natDegree`. Factoring by the locations of the roots combines the two cases.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 1, Section 7
+  (normalized boundary maps and radial homotopies).
+-/
 
 public section
 

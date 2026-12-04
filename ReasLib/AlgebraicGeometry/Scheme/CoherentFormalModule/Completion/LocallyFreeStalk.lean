@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.L
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.FiniteLocallyFreeStage
 public import ReasLib.RingTheory.Flatness.LocallyFree
 
+/-!
+# Completed stalk rings and locally free modules
+
+This module re-exports the local rings and their adic completions from affine
+algebraization, alongside the finite locally free stage interface for coherent
+formal modules. It also exports the algebraic notions of local freeness, finite
+local freeness, and constant rank defined using standard-open covers.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

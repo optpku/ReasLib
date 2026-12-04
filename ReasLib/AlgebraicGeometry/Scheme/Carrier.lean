@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Scheme
 
+/-!
+# The type of schemes
+
+`AlgebraicGeometry.SchemeObject` is an abbreviation for Mathlib's type of schemes
+in a fixed universe. For schemes in universe `u`, this type itself lives in
+`Type (u + 1)`.
+-/
+
 universe u
 
 @[expose] public section

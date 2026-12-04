@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Cover.Affine
 public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Comparison
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 
+/-!
+# Polynomial presentations for affine crystalline cohomology
+
+This module reexports the affine Čech cover and comparison infrastructure used
+with a surjective polynomial presentation of the coordinate algebra. It also
+exports the homology sequence for distinguished triangles in the derived category.
+-/
+
 @[expose] public section
 
 noncomputable section

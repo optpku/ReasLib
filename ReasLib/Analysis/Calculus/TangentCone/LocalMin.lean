@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -12,6 +13,22 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Sequences
+
+/-!
+# Strict local minima from positive tangent directions
+
+In a proper real normed space, a feasible point is a strict local minimum
+if the objective is differentiable there and its derivative is positive on
+every nonzero direction in the positive tangent cone. If strict minimality
+fails, a sequence of distinct feasible points with no larger objective
+value approaches the base point. Compactness of the unit sphere gives a
+limiting normalized displacement, which is a nonzero tangent direction on
+which the derivative is nonpositive.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006).
+-/
 
 public section
 

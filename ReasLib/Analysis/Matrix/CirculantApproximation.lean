@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Star.Real
@@ -11,6 +17,25 @@ public import ReasLib.Analysis.Fourier.Circulant
 public import ReasLib.Analysis.Matrix.CirculantFrobenius
 public import ReasLib.Analysis.Matrix.Frobenius
 public import ReasLib.LinearAlgebra.Matrix.Toeplitz
+
+/-!
+# Best circulant approximation in Frobenius norm
+
+A best complex circulant approximation is obtained by changing to the
+normalized Fourier basis, retaining the diagonal, and changing back.
+For real matrices, the projection can also be computed by averaging
+entries along each cyclic diagonal. On a Toeplitz matrix, each coefficient
+is a weighted average of the two ordinary diagonals that wrap to that
+cyclic diagonal.
+
+The real projection fixes circulant matrices, preserves symmetry and
+positive definiteness, and minimizes the Frobenius error even when the
+competitors are complex circulant matrices.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 5.
+-/
 
 public section
 

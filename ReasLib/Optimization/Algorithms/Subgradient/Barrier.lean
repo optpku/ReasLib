@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -8,6 +14,23 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Finset.Fin
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 public import ReasLib.Analysis.Seminorm.DualNorm
+
+/-!
+# Barrier subgradient methods
+
+Each successor maximizes the average of the linear gains from the relative
+gradients `∇ ψ_i(x_i) / ψ_i(x_i)` over the feasible set, with a penalty on the
+change in the reference function from the initial point. The module gives
+both the infinite trajectory with a single positive payoff and the finite
+trajectory with stage-dependent positive payoffs.
+
+It also defines the class of functions admitting constrained subgradients
+of bounded local dual norm and the weight schedules used with that class.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 @[expose] public section
 

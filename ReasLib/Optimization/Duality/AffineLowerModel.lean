@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Jensen
 public import ReasLib.Analysis.Convex.SampledAffineMinorant
 import ReasLib.LinearAlgebra.AffineMap
 import ReasLib.Optimization.Duality.PrimalDualGap
+
+/-!
+# Sampled affine lower models for primal-dual gaps
+
+Relative subgradients give affine minorants of primal slices. A convex
+combination of these minorants lies below the slice at the corresponding
+weighted average of the dual samples by concavity in the dual variable.
+
+When the affine model attains its minimum on the primal set, the minimum
+bounds the averaged dual slice infimum from below. A residual bound measured
+against this minimum therefore bounds the primal-dual gap.
+-/
 
 open Finset
 open scoped BigOperators

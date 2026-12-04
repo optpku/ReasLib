@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CuttingStockOptimality
+
+/-!
+# Certified cutting-stock solver records
+
+A cutting-stock input fixes the stock width, item widths, and demands. A solver record
+returns an optimal pattern assignment and carries a cost function with a bound that is
+logarithmic in the largest input entry and exponential in the number of item types.
+The existence proof chooses optimal assignments classically and equips the record with
+zero cost. The cost bound applies to this stored function.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.4.
+-/
 
 public section
 

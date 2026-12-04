@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Operations
@@ -5,6 +10,19 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Data.Fintype.Sum
+
+/-!
+# Supremum and infimum of semialgebraic functions
+
+Taking the pointwise supremum or infimum of a semialgebraic objective over a
+semialgebraic parameter set gives a semialgebraic graph of finite values. A real
+candidate is characterized by being an upper or lower bound and by having an
+objective value on the other side of every strictly weaker bound.
+
+The graph results take extrema in `EReal`. The corresponding function results
+take the supremum in `WithTop ℝ` for a nonempty parameter set and the infimum
+in `WithTop ℝ` when the objective values are bounded below at each input.
+-/
 
 public section
 

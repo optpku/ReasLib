@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.Additive
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+/-!
+# Imports for finite sums of bivariant classes
+
+This module re-exports the bivariant additivity module together with Mathlib's
+finite sums and products indexed by finite sets.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

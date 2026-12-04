@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian.Objects
 
+/-!
+# The functor of points on locally Noetherian schemes
+
+For an algebraic space `X` over `S`, `homOnLocallyNoetherian X` sends a locally
+Noetherian scheme `V` over `S` to the morphisms from the algebraic space represented
+by `V` to `X`. A morphism of test schemes acts contravariantly by precomposition.
+
+Yoneda evaluation gives a natural isomorphism with the restriction of the
+universe-lifted functor of points of `X` to locally Noetherian test schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace TypeCat

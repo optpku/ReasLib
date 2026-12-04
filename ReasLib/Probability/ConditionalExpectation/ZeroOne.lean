@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.ConditionalExpectation
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import ReasLib.MeasureTheory.MeasurableSpace.Tail
 import Mathlib.Probability.Independence.ZeroOne
+
+/-!
+# Conditional expectation on zero–one σ-algebras
+
+If every event in a sub-σ-algebra has probability zero or one, conditioning
+on that σ-algebra gives the ordinary expectation almost everywhere. By
+Kolmogorov's zero–one law, this applies to the expectation of the first
+variable in a measurable independent sequence given its tail σ-algebra.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 8 and 12.
+-/
 
 public section
 

@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Linear
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 
+/-!
+# Fully faithful functors and perfect complexes over a field
+
+This module re-exports fully faithful functors and the linear and
+triangulated framework for perfect complexes over a field. It also exposes
+the existence of a triangulated structure on a functor and the notions of
+smooth and proper morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

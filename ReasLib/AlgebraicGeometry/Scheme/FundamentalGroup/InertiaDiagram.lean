@@ -15,6 +15,15 @@ public import ReasLib.RingTheory.Henselian.StrictHenselization
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
+/-!
+# Inertia diagrams and the étale fundamental group
+
+This module re-exports the inertia diagram for integral closures, the
+fundamental-group map from the function field, and the construction of the
+maximal unramified extension. It also provides access to henselization,
+strict henselization, and the faithful flatness API for their structure maps.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

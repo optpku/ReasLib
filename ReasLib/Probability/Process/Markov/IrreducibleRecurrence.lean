@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib
@@ -9,6 +15,21 @@ public import ReasLib.Probability.Process.Markov.Matrix
 public import ReasLib.Probability.Process.Markov.Recurrence
 public import ReasLib.Probability.Process.RandomMapping
 public import ReasLib.Probability.TransitionMatrix
+
+/-!
+# Recurrence and transience of irreducible chains
+
+Irreducibility of a discrete matrix kernel with respect to counting
+measure implies irreducibility of each realization. In an irreducible
+chain, either every state is recurrent or every state is transient.
+When the state space has at least two elements, irreducibility also
+rules out absorbing states, since an absorbing state could never reach
+any other state.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Impurity.
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Impurity.Limit
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood.Henselization
 
+/-!
+# Imports for impurity over a henselian local base
+
+This module gathers the étale, base change, and limit imports for impurity
+together with the henselization of a scheme stalk and the pointed étale
+presentation of henselizations. The stalk construction gives a canonical map
+from the spectrum of a chosen henselization to the original scheme. The
+Mathlib import provides a way to state that a list of propositions are equivalent.
+-/
+
 @[expose] public section
 
 open CategoryTheory

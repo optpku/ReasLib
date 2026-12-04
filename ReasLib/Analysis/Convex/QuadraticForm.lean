@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Data.EReal.Operations
@@ -7,6 +13,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.Homogeneity
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Quadratic forms in real coordinates
+
+The function `quadraticHalfLinear` sends `x` to half the dot product
+of `x` with `Q x`, viewed as an extended real. For a dot-product
+symmetric linear map `Q`, translating the argument introduces a
+linear term and a constant.
+
+The matrix formula agrees with the formula for its associated linear
+map and is positively homogeneous of degree two.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Chapter 3.
+-/
 
 @[expose] public section
 

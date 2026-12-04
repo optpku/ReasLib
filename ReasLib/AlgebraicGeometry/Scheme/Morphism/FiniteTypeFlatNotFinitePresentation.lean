@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.BaseChange
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Hypersurface
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# Imports for flat morphisms of finite type and finite presentation
+
+This module re-exports flatness, properness, and finite presentation for scheme
+morphisms. It also exports ideal-sheaf subschemes, the over category, and the
+modules on projective-space base change and hypersurfaces.
+-/
+
 @[expose] public section
 
 universe u

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Dominant
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Birational
 
+/-!
+# Imports for dominance and birationality
+
+This module re-exports material on the topological formulation of dominance for
+algebraic spaces, where the map on points has dense image. It also brings into scope
+generic points of algebraic spaces and the scheme-level definition of birationality
+via generic points and their stalks.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

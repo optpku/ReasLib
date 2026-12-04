@@ -14,6 +14,17 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Grading hypotheses for Hilbert functions
+
+This module sets up the hypotheses for studying Hilbert functions of finitely generated
+modules over a multivariate polynomial ring in finitely many variables over a field.
+The module decomposes as a direct sum indexed by the integers. A homogeneous polynomial
+of degree `d` acts on the component of degree `n` with values in the component of
+degree `d + n`. The Hilbert function records the dimension over the field of each
+graded component.
+-/
+
 @[expose] public section
 
 noncomputable section

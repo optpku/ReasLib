@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -17,6 +18,17 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Deterministic localization of corrected runs
+
+Within an admissible finite prefix, the corrected Lyapunov bound controls
+the objective value and the constraint norm at every iterate. These
+bounds place the last point in the deterministic localization sublevel.
+The region condition then supplies space for the next trial and
+second-order correction segments, so induction gives admissibility of
+every finite prefix.
+-/
 
 public section
 

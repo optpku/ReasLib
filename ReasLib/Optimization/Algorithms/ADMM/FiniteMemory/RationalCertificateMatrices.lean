@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalComputation
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
+
+/-!
+# Rational candidate tables for finite-memory certificates
+
+Exact rational rows specify the supply matrices, their actions on the two constant
+modes, the signed cumulative sums of those actions, and the storage blocks. The
+tables cover the memory-eight pilot, both memory-six endpoints, and the memory-two
+upper endpoint. They also specify interpolation weights for the pilot, the
+memory-six lower endpoint, and the memory-two upper endpoint, with moment tables
+for the last of these.
+-/
 
 @[expose] public section
 set_option linter.style.longLine false

@@ -12,6 +12,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Finite-stage imports for completed smooth lifts
+
+This module re-exports the divided-power constructions for a `p`-adic base
+and the closed fibre of a smooth lift. The closed fibre is the pullback along
+the closed subscheme of the base defined by its divided-power ideal. The
+scheme-theoretic imports supply pullbacks, closed immersions, properness, and
+smoothness.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Scheme.Crystalline

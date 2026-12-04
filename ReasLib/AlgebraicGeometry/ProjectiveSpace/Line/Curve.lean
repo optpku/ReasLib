@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
+/-!
+# The projective line as a curve
+
+This module brings together the standard projective-space structure morphism to the affine
+base and its properness with the theory of curves over a field. It re-exports the
+dimension-one criterion for a variety to be a curve and the theory of regular schemes,
+including regularity of their local rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

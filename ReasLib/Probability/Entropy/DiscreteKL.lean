@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
@@ -8,6 +14,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Kullback–Leibler divergence on discrete spaces
+
+For a probability mass function `p` and subprobability weights `q` that
+are positive on its support, the divergence is the sum of the weighted
+terms `q * klFun (p / q)`. On a finite alphabet, absolute continuity
+allows the usual logarithmic ratio formula for probability laws. When
+absolute continuity fails, some singleton has positive mass for the first
+law and zero mass for the reference law.
+
+The finite sum also yields convexity in the first law for mixtures of
+laws that are absolutely continuous with respect to the reference law.
+-/
 
 public section
 

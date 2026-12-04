@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -18,6 +19,19 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Stochastic KKT residual bounds for corrected LALM
+
+On a bounded admissible path, model optimality bounds stationarity at the
+successor by a multiple of the current base step norm plus the gradient
+estimation error. The multiplier update expresses squared feasibility in terms
+of the squared multiplier increment and the penalty.
+
+At positive transition indices, the squared KKT residual is bounded by a
+nonnegative comparison constant times the sum of the squared base steps and
+squared estimation errors from the current and preceding transitions.
+-/
 
 public section
 

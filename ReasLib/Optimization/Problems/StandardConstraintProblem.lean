@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.MixedConstraint
@@ -5,6 +11,24 @@ public import ReasLib.Optimization.Problems.IndexedConstraintProblem
 public import ReasLib.Order.Minimizer
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Standard constrained optimization problems
+
+A finite family of real constraint functions is divided at `eqCount`. The
+initial block must vanish, and the remaining constraints must be nonnegative.
+The model gives an indexed feasible set and is equivalent to the Euclidean
+mixed-constraint model, with feasibility and minimizers preserved by the
+coordinate identification.
+
+Predicates on the same data distinguish unconstrained and equality-constrained
+problems, affine objectives and constraints, and quadratic programs.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 8.
+-/
 
 @[expose] public section
 

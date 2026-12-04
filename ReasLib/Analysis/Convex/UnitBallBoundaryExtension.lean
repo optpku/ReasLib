@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Convex extensions of unit sphere data
+
+A real function on the unit sphere extends by zero inside the unit ball and
+positive infinity outside the closed ball. Its effective domain is the closed
+unit ball. For nonnegative sphere data in a strictly convex real normed space,
+the finite part of the extension is convex. For nonnegative data in any real
+normed space, the extension is lower semicontinuous exactly when the sphere
+data vanish everywhere.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 3.
+-/
 
 public section
 

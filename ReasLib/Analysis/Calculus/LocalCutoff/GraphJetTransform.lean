@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -21,6 +22,22 @@ public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSuppo
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.AffineFiniteJet
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Normed.Group.Bounded
+
+/-!
+# Finite jets of the cutoff graph transform
+
+A bounded graph jet attaches finite Taylor coefficients to each point of a
+small Lipschitz graph. The differentiated transform composes with the cutoff
+map and reparametrizes the resulting stable component by the inverse center
+coordinate. The module bounds the transformed coefficients and studies the
+operator that updates the top coefficient with the lower coefficients fixed.
+
+A finite-order bunching inequality gives contraction at the top order.
+Uniform secant estimates identify the limiting coefficient with a derivative
+and upgrade a fixed graph from `C^(r - 1)` to `C^r`. If the bunching
+inequality holds through order `ν`, the fixed graph is `C^ν`.
+-/
+
 public section
 
 open scoped NNReal

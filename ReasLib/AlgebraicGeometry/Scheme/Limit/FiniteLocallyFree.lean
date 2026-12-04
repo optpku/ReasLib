@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
 
+/-!
+# Finite locally free morphisms and inverse limits of schemes
+
+This module collects results on finite locally free scheme morphisms, including
+stability under composition and base change and decomposition into opens of
+constant rank. It also re-exports the inverse-system setting for finiteness,
+flatness, and constructible subsets.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

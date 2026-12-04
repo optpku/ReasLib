@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Harmonic
@@ -6,6 +12,22 @@ public import ReasLib.Probability.Process.Markov.Matrix
 public import Mathlib.Probability.Martingale.Basic
 import ReasLib.Probability.Process.Markov.OneStep
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+
+/-!
+# Harmonic functions of Markov chains
+
+A bounded harmonic function is fixed by every power of the transition
+kernel. Its process of values along the chain is a martingale, and bounded
+subharmonic and superharmonic functions give submartingales and
+supermartingales, respectively. A successful coupling forces every
+bounded harmonic function to be constant by bounding the difference
+between its values at two starting states by the vanishing disagreement
+probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 17 and 18.
+-/
 
 public section
 

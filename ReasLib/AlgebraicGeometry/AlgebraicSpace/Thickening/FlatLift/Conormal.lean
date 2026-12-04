@@ -9,6 +9,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FlatLift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.GlobalSections
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Conormal.ClosedMap
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Deformation.Difference
+
+/-!
+# Conormal modules and flat lifts of algebraic spaces
+
+This module reexports the setup for flat lifts across first-order thickenings,
+global sections of modules, and conormal modules of closed immersions. It also
+reexports the treatment of differences of lifted structure maps in terms of
+relative derivations and the first-order conormal inclusion.
+-/
+
 public section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace

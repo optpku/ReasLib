@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Morphism.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Base
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.TwoFibreProduct
 
+/-!
+# Diagonals of gerbes
+
+This module collects fppf gerbes, quasi-compact morphisms, and 2-fibre
+products of algebraic stacks for studying the relative diagonal of a gerbe
+`X ⟶ Y`, which maps `X` into `X ×[Y] X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

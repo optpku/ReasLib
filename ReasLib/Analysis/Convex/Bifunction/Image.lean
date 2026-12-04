@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SignedInverseAdjoint.Biconjugate
@@ -13,6 +18,21 @@ import ReasLib.LinearAlgebra.CoordinateProjection
 import ReasLib.LinearAlgebra.Matrix.Dual
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Weighted images of convex bifunctions
+
+`Bifunction.image F f` takes the infimum of `f u + F u x` over the parameter
+`u` at each output `x`. For a jointly proper convex kernel and a proper convex
+weight on finite-dimensional real coordinate spaces, this partial infimum is convex.
+
+When the relative interiors of the weight's effective domain and the kernel's
+parameter domain intersect, the Fenchel conjugate is the image of the conjugate
+weight under the signed inverse adjoint, and the dual infimum is attained. For
+lower semicontinuous data, the corresponding condition on the dual domains gives
+lower semicontinuity and attainment of the primal image and identifies its conjugate
+with the lower semicontinuous closure of the dual image.
+-/
 
 @[expose] public section
 

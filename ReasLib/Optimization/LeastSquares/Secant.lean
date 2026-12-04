@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LeastSquares.Derivatives
 public import ReasLib.Optimization.LeastSquares.NormalEquation
 public import ReasLib.Optimization.QuasiNewton.Secant
+
+/-!
+# Secant equations for least-squares Hessian corrections
+
+Weighting component Hessian approximations by the residuals at the new
+iterate gives a correction matrix. If each component approximation satisfies
+its secant equation, the correction maps the displacement to the transposed
+Jacobian difference applied to the new residual. The module also isolates
+the correction action in the secant equation for the full Hessian approximation
+by subtracting the new-point Gauss–Newton normal matrix action.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

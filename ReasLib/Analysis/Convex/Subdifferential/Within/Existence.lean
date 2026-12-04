@@ -10,6 +10,15 @@ public import ReasLib.Topology.Order.Epigraph
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
+/-!
+# Existence of subgradients within a set
+
+A real-valued convex function on a set has a continuous linear support at
+any interior point where the function is continuous. The proof separates
+the graph point from the interior of the restricted epigraph and uses
+continuity at the base point to obtain a positive vertical coefficient.
+-/
+
 @[expose] public section
 
 noncomputable section

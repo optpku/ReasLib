@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.MeritBacktracking
@@ -6,6 +12,25 @@ public import ReasLib.Optimization.Problems.WilsonHanPowell
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# The Powell–Yuan SQP method
+
+A recorded Powell–Yuan run uses a solution of the Wilson–Han–Powell quadratic
+subproblem as its search direction. If the direction norm exceeds the tolerance,
+the merit line search determines the accepted step length and penalty parameter.
+The run advances to the accepted trial point, carries the penalty forward, and
+updates its Hessian approximation.
+
+The smooth exact-penalty specialization treats equality constraints. A direction
+is feasible in the subproblem exactly when it solves the linearized constraint
+equation `A(x_k)ᵀ d = -c(x_k)`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 12.
+-/
 
 @[expose] public section
 

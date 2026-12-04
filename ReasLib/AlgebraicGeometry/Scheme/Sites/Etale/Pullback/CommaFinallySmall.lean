@@ -15,6 +15,19 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 public import Mathlib.CategoryTheory.Functor.Flat
 public import Mathlib.CategoryTheory.Limits.FinallySmall
 
+/-!
+# Filtered comma categories for small étale pullback
+
+At an étale object over `T`, the pointwise left Kan extension along
+the opposite of small étale base change for `T ⟶ S` is indexed by a
+costructured-arrow category. This category is filtered because base
+change preserves finite limits and hence is representably flat.
+
+A comma object gives an arrow over `T` into a base-changed étale object.
+The module extracts this arrow and converts adapted affine charts into
+the family used to describe their union and overlaps.
+-/
+
 @[expose] public section
 
 noncomputable section

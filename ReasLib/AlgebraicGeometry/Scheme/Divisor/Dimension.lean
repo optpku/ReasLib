@@ -15,6 +15,16 @@ public import ReasLib.Topology.Specialization.Dimension.Catenary
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
 
+/-!
+# Dimension theory for divisors
+
+This module re-exports effective Cartier divisors, defined by invertible ideal
+sheaves, and prime divisors, whose irreducible closed supports have codimension one.
+It also exports relative dimension functions and the resulting delta dimensions of
+irreducible closed sets and closed subschemes, together with catenarity for
+specialization chains.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

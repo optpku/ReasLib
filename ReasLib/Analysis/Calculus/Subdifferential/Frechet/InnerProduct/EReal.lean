@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -6,6 +11,16 @@ public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.Semicontinuity.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Fréchet subgradients of extended-real objectives
+
+`Subdifferential.frechet` gives the vectors whose inner product with
+`y - x` provides local affine lower support up to an arbitrarily small
+multiple of `‖y - x‖`. Membership requires a finite objective value at
+`x`. The module proves closedness and convexity of each subdifferential
+for proper lower semicontinuous objectives.
+-/
 
 open Filter
 open scoped RealInnerProductSpace Topology

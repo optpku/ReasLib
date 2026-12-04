@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -21,6 +22,16 @@ import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Counting subtour facets
+
+For the complete graph on `2k + 1` vertices, with `k ≥ 2`, select shores by
+adjoining a fixed root to each `k`-subset of the other `2k` vertices. The
+resulting subtour facets are distinct, including after reindexing the edge
+coordinates. This gives the central binomial coefficient `choose (2k) k` as
+a lower bound on the number of facets of the traveling salesman polytope.
+-/
 
 open SimpleGraph
 open scoped BigOperators Matrix

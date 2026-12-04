@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.BoxProjection
 public import ReasLib.Optimization.Algorithms.GradientDescent.Projected
+
+/-!
+# Projected gradient descent on a box
+
+A step subtracts the scaled gradient and clamps each coordinate to its
+prescribed interval. The box trajectory starts at index one and stays
+feasible from a feasible initial point. Shifting the index by one identifies
+it with the general projected-gradient iteration using the corresponding
+shifted step sizes.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 11.
+-/
 
 @[expose] public section
 

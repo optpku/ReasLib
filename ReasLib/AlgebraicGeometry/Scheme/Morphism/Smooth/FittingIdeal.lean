@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus.Represe
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.LocalCriterion
 
+/-!
+# Relative differentials and Fitting loci for smooth morphisms
+
+This module re-exports quasi-coherence of relative differentials and their finite-type
+property for locally finite-type morphisms. It also re-exports the representation of
+local generation and fixed rank by Fitting loci of finite-type quasi-coherent modules,
+pointwise bounds on fibre dimension, and local criteria for smoothness.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

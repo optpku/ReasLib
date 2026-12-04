@@ -24,6 +24,16 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion.Primary
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 
+/-!
+# Constructible étale module sheaves on curves
+
+This module re-exports constructibility for étale sheaves of modules over a
+Noetherian ring, described by finite stratifications on which the restrictions
+are locally constant of finite type. It also exposes small étale pullback and
+module-sheaf cohomology, along with local `p`-power and prime-to-characteristic
+torsion conditions for abelian sheaves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory GrothendieckTopology

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -10,6 +15,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.GramBounds
 import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
+
+/-!
+# Sparse pairings of the period-1024 Fourier vectors
+
+A sparse list of integer coefficients represents a real linear combination of
+first-image and scaled multiplier vectors. Bilinearity expands the inner product
+of two such combinations into a double weighted sum of Gram entries. The
+integer pairing interval therefore encloses the actual inner product after
+division by the common denominator.
+
+The sparse vectors used in the certificate realize the scaled support normals,
+the comparisons with the origin and other phases, and the scaled multiplier
+displacement.
+-/
 
 @[expose] public section
 

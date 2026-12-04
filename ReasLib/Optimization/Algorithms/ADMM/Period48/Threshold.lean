@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+
+/-!
+# Critical multiplier factor for the period-48 construction
+
+The multiplier threshold used by the consensus ADMM counterexamples is
+the exact real quotient `542407991247 / 287451196000`. This module records
+the quotient and proves its positivity.
+-/
 
 @[expose] public section
 

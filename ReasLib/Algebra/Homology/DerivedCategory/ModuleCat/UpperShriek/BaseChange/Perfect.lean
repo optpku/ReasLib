@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek.Bas
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence.Flat
 public import ReasLib.RingTheory.RingHom.Perfect.Flat
 
+/-!
+# Base change for upper shriek and perfect maps
+
+This module re-exports the base-change constructions for polynomial presentations used in
+upper shriek. It also brings together the theory of flat modules and Tor independence with
+the polynomial-presentation criterion for perfect ring maps in the flat, finitely presented
+setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory

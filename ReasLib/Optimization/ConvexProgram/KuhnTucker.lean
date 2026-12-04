@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Optimization.ConvexProgram.Lagrangian
@@ -5,6 +11,25 @@ public import ReasLib.Optimization.ConvexProgram.Lagrangian
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Kuhn–Tucker vectors for ordinary convex programs
+
+A Kuhn–Tucker vector has nonnegative inequality multipliers and makes the infimum of
+the weighted objective over the ambient constraint set equal the finite primal optimal
+value. For coordinate programs with a nonempty ambient set, this condition is
+equivalent to a fixed-multiplier infimum above negative infinity that agrees with
+both the Lagrangian maximin and minimax values.
+
+At a Kuhn–Tucker vector, primal solutions are exactly the ambient minimizers of the
+indicator-extended weighted objective that satisfy feasibility and complementary
+slackness. The module also bounds the objective error and the gap between the
+original and weighted objectives along a near-optimal feasible sequence.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 28.
+-/
 
 public section
 

@@ -10,6 +10,16 @@ public import ReasLib.RingTheory.MvPolynomial.UniversalPolynomialSystem
 public import Mathlib.AlgebraicGeometry.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Locus
 
+/-!
+# The universal polynomial system as a family of schemes
+
+The spectrum of the universal coefficient ring parametrizes the coefficients.
+The spectrum of the quotient coordinate ring gives the family of solutions to
+the universal equations. The projection to the coefficient scheme is induced
+by the algebra map from the coefficient ring to the quotient coordinate ring.
+-/
+
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry.Scheme.Hom.FiniteType

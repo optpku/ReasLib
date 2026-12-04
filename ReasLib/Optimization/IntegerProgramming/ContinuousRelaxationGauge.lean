@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge
@@ -10,6 +16,21 @@ import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Gauges for the continuous infinite relaxation
+
+A closed convex lattice-free set containing the relaxation point `f` in its interior
+provides a valid coefficient function via the gauge of its translate by `-f`.
+Minimal validity is equivalent to arising this way from a maximal lattice-free set.
+In dimension `q`, every minimal valid function is the pointwise maximum of at most
+`2 ^ q` linear functionals.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.2.
+-/
 
 public section
 

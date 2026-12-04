@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 import ReasLib.Analysis.Normed.Lp.PiLp
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Linarith
+
+/-!
+# Scaled Euclidean balls in coordinate space
+
+For real `n`-tuples, the Euclidean norm is homogeneous with factor `|r|`
+under scalar multiplication by `r`. It lies between the sup norm and
+`√n` times the sup norm. These bounds show that each neighborhood of zero
+contains a positive dilate of the closed Euclidean unit ball, and that
+each bounded set is contained in such a dilate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

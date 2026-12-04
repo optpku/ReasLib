@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Blowup.Triangle
 
+/-!
+# Imports for de Rham blowup splittings
+
+This module re-exports the de Rham blowup triangle interface. The available constructions
+include relative forms on blowups and comparison of composed derived direct images.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory RingedSite.Hom

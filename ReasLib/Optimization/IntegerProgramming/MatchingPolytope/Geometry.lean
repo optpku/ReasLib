@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope
@@ -19,6 +25,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+
+/-!
+# Edges and cardinality slices of matching polytopes
+
+Two matching incidence vectors are adjacent in the polytope skeleton exactly
+when their symmetric difference forms a single alternating cycle or a
+nontrivial alternating path. This also characterizes when their joining
+segment is an edge of the polytope.
+
+For a positive integer at most the number of vertices, the slice at that total
+edge weight is the convex hull of matchings with exactly that many edges.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

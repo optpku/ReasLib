@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming
@@ -9,6 +15,24 @@ import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Strict feasibility of selected inequalities
+
+If each selected row of a feasible finite system is strict at some
+feasible point, averaging those witnesses gives one feasible point strict
+on all selected rows. Strictness on every row implies membership in the
+interior.
+
+A separate shift lemma restores omitted inequalities by moving far enough
+in a direction that leaves the retained row values fixed and decreases
+each omitted row value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 3.7.
+-/
 
 open scoped Matrix
 

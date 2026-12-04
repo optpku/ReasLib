@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Bilinear
@@ -8,6 +14,22 @@ public import ReasLib.Analysis.Convex.PolarCone
 
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Polars of Fenchel conjugate sublevel sets
+
+The zero sublevel set of the conjugate lies in the polar cone of the primal zero
+sublevel set. It is also the effective domain of the conjugate of the positively
+homogeneous hull of the primal function.
+
+For a nonnegative convex function vanishing at zero and a positive level `α`,
+the polar of its `α`-sublevel set is contained in the conjugate's `α`-sublevel set
+scaled by `1 / α`. That scaled set is contained in twice the same polar.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
 
 public section
 

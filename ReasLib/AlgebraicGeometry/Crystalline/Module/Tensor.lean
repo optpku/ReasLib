@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Exterior
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
 public import ReasLib.AlgebraicGeometry.Crystalline.Differentials
 
+/-!
+# Tensor and exterior power imports for crystalline modules
+
+This module brings together the tensor product of module sheaves on a
+ringed site, monoidal pullback, and the comparison between pulling back an
+exterior power and taking the exterior power of a pullback. It also
+re-exports crystalline module sections and differential imports.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

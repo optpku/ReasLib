@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import Mathlib.Computability.Reduce
 public import Mathlib.Computability.RE
 import Mathlib.Computability.Primrec.List
+
+/-!
+# Closure of recursively enumerable predicates
+
+Recursive enumerability is preserved by pullback along a many-one reduction and, in
+particular, by reading a predicate on natural numbers on the sole coordinate of a
+one-element tuple. The existential projection of a computable predicate on a product of
+primcodable types is recursively enumerable by searching the natural-number codes of
+possible witnesses.
+-/
 
 @[expose] public section
 

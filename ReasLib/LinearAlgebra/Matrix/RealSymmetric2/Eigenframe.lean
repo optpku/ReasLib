@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Geometry.Euclidean.Plane.SignedAngle
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Oriented eigenframes for real symmetric two-by-two matrices
+
+The explicit eigenvector for the larger eigenvalue is the positive perpendicular
+of the eigenvector chosen for the smaller eigenvalue. On the chart `a < d`,
+these columns form a real analytic special orthogonal frame that diagonalizes
+the matrix. A nonzero normalization denominator also suffices for orthogonality
+and diagonalization. The module gives formulas for the smaller eigenvalue and
+for comparing the orientations of two frames.
+-/
 
 public section
 

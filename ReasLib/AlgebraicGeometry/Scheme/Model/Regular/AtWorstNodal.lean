@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.MinimalModel
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AtWorstNodal
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 
+/-!
+# At-worst-nodality for regular models
+
+This module reexports material on regular and minimal models, at-worst-nodal
+morphisms, and global sections. An at-worst-nodal morphism is syntomic of
+relative dimension one, with an unramified singular subscheme defined by the
+first Fitting ideal of its relative differentials.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Noise amplification trace
+
+For a continuous linear reconstruction from a finite-dimensional real data space,
+the noise-amplification trace is the trace of `R† ∘ R` on that space. When the
+reconstruction is given by a rectangular real matrix, this is the trace of its
+Gram matrix `Rᵀ * R`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

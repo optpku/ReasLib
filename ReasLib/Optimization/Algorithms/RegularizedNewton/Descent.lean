@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.RegularizedNewton.Trajectory
 public import ReasLib.Optimization.Algorithms.RegularizedNewton.Acceptance
 public import Mathlib.Order.Monotone.Basic
+
+/-!
+# Objective descent for relaxed regularized Newton
+
+Suppose the objective at each trial step is at most the regularized model value
+and the model value is at most the objective at the current iterate. Along a
+relaxed regularized Newton trajectory these inequalities give one-step objective
+descent, hence the objective sequence is antitone.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 4.
+-/
 
 public section
 

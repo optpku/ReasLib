@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomComplex
 public import Mathlib.Algebra.Homology.Single
 
+/-!
+# Complexes used in local Hom augmentations
+
+This module re-exports the noncommutative local Hom complex setup, including
+the index identity for shifting the source coordinate, and the single-term
+complex construction. Single-term complexes give the degree-zero target of
+a source augmentation and the degree-zero source of a target augmentation.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

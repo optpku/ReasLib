@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ProjectiveSpace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 
+/-!
+# Projective space and finite presentation for algebraic spaces
+
+This module re-exports the construction of projective `n`-space over a scheme `S` as
+an algebraic space over `S`. It also re-exports the finite presentation condition
+for morphisms of algebraic spaces, which combines local finite presentation,
+quasi-compactness, and quasi-separatedness.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

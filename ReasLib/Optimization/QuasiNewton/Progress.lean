@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Analysis.Convex.Subdifferential.SquareTransform
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Progress identity for the relative-scale transform
+
+For the half-square objective `f̂ = f² / 2`, the transformed subgradient
+scales the updated squared dual norm by `f(xₖ)²`. If the metric update
+multiplies the squared dual norm of the original subgradient by `1 - δ`
+and the step parameter `a` satisfies the reciprocal norm relation, the
+quadratic progress term equals `δ a f̂(xₖ)`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

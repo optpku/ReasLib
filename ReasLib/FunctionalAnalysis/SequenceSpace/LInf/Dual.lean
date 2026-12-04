@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.FunctionalAnalysis.SequenceSpace.LInf.Convergent
 public import ReasLib.FunctionalAnalysis.SequenceSpace.LInf.Pairing
 import Mathlib.Analysis.Normed.Module.HahnBanach
+
+/-!
+# A limit functional in the dual of `ℓ∞`
+
+Hahn–Banach extends the ordinary limit on convergent real sequences to a
+continuous linear functional on all bounded real sequences. If the extension
+were given by pairing with an `ℓ¹` sequence, testing it on the single-coordinate
+vectors would force every coefficient to vanish. Its value on the constant
+sequence `1` is `1`, so the canonical map from `ℓ¹` to the dual of `ℓ∞` is
+not surjective.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 7.
+-/
 
 public section
 

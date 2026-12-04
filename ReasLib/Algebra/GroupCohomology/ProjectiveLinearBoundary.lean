@@ -13,6 +13,17 @@ public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.FieldTheory.Galois.IsGaloisGroup
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
+/-!
+# The action on units for projective linear cohomology
+
+A group acting on a field by semiring maps induces an action on the field's
+multiplicative group of units. The instance in this module gives the field
+units the action used as coefficients in group cohomology. The imports also
+make available the scalar kernel of the projection from the general linear
+group to the projective linear group, nonabelian cohomology, and low-degree
+group cohomology.
+-/
+
 @[expose] public section
 
 universe u v

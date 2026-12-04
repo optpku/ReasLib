@@ -17,6 +17,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQu
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
 
+/-!
+# Integer sections for weighted étale traces
+
+These constructions evaluate a section of the constant integer sheaf on an étale
+scheme by taking its germ at a geometric point. Evaluation at an ordinary point
+uses the algebraic closure of its residue field. The level sets of a locally
+constant integer-valued function give open étale subschemes carrying the
+corresponding constant sections.
+
+The fiber sum `supportedFiberSum` adds contributions only at points where the
+section value is nonzero, assuming this support is finite in each fiber.
+-/
+
 -- Local declaration justification (metaprogramming implementation): Exposed constructors
 -- require private proof laws to remain accessible under Lean module visibility checks.
 set_option backward.privateInPublic true

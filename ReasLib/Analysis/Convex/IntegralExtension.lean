@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Jensen
@@ -11,6 +16,27 @@ import Mathlib.Topology.Sequences
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+
+/-!
+# Convex extensions of integral primitives
+
+The interval integral from a fixed lower endpoint `α` defines a real
+primitive on `[α, +∞)`. Extending it by `+∞` below `α` gives an
+extended-real function with effective domain `[α, +∞)`. A monotone
+integrand gives a convex real epigraph, and a strictly increasing
+integrand gives a strictly convex extended function.
+
+For a monotone extended-real profile, the oriented interval integral from a finite
+base point takes the value `+∞` whenever the profile is infinite in the open interval
+or its real projection fails to be interval integrable. In one coordinate this
+primitive is closed convex, vanishes at the base point, and has extended left and
+right derivatives that bound the profile from below and above, respectively.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapter 8, for the half-line extension of a real primitive.
+-/
 
 public section
 

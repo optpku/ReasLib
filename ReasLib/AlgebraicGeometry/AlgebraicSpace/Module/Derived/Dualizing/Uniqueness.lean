@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Dualizing.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Tensor
 
+/-!
+# Dualizing complexes and derived tensor products
+
+This module reexports the étale-local framework for dualizing complexes and the tensor
+constructions for complexes of modules on the small étale site of an algebraic space.
+These imports provide the setting for comparing dualizing complexes by derived tensor product.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

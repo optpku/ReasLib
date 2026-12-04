@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Dual.Defs
@@ -11,6 +17,21 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.Normed.Module.HahnBanach
+
+/-!
+# Dual norms and finite product pairings
+
+For finite-dimensional real normed spaces, the dual norm is the operator norm
+of the associated continuous functional. It is attained on the closed unit ball
+and, in a nontrivial space, on the unit sphere. The signed supremum on the unit
+sphere agrees with the dual norm, and every nonzero vector has a norming
+functional. On finite products, coordinate functionals combine into a single
+functional by summing their evaluations.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 1 and 3.
+-/
 
 universe u v
 

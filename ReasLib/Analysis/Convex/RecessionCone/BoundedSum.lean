@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Set
@@ -7,6 +12,19 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Bornology.BoundedOperation
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Positivity
+
+/-!
+# Adding a closed cone to a bounded set
+
+In a real normed space, the Minkowski sum of a nonempty bounded set and a
+closed pointed cone has that cone as its recession cone. Boundedness makes
+the rescaled contribution of the bounded summand tend to zero. In particular,
+the recession cone of a nonempty bounded set is the singleton zero.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

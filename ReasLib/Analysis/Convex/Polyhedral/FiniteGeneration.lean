@@ -15,6 +15,20 @@ public import ReasLib.Analysis.Convex.MixedHull.FiniteFaces
 public import ReasLib.Analysis.Convex.Face.Direction.Representatives
 import Mathlib.Tactic
 
+/-!
+# Finite generation of polyhedra
+
+For a convex set in a finite real coordinate space, polyhedrality is equivalent
+both to closedness with finitely many faces and to generation by finitely many
+points and directions. The module also proves finiteness of extreme points
+and of extreme directions up to positive rescaling, and polyhedrality of the
+closed conical hull of a nonempty polyhedron.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -6,6 +12,22 @@ public import ReasLib.Analysis.Matrix.GramOperator
 public import ReasLib.Analysis.Matrix.PowerTrace
 public import ReasLib.Analysis.Matrix.Schatten
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+/-!
+# Derivatives of Schatten norm smoothing
+
+The derivative of half the squared Schatten norm at a real symmetric
+matrix with nonzero even trace power is a scaled Frobenius pairing
+with the preceding matrix power. For a linear combination of symmetric
+coefficient matrices and a dyadic trace exponent, repeated squaring
+computes the two matrix powers needed for the value and gradient.
+Each Euclidean gradient coordinate is a scaled trace pairing with the
+corresponding coefficient matrix.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 @[expose] public section
 

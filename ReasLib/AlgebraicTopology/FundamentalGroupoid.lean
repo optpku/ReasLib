@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.Topology.Category.TopCat.Opens
+
+/-!
+# Fundamental groupoids of path-connected spaces
+
+The fundamental groupoid of a path-connected space is a connected category. Choosing
+a path from a basepoint to each point gives an equivalence with the one-object
+category of the fundamental group at that basepoint. The inverse to the inclusion
+transports a path class to a loop class by composing with the chosen paths at its
+endpoints.
+
+The module also records that functors out of the fundamental groupoid of an open
+subspace send endpoint-fixed homotopic paths to the same morphism.
+-/
 
 @[expose] public section
 

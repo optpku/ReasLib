@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.FormalBranches.Components
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.IrreducibleComponent.Multiplicity
 public import ReasLib.RingTheory.Regular.GRing
 
+/-!
+# Formal branches and component multiplicities
+
+This module brings together the map from formal branches of an algebraic stack
+to irreducible components of its underlying space and the theory of
+multiplicities of irreducible components of locally Noetherian algebraic stacks.
+It also exports G-rings, the Noetherian rings for which completion of each
+prime localization is a regular ring map.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace IsLocalRing

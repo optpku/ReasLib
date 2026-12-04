@@ -10,6 +10,16 @@ public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 
+/-!
+# Descent data for quasi-coherent modules
+
+For a family of scheme morphisms to a common base, pullback of module sheaves defines
+the descent data. This module singles out the full subcategory of data whose sheaves
+are quasi-coherent on every member of the family. It also provides the presentation
+with chosen pairwise and triple fiber products and the transition isomorphisms on
+pairwise overlaps.
+-/
+
 @[expose] public section
 
 noncomputable section

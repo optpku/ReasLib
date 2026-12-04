@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.CanonicalExt
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 
+/-!
+# Flatness over a base and coherent formal completion
+
+This module re-exports flatness after restriction of scalars along a ring
+homomorphism and cohomology of modules on schemes. It also collects local and
+global coherent completion, canonical extension via sections, and the
+Noetherian property of open subschemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

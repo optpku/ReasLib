@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Calculus
@@ -10,6 +16,22 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.MetricSpace.Sequences
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Boundedness and recession directions
+
+A nonempty closed convex set in a finite-dimensional real normed space is
+bounded exactly when its recession cone is `{0}`. This criterion is given for
+both ray and translation recession cones. For a closed convex set in
+Euclidean space, one nonempty bounded affine slice implies boundedness of
+every parallel slice.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 public section
 

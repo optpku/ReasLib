@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Ring
+
+/-!
+# Primitives of interval integrals
+
+The interval-integral primitive of an interval-integrable real function is
+continuous on the closed interval and has derivative equal to the integrand at
+each interior point of continuity. Local integrability gives continuity of the
+primitive on the whole real line.
+
+A formula for a differentiable function vanishing at the outer endpoints of a
+split interval evaluates the sum of two weighted derivative integrals in terms
+of the value at the split point.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 5.3.
+-/
 
 @[expose] public section
 

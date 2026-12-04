@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.LocalizedChern.ClosedCover.Constructed
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.VirtualRank
 public import ReasLib.AlgebraicGeometry.BivariantClass.PushforwardComp
 
+/-!
+# Virtual rank and binomial coefficients for localized Chern classes
+
+This module gathers the virtual-rank setting for derived Chern classes, including
+fiber Euler characteristics, rank decomposition, and binomial coefficients. It
+re-exports graph deformation and closed-cover cap descent, together with
+composition of derived pullbacks, their triangulated structure, and the
+bivariant interfaces for composition and proper pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

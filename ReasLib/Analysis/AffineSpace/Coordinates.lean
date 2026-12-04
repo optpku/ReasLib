@@ -18,6 +18,25 @@ public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Tactic.Abel
 
+/-!
+# Affine coordinates and affine independence
+
+A finite family of points in a real coordinate space is affinely independent
+exactly when the difference vectors from its first point are linearly
+independent. Every point in the affine hull has coefficients summing to one,
+and these coefficients are unique exactly when the family is affinely
+independent. A basis of a linear subspace gives an affinely independent
+spanning family for any translate of that subspace.
+
+The module also represents nonempty affine sets as graphs of affine maps in
+complementary subspace coordinates. It defines a Tucker representation, in
+which a permutation of the ambient coordinates puts the set in graph form.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 1.
+-/
+
 open scoped BigOperators Pointwise
 
 public section

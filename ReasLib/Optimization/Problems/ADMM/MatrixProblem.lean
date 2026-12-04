@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import ReasLib.Optimization.Problems.ADMM
+
+/-!
+# Two-block ADMM with matrix constraints
+
+The problem data consist of two extended-real objectives and an equality
+constraint `A x + B y = b`. The KKT conditions combine feasibility with
+membership of each negative transpose multiplier in the corresponding block
+subdifferential. The module defines the feasible infimum, the two block objectives
+with a quadratic residual penalty, and the relaxed multiplier update.
+-/
 
 @[expose] public section
 

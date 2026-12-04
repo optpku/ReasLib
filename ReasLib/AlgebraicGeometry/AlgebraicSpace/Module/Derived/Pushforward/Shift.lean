@@ -11,6 +11,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 
+/-!
+# Derived pushforward and shifts
+
+This module re-exports derived pushforward of modules on algebraic spaces
+and its K-injective framework. It also brings together shifts of cochain
+complexes in the homotopy category and the general results on commutation
+with shifts and preservation of distinguished triangles for total derived
+functors.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Modules CategoryTheory.Functor CategoryTheory.Pretriangulated

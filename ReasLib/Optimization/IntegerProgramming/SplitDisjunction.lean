@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
@@ -10,6 +16,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Polyhedral formulations for split disjunctions
+
+Given a matrix polyhedron `A x ≤ b`, the two branches impose `c · x ≤ d₁` and
+`d₂ ≤ c · x`, respectively. A Balas lift gives each branch its own copy of the
+variables, scales the copies by complementary weights, and sums them to recover `x`.
+The projection of the lift is the convex hull of the branch union and is itself a
+polyhedron. The integer split hull follows by taking consecutive integer bounds.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.9.
+-/
 
 open scoped BigOperators Matrix Pointwise
 

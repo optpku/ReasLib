@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
 public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.ResidueField
 
+/-!
+# Residue-field spectra of an étale scheme over a field
+
+For an étale scheme over a field, each residue-field spectrum maps to the base
+through its canonical map to the scheme. The maps to the scheme assemble into
+`fromComponents`, a map from their coproduct. This map is surjective on points
+because the unique point of each residue-field spectrum maps to its indexing point.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

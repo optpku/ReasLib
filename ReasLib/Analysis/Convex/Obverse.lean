@@ -13,6 +13,24 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
+/-!
+# The obverse of a convex function
+
+The obverse `obverseConvex f` at `x` is the extended-real infimum of the
+positive scales at which the perspective at `x` is at most one.
+
+For a nonnegative closed convex function vanishing at the origin, the obverse
+sublevel at a positive scale is exactly the unit sublevel of the corresponding
+perspective slice. Equivalently, it is the dilation of the reciprocal
+sublevel of the original function. A further equivalence exchanges the
+positive scale and bound between a dilation of the function and a dilation
+of its obverse.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped Pointwise Topology

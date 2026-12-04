@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -8,6 +13,21 @@ import ReasLib.Analysis.Convex.MatrixPolyhedron.LinearImage
 import ReasLib.Analysis.Convex.Polyhedral.CoordinateOperations
 import ReasLib.Analysis.Convex.Polyhedral.MatrixPresentation
 import ReasLib.Analysis.Convex.RecessionCone.Bounded
+
+/-!
+# Helly's theorem with recession hypotheses
+
+A possibly infinite family of nonempty closed convex sets in real
+coordinate space of dimension n has a common point if every selection
+of at most n + 1 members intersects and there is no nonzero common
+recession direction. A second version uses a finite block of
+polyhedral members and assumes every common recession direction is
+a lineality direction of each member outside that block.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 21 and 27.
+-/
 
 @[expose] public section
 

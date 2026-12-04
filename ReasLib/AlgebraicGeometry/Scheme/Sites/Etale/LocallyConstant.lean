@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Basic
 
+/-!
+# Locally constant sheaves and étale pullback
+
+This module re-exports base change on small étale sites and the induced
+pullback of sheaves. It also re-exports the site-theoretic definition of
+local constancy by constant models on covering families in slice sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

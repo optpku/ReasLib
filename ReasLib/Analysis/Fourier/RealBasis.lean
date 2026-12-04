@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.AddCircle
@@ -7,6 +12,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The real Fourier basis of the unit interval
+
+The constant function `1` and the positive-frequency sine and cosine modes scaled
+by `√2` form an orthonormal system in real `L²([0, 1])`. Their span is dense,
+so they give a Hilbert basis. The basis coordinates are inner products with the
+normalized modes, and the resulting Fourier expansion converges in `L²`.
+
+Using `√2` for the constant mode gives the corresponding pairwise orthogonal
+trigonometric system.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+-/
 
 @[expose] public section
 

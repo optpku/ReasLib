@@ -13,6 +13,25 @@ import ReasLib.Analysis.Convex.RelativeInterior.Continuous
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Tactic.Linarith
 
+/-!
+# Relative interiors and closures of convex sublevel sets
+
+At a real level strictly above the infimum of a proper convex function,
+the strict and weak sublevel sets have the same affine span, relative
+interior, and closure. Their relative interior consists of the points
+in the relative interior of the effective domain where the value is
+strictly below the level. Their closure is the weak sublevel set of the
+convex-function closure.
+
+For a closed function with relatively open effective domain, the formulas
+reduce to taking the relative interior of the weak sublevel or the closure
+of the strict sublevel. The module gives a counterexample at the infimum.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 7.
+-/
+
 public section
 
 noncomputable section

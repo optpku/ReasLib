@@ -10,6 +10,18 @@ public import Mathlib.Data.Fin.Rev
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Weighted linear chains
+
+An embedding of a finite ordered set into the indices of a numerical type
+specifies a chain. `IsLinearChainConfiguration` requires zero intersection
+between nonconsecutive vertices and allows three patterns for the weights.
+The weights and consecutive intersections can all equal a common weight.
+Alternatively, the last vertex can have twice the common weight, with a
+doubled intersection at the last edge, or half the common weight, with
+all consecutive intersections equal to the common weight.
+-/
+
 @[expose] public section
 
 namespace NumericalType

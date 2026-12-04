@@ -13,6 +13,16 @@ public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.FieldTheory.AbsoluteGaloisGroup
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# Background for Galois cohomology coefficients
+
+This module re-exports the category of discrete modules with continuous group
+actions, the restriction of automorphisms to roots of unity, and the theory of
+absolute Galois groups and separable closures. It also makes available the
+`ZMod` module and additive–multiplicative type tag infrastructure used with
+torsion coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Action ModuleCat

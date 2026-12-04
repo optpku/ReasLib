@@ -4,9 +4,24 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
+-/
+
+/-!
+# Running suprema of absolute process values
+
+The running absolute supremum of a real-valued process up to time `T` is the
+extended nonnegative supremum of the absolute values on `[0, T]`. It bounds
+all values on this interval, including the terminal value. For a nonnegative
+exponent, the corresponding terminal absolute moment is bounded by the moment
+of the running supremum.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
 -/
 
 open MeasureTheory

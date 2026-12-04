@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Duality.SmoothedLinearization
@@ -8,6 +13,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Primal-dual gap bounds for accelerated smoothing
+
+A strongly convex dual prox penalty smooths the maximum in the primal
+objective. Given an upper bound on the smoothed value at a primal point by
+a linearly weighted tangent model plus a primal prox term, the theorem uses
+the same weights to average the selected dual maximizers.
+
+With the prescribed smoothing parameter, the unsmoothed primal-dual gap at
+this pair is nonnegative and bounded by the sum of a coupling term of order
+`1 / (N + 1)` and a primal offset term of order `1 / (N + 1)^2`. The theorem
+also gives a sufficient iteration count for a prescribed positive gap tolerance.
+-/
 
 open scoped BigOperators
 

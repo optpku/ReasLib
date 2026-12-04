@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Orthogonal projection onto a line
+
+For finite real coordinate vectors, the squared distance from `x` to any
+multiple of a nonzero vector `r` is bounded below by the squared orthogonal
+residual. The residual is obtained by subtracting
+`(dotProduct r x / dotProduct r r) • r` from `x`. Its squared length plus the
+squared length of the projection is the squared length of `x`.
+-/
 
 open scoped BigOperators Matrix
 

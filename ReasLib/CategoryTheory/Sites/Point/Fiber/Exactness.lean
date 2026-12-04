@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
+/-!
+# Exact functors and skyscraper sheaves at a point
+
+This module re-exports the categories of bundled left exact, right exact, and exact functors,
+defined by preservation of finite limits, finite colimits, or both, respectively. It also
+re-exports the skyscraper sheaf functor at a point of a site and its adjunction with the sheaf
+fiber functor, in which the skyscraper sheaf functor is the right adjoint.
+-/
+
 open CategoryTheory CategoryTheory.Limits
 
 @[expose] public section

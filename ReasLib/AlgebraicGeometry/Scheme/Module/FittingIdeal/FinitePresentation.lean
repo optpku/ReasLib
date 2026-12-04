@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.FiniteType
 public import ReasLib.RingTheory.FittingIdeal.FinitePresentation
 
+/-!
+# Fitting ideal sheaves and finite presentation
+
+This module brings together the construction of Fitting ideal sheaves from
+affine section modules and the finite-type condition for ideal sheaves, which
+asks for a finitely generated ideal on each affine open. It also re-exports
+the ring-theoretic Fitting ideal API for finitely presented modules.
+-/
+
 @[expose] public section
 
 universe u

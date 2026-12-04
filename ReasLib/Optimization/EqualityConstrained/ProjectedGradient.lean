@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -6,6 +11,20 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Logic.Function.Iterate
 public import ReasLib.Optimization.EqualityConstrained.NullSpace
+
+/-!
+# Null-space projected gradient for equality constraints
+
+A QR factorization of the transposed constraint Jacobian supplies an orthonormal
+null-space basis. The run uses the negative projected gradient as its search
+direction and tests the reduced gradient norm against the stopping tolerance.
+
+Continuing iterations try dyadically reduced step sizes. For each trial, fixed
+QR factors determine a bounded sequence of corrections `y ↦ y - Y (R⁻¹ C(y))`.
+The run records the first step size and the first positive correction count
+that bring the constraint residual within tolerance and strictly decrease the
+objective.
+-/
 
 @[expose] public section
 

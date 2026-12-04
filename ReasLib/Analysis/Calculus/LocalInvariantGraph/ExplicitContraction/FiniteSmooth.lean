@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,18 @@ module
 
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform
+
+/-!
+# Finite smoothness from bunching for cutoff graph transforms
+
+A fixed small Lipschitz graph of a quantitative cutoff transform is globally
+of class $C^ν$ if the contraction rate times the $r$th power of the inverse
+center derivative bound is below one for each $1 ≤ r ≤ ν$.
+The contraction gives existence of such a fixed graph.
+
+A finite smoothness certificate transfers the resulting local invariance
+equation to a map with the same germ as the cutoff model.
+-/
 
 public section
 

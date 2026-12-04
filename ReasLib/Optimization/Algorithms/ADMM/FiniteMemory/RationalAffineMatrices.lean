@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCases
@@ -17,6 +23,18 @@ import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Affine extrapolation of rational ADMM certificate matrices
+
+The descent and storage lower-bound matrices for the memory-eight
+certificate are extrapolated to `377 / 200 + 1 / 100000000` from the
+two rational endpoint matrices. The leading principal descent block
+and the full lower-bound matrix agree with their tabulated candidates.
+The extrapolated matrices are symmetric, the descent matrix annihilates
+the constant modes, and casting the rational matrices to the reals
+recovers the tests at the extrapolated parameter.
+-/
 
 @[expose] public section
 

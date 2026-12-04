@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Tensor
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 
+/-!
+# Base hypotheses for crystalline tensor products
+
+This module places crystalline tensor products in the setting of a
+quasi-coherent base ideal sheaf with divided powers compatible with
+restriction to basic affine opens. The base is over the integers localized
+at a prime, and that prime is nilpotent on each affine open of the scheme
+over the closed fibre.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

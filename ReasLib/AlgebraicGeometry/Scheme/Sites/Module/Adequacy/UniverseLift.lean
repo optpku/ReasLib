@@ -12,6 +12,14 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Und
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Adequacy
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.AffineEvaluation
 
+/-!
+# Universe lifts for affine adequacy
+
+This module collects universe lifts for modules, tensor extension and underlying
+module data for module-valued functors, and the framework for adequacy and affine
+evaluation on scheme sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

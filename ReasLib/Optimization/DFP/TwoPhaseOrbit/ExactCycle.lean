@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,14 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit
+
+/-!
+# Secant steps of an exact two-phase DFP cycle
+
+A phase index in `Fin 2` selects one of the two abstract secant steps of
+an exact cycle. The phase-zero step has line ratio two thirds and the
+phase-one step has line ratio one third.
+-/
 
 public section
 

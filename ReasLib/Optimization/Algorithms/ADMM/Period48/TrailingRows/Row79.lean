@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointCertificate
+
+/-!
+# Fraction-free midpoint certificate for row 79
+
+This file records the integer entries of row 79 in columns 48 through 95 at
+each stage of the first 48 fraction-free elimination steps. Each checked
+transition uses the corresponding pivot row and divisor in the elimination
+recurrence.
+
+The recorded right half and the symmetry of the midpoint entries in columns
+0 through 47 give `row_checked`, which identifies the full computed row with
+the corresponding row of `stageMid`.
+-/
 
 @[expose] public section
 

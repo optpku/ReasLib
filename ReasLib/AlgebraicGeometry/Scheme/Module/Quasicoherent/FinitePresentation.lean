@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Presentable.Finite
 public import Mathlib.CategoryTheory.ObjectProperty.Ind
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 
+/-!
+# Finite presentation and quasi-coherent modules
+
+This module re-exports the category of quasi-coherent modules on a scheme and
+the tilde construction associating a sheaf to a module on an affine scheme.
+It also exports the categorical notions of finite presentability and closure
+under filtered colimits.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

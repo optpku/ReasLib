@@ -9,6 +9,15 @@ module
 public import ReasLib.CategoryTheory.Abelian.EnoughNegativeObjects
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.TopCohomology
 
+/-!
+# Enough negative objects and bounded derived categories
+
+This module re-exports `HasEnoughNegativeObjects`, the condition that every object
+`M` of an abelian category admits an epimorphism `N ⟶ M` with every map
+`M ⟶ N` equal to zero. It also re-exports the bounded derived category modules
+on cohomology for the single-object functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

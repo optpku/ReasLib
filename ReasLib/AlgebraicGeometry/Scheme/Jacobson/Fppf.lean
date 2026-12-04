@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Jacobson
 public import ReasLib.AlgebraicGeometry.Scheme.ObjectProperty.AffineDescent
 
+/-!
+# Jacobson schemes and affine descent
+
+This module re-exports the theory of Jacobson schemes and the affine descent
+framework for properties of schemes, including the infrastructure for fppf
+covers and their refinements.
+-/
+
 @[expose] public section
 
 universe u

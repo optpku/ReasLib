@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit
+
+/-!
+# Endpoint gradients of a two-phase DFP orbit
+
+The endpoint index interleaves the cycle boundaries and the intermediate
+points after each first leg. `endpointGradient` combines their physical
+gradients into one sequence. At index `2 * j` it is the gradient at the
+start of cycle `j`, and at index `2 * j + 1` it is the gradient after that
+cycle's first phase.
+-/
 
 public section
 

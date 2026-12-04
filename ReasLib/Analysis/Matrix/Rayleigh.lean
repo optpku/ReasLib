@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Analysis.Matrix.Spectrum
+
+/-!
+# Rayleigh quotients of complex matrices
+
+The Rayleigh quotient at a vector `u` is the ratio `uᴴ A u / uᴴ u`. For a
+Hermitian matrix this ratio is real, and on nonzero vectors its minimum and
+maximum are the smallest and largest eigenvalues. The same extrema are
+attained on the unit sphere.
+
+The residual formed by subtracting the Rayleigh quotient times `u` from
+`A u` is orthogonal to `u` and has the smallest Euclidean norm among
+residuals formed using a real scalar shift.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 public section
 

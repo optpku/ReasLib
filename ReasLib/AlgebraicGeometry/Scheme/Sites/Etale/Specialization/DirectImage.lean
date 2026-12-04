@@ -12,6 +12,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 
+/-!
+# Abelian sheaves for direct-image specialization
+
+For specialization comparisons of direct images, this module supplies the
+left-exact sheafification of abelian presheaves on the small étale site
+and the resulting abelian category of sheaves. The sheafification uses
+filtered colimits over refinements of covers, which are preserved by the
+forgetful functor from abelian groups to sets.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits AlgebraicGeometry

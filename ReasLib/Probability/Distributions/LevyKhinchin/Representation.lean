@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.LevyKhinchin
@@ -28,6 +34,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The Lévy–Khintchin representation theorem
+
+A real probability law is infinitely divisible exactly when its characteristic
+function is the exponential of the Lévy–Khintchin exponent of a unique canonical
+triple. The uniqueness argument recovers the Gaussian coefficient and Lévy measure
+from the exponent, then identifies the drift. Existence uses the convolution roots
+of the law, and the converse obtains infinite divisibility by approximating the
+jump term with finite jump measures.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

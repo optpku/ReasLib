@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,21 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 
 public import ReasLib.Optimization.Constraints.MixedPenalty.Power
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Iteration of the power-penalty method
+
+A run for mixed equality and inequality constraints records a global minimizer of the
+power-penalty subproblem at each reached stage. The method stops when the selected point's
+violation norm is within tolerance. Otherwise it uses the selected point as the next
+iterate and multiplies the penalty parameter by ten. The reached stages form a contiguous
+prefix and no later stage is reached after termination.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

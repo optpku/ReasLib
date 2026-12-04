@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.UnitaryGroup
+
+/-!
+# Orthogonal changes of coordinates for real matrices
+
+Multiplication by an orthogonal matrix preserves dot products and Euclidean norms.
+The module includes special orthogonal versions and a formulation for the Euclidean inner
+product in dimension two. For an orthogonal matrix `R`, the action of `R * H * Rᵀ`
+on `R *ᵥ v` is the image under `R` of the action of `H` on `v`.
+For any real matrix `R` of the given square shape, multiplication on the left by `R`
+and on the right by `Rᵀ` sends the self outer product of `u` to that of `R *ᵥ u`.
+-/
 
 public section
 

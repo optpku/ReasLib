@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Hermitian symmetry from quadratic-form nonnegativity
+
+A finite complex matrix is Hermitian if every value of its quadratic form
+`xᴴ A x` is nonnegative in the complex order. Evaluating on standard basis vectors
+forces the diagonal entries to be real. Evaluating on `eᵢ + eⱼ` and `eᵢ + I eⱼ`
+then forces the off-diagonal entries to occur in conjugate pairs.
+-/
 
 open scoped ComplexOrder
 

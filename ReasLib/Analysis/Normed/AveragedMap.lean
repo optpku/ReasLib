@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -11,6 +17,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Averaged maps
+
+An averaged map is a convex combination of the identity and a nonexpansive map
+with weight strictly between zero and one. The module characterizes averagedness
+by the nonexpansiveness of an affine transform and shows that a contraction with
+positive Lipschitz constant `ρ < 1` is averaged with parameter `(ρ + 1) / 2`.
+Relaxation rescales the averaging parameter, and a finite convex combination
+of averaged maps in a real inner product space averages their parameters with
+the same weights.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 universe u
 

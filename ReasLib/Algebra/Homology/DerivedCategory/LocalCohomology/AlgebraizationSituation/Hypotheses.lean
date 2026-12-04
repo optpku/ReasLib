@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Stabiliza
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Completion.Stabilization
 public import ReasLib.RingTheory.Jacobson.Ideal
 
+/-!
+# Depth and Jacobson conditions for algebraization
+
+This module reexports depth conditions along prime chains and on punctured spectra of adic
+completions. It also exposes the imports for local cohomology stabilization and for describing
+the Jacobson radical as the Jacobson ideal of the zero ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

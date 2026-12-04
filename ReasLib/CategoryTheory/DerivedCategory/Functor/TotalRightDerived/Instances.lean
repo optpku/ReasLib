@@ -8,6 +8,16 @@ module
 
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 
+/-!
+# K-injective total right derived functors
+
+This module re-exports the K-injective specialization of total right derived
+functors for additive functors out of Grothendieck abelian categories. It also
+exposes the cochain comparison maps and the descent of cochain comparisons
+through the homotopy quotient to use the right derived functor's universal
+property.
+-/
+
 @[expose] public section
 
 open CategoryTheory

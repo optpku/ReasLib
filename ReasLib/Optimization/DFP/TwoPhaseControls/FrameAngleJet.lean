@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -18,6 +19,15 @@ import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables
+
+/-!
+# Frame-angle expansion on the polynomial slow graph
+
+The local real frame-angle increment of the two-leg DFP cycle along
+`slowGraphJetPath` has quadratic coefficient `-3`, fifth-order coefficient
+`-196 / 5`, and sixth-order coefficient `28 / 5`. The difference from this
+polynomial is `O(ε ^ 7)` at zero.
+-/
 
 public section
 

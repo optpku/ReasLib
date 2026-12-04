@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.StoppedRun
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.Broyden.CoordinateFamily
 public import ReasLib.Optimization.Algorithms.ConjugateDirection.Quadratic
 public import ReasLib.Optimization.LineSearch.ProfileDeriv
 import Mathlib.Tactic
+
+/-!
+# Finite termination of DFP on positive-definite quadratics
+
+With exact line search and zero stopping tolerance, the generated steps of a
+DFP run are pairwise conjugate with respect to the quadratic Hessian `G`.
+Each inverse-Hessian update preserves all earlier secant equations. The
+nonzero conjugate steps are linearly independent, so a run that generates its
+first step terminates within the ambient dimension. If it takes the full
+number of steps, the secant equations determine the final matrix as `G⁻¹`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 namespace DFP

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren, Qiming Dai
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
@@ -7,6 +13,21 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Tactic.Linarith
+
+/-!
+# Chebyshev polynomials and the unit circle
+
+The second-kind polynomial `U_n` factors over the cosine roots
+`cos (π k / (n + 1))` for `1 ≤ k ≤ n`, with leading coefficient `2^n`.
+For `|y| < 1` its value is `sin ((n + 1) arccos y) / √(1 - y²)`.
+
+For a unit complex number `z`, the real part of `z^k` is `T_k(z.re)` and
+the imaginary part is `z.im * U_(k - 1)(z.re)`, for every integer `k`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
@@ -8,6 +14,21 @@ import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Convex.Slope
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Local convexity at a junction of affine pieces
+
+A real function is locally convex at a point if it is convex on some convex
+neighborhood of the point. When two affine pieces meet there, local convexity
+holds if the left slope is at most the right slope, while a strict drop rules it
+out. The module also recovers the side slopes from agreement with affine formulas
+on open intervals.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 6.5.
+-/
 
 @[expose] public section
 

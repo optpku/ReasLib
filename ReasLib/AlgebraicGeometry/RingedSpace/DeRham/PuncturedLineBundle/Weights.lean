@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.PuncturedLineBundle.Geometry
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GeneratedSubobject
 
+/-!
+# Homogeneous generators for punctured line bundles
+
+For the weight decomposition of differential forms, this module records the local data
+for a basic form of degree `p` and weight `n`. Given a scheme morphism `q : Y ⟶ X`
+and prescribed homogeneous subsets of sections on inverse-image opens,
+`HomogeneousGenerator` packages an open of `X` and `p + 1` functions on its inverse
+image whose individual weights sum to `n`. The module also defines pullback of a
+coefficient section along `q` to that inverse-image open.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry

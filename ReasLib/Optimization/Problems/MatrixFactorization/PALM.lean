@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.MatrixFactorization
 public import ReasLib.Optimization.Algorithms.BlockCoordinateDescent.PALMConvergence
+
+/-!
+# PALM convergence for constrained matrix factorization
+
+The two block constraints are the sets of entrywise nonnegative factors satisfying
+their respective regularizer bounds. In Euclidean entry coordinates, their
+indicators give the nonsmooth terms in proximal alternating linearized
+minimization (PALM).
+
+The module specializes PALM convergence to this objective. A bounded run under
+the stated regularity, gradient, step size, and Kurdyka–Łojasiewicz hypotheses
+converges to a limiting critical point in the corresponding ℓ² product.
+-/
 
 public section
 

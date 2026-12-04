@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
+/-!
+# Composition of relatively representable morphisms
+
+For a functor `F : C ⥤ D`, the composite of two morphisms in `D` that are
+relatively representable with respect to `F` is again relatively representable
+with respect to `F`. This file exposes that closure property as
+`Functor.relativelyRepresentable.comp_mem`.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory

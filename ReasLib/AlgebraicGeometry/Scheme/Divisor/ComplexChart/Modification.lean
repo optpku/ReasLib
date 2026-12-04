@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 import Mathlib.Data.Int.Interval
 
+/-!
+# Modifications of divisor complex charts
+
+The imports bring together blowups, pullbacks of divisor complex charts, and open
+complements of ideal sheaves. The file proves an auxiliary Fitting ideal calculation
+for these constructions: every Fitting ideal of a zero module is the unit ideal.
+For a presentation of the zero module, the kernel is the entire free module, so the
+minors defining each Fitting ideal include an identity minor.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

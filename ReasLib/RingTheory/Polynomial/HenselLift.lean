@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.Polynomial.Taylor
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.FieldTheory.Separable
 import Mathlib.Tactic.Ring
+
+/-!
+# Hensel lifting along powers of a polynomial
+
+Let `P` be an irreducible polynomial over a field with nonzero derivative. If
+`U` is congruent to `X` modulo `P` and `P.comp U` is divisible by `P ^ (n + 1)`,
+a correction of the form `S * P ^ (n + 1)` makes the new composition divisible
+by `P ^ (n + 2)`. Invertibility of the derivative modulo `P` gives the
+correction through a first-order Taylor expansion.
+
+Starting from `X` and iterating this construction gives polynomial
+approximations to a root of `P` modulo every positive power of `P`.
+-/
 
 @[expose] public section
 

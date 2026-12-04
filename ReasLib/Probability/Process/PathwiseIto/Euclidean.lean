@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathwiseIntegral.Euclidean
@@ -14,6 +20,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The pathwise Itô formula in Euclidean space
+
+For a continuous Euclidean path with continuous dyadic quadratic covariations
+between its coordinates and a twice continuously differentiable function, the
+increment of the function along the path is the dyadic pathwise gradient integral
+plus a second-order correction. The correction is half the sum of the second
+partial derivatives integrated along the corresponding coordinate covariations.
+The proof expands the increments by Taylor's formula and bounds the sum of the
+remainders using the dyadic square variations.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 @[expose] public section
 

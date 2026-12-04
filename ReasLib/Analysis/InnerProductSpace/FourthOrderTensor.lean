@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+
+/-!
+# Fourth-order tensors
+
+`Tensor4` represents real fourth-order tensors as arrays of four finite indices.
+Contraction of a rank-one tensor against four vectors factors as the product of
+the four corresponding Euclidean inner products. Flattening into nested
+`PiLp 2` spaces gives the Frobenius norm and expresses contraction as an inner
+product with a flattened rank-one tensor.
+
+Fourth tensor powers of a linearly independent family are linearly independent.
+Symmetry under all permutations of the four indices is equivalent to invariance
+under the three adjacent transpositions.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 6.
+-/
 
 public section
 

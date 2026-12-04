@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Matrix
@@ -7,6 +12,24 @@ public import ReasLib.LinearAlgebra.Matrix.Convolution
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Algebra.Group.Pi.Units
+
+/-!
+# Fourier diagonalization of circulant matrices
+
+The normalized Fourier matrix diagonalizes the cyclic right shift and all complex
+circulant matrices. The eigenvalues of a circulant matrix are the unnormalized
+DFT of its generating column, and the columns of the conjugate transpose of the
+normalized Fourier matrix are corresponding eigenvectors. Invertibility is
+equivalent to every Fourier coefficient of the generating column being nonzero.
+
+Cyclic convolution becomes pointwise multiplication under the DFT. The same
+formulas compute Toeplitz matrix-vector products by embedding into a circulant
+matrix of twice the size, padding the input with zeros, and taking the leading entries.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

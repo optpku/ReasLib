@@ -8,6 +8,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomCurveTranspose
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactDerivedUnit
 
+/-!
+# The source augmentation in cochain degrees
+
+For the local Hom transpose, `LocalHomDerivedTranspose.sourceMap` places a
+chain complex of étale module sheaves in nonpositive cochain degrees. It
+extends the given augmentation along the degree embedding and then uses the
+canonical identification of the extended target with the sheaf in cochain
+degree zero.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

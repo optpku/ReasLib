@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.AbstractSecantStep.Identities
+
+/-!
+# Curvature of abstract DFP secant steps
+
+The pairing of the next gradient with the displacement equals the initial pairing
+plus the secant curvature. In terms of the line ratio `τ`, it is `(τ - 1)` times
+the predicted decrease. Consequently `τ ≥ 1 - c₂` yields the weak Wolfe curvature
+inequality with coefficient `c₂`.
+-/
 
 public section
 

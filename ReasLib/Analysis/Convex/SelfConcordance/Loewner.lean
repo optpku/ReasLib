@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
@@ -15,6 +21,25 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Hessian comparison for self-concordant functions
+
+The diagonal cubic bound on the third derivative implies the full
+trilinear bound in the Hessian local seminorm, including directions
+of zero local seminorm. For convex `C³` functions on an open domain,
+self-concordance is equivalent to an upper bound on the directional
+Hessian derivative in Loewner order. Along a segment, the Hessians at
+the endpoints are comparable with factors `(1 - M * r)^2` and its
+reciprocal when the displacement has local norm `r < 1 / M`. Global
+strong convexity together with a Lipschitz Hessian also gives an
+explicit self-concordance constant.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 5.
+-/
 
 public section
 

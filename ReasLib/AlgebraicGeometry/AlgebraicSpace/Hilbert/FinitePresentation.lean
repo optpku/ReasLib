@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.HilbertFinitePresentation
 
+/-!
+# Finite presentation of Hilbert loci
+
+This module re-exports the Hilbert Quot development on separatedness and finite
+presentation over the base. The imported module concerns the locus of quotients
+with a fixed Hilbert polynomial, for a finitely presented module and a relatively
+ample invertible sheaf.
+-/
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry

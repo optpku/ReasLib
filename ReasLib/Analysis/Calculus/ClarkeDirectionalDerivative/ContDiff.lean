@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDirectionalDerivative
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
+
+/-!
+# Clarke directional derivatives of continuously differentiable functions
+
+For a real-valued function that is continuously differentiable at a point,
+the moving-base Clarke difference quotient and the fixed-base right-hand
+quotient both converge to the Fréchet derivative applied to the given
+direction. The real-valued Clarke directional derivative equals that same
+directional evaluation.
+-/
 
 public section
 

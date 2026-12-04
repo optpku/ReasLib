@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Data.Real.Basic
@@ -11,6 +17,27 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Conic combinations and generated cones
+
+A conic combination is a finite sum with nonnegative coefficients. The generated
+cone of a set is its pointed cone hull, whose elements are exactly the conic
+combinations of elements of the set. The empty set generates the origin, and a
+singleton generates the ray of nonnegative multiples of its vector.
+
+Over the reals, linear dependence lets one shorten a conic representation.
+In finite dimension this bounds the number of generators needed by the ambient
+dimension. There is also a shortening result that preserves an optimal linear
+cost on the coefficient vector.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
+
 
 @[expose] public section
 namespace Conic

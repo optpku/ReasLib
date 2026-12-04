@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Coalescent
@@ -11,6 +17,22 @@ import ReasLib.Probability.Process.Markov.PathLaw
 import ReasLib.Probability.Process.Markov.ReturnCycle
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+
+/-!
+# Success of the independent coalescent coupling
+
+For an irreducible, aperiodic chain on a countable state space with an
+invariant probability measure, the independent coalescent coupling is
+successful. The coordinates evolve independently until they meet and move
+together thereafter. The proof identifies the coalescent's disagreement
+probability with the independent pair's probability of avoiding the
+diagonal through the given time. That probability tends to zero from
+every starting pair.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 open Filter MeasureTheory
 open scoped ENNReal ProbabilityTheory

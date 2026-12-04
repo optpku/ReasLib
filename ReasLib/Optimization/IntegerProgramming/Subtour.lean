@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -17,6 +23,22 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
 import Mathlib.Tactic.Tauto
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+/-!
+# Subtour inequalities and facets
+
+A Hamiltonian tour crosses the cut of every nonempty proper vertex set at least
+twice. On the traveling salesman polytope, the degree equations express this
+bound equivalently as an upper bound of `|S| - 1` on the sum over edges internal
+to the shore `S`. When both shores have at least two vertices, the tight tours
+span a facet. Tours ordered in two consecutive blocks supply the affine directions
+used in the facet proof.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.4.
+-/
 
 open Classical SimpleGraph HamiltonianPathPolytope CompleteGraphCut
 open scoped BigOperators Matrix

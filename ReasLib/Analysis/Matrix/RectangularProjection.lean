@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.RectangularFrobenius
 public import ReasLib.Analysis.Matrix.RectangularSpectralSet
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
+
+/-!
+# Frobenius projections onto rectangular spectral sets
+
+For a nonempty closed convex set of singular-value profiles invariant under
+coordinate permutations and sign changes, the Frobenius projection set of a
+matrix onto the corresponding spectral set is obtained by Euclidean projection
+of its ordered singular-value vector. Each projected profile is placed on the
+rectangular diagonal in the original left and right singular bases.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 public section
 

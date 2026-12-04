@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import Mathlib.CategoryTheory.Sites.InducedTopology
 
+/-!
+# Relative crystalline sites
+
+The site setup uses a scheme `X` over the closed subscheme of a base with
+divided powers compatible with restriction to basic opens. The small site
+corresponds to thickenings whose source is an open subscheme of `X`.
+The imports provide the relative crystalline objects, Zariski covering data
+and the machinery for generating and inducing Grothendieck topologies.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MorphismProperty CategoryTheory.Limits

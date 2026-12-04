@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Closed epigraphs for perturbed constraints
+
+Adding the indicator of a perturbed feasible set to an extended-real objective
+gives a joint epigraph in the parameter, decision, and height variables. This
+epigraph is closed when the objective is lower semicontinuous and avoids
+`⊥`, the inequality functions are lower semicontinuous, and the equality
+functions are affine. A coordinate cutoff distinguishes inequalities from
+equalities.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 29.
+-/
 
 public section
 

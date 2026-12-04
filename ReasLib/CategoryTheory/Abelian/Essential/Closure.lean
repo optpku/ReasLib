@@ -8,6 +8,21 @@ module
 
 public import ReasLib.CategoryTheory.Abelian.Essential
 
+/-!
+# The quotient map associated to an epimorphism
+
+Given morphisms `f : A ⟶ B` and `g : A ⟶ C` in an abelian category with
+`g` epic, quotienting `B` by the image of the composite from the kernel
+of `g` makes the resulting map out of `A` vanish on that kernel. The map
+therefore descends along `g`. The induced morphism
+from `C` to `cokernel (kernel.ι g ≫ f)` is
+`CategoryTheory.essentialEpiQuotientDesc`.
+
+## References
+
+* The Stacks Project, Chapter 47.
+-/
+
 @[expose] public section
 
 noncomputable section

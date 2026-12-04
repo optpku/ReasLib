@@ -14,6 +14,26 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.MetricSpace.Cauchy
 
+/-!
+# Finite orthonormal expansions and orthonormal sequences
+
+For a finite sum over a complex orthonormal family, the squared norm is the
+sum of the squared moduli of its coefficients. For finite real orthonormal
+families, an expansion of the squared approximation error yields Bessel's
+inequality and identifies the unique minimizing coefficients as inner
+products with the family.
+
+Every infinite-dimensional real Hilbert space contains an orthonormal
+sequence. Its inner products against each fixed vector tend to zero, and
+distinct terms are a fixed positive distance apart, ruling out Cauchy
+subsequences.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 2 and 3.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
+
 @[expose] public section
 
 namespace Orthonormal

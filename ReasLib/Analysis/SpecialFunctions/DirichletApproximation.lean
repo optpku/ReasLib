@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Dirichlet
 public import ReasLib.Analysis.SpecialFunctions.Popcorn
 public import ReasLib.Analysis.OneVariable.Darboux
+
+/-!
+# Approximating the Dirichlet function by denominator bounds
+
+The `n`th indicator is one at rationals whose reduced denominator is
+at most `n` and zero elsewhere. It has finite support on `[0, 1]`,
+where it is Riemann integrable with integral zero. The indicators
+converge pointwise on the real line to the indicator of the rationals,
+the Dirichlet function.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 6, Section 6.2.
+-/
 
 @[expose] public section
 

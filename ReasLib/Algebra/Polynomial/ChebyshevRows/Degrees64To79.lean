@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficients for degrees 64 through 79
+
+This file provides the integer coefficient lists of the first-kind Chebyshev polynomials
+`T₆₄` through `T₇₉` for the ADMM unit-circle certificate. The entry at index `k`
+is the coefficient of `X^k`, including zero coefficients. The rows follow the recurrence
+`T_(n+2) = 2 * X * T_(n+1) - T_n` with initial polynomials `1` and `X`.
+-/
 
 @[expose] public section
 

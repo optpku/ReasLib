@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.InverseUpdate.Compact
 public import ReasLib.Optimization.DFP.InverseUpdate.ColumnFormula
 public import ReasLib.Optimization.QuasiNewton.Secant
+
+/-!
+# Secant, symmetry, and definiteness laws for inverse DFP and BFGS
+
+The inverse DFP and BFGS updates satisfy the secant equation
+`H₊ y = s` under their respective nonzero denominator conditions.
+Both updates preserve symmetry. If the initial inverse Hessian
+approximation is positive definite and `sᵀ y > 0`, the updated
+approximation is positive definite as well.
+-/
 
 public section
 

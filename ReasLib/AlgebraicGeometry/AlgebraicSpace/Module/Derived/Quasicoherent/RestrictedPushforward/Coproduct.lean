@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.RestrictedPushforward
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Coproduct
 
+/-!
+# Restricted derived pushforward and coproducts
+
+This module re-exports the setting for restricting derived pushforward along a
+quasi-compact, quasi-separated morphism of algebraic spaces to complexes with
+quasi-coherent cohomology. It also re-exports categorical machinery for studying
+preservation of coproducts by this functor.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory

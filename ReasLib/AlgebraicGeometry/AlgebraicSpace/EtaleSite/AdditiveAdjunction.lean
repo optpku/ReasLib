@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.ConcreteHom
 
+/-!
+# Direct image and change of coefficients for sheaves
+
+The continuous direct image along a functor of sites commutes with composition
+by a functor between coefficient categories, provided composition preserves the
+sheaf condition on both sites. The comparison `continuousComposeIso` is the
+identity isomorphism, since the two composites agree definitionally.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open AlgebraicGeometry.AlgebraicSpace

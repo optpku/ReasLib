@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.KKT
@@ -11,6 +16,19 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# KKT residual bounds for base LALM steps
+
+For a bounded base transition, the optimality equation of the quadratic model bounds
+endpoint KKT stationarity by a constant times the step norm plus the gradient-estimation
+error. The multiplier update expresses squared feasibility as the squared multiplier
+increment divided by the squared penalty parameter.
+
+For two consecutive bounded transitions, these estimates bound the squared KKT residual
+at the second endpoint by a common constant times the sum of the two squared step norms
+and the two squared gradient-estimation errors.
+-/
 
 public section
 

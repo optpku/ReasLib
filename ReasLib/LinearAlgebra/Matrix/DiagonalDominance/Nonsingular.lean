@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -6,6 +12,24 @@ public import ReasLib.LinearAlgebra.Matrix.DiagonalDominance.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.LinearAlgebra.Matrix.Gershgorin
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+
+/-!
+# Nonsingularity of diagonally dominant matrices
+
+A finite real matrix with strict row diagonal dominance is invertible by the
+Gershgorin determinant criterion. Weak row diagonal dominance also suffices
+when the matrix is irreducible and at least one row satisfies the strict inequality.
+
+For the latter result, the coordinates where a nonzero kernel vector attains
+its maximum absolute value would form a nonempty proper subset. The matrix
+entries from those rows to columns outside the subset would all vanish,
+contradicting irreducibility.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 1.
+-/
 
 open scoped BigOperators Matrix
 

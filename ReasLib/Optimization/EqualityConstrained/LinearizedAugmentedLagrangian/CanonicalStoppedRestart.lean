@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RestartMeasure
@@ -6,6 +11,19 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRestart
 import all ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRestart
 import ReasLib.Probability.Independence.MeasurePreserving
+
+/-!
+# Canonical stopped restarts of the base method
+
+A restart block pairs the noise for a finite stopped run of the base
+linearized augmented Lagrangian method with an independent uniform output
+index. On the countable product of these blocks, each attempt is the
+pullback of a single canonical attempt along its noise projection.
+
+The joint selector and finite attempt records are measurable, mutually
+independent across blocks, and have a common law. This construction gives
+a canonical finite stopped safeguarded restart.
+-/
 
 public section
 

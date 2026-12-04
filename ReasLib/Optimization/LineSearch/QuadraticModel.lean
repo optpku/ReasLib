@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -14,6 +15,15 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.InnerProductSpace.OperatorBounds
+
+/-!
+# Quadratic upper bound for a line-search profile
+
+For a twice continuously differentiable objective, the restriction to a search line
+has a second derivative given by the Hessian quadratic form in the search direction.
+A global Hessian operator-norm bound `Mbar` bounds the profile above by its affine
+Taylor approximation at zero plus `(Mbar / 2) * β ^ 2 * ‖d‖ ^ 2` at every real step `β`.
+-/
 
 public section
 

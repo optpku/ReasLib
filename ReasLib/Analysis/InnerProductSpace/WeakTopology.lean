@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
@@ -18,6 +24,27 @@ public import Mathlib.Topology.Metrizable.Basic
 import ReasLib.Analysis.InnerProductSpace.Orthonormal
 import ReasLib.Analysis.InnerProductSpace.WeakConvergence
 public import ReasLib.Topology.Algebra.Module.WeakSpace
+
+/-!
+# Weak topology and compactness in Hilbert spaces
+
+Continuity into a weak Hilbert space can be tested by inner products with
+fixed vectors. For real Hilbert spaces, metrizability of the full weak
+topology is equivalent to finite dimensionality, norm compactness of the
+closed unit ball, and equality of the weak and norm topologies. In infinite
+dimension an orthonormal sequence exhibits the failure of weak sequential
+closedness of the unit sphere.
+
+The Riesz map identifies the weak space with its weak dual and transfers
+compactness to the closed unit ball. The weak topology on this ball is
+metrizable exactly when the Hilbert space is norm separable. A subset is
+weakly compact exactly when it is weakly closed and norm bounded.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 2.
+-/
 
 public section
 

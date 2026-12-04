@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -8,6 +14,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cyclic first differences in three dimensions
+
+The cyclic difference operator `B` sends `(x₁, x₂, x₃)` to
+`(x₁ - x₂, x₂ - x₃, x₃ - x₁)`. The identity `‖B x‖² = 2 ⟪B x, x⟫`
+gives `1 / 2`-cocoercivity. Expressing the same squared norm as
+`3 ‖x‖² - (∑ i, x i)²` gives a Lipschitz constant of `√3`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 public section
 

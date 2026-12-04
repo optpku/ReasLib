@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -15,6 +16,23 @@ public import Mathlib.Probability.Kernel.Composition.CompNotation
 import Mathlib.Data.Finset.Sort
 import Mathlib.MeasureTheory.Constructions.Projective
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+
+/-!
+# Conditional laws of future Markov paths
+
+For a time-homogeneous Markov process, the conditional expectation of
+a bounded measurable observable of the shifted path given the natural
+history is its integral against the path kernel at the present state.
+On additive submonoids of nonnegative real times closed under ordered
+differences, the module relates this formula to the time-homogeneous
+Markov property and to its restriction to ordered finite coordinate
+tuples. It also gives the corresponding mixture identity for future
+path laws restricted to history events.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17 and 20.
+-/
 
 public section
 

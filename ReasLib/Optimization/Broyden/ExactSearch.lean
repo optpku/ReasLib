@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton
@@ -5,6 +10,18 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Broyden updates under exact line search
+
+When the new gradient is orthogonal to the displacement and the curvature
+is positive, the Hessian-form Broyden update differs from BFGS by a
+rank-one matrix in the new gradient direction. Under the same search
+orthogonality, a rank-one perturbation in the old gradient direction
+cancels from the BFGS update. For a prescribed point sequence, the
+module defines the Broyden matrix sequence and the scalar recurrence
+for the Dixon correction coefficient.
+-/
 
 public section
 

@@ -12,6 +12,16 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 
+/-!
+# Étale cohomological dimension
+
+For a quasi-compact, quasi-separated scheme, `cohomologicalDimensionBound` asks
+that every locally torsion abelian sheaf on the small étale site have zero
+cohomology in each degree strictly above the proposed bound.
+`cohomologicalDimension` is the infimum of these bounds in `WithTop ℕ`,
+which also allows infinite cohomological dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

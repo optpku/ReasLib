@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosDef
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Tactic.Linarith
+
+/-!
+# Affine ellipsoids
+
+An affine ellipsoid is the unit sublevel set of the inverse quadratic form about its center.
+With a positive-definite shape matrix, it is bounded, its center is interior, and its volume
+is the volume of the Euclidean unit ball times the square root of the matrix determinant.
+The module also defines maximal-volume inscribed ellipsoids and their centers.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 3.
+-/
 
 public section
 

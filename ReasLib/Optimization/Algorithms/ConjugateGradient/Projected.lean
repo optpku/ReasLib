@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Optimization.Algorithms.ConjugateGradient.Iteration
 public import ReasLib.Optimization.Algorithms.GradientDescent.Projected
+
+/-!
+# Gradient projection with conjugate-gradient refinement
+
+An outer iteration first projects a gradient step for the objective. It then uses
+the projected point as the starting point for a prescribed number of conjugate-gradient
+steps on a quadratic model whose coefficients can depend on the projected point.
+The two-stage recurrence characterizes the recursively generated sequence uniquely
+for the given initial point and step schedules.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Section 9.4.2.
+-/
 
 public section
 

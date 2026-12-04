@@ -9,6 +9,18 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Complex.Exponential
 
+/-!
+# Zero and nonzero subset sums in exponential sums
+
+The powerset of a finite complex family’s index set splits according to whether
+the subset sum vanishes. Each zero subset sum contributes one to the exponential
+sum, and the empty subset ensures that their count is positive.
+
+If the total exponential sum vanishes, reindexing the remaining subsets gives a
+finite family of nonzero exponents whose exponential sum cancels this integer
+count. Distinct subsets are counted separately even when their sums coincide.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Basic
 public import Mathlib.LinearAlgebra.Dimension.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Bounds on relative embedding dimension
+
+A morphism of schemes has embedding dimension at most a natural number `e` if at every
+point of its source the relative tangent space has rank at most `e` over the residue field
+of that point. The bound uses cardinal rank, so it can be stated without a
+finite-dimensionality hypothesis.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DeterminantComparis
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Locality
 public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Opens
 
+/-!
+# Local comparison for relative differentials
+
+This module brings together determinant and pullback comparisons, syntomic
+morphisms, and open restrictions of scheme pullbacks. The latter include the map
+from the pullback of compatible open restrictions to the original pullback.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Extracting an objective bound from an estimate sequence
+
+A weighted model inequality bounds the objective value multiplied by a
+positive denominator divided by four. Replacing the prox value by its
+upper bound and dividing by the positive weight gives an explicit
+objective estimate. In the accelerated smoothing application the
+denominator is `(N + 1) * (N + 2)`, exposing the reciprocal quadratic
+factor in the bound.
+
+## References
+
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions* (2005), Section 4.
+-/
 
 namespace ReasLib.Optimization
 

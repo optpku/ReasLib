@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import ReasLib.Analysis.InnerProductSpace.RelativeError
+
+/-!
+# Quasi-Newton secant equations and curvature
+
+For a displacement `s` and gradient difference `y`, the Hessian and inverse
+Hessian secant equations are `B s = y` and `H y = s`. The module relates them
+by inversion and gives their matrix-vector forms. It also shows how a relative
+error bound implies positive curvature and how collinear scaling changes the
+right-hand side of the inverse secant equation.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapters 5 and 6.
+-/
 
 public section
 

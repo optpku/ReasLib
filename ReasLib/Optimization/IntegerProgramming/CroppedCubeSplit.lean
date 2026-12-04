@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CroppedCube
@@ -9,6 +15,21 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Iterated split closures of the cropped cube
+
+If a convex set contains the layer of cube points with exactly `j` half-integral
+coordinates and all other coordinates binary, its pure-integer split closure contains
+the next layer. Consequently, after `k < n` rounds the split closure of the
+`n`-dimensional cropped cube still contains the layer with `k + 1` half-integral
+coordinates. In positive dimension the cube center survives `n - 1` rounds.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.4.1.
+-/
 
 open scoped BigOperators SplitHullNotation
 

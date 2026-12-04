@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.InfiniteRelaxation.Minimality
@@ -5,6 +11,25 @@ public import ReasLib.Analysis.Real.IntervalAffine
 public import Mathlib.Logic.Equiv.Defs
 import Mathlib.Data.Finsupp.Order
 import Mathlib.Tactic.Linarith
+
+/-!
+# The scalar pure integer infinite relaxation
+
+Finitely supported nonnegative integer assignments on `ℝ` are feasible
+when their weighted sum plus the shift is integral. Via the identification
+of `ℝ` with one-dimensional vectors, the module expresses validity,
+minimality, extremality, and the symmetry equation in scalar form.
+
+Minimal valid coefficients are period-one, vanish at zero, and take
+value one at the negative shift modulo integers. A valid midpoint
+decomposition of a minimal coefficient has minimal components that
+inherit its additivity pairs.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.3.1.
+-/
 
 @[expose] public section
 

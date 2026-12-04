@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.GEM
 public import ReasLib.Probability.RankedRearrangement
 public import Mathlib.Probability.HasLaw
+
+/-!
+# The Poisson–Dirichlet distribution
+
+The Poisson–Dirichlet law is the image of the GEM stick-breaking law under
+decreasing rearrangement of the masses. Its probability on a measurable set
+of mass partitions is the GEM probability of the preimage. Applying the same
+rearrangement to a random sequence with GEM law gives a random mass partition
+with Poisson–Dirichlet law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

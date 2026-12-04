@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Algebra
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Affine
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.Functoriality
 
+/-!
+# Conormal algebras on affine charts
+
+For a scheme morphism and an affine open in its target, the section map to the
+inverse image has kernel `I`. When the inverse image is affine and the section
+map is surjective, `I` defines the resulting closed immersion on that chart.
+The affine conormal algebra is the associated graded ring for the powers of `I`,
+with degree-`n` piece `I^n / I^(n+1)`. The module also exposes the section map
+induced by the unit of the sheaf pullback–pushforward adjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopCat TopologicalSpace

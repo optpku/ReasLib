@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -16,6 +17,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Gaussian tail bounds
+
+For the standard Gaussian density `φ` and `x > 0`, the right-tail probability
+at `x` lies between `φ(x) / (x + 1/x)` and `φ(x) / x`. These Mills bounds also
+apply to any random variable with standard Gaussian law. For a centered
+Gaussian with variance `ε > 0`, the Chernoff bound gives
+`2 * exp (-r^2 / (2 * ε))` as an upper bound for the probability of lying at
+distance at least `r > 0` from zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 22 and 23.
+-/
 
 public section
 

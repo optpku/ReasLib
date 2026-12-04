@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Resi
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Basic
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
+/-!
+# Pullback of module sheaves on small étale sites
+
+A morphism of schemes induces an inverse-image functor on sheaves of modules
+over a finite commutative ring on their small étale sites. For composable
+scheme morphisms, the isomorphism between iterated pullback and pullback along
+the composite is obtained from the composition isomorphism on the sites and
+the pullback–pushforward adjunctions.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open CategoryTheory.Functor

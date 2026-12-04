@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -10,6 +15,24 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Facets and interior of a planar triangle
+
+A planar triangle is the convex hull of three affinely independent vertices.
+The facet opposite a vertex is the segment joining the other two. Each
+nonvertex boundary point lies in the intrinsic interior of a unique facet,
+where it has a strict segment parameter. Positive barycentric coordinates
+give interior points of the triangle.
+
+The module also gives midpoint constructions on the edges and in the
+interior, and describes how reindexing the vertices transports the facets.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 6, Section 6.5.
+-/
 
 public section
 

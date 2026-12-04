@@ -11,6 +11,17 @@ public import ReasLib.RingTheory.Topology.Adic.Hom
 public import ReasLib.RingTheory.Topology.FiniteType
 public import ReasLib.RingTheory.Topology.FiniteType.Reduction
 
+
+/-!
+# Noetherianity and finite type for topological rings
+
+This module re-exports the definitions of Noetherian rings and adic homomorphisms
+of pre-adic rings. It also re-exports two finite type notions: topological finite
+type, expressed by a polynomial algebra map in finitely many variables with
+dense image, and finite type on reduction, expressed by finite type of the
+induced map on quotients by the topological nilradicals of weakly admissible rings.
+-/
+
 @[expose] public section
 
 universe u

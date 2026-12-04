@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.NonnegativeOrthant.FirstOrder
 public import ReasLib.Optimization.Optimality.KKT.Basic
 import ReasLib.Analysis.Calculus.Gradient.Euclidean
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
+
+/-!
+# Critical points on the nonnegative orthant
+
+At a critical point, both the point and the gradient are coordinatewise
+nonnegative, and the product of each coordinate with the corresponding
+gradient coordinate vanishes. These conditions are equivalent to a
+first-order variational inequality over the orthant and to the existence of
+a Karush–Kuhn–Tucker multiplier. A differentiable local minimum on the
+orthant satisfies them.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 9.
+-/
 
 public section
 

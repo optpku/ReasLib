@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Tactic
@@ -14,6 +20,25 @@ public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.Subdifferential.Scaling
 public import ReasLib.Optimization.Optimality.StationaryPoint
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
+
+/-!
+# Stationarity of proximal-gradient steps
+
+For a proper lower semicontinuous convex penalty, vanishing of the gradient mapping
+is equivalent to being a fixed point of the proximal-gradient operator and, at a
+differentiable point of the smooth term, to stationarity of the composite objective.
+With zero penalty the mapping reduces to the ordinary gradient.
+
+For extended-real objectives with a potentially nonconvex penalty, a finite proximal
+output has a Fréchet subgradient residual bounded by `(1 / t + L) * ‖y - x‖`.
+This estimate gives strong limiting stationarity at finite, lower semicontinuous
+limits of input-output pairs with steps bounded away from zero. It also applies
+at cluster points of trajectories whose successive displacements vanish.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

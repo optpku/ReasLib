@@ -8,6 +8,16 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Grothendieck.DerivedSystem
 
+/-!
+# Derived systems for gluing on fiberwise simplicial sites
+
+This module re-exports Cartesian sheaves and derived objects on the total site,
+together with simplicial systems of derived abelian sheaves on its fibers.
+Cartesian objects have invertible restriction comparisons, and the systems on
+the fibers have inverse-image transitions compatible with identities and
+composition.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor

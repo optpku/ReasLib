@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Sqrt
@@ -5,6 +11,25 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import ReasLib.Analysis.MetricSpace.Fejer
 public import ReasLib.Analysis.Series.SummationByParts
 public import ReasLib.Optimization.Algorithms.Feasibility.GreedyProjection
+
+/-!
+# Convergence of greedy projections
+
+Projecting onto one member of a finite family of closed convex sets
+decreases squared distance to any common feasible point by at least
+the squared step length. Thus the iterates are Fejér monotone with
+respect to the intersection and have square-summable steps when the
+intersection is nonempty.
+
+Selecting a farthest set makes the vanishing step lengths control
+the distances to every constraint set. In a proper Hilbert space the
+bounded trajectory has a feasible cluster point, and Fejér monotonicity
+gives convergence to that point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

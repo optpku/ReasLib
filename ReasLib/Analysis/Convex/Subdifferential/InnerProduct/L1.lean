@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 /- Coordinatewise characterization of Euclidean ℓ₁ subdifferentials. -/
 module
 
 public import ReasLib.Analysis.Order.SignVector
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Abs
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Subdifferential of the ℓ₁ norm
+
+On a finite-dimensional Euclidean space, a vector is an ℓ₁ subgradient exactly when each
+coordinate is an absolute-value subgradient of the corresponding coordinate of the base
+point. Thus the subgradient matches the sign at nonzero coordinates and takes values
+in `[-1, 1]` at zero coordinates. The coordinatewise sign vector is one such subgradient.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

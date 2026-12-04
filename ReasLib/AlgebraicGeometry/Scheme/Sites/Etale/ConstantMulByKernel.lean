@@ -16,6 +16,15 @@ public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.CategoryTheory.Sites.Limits
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Kernels
 
+/-!
+# Finite limits of constant abelian étale sheaves
+
+The constant abelian presheaf functor on the small étale site preserves finite
+limits. Sheafification preserves finite limits as well, so the resulting constant
+sheaf functor preserves kernels. The module also defines the multiplication-by-`ℓ`
+endomorphism of the coefficient group `ULift (ZMod (ℓ ^ (n + 1)))`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme

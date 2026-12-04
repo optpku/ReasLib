@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
@@ -7,6 +13,21 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cumulant-generating functions
+
+For a finite measure the parameters of exponential integrability form a
+nonempty interval. The cumulant-generating function is smooth in the interior
+of its domain, and its extended-real version takes the value `⊤` outside
+the domain. For a random variable that is not almost surely constant, the function is strictly
+convex on a symmetric open interval of exponential integrability. With positive
+mean, any nonzero root in that interval is negative.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 6, 10, and 23.
+-/
 
 public section
 

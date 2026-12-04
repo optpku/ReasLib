@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 public import ReasLib.AlgebraicGeometry.Correspondence.Chow
 public import ReasLib.AlgebraicGeometry.Correspondence.TateGraded
 
+/-!
+# Degree identities for graded correspondences
+
+The degree of a morphism between integer shifts is the target shift minus
+the source shift. The identities in this module show that an identity
+correspondence has degree zero, degrees add under composition, and the degree
+for tensor products comes from adding the source shifts and the target shifts
+separately.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

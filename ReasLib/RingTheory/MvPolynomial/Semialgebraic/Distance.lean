@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Extremum
@@ -5,6 +10,16 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Data.Fintype.Sum
+
+/-!
+# Squared distance to a semialgebraic set
+
+The squared Euclidean distance to a nonempty semialgebraic set is semialgebraic
+as a function of the point's coordinates. The squared distance between two points
+is the polynomial sum of squared coordinate differences. Taking its infimum over
+the second point gives the squared distance to the set, including when the
+infimum is approached but never attained.
+-/
 
 public section
 

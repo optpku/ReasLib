@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Convolution
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Topology.Instances.NNReal.Lemmas
+
+/-!
+# Convolution semigroups
+
+A convolution semigroup assigns a probability measure to each time, with
+addition of times corresponding to convolution. Positive integer multiples
+of a time give convolution powers, and subdivision of real time gives
+convolution roots. The module also defines semigroups with a Dirac law at
+time zero, weak continuity at zero, and nonnegative real marginals. For
+nonnegative marginals, each upper-tail probability is nondecreasing in
+time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 public section
 

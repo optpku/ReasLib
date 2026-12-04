@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.Hypercover.Subcanonical
 
+/-!
+# Isomorphisms are fpqc-local on the target
+
+A morphism of schemes is an isomorphism if its pullbacks to the members of an
+fpqc cover of the target are isomorphisms. The locality instance uses
+subcanonicity of the fpqc topology, which gives descent for maps into a fixed
+scheme.
+-/
+
 @[expose] public section
 
 universe u

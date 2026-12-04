@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -6,6 +12,20 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+
+/-!
+# Metric completion by Cauchy sequences
+
+A formal limit is a Cauchy sequence. Two formal limits are equivalent when the
+distances between corresponding terms tend to zero. The limit of those distances
+defines a metric on the quotient. The quotient is complete and equivalent as a type
+to the uniform completion. Constant sequences give an isometric embedding with dense
+range and represent the limits of convergent sequences in the original space.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 1, Section 1.4.
+-/
 
 @[expose] public section
 

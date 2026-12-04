@@ -14,6 +14,15 @@ public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.RingHom.Unramified
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for polynomial rings and perfect closures
+
+This module re-exports univariate polynomial coefficient formulas, arithmetic
+modulo an integer, and the construction of perfect closures in prime
+characteristic by adjoining iterated Frobenius roots. It also brings together
+étale algebras and the flatness and unramifiedness properties of ring maps.
+-/
+
 @[expose] public section
 
 namespace PerfectClosure

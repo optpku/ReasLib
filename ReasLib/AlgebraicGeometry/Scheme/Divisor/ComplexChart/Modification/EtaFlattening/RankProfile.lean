@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Modification.EtaFlattening
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Cohomology.RankProfile
 
+/-!
+# Imports for cohomology rank profiles after eta flattening
+
+This module re-exports the eta-flattening imports for divisor-chart modifications together
+with the rank-profile imports for perfect complexes. The latter concern the ranks of
+cohomology stalks on the locus where those stalks are finite free.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory RingedSpace.ModuleDerived

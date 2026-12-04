@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.K0.Conormal
 
+/-!
+# Conormal classes in the scheme pre-Weil setting
+
+This module brings together the scheme pre-Weil setting for closed immersions
+and the ingredients for their conormal classes. The imports provide conormal
+sheaves and vector-bundle `K₀`, where a locally free conormal sheaf determines
+a class.
+-/
+
 @[expose] public section
 
 noncomputable section

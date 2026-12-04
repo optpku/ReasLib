@@ -8,6 +8,16 @@ module
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Defs
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
+/-!
+# Fréchet subgradients in inner product spaces
+
+The vector Fréchet subdifferential of a real-valued function is the
+preimage of the dual-valued Fréchet subdifferential under the map that
+sends a vector to its inner product functional. Membership is the
+eventual lower support inequality with the linear term given by the
+inner product. This construction works in any real inner product space.
+-/
+
 @[expose] public section
 open Set Filter Topology InnerProductSpace
 

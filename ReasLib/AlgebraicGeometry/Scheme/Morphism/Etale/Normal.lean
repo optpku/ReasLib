@@ -15,6 +15,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.Coproduct
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 
+/-!
+# Étale morphisms and normal schemes
+
+This module re-exports étale morphisms and the pointwise and global normality
+predicates for schemes, defined using normality of the local rings. It also
+exports function fields, limits and coproducts of schemes, closed immersions,
+and finite and separated morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

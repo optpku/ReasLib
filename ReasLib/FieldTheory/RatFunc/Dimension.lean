@@ -10,6 +10,15 @@ public import Mathlib.FieldTheory.RatFunc.Basic
 public import Mathlib.LinearAlgebra.Dimension.Basic
 public import Mathlib.Data.Complex.Basic
 
+/-!
+# Rational functions, dimension, and complex numbers
+
+This module re-exports Mathlib's construction of the field of rational
+functions as fractions of polynomials, together with the cardinal-valued rank
+of modules and basic dimension lemmas. It also re-exports the field structure
+and basic arithmetic of the complex numbers.
+-/
+
 @[expose] public section
 
 open scoped Cardinal RatFunc

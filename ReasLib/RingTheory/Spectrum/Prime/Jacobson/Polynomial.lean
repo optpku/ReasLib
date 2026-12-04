@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 
+/-!
+# Closed points of polynomial spectra over Jacobson rings
+
+Let `R` be a Jacobson commutative ring and let `ι` be a finite type.
+Every Zariski-closed subset of the prime spectrum of `MvPolynomial ι R`
+is the closure of the closed points it contains. The result applies
+the closed-point density theorem for Jacobson spaces to the spectrum
+of the polynomial ring.
+-/
+
 @[expose] public section
 
 universe u v

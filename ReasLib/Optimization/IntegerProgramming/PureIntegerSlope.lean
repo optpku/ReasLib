@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -9,6 +15,23 @@ public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Bounds.Basic
+
+/-!
+# Slope maximization over a planar integer set
+
+For positive integers `a₁`, `a₂`, and `u`, the feasible region is given by
+`a₂ x₂ ≤ a₁ x₁`, `x₁ ≤ u`, and `0 ≤ x₂`. The slope objective is
+`x₂ / x₁` on lattice points with positive first coordinate.
+
+Given a slope-maximizing lattice point with coprime coordinates, the
+intersection of its ray with the integer hull is the segment from the
+origin to its last integer multiple allowed by `x₁ ≤ u`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.4.2.
+-/
 
 @[expose] public section
 

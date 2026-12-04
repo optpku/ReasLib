@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.Probability.Kernel.Defs
+
+/-!
+# The Poisson kernel
+
+`poissonMeasureKernel` assigns the Poisson law on `ℕ` to each nonnegative real
+rate. Its measurability follows from the Poisson mass formula by summing the
+measurable weights over measurable subsets of `ℕ`. Each row is a probability
+measure, so the kernel is Markov.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

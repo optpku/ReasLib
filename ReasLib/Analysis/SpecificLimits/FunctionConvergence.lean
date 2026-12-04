@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
@@ -11,6 +17,20 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Convergence of real-valued function sequences
+
+Pointwise convergence has an epsilon criterion in which the threshold
+index can depend on the input. Uniform convergence uses a common threshold
+and, for bounded functions, is equivalent to the supremum of the absolute
+errors tending to zero. A sequence of bounded real-valued functions has a
+uniform limit exactly when it is uniformly Cauchy.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 6.1.
+-/
 
 universe u
 

@@ -9,6 +9,19 @@ module
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 
+/-!
+# From integers localized at a prime to p-adic integers
+
+For a prime `p`, every integer outside the ideal `(p)` has p-adic norm one
+and maps to a unit in the ring of p-adic integers. The universal property of
+localization therefore extends the integer cast to a ring homomorphism from
+the localization of the integers at `(p)`.
+
+This homomorphism makes the p-adic integers an algebra over the localization.
+Reduction modulo `p` gives an algebra structure on `ZMod p` over the p-adic
+integers, with structure map `PadicInt.toZMod`.
+-/
+
 @[expose] public section
 
 noncomputable section

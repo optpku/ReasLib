@@ -10,6 +10,19 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Card
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Analysis.Real.Cardinality
 
+/-!
+# Nonmeasurable sets by cardinality
+
+A countably generated sigma-algebra has at most continuum many measurable sets.
+If the underlying space has cardinality at least the continuum, Cantor's theorem
+then gives a subset outside the sigma-algebra. In particular, the real line has
+a subset that is outside its Borel sigma-algebra.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 7.3.
+-/
+
 namespace MeasurableSpace
 
 open scoped Cardinal

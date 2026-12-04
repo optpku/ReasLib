@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.GlobalConvergence
 public import ReasLib.Optimization.DFP.WolfeCounterexample.FiniteDimension
 import Mathlib.Tactic.NormNum
+
+/-!
+# Failure of global weak-Wolfe convergence for DFP
+
+A two-dimensional inverse-form DFP counterexample refutes global convergence
+under the weak Wolfe conditions with coefficients `1 / 4` and `3 / 4`. Since
+this pair is admissible, the same example refutes the universal claim over all
+admissible weak Wolfe coefficients.
+-/
 
 public section
 

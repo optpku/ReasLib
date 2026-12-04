@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -7,6 +12,22 @@ public import ReasLib.Analysis.Convex.Conjugate.Primal
 public import ReasLib.Analysis.Convex.Subdifferential.Quadratic
 public import ReasLib.Analysis.Convex.Subdifferential.Optimality
 public import ReasLib.Analysis.Convex.FiniteDomain
+
+/-!
+# The proximal dual update for ADMM
+
+The dual update minimizes the negative dual objective plus a positive
+quadratic penalty centered at the current multiplier. The module
+expresses this objective using the two Fenchel conjugates and the
+linear constraint term. Under interior finite-domain conditions on the
+conjugates, a candidate is an update exactly when zero belongs to the
+sum of the transported conjugate subdifferentials and the gradient of
+the linear and quadratic terms.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

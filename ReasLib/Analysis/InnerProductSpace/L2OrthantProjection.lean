@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.Orthant
@@ -5,6 +10,19 @@ public import ReasLib.Analysis.InnerProductSpace.Chebyshev
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 import ReasLib.Analysis.Convex.OrthantDuality
 import ReasLib.Analysis.Convex.ConeProjection
+
+/-!
+# Projection onto the nonnegative orthant of ℓ²
+
+In the real space of square-summable families, the nearest point with nonnegative
+coordinates is obtained by taking the positive part coordinatewise. The residual
+belongs to the polar cone and is orthogonal to the positive part, which gives the
+metric projection formula.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 public section
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Matrix.Basic
+
+/-!
+# Column intersection graphs
+
+A Boolean matrix gives a simple graph on its column indices. Two distinct
+columns are adjacent exactly when they both contain a true entry in some
+common row. Equivalently, their sets of true row indices intersect. The
+module proves symmetry of column intersection and gives both forms of the
+adjacency criterion.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.1.
+-/
 
 public section
 

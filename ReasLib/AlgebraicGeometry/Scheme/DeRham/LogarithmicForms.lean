@@ -14,6 +14,14 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Section
 public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Map
 import Mathlib.Algebra.Homology.Single
 
+/-!
+# Imports for logarithmic differential forms
+
+This module brings together maps of sheaves of units, the constant integer
+sheaf, and constructions of generated additive subsheaves. It also reexports
+wedge products on ringed-site de Rham complexes and the scheme Hodge filtration.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf ComplexShape Opposite

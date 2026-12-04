@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -10,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.D
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantCoefficients
 import ReasLib.Algebra.Polynomial.ChebyshevTree512Validity
+
+/-!
+# Power coefficients of the endpoint determinants
+
+For each endpoint, the monomial coefficient is a weighted sum of first-kind
+Chebyshev row entries. The sparse sum skips rows whose degree or parity forces
+a zero coefficient and agrees with the direct sum. Multiplying both the stored
+certificate numerators and their denominator by two expresses them in the Laurent
+determinant normalization. The start constant coefficient is checked explicitly.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment
@@ -19,6 +25,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadrature error for power-law kernel moments
+
+For the kernel `u^s / (1 + u^p)^j`, the uniform-grid quadrature error
+combines the truncation of the infinite sum and its discretization error.
+Along a joint limit with `n → ∞`, `h → 0⁺`, and `nh → ∞`, the truncation
+error is `O((nh)^(s - jp + 1))` when `jp > s + 1`. The discretization
+error is `O(h)` for `s > 0` and `O(h^(s + 1))` for `-1 < s ≤ 0`.
+
+At the borderline exponent `s = -1`, the finite quadrature plus `log h`
+stays bounded under the same grid limits when `jp > 0`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

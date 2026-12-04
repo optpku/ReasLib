@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Cont
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCyclotomic
 public import ReasLib.FieldTheory.Finite.ProfiniteGalois
 
+/-!
+# Completed group ring stages over finite fields
+
+This module reexports the arithmetic Frobenius construction relating the
+Galois group of a finite field to the profinite integers. It also exposes the
+induced maps at finite stages of completed group rings for continuous group
+isomorphisms, together with cyclotomic coefficients for geometric pairings.
+-/
+
 @[expose] public section
 open CategoryTheory
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

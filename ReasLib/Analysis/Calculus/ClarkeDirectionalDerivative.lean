@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.DiniDirectionalDerivative
@@ -16,6 +21,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Clarke generalized directional derivatives
+
+The Clarke directional derivative within a set is the extended-real joint
+limsup of positive-time difference quotients as the base point approaches the
+given point and the step tends to zero. Both endpoints of each step must lie
+in the set. The fixed-base comparison with the upper Dini derivative gives
+the setting for Clarke regularity within a set.
+
+On the whole space a strict Fréchet derivative recovers the ordinary linear
+directional value. Under local Lipschitz hypotheses the Clarke derivative is
+finite, sublinear and Lipschitz in the direction, and upper semicontinuous in
+the base point. The module also proves sum and scalar multiplication estimates
+for the real-valued derivative.
+-/
 
 @[expose] public section
 

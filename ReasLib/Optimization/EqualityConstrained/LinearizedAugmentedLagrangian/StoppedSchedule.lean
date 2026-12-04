@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 /-
@@ -13,6 +19,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Energy bounds for the stopped SPIDER schedule
+
+The rounded inner batch size makes the coupling between the SPIDER
+estimator-error recursion and the base-step Lyapunov bound small enough to
+bound both expected energies. For horizons of at least two, these bounds depend
+on the oracle noise level and the prescribed base Lyapunov constants. With an
+exit threshold equal to the error allowance divided by the failure tolerance,
+the probability of surviving the horizon is at least one minus that tolerance.
+-/
 
 public section
 

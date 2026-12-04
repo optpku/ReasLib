@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Yijie Wang, Yuhao Jiang
+-/
+
 module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Analysis.Convex.Conjugate.Indicator
+
+/-!
+# Unit polars of sets
+
+The one-sided unit polar consists of dual vectors whose pairing with every
+point of a set is at most one. For the inner product pairing, a positive
+dilation of a set gives the reciprocal dilation of its polar. For the
+algebraic evaluation pairing, the unit polar is the unit sublevel of the
+Fenchel conjugate of the set indicator. It is an intersection of
+half-spaces, is convex, contains the origin, and reverses inclusions.
+
+The pointwise bounds also characterize positive dilates of the algebraic
+polar and, under the bipolar identity, positive dilates of the original set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 7.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Optimality.FeasibleDirection
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Feasible steepest descent directions
+
+The slope per unit length of a direction is its inner product with the
+gradient divided by its norm. A feasible steepest descent direction is
+nonzero, lies in the closure of the feasible directions, and has slope
+no greater than any feasible direction. The predicate includes
+differentiability at the base point and implies feasibility of that
+point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 11.
+-/
 
 @[expose] public section
 

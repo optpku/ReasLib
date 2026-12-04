@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -6,6 +12,20 @@ public import Mathlib.Probability.Notation
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import ReasLib.Probability.Independence.IID
 public import ReasLib.Probability.Process.PartialSum
+
+/-!
+# The Baum–Katz criterion for complete convergence
+
+`baumKatzSeries` expresses summability, for every positive threshold, of the
+probabilities that the absolute sample mean exceeds the threshold, weighted
+by `n^(γ - 2)`. `baumKatzMomentCondition` asks for a finite absolute moment
+of order `γ` and mean zero. `baumKatzCriterion` packages the equivalence of
+these conditions for an i.i.d. sequence with `γ > 1` as a proposition.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 @[expose] public section
 

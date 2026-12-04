@@ -10,6 +10,14 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Pullback
 
+/-!
+# Quasi-coherent modules on categories fibred in groupoids
+
+This module brings together quasi-coherent sheaves of modules, full subcategories defined by
+object properties, and the pullback framework for modules on categories fibred in groupoids
+over the fppf site of a scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry FiberedCategoryOver.Groupoids

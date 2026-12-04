@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -5,6 +11,20 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Multistage acceleration for strongly convex optimization
+
+The outer iteration starts each inner run at the preceding stage output and
+runs it for `⌈kₚ / 2^(k / (2p))⌉` iterations at stage `k`. Summing the stage
+lengths gives the total number of inner iterations. The stopping stage is the
+first outer iterate in the prescribed terminal region, including stage zero
+when the starting point already belongs to that region.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 5
+-/
 
 public section
 

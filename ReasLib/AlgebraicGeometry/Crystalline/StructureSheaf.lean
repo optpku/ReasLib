@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 
+/-!
+# Site and module sheaf imports for the crystalline structure sheaf
+
+This module collects the crystalline site and its topology imports together
+with pushforward of module sheaves along continuous functors of sites.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

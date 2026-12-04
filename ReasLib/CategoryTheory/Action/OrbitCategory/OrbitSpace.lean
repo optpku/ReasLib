@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -9,6 +10,19 @@ Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b6274
 public import ReasLib.CategoryTheory.Action.OrbitCategory.Hom
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Category.TopCat.Basic
+
+/-!
+# Orbit spaces as a functor on the orbit category
+
+For a `G`-space `X` with continuous translations, `toOrbitSpaces` sends
+the object `G ⧸ H` to the quotient of `X` by the `H`-action, with its
+quotient topology. A morphism from `G ⧸ H` to `G ⧸ K` that sends `1H`
+to `γK` induces the map sending the `H`-orbit of `x` to the `K`-orbit of
+`γ⁻¹ • x`.
+
+The induced maps are well defined and continuous, and they preserve
+identities and composition, giving a covariant functor to `TopCat`.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
@@ -14,6 +19,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Rooted 1-tree polytope
+
+A rooted 1-tree is a spanning subgraph in which the root has degree two and
+deleting the root leaves a tree. The convex hull of its incidence vectors is
+described by unit-box bounds, a root-cut sum of two, a total edge sum equal to
+the number of vertices, and subtour inequalities on nonempty vertex subsets
+avoiding the root. The proof splits the edge coordinates into those incident
+to the root and those of the graph with the root deleted.
+-/
 
 public section
 

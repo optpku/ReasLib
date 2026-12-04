@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 
+/-!
+# Preliminaries for cocontinuous pushforward on derived categories
+
+This file sets up the site hypotheses for derived cocontinuous pushforward of
+module sheaves. Under the universe bound it obtains local smallness and limits
+of additive groups indexed by the comma categories of a small model. It also
+identifies the maps inverted by sheafification of abelian presheaves with the
+locally bijective maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

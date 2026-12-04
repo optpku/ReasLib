@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.IndQuasiAffine.LocalAtTarget
 
+/-!
+# Target locality for ind-quasi-affine morphisms
+
+This module re-exports `IndQuasiAffine.LocalAtTarget`, which brings the
+ind-quasi-affine morphism property together with quasi-affine morphism operations
+for its study on open subsets of the target.
+-/
+
 @[expose] public section
 
 open CategoryTheory

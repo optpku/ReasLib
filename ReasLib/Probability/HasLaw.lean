@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.ConditionalProbability
+
+/-!
+# Pushforward, conditional and joint laws
+
+A measurable map has the pushforward of the original measure as its law.
+Conditioning the original measure on the preimage of a measurable set
+conditions the law on that set. For two measurable maps on a common
+probability space, their joint law is the pushforward by the paired map.
+For a countable target with measurable singletons, a law can also be
+identified by the masses of the singleton preimages.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 1, 5 and 8.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

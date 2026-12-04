@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.MatrixProblem
@@ -6,6 +11,15 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Subgradients and optimal values for matrix ADMM
+
+At a finite minimizer of a closed proper convex function plus an affine
+quadratic penalty, the negative gradient of the penalty is a subgradient of
+the convex function. For the matrix-constrained two-block problem, a KKT
+primal pair attains the infimum of the objective over the feasible set.
+-/
 
 @[expose] public section
 

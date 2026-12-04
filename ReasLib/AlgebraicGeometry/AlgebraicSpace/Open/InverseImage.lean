@@ -11,6 +11,19 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 
+/-!
+# Inverse images of open subspaces of algebraic spaces
+
+Given an open immersion `U ⟶ X` and a morphism `Y ⟶ X`, the inverse image
+`openInverseImage` is the fiber product `Y ×[X] U`, formed on functors of points.
+The resulting presheaf is an fppf sheaf with representable diagonal and a representable
+étale, locally surjective scheme atlas.
+
+The two projections form a pullback square of algebraic spaces, and the projection to
+`Y` is an open immersion. A morphism over `X` induces a map between the corresponding
+inverse images that commutes with both projections.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

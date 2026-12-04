@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Integral
@@ -6,6 +11,22 @@ import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.AffineMinorant
 public import ReasLib.MeasureTheory.Integral.Affine
 import ReasLib.Analysis.Convex.Separation
+
+/-!
+# Jensen's inequality via affine minorants
+
+For an integrable finite-dimensional random vector taking values
+almost surely in a convex set, a real convex function at its
+expectation is bounded above by the signed integral of the
+composition. A supporting affine minorant on a convex set of
+full probability also bounds the negative part by an integrable
+function.
+
+For a proper lower semicontinuous convex function on the real line,
+the module gives a Jensen inequality for averages over a finite
+nonzero measure when the average lies in the interior of the
+effective domain and the composition is integrable there.
+-/
 
 public section
 

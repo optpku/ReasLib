@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HalfspaceSystem
@@ -11,6 +16,16 @@ import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.LinearAlgebra.Finsupp.LSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Finite certificates for indexed linear inequalities
+
+With nonempty feasible interior and a closed bounded coefficient range
+excluding zero, a valid inequality is certified by a finitely supported
+nonnegative row combination. The combination reproduces its normal and
+has right-hand side at most its bound. For a homogeneous system in
+dimension `n`, the certificate needs at most `n` rows.
+-/
 
 public section
 

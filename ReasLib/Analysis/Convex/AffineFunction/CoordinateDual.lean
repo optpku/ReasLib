@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.AffineFunction
 import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Proper convexity of coordinate linear functionals
+
+`LinearMap.properConvexFunctionOn_coe` shows that every real linear functional on
+`Fin m → ℝ` is proper convex on the whole space when viewed as an `EReal`-valued
+function. The dot product represents the functional by a coordinate vector, so
+this is the case of an affine dot product with zero constant term.
+-/
 
 open scoped Matrix
 

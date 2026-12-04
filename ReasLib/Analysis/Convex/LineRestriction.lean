@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDirectionalDerivative
@@ -8,6 +14,21 @@ import ReasLib.Analysis.Convex.Integral
 import ReasLib.Analysis.Convex.Subdifferential.RelativeInteriorSupport
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+
+/-!
+# Right derivatives of scalar convex functions
+
+For extended-real convex functions on one real coordinate, the extended right derivative
+uses the positive unit direction on the effective domain and assigns signed infinities
+strictly to its left and right. On an open interval in the effective domain of a proper
+convex function, its real image agrees with the right derivative of the real-valued profile.
+
+Integrating the right derivatives shows that equality of derivatives gives equality of
+increments. For closed proper convex profiles that vanish at zero, this gives equality
+on a common finite open segment. Agreement on the open segment then gives agreement at
+its endpoint by closedness. The module also describes the cutoff of the effective domain
+along the unit segment and the infinite right derivative when the domain ends there.
+-/
 
 public section
 

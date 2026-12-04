@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LeastSquares.Derivatives
@@ -13,6 +19,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Stationarity of Levenberg–Marquardt subsequential limits
+
+Consider a convergent subsequence of a scaled Levenberg–Marquardt run with
+Armijo backtracking. If the corresponding regularized normal matrices converge
+to a positive definite matrix and the residual satisfies the stated
+differentiability assumptions, the subsequential limit is a critical point of
+the half-squared residual norm. The proof uses the limiting search direction
+and Armijo sufficient decrease to rule out a nonzero gradient.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

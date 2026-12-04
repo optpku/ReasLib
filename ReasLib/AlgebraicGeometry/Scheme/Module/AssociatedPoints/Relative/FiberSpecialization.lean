@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative.FlatPointClosure
 
+/-!
+# Fibre specialization and relative associated points
+
+This module re-exports finite type morphisms and the flat point-closure
+context for relative associated points. These imports bring together the
+reduced closed subscheme on a point closure and relative flatness for the
+study of specialization between fibres.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RelativeDualizing
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.DifferentialExterior
 
+/-!
+# Relative duality and differential forms for smooth morphisms
+
+This module brings together the relative dualizing complex interfaces
+with exterior powers of the sheaf of relative differentials for smooth
+scheme morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Pretriangulated.Homological.Opposite
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated
 
+/-!
+# Perfect derived categories over a field
+
+This module collects the triangulated and linear category infrastructure for
+perfect complexes on schemes over a field. It re-exports the slice category of
+schemes over the spectrum of a field, together with linear Yoneda and the
+linear and pretriangulated structures used for opposite categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

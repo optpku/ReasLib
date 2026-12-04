@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import ReasLib.Combinatorics.SimpleGraph.IncidentFinset
 public import ReasLib.Optimization.SymmetricTravelingSalesman
+
+/-!
+# The Dantzig–Fulkerson–Johnson formulation
+
+The symmetric traveling salesman formulation uses binary edge variables.
+The selected edges have degree two at each vertex and cross each nonempty
+proper vertex cut at least twice. The objective sums the costs of the
+selected edges, and the module describes the objective values attained by
+feasible edge vectors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 2.7.
+-/
 
 open scoped BigOperators
 

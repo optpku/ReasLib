@@ -10,6 +10,15 @@ public import Mathlib.Logic.Function.Basic
 public import ReasLib.FieldTheory.Galois.IntegralClosure.ResidueGalois
 public import ReasLib.FieldTheory.Galois.IntegralClosure.ProfiniteTame
 
+/-!
+# Indices for tame inertia over a separable closure
+
+For a local ring, `integralClosure.SepClosure.primeToIndex` selects the
+positive integers coprime to the characteristic of its residue field. In
+residue characteristic zero it includes every positive integer. This gives the
+prime-to-characteristic indices used in the study of tame inertia.
+-/
+
 @[expose] public section
 
 open scoped Pointwise

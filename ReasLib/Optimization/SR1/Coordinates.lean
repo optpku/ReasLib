@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.SR1
+
+/-!
+# Coordinate formulas for the symmetric rank-one update
+
+For a Hessian approximation `B` and a secant pair `s, y`, the residual
+is `y - B s`. The inverse Hessian formula swaps the roles of the secant
+vectors, forming `r = s - H y` and adding `r rᵀ / (rᵀ y)` to `H`.
+The coordinate definition uses Lean's total real inverse for the
+denominator.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 variable {n : ℕ}

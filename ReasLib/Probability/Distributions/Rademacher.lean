@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Uniform
@@ -11,6 +17,20 @@ import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Rademacher laws and sums of independent signs
+
+The symmetric Rademacher law gives equal mass to `-1` and `1`. Its finite
+products are realized by mapping a uniform Boolean cube to sign vectors.
+For the sum of the signs, the module computes the probability of zero and gives
+a recurrence for the expected absolute value. It also expresses the two masses
+of a general sign law in terms of its mean, called the magnetization.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 9, 10, and 23.
+-/
 
 public section
 

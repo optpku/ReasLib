@@ -16,6 +16,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 
+/-!
+# Plurigenera of varieties over a field
+
+This module collects differentials, exterior and tensor powers, and
+global-sections material for studying plurigenera. On a smooth proper
+variety the canonical bundle is the top exterior power of the sheaf of
+relative differentials, and the plurigenera are the dimensions of the
+global sections of its positive tensor powers. The module also re-exports
+the birational, smooth, and proper morphism APIs.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Field
@@ -9,6 +15,20 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Greedy optimality for fractional knapsack
+
+With positive weights and nonnegative profits ordered by decreasing profit-to-weight
+ratio, the greedy solution takes a full prefix, fills the remaining capacity at
+the breakpoint item, and leaves the later items unused. The breakpoint ratio
+gives a dual upper bound attained by the greedy solution, proving optimality.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 3.
+-/
 
 open scoped BigOperators
 open scoped Matrix

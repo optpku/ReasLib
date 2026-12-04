@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Effectivity.FiniteLocallyFree
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Radicial
 
+/-!
+# Radicial morphisms and effective descent
+
+This module re-exports the effectivity setting for finite locally free
+descent together with the theory of radicial morphisms. A radicial morphism
+is injective on points and induces purely inseparable extensions of
+residue fields.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

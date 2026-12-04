@@ -13,6 +13,15 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
+/-!
+# Čech descent for adequate module sheaves
+
+This module collects affine evaluation for adequate module sheaves, fppf site
+comparison, and the Čech complexes used to express descent. Applying
+contravariant coefficients to a Čech nerve yields a cosimplicial object whose
+alternating coface maps give the ordinary and augmented cochain complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

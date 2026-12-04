@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Data.Real.Positive
@@ -7,6 +13,20 @@ public import Mathlib.Analysis.Convex.Mul
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.FieldSimp
+
+/-!
+# The Moreau envelope
+
+For a positive parameter `μ`, the Moreau envelope `M[μ, f]` is the infimal
+convolution of `f` with the quadratic kernel `x ↦ ‖x‖² / (2 * μ)`. Every
+minimizer of the proximal objective for `μ • f` attains the envelope value.
+The envelope preserves convexity. Multiplying it by a positive scalar `λ`
+gives the envelope of `λ • f` with parameter `μ / λ`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

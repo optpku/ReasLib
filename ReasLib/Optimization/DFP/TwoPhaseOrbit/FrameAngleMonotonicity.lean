@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleAsymptotics
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.FrameAngleDrift
+
+/-!
+# Eventual decrease of the unwrapped frame angle
+
+For sufficiently small orbits on an invariant slow curve with the
+prescribed jets, the real frame angle eventually decreases strictly from
+one cycle to the next. The leading increment is `-3 * ε ^ 2`, which
+dominates the fourth-order error as the positive cycle scale `ε` tends to
+zero. The adjacent frame angle decrements themselves tend to zero.
+-/
 
 public section
 

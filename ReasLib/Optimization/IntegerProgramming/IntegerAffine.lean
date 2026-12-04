@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Affine maps with integer data
+
+An integer matrix and translation vector define a real affine map by
+casting their entries. Its coordinate formula in dimension two expands
+to two matrix-entry products plus the translation. Evaluating on an
+embedded integer vector gives the cast of the integer affine expression,
+so the map preserves the embedded integer lattice.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.InnerPolarCone
 import ReasLib.Analysis.Convex.Cone.Closure
 import ReasLib.Analysis.Convex.PolarCone
 import ReasLib.Analysis.Convex.PolarSet.Bipolar
+
+/-!
+# The bipolar theorem for cones
+
+In a real Hilbert space, a nonempty convex set has double negative polar
+equal to the closure of its convex cone hull. In particular, nonempty
+closed convex cones are fixed by double polarity. For two nonempty
+convex cones, the polar of the intersection of their closures is the
+closure of the sum of their polars. For the positive inner dual, the
+double dual of an arbitrary set is obtained by adjoining the origin,
+forming the convex cone hull, and taking its closure.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapters 6 and 7.
+-/
 
 public section
 

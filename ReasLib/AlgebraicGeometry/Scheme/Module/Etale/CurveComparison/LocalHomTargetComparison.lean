@@ -7,6 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomComplex
 
+/-!
+# Local Hom complexes and maps of targets
+
+This module re-exports the local Hom complex setup for a ring `R` with a
+central action of a commutative ring `A`. It includes the source degree
+identity used when pairing a chain complex of étale `R)-module sheaves
+with a cochain complex of étale `A)-module sheaves. This setup is used
+when varying the target along a cochain map.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

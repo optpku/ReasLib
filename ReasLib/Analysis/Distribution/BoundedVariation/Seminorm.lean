@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.BoundedVariation.Normed
 public import Mathlib.Analysis.Seminorm
+
+/-!
+# The total-variation seminorm on `BV(Ω)`
+
+Distributional total variation is finite on `BV(Ω)`, so it takes real
+values there via `EReal.toReal`. Subadditivity and absolute homogeneity
+give the real seminorm `BV.tvSeminorm`.
+-/
 
 public section
 

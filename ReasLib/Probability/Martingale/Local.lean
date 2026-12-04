@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
@@ -8,6 +14,25 @@ public import ReasLib.Probability.Process.Boundedness
 
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+/-!
+# Local martingales
+
+A real-valued process indexed by nonnegative real time is a local martingale up
+to a stopping time if it is adapted and admits an increasing sequence of stops
+approaching that time almost surely, with each stopped process a uniformly
+integrable martingale. The global definition takes the limiting time to be
+infinity.
+
+The module relates this definition to approximation by stopped martingales,
+including pathwise bounded approximations for continuous processes. It also
+shows that a local martingale with an almost sure uniform deterministic bound
+is a martingale on a probability space.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 @[expose] public section
 

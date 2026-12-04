@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LBFGS
 public import ReasLib.Optimization.BFGS.InverseUpdate
 import Mathlib.Tactic.Ring
+
+/-!
+# The matrix action of a one-pair L-BFGS update
+
+With identity initialization and one stored secant pair, the L-BFGS two-loop
+recursion acts on a vector by the memoryless inverse BFGS matrix. The identity
+also holds at zero curvature under Lean's convention for real inversion.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 5.7.
+-/
 
 public section
 

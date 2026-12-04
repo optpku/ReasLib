@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.FirstChern.Commutation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
+/-!
+# Imports for first Chern class vanishing
+
+This module re-exports the first Chern class commutation interface alongside
+Krull dimension, finite type morphisms, and ample invertible modules. These
+are the ingredients for studying when products of first Chern classes of
+ample invertible modules vanish in operational Chow cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

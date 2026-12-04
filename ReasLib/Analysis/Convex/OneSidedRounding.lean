@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
@@ -5,6 +11,21 @@ public import Mathlib.Data.Matrix.Mul
 import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# The one-sided rounding matrix update
+
+The one-sided rounding update adds a multiple of the outer product `ggᵀ` to
+`(1 - α) G` for a positive-definite matrix `G`. The coefficient depends on the
+step `α` and the dual norm of `g` induced by `G`. The associated quadratic form
+is a sum of a scaled squared matrix norm and a multiple of the squared inner
+product with `g`. For `0 ≤ α < 1` the updated matrix is positive definite,
+including at zero dual radius, where the rank-one term vanishes.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 public section
 

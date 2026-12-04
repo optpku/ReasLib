@@ -14,6 +14,17 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import ReasLib.AlgebraicGeometry.Crystalline.Connection.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Affine charts for the de Rham complex of a smooth lift
+
+For a smooth scheme `Y` over an affine divided-power base `Spec A`, the
+structure morphism gives the ring of sections of each affine open `U` an
+`A`-algebra structure. The affine chart maps its spectrum into `Y`.
+Quotienting the chart ring by the ideal of the closed fibre gives the
+corresponding chart on that fibre. These maps provide the affine setup for
+the de Rham complex of the lift.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Scheme.Crystalline

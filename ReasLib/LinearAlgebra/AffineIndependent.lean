@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
@@ -5,6 +11,28 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.AffineSpace.Basis
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Affine independence and homogeneous coordinates
+
+A finite family indexed by `Fin (q + 1)` is affinely independent exactly
+when the differences from its zeroth point are linearly independent. For
+vectors, this is also equivalent to linear independence of their homogeneous
+lifts `(x, 1)`. Another criterion says each point lies outside the affine
+span of all the others.
+
+Over the reals, a nonempty affinely independent family gives an affine basis
+of its span. In a finite-dimensional real affine space, a point of a set
+can be chosen as the first vertex of an affinely independent family in the
+set with size one more than the dimension of its affine span.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
+
 
 open scoped Affine BigOperators
 

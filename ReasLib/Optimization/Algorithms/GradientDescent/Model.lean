@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.GradientModel
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
+
+/-!
+# Gradient steps as quadratic model minimizers
+
+A gradient step of size `h > 0` globally minimizes the affine first-order model
+at the current point plus `1 / (2 h)` times the squared displacement.
+Completing the square centers the regularized model at the new iterate.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 1.
+-/
 
 public section
 

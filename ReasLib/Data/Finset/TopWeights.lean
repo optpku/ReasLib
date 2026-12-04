@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
+
+/-!
+# Maximizing weights at fixed cardinality
+
+A finite set maximizes the sum of its real weights among sets of the same
+cardinality exactly when each chosen weight is at least every omitted
+weight. A single exchange gives the necessary condition. For sufficiency,
+cancel the intersection of the two sets and compare the remaining weights
+on their equal-cardinality differences.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Rank
@@ -11,6 +16,17 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
+
+/-!
+# The assignment polytope and its affine hull
+
+The assignment polytope consists of nonnegative square arrays with unit
+row and column sums. In positive size its affine-hull directions are
+exactly the arrays with zero row and column sums, giving affine dimension
+`(n - 1)²`. The module also describes the two-by-two case as the segment
+between the two permutation arrays and proves feasible perturbation
+results for tangent directions.
+-/
 
 public section
 

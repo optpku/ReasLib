@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -10,6 +11,25 @@ public import ReasLib.Optimization.Algorithms.Trajectory
 public import ReasLib.Optimization.Problems.QuadraticProgram
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# The active-set method for quadratic programs
+
+The working-set subproblem minimizes the quadratic change in the objective
+over directions tangent to the equality constraints and working inequalities.
+A zero direction gives a multiplier test. The method stops when all working
+inequality multipliers are nonnegative, and otherwise drops an inequality with
+minimal negative multiplier while keeping the current iterate.
+
+A nonzero direction takes the largest feasible step up to one. A full step keeps
+the working set, and a partial step adds a newly tight inequality.
+`QuadraticProgram.ActiveSetRun` records these rules for a feasible trajectory.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

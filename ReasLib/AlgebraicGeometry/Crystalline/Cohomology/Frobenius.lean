@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism.Relative
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.SectionsPullback
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Comparison
 
+/-!
+# Frobenius and crystalline cohomology
+
+This module collects the relative crystalline Frobenius imports and the ringed
+topos machinery for comparing derived sections under pullback. The Frobenius
+imports construct a morphism of divided power scheme setups from an
+endomorphism of an affine base preserving the defining ideal and the map to
+the prime-local base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

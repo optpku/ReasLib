@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.PentagonGram
@@ -6,6 +12,19 @@ import ReasLib.Combinatorics.SimpleGraph.CycleGraph
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A semidefinite lower bound for the five-cycle
+
+The pentagon Gram matrix is positive semidefinite with unit diagonal, so it
+is feasible for the Goemans–Williamson relaxation of the unit-weight
+five-cycle. Each of the five edges contributes `(5 + √5) / 8`, giving an
+attained objective value and hence a lower bound of `5 (5 + √5) / 8`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Chapter 10.
+-/
 
 public section
 

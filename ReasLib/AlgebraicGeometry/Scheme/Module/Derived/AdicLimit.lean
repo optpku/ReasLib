@@ -13,6 +13,14 @@ public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived.Canonical
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Background for derived adic limits
+
+This module brings together adic limits of inverse systems of scheme modules,
+derived sections, and quasi-coherent sheaves. It also re-exports homotopy
+limits and the derived Milnor sequence for sequential inverse systems.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

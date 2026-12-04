@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Koszul
 
+/-!
+# Koszul morphisms and local complete intersections
+
+This module re-exports `Scheme.Morphism.Koszul`, the entry point for the
+pointwise study of Koszul morphisms and their relation to local complete
+intersections.
+-/
+
 @[expose] public section
 
 open CategoryTheory

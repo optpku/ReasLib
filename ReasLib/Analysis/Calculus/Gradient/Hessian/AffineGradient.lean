@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Curvature
 import Mathlib.Analysis.Calculus.FDeriv.Linear
+
+/-!
+# Hessian of a function with scalar affine gradient
+
+If the gradient on a real Hilbert space has the form `x ↦ c + a • x`, its
+derivative is `a` times the identity. Evaluating the associated Hessian
+quadratic form in direction `d` therefore gives `a * ‖d‖²` at every point.
+-/
 
 @[expose] public section
 

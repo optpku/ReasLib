@@ -9,6 +9,13 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
+/-!
+# Flat morphisms and closed immersions
+
+This module re-exports the theory of flat scheme morphisms and closed immersions
+for studying when flat morphisms need not be open.
+-/
+
 @[expose] public section
 
 open CategoryTheory

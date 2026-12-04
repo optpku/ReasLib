@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.QuadraticAffine
@@ -6,6 +12,20 @@ import ReasLib.Analysis.Calculus.Gradient.CriticalPoint
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Objective gaps for positive definite quadratics
+
+For a quadratic objective with positive definite Hessian `G`, the objective
+gap at `x` equals one half of the quadratic form of `G` on the displacement
+from a minimizer. The gradient is `G` applied to that displacement, so the
+same gap equals one half of the quadratic form of `G⁻¹` on the gradient.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

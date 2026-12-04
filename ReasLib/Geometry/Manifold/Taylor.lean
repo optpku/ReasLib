@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import ReasLib.Analysis.Calculus.FDeriv.Estimates
+
+/-!
+# Taylor remainder for smooth maps between normed spaces
+
+For a smooth map between real normed spaces, a Jacobian that is
+`L`-Lipschitz on a convex set gives a first-order Taylor remainder bounded
+by `(L / 2) * ‖y - x‖ ^ 2` for points `x` and `y` in that set. The result
+uses `ContMDiffMap` with the standard manifold structures of the two spaces.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 4.
+-/
 
 open scoped Manifold
 

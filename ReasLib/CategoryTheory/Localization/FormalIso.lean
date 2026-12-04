@@ -10,6 +10,20 @@ public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.CategoryTheory.Localization.HomEquiv
 public import Mathlib.CategoryTheory.Comma.Arrow
 
+/-!
+# Formal inverses and arrow representatives
+
+For a localization functor `L` at a morphism property `W`, `formalInverse`
+transports the formal reverse of a morphism in `W` from the canonical
+localization to the target of `L`. It represents the inverse of the image of
+that morphism.
+
+For any functor that is essentially surjective on arrow categories,
+`arrowRepresentative` chooses a source arrow for a given target morphism,
+and `arrowRepresentativeIso` identifies its image with that morphism by an
+isomorphism in the target arrow category.
+-/
+
 @[expose] public section
 
 noncomputable section

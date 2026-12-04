@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -10,6 +11,21 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Linarith
+
+/-!
+# Antisymmetric flows on finite vertex sets
+
+The net outflow at a vertex is the sum of its signed flows to all vertices. For an
+antisymmetric flow, the sum of the net outflows is zero. Consequently, if Kirchhoff's
+node law holds outside a set, that set has zero total net outflow.
+
+A unit flow from one set to another satisfies the node law off their union and has
+unit net outflow on the source set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

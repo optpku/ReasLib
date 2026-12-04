@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Biadjoint
@@ -6,6 +12,26 @@ public import ReasLib.Analysis.Convex.Bifunction.OptimalValues
 public import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Instances.Matrix
+
+/-!
+# Duality of convex perturbation programs
+
+The dual of the concave adjoint has the same perturbation-value family as the
+original convex program whenever graph closure fixes the bifunction. In
+particular, this recovers the original perturbation family for a closed proper
+convex bifunction.
+
+Translating the primal parameter and adding a linear tilt expresses the new
+primal and dual value functions as negatives of shifted Fenchel and adjoint
+pairings, respectively. When the primal and dual values agree at the origin,
+the primal lower limit and dual upper limit over neighborhoods of the origin
+both recover the common value. This applies to the translated and tilted
+programs when their optimal values agree.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 30 and 34.
+-/
 
 public section
 

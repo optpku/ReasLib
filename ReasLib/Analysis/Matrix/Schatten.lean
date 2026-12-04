@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.SingularValues
 public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Data.PNat.Defs
+
+/-!
+# Schatten norms and spectral ℓᵖ norms
+
+The Schatten `p`-norm of a real matrix is the ℓᵖ norm of its singular-value
+vector. For `p = 1` it is the sum of the singular values, for `p = 2` it is
+the square root of the trace of `Xᵀ * X`, and for `p = ∞` it is the
+Euclidean operator norm.
+
+For real symmetric matrices the module also defines the ℓᵖ norm of the
+eigenvalue vector. For positive integer `p` it expresses half the square of
+that norm in terms of the trace of a power of the matrix absolute value.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+-/
 
 @[expose] public section
 

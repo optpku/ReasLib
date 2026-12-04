@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -15,6 +16,17 @@ public import ReasLib.Optimization.DFP.InverseUpdate.OrthogonalTransport
 public import ReasLib.Optimization.DFP.InverseUpdate.Scaling
 
 public import ReasLib.Optimization.DFP.InverseUpdate.FactoredHessian
+
+/-!
+# Realizing polar recurrences as planar DFP steps
+
+Rotation and rescaling convert the normalized chords and gradient
+differences into the actual displacements and secant vectors. Under the
+radius recurrence and positivity conditions, the prescribed step lengths
+give the DFP search steps with positive secant curvature. Conjugating the
+factored Hessian update and then inverting it gives the inverse DFP
+recurrence in the fixed Euclidean frame.
+-/
 public section
 
 noncomputable section

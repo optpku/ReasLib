@@ -15,6 +15,25 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+/-!
+# Gauges from positive definite quadratic forms
+
+For a symmetric positive definite matrix Q, the square root of the
+quadratic form of Q is a closed norm gauge. Its polar is the gauge
+formed from the inverse matrix, which gives the corresponding
+polar-set formulas for quadratic sublevels and planar elliptic disks.
+
+Composing this gauge with a nondecreasing scalar function that is
+closed and convex on the nonnegative ray and finite at a positive
+argument yields a closed proper convex function under the stated
+hypotheses. Its Fenchel conjugate is the monotone conjugate of the
+scalar function evaluated at the polar gauge.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped BigOperators Matrix Pointwise

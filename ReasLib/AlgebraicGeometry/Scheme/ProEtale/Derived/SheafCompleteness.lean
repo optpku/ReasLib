@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.IdealPower
 
+/-!
+# Ideal-power quotients and completeness on the pro-étale site
+
+This module brings the constant coefficient ring and its ideal sheaves on the small
+pro-étale site together with the sheafified quotients by ideal powers. It reexports the
+inverse system of these quotients and the canonical comparison map from a sheaf to its
+inverse limit.
+-/
+
 @[expose] public section
 
 open CategoryTheory

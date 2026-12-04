@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Golden-section search
+
+A terminated run records the nested search intervals, two probes at each
+step, and their objective values. Each continuation reuses a probe and its
+value on the retained interval. At termination that interval is within the
+width tolerance, and the run returns the retained probe. Separate lemmas
+describe the symmetric probes on `[-1, 1]` and the two intervals allowed by
+a non-strict comparison when the probe values tie.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

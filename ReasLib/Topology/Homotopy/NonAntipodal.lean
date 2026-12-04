@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -12,6 +13,20 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Analysis.Normed.Module.Ball.Action
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FunProp
+
+/-!
+# Homotopies of non-antipodal sphere pairs
+
+The straight segment between two non-antipodal points on a unit sphere avoids the origin,
+so normalizing it gives a homotopy between the two projections from the space of such
+pairs. Keeping the first coordinate fixed during the homotopy preserves non-antipodality.
+Consequently, the diagonal inclusion of the sphere into the space of non-antipodal pairs
+is a homotopy equivalence with the first projection as its inverse up to homotopy.
+
+## References
+
+* J. P. May, *A Concise Course in Algebraic Topology* (1999), Chapter 2.
+-/
 
 @[expose] public section
 

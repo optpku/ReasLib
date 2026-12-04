@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
@@ -12,6 +17,20 @@ import Mathlib.GroupTheory.GroupAction.SubMulAction.Combination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Convex quadrilaterals and their edges
+
+A convex quadrilateral is the convex hull of four distinct planar
+points, each outside the convex hull of the other three. Such a hull
+is a full-dimensional compact polyhedron, and no three of its
+vertices are collinear.
+
+A Radon partition supplies intersecting diagonals and lets the
+vertices be numbered so that the four successive segments are
+distinct facets. The module also defines the unit-area parallelogram
+condition using opposite midpoints and a determinant.
+-/
 
 public section
 

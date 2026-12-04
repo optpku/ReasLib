@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.CompleteIntersection.Local
 public import ReasLib.RingTheory.FormalFiber.FieldProperty.Laws
 
+/-!
+# Local complete intersections as a formal-fiber property
+
+`FieldAlgebraProperty.localCompleteIntersectionRing` expresses the local complete
+intersection condition in the interface for formal fibers. It depends only on the
+underlying ring of the field algebra. The ring must be Noetherian, and the
+maximal-ideal completion of every prime localization must be a complete intersection.
+-/
+
 @[expose] public section
 
 universe u v

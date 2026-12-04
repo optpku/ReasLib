@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.HodgeFiltration
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
 
+/-!
+# Hodge filtration and line bundles for Chern classes
+
+This module collects the imports for Chern classes of line bundles in de Rham cohomology.
+It re-exports the Picard group and invertible modules on schemes, together with the
+degree truncations and derived global sections used for the Hodge filtration.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CochainComplex ComplexShape

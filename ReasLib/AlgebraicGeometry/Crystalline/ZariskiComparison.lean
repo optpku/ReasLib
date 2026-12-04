@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Preserves
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 
+/-!
+# Site comparison imports for crystalline and Zariski topology
+
+This module collects crystalline site imports with continuity, cover
+lifting, and preservation of finite nonempty limits. It also exports the
+sheaf functors and topos morphisms associated with cocontinuous functors
+of sites.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

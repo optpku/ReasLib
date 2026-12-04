@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Relative
 public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.Unit.Closed
 
+/-!
+# Homothety for relative dualizing complexes
+
+This module re-exports the relative dualizing complex setup and the comparison
+between a closed presentation of derived Hom and its unit API. These imports
+provide the setting for the homothety map from the ring to a complex's
+derived endomorphisms, induced by scalar multiplication.
+-/
+
 @[expose] public section
 
 open CategoryTheory

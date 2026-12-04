@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Independence.LargeJumps
@@ -12,6 +18,23 @@ import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Strong laws for real sample averages
+
+For integrable i.i.d. real variables, the sample averages converge almost surely
+to the common expectation. Conversely, almost-sure convergence of the averages
+to a finite real limit implies integrability and identifies that limit.
+The module also shows that the individual terms divided by their indices
+have limit superior zero in the integrable case.
+
+For pairwise independent variables with a common nonnegative law of infinite
+first moment, the averages diverge almost surely to positive infinity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 5, 12, and 16.
+-/
 
 public section
 

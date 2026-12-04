@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.PolynomialData
@@ -6,6 +12,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.F
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
 import Mathlib.Tactic.Linarith
+
+/-!
+# Diagonal positivity on `[0, 1/2]`
+
+For the substitution `x = t / 2`, the certificate checks that the scaled
+degree-256 diagonal numerator equals the monomial expansion of the stored
+Bernstein weights. The blockwise coefficient identities and the strict positivity
+of the weights give strict positivity of the rational diagonal polynomial on the
+closed interval.
+-/
 
 @[expose] public section
 

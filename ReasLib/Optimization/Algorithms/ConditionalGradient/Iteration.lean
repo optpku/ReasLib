@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Subproblem
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.FundamentalInequality
+
+/-!
+# Generalized conditional-gradient trajectories
+
+Each step minimizes the linearization of the smooth term plus the extended-real
+regularizer, then moves along the segment from the current iterate to the selected
+minimizer. The trajectory starts in the effective domain of the regularizer. If the
+regularizer is convex and never takes the value `⊥`, every iterate stays in that domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

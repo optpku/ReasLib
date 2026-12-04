@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Sequences
 public import ReasLib.NumberTheory.Rational.Denominator
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Thomae's function
+
+`Real.thomae` takes a rational real number to the reciprocal of its reduced
+denominator and vanishes at irrational numbers. On the open unit interval its
+points of continuity are exactly the irrational points. Bounded denominators
+give only finitely many rational points to exclude near an irrational input,
+while irrational inputs approaching a rational point give values zero.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 3.2.
+-/
 
 public section
 

@@ -10,6 +10,19 @@ public import ReasLib.Algebra.Category.CommRingCat.IdealPower.Limits
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Adic completion and the positive ideal-power system
+
+For an ideal `I` of a commutative ring `A`, the positive ideal-power system
+has stage `n` given by `A ⧸ I ^ (n + 1)`. This module defines the canonical
+evaluation map from the `I`-adic completion to each such stage.
+
+It also extracts a family of ring homomorphisms to `A ⧸ I ^ n` from any cone
+over the positive system. For positive exponents these are the cone projections.
+The map for exponent zero is obtained by composing the projection to `A ⧸ I`
+with the quotient map to `A ⧸ I ^ 0`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

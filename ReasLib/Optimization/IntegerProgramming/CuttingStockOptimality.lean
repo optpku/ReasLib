@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CuttingStock
 import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Data.Nat.Find
+
+/-!
+# Optimal assignments for cutting stock
+
+The finitely supported pattern model agrees with the Gilmore–Gomory demand and objective
+formulations on its active patterns. Single-item patterns give feasibility and a least
+stock count exists. Trimming one item from a used pattern preserves the stock count,
+so an optimum can be chosen to meet every demand exactly.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.4.
+-/
 
 public section
 

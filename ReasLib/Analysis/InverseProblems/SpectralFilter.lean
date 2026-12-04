@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -5,6 +10,23 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Scalar filters for spectral regularization
+
+The truncated singular value decomposition (TSVD) filter keeps a component
+when its squared singular value meets the cutoff. The Tikhonov filter
+assigns a weight equal to the squared singular value divided by its sum with
+the regularization parameter. At a fixed positive singular value both
+weights approach one as the parameter decreases to zero, and their filtered
+inverse coefficients are bounded by the reciprocal square root of the
+positive parameter. The module also provides squared TSVD bias and inverse
+bounds and the discrete filters with a size-dependent parameter rescaling.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 1, 2, and 7.
+-/
 
 public section
 

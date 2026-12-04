@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.PartialDeriv
+
+/-!
+# Space-time partial derivatives
+
+`ProbabilityTheory.timePartialDeriv` differentiates a real-valued function
+on Euclidean space times the real line with its spatial argument held fixed.
+`ProbabilityTheory.IsTimeSpaceC21` requires existence and joint continuity of
+the first time derivative, all first spatial partials, and all ordered second
+spatial partials. The module also derives continuity of the function from
+the first-order assumptions.
+-/
 
 @[expose] public section
 

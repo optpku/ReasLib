@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.PuncturedLineBundle.L
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.FirstChern
 public import Mathlib.Algebra.Homology.DerivedCategory.ShortExact
 
+/-!
+# Residue boundaries for punctured line bundles
+
+This module brings together the residue sequence for the weight-zero de Rham complex
+of a punctured line bundle, the logarithmic normalization imports, and the material on
+first de Rham Chern classes. It re-exports the construction in the derived category of
+the connecting morphism associated to a short exact sequence of complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

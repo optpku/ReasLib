@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Beta
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment
 public import Mathlib.Probability.Distributions.Beta
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+/-!
+# Beta and gamma evaluations of kernel moments
+
+The moment with integrand `x^s / (1 + x^p)^j` over the positive real
+axis converges under `0 < s + 1 < j * p`. Substituting `y = x^p`
+expresses it as `1 / p` times a beta integral with parameters
+`(j * p - s - 1) / p` and `(s + 1) / p`.
+
+The beta–gamma identity gives a quotient of gamma values and shows
+the moment is positive. For a natural denominator exponent `j`,
+the denominator includes the factor `(j - 1)!`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

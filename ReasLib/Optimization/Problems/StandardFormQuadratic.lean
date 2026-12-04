@@ -2,11 +2,26 @@ module
 
 /-
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
 -/
 
 public import ReasLib.Optimization.Problems.QuadraticProgram
+
+/-!
+# Convex quadratic programs in standard form
+
+A standard-form program minimizes a quadratic objective with a positive
+semidefinite Hessian subject to linear equalities and coordinatewise
+nonnegativity. The module embeds it into the general quadratic-program
+model using the identity as the inequality matrix and zero as its bound.
+The embedding preserves the objective and gives the stated feasible set.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 9.
+-/
 
 @[expose] public section
 

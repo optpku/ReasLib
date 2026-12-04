@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.HarmonicStopping
 public import ReasLib.Probability.RandomWalk.ElectricalPotential
+
+/-!
+# Electrical potentials at first entrance
+
+On a finite conductance network, an electrical potential is harmonic for
+the weighted walk away from the boundary. If the walk starts outside the
+boundary and enters it almost surely, its initial potential equals the
+expected potential at the first entrance. The finite vertex set gives the
+boundedness needed for the harmonic stopping argument.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

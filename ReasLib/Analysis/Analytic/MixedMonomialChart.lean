@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Analytic.MonomialFeatures
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+/-!
+# Mixed monomial feature charts
+
+A `MixedFeatureChart` maps a relatively open subset of a mixed orthant through
+finitely many real-power monomials and an analytic map on the resulting features
+and ordinary coordinates. A `MixedFeatureFactor` expresses a test on the chart
+as zero or as a monomial times an analytic unit that is nonvanishing on the
+compact enclosure.
+
+The composition results pull back monomial features through normalized
+generalized coordinates and combine their exponents by weighted sums. They
+transport factorizations and compact image covers through chart composition.
+For a finite family of analytic tests whose pullbacks are zero germs or whose
+values at the origin are nonzero, a single restricted chart realizes the
+corresponding factorizations.
+-/
 
 public section
 

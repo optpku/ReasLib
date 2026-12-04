@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Combination
@@ -19,6 +24,27 @@ import Mathlib.Tactic.GCongr
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import ReasLib.LinearAlgebra.AffineIndependent
+
+/-!
+# Finite convex combinations
+
+Finite combinations with nonnegative weights summing to one characterize
+convexity and membership in a convex hull. Strictly positive weights give an
+interior point of the hull of the vertices when that hull has nonempty
+interior. For a union of convex sets, repeated contributions from a single
+member of the family can be combined into one representative.
+
+The module also gives bounds for perturbing simplex weights and a support
+reduction step for an affinely dependent family. That step preserves the
+barycenter while removing a positive weight without increasing a prescribed
+linear objective on the weights.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 6, 10, and 17.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 1.
+-/
 
 @[expose] public section
 

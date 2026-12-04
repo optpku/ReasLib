@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.LinearAlgebra.Matrix.Rank
+
+/-!
+# Assumptions for Powell–Yuan trust-region convergence
+
+A bounded, closed, convex region contains both the iterates and the trial
+points from index one onward. The constraint Jacobian has full column rank
+throughout this region. The sequence of Hessian approximations is uniformly
+bounded, expressed through its finite-coordinate matrices.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

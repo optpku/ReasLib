@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.GroupoidScheme
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Stabilizer
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
+/-!
+# Splitting hypotheses for groupoid schemes
+
+`stabilizerOver` is the set of points of the stabilizer scheme over a chosen point of
+the object scheme. `SplittingHypotheses` requires that the source and target maps are
+separated and locally of finite type, that this set is finite, and that the source map
+is quasi-finite in the finite-type sense at each corresponding point of the arrow scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

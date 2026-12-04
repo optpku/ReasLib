@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+/-!
+# Local bounds for inverses of continuous linear maps
+
+Near an invertible continuous linear map `A` with complete domain, the operator
+norms of the formal inverses are uniformly bounded. Continuity of inversion at
+`A` gives a neighborhood on which `‖A.inverse‖ + 1` is a bound.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 5, for the application to a reference Jacobian.
+-/
 
 public section
 

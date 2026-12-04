@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+
+/-!
+# The minimax inequality in a conditionally complete lattice
+
+For a function of two nonempty index types, the supremum over the second index of
+the infimum over the first is at most the infimum over the first index of the
+supremum over the second. The infimum slices must be bounded below and the
+supremum slices bounded above.
+-/
 
 @[expose] public section
 

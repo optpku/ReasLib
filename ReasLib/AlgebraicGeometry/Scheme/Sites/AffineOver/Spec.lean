@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AffineOver
 public import Mathlib.AlgebraicGeometry.AffineScheme
 
+/-!
+# Affine schemes over a spectrum
+
+For an affine scheme `U` over `Spec A`, `toUnderObj` packages the ring of
+global sections of `U` with its structure map from `A`. The map comes from
+pullback of global functions along `U ⟶ Spec A` and the identification of
+the global functions on `Spec A` with `A`. The object `specId` is `Spec A`
+over itself via the identity morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

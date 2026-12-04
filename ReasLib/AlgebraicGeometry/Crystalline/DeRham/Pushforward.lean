@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Pushforward.Abelian
 public import ReasLib.AlgebraicGeometry.Crystalline.DeRham
 public import ReasLib.AlgebraicGeometry.Crystalline.Base
 
+/-!
+# Base data for crystalline de Rham pushforward
+
+This module sets up the crystalline de Rham and abelian pushforward context
+over a prime-local base. The divided powers on the base ideal sheaf are
+compatible with restriction to basic affine opens, and the prime is nilpotent
+on each affine open of the scheme over the divided-power base.
+-/
+
 @[expose] public section
 
 noncomputable section

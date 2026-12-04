@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Kunneth.SingleSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 
+/-!
+# Künneth imports for relatively flat sheaves
+
+This module re-exports the single-sheaf Künneth imports, affine morphisms, and
+quasi-coherent modules on schemes. It also re-exports relative flatness, which
+views a module on the source over the inverse image of the base structure sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

@@ -10,6 +10,18 @@ public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import ReasLib.AlgebraicGeometry.PrimeSpectrum.Notation
 
+/-!
+# Localization maps for basic opens
+
+Given a ring homomorphism `φ : A →+* B` and elements `a : A` and `b : B`,
+`Localization.awayMulMap` maps the localization of `A` at `a` into the
+localization of `B` at `φ a * b`. It first applies the map induced by `φ`
+after inverting `a` and `φ a`, then further localizes at `b`. On prime
+spectra this restricts the map induced by `φ` to the intersection of the
+basic opens defined by `φ a` and `b`, with image in the basic open defined
+by `a`.
+-/
+
 @[expose] public section
 
 universe u v w x

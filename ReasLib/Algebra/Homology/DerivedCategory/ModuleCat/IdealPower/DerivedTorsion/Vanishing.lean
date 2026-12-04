@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Deri
 public import ReasLib.Algebra.Homology.DerivedCategory.Linear
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 
+/-!
+# Derived ideal-power torsion and vanishing
+
+This module re-exports the derived ideal-power torsion framework and the linear
+homology API for derived categories, together with zero-object constructions.
+These interfaces provide the setting for expressing the vanishing of cohomology
+after applying derived torsion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

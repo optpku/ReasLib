@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Field
@@ -5,6 +11,25 @@ public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Data.Real.Basic
 public import ReasLib.LinearAlgebra.Matrix.UnitLowerTriangular
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Negative rank-one LDL downdate
+
+Given a lower factor `L`, a diagonal `d`, and a forward-solve vector `p`,
+a backward sweep computes the scalar sequence, updated diagonal, and correction
+coefficients. The terminal scalar is floored at `εM`, starting from one minus
+the sum of `p i ^ 2 / d i`. A second backward sweep computes the auxiliary
+vectors used to correct the strictly lower entries of `L`.
+
+`Matrix.CholeskyDowndate.recurrences` collects the scalar, diagonal, coefficient,
+auxiliary-vector, and factor update identities. The admissibility predicate
+records unit lower triangularity and the positivity conditions on the divisors.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 @[expose] public section
 

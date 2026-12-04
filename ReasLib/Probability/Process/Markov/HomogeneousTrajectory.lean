@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.FiniteDimensional
@@ -7,6 +13,21 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Kernel.Invariance
 
 import ReasLib.MeasureTheory.MeasurableSpace.Pi
+
+/-!
+# Stationarity of homogeneous Markov trajectories
+
+Dropping the initial coordinate from a finite Markov history gives the
+shorter history law restarted from the time-one state. For an invariant
+initial probability measure, the time-one law equals the initial law.
+The resulting finite-dimensional identities show that the full trajectory
+measure is invariant under the one-sided shift and that its coordinate
+process is stationary.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

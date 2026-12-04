@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.NCard
 public import ReasLib.Data.Int.LatticePoint
+
+/-!
+# Open clusters on the integer lattice
+
+Given pairwise connectivity events, the open cluster of a site is the random
+set of lattice points connected to it. Measurability of the connectivity
+events gives measurability of this set-valued map and of its extended
+cardinality, which can take the value infinity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 @[expose] public section
 

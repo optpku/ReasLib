@@ -14,9 +14,26 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
+-/
+
+/-!
+# Almost-sure martingale convergence with unbounded square variation
+
+The construction uses independent symmetric increments. At step `n` an increment is
+nonzero with probability `4^(-(n+1))` and then has magnitude `2^(n+1)`. The probabilities
+are summable, so the partial sums stabilize almost surely. Each increment has second
+moment one, so the predictable square variation at time `n` equals `n` almost surely.
+
+This gives a martingale that converges almost surely and is square-integrable at every
+fixed time, with almost surely unbounded predictable square variation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
 -/
 
 open Filter MeasureTheory ProbabilityTheory

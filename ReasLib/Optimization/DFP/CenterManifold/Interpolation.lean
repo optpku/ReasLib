@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.CenterManifold.Trajectory
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.Interpolation.Affine
+
+/-!
+# Interpolation along a DFP center-manifold orbit
+
+The trajectory estimates control the radial error and the gradient corrections
+relative to a quadratic centered at the limiting center. For positive support
+radii eventually comparable to the squared cycle scale, with pairwise disjoint
+open support balls, the interpolation has the prescribed endpoint jets and
+a globally half-Hölder Hessian. The module supplies these conditional estimates
+for all sufficiently small positive initial scales on the invariant slow curve.
+-/
 
 public section
 

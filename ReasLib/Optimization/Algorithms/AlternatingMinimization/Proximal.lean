@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.WithTop
+
+/-!
+# Exact proximal alternating-minimization steps
+
+A proximal sweep minimizes two quadratically penalized slices in order.
+Each quadratic is centered at the old value of its block, and the
+second slice uses the updated first block. The objective decreases by
+at least the sum of the two quadratic movement penalties. The mixed
+and final iterates have finite objective value when the initial value
+is finite.
+-/
 
 public section
 

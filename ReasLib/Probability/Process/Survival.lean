@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.Process.HittingTime
+
+/-!
+# Survival events for discrete paths
+
+The survival event through a finite horizon consists of paths whose first hit
+of the complement of the target set occurs after the horizon. Equivalently,
+every observation from the starting index through the horizon lies in the
+target set. These events decrease as the horizon grows.
+
+For a measurable target set, the event is null measurable when each observation
+on the finite interval is almost everywhere measurable.
+-/
 
 public section
 

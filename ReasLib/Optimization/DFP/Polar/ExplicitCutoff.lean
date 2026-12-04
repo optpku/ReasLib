@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,21 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import ReasLib.Analysis.Calculus.ContDiff.SupportBounds
 public import ReasLib.Analysis.Calculus.ContDiff.AffineCutoffBump
+
+/-!
+# Smooth radial cutoffs for polar interpolation
+
+The function `eta` is the flat extension of `exp (-1 / t)` by zero for
+`t ≤ 0`. A quotient of two such functions gives a smooth radial cutoff
+that equals one on the closed ball of radius one third and vanishes
+at and beyond radius one.
+
+Scaling and translating the cutoff localizes a linear correction to a
+ball of radius `ρ`. Its value and second derivative vanish at the center,
+and its first derivative is the inner product against the prescribed
+coefficient `a`. In finite dimension the derivative of order `n` is
+bounded by a constant times `‖a‖ * ρ^(1 - n)` for positive `ρ`.
+-/
 
 public section
 

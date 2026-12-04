@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Domain
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Mixed closures of the sign-product bifunction
+
+The sign of the product of two real coordinates determines whether the bifunction
+takes the value `+∞`, `0`, or `-∞`. The coordinate axes are its finite-value locus.
+
+Applying the convex closure in the second variable and then the concave closure in
+the first gives `+∞` at `(1, 1)`. The proposed formula gives `-∞` there, which
+refutes the combined claim about the two mixed closures and the finiteness domain.
+-/
 
 @[expose] public section
 

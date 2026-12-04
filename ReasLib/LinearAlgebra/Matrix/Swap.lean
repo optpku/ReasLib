@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Swap
+
+/-!
+# Swapping matrix rows and columns
+
+Multiplication by a swap matrix on the left permutes row indices by a
+transposition, while multiplication on the right permutes column
+indices. A column swap preserves unimodularity over the integers
+because the swap matrix is its own inverse and has unit determinant.
+-/
 
 @[expose] public section
 

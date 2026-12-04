@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Prod
 public import Mathlib.Probability.HasLaw
 public import ReasLib.Probability.Process.Euclidean
+
+/-!
+# Pathwise strong solutions of stochastic differential equations
+
+A strong-solution operator assigns a continuous solution path to an initial
+state and a continuous driving path. At each horizon it is measurable from the
+initial state and driver history to the solution history. For a prescribed
+initial law, the uniqueness condition asks for a single operator that solves
+the equation on every admissible Brownian input and agrees pathwise with every
+solution on the same input.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 26.
+-/
 
 @[expose] public section
 

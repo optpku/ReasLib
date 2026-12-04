@@ -14,6 +14,18 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.ResidueField
 
+/-!
+# Coniveau terms for Milnor K-theory
+
+Given a specialization of scheme points, this file constructs the local domain obtained by
+quotienting the stalk at the specialized point by the kernel of its map to the residue field
+at the generalization. The quotient has a canonical algebra structure in that residue field.
+
+For an integer-valued function on the points of a scheme, the coniveau term at level `j`
+is the direct sum of the degree-`i` Milnor K-groups of the residue fields at points with
+value `j`. The file also provides the inclusions of the individual summands.
+-/
+
 @[expose] public section
 
 noncomputable section

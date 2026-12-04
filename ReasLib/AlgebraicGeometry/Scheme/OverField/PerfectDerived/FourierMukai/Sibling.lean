@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Smooth.Regularity
 
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Fourier–Mukai transforms and essential images
+
+This module groups Fourier–Mukai transforms with essential-image and
+triangulated functor material for perfect derived categories over a field.
+It also re-exports support of module sheaves and the scheme-theoretic
+background on properness, dimension, and regularity for smooth schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

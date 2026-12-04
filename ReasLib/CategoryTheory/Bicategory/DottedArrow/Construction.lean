@@ -10,6 +10,18 @@ public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# The category of dotted arrows
+
+For a fixed square with a chosen commutativity 2-isomorphism, `DottedArrow sq` is the
+category of diagonal fillers. A filler carries two triangular 2-isomorphisms whose
+pasting recovers the square's comparison. Morphisms are 2-morphisms of the diagonals
+that respect both triangles.
+
+The construction extends the definition in the Stacks Project
+([Tag 0H18](https://stacks.math.columbia.edu/tag/0H18)) to arbitrary bicategories.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

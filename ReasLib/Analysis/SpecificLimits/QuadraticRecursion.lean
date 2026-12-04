@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Real.Sequence
@@ -8,6 +14,19 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Tactic.Cases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
+
+/-!
+# The quadratic recurrence x ↦ x² + x
+
+The starting value changes the behavior of the recurrence
+`x (n + 1) = x n ^ 2 + x n`. Starting at zero gives the constant zero
+sequence. Starting at one gives terms bounded below by `n + 1`, so the
+sequence is unbounded and has no finite limit.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 2.2.
+-/
 
 @[expose] public section
 

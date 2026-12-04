@@ -7,6 +7,17 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 
+/-!
+# Cochain representatives of maps into K-injective complexes
+
+For integer-indexed cochain complexes in an abelian category, a specified
+derived morphism into a K-injective complex comes from a unique homotopy
+class. This module recovers that class from the localization bijection and
+chooses a cochain map representing it by fullness of the homotopy quotient.
+It proves that localization sends the chosen cochain map to the specified
+derived morphism.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

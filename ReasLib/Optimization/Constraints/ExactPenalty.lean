@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
@@ -5,6 +11,23 @@ public import Mathlib.Topology.Order.LocalExtr
 public import ReasLib.Analysis.Convex.StrongDistance
 public import ReasLib.Optimization.Constraints.MixedPenalty
 public import ReasLib.Optimization.Problems.WeightedSum
+
+/-!
+# Nonsmooth exact penalties for mixed constraints
+
+The penalty objective adds a weighted strong distance function of the signed
+constraint violation to the original objective. A local penalty minimizer with
+zero violation locally minimizes the original objective on the feasible set.
+At global penalty minimizers, raising the positive weight can only increase
+the original objective value and decrease the kernel value in the weak sense.
+Each global minimizer at a nonnegative weight also minimizes the original
+objective over its attained violation sublevel set.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.6.
+-/
 
 @[expose] public section
 

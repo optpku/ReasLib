@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring.Basic
+
+/-!
+# Norm bounds for finite sums with one omitted term
+
+If each summand outside a distinguished index has norm at most `δ`, then
+their sum has norm at most `δ` times the number of remaining indices. The module
+also bounds the sum with a separate principal term by assigning half the allowed
+error to that term and half to the other summands. The same estimate holds
+uniformly when the bounds hold pointwise on a set.
+-/
 
 public section
 

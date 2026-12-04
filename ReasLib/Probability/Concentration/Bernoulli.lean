@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Bernoulli
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Chernoff bounds for sums of independent Bernoulli variables
+
+The success probabilities may vary across the family. For their sum with
+mean `m`, the upper tail at `(1 + δ) m` is bounded by
+`(exp δ / (1 + δ)^(1 + δ))^m`, and the lower tail at `(1 - δ) m`
+is bounded by `exp (-δ² m / 2)`, for `δ > 0`. The estimates use
+independence to factor the moment generating function of the sum.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

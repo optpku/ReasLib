@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
@@ -19,6 +24,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A Clarke chain rule for locally Lipschitz compositions
+
+For a real-valued outer function and a finite-dimensional inner map, local
+Lipschitz bounds on the outer function and each inner coordinate give a
+chain-rule inclusion. In the weak dual, the Clarke differential of the
+composition is contained in the weak-* closed convex hull of sums of inner
+coordinate subgradients weighted by the coordinates of a single outer subgradient.
+
+For a continuously differentiable inner map and a convex outer function,
+the generators are the outer convex subgradients precomposed with the
+derivative of the inner map.
+-/
 
 public section
 

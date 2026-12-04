@@ -15,6 +15,14 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 
+/-!
+# Vanishing inputs for derived modules on regular schemes
+
+This module collects regularity and coherence for schemes, bounded derived
+categories with prescribed cohomology, and the Grothendieck-category and Ext
+interfaces for sheaves of modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

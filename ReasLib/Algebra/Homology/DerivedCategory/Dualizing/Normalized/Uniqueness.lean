@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Uniqueness
 
+/-!
+# Imports for uniqueness of normalized dualizing complexes
+
+This module combines the dualizing-complex uniqueness imports with the
+residue-field normalization condition. That condition requires the derived
+internal Hom from the residue field to recover the residue field placed in
+degree zero.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.DividedPowers.Scheme
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Zero-fibre maps of divided-power schemes
+
+A morphism of divided-power schemes induces a map between the closed
+subschemes cut out by their divided-power ideals. The induced map
+`Hom.zeroFiberMap` and the underlying scheme morphism form a commutative
+square with the canonical closed immersions.
+-/
+
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
 
 @[expose] public section

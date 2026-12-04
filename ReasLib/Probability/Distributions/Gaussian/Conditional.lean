@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.HasCondDistrib
@@ -9,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A Gaussian summand conditioned on the sum
+
+For two independent real Gaussian variables, the conditional law of the first
+given their sum is Gaussian almost everywhere with respect to the law of the
+sum. Its mean is affine in the observed sum, with slope equal to the first
+variance divided by the total variance. Its variance is the product of the
+two variances divided by the total variance. The proof subtracts a linear
+function of the sum to obtain an independent Gaussian residual.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

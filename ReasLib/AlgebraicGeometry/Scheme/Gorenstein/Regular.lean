@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.RingTheory.Gorenstein.Regular
 
+/-!
+# Gorenstein and regular schemes
+
+This module re-exports Gorenstein and regular schemes, including the
+affine-neighborhood and local-ring criteria for regularity. It also makes
+available the ring-level Gorenstein interface and global dimension material
+for regular local rings.
+-/
+
 @[expose] public section
 
 universe u

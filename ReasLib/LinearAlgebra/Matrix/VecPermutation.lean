@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Complex.Basic
+
+/-!
+# Permutation between matrix vectorization orders
+
+Unflattening an index into a pair, swapping its coordinates, and
+flattening again defines the column-to-row reindexing permutation.
+Multiplication by the corresponding permutation matrix composes a
+column vector with the forward permutation. Multiplying a row vector
+by that matrix composes it with the inverse permutation.
+-/
 
 @[expose] public section
 

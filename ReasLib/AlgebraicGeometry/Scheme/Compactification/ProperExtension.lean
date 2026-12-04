@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.StrictTransform
 import ReasLib.AlgebraicGeometry.Scheme.StrictTransform.OpenImmersion
 
+/-!
+# Proper extension of compactifications
+
+This module re-exports compactifications with a fixed interior, scheme blowups, and
+finite type morphisms. These imports provide the language for comparing proper
+ambient schemes that contain the same open subscheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

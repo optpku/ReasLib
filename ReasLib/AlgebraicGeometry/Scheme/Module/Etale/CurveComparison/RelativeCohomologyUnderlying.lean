@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.HigherResidualComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactRightComposition
 
+/-!
+# Geometric hypotheses for relative étale cohomology
+
+This module sets up a compact, quasi-separated scheme over a field with
+finite commutative coefficients. It assumes connectedness of the scheme and
+its geometric base change and fixes a geometric point on that base change.
+It imports the higher residual comparison and the results on exact right
+composition used in this setting.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

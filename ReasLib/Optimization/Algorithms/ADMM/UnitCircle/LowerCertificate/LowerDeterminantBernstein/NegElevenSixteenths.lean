@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein.Dyadic64
@@ -7,6 +13,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantCoefficients
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant numerator positivity on $[-45/64,-11/16]$
+
+The certificate uses $x=(-45+t)/64$ for $t\in[0,1]$ and a verified
+table of powers of $-45$. Equality of bounded integer encodings checks
+the coefficient identity between the scaled affine substitution and the
+degree-512 Bernstein expansion. The positive Bernstein weights prove
+strict positivity of the lower determinant numerator on the interval.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Homogenization.ExposedFace
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.Polytope
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lovász–Schrijver relaxations of exposed faces
+
+For an exposed face of a convex set, the linear Lovász–Schrijver relaxation of
+the face equals the intersection of the ambient relaxation with that face.
+If the first column of a matrix witness satisfies the exposing equality, each
+column and its complement also satisfy the homogenized equality. This makes the
+same matrix admissible for the face.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 public section
 

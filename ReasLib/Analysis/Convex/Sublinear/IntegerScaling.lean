@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Sublinear
+
+/-!
+# Integer scaling of subadditive functions
+
+For a real-valued subadditive function on a finite real coordinate space
+with `g 0 = 0`, repeated subadditivity gives `g (n • r) ≤ n * g r`
+for every natural number `n` viewed as a real scalar. The same bound is
+stated for nonnegative integers and for real scalars known to be integral.
+-/
 
 public section
 

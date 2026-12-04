@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
@@ -8,6 +13,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Optimization.IntegerProgramming.IntervalPolyhedron
+
+/-!
+# The Ghouila-Houri criterion for total unimodularity
+
+An integer matrix is totally unimodular exactly when every finite
+selection of its columns can be partitioned into two classes so that
+the two class sums differ by at most one in each row. Transposing the
+matrix gives the corresponding criterion for finite selections of rows.
+
+The forward implication obtains a coloring from an integral point of
+an interval polyhedron. A compactness argument extends the result from
+finite row restrictions to all rows. The converse uses the coloring
+condition and Cramer's rule to bound the determinants of square minors.
+-/
 
 open ReasLib.Optimization.IntegerProgramming
 open scoped BigOperators Matrix Pointwise

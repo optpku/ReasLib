@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.GomoryJohnsonLifting
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# A touching criterion for minimal Gomory–Johnson liftings
+
+Suppose a column has an integer translate whose continuous coefficient and whose
+complementary column coefficient sum to one. A feasible assignment using one
+integer and one continuous column then gives a lower bound on every valid lifting
+at the original column. If such a touching translate exists for every column, the
+infimum over integer translates defines a minimal lifting of the continuously
+valid function.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 6.
+-/
 
 public section
 

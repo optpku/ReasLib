@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Determinant.Scala
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant
 
+/-!
+# Restriction of module sections over affine opens
+
+For an inclusion $V \subseteq U$ of opens, the structure sheaf gives a ring
+map from sections on $U$ to sections on $V$. Restricting scalars along this
+map makes restriction of module sections a natural transformation of functors
+to modules over the ring of sections on $U$. This supplies the section
+restriction used for affine determinant comparisons.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace

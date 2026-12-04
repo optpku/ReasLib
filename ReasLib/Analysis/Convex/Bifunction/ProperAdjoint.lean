@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction
 public import ReasLib.Analysis.Convex.Bifunction.ImageClosed
 import ReasLib.Analysis.Convex.Bifunction.CoordinateAdjoint
+
+/-!
+# Properness of coordinate adjoints
+
+A finite value of a proper convex bifunction gives a finite upper bound for
+the infimum defining its coordinate adjoint at every dual pair. Under
+image-closedness, the Fenchel conjugate of the graph function has a finite
+point. This gives a finite value of the adjoint, yielding concave properness
+and nonempty effective domains for both bifunctions.
+
+Swapping the arguments of the adjoint and negating its values yields a
+proper convex bifunction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 30 and 36.
+-/
 
 public section
 

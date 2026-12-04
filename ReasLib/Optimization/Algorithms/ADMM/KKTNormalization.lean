@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.SubgradientNormalization
@@ -10,6 +15,17 @@ import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 import ReasLib.Optimization.Algorithms.ADMM.ReducedNormalization
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+
+/-!
+# Centering the reduced ADMM iteration at a KKT point
+
+Translate the first reduced image, reflect and translate the second, and shift
+and rescale the multiplier. Subtracting the supporting affine functions at the
+chosen KKT point gives closed proper convex objectives that are nonnegative and
+vanish at zero. The centered subgradient relations yield the two proximal
+updates and support bounds on the objective values. The scaled multiplier
+advances by the new residual, giving a consensus ADMM trajectory.
+-/
 
 @[expose] public section
 

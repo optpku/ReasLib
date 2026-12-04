@@ -13,6 +13,16 @@ public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.RingTheory.Finiteness.Defs
 
+/-!
+# Context for finiteness of ℓ-adic stalks
+
+The local context fixes an integral ℓ-adic sheaf on a Noetherian scheme, with
+abelian sheafification on the small étale site and weak sheafification on
+slices of small étale sites. The public imports provide the stalk
+constructions and the module theory of direct sums, change of rings, modules
+over `ZMod`, and finite generation.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory

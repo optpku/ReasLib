@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.Normalized
@@ -10,6 +16,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Geometric convergence of normalized subgradient iterates
+
+A uniform angle condition between the subgradient and the displacement from
+a minimizer gives a one-step squared-distance inequality for the normalized
+update. With stepsizes `α₀ q^k`, the recurrence preserves a distance bound
+of the form `M q^k` when `q` is sufficiently close to one from below and
+the initial stepsize is sufficiently large.
+
+The proof chooses `M` by matching the geometric factor to a quadratic
+upper bound on the next squared distance.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 public section
 

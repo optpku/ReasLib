@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup.OpenCover
@@ -10,6 +15,22 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Tactic.FinCases
 import ReasLib.AlgebraicTopology.FundamentalGroup
+
+/-!
+# The van Kampen theorem for fundamental groups
+
+`FundamentalGroup.openCoverIsColimit` identifies `π₁(X, x)` as the colimit in
+`GrpCat` of the fundamental groups of the members of an open cover. Each member
+must be path connected and contain `x`, and the cover must be closed under
+nonempty finite intersections. The proof applies the groupoid van Kampen theorem
+to finite stages and uses compactness to place loops and homotopies in those
+stages.
+
+For a cover by two opens `U` and `V` containing `x`, with `U` and `U ∩ V`
+path connected and `V` simply connected, the inclusion `U ↪ X` induces a
+surjection on fundamental groups. Its kernel is the normal closure of the image
+of `π₁(U ∩ V, x)` in `π₁(U, x)`.
+-/
 
 public section
 

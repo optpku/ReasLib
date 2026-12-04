@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.Iteration
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Convergence of iterates with summable stepsizes
+
+In a complete real normed space, a recurrence that subtracts a summable
+stepsize sequence times uniformly bounded directions has summable
+successive distances. The iterates are therefore Cauchy and converge.
+
+The result specializes to coordinatewise subgradient steps and to
+trajectories satisfying `IsMethodSequence`.
+-/
 
 public section
 

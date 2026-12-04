@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
 public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 
+/-!
+# Forgetful functors for finite étale schemes
+
+For a base scheme `X`, `toOver` sends a finite étale cover to its structure
+morphism in the slice category `Over X`. Composing with the forgetful functor
+from the slice gives `toScheme`, which sends the cover to its source scheme
+and a morphism of covers to the underlying scheme morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

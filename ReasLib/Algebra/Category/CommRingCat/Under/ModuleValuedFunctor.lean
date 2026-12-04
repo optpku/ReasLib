@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.Ring.Constructions
 
+/-!
+# Module-valued functors on commutative algebras
+
+A module-valued functor assigns a `B`-module to every commutative `A`-algebra `B`.
+A map of algebras induces a semilinear transition map, expressed as a linear map
+into the target module with scalars restricted along the algebra map.
+Morphisms of these functors are families of linear maps that commute with the
+transitions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

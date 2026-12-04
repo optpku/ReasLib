@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -17,6 +22,15 @@ public import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Lean.PrivateAccess
+
+/-!
+# Finite sums of concave functions
+
+A pointwise finite sum of functions that are concave on a common convex set
+is concave there. The empty sum is included as the constant zero function.
+The result applies to functions valued in ordered additive monoids with a
+distributive scalar action.
+-/
 
 @[expose] public section
 

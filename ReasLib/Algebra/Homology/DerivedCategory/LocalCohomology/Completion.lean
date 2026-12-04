@@ -12,6 +12,17 @@ public import ReasLib.CategoryTheory.DerivedCategory.HomotopyLimit.Cohomology
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Cech
 public import ReasLib.Algebra.Homology.LocalCohomology.MittagLeffler
 
+/-!
+# Local cohomology of adic quotients
+
+Given ideals `I` and `J` and a module `M`, `Completion.quotientSystem`
+forms the inverse system obtained by applying a supplied local cohomology
+functor with support in `V(J)` to the quotients `M / I^(n + 1) M` in degree
+zero. The transition maps come from the quotient maps as the exponent
+decreases. Each stage is viewed in the ambient derived category by the
+inclusion of the ideal-power torsion subcategory.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits DerivedCategory

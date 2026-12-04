@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Fintype.BigOperators
@@ -5,6 +11,20 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Empirical mean and squared deviation
+
+This module defines the arithmetic mean of a finite real sample and its average
+squared deviation about a given center. Both are zero on the empty sample.
+Deviations about the sample mean sum to zero, so the total squared deviation
+about any center equals the total about the sample mean plus the sample size
+times the squared distance between the two centers.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

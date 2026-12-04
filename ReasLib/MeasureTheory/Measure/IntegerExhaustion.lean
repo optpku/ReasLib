@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Data.Int.AlternatingInterval
@@ -6,6 +11,15 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.Order.SupClosed
 import Lean.Elab.Tactic.Omega
+
+/-!
+# An interval exhaustion of the integers
+
+The alternating finite intervals around zero form a π-system and generate the
+discrete σ-algebra on `ℤ`. Each step adds one integer, so successive differences
+recover the singletons. For any σ-finite measure on `ℤ`, the intervals give
+spanning sets of finite measure.
+-/
 
 public section
 

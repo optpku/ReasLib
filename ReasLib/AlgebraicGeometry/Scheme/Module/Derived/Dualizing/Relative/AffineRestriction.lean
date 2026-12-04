@@ -14,6 +14,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Coh
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback
 
+/-!
+# Affine restriction of relative dualizing complexes
+
+This module brings together affine open squares, relative dualizing complexes,
+derived global sections, and pullback for complexes with quasicoherent
+cohomology. The setup considers a flat, locally finitely presented morphism
+whose diagonal is a closed immersion into an open of the fiber square.
+Affine restriction is the setting for comparing the geometry of this diagonal
+with the corresponding constructions for rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

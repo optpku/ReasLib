@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
+/-!
+# Global generation on the small étale site
+
+An abelian sheaf is globally generated when the canonical map from the constant
+sheaf associated to its group of global sections onto the sheaf is an epimorphism.
+With global sections given by evaluation at a terminal object, this map is the
+counit of the constant-sheaf adjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure
@@ -9,6 +15,26 @@ import ReasLib.Analysis.Convex.RecessionCone.Topology
 import ReasLib.Analysis.Convex.Sublinear.EReal
 import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+/-!
+# Lineality and recession rank of convex functions
+
+The recession rank of a convex function is the affine dimension of its
+effective domain minus the dimension of the lineality space of its recession
+function. In a lineality direction, the recession values in the two opposite
+directions are negatives of each other.
+
+A proper convex function has rank zero exactly when it agrees with a real
+affine function on an affine subspace and is positive infinity elsewhere.
+For a closed proper convex function, rank equals the effective-domain
+dimension exactly when there is no nonconstant line on which the function
+is finite affine. The rank of a convex set agrees with the recession rank of
+its extended indicator.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 8.
+-/
 
 public section
 

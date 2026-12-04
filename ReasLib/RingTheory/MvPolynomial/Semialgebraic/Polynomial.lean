@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Function
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import Mathlib.Topology.Algebra.Ring.Real
+
+/-!
+# Polynomial pullbacks and vanishing on semialgebraic sets
+
+The preimage of a semialgebraic set under a polynomial map is semialgebraic,
+by substitution in the defining equations and inequalities.
+
+A semialgebraic set with empty interior lies in the zero locus of a nonzero
+polynomial. Every nonempty piece of a presentation must impose a nonzero
+polynomial equation, since strict polynomial inequalities alone define an
+open set. The product of the nonzero equation polynomials therefore vanishes
+on the entire set.
+-/
 
 public section
 

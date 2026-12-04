@@ -13,6 +13,16 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# Squared coordinates on the Fermat cubic
+
+This module defines the coordinate ring of the complex affine curve
+`s³ + t³ = 1` and the algebra map that sends `x` to `s²` and `y` to `t²`.
+It also defines the elimination polynomial `(1 + x³ - y³)² - 4 x³`
+for the image. On the curve, `1 + s⁶ - t⁶ = 2 s³`, so the polynomial
+vanishes after the substitution.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -21,6 +22,21 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Two-leg DFP maps with independent control scale and radius
+
+The mixed state and observable maps apply two inverse-form DFP steps
+with signed control scale `b` and incoming radius `r`. The canonical
+input uses shape `2 + P * b * r` and high scale `1 + J * b * r`.
+The observable map includes the normalized amplitude, relative-frame
+angle, and the full center displacement obtained from the two steps.
+
+At the zero-radius base state both raw steps are stationary, and the
+mixed state map fixes the base state. Near that state, specializing the
+two scales to the fixed-scale relation recovers the canonical two-leg
+state and observable maps.
+-/
 
 public section
 

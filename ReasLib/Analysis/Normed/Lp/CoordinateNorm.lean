@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.VectorNorm
@@ -5,6 +11,22 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+/-!
+# Coordinate formulas for finite-dimensional ℓᵖ norms
+
+The norms are obtained by transporting real coordinate vectors to
+`WithLp`. For finite `p ≥ 1` the norm is the `p`th root of the sum
+of the `p`th powers of the absolute coordinates. The module gives the
+sum, Euclidean, and supremum formulas for `p = 1`, `p = 2`, and
+`p = ∞`, as well as comparisons between those three norms with
+dimension-dependent constants.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
+
+/-!
+# Optimization trajectories with dependent state
+
+A `TrajectoryWithState` pairs a sequence of iterates indexed by natural
+numbers with state whose type depends on the entire sequence. Evaluating
+a trajectory at an index returns the corresponding iterate. The construction
+supports algorithm invariants that refer to multiple iterates, as in the
+active-set method for quadratic programming.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

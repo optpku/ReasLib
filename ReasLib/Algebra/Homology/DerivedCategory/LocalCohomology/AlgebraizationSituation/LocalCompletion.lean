@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Algebraiz
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Completion.Comparison
 public import ReasLib.Algebra.Module.IdealPower.Predicate
 
+/-!
+# Local completion in algebraization
+
+This module re-exports the depth conditions used in algebraization together
+with local-cohomological completion and reduction modulo powers of an ideal.
+Its public imports also provide the predicate that a single power of the ideal
+annihilates an entire module.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits DerivedCategory

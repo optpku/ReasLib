@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Separation.CompletelyRegular
+
+/-!
+# Bounded continuous separators
+
+In a completely regular space, every point in an open set admits a bounded
+continuous real-valued function that equals one at the point and vanishes
+outside the open set. The construction takes the complement of the usual
+unit-interval separator, giving a function with values in `[0, 1]`.
+-/
 
 public section
 

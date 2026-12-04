@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Analysis.Seminorm.DualNorm
 import ReasLib.Analysis.Normed.Lp.Dual
+
+/-!
+# The dual of the coordinate ℓ₁ seminorm
+
+On a finite-dimensional real Euclidean space, the supremum of the inner
+product with a fixed vector over the coordinate ℓ₁ unit ball is its
+coordinate ℓ∞ norm. Thus the dual seminorm is given by the largest absolute
+coordinate, with value zero in dimension zero.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 6.
+-/
 
 public section
 

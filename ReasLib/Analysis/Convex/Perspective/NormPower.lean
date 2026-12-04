@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Perspective.Closed
@@ -10,6 +15,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Closed perspectives of powers of the norm
+
+For `p > 1`, the closed perspective of `x ↦ ‖x‖ ^ p` is
+`‖x‖ ^ p / t ^ (p - 1)` for positive scale `t`, zero at the
+origin, and infinite elsewhere. It is proper, lower semicontinuous and
+convex. In a nontrivial normed space its real-valued restriction to the
+effective domain is discontinuous at the origin.
+
+The module also identifies the quotient with an affine pullback of the
+closed perspective when the scale and residual are shifted. This pullback
+is proper, lower semicontinuous and convex if it has a finite point.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 9.
+-/
 
 universe u v
 

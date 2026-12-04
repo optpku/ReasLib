@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.CohenMacaulay.Module
 
+/-!
+# Depth and the Cohen-Macaulay condition for modules
+
+This module re-exports the Cohen-Macaulay conditions for finite modules over
+Noetherian rings. Over a local ring, the condition equates depth with the
+Krull dimension of the support. Over a general Noetherian ring, the local
+condition is imposed at every prime.
+-/
+
 @[expose] public section
 
 universe u v

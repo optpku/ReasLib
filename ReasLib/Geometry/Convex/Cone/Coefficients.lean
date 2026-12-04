@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Geometry.Convex.Cone.Hull
@@ -10,6 +16,25 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Coefficient fibers of finitely generated cones
+
+The coefficient fiber over a vector consists of all nonnegative coefficient vectors
+whose combination of the given generators equals that vector. For a finite family of
+nonzero generators spanning a salient cone, a linear functional strictly positive on
+each generator gives coordinate bounds and hence compactness of the fiber.
+
+For a point in the cone, the sum of the coefficients attains a maximum on its fiber.
+Among the maximizers, choosing a coefficient vector with the fewest nonzero entries
+gives a linearly independent family of supported generators.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.11.
+-/
+
 
 public section
 

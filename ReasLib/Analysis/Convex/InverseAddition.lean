@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Action.Pointwise.Set
@@ -7,6 +13,23 @@ public import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 public import ReasLib.Analysis.Convex.Cone
 public import ReasLib.Analysis.Convex.Homogenization
+
+/-!
+# Inverse addition of convex sets
+
+The inverse sum of two sets is the union of intersections of their
+dilates by nonnegative coefficients that sum to one. For convex sets,
+it is the projection of the unit-height slice obtained by adding the
+homogenization heights over a common vector. This description gives
+convexity of the inverse sum.
+
+For convex cones containing zero, inverse addition is intersection,
+and Minkowski addition is the convex hull of the union.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 3.
+-/
 
 public section
 

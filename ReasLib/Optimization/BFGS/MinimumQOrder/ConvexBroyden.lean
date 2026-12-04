@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.MinimumQOrder
@@ -13,6 +19,22 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# The order-one example for the convex Broyden class
+
+Every parameter sequence in `[0, 1]` admits an exact-line-search
+convex Broyden trajectory with identity initial Hessian approximation
+along the points of the order-one BFGS example. Every such trajectory
+with the same starting point follows the same iterates. These iterates
+converge Q-superlinearly to the origin without reaching it in finitely
+many steps and have Q-order exactly one.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen, *The Minimum Q-Order of BFGS with Exact
+  Line Search Is One* (2026), arXiv:2609.00596.
+-/
 
 public section
 

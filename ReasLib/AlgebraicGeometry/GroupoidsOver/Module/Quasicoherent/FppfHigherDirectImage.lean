@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Quasicoherent.HigherDirectImage
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Quasicoherent.FppfSerreQuotient
 
+/-!
+# Fppf higher direct images of quasi-coherent modules
+
+This module brings together the public imports for higher direct images of
+quasi-coherent modules on algebraic stacks and for the fppf Serre quotient.
+Higher direct images are the right derived functors of pushforward.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack CategoryTheory

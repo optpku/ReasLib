@@ -13,6 +13,17 @@ public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.ZMod.Basic
 
+/-!
+# Specialization along the Frobenius graph
+
+In `MvPolynomial.FrobeniusGraph`, `specialize` reduces integer coefficients
+modulo `p` and substitutes `(x, y, x ^ p, y ^ p)` for the four source
+coordinates. The predicate `eventualPlaneFactorization` asks that the source
+polynomial be irreducible over the integers and that, for every sufficiently
+large prime `p`, its specialization factor into two polynomials of positive
+total degree.
+-/
+
 @[expose] public section
 
 noncomputable section

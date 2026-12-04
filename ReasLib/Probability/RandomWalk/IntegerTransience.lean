@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.IntegerEnvironment
@@ -6,6 +12,20 @@ public import ReasLib.Probability.Process.Markov.Recurrence
 import ReasLib.Probability.RandomWalk.Solomon
 import ReasLib.Probability.Process.Markov.IrreducibleRecurrence
 import Mathlib.Tactic.Linarith
+
+/-!
+# Transience of right-biased walks on the integers
+
+A realized nearest-neighbor walk on the integers with right-jump probability
+greater than one half is transient at every state. For a bias strictly between
+one half and one, the proof uses the recurrence criterion for an elliptic
+environment and the convergence of a geometric series. At bias one every
+step moves right, so the walk never returns at positive times.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

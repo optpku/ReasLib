@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.UnitaryGroup
+
+/-!
+# Norms on real matrices
+
+This module states the axioms of a matrix norm and provides separate predicates
+for consistency with vector norms, submultiplicativity, and invariance under
+left multiplication by an orthogonal matrix. It includes the reverse triangle
+inequality for the norm of a difference and instances showing that the Frobenius
+norm is a matrix norm and is submultiplicative on square matrices.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 @[expose] public section
 

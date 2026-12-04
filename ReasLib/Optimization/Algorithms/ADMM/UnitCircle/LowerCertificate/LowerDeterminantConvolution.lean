@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantConvolution
@@ -5,6 +11,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.L
 import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantConvolutionChecks
 import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantChecks
 import Mathlib.Tactic.IntervalCases
+
+/-!
+# Shifted convolution for the lower determinant
+
+Exact checks in blocks of eight, together with the final coefficient at index 1024,
+identify all 1025 stored lower-endpoint Laurent numerators with the direct
+convolution. Thus the stored list equals the determinant vector formed from the
+diagonal, lower second-diagonal, and lower cross numerator lists.
+-/
 
 @[expose] public section
 

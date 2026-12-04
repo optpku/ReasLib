@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
 public import ReasLib.Topology.Semicontinuity.BallEnvelope.FixedPoint
+
+/-!
+# Semicontinuous sections and partial closure
+
+Upper semicontinuity of every first-coordinate section makes the kernel a
+fixed point of the first concave closure. Lower semicontinuity of every
+second-coordinate section gives the corresponding fixed point of the second
+convex closure. These identities apply the scalar ball-envelope fixed-point
+lemmas section by section.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

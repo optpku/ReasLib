@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.ModuleCat.ExteriorAlgebra.RestrictScalars
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.RestrictScalars
 public import ReasLib.Algebra.Category.ModuleCat.Determinant
 
+/-!
+# Determinants and restriction of scalars
+
+This module collects the determinant submodule and its inclusion into the
+exterior algebra of a bundled module. It also re-exports the maps on exterior
+algebras and on each exterior power induced by a module morphism into a
+restriction of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -7,6 +13,23 @@ public import Mathlib.Data.Real.Basic
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import ReasLib.Combinatorics.SimpleGraph.CutWeight
 public import ReasLib.Optimization.MinimumCut
+
+/-!
+# A binary path formulation of minimum s–t cut
+
+A binary edge assignment is feasible when it selects at least one edge of
+every path between the terminals. Cut indicators give feasible assignments.
+Conversely, the vertices reachable from the source along zero-valued edges
+form a cut side whose crossing edges are all selected. For a finite connected
+undirected graph with distinct terminals and nonnegative edge weights, this
+gives the same least objective value for the path formulation and for minimum
+cut.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.
+-/
 
 open scoped BigOperators
 

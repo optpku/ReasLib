@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Lifting
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Tactic.Linarith
+
+/-!
+# Sequential lifting of binary inequalities
+
+For each variable in a lifting order, the next coefficient is the
+right-hand side minus the supremum of the current linear form on the slice
+where that variable is one and all remaining unlifted variables are zero.
+
+For a binary feasible set and a valid base inequality, moving a variable
+to the front weakly increases its coefficient, and moving it to the end
+weakly decreases it, provided the original and reordered runs have
+nonempty slices.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 open scoped BigOperators Matrix
 open SequenceIndependentLifting

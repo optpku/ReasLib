@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.MixedIntegerProgram
+
+/-!
+# Mixed zero-one linear sets
+
+The mixed zero-one feasible region intersects a nonnegative linear
+relaxation with the condition that each designated integer coordinate is
+zero or one. This binary slice lies in the mixed-integer feasible region.
+A program is mixed zero-one exactly when its original feasible region
+equals that slice.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 1.1.
+-/
 
 open scoped Matrix MixedIntegerNotation
 

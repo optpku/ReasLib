@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Laminar families of finsets
+
+A finite family is laminar if every pair of intersecting members is nested.
+Relabeling the ground elements by an equivalence preserves laminarity.
+For a nonempty finite ground set, a laminar family of subsets has at most
+twice as many members as the ground set has elements. The proof splits the
+nonempty members into branches under their disjoint maximal members.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.12.
+-/
 
 public section
 

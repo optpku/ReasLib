@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.GysinAtInfinity
 
+/-!
+# Imports for Gysin pushforward at infinity
+
+This module re-exports the Gysin-at-infinity module, including the infinity divisor
+in the relative projective-line family, its affine open complement, and the
+structure map to the base for a scheme mapping into the family.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

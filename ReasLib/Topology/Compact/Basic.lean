@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Separation.Hausdorff
+
+/-!
+# Compact spaces and compact subspaces
+
+A topological space is compact if every open cover indexed in its universe has a
+finite subcover. In a Hausdorff space, a decreasing sequence of nonempty compact
+sets has nonempty intersection. A subset of a compact subspace is compact exactly
+when it is closed in that subspace.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 1, Section 1.5.
+-/
 
 @[expose] public section
 

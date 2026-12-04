@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawObservable
@@ -14,6 +19,21 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import all ReasLib.Optimization.DFP.TwoPhaseControls
 import Mathlib.Tactic.FinCases
+
+/-!
+# Comparison of raw and canonical frame slopes
+
+The raw relative-frame slope is an entry ratio of the product of the two oriented
+eigenframes. The ratio is invariant under independent sign changes of the frames.
+This identifies the raw slope with the canonical slope when the low-vector
+denominators are nonzero and the two low eigenvalues have the prescribed
+radius-squared normalization.
+
+`RawFrameSlopeData` records these conditions. The module derives certificates on the
+projection domain with positivity of the low second-gradient coordinate and treats
+zero radius separately, where both slopes vanish. Taking the arctangent gives the
+corresponding equality of frame angles.
+-/
 
 public section
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Affine pullback of subgradients for functions with positive infinity
+
+For a function valued in `WithTop ℝ`, an affine precomposition pulls a
+subgradient at the image point back by the adjoint of the linear part.
+The resulting adjoint image is contained in the subdifferential of the
+composition. For a real matrix in Euclidean coordinates, the adjoint acts
+by the transpose.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 3.
+-/
 
 public section
 

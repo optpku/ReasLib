@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -11,6 +12,24 @@ public import ReasLib.Optimization.Algorithms.TrustRegion.Subproblem
 public import ReasLib.LinearAlgebra.ThirdOrderTensor.Interpolation
 public import ReasLib.Analysis.InnerProductSpace.FourthOrderTensor.Interpolation
 public import Mathlib.Data.Nat.NthRoot.Defs
+
+/-!
+# A tensor-method trust-region transition
+
+Linearly independent points selected from recent history supply interpolation
+conditions for third- and fourth-order tensors. The transition also records
+a quadratic trust-region model whose gradient and Hessian agree with those
+of the objective at the current point.
+
+The next point is chosen by comparing the objective values at the tensor
+and quadratic trial points, with ties favoring the tensor trial. The chosen
+branch also supplies the next trust-region radius.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

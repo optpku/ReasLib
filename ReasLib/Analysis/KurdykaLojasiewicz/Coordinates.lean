@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.KurdykaLojasiewicz.Semialgebraic
 import ReasLib.Analysis.KurdykaLojasiewicz.Isometry
 import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Operations
+
+/-!
+# The Kurdyka–Łojasiewicz property in finite Euclidean coordinates
+
+A proper lower semicontinuous objective with semialgebraic finite graph has
+the Kurdyka–Łojasiewicz property on a Euclidean space indexed by any finite
+type. Relabeling the coordinates preserves semialgebraicity. A linear
+isometric equivalence then transfers the property from coordinates indexed
+by `Fin`.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
@@ -10,6 +16,20 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Normed.StrongDual
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel conjugates of norms and translated norms
+
+The conjugate of a norm under the continuous dual pairing is the indicator
+of the closed dual unit ball. For the finite coordinate sup norm, the dual
+ball is the closed ℓ¹ unit ball. Translating the norm by a center adds the
+pairing with that center to the indicator in the conjugate formula.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 @[expose] public section
 

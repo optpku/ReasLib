@@ -9,6 +9,15 @@ module
 public import ReasLib.LinearAlgebra.Trace.GroupAlgebra.TensorProduct
 public import ReasLib.RepresentationTheory.MonoidAlgebra.Restriction
 
+/-!
+# Group-algebra traces and centralizer actions
+
+This module re-exports the setup for group traces of tensor endomorphisms over mixed
+coefficient rings. It also re-exports scalar restriction from a monoid algebra to the
+group algebra of the kernel and on to subgroup algebras, including the linear action
+of a monoid element over its centralizer algebra.
+-/
+
 @[expose] public section
 
 open Ring LinearMap.FiniteProjective TensorProduct

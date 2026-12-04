@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Linear systems with interval constraints
+
+The general primal system pairs a vector `x` with its matrix image `A *ᵥ x` and assigns a real
+interval to each coordinate of the pair. Unrestricted input coordinates and upper-bounded
+output coordinates encode `A *ᵥ x ≤ a`. Nonnegative input coordinates and singleton output
+intervals encode `0 ≤ x` and `A *ᵥ x = a`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 22.
+-/
 
 public section
 

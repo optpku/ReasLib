@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 
+/-!
+# Projectivity and properness for varieties
+
+This module re-exports the typeclasses for varieties over a field with
+additional geometric properties. In particular, projectivity and properness
+are conditions on the structure morphism to the spectrum of the field.
+It also re-exports the scheme-morphism interface for projectivity and
+properness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

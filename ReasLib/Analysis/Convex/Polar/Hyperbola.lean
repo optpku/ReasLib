@@ -17,6 +17,20 @@ import Mathlib.Tactic.Ring
 import ReasLib.Algebra.Order.Archimedean
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
 
+/-!
+# Unit polar of a shifted hyperbola hypograph
+
+The unit polar of the region `x₀ ≤ 1 - √(1 + x₁²)` in the Euclidean
+plane is the convex hull of the origin and the dual parabolic region
+`b² + 1 ≤ 2a`, where `a` and `b` are the functional's coordinate values.
+The functional with coordinates `(√5, 2)` gives a counterexample to
+inclusion of the square-root region `a ≥ √(1 + b²)` in this polar.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
+
 public section
 
 /-- The square-root region `a ≥ √(1+b^2)` in the algebraic dual is

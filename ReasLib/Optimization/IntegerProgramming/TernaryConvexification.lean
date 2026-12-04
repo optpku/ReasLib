@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Ternary coordinate convexification
+
+For one coordinate, the ternary hull is the convex hull of the slices at
+`0`, `1`, and `2`. This operation can be iterated along a given coordinate
+schedule, including the natural order on an initial segment. The module also
+defines the points of the original set whose coordinates in a given prefix
+all lie in `{0, 1, 2}`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

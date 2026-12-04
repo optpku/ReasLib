@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Body
@@ -7,6 +12,26 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import ReasLib.Complexity.QuerySolver
 public import ReasLib.InformationTheory.EncodingSize
 import Mathlib.Tactic.NormNum
+
+/-!
+# Weak optimization and separation oracles
+
+A circumscribed convex set packages a coordinate-space convex body with a
+rational radius for a ball centered at the origin that contains it.
+A weak optimization answer gives a rational point within the closed
+tolerance neighborhood and bounds the objective on the body up to that
+tolerance. A weak separation answer certifies proximity or supplies a
+rational normal of sup norm one whose pairing satisfies the relaxed
+separation inequality.
+
+The module records the query and instance encoding sizes and uses them to
+define polynomial-time query solvers for both problems.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 7, Section 7.6.
+-/
 
 @[expose] public section
 

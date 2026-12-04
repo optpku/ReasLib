@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Kummer.Classes
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Kummer.Torsor
 public import ReasLib.CategoryTheory.Sites.Torsor.Cohomology
 
+/-!
+# Kummer data and torsor cohomology
+
+This module brings together the scheme-theoretic Kummer modules and the map from isomorphism
+classes of torsors under an abelian sheaf to its first sheaf cohomology group. The Kummer
+topologies are fppf and syntomic, as well as étale when the exponent is invertible on the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

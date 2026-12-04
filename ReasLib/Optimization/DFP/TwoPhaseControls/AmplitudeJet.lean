@@ -9,6 +9,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.SlowGraphRe
 public import ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.WeightedFactorization
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 
+/-!
+# The amplitude ratio along the DFP slow graph
+
+The normalized two-leg amplitude ratio has leading drift `-(13 / 2) * ε ^ 4`
+from one along the polynomial slow graph. This module gives the coefficients
+through degree seven with a remainder of order eight. The same expansion
+holds when each of the two slow-graph coordinates is perturbed by a term of
+order five.
+-/
+
 public section
 
 open Filter

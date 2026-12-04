@@ -10,6 +10,16 @@ public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import ReasLib.LinearAlgebra.UniversallyInjective
 
+/-!
+# Universally exact coresolutions
+
+A universally exact coresolution of a module over a commutative ring is a nonnegatively
+graded cochain complex with an augmentation from the module into degree zero. After
+tensoring with any module, the augmentation is injective and the image of each incoming
+map equals the kernel of the outgoing differential, including at degree zero where
+the incoming map is the augmentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

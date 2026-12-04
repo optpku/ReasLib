@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Tactic
@@ -7,6 +12,21 @@ public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Series.SummableDecrements
 public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Proximal.NonconvexEReal
+
+/-!
+# Descent of nonconvex forward–backward steps
+
+For a smooth real term and an extended-real penalty, the quadratic
+upper bound on the smooth term gives a one-step energy inequality
+with coefficient `(1 / t - L) / 2` on the squared displacement. A
+finite initial penalty value propagates along the orbit when the
+penalty avoids negative infinity there.
+
+Uniformly small positive steps and a finite lower energy bound give
+square-summable displacements. Taking the penalty to be a set
+indicator gives the corresponding one-step estimate for projected
+gradient on a possibly nonconvex feasible set.
+-/
 
 @[expose] public section
 

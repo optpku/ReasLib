@@ -20,6 +20,15 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Quotient and completion interfaces for scheme modules
+
+This module re-exports the ringed-site interfaces for derived completion maps
+and completion over constant rings. It gathers these with scheme ideal
+subobjects, coherent and quasicoherent sheaves, and cohomology sheaves and
+derived sections on the underlying ringed space.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits RingedSite.Hom.ModuleDerived

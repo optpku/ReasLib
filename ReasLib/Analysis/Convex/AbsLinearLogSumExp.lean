@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.DirectionalSlice
@@ -9,6 +15,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Log-sum-exp smoothing of absolute linear forms
+
+`absLinearLogSumExp` smooths the maximum of the absolute values of finitely many
+linear forms by applying log-sum-exp to both signs of each form. The module proves
+twice continuous differentiability and gives a gradient formula using normalized
+signed exponential weights.
+
+The second directional derivative and Hessian quadratic form are weighted
+variances divided by the positive smoothing parameter. The quadratic form is
+nonnegative, and the smoothing vanishes for an empty family.
+-/
 
 @[expose] public section
 

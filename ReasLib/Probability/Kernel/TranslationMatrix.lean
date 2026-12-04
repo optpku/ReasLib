@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Translation
@@ -5,6 +11,20 @@ public import ReasLib.Probability.Kernel.Matrix
 public import ReasLib.Probability.TransitionMatrix
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+
+/-!
+# Transition matrices of translation kernels
+
+For a step law on the integers, the singleton masses of the translated laws
+form a stochastic matrix whose entries depend only on the displacement.
+Reconstructing a kernel from this matrix recovers the translation kernel,
+with the step law in its origin row. The converse holds for a translation-invariant
+matrix on a countable discrete additive commutative group with a probability origin row.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.ProRealizati
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.CategoryTheory.EssentialImage
 
+/-!
+# The pro-quasicoherent module of sections
+
+Let `U` be the open subscheme in an affine algebraization setup with ambient
+scheme `X = Spec A`. For a coherent formal module on `U` with stages `Fₙ`,
+`sectionsProObject` takes the global sections `H⁰(U, Fₙ)` at each stage and
+forms the associated quasicoherent modules on `X`. Their inverse system
+represents a pro-object in `QCoh X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

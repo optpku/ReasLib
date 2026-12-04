@@ -14,6 +14,15 @@ public import Mathlib.Order.WithBot
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Neighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
 
+/-!
+# Open neighborhoods for finite étale restriction
+
+For an ideal sheaf on a Noetherian scheme, each open neighborhood of its support
+has an associated open subscheme and open immersion into the ambient scheme.
+`FiniteEtaleNeighborhood.Index` orders these neighborhoods by inclusion and adjoins
+a bottom element representing the closed subscheme cut out by the ideal sheaf.
+-/
+
 @[expose] public section
 
 noncomputable section

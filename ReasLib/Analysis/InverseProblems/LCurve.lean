@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
@@ -11,6 +17,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# L-curve curvature
+
+The L-curve uses logarithmic residual and solution energies. This module gives its
+signed curvature in terms of derivatives of the logarithmic coordinates and in terms
+of the energies and the solution-energy derivative. The two formulas agree under
+positivity, twice continuous differentiability, and the stated relations linking the
+first and second derivatives of the two energies.
+
+The energy formula splits into two normalized terms with a common denominator.
+The corner criterion compares the signed curvature against all positive parameters.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

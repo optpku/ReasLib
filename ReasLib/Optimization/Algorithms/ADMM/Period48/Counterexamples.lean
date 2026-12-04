@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polytope
@@ -10,6 +15,18 @@ import ReasLib.Optimization.Problems.ADMM.ConsensusOptimality
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Tactic.NormNum
+
+/-!
+# Period-48 counterexamples for consensus ADMM
+
+A single pair of compact convex polytopes in `ℝ⁹⁶` gives an exact period-48
+trajectory for every multiplier factor at or above the critical value, with a
+constant positive residual norm. At the critical value, smooth strongly convex
+and finite closed convex piecewise-quadratic objectives admit periodic
+trajectories of constant positive objective value. A further piecewise-quadratic
+construction makes the residual norm and objective value grow geometrically.
+All the examples have unique updates and an optimal KKT triple at the origin.
+-/
 
 public section
 

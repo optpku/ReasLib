@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -6,6 +7,20 @@ Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5
 
 import ReasLib.Analysis.Convex.Conjugate.Sum
 import Mathlib.Data.Real.Basic
+
+/-!
+# Parameters for enlarged perturbations
+
+An enlarged perturbation of a constrained convex program records scalar changes to the
+constraint bounds, a translation of the objective argument, and an independent
+translation of each constraint argument. The dual parameter records the corresponding
+scalar multipliers and vectors dual to those translations. Both parameter spaces
+have a distinguished zero element.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 30.
+-/
 
 /-- A perturbation parameter for the enlarged-perturbation program, consisting of the scalar
 constraint perturbation `u`, the translation `x₀`, and the translations `xᵢ` for the constraint

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+/-!
+# A benchmark solution for Fredholm inversion
+
+The benchmark input on the unit interval has two constant plateaus and a
+fourth-power sine profile on the right half of the interval. It vanishes
+outside the three open intervals. The module gives the pointwise evaluation
+formula and specializes it to the first plateau and to points outside all
+three intervals.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 1.
+-/
 
 public section
 

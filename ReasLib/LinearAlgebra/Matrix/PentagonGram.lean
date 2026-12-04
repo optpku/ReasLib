@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.SpecialFunctions.Trigonometric
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# The Gram matrix of five planar unit vectors
+
+The vectors are ordered by successive turns of `4π/5`. Their Gram entries are cosines
+of the angle differences. The resulting matrix has diagonal entries `1`, entries
+`-(1 + √5) / 4` on the edges of the five-cycle, and entries `(√5 - 1) / 4`
+on the other off-diagonal pairs.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 10.3 and 10.6.
+-/
 
 public section
 

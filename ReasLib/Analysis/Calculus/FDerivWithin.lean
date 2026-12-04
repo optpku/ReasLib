@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Selected Fréchet derivatives within a set
+
+The selected within-set derivative equals any unique derivative witness, and is
+zero whenever zero is a witness. For Euclidean spaces, postcomposition with a
+linear map preserves within-set differentiability. The selected derivative obeys
+the chain rule at a point of unique differentiation, when the original map has
+zero as a derivative witness, or when derivative witnesses for the composite
+are unique.
+-/
 
 @[expose] public section
 

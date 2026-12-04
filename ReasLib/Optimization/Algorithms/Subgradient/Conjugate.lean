@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Optimization.LineSearch.NormSquared
+
+/-!
+# The conjugate subgradient method
+
+The search direction combines the negative current subgradient with retained
+directions orthogonal to that subgradient. A trial meets either a sufficient
+decrease condition or a short-step bound. The iterate moves to the trial point
+if an endpoint subgradient passes the acceptance test and stays in place
+otherwise.
+
+The run records a stopping test based on the direction norm and retains
+indices whose iterates lie within the prescribed distance of the new point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

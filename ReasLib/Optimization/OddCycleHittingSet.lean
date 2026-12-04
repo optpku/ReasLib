@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -9,6 +15,22 @@ public import ReasLib.Combinatorics.SimpleGraph.CutWeight
 public import ReasLib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
+
+/-!
+# Odd-cycle hitting sets and maximum cuts
+
+An odd-cycle hitting set is a set of graph edges that meets every odd cycle.
+Such a set is feasible exactly when the remaining edges lie in a cut. The
+objective for a finite graph is the total weight of the selected edges.
+
+For nonnegative edge weights, the least attained hitting-set weight equals the
+total edge weight minus the greatest attained cut weight.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 2.4.4.
+-/
 
 open scoped BigOperators
 

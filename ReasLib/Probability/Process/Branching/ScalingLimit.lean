@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathSpace.WeakConvergence
@@ -9,6 +15,24 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Order.Filter.AtTopBot.Map
 import Mathlib.Topology.LocallyFinite
 import Mathlib.Tactic.Ring
+
+/-!
+# Rescaled Galton–Watson path laws
+
+At positive scale `n`, the population is divided by `n` and linearly
+interpolated between generation times spaced by `1 / n`. This defines a
+measurable map into continuous path space, whose pushforward is the
+rescaled path law.
+
+Tightness and convergence at every finite tuple of times imply weak
+convergence of these path laws to the law of a continuous target with
+Feller branching marginals. The target conditions specify its initial
+value and the one-time Laplace transforms.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

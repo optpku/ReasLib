@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ArithmeticDualSheafComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricTraceCharacter
 
+/-!
+# Arithmetic dual sheaves and geometric trace characters
+
+This module re-exports the arithmetic dual-sheaf comparison and the
+geometric trace-character constructions for étale sheaves on curves.
+These imports bring together the arithmetic dual sheaf and the trace
+pairing on the geometric side of the comparison.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

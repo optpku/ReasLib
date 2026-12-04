@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
@@ -9,6 +15,23 @@ import Mathlib.Tactic
 import ReasLib.Analysis.Convex.Distance
 import ReasLib.Analysis.Convex.Subdifferential.Lipschitz
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Maximum distance and convex feasibility
+
+For a finite nonempty family of closed convex sets with a common point, the
+maximum of the distances to the sets is a convex objective. Its minimum is
+zero, attained precisely on the common intersection.
+
+In a real Hilbert space, the normalized residual from projection onto a
+farthest set gives a subgradient, with the zero vector used at distance zero.
+Every strong-dual subgradient of the maximum-distance objective has norm at
+most one.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

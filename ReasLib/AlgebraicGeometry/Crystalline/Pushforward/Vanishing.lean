@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Module.Underlined.Conditions
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Tensor.Conditions
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 
+/-!
+# Imports for crystalline pushforward and quasi-coherence
+
+This module brings together the imports for abelian crystalline pushforward,
+prime-local divided-power bases, and conditions on crystalline module families
+and tensor products on affine objects. It also exports the theory of
+quasi-coherent modules on schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

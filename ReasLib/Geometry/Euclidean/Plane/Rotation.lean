@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,26 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.UnitaryGroup
 
 import Mathlib.Tactic.FinCases
+
+/-!
+# Rotations of the Euclidean plane
+
+The standard orientation gives the area form `x₀ * y₁ - x₁ * y₀` and the
+counterclockwise quarter-turn `(x₀, x₁) ↦ (-x₁, x₀)`. As a continuous linear
+operator, the quarter-turn has adjoint equal to its negative and square equal
+to the negative identity.
+
+The module identifies rotation through an oriented angle with its sine and
+cosine matrix of determinant one. The frame with columns `e` and its
+positive perpendicular belongs to the special orthogonal group exactly when
+`e` is a unit vector. It then represents rotation from the first standard
+basis vector to `e`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 20, for the quarter-turn operator.
+-/
 
 public section
 

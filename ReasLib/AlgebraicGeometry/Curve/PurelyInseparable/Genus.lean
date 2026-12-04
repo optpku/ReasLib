@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
+/-!
+# Arithmetic genus and purely inseparable maps
+
+This module brings together the arithmetic-genus setup for curves and the
+maps on function fields induced by morphisms of integral schemes. It also
+reexports the interfaces for purely inseparable ring maps, nonconstant curve
+morphisms, and smooth and regular schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

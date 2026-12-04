@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Étale cohomological dimension in the affine curve setting
+
+This module re-exports étale cohomological dimension, the finite-type condition
+for schemes over a field, and the affine and Krull dimension interfaces used
+to specify the affine curve setting. A cohomological dimension bound means
+that all locally torsion abelian sheaves on the small étale site have vanishing
+cohomology above that bound.
+-/
+
 @[expose] public section
 
 open CategoryTheory

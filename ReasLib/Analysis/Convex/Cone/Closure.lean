@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Suwan Wu, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Cone.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Analysis.Convex.Cone
+
+/-!
+# Closures of cones
+
+The closure of the convex-cone hull of a nonempty set in a real inner product space
+is bundled as a `ProperCone`. In a real coordinate space, taking the closure also
+preserves the cone-set property of being closed under positive scaling.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2nd ed., 2017), Chapter 6.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 11.
+-/
 
 @[expose] public section
 

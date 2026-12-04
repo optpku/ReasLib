@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,19 @@ module
 
 public import ReasLib.Optimization.Problems.QuadraticProgram
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# Logarithmic barriers for quadratic programming
+
+The strictly feasible region consists of points satisfying the linear
+equalities and having positive slack in every inequality. The interior
+ellipsoid subproblem uses the quadratic objective minus the barrier
+parameter times the sum of the logarithms of those slacks.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 9.
+-/
 
 @[expose] public section
 

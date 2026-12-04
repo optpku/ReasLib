@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Normed.Group.Uniform
+
+/-!
+# Separation by evaluations in the weak dual
+
+A point of the weak-* dual belongs to a closed convex set exactly when,
+in every direction of the original normed space, some member of the set
+has evaluation at least as large as the point's evaluation. The proof
+uses closed convex separation and the fact that continuous linear
+functionals on the weak-* dual are evaluations at vectors of the
+original space.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 14.
+-/
 
 public section
 

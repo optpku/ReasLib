@@ -10,6 +10,18 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Forked configurations on eight indices
+
+The configuration selects eight distinct indices of a numerical type. Its
+intersection graph is the path from `0` through `6`, with an extra leaf `7`
+attached at `4`. All selected indices have a common weight. The restricted
+intersection matrix has diagonal entries minus twice that weight and
+off-diagonal entries equal to the weight on edges and zero elsewhere.
+At each vertex, the sum of its neighbors' multiplicities is at most twice its
+own multiplicity.
+-/
+
 @[expose] public section
 
 namespace NumericalType

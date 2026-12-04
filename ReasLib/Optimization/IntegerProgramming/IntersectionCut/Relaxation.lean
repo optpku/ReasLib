@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.IntegerProgramming.PeriodicRaySeparation
 import ReasLib.Analysis.Convex.MatrixPolyhedron.LinearImage
+
+/-!
+# Ambient relaxations from intersection cuts
+
+The basis relaxation is the image of the nonnegative ray coefficient orthant
+under the corner map. For a convex set containing the apex in its interior,
+relaxation points outside the interior satisfy the intersection cut in ray
+coordinates. The image of the cut region is a polyhedron in ambient space.
+
+Under the lattice-free and positive ray period hypotheses, this polyhedron
+contains the closed convex hull of the mixed-integer corner outside the interior.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Perfect
 
+/-!
+# Imports for derived pushforward of perfect complexes
+
+This module re-exports perfect complexes, support conditions for derived modules,
+and unbounded derived pushforward on algebraic spaces. It also re-exports
+elementary distinguished squares, Noetherian algebraic spaces, and proper and
+perfect morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

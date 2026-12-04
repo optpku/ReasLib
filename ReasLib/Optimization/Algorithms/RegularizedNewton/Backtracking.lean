@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.RegularizedNewton.Acceptance
 public import Mathlib.Order.Nat
+
+/-!
+# Dyadic backtracking for cubic regularization
+
+Starting from a regularization estimate `M_k`, the trial parameters are
+`2 ^ i * M_k`. A trial is accepted when the objective at its trial point
+is bounded above by the model value. Given an accepted trial, the rule
+chooses the least accepted exponent and takes its trial point as the
+next iterate.
+
+The next estimate is half of the accepted parameter, with a lower
+bound of `L0`. The update is independent of the witness of acceptance.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 4.
+-/
 
 @[expose] public section
 

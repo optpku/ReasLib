@@ -16,6 +16,15 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# Descent loci for finite locally free modules
+
+For a module `E` on a scheme over `S`, `RepresentsDescentLocus` specifies what it
+means for a morphism `Z ⟶ S` to represent the locus where `E` descends. A map
+`T ⟶ S` factors through `Z` exactly when the pullback of `E` to the base-changed
+scheme is isomorphic to the pullback of a finite locally free module on `T`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.SerreFunctor.Structure
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
+/-!
+# Compatibility of Serre functor isomorphisms
+
+`SerreFunctor.IsCompatible` expresses when a natural isomorphism between the
+underlying functors of two Serre functors preserves their duality pairings.
+Postcomposing a morphism into `S(X)` with the comparison at `X` gives a morphism
+into `S'(X)` with the same pairing against every morphism from `X` to its source.
+-/
+
 @[expose] public section
 
 open CategoryTheory

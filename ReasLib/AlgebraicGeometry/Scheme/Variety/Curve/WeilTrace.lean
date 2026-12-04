@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Trace
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Relative.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Endomorphism
 
+/-!
+# Imports for the Weil trace of curve endomorphisms
+
+This module brings together the cycle-theoretic setup for curve endomorphisms,
+the setup for pullback on relative Picard groups, and linear algebraic trace.
+On the abelian-variety side it reexports the action of endomorphisms on
+rational points and the `ZMod`-module structure on rational torsion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.End
@@ -5,6 +10,22 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.SetTheory.Cardinal.NatCard
+
+/-!
+# Coordinate permutations of tuples and sequences
+
+`permutePrefix` extends a permutation of `Fin n` to a sequence by reindexing its
+first `n` coordinates and fixing all later indices. The module gives evaluation
+and composition formulas and defines permutation invariance for finite-tuple
+maps, sequence maps, and sets of sequences.
+
+Two finite tuples with the same multiplicity at every value differ by a
+coordinate permutation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 @[expose] public section
 

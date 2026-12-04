@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
@@ -8,6 +14,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Real step functions and uniform-grid approximation
+
+Real step functions are constant on the cells cut out by finitely many
+breakpoints, with constant tails. They are measurable and have finite range.
+Compact step functions have both tails equal to zero.
+
+The uniform-grid construction samples a function at the right endpoint of
+each left-open, right-closed cell. If the original function has topological
+support inside the grid interval and its oscillation at distances up to one
+mesh width is bounded, the same bound controls the pointwise approximation
+error everywhere.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 4.
+-/
 
 @[expose] public section
 

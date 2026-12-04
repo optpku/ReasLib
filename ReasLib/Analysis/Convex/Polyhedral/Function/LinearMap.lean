@@ -10,6 +10,22 @@ public import ReasLib.Analysis.Convex.Polyhedral.LinearMap
 public import ReasLib.Analysis.Convex.EuclideanEpigraph.LinearImage
 public import ReasLib.Analysis.Convex.Polyhedral.Function
 
+/-!
+# Linear images and preimages of polyhedral convex functions
+
+Taking the infimum over each fiber of a linear map preserves polyhedral
+convexity. The epigraph of the resulting function is the closed image
+of the original epigraph under the height-preserving lift of the map.
+Every finite fiber infimum is attained.
+
+Precomposition with a linear map also preserves polyhedral convexity,
+using the preimage of the epigraph under the same lift.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 public section
 
 /-- The image of the epigraph of a polyhedral convex function under the

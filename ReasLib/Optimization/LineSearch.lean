@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,19 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Exact and weak Wolfe line-search conditions
+
+An exact step minimizes the objective along the nonnegative ray from the
+current point. An exact step-size schedule applies this condition at every
+iterate, with the search ray pointing opposite the prescribed vector.
+
+The weak Wolfe conditions combine Armijo sufficient decrease with a lower
+bound on the directional derivative at the new point. For a descent step,
+the curvature inequality gives positive pairing of the gradient difference
+with the step, as needed by secant updates.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.EtaleProjectiveCover
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity.LocallyProjective.Affine
 
+/-!
+# Base change, étale neighborhoods, and affine projectivity
+
+This module re-exports base change for scheme modules and families of opens.
+Its other imports bring together the étale neighborhood and fiber setting for
+relative flatness and projectivity, and the affine interface relating relative
+purity to local projectivity over finitely presented algebras.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.Calculus.ERealDifferentiability
 public import Mathlib.Topology.Semicontinuity.Basic
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Optimization.Optimality.CompositeObjective
+
+/-!
+# Composite problems for generalized conditional gradient
+
+The objective is `f + g`, where the proper lower semicontinuous convex term `g`
+has compact effective domain contained in the open convex effective domain of
+the smooth term `f`. The module derives properness and differentiability for
+`f`, restricts its smoothness bound to the effective domain of `g`, and uses
+lower semicontinuity on that compact domain to obtain a global minimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

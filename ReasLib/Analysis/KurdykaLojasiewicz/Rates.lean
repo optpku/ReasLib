@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -11,6 +16,18 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence rates from power Kurdyka–Łojasiewicz bounds
+
+For a convergent metric-space sequence, sufficient decrease controls the
+squared step by the drop in the objective gap. The lagged power inequality
+bounds a power of the next gap by the current step.
+
+Exponent zero forces a constant tail. Exponents in `(0, 1 / 2]` give
+geometric decay of distance to the limit. For `1 / 2 < θ < 1`, the distance
+is bounded by a constant times `(j + 1) ^ (-((1 - θ) / (2 * θ - 1)))`.
+-/
 
 public section
 

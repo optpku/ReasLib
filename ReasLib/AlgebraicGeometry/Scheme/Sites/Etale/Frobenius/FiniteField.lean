@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.IteratedRelative.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.FiniteField
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.PullbackIso
 
+/-!
+# Frobenius over finite fields and étale pullback
+
+This module re-exports the iterated relative Frobenius setup for étale
+morphisms and the finite field rank, the exponent of the characteristic prime
+in the field's cardinality. It also re-exports the identification of pullback
+on abelian sheaves with the identity when an endomorphism acts on the small
+étale site by a functor naturally isomorphic to the identity.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

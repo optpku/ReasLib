@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Topology.Basic
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
+
+/-!
+# Projected gradients as right limits
+
+For a nonempty complete convex set, project a negative-gradient trial
+point onto the set and divide the displacement from the base point by
+the step size. A projected gradient exists when the objective is
+differentiable at the base point and this quotient converges as the step
+size tends to zero from above. The selected limit satisfies the defining
+convergence condition.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 13.
+-/
 
 @[expose] public section
 

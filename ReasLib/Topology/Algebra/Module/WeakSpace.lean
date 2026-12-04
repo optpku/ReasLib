@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +10,21 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
+
+/-!
+# Maps and continuity for weak topologies
+
+Functions between real inner product spaces can be transported to their weak
+spaces via the canonical linear equivalences. For a real or complex normed
+space, continuity of a map into its weak topology can be tested by composing
+with every continuous linear functional. Passing to the weak space also
+preserves finite-dimensionality for real inner product spaces.
+
+A continuous affine map between real normed spaces is weak-to-weak continuous
+because its continuous linear part is weak-to-weak continuous and its remaining
+term is a constant translation. It consequently preserves weak convergence
+of nets.
+-/
 
 public section
 

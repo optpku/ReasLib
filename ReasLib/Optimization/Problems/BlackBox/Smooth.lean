@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Optimization.Problems.BlackBox
 public import ReasLib.Optimization.Problems.SmoothObjective
+
+/-!
+# First-order black-box models for smooth unconstrained optimization
+
+The model class consists of lower-bounded real objectives on Euclidean space
+with `L`-Lipschitz gradient. A query returns the objective value and gradient
+at the queried point. The stopping predicate uses `IsEpsilonSolution` to test
+the endpoint relative to its starting point.
+-/
 
 public section
 

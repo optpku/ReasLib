@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.SeparationOfClosures
 public import ReasLib.Analysis.InnerProductSpace.HyperplaneSeparation
+
+/-!
+# Weak separation of disjoint convex sets
+
+For two disjoint nonempty convex sets in a finite-dimensional real inner
+product space, a nonzero normal orders the inner products of all pairs of
+points from their respective closures. A threshold obtained from the
+supremum on the first closure gives a hyperplane that weakly separates
+the two closures.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 @[expose] public section
 

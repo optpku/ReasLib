@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Defs
+
+/-!
+# Lyapunov potentials and scalar bounds for LALM
+
+A step-corrected potential adds a weighted squared preceding step to a
+scalar sequence. The Lyapunov lower-bound value subtracts a
+penalty-scaled multiplier term from the objective lower bound.
+
+The stochastic constants give the weight of gradient errors in Lyapunov
+descent, the initial budget for squared steps from a radius and potential
+gap, and the weight that transfers accumulated error into that budget.
+-/
 
 public section
 

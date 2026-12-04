@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTA
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.Problems.ConstrainedProblem
 public import ReasLib.Optimization.Proximal.Point
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 import Mathlib.Tactic.Linarith
+
+/-!
+# Projected S-FISTA for constrained Lipschitz minimization
+
+For a convex Lipschitz objective with Lipschitz constant `ℓ_h`, the accuracy parameter
+`ε` sets the smoothing parameter `ε / ℓ_h²` and the reciprocal curvature parameter.
+Each iteration takes a proximal step at the extrapolated point and then projects onto
+the closed convex constraint set, so the current iterate remains feasible.
+
+The module gives FISTA state recursions and the corresponding formulas for the feasible
+iterates, extrapolated points, and momentum scalars.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

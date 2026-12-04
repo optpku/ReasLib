@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Real simple functions and their Lebesgue integrals
+
+A real simple function on a measurable subset of a finite-dimensional real
+coordinate space is measurable with finite range. These functions are closed
+under addition and scaling and admit representations by finite sums of
+indicators of disjoint measurable fibers. Every measurable nonnegative real
+function on such a domain has an increasing simple approximation.
+
+For a nonnegative simple function, the integral is the sum of its values
+weighted by the volumes of their fibers. The module proves additivity,
+positive homogeneity, monotonicity, and the characterization of zero integral
+by almost-everywhere vanishing.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 8.1.
+-/
 
 @[expose] public section
 

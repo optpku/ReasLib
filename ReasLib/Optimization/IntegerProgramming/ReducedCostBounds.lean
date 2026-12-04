@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -5,6 +11,21 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Reduced-cost bounds for bounded integer variables
+
+For a maximization objective in reduced-cost form, sign conditions make each
+nonbasic term a nonpositive contribution to the objective. A known lower
+bound on the optimum limits the loss from any single term. This gives a floor
+upper bound on a variable nonbasic at zero and a ceiling-based lower bound on
+a variable nonbasic at its upper bound when its reduced cost is nonzero.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.5.
+-/
 
 public section
 

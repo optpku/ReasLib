@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import Mathlib.RingTheory.Length
 
+/-!
+# Length defect on global sections
+
+A scheme over `Spec A` has a global sections functor valued in `A`-modules. For a
+morphism of sheaves of modules on the scheme, `sectionLengthDefect` takes the induced
+linear map on global sections and subtracts the length of its kernel from the length
+of its cokernel. Each length is converted with `toNat` before the subtraction in the
+integers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

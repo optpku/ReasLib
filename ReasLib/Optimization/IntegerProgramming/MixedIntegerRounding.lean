@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -11,6 +17,23 @@ import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic
 public import ReasLib.Optimization.IntegerProgramming.MixedIntegerStrip
+
+/-!
+# Mixed-integer rounding for a two-variable strip
+
+Consider the set where the first coordinate is integral, the second is
+nonnegative, and their difference is bounded above by a real number.
+Adding the mixed-integer rounding inequality to the original two
+inequalities gives the convex hull. The cut rounds the bound down and
+divides the continuous coordinate by one minus the fractional part of
+the bound. The reverse inclusion uses interpolation below, between, and
+above the two consecutive integer levels bracketing the cut.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.4.
+-/
 
 namespace ReasLib.Optimization.IntegerProgramming.MixedIntegerRounding
 

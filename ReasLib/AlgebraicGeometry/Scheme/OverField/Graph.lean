@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Graph
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Graphs of morphisms over a field
+
+For a morphism `f : Y ⟶ X` of schemes over `k`, `graph f` maps the underlying
+scheme of `Y` into the fiber product `X ×ₖ Y`. The map is induced by `f` and the
+identity of `Y`, which are compatible because `f` commutes with the structure
+morphisms to `Spec k`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

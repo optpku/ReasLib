@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.RowwiseFiniteCompProd
 public import ReasLib.MeasureTheory.Integral.EReal
 import ReasLib.MeasureTheory.BorelSpace.EReal
 import Mathlib.MeasureTheory.Group.Arithmetic
+
+/-!
+# Iterated integrals for rowwise finite kernels
+
+For a finite base measure and a rowwise finite kernel, the lower integral
+of the nonnegative part of a measurable extended-real function against
+their joint measure is the iterated lower integral, with the kernel row
+integrated first. For an integrable extended-real function, its signed
+integral is the difference of the corresponding iterated lower integrals
+of the positive and negative parts.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 public section
 

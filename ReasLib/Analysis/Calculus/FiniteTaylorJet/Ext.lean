@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet
+
+/-!
+# Extensionality of finite Taylor jets
+
+Two finite Taylor jets are equal exactly when their continuous multilinear
+coefficients agree in every degree. For jets constructed from functions of
+one variable over a field of characteristic zero, factorial normalization
+can be canceled. Equality then amounts to agreement of the iterated
+derivatives through the truncation order, including degree zero. This
+also characterizes equality with the jet of the zero function.
+-/
 
 public section
 

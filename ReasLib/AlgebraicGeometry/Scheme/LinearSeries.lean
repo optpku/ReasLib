@@ -10,6 +10,16 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.Degree
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Sections
 
+/-!
+# Global sections and dimension for linear series
+
+This module re-exports the constructions that view global sections of a
+module sheaf on a scheme over a field as a vector space over that field.
+It also exports finite rank for measuring the dimension of a space of
+sections and the cohomological and rank machinery used to study degrees
+of vector bundles on proper curves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

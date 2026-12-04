@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
@@ -8,6 +14,20 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Conjugation of an affine function on a graph
+
+This module computes the Fenchel conjugate of a Tucker-type partial affine
+function. The primal function is affine on a graph given by coordinate equations
+and takes value +∞ off the graph. Optimizing over the free coordinates gives
++∞ unless their linear coefficients cancel. The cancellation equations define
+the dual graph and the remaining constant in the optimization gives the value there.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 public section
 

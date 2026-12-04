@@ -9,6 +9,15 @@ module
 public import Mathlib.FieldTheory.RatFunc.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 
+/-!
+# Localizing polynomials inside the rational function field
+
+For a nonzero polynomial `f` over a field `k`, `RatFunc.fromAway` maps the
+localization of `k[X]` at the powers of `f` to `RatFunc k`. The map is induced
+by the polynomial embedding, since the image of `f` is a unit in the rational
+function field.
+-/
+
 @[expose] public section
 
 universe u

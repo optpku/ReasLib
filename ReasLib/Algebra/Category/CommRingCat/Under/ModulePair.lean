@@ -14,6 +14,24 @@ public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
+/-!
+# Morphisms of algebra-module pairs
+
+A morphism from `(B, N)` to `(B', N')` consists of an `A)-algebra map
+`B → B'` and a module map `N → N'` semilinear over it. At a fixed algebra,
+ordinary linear maps give pair morphisms over the identity.
+
+The module equips a module over a commutative ring with the corresponding right
+action and defines the underlying function on trivial square-zero extensions.
+That function applies the algebra map to the ring coordinate and the semilinear
+map to the square-zero coordinate.
+
+## References
+
+* Johan de Jong and the Stacks Project contributors, *The Stacks Project*,
+  Adequate Modules, [Higher exts of adequate functors](https://stacks.math.columbia.edu/tag/06Z5).
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

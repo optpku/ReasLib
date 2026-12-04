@@ -15,6 +15,19 @@ public import Mathlib.Data.List.TFAE
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.Topology.Constructible
 
+/-!
+# Constructible sheaves on the small étale site
+
+`CategoryTheory.Sheaf.IsConstructibleEtale` asks for a finite partition of each
+affine open into constructible locally closed strata. It uses a supplied
+restriction operation to pull the sheaf back to the reduced subscheme on each
+stratum and tests a supplied local constancy predicate there.
+
+The specializations use finite local constancy for sheaves of sets and abelian
+groups, and local constancy of finite type for sheaves of modules over a Noetherian
+ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.Geometric
 import Mathlib.Tactic.Module
+
+/-!
+# Initial-state forcing in discounted ADMM
+
+In the two-block causal formulation, the initial position contributes a time-zero
+impulse to the first block. The initial multiplier contributes geometric tails
+with opposite signs in the two blocks. The resulting forcing is square summable
+for any initial vectors and any discount in `[0, 1)`.
+-/
 
 @[expose] public section
 

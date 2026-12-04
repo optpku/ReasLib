@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.STFlow
@@ -13,6 +18,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The shortest-path linear program
+
+A nonnegative unit flow from source to sink is represented in standard equality
+form by the directed incidence matrix. In the absence of negative-length
+directed circuits, every feasible flow has cost at least the length of some
+simple source-to-sink path, and a feasible program attains its optimum.
+A negative-length circuit makes a feasible program unbounded below.
+Every basic optimal solution is the arc indicator of a shortest simple path.
+-/
 
 public section
 

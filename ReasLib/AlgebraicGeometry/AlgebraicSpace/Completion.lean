@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.RepresentableProperty
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.CategoryTheory.Sites.Subsheaf
 
+/-!
+# Infinitesimal neighbourhoods for completion of algebraic spaces
+
+Given a morphism `Z ⟶ X` of presheaves on schemes over `S`, `inStage` tests whether
+a section of `X` over a test scheme `U` belongs to the `n`th infinitesimal
+neighbourhood of `Z`. The pullback of `Z` along the section must be represented
+by a closed immersion into `U` whose defining ideal has zero `(n + 1)`st power.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

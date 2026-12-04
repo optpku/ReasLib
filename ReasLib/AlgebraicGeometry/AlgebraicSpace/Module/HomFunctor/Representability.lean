@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.HomFunctor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints.Over
 
+/-!
+# Ingredients for representability of the module Hom functor
+
+This module reexports the Hom functor of quasi-coherent modules on the
+base-changed space and the functor-of-points setup over an algebraic space.
+It also collects the interfaces for proper morphisms, relative flatness under
+base change, and closed support of quasi-coherent modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunLyapunov
@@ -10,6 +15,19 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Localization of deterministic LALM runs
+
+The deterministic localization set bounds the objective and constraint
+norm. If the regularity region contains the closed step-radius thickening
+of this set, the bounds on a finite prefix place its endpoint in the set
+and keep the next segment in the regularity region.
+
+Induction gives global admissibility and uniform bounds on the steps,
+multipliers, objective values, and constraint norms. The positive-index
+Lyapunov values are bounded by the initial potential allowance.
+-/
 
 public section
 

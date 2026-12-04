@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import ReasLib.Analysis.Matrix.Frobenius
 public import ReasLib.Analysis.Matrix.Symmetric
+
+/-!
+# Gram operators of matrix families
+
+A finite family of real matrices defines a coefficient map that sends a vector to
+the corresponding linear combination. The Gram matrix of the family uses the
+Frobenius pairing on the matrices and represents a linear operator on coefficient space.
+Its quadratic form is the squared Frobenius norm of the linear combination.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.CondDistrib
@@ -5,6 +11,21 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Topology.UnitInterval
 public import ReasLib.Probability.Exchangeability
 public import ReasLib.Probability.Independence.Conditional
+
+/-!
+# Conditionally i.i.d. Bernoulli families
+
+A Boolean family can be conditionally independent and identically distributed given a
+measurable parameter in the unit interval, with each conditional law Bernoulli at
+that parameter. The conditional probability of a finite pattern is the product of
+its Bernoulli masses. Consequently the family is exchangeable, and each raw moment
+of the parameter is the real mass of the all-true event on that many distinct
+coordinates.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

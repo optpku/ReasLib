@@ -16,6 +16,16 @@ public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
 
+/-!
+# Underived base change for étale sheaves of modules
+
+For sheaves of modules over a fixed ring on small étale sites, a cartesian square
+canonically identifies the two composites of inverse-image functors.
+`etaleModulePushforwardBaseChange` takes the mate of this identification under the
+sheaf adjunctions. The resulting natural transformation compares inverse image after
+direct image with direct image after inverse image around the square.
+-/
+
 @[expose] public section
 
 open CategoryTheory

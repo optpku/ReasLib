@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.SupportRestriction
 
+/-!
+# Local cohomology vanishing at a prime
+
+For a module over a commutative ring and a prime \(p\), `vanishesAtPrime` localizes
+the module at \(p\) and tests whether its local cohomology supported at the maximal
+ideal of the local ring is zero in the specified degree. This predicate is indexed
+by integers and holds automatically in negative degrees.
+-/
+
 @[expose] public section
 
 noncomputable section

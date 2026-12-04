@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Order.PositiveOrthant.Euclidean
+
+/-!
+# Central paths for residual maps
+
+A central-path point for a residual map `F` is a state `(x, y, λ)` satisfying
+`F (x, y, λ) = (0, 0, τ e)`, where `e` is the all-ones vector and both `y` and
+`λ` are coordinatewise strictly positive. The central path consists of all
+such states as the parameter `τ` ranges over the positive reals.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 public section
 

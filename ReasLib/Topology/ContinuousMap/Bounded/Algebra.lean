@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.Topology.Algebra.Polynomial
+
+/-!
+# Limits in singly generated algebras of bounded continuous functions
+
+If a bounded continuous real-valued function converges along a filter, then
+every function in the real algebra it generates also converges along that
+filter. Each such function is a polynomial in the generator, and its limit
+is the value of that polynomial at the generator's limit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15,
+  Section 1 (the case of the arctangent at positive infinity).
+-/
 
 open scoped BoundedContinuousFunction Topology
 

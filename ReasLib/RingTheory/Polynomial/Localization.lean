@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
+/-!
+# Evaluation ideals of polynomial rings
+
+Given an ideal `m` of a commutative ring `A` and a point `a : A`,
+`Polynomial.evaluationIdeal m a` consists of the polynomials whose
+value at `a` lies in `m`. Evaluation is surjective because constant
+polynomials realize every value in `A`, so the evaluation ideal
+is maximal whenever `m` is maximal.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Descent.MorphismProperty
 
+/-!
+# Scheme topologies for descent
+
+This module re-exports the scheme descent framework. Its topology index selects the
+Zariski, fpqc, fppf, étale, smooth, and syntomic precoverages on schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

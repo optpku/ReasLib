@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.DerivedBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
 
+/-!
+# Blowup cohomology and ideal quotients
+
+This module re-exports the blowup universal property, ideal sheaves and their quotients,
+and the comparison maps for derived module cohomology under affine base change. It also
+makes available the module-theoretic tools for factoring maps through ideals.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

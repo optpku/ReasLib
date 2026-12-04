@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Relative.Group
 public import ReasLib.CategoryTheory.RepresentablePresheaf
 
+/-!
+# Prerequisites for pullback in relative Picard theory
+
+This module re-exports the relative Picard group infrastructure alongside the
+definition of an abelian variety as a proper, geometrically integral group scheme.
+It also exports maps between representing objects induced by natural
+transformations of presheaves, subfunctor images, and closed-field conditions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

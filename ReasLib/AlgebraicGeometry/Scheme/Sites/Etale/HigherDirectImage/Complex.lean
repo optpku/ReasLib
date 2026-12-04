@@ -13,6 +13,19 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 
+/-!
+# Higher direct images of complexes of abelian étale sheaves
+
+The degree-`p` higher direct image of a cochain complex is the degree-`p`
+cohomology sheaf of its total right derived pushforward. A map of complexes
+induces a map of these sheaves through the derived category.
+
+For a commutative square of schemes, the inverse-image composition
+isomorphisms and the pullback–pushforward adjunctions give the ordinary
+base-change map from the pullback of a direct image to the direct image
+of the pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory

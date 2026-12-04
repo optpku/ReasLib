@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -6,6 +11,17 @@ public import ReasLib.Analysis.Calculus.LeastSquares
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
 import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.Matrix.EuclideanAction
+
+/-!
+# Derivatives of nonlinear least squares
+
+For the objective `x ↦ (1 / 2) * ‖r x‖²` with a Euclidean residual map
+`r`, the gradient at a differentiability point is the transposed residual
+Jacobian applied to the residual. Equivalently, it is the sum of the
+residual coordinates times their gradients. At a `C²` point the Hessian
+is the sum of the Jacobian-row outer products and the residual-weighted
+coordinate Hessians.
+-/
 
 public section
 

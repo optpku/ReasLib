@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExpEpigraph
@@ -14,6 +20,24 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Logarithmic barriers on strict epigraphs
+
+Adding `-log (t - f x)` to a standard self-concordant function `f` gives a
+standard self-concordant function on its strict epigraph in the Hilbert
+product. If the base has barrier parameter `ν`, the resulting epigraph
+barrier has parameter `ν + 1`.
+
+The module constructs parameter-two barriers on the interiors of the
+negative-logarithm and exponential epigraphs. The latter is obtained by
+pulling back the former along `(x, t) ↦ (t, -x)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

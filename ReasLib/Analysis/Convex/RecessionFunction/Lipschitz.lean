@@ -15,6 +15,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Recession functions and Lipschitz continuity
+
+A real-valued convex function on a Euclidean space is uniformly continuous
+exactly when its recession function is finite everywhere. In this case the
+function is globally Lipschitz. Directional lower limits of scaled ray
+values give another criterion for finiteness. For an everywhere-finite
+extended-real function, a global Lipschitz bound with coefficient `α` is
+equivalent to the recession bound `f∞(y) ≤ α * ‖y‖` in every direction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 10 and 13.
+-/
+
 public section
 
 open scoped Topology NNReal

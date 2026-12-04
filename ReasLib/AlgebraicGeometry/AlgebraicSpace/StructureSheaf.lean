@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite
 public import Mathlib.Algebra.Category.Ring.Basic
 
+/-!
+# The structure presheaf of an algebraic space
+
+The structure presheaf on the small étale site of an algebraic space assigns to each
+étale chart the ring of global sections of its underlying scheme. A morphism of
+charts induces a restriction homomorphism by pullback of global sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Thickening
 
+/-!
+# Pullback on small étale sites and thickenings
+
+This module re-exports base change on small étale sites, including the induced
+direct image on sheaves of sets. It also brings together the definitions of étale
+morphisms and scheme thickenings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -12,6 +12,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Improper convex functions
+
+An improper convex function on a finite real coordinate space takes value
+`−∞` throughout the relative interior of its effective domain. Lower
+semicontinuity rules out finite values altogether. The convex closure
+is closed and improper and agrees with the function on the relative
+interior. For a dense effective domain, the real epigraphs of the function
+and its convex closure have the same closure.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 7.
+-/
+
 public section
 
 noncomputable section

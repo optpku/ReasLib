@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZeroCompar
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProperSupport
 public import Mathlib.CategoryTheory.Subfunctor.Image
 
+/-!
+# Proper support and extension by zero on the small étale site
+
+This module imports the proper support condition for sections of small
+étale sheaves. The local context fixes an abelian sheaf on the source of a
+separated étale morphism, with left Kan extension along opposite étale
+restriction and weak abelian sheafification on the target.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

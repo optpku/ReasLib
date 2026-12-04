@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.SelectedRows
@@ -11,6 +17,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Unbounded edges from extreme recession rays
+
+For a nonempty pointed polyhedron, the sum of independent rows active along an
+extreme recession ray vanishes on exactly that ray within the recession cone.
+Maximizing the row sum produces an exposed face with this recession cone.
+An inclusion-minimal such face is one-dimensional, yielding an unbounded edge
+that is the translate of the ray by a vertex.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 3.18.
+-/
 
 public section
 

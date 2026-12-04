@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib
@@ -6,6 +11,22 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior
 public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.Analysis.Convex.SubdifferentialBounded
 public import ReasLib.Analysis.Convex.SubgradientNormBound
+
+/-!
+# Subgradient bounds for finite sums
+
+For finitely many convex extended-real functions, a nonempty feasible set in
+the interior of every effective domain supplies the relative-interior
+qualification for the subdifferential sum rule. If the summands never take
+negative infinity and their subgradients on the feasible set have norm bounds
+`L i`, the subgradients of the sum have norm bound `∑ i, L i`. With positive
+bounds, this sum is also a Lipschitz constant for the real-valued restriction
+of the objective.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+-/
 
 universe u
 

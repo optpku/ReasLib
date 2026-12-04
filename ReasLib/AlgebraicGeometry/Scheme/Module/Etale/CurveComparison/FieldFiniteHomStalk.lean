@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import Mathlib.Algebra.Homology.QuasiIso
 
+/-!
+# Geometric stalks and underlying Galois modules
+
+For a field `k`, `stalk` takes a module sheaf on the small étale site of
+`Spec k` to its module-valued fibre at the point defined by an algebraic
+closure. The functor `stalkAb` then forgets the scalar action, while
+`underlyingRepresentation` forgets the Galois action on a discrete
+representation and returns its underlying module.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open CategoryTheory.Action.ModuleCat

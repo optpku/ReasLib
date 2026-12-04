@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Module.Equiv.Basic
 
+/-!
+# Scalar multiplication by global units
+
+For a sheaf of modules on a scheme, a unit in the ring of global functions restricts to a
+unit on every open subset. The isomorphism `unitScalarIsoApp` is multiplication by that
+restricted unit on the module of sections. Its inverse is multiplication by the restricted
+inverse unit.
+-/
+
 @[expose] public section
 
 open CategoryTheory

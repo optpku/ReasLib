@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import ReasLib.Optimization.IntegerProgramming.BinaryLiteral
+
+/-!
+# Conflict graphs of binary literals
+
+For a mixed-binary feasible set, two distinct literals conflict if no feasible
+point makes both literals equal to one. The module proves that conflict is
+symmetric and constructs the simple graph whose adjacency is exactly this
+relation.
+-/
 
 @[expose] public section
 

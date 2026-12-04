@@ -17,6 +17,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Separation
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Morphism.QuasiCompact
 public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
 
+/-!
+# Restriction of étale higher direct images
+
+This module re-exports the theory of étale higher direct images for groupoids over
+a scheme and for algebraic spaces. It also brings together flat base change for
+étale modules on algebraic stacks, comparison with the small étale site of a
+representing algebraic space, comparison of small étale and Zariski modules on
+schemes, and change of coefficient universe for étale modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

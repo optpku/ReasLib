@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
@@ -11,6 +17,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Steepest descent and Newton steps for a coupled quadratic
+
+The objective has a positive-definite Hessian with off-diagonal entries
+`-1`. Completing the square gives its global minimizer `(1, 1)`. From
+`(-2, 4)`, exact line search in the steepest-descent direction selects
+step size `5 / 17` and reaches `(26 / 17, 38 / 17)`. A full Newton step
+from the same point reaches the minimizer.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 @[expose] public section
 

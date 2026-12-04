@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Cohomology
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import ReasLib.CategoryTheory.GradedObject.Duality
 
+/-!
+# Derived Ext and finite total dimension
+
+This module re-exports degreewise finiteness for derived Ext on proper
+schemes over a Noetherian affine base, along with the perfect-complex
+cohomology detection imports and bounded derived subcategories. It also
+exposes finite total dimension for graded vector spaces, which requires
+finite-dimensional graded pieces and only finitely many nonzero degrees.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

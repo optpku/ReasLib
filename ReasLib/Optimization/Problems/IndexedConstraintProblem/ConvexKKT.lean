@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.EuclideanKKT
 public import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import ReasLib.Analysis.Convex.Optimality
+
+/-!
+# KKT sufficiency for convex minimization
+
+A Euclidean KKT point is a global minimizer if the objective is convex on the
+feasible set and the objective and constraints are differentiable at the point.
+Along each feasible segment, equality constraints have zero directional
+pairings and active inequalities have nonnegative pairings. Stationarity and
+complementary slackness then give a nonnegative objective derivative along the
+segment, so convexity yields the objective comparison.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 8.
+-/
 
 public section
 

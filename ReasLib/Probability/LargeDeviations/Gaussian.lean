@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 /-
@@ -21,6 +27,24 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Large deviations for Gaussian laws and mixtures
+
+At scale `ε log μ_ε`, a Gaussian with mean `m` and variance `ε` has quadratic
+rate `(x - m) ^ 2 / 2`. If instead the standard deviation is `ε`, the same
+logarithmic scale gives a rate that vanishes at zero and is infinite elsewhere
+for the centered family. The module exhibits a strict upper bound for the first
+centered family and a strict lower bound for the second.
+
+The equal mixture of Gaussian laws with means `-1` and `1` and common variance `ε`
+has rate given by the pointwise minimum of their quadratic rates. Its finite
+sublevel sets are unions of the two corresponding closed intervals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowGroup.ProjectiveBundle.ChernClassCap.Intrinsic
 public import ReasLib.AlgebraicGeometry.ChowGroup.Gysin.Relative
 
+/-!
+# Chern-class cap products and relative Gysin maps
+
+This module re-exports the intrinsic Chern-class cap-product and
+projective-bundle formula imports alongside the relative Gysin imports.
+The relative Chow grading uses a dimension function on the base scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

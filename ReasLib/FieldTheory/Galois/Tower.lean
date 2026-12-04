@@ -9,6 +9,17 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Galois groups in a tower of fields
+
+In a tower `L / M / K`, restricting scalars embeds `Gal(L/M)` in `Gal(L/K)`.
+If `M / K` is normal, its image is the kernel of restriction to `Gal(M/K)`.
+When both `L / K` and `M / K` are normal, the restriction map is surjective.
+
+For finite Galois extensions `L / K` and `M / K`, these maps give the short
+exact sequence of finite groups `1 → Gal(L/M) → Gal(L/K) → Gal(M/K) → 1`.
+-/
+
 @[expose] public section
 
 universe u v w

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.LocalGeneration
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 
+/-!
+# Imports for base change of relative associated points
+
+This module gathers relative associated-point and quasi-coherent module
+imports with the pullback tools for finite-type module sheaves. It also
+re-exports the induced maps on scheme-theoretic fibers. For a base change
+along `g : S' ⟶ S`, these compare the fiber over `s'` with the original
+fiber over `g s'`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

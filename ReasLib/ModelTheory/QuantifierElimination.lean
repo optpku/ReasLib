@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.ModelTheory.Complexity
+
+/-!
+# Quantifier elimination and elementary embeddings
+
+Suppose every first-order formula with finitely many free variables is equivalent to
+a quantifier-free formula uniformly across the models of a theory. An embedding
+between two models then preserves and reflects satisfaction of every formula,
+because it preserves and reflects satisfaction of the quantifier-free replacement.
+The resulting elementary embedding agrees pointwise with the original embedding.
+-/
 
 public section
 

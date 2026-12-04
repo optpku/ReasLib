@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Group.PosPart
@@ -8,6 +14,20 @@ public import Mathlib.Tactic.Abel
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.Data.Real.Sign
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Scalar and coordinatewise soft thresholding
+
+Soft thresholding multiplies the input sign by the positive part of
+`|y| - λ`. For a nonnegative threshold it vanishes on `[-λ, λ]` and
+moves every input outside that interval toward zero by `λ`. The module
+also defines the coordinatewise operation on a finite product and relates
+the real output magnitude to the input sign.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

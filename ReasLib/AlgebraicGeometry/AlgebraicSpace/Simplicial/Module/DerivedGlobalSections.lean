@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.NativeGl
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SpacesGrothendieck
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.QCoh.DerivedDescent
 
+/-!
+# Imports for derived global sections on simplicial algebraic spaces
+
+This module collects imports for derived global sections of modules on ringed topoi
+and the derived and Grothendieck abelian category framework for modules on the
+spaces-étale site. It also re-exports the framework for unbounded quasi-coherent
+descent along fppf hypercoverings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

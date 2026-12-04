@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MixedIntegerLagrangian
@@ -10,6 +16,22 @@ import Mathlib.Analysis.Convex.Jensen
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Polyhedral Lagrangian duality for two mixed-integer blocks
+
+Splitting a common decision vector into two copies lets each copy satisfy
+one block of constraints. The Lagrangian dual relaxes the equality of the
+copies. When the product of the two block hulls is polyhedral and the hulls
+intersect, the dual value equals the extended-real supremum of the objective
+over their intersection. Rational data give this polyhedrality for blocks
+with nonnegative variables and a prescribed integral prefix.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.5.
+-/
 
 open scoped Matrix
 

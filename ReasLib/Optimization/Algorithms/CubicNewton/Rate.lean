@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -15,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence rates for cubic Newton methods
+
+A gradient bound for the objective gap and a one-step descent bound imply geometric
+contraction of the cubic Newton objective gaps. An initial cubic gap estimate gives
+an exponential bound and a logarithmic iteration budget for a prescribed accuracy.
+For accelerated runs, gap and descent estimates on finite windows give inverse-square
+and inverse power `8 / 3` bounds on the smallest gradient norm among the sampled iterates.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004),
+  Section 4.2.
+-/
 
 public section
 

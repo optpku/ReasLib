@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
@@ -5,6 +10,24 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Homotopy.LocallyContractible
 public import Mathlib.Topology.Sets.Opens
 public import ReasLib.AlgebraicTopology.FundamentalGroup
+
+/-!
+# Semilocally simply connected spaces
+
+A space is semilocally simply connected if each point has an open
+neighborhood whose loops based at that point become null-homotopic in the
+ambient space. `SemilocallySimplyConnectedSpace` expresses this by requiring
+the inclusion to induce the trivial homomorphism on fundamental groups.
+
+A null-homotopic map induces the trivial homomorphism on fundamental groups,
+which gives the result for locally contractible spaces. The module also
+provides instances for strongly locally contractible spaces and simply
+connected spaces.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology* (1999), Section 3.8.
+-/
 
 @[expose] public section
 

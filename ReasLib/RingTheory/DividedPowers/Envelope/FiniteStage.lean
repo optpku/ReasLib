@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+/-!
+# Finite quotients for divided-power envelopes
+
+For an `A`-algebra `P` and a prime `p`, the stage at exponent `e` is the
+quotient `P / p^e P`. This module defines the image of an ideal `J` in that
+quotient and the structure map from `A`, obtained by composing the algebra map
+with the quotient projection.
+-/
+
 @[expose] public section
 
 universe u

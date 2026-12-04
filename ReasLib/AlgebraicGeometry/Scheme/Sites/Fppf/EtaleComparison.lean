@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Comparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig
 
+
+/-!
+# Imports for fppf and étale site comparisons
+
+This module re-exports the big fppf slice functors, including postcomposition
+and its right adjoint, pullback. It also gathers the fppf comparison imports,
+the functors relating the small and big étale sites, and the categorical
+framework for commutative squares of functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

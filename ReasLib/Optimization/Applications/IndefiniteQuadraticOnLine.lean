@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.QuadraticProgram
@@ -7,6 +13,22 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# An indefinite quadratic on a line
+
+The quadratic `x₀² - x₁² - x₂²` has an indefinite Hessian on the ambient
+space. Two independent affine constraints reduce the feasible set to the
+line `(-2t, t + 1, t)`. On that line the objective is
+`2t² - 2t - 1`, with minimum at `t = 1 / 2`. The module verifies
+global minimality on the line and the equality-constrained stationarity
+equations with multipliers `(-2, -1)`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

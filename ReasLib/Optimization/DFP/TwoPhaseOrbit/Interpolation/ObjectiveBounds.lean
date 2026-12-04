@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,18 @@ public import ReasLib.Analysis.Calculus.EuclideanPlaneHessian
 public import Mathlib.Analysis.Convex.Strong
 import ReasLib.Analysis.Convex.EuclideanPlaneHessian
 import ReasLib.Analysis.Convex.HessianPerturbation.Bounds
+
+/-!
+# Regularity and convexity of the realized objective
+
+The objective obtained by adding the endpoint bump correction to the
+quadratic centered at the limiting center is globally `C²`. The Hessian of
+the correction is uniformly small at sufficiently small initial scales,
+which bounds the objective Hessian between `(1/2) I` and `(3/2) I` in the
+positive semidefinite order. The lower bound gives global strong convexity
+with constant `1/2`.
+-/
+
 public section
 
 noncomputable section

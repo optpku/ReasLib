@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Localization
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.ZeroDimensional
 public import ReasLib.RingTheory.KrullDimension.Prime
 
+/-!
+# Imports for dualizing complexes at minimal primes
+
+This module groups localization at prime ideals with the dualizing-complex
+APIs for localization and zero-dimensional rings. It also exports the Krull
+dimension API for prime quotients.
+-/
+
 @[expose] public section
 
 open CategoryTheory

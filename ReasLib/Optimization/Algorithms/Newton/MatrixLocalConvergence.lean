@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
@@ -13,6 +19,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local quadratic convergence of matrix Newton iterates
+
+Near a stationary point with a positive-definite Hessian, a locally
+Lipschitz Hessian matrix field is invertible with uniformly bounded inverse
+on a sufficiently small ball. Applying that inverse to the Taylor
+remainder of the gradient gives a quadratic bound on the Newton error.
+
+For a sufficiently close starting point, the recursive matrix Newton
+orbit stays in the ball and converges to the stationary point at a
+Q-quadratic rate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

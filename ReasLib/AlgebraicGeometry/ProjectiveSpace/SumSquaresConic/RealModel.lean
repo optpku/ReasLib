@@ -18,6 +18,15 @@ import ReasLib.AlgebraicGeometry.ProjectiveSpace.Regular
 import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Smooth
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.DimensionOne
 
+/-!
+# Splitting a sum of squares over complex power series
+
+In the homogeneous coordinate ring over `PowerSeries ℂ`, the polynomial
+`T₁² + T₂²` factors as `(T₁ + i T₂)(T₁ - i T₂)`, with `i` viewed as a
+constant power series. This factorization gives the two linear equations for
+the components of the projective zero locus of the sum of squares over that base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme.Hom CategoryTheory CategoryTheory.Limits

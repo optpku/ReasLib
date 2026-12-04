@@ -13,6 +13,17 @@ public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Coproduct
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
+
+/-!
+# Geometric degrees and tuples for finite étale covers
+
+`GeometricFrames.degree` counts the points of a finite étale cover in the geometric
+fiber at a point of the base, using the algebraic closure of its residue field.
+`GeometricFrames.tuples` is the finite product of copies of the cover over the
+base, so sections of the product are tuples of sections of the cover.
+`GeometricFrames.coordinate` is the corresponding product projection.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry

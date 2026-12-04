@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -17,6 +23,29 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Scalar and radial Huber penalties
+
+The scalar Huber loss is quadratic within its threshold and affine in the
+absolute value outside it. The two branches join differentiably, and the
+derivative is monotone, giving convexity. The module relates this loss to the
+normalized radial Huber penalty and gives a one-sided supremum representation
+with the same quadratic and linear branches on nonnegative inputs.
+
+In a real inner product space, the gradient of the radial penalty with
+positive threshold `μ` is projection onto the closed ball of radius `μ`
+followed by division by `μ`. The gradient is globally `1 / μ`-Lipschitz.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 8.
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 @[expose] public section
 

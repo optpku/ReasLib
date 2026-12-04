@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Coefficients
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Derived module tools for relative flatness
+
+This module re-exports locally bounded complexes, local finite Tor dimension, derived
+tensor products, and projection-formula maps. It also exposes coefficient modules for a
+scheme morphism, obtained by viewing modules on the source over the inverse image of the
+base structure sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ComplexShape

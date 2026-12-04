@@ -23,6 +23,17 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafify
 public import ReasLib.AlgebraicGeometry.RingedSite.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections
 
+/-!
+# Condensed modules as sheaves of modules
+
+For a commutative ring `R`, the constant ring sheaf on the coherent site of compact
+Hausdorff spaces is the sheafification of the constant presheaf with value `R`.
+`ReasLib.Condensed.functor` sends condensed `R`-modules to sheaves of modules over
+this ring sheaf. The comparison with the original module presheaf is the identity
+on the underlying additive sections and is natural in the condensed module.
+Taking universe-lifted integers gives the condensed abelian group specialization.
+-/
+
 @[expose] public section
 
 open CategoryTheory

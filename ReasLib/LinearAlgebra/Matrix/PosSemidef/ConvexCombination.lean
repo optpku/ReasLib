@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -10,6 +16,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.QuadraticCombination
+
+/-!
+# A common convex combination of two quadratic forms
+
+If at each vector at least one of two real matrix quadratic forms is nonnegative,
+there is a single convex combination that is nonnegative at every vector. The proof
+uses Helly's theorem on the interval of mixing weights. For symmetric matrices the
+resulting matrix is positive semidefinite. The module also gives a formulation in
+which the two forms are nonnegative on sets that cover the vector space.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 namespace Matrix
 

@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.Determinant
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.CanonicalPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Tate.Compatibility
 
+/-!
+# Imports for the Tate comparison
+
+This module brings together determinants of the naive cotangent complex
+and pullback constructions for determinants of perfect complexes. It
+re-exports the compatibility imports that place these constructions
+alongside the trace section of the relative dualizing sheaf in the
+syntomic setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

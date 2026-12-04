@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -14,6 +20,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lattice-free split slabs
+
+The closed slab between consecutive integer levels of a nonzero integer
+linear form is convex, and its interior contains no integer point. It is
+maximal lattice-free when both boundary hyperplanes contain an integer point.
+Relatively prime coefficients ensure such points on both boundaries.
+
+A split supported on the integer-coordinate prefix gives a slab whose interior
+avoids the mixed-integer lattice. Any point with a fractional prefix coordinate
+lies in the interior of a slab obtained by splitting on that coordinate.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 open scoped BigOperators Matrix
 

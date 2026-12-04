@@ -13,6 +13,14 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import ReasLib.FieldTheory.Galois.IntegralClosure.ResidueField
 public import ReasLib.RingTheory.Ideal.Inertia
 
+/-!
+# Residue fields and inertia in Galois extensions
+
+This module brings together Mathlib's closure theory and discrete valuation rings
+with ReasLib's residue-field theory for Galois integral closures. It also re-exports
+the theory of decomposition groups and wild and tame inertia for ideals.
+-/
+
 @[expose] public section
 
 open scoped Pointwise

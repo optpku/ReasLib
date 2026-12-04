@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDifferentiability.Coordinate
@@ -9,6 +15,26 @@ import ReasLib.Analysis.Convex.Subdifferential.RelativeInteriorSupport
 import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Differentiability of extended-real convex functions
+
+At a differentiability point of a convex function, the coordinate gradient
+is the unique vector representing a subgradient by the dot product. For a
+proper convex function, the directional derivative in a fixed direction
+is upper semicontinuous on the interior of the effective domain.
+
+On that interior, differentiability is equivalent to the existence of
+finite two-sided partial derivatives in every coordinate. The differentiability
+set and each coordinate partial-derivative existence set are `Gδ`. The
+differentiability set is dense in the interior, the exceptional set there
+has Lebesgue measure zero, and the gradient is continuous on the
+differentiability set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 25.
+-/
 
 open Filter Set MeasureTheory
 open scoped Topology

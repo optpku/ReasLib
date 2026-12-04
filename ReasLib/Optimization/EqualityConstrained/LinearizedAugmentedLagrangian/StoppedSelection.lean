@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedOutput
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRestart
+
+/-!
+# Output selection from finite stopped restart records
+
+Independence of the selector and the attempt gives their joint record the
+product law. Evaluating that record agrees almost surely with selecting
+the primal point and multiplier at the successor of the output index.
+The selected squared KKT residual integrated over success agrees with
+the canonical uniform-output integral.
+
+The summary of one attempt consists of its success indicator and the
+selected residual restricted to success. These summaries are almost
+everywhere measurable and inherit independence across attempts.
+-/
 
 public section
 

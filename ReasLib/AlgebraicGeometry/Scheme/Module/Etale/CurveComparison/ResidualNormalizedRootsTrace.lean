@@ -15,6 +15,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldGeometricAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.SpecifiedDerivedRepresentative
 
+/-!
+# Cohomological placement for the normalized roots trace
+
+`ResidualNormalizedRootsTrace.positiveTwo` embeds the nonnegative cochain
+shape into itself by sending degree `i` to `i + 2`. The embedding preserves
+and reflects the successor relation, so extension along it places an
+injective resolution in degrees two and above. The coefficient abbreviation
+`ResidualNormalizedRootsTrace.A` selects the coefficient ring for the sheaf
+of `n`th roots of unity.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

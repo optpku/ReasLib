@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+
+/-!
+# Torsion-freeness of abstract free groups
+
+The isomorphism with a free group on generators transfers multiplicative
+torsion-freeness to any group equipped with `IsFreeGroup`. In particular, an
+element whose nonzero integer power is the identity must itself be the identity.
+-/
 
 @[expose] public section
 

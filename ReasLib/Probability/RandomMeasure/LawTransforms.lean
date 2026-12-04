@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Exponential
@@ -5,6 +11,22 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import ReasLib.MeasureTheory.Measure.BoundedlyFiniteLaw
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import ReasLib.Probability.LaplaceTransform
+
+/-!
+# Transforms of laws of random measures
+
+The Laplace transform averages the exponential of the negative integral of a nonnegative
+test function. The characteristic functional averages the complex exponential of the
+integral of a real test function. Both use compactly supported continuous tests.
+
+On a locally compact Polish Hausdorff space with its Borel structure, either transform
+determines the law of a boundedly finite random measure. Agreement on individual tests
+gives agreement of the joint laws of every finite family of test integrals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

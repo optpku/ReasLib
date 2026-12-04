@@ -12,6 +12,16 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 
 import Mathlib.Analysis.Convex.Continuous
 
+/-!
+# Existence of vector subgradients within a set
+
+Riesz representation turns a continuous linear support of a convex function
+into a vector subgradient at any interior point where the function is
+continuous in a real Hilbert space. In finite dimensions, a real-valued
+convex function on the whole space is continuous, so its vector
+subdifferential is nonempty everywhere.
+-/
+
 @[expose] public section
 
 section

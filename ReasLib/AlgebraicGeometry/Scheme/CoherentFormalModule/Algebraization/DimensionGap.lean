@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
 public import ReasLib.RingTheory.Flatness.LocallyFree
 public import ReasLib.Topology.KrullDimension.Equidimensional
 
+/-!
+# Dimension and local freeness in formal algebraization
+
+This module gathers completion at points and restriction of coherent formal
+modules with dualizing complexes and Cohen–Macaulay schemes. It also re-exports
+local freeness of modules and equidimensionality, the condition that the
+irreducible components have equal Krull dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

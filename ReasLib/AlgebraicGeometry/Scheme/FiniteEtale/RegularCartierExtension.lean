@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.RegularExtension
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Complement
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
+/-!
+# Imports for finite étale extension across Cartier divisors
+
+This module brings together codimension-one ramification, effective Cartier
+divisors and their open complements, and regular schemes. The regular-scheme API
+expresses regularity through affine neighborhoods with regular coordinate rings
+and gives local Noetherianity.
+-/
+
 open AlgebraicGeometry CategoryTheory
 open scoped AlgebraicGeometry
 

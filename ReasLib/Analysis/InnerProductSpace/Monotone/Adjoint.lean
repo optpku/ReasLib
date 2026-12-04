@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Positive
 import Mathlib.Tactic.Linarith
+
+/-!
+# Adjoint criteria for monotone linear maps
+
+A bounded linear endomorphism of a real Hilbert space is monotone exactly when
+its adjoint is monotone, or equivalently when its sum with the adjoint is
+monotone. The module also proves monotonicity of the two products with the
+adjoint and of skew-adjoint maps.
+
+A monotone endomorphism and its adjoint have the same kernel and the same
+closure of their ranges.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 public section
 

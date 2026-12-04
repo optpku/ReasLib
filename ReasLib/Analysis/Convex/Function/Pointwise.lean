@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure
 import ReasLib.Analysis.Convex.FunctionOnOperations
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Pointwise sums and suprema of convex functions
+
+For extended-real-valued convex functions on real coordinate spaces, finite
+sums of closed proper functions and pointwise suprema of closed functions
+are closed. A finite sum of proper convex functions is proper if the
+summands share a point in their effective domains. The supremum of a family
+of proper convex functions is proper when that supremum is finite somewhere.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 9 and 20.
+-/
 
 public section
 

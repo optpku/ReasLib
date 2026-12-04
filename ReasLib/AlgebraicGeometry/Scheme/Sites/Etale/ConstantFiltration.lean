@@ -21,6 +21,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Basic
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteEtaleDegree
 
+/-!
+# Constant successive quotients of étale module sheaves
+
+For nested subobjects of an étale module sheaf, this module defines two conditions on
+the cokernel of the inclusion. Over `ZMod ℓ` it can be required to be the constant
+rank-one sheaf. Over a general commutative coefficient ring it can be required to be
+constant with a finitely generated value. The module also provides inverse-image
+abbreviations for both coefficient settings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

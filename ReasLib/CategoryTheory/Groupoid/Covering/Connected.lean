@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
@@ -9,6 +14,24 @@ public import Mathlib.CategoryTheory.Equivalence
 public import ReasLib.CategoryTheory.Groupoid.Covering.Lifting
 public import ReasLib.CategoryTheory.Functor.VertexGroup
 public import ReasLib.CategoryTheory.Functor.GroupoidAction.Transitivity
+
+/-!
+# Connected coverings of groupoids
+
+`CategoryTheory.GroupoidOver B` is the slice of groupoids over `B`, with
+morphisms given by strictly commuting triangles. `CategoryTheory.ConnectedCovering B`
+is the full subcategory of covering functors with connected total groupoid.
+
+For connected `B`, the category of elements defines a fully faithful functor
+from transitive set-valued actions of `B` to connected coverings. Each fiber of
+the elements projection identifies with the corresponding set of the action,
+and translation along an arrow agrees with the action of that arrow.
+
+A map from a connected source over `B` to a covering, with prescribed source
+and target points over the same base object, exists uniquely exactly when the
+source vertex-group image lies in the target image. For connected coverings,
+such a map is an isomorphism exactly when these subgroups are equal.
+-/
 
 public section
 

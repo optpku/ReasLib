@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -11,6 +12,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleAsymptoti
 public import ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.Specialization
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeBounds
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.FrameAngleDrift
+
+/-!
+# Amplitude drop over one turn of the two-phase DFP orbit
+
+Along a small invariant slow curve, the frame angle decreases by about three times
+the squared scale per two-phase update. Summing over a window of approximately one
+full turn gives a sum of fourth powers asymptotic to `2 * Real.pi / 3` times the
+squared incoming scale. Combining this with the quartic term in the amplitude ratio
+shows that the amplitude drop is asymptotic to `13 * Real.pi / 3` times the incoming
+amplitude and the squared incoming scale.
+-/
 
 public section
 

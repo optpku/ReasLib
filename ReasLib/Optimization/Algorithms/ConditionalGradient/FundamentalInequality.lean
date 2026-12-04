@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Basic
@@ -9,6 +15,23 @@ public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Abel
+
+/-!
+# Descent inequality for generalized conditional gradient
+
+For a smooth term and a convex extended-real penalty, a step toward a minimizer
+of the linearized subproblem decreases the upper model by the stepsize times
+the generalized conditional-gradient gap, with a quadratic remainder controlled
+by the smoothness constant and the squared step direction norm.
+
+The inequality is also available in real-valued form on the effective domain.
+A diameter bound on that domain gives an explicit sufficient-decrease estimate
+for the adaptive trial stepsize.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

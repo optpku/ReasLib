@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
@@ -9,6 +14,19 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+/-!
+# Lipschitz Hessians and gradient remainders
+
+`HasLipschitzContinuousHessian` requires twice continuous differentiability and a
+global Lipschitz bound on the second Fréchet derivative. On real Hilbert spaces,
+the bound transfers to the Hessian operator and gives two-sided Loewner bounds
+on the change in the Hessian.
+
+`HessianLipschitzOn` gives the corresponding hypothesis on an open convex set.
+Integrating the Hessian along a segment bounds the first-order Taylor remainder
+of the gradient by `(L / 2) * ‖y - x‖²`, where `L` is the Hessian Lipschitz constant.
+-/
 
 public section
 

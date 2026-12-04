@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.UncapacitatedFacilityLocation
 public import ReasLib.Optimization.UncapacitatedFacilityLocation.Relaxation
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Linarith
+
+/-!
+# Integer facility location and greedy assignment
+
+The integer value is the supremum of assignment profits minus opening costs
+over binary feasible pairs. It is expressed in `WithBot ℝ` to include empty
+feasible sets. For a fixed opening vector, choosing a highest-profit open
+facility for each customer maximizes the objective over feasible assignments
+with those openings.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 8.5.
+-/
 
 public section
 

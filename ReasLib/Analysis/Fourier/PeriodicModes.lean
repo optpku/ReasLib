@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.PeriodicL2
 import ReasLib.Analysis.Fourier.AddCircle
+
+/-!
+# Fourier modes of continuous periodic functions
+
+The functions `x ↦ exp(2πinx)` for integer `n` are one-periodic, have pointwise
+norm one, and are orthonormal under the periodic `L²` inner product.
+
+`sumModes N` adds the first `N` positive-frequency modes. Its squared `L²` norm
+is `N`, while its value at zero is `N` and its pointwise norm is at most `N`.
+`averageModes N` scales this sum by the reciprocal of `N`.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 5.2.
+-/
 
 @[expose] public section
 

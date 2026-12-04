@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
@@ -14,6 +19,25 @@ import ReasLib.Optimization.LinearProgramming.StrictFeasibility
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Recession cones of matrix polyhedra
+
+For a nonempty feasible region given by `A *ᵥ x ≤ b`, the recession cone is
+the polyhedral cone given by `A *ᵥ r ≤ 0`. If the region is presented as a
+finite convex hull plus a finitely generated cone, that cone is its recession
+cone.
+
+Adding the negative recession cone keeps precisely the inequalities whose rows
+vanish on every recession direction. A gap between the dimensions of the region
+and its recession cone yields a linear functional that vanishes on the cone
+and varies on the region.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.6, 3.12, 3.18, and 4.10.
+-/
 
 public section
 

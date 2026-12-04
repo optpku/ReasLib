@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Duality.AttainedLagrangian
@@ -13,6 +18,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Duality for a quadratic on a half-space
+
+For the constraint `x₀ ≥ 0`, the origin is a local minimizer and has KKT
+multiplier `1` for both curvatures `σ = 1` and `σ = -1`. With positive
+curvature the dual objective is `-(λ - 1)² / 2`, whose unique feasible local
+maximizer is `1`. With negative curvature the Lagrangian is unbounded below
+for every multiplier, so every nonnegative multiplier locally maximizes
+the constant extended-real dual objective.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

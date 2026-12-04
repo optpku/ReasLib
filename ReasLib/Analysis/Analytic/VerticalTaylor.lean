@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
@@ -10,6 +15,16 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+/-!
+# Centered vertical Taylor expansions
+
+An analytic function on a real Banach space times the real line, with finite
+positive order on the vertical line at the origin, admits a translated
+vertical expansion. An analytic shift of the vertical coordinate removes the
+coefficient one degree below that order. The lower coefficients vanish at the
+base origin, and the leading power has a nonvanishing analytic factor there.
+-/
 
 public section
 

@@ -9,6 +9,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedCochainTransport
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
+/-!
+# Inputs for residual Galois transport
+
+Re-exports the geometric sections and residual invariants setup for étale sheaves
+and the pointwise completed group-ring action used on discrete cochains. It also
+exposes the derived-category functor associated to an exact functor.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

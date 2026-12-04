@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup.VanKampen
 public import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# One-relator presentations from open covers
+
+Suppose `U` and `V` cover a space and contain a common basepoint. Assume `U` and
+`U ∩ V` are path connected and `V` is simply connected. The Seifert–van Kampen
+theorem identifies the ambient fundamental group with the quotient of the fundamental
+group of `U` by the normal closure of the image of the fundamental group of `U ∩ V`.
+
+If the fundamental group of `U` is identified with a free group and that of the
+intersection is infinite cyclic, the inclusion sends the chosen generator of the
+intersection to a word `r` in the free group. The quotient is then the group presented
+by the single relator `r`. The equivalence sends the image of a loop from `U` to the
+class of its corresponding word in the presented group.
+-/
 
 public section
 

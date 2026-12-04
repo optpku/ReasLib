@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.WeightedPolyaUrn.ClockPath
@@ -8,6 +14,24 @@ import ReasLib.MeasureTheory.Measure.Pi
 import ReasLib.MeasureTheory.Measure.Prod
 import ReasLib.MeasureTheory.Integral.Countable
 import Mathlib.Tactic.Linarith
+
+/-!
+# Exponential clocks for the weighted Pólya urn
+
+The clock law is the product of independent exponential waiting-time laws,
+one for each color and draw index, with rate given by the weight at that index.
+The module identifies the laws of clock coordinates and finite families and
+proves independence of the two color rows.
+
+For positive rates with summable reciprocals, each color's total waiting time
+is finite almost surely. The totals are independent and atomless, so they are
+almost surely unequal. The color with the smaller total is then the only
+color drawn from some index onward.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

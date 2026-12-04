@@ -17,6 +17,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Algebra.Order.Archimedean
 
+/-!
+# Polarity of lifted epigraph cones
+
+Lift an epigraph by adjoining a first coordinate equal to one and taking its
+convex cone hull. With the lifted bilinear pairing, the slice of its polar at
+last coordinate −1 describes the epigraph of the Fenchel conjugate. In finite
+dimensions, when the conjugate has a point in its real-height epigraph, swapping
+and negating the outer coordinates identifies the closed lifted conjugate cone
+with the polar of the original cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 14.
+-/
+
 public section
 
 open scoped Topology

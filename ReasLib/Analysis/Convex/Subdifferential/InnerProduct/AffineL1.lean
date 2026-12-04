@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.Convex.SubdifferentialAffine
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.L1
+
+/-!
+# Subdifferential of an affine ℓ₁ objective
+
+For the objective `x ↦ ‖A x + b‖₁`, the Euclidean subdifferential is the image under
+the transpose of `A` of the ℓ₁ subdifferential at the residual `A x + b`. The coordinate
+formula fixes the signs of the nonzero residual coordinates and allows any value in
+`[-1, 1]` on zero coordinates. Choosing the sign vector gives an explicit subgradient.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

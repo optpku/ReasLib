@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeDrift
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeBounds
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.PowerTail
 public import ReasLib.Analysis.Asymptotics.SequenceTail
+
+/-!
+# Uniform first-order amplitude tails for two-phase DFP orbits
+
+For small positive initial scales on the invariant slow curve, the
+amplitude at cycle `j` differs from its positive limit `Glim` by
+`(13 / 3) * Glim * εⱼ` to first order. This term comes from the
+fourth-power scale tail and the expansion of successive amplitude ratios.
+The error is bounded by `εⱼ` times a monotone modulus tending to zero
+with the upper bound on the initial scale, uniformly in the cycle index.
+-/
 
 public section
 

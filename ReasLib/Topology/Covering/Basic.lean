@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Topology.Covering.PathConnected
+
+/-!
+# Homeomorphisms and compact-source covering maps
+
+A homeomorphism gives a covering map with a globally trivial singleton fiber.
+A local homeomorphism from a compact Hausdorff space to a Hausdorff space is
+also a covering map, possibly with empty fibers. If the source is nonempty and
+the target is preconnected and locally path connected, the image is the whole
+target and the covering admits path-connected evenly covered neighborhoods.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 9.
+-/
 
 public section
 

@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
+
+/-!
+# Critical points of differentiable maps
+
+A critical point of a map between normed spaces is a point where the map
+is differentiable and its Fréchet derivative is zero. The equivalent
+`HasFDerivAt` formulation certifies the zero continuous linear map as the
+derivative.
+-/
 
 @[expose] public section
 

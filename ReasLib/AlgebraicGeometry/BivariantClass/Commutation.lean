@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.Composition
 
+/-!
+# Imports for commutation of bivariant classes
+
+This module re-exports the composition module for bivariant classes.
+The exported material includes component restriction, reindexing of relative
+Chow groups, and the local finite-type property of the projection from a
+base change to the original source.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

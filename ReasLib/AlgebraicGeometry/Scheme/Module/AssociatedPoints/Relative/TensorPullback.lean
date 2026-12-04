@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 
+/-!
+# Relative associated points, tensor products, and pullback
+
+This module collects the relative associated point, Noetherian scheme, and
+relative flatness imports used in studying tensor products with pulled-back
+modules. It re-exports the monoidal context for scheme modules, including the
+symmetric tensor product and internal Hom.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Closed embeddings of real normed spaces by affine maps
+
+An injective affine map from a finite-dimensional real normed space into any real
+normed space is a closed embedding. Its linear part is an injective linear map,
+hence a closed embedding, and the affine map is obtained by translating by its
+value at zero.
+-/
 
 public section
 

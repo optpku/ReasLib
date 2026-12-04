@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Relative.Homothety
 
+/-!
+# Uniqueness of relative dualizing complexes
+
+This module re-exports the homothety interface for relative dualizing
+complexes. Homothety compares the structure sheaf with the derived
+endomorphisms of the complex by sending a local function to its scalar action.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Optimization.DFP.Iteration
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ExactCycle
+
+/-!
+# Inverse-Hessian matrices and step lengths along a DFP orbit
+
+Flattening the two phases into a single sequence puts the cycle-boundary
+inverse-Hessian matrices and first-leg step lengths at even indices,
+and the intermediate matrices and second-leg step lengths at odd indices.
+For an exact orbit, every matrix in this endpoint sequence is positive
+definite.
+-/
 
 public section
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 public import ReasLib.Optimization.LineSearch.Step
+
+/-!
+# Gradient descent runs with exact line search
+
+`GradientDescent.IsExactRun` specifies a trajectory with recorded gradients,
+directions, and step sizes. Whenever the gradient norm exceeds the positive
+tolerance, the direction is the negative gradient and the step size minimizes
+the objective along the nonnegative ray in that direction. The run equations
+recover the canonical gradient update at each such index.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

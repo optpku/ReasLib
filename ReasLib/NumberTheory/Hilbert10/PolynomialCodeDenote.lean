@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCode
 public import Mathlib.Algebra.MvPolynomial.Variables
 public import Mathlib.Data.List.GetD
 public import Mathlib.Tactic.Ring
+
+/-!
+# Denotation of finite polynomial codes
+
+The exponent at position `i` gives the power of variable `X i`. Summing the resulting
+monomials with their signed coefficients turns a code into a multivariate polynomial
+over the integers. Concatenating codes adds their denotations, and padding exponent
+vectors with zeros leaves the denotation unchanged.
+
+Evaluation agrees with the code's list evaluation when missing assignment entries
+are filled with zeros. Every variable in the denoted polynomial has index below the
+code's presentation arity.
+-/
 
 @[expose] public section
 

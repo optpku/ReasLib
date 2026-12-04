@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.Close
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Transitivity
 public import ReasLib.AlgebraicGeometry.BivariantClass.FiniteSum
 
+/-!
+# Imports for composition of virtual normal bundles
+
+This module re-exports the closed-immersion module for virtual normal
+bundles and the transitivity module for conormal sheaves of successive
+immersions. It also re-exports the imports for finite sums of bivariant
+classes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

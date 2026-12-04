@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Basic
 
+/-!
+# Good reduction and regular models
+
+This module re-exports the regular model setup for smooth curves over the
+fraction field of a discrete valuation ring, including the scheme-theoretic
+fiber, flatness, properness, and smoothness tools used to study reduction.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

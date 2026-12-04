@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallyEtale.Comparison
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallySmooth.NaiveCotangent
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Differentials
 
+/-!
+# Formal étaleness and the naive cotangent complex
+
+This module re-exports comparison results for formal étaleness, the naive cotangent
+complex framework for formal smoothness, and relative differentials for unramified
+morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

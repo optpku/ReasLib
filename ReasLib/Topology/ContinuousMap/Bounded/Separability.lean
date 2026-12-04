@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Topology.Order.RealHalfLine
 public import Mathlib.Topology.UrysohnsBounded
 
 import Mathlib.Tactic.NormNum
+
+/-!
+# Nonseparability of bounded continuous functions on the half-line
+
+The space of bounded continuous real-valued functions on `[0, ∞)` is
+nonseparable in the supremum norm. Urysohn's lemma assigns to each subset
+of the natural numbers a function that takes value zero on that subset
+and one on its complement at the sampled integer points. Distinct subsets
+give functions at distance at least one, so the open balls of radius one
+half about these functions form an uncountable disjoint family.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13,
+  Section 1.
+-/
 
 public section
 

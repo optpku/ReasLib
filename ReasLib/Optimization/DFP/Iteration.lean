@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Optimization.DFP.InverseUpdate
+
+/-!
+# Inverse DFP iterations in Euclidean space
+
+An inverse DFP iteration records the objective, points, step lengths, and
+positive definite inverse Hessian approximations. The search direction is the
+negative inverse Hessian approximation applied to the gradient. The displacement
+is that direction scaled by the step length, and the secant vector is the
+change in gradient. The iteration requires nonzero update denominators and
+records both the point recurrence and the matrix recurrence.
+
+The file also provides a constructor from sequences and a way to interleave
+cycle boundary data with the intermediate steps of a two-step recurrence.
+-/
 
 public section
 

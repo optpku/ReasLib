@@ -9,6 +9,14 @@ module
 public import Mathlib.CategoryTheory.Sites.Point.Basic
 public import Mathlib.CategoryTheory.Types.Basic
 
+/-!
+# Points of sites and the category of types
+
+This module re-exports Mathlib's theory of points of Grothendieck sites,
+including the fiber functors on presheaves and sheaves. It also re-exports
+the category of types, whose morphisms are functions.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Perspective
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Finite sums of coordinate perspectives
+
+For a scalar extended-real function `φ`, `coordinatePerspectiveSum`
+adds the terms `y i * φ (x i / y i)` when every scale coordinate
+`y i` is positive and takes the value `⊤` otherwise. The module
+identifies this construction with a sum of scalar perspectives and
+proves convexity when `φ` is convex and avoids `⊥`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

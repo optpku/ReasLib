@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Cone.Closure
@@ -5,6 +11,24 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Tactic
 public import ReasLib.Analysis.Convex.Cone.Polyhedral
 public import ReasLib.Analysis.SetValuedOperator
+
+/-!
+# Convex processes
+
+A convex process is a positively homogeneous, superadditive set-valued
+map whose fiber at zero contains zero. Equivalently, its graph is a
+convex cone containing the origin. The domain, range, and zero fiber
+are cones, and the process maps convex sets to convex sets.
+
+The graph also defines closedness and polyhedrality. The module gives
+the inverse and graph closure, fiberwise scaling and Minkowski sum,
+composition of processes, and the singleton-valued process associated
+to a linear map.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 39.
+-/
 
 @[expose] public section
 

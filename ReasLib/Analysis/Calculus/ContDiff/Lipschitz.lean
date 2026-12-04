@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -6,6 +11,21 @@ public import ReasLib.Analysis.MetricSpace.Lipschitz
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.MetricSpace.Lipschitz
+
+/-!
+# Lipschitz bounds for Taylor coefficients
+
+`taylorCoeffLipschitzClass` describes real-valued functions admitting a formal
+Taylor series on a set with a Lipschitz bound on a specified coefficient.
+On a uniquely differentiable set, this gives a bound on the corresponding
+iterated Fréchet derivative. The bounds for linear combinations are weighted
+by the absolute values of the scalar coefficients.
+
+For global series the module records existence of a Lipschitz bound at order
+`p - 1` and defines the infimum of all such bounds. It also shows that a real
+scalar field that is continuously differentiable at a point is locally
+Lipschitz there.
+-/
 
 universe u
 

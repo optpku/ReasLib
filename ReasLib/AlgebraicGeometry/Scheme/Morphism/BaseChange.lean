@@ -36,6 +36,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Stability
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.BaseChange
 
+/-!
+# Base change of scheme morphisms
+
+This module gathers base-change results and operations for scheme morphisms,
+including affine, finite, flat, étale, smooth, projective, syntomic, and
+unramified morphisms. It also re-exports results on relative dimension and
+universal properties of the underlying maps, as well as descriptions of the
+points of a pullback and the categorical framework for stability under base
+change.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

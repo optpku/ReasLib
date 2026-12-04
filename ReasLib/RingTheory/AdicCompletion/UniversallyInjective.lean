@@ -12,6 +12,15 @@ public import ReasLib.RingTheory.Ideal.AssociatedPrime.BaseChange.Flat
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.BaseChange.Flat.Contraction
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Relative
 
+/-!
+# Adic completion, universal injectivity, and associated primes
+
+This module re-exports the basic theory of adic completion and universal
+injectivity of linear maps, whose injectivity persists after tensoring
+with any module. It also re-exports results on associated primes under flat
+base change, including contraction, and the theory of relative associated primes.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

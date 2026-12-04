@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PiecewiseQuadratic
@@ -9,6 +14,18 @@ import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Squares of maxima of linear forms
+
+`InnerProductSpace.maxSquareObjective` takes the maximum of zero and finitely
+many inner products, squares it, and divides by `2 * α`. For a cyclic family
+of test points at which the corresponding forms are uniquely active with
+common value `α > 0`, this construction gives a finite closed convex
+piecewise-quadratic function. Along each nonnegative ray through a test point,
+the module gives the quadratic value and the supporting affine inequality from
+the active normal.
+-/
 
 @[expose] public section
 

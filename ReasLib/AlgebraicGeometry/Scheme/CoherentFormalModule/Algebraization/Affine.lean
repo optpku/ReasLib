@@ -15,6 +15,15 @@ public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.Data.List.TFAE
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Affine algebraization and completion
+
+This module gathers the affine setup for algebraizing coherent formal modules on a
+punctured spectrum. It re-exports restriction of formal module systems to opens,
+along with the adic completion of the affine setup and the induced map on its
+punctured open.
+-/
+
 @[expose] public section
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry.Scheme AlgebraicGeometry.RingedSpace

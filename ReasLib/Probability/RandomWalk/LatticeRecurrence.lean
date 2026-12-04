@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Count
@@ -13,6 +19,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Recurrence of lattice convolution walks
+
+For a lattice convolution walk the diagonal Green value is independent of
+the starting point and is the sum of the return probabilities. Divergence
+of this sum implies recurrence.
+
+In two dimensions, the probability of returning to the origin in `2 * n`
+steps of simple symmetric walk is the square of `choose (2 * n) n / 4 ^ n`.
+The lower bound on this coefficient yields a divergent return series and
+proves recurrence of the planar walk.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

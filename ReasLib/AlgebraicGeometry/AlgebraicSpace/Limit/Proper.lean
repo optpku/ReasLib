@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Proper morphisms and inverse systems of algebraic spaces
+
+This file sets up the context for studying properness under base change
+along an inverse system of algebraic spaces over a scheme. The system is
+indexed by a nonempty directed preorder and has affine transition morphisms.
+The base at the chosen stage and the two spaces under consideration are
+quasi-compact. The file currently contains only the setup.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

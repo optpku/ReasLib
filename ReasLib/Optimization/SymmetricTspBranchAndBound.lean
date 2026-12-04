@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.HeldKarp
+
+/-!
+# Branch and bound for the symmetric traveling salesman problem
+
+A branch node records required and forbidden edges. Branching on an edge splits the compatible
+tours according to whether they contain that edge.
+
+The node lower bound is the infimum of the Lagrangian objective over compatible 1-trees.
+The degree penalties vanish on tours, so this bound certifies that a node can be pruned
+when it is at least the incumbent tour cost.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 9.5.
+-/
 
 open scoped BigOperators
 

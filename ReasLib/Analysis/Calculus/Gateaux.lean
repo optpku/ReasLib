@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
@@ -6,6 +11,21 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import ReasLib.Analysis.Calculus.LineDeriv.FDeriv
+
+/-!
+# Gâteaux derivatives in real normed spaces
+
+The within-set Gâteaux derivative is a continuous linear map giving the
+right-hand derivative along each direction, with a short radial segment in the
+set in every direction. The module relates this definition to directional
+difference quotients and two-sided line derivatives. It also defines the second
+Gâteaux derivative by differentiating a specified first-derivative field.
+
+A Fréchet derivative within a neighborhood yields a Gâteaux derivative there.
+Conversely, a Gâteaux derivative field on a neighborhood gives a Fréchet derivative
+at a point of operator-norm continuity. The chain rule covers a Gâteaux
+differentiable inner map and a Fréchet differentiable outer map.
+-/
 
 @[expose] public section
 

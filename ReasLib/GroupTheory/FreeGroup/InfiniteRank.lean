@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.Finiteness
@@ -5,6 +11,19 @@ public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
 import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
 import ReasLib.Algebra.Group.FreeGroup.CountableRank
+
+/-!
+# Subgroups of infinite rank in free groups
+
+A free group with at least two basis generators contains a subgroup with a
+countably infinite free basis. The module gives both the existence of a
+subgroup with an infinite free basis and the existence of a subgroup that
+requires infinitely many generators.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 universe u
 

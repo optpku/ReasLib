@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -9,6 +15,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Geometrically weighted exponential series
+
+For `0 < c < 1`, the pointwise series with terms `exp (X (n + 1) ω) * c^(n + 1)`
+takes values in the extended nonnegative reals. An eventual bound of
+`(-log c) * n / 2` on the exponent gives a geometric majorant and a finite sum.
+If the exponents exceed `(-log c) * n` infinitely often, the corresponding terms
+are bounded below by `c` along those indices and the sum is infinite.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 @[expose] public section
 

@@ -16,6 +16,15 @@ public import Mathlib.CategoryTheory.Subfunctor.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Sites and representability by algebraic spaces
+
+This module re-exports the big Zariski and fpqc topologies on schemes, together with tools for
+sheaves, over sites, locally surjective maps, products, and subfunctors. It also re-exports the
+representability criterion for maps of presheaves on schemes over a base: every pullback along
+a map from a scheme's representable presheaf must be an algebraic space.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Limits

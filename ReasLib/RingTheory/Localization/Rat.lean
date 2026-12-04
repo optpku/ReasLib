@@ -1,8 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.RingTheory.Localization.Rat
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Rat.Cast.Order
+
+/-!
+# Integer rationals and their real casts
+
+A rational number is in the image of the localization map from the integers
+if and only if its real cast is in the image of the integer cast into the reals.
+-/
 
 public section
 

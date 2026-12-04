@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Skyscraper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Skyscraper sheaves and perfect complexes over a field
+
+This module re-exports skyscraper module sheaves, their point-pullback
+adjunction, and the stalk and residue-field algebras of schemes over a field.
+It also exposes derived categories of module sheaves, perfect complexes,
+regular schemes, and proper morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

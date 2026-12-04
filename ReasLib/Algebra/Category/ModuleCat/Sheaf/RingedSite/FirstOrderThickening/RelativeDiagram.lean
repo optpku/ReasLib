@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.KernelMap
 
+/-!
+# Diagrams of first-order thickenings over a base
+
+This module brings together commutative squares and the passage from
+module maps into a restriction of scalars to maps of additive sheaves.
+Its diagram context has two pairs of first-order thickenings on the
+same site, with one thickening of a source and one of its base in each pair.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

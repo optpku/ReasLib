@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.ChowGroup.FilteredK0
 public import ReasLib.AlgebraicGeometry.Scheme.Module.GradedK0
 
+/-!
+# Chow groups and the support filtration on Grothendieck groups
+
+This module reexports Chow groups and the support-dimension filtration for coherent
+sheaves, together with the comparison of cycles with the Grothendieck group of the
+Serre quotient for consecutive support dimensions. It also reexports regularity
+for schemes and basic tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory

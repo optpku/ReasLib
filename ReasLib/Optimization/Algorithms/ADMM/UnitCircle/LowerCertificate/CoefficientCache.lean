@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.ChebyshevTree512
@@ -34,6 +40,19 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.C
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientCache.Degrees480To495
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientCache.Degrees496To511
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientCache.Degree512
+
+/-!
+# Chebyshev coefficient lookup for the ADMM determinant certificate
+
+This module assembles the cached first-kind Chebyshev coefficient rows for
+degrees 0 through 512 into a lookup tree. The root joins the rows for degrees
+0 through 256 to the rows for degrees 257 through 512.
+
+The cache tree represents the canonical tree of coefficient lists: the
+branch splits agree and each cached row represents the corresponding list.
+The coefficient lookup theorem identifies the cached value with the canonical
+list lookup, which returns zero when the coefficient index is outside the list.
+-/
 
 @[expose] public section
 

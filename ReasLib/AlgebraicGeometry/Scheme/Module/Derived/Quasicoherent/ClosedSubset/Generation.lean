@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Clos
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Orthogonal
 
+/-!
+# Generation tools for quasicoherent complexes with closed support
+
+This module reexports shifts for quasicoherent complexes with closed support
+and perfectness for derived modules on ringed spaces. It also reexports the
+orthogonality formulation of generation, which tests vanishing of maps from
+all shifts of a family of objects.
+-/
+
 @[expose] public section
 
 open CategoryTheory

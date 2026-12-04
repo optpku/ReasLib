@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.RightDirectionalDerivative
@@ -5,6 +10,17 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Order.LiminfLimsup
 import Mathlib.Topology.Order.LiminfLimsup
+
+/-!
+# Extended-real Dini directional derivatives
+
+The lower Dini directional derivative is the extended-real liminf of the
+forward difference quotient as the step tends to zero through positive
+values. The upper Dini derivative within a set uses the limsup over
+positive steps that keep the displaced point in the set. When a right
+directional derivative within the set exists, this upper Dini derivative
+equals its value.
+-/
 
 @[expose] public section
 

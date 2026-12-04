@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Biproduct
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 
+/-!
+# Hilbert polynomial data for triples of plane quadrics
+
+`threeQuadricHilbertValues` lists the integer-valued Hilbert polynomials
+for the plane, a conic, a line with a point, a line, and the constant values
+zero through four. `threeQuadricWitness` gives an explicit triple of
+polynomials over any field for each entry in the list. Each polynomial in
+each triple is homogeneous of degree two, with zero allowed.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

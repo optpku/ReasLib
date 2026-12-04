@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Cover.Syntomic.StandardRefinement
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
 
+/-!
+# Affine descent of scheme properties
+
+This module brings together site-local object properties and standard smooth,
+syntomic, and étale morphisms of affine schemes. It re-exports étale covers,
+refinements of fpqc, fppf, smooth, and syntomic covers, and the smooth and syntomic
+sites used in descent arguments.
+-/
+
 @[expose] public section
 
 universe u

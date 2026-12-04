@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.MixedInteger
@@ -5,6 +11,23 @@ public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.IntegerProgramming.Branching
 public import Mathlib.Order.WithBot
 import Mathlib.Tactic
+
+/-!
+# Branch-and-bound for mixed-integer linear programs
+
+An execution state records the active relaxations, an optional incumbent, and
+a lower bound for the maximization problem. The transition relations formalize
+pruning by infeasibility, integrality, or objective bounds, as well as branching
+at a fractional coordinate. A second execution specification allows branching
+by additional linear constraints and updates the incumbent using LP maximizers.
+The relative-gap criterion bounds the quality of an incumbent when the optimum
+is positive.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 1.
+-/
 
 public section
 

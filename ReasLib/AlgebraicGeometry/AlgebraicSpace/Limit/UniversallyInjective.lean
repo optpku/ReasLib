@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.UniversallyInjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 
+/-!
+# Universal injectivity and inverse limits of algebraic spaces
+
+This module brings together base change from a fixed stage of a directed inverse
+system with affine transition maps and the theory of universally injective
+morphisms. It also exports finite type morphisms and results relating absolute
+and relative separation properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

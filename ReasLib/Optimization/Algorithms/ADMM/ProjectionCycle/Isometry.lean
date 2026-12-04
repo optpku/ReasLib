@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Transporting projection cycles by linear isometries
+
+Applying a linear isometry to the phase data transports the residuals, vertices,
+and supporting normals. Preservation of inner products gives the same
+support inequalities, including the strict ones. The convex hulls defining
+the two projection sets become the images of the original hulls.
+
+In a finite-dimensional target space, the common cyclic rotation on the
+embedded data extends from the range of the embedding to an orthogonal
+transformation of the ambient space.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantCoefficients
@@ -8,6 +14,19 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.AffineNormalization
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 import Mathlib.Tactic.Linarith
+
+/-!
+# Start determinant positivity on the interval from zero to one half
+
+Substituting `t / 2` puts the start determinant on the unit interval.
+The certificate checks equality between the scaled affine coefficients and
+the monomial expansion of the degree-512 Bernstein representation by
+comparing two bounded integer encodings.
+
+The stored Bernstein weights and their common denominator are positive.
+This yields strict positivity of the rational start determinant throughout
+the closed interval `[0, 1/2]`.
+-/
 
 @[expose] public section
 

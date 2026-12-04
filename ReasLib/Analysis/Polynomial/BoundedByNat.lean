@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+/-!
+# Polynomial bounds on natural-valued functions
+
+A runtime is polynomially bounded in an input-size function when a single
+polynomial with natural coefficients bounds the runtime at every input
+after evaluation at its size. Precomposing the runtime and size functions
+by the same map preserves the bound with the same witness polynomial.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 1, Section 1.3.
+-/
 
 @[expose] public section
 

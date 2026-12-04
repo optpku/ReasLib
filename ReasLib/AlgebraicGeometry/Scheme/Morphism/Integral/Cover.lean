@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 
+/-!
+# Open-cover criteria for integral morphisms
+
+Integrality of a scheme morphism can be checked on the restrictions to the
+members of an open cover of its target. On an affine open cover, the
+equivalent condition is that each preimage is affine and the corresponding
+ring homomorphism on sections is integral.
+-/
+
 @[expose] public section
 
 open CategoryTheory

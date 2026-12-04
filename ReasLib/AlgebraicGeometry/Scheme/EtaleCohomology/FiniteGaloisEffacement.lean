@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.PointedBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Imports for effacement by finite étale Galois covers
+
+This module collects restriction in étale cohomology and base change for finite
+étale Galois covers with a chosen rational point on the base. It also exposes
+the APIs for rational points over field extensions, curves, smooth morphisms,
+and finite-dimensional vector spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ConcreteCategory

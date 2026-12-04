@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.InverseUpdateLaws
 public import ReasLib.Optimization.QuasiNewton.Run
 public import ReasLib.Optimization.LineSearch.DescentDirection
+
+/-!
+# Positive curvature along generated DFP prefixes
+
+Starting from a positive-definite inverse Hessian, inverse DFP updates with
+positive secant curvature preserve positive definiteness along a finite prefix.
+At a nonterminal stage of a quasi-Newton run this makes the negative
+preconditioned gradient a descent direction with strictly negative gradient
+pairing.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 namespace DFP

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.AxiomA8
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.Pushforward
 
+/-!
+# Blowups in the pre-Weil cohomology setting
+
+This module brings together the geometry of blowups in ideal sheaves and
+pre-Weil cohomological operations. The imported pushforward pairs a source
+class with pullbacks of target classes using the source trace, then contracts
+the resulting functional against the diagonal tensor of the target.
+-/
+
 @[expose] public section
 
 noncomputable section

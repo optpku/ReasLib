@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Real.Basic
 public import ReasLib.Topology.InteriorAvoidance
+
+/-!
+# Maximal convex sets avoiding a prescribed set in their interiors
+
+A set is `S`-free if its interior is disjoint from `S`. The predicate
+`is_maximal_free_of S K` says that `K` is maximal under inclusion among
+convex `S`-free sets. Its lemmas give convexity, interior avoidance, and
+equality with any convex `S`-free superset.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 6.2.2.
+-/
 
 public section
 

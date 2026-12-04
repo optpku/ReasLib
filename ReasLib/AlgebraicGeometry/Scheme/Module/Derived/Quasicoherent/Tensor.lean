@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Derived tensor functors and quasi-coherent cohomology
+
+This module re-exports the derived tensor functor associated to a complex on a ringed
+site, which tensors differential graded modules over its endomorphism algebra with the
+complex. It also exposes derived categories of modules on ringed spaces, the predicate
+of quasi-coherence, and the full subcategory defined by a degreewise cohomology condition.
+-/
+
 @[expose] public section
 
 open CategoryTheory

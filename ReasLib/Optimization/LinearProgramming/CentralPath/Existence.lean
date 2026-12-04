@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -11,6 +12,16 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import ReasLib.Optimization.LinearProgramming.PrimalBarrier
+
+/-!
+# Existence of linear-programming central-path points
+
+Strict primal–dual feasibility gives a central-path point for every positive
+barrier parameter `τ`. The primal logarithmic-barrier minimizer has reduced cost
+in the range of the transposed constraint matrix, giving a dual multiplier and
+positive slacks with `xᵢ * sᵢ = τ`. If the transpose is injective, existence of
+a unique point for each positive parameter is equivalent to strict feasibility.
+-/
 
 public section
 

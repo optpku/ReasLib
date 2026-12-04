@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Local
 public import ReasLib.RingTheory.RingHom.FiniteType.FaithfullyFlat
 
+/-!
+# Locality of quasi-finiteness
+
+This module collects imports on the fibers and locality of quasi-finite morphisms,
+including local quasi-finiteness for étale morphisms. It also brings together affine
+tools for descent of source-local properties and faithfully flat descent of finite
+type for ring maps.
+-/
+
 @[expose] public section
 
 universe u

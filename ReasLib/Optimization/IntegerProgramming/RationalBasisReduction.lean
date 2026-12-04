@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Integer
@@ -12,6 +18,23 @@ import Mathlib.Data.Nat.Find
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum
+
+/-!
+# Lovász reduction of rational lattice bases
+
+Unimodular integer shears size-reduce a rational basis, bounding its
+Gram–Schmidt coefficients by one half in absolute value. The proof uses a
+natural-number potential built from leading Gram determinants after clearing
+denominators. Size reduction preserves the potential, and swapping an
+adjacent pair that violates the Lovász condition strictly decreases it.
+A basis minimizing the potential can therefore be made reduced while
+generating the same integer lattice.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.1.1.
+-/
 
 @[expose] public section
 

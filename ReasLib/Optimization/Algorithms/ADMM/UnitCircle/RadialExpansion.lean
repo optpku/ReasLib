@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Complex.RadialExpansion
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
+
+/-!
+# Radial expansions of the ADMM supply symbol
+
+At discount one, the delay and multiplier admit exact radial divided
+differences. Sums, products and conjugation extend these expansions to the
+point and normal rows, finite lag multipliers, and the entries of the raw
+and Hermitian supply matrices. The divided differences are jointly
+continuous in the discount and complex argument wherever the argument is
+nonzero.
+-/
 
 @[expose] public section
 

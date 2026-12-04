@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
@@ -9,6 +15,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import ReasLib.Analysis.Convex.Cone.Span
+
+/-!
+# A convex cylinder from a dyadically scaled sequence
+
+The dyadic signed cylinder is the sum of the closed absolutely convex hull of
+the vectors `2⁻ⁿ • e n` and its orthogonal complement. In a real Hilbert space,
+membership is characterized by orthogonal projection onto the closed span of
+the generators, which gives closedness. For an orthonormal sequence, each
+`n`th coefficient is bounded in absolute value by `2⁻ⁿ`, so the cylinder has
+empty interior. Its generated convex cone is dense in the Hilbert space.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 @[expose] public section
 

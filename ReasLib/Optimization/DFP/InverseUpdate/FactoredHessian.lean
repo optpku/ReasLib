@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Data.Fintype.Defs
 public import ReasLib.Optimization.DFP.InverseUpdate.OrthogonalTransport
 public import ReasLib.Optimization.DFP.InverseUpdate.Scaling
+
+/-!
+# Factored DFP Hessian updates
+
+The direct Hessian update sandwiches the current matrix between two secant
+projection factors and adds a rank-one term in the gradient-difference direction.
+If the initial Hessian and inverse-Hessian matrices are mutual inverses and both
+curvature denominators are nonzero, inverting the factored update gives the
+inverse DFP formula. The update is invariant under common nonzero rescaling of the
+secant pair and commutes with orthogonal changes of coordinates.
+-/
 
 noncomputable section
 open scoped Matrix

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Notation.Pi.Defs
 public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.Convex.ConstrainedFunction
+
+/-!
+# The two-block ADMM problem
+
+The alternating direction method of multipliers splits an extended-real objective
+as `h₁ x + h₂ z` and couples the blocks through `A x + B z = c`.
+`admm_problem_value` takes the infimum of the objective extended by `⊤`
+off the feasible set. `IsADMMConvexObjectivePair` packages properness, lower
+semicontinuity, and convexity of both block objectives.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

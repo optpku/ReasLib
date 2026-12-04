@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.P
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle
 
+/-!
+# Serre pairing tools for proper schemes
+
+This module collects the perfect pairing and Cohen–Macaulay duality imports used
+to study Serre pairings. It also reexports the Grothendieck group of vector bundles,
+with the relations induced by short exact sequences of finite locally free modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

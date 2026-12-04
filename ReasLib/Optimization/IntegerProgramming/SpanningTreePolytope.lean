@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.SubgraphIncidence
@@ -12,6 +18,21 @@ import ReasLib.Optimization.IntegerProgramming.Integral
 import ReasLib.Optimization.IntegerProgramming.IntegralPolyhedron
 import ReasLib.Optimization.LinearProgramming
 import ReasLib.Optimization.MixedInteger
+
+/-!
+# The spanning tree polytope
+
+The convex hull of spanning tree incidence vectors is described by nonnegative
+edge coordinates, total edge weight `|V| - 1`, and weight at most `|S| - 1` on
+the edges induced by every nonempty proper vertex subset `S`. For a connected
+graph, a maximum-weight spanning tree attains any greatest linear objective
+value over this system. For a disconnected graph, both descriptions are empty.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.5.
+-/
 
 public section
 

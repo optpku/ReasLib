@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.FourierOperators
+
+/-!
+# State signals for initialized ADMM
+
+The real residual, point, multiplier and normal signals are formed from
+zero-padded differences and delays of the state histories. Discounted
+square summability of the histories passes to these signals. Their
+discounted bilateral embeddings agree coordinatewise with the corresponding
+operators on square-summable complex sequences.
+-/
 
 @[expose] public section
 

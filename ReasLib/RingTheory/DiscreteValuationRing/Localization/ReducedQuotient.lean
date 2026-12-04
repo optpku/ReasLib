@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import ReasLib.RingTheory.DiscreteValuationRing.Characterization
 
+/-!
+# Localization at prime ideals and discrete valuation rings
+
+This module re-exports localization at prime ideals and characterizations of discrete
+valuation rings, including the criterion of being a regular local domain of Krull
+dimension one.
+-/
+
 @[expose] public section
 
 open IsLocalRing

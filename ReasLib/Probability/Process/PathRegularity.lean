@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
@@ -5,6 +11,21 @@ public import Mathlib.Probability.Process.Stopping
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Topology.Order.LeftRightLim
 public import ReasLib.Probability.Process.Basic
+
+/-!
+# Regularity of sample paths
+
+This module defines almost sure continuity of full sample paths and
+pathwise right continuity and càdlàg regularity on nonnegative time.
+Càdlàg paths are right continuous and have a left limit at every
+positive time. Stopping preserves right continuity, and taking the
+difference of two almost surely continuous processes preserves almost
+sure continuity when subtraction is continuous.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

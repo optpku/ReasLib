@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+
+/-!
+# Angles between a search direction and the negative gradient
+
+The cosine of this angle gives the normalized negative gradient pairing.
+For a nonzero direction, the squared directional slope divided by the
+squared direction norm equals the squared gradient norm times the squared
+cosine. A positive margin from a right angle has positive sine.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

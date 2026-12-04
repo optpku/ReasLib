@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance.Quadratic
 public import ReasLib.Analysis.Convex.SelfConcordance.SublevelBarrier
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Negative logarithms of concave quadratics
+
+For a positive bounded operator `A` on a real Hilbert space, the function
+`φ(x) = α + ⟪a, x⟫ - ⟪A x, x⟫ / 2` is concave. Its positivity set is the
+strict zero sublevel of the opposite quadratic-affine function. This
+identification gives standard self-concordance of `-log φ` on that set
+via the logarithmic sublevel construction.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

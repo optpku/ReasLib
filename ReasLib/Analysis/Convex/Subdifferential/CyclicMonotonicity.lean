@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
@@ -15,6 +21,30 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
+
+/-!
+# Cyclic monotonicity of subdifferentials
+
+A relation on a finite-dimensional real coordinate space is cyclically monotone if
+every finite cycle of graph points has a nonpositive sum of pairings of each step
+with its starting slope. The subgradient inequality gives this bound by telescoping
+the differences of function values around the cycle.
+
+Conversely, a cyclically monotone graph is contained in the coordinate
+subdifferential of a closed proper convex potential. For a nonempty graph, the
+construction takes a supremum of affine functions obtained from finite chains
+starting at an anchor point and then takes its convex closure. The maximal
+cyclically monotone graphs are exactly the full coordinate subdifferential graphs
+of such potentials, which are unique up to a real additive constant.
+
+The module also proves that addition of the two coordinates is injective on a
+monotone graph. If this addition map is surjective, the relation is maximal
+monotone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 24.
+-/
 
 public section
 

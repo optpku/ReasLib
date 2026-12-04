@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 
+/-!
+# The Yoneda and co-Yoneda embeddings
+
+This module re-exports Mathlib’s Yoneda theory, including the fully faithful
+embeddings into presheaves and copresheaves and their universe-lifted variants.
+The Yoneda lemma identifies natural transformations from a representable
+presheaf with elements of the target presheaf at the representing object.
+-/
+
 @[expose] public section
 
 universe v u

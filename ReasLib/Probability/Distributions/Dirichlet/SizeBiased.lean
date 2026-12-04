@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.StickBreaking
@@ -6,6 +12,21 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Finite size-biased Dirichlet stick breaking
+
+The stick-breaking construction associated with the symmetric Dirichlet law on
+`n + 1` coordinates of shape `θ / (n + 1)` starts with a product of `n` beta
+measures. At index `i` the shapes are `1 + θ / (n + 1)` and
+`θ * (n - i) / (n + 1)`. Pushing the product through padded finite stick
+breaking gives a law on real sequences. For `θ > 0`, both the input and output
+are probability measures.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

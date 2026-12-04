@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.QuasiCompact
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Perfect
 
+/-!
+# Regular immersion imports for localized Chern classes
+
+This module brings together localized Chern classes, virtual normal bundles,
+and duality between normal and conormal sheaves. It also re-exports the
+interfaces for perfect regular immersions, quasi-compact closed immersions,
+and derived pushforward of the structure sheaf along a closed immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import Mathlib.Algebra.Category.Grp.Basic
 
+/-!
+# Torsion in geometric stalks of étale sheaves
+
+The geometric stalk of an abelian sheaf on the small étale site is the fiber at the
+site point associated to a geometric point. This module defines two conditions on
+these stalks. For torsion with orders invertible on a scheme `S`, each stalk element
+has a nonzero natural-number annihilator that is a unit in the global sections of
+`S`. For prime-to-characteristic torsion, each stalk element has a nonzero
+natural-number annihilator whose image in the field of its geometric point is nonzero.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FiberInfimum
@@ -9,6 +14,20 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Image reduction for matrix ADMM
+
+A matrix-constrained problem with `A x + B y = b` can be reduced to the image
+variables `A x` and `B y - b`, whose sum is zero. The reduced objectives are
+Fenchel biconjugates of the corresponding fiber infima divided by a positive
+penalty parameter. Supporting planes that factor through a matrix transpose
+pass to the fiber infimum and retain contact under biconjugation.
+
+An original KKT triple gives a reduced KKT triple and the scaled optimal value.
+Given an original KKT solution, a reduced KKT multiplier scales back to an
+optimal multiplier of the original problem.
+-/
 
 @[expose] public section
 

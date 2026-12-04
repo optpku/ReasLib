@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Cohomolog
 public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
 public import ReasLib.RingTheory.Flatness.LocallyFree.Finite
 
+/-!
+# Local conditions for coherent formal modules
+
+This module reexports completion inequalities, dualizing complexes, and
+cohomological dimension for local cohomology. It also makes available Serre's
+depth and regularity conditions and the characterizations of finite locally
+free modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

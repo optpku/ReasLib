@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
@@ -5,6 +10,19 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fintype.Defs
 public import ReasLib.Analysis.InnerProductSpace.HyperplaneProjection
 public import ReasLib.Analysis.InnerProductSpace.OrthantProjection
+
+/-!
+# Euclidean projection onto the standard simplex
+
+Subtract a common scalar from all coordinates and take the coordinatewise
+positive part. If the resulting coordinates sum to one, they give the unique
+nearest point on the standard simplex. The proof writes the simplex as the
+intersection of the nonnegative orthant and the sum-one hyperplane.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

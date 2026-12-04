@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -7,6 +13,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A domain counterexample for convex inequality multipliers
+
+On the real line, take the negative square root on the nonnegative ray
+with value `+∞` elsewhere, together with the identity function. Both are
+convex and there is no point where both are strictly negative. Yet only
+the zero pair of nonnegative multipliers makes their weighted sum
+nonnegative everywhere. The negative square root extension fails the
+relative-interior domain condition for the multiplier alternative.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 21.
+-/
 
 public section
 

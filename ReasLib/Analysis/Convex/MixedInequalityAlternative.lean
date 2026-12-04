@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.InequalityAlternative
@@ -14,6 +20,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Alternative for strict convex and weak affine inequalities
+
+Consider strict proper convex inequalities and weak affine inequalities on
+a convex set in finite real coordinates. Assume the convex functions are
+finite on the relative interior and the affine inequalities are feasible
+there. Exactly one of simultaneous feasibility and a multiplier certificate
+holds. The certificate is a weighted sum that is nonnegative on the whole
+set, with nonnegative weights and a positive weight on a strict constraint.
+
+The module also proves convexity of the image that records strict upper
+bounds for the convex constraints and exact values for the affine constraints.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 21.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Descent
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.Algebra.Group.Pi.Lemmas
 
+/-!
+# Codimension grading for bivariant Gysin theory
+
+This module re-exports the Gysin descent interface, which brings codimension-
+graded Chow groups and relative cycles together with Gysin factorizations and
+flat pullback. It also imports tensor products and lemmas for indexed families.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopCat

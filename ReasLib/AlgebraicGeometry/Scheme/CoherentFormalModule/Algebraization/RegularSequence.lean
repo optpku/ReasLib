@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.CanonicalExt
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 
+/-!
+# Regular sequences in formal algebraization
+
+This module re-exports regular sequences of ring elements and cohomology of
+modules on schemes. It also gathers coherent completion, extension of the
+defining ideal to stalks, and canonical extension via sections on an open
+subscheme of an affine scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

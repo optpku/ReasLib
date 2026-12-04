@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -6,6 +12,22 @@ public import Mathlib.Data.Finset.Lattice.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Data.Set.Image
+
+/-!
+# Set packing, partitioning, and covering
+
+A selection packs, partitions, or covers an indexed family of finite sets
+when it meets each member in at most one, exactly one, or at least one
+element, respectively. The corresponding binary feasible sets impose
+these conditions as bounds or equalities on sums over the family members.
+The module defines the weighted sum objective and its attainable values
+for each feasible set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.
+-/
 
 open scoped BigOperators
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -5,6 +11,24 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Optimization.CubicObjective
 import Mathlib.Tactic.Ring
+
+/-!
+# Estimating sequences for cubic Newton methods
+
+Each estimating function is affine plus the centered cubic penalty
+`(C / 6) * ‖y - x0‖^3`. The sequence records a global minimizer of each
+function and a scale updated by adding the stage increment.
+
+At the minimizer, the scaled objective is bounded above by the minimum
+of the estimating function. At any test point, the estimating function
+is bounded above by the scaled objective plus a centered cubic error
+with coefficient `(2 * L3 + C) / 6`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 4.
+-/
 
 @[expose] public section
 

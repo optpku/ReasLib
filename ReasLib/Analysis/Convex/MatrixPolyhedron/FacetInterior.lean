@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.FacetCharacterization
@@ -14,6 +20,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 public import Mathlib.Analysis.Convex.Independent
+
+/-!
+# Relative interiors of facets
+
+A relative interior point of a facet satisfies the inequalities for other facets
+strictly in a minimal matrix description. For a full-dimensional polyhedron the
+midpoint of relative interior points of two distinct facets lies in the ambient
+interior. Every frontier point of a closed full-dimensional polyhedron lies on a
+facet, and points chosen from the relative interiors of distinct facets are
+convex independent.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 6.2.2 and 6.5.
+-/
 
 public section
 

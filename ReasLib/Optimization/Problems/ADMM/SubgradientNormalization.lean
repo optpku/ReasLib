@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -13,6 +14,16 @@ public import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# Centering objectives at supporting subgradients
+
+Translating a finite supported point to the origin and subtracting its supporting
+affine function gives a nonnegative objective with value and subgradient zero at the
+origin. The transformation translates the entire subgradient graph by the anchor
+point and its subgradient. Reflection negates both graph coordinates. Both
+transformations preserve closed proper convexity under the stated hypotheses.
+-/
 
 @[expose] public section
 

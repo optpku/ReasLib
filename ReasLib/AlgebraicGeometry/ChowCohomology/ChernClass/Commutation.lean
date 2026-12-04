@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass
 public import ReasLib.AlgebraicGeometry.ChowCohomology.FirstChern.Commutation
 
+/-!
+# Commutation imports for operational Chern classes
+
+This module brings together the operational Chern class interface, including
+cap products compatible with flat pullback, Gysin maps, and pushforward,
+and the first Chern class commutation imports. The latter include bivariant
+composition, restriction, and the algebraic center.
+-/
+
 @[expose] public section
 
 open CategoryTheory

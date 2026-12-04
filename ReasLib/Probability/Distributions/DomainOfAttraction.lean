@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -11,6 +17,21 @@ import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Domains of attraction of real probability laws
+
+A law belongs to the domain of attraction of a target if its convolution
+powers converge weakly to the target after centering and division by
+positive scales. The normal domain of attraction prescribes the scale
+`n^(1 / α)`. A non-Dirac target has a nonempty domain of attraction
+exactly when it is stable in the broad sense. Such a stable law belongs
+to its own domain of attraction.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 16.
+-/
 
 @[expose] public section
 

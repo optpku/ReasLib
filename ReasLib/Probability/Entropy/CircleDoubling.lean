@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy.CircleRotation
@@ -10,6 +16,21 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Entropy of circle doubling
+
+Doubling modulo one preserves Haar measure on the unit additive circle.
+The itinerary of a point through the two half circles gives its binary
+code and has the law of independent fair bits. The half-circle partition
+generates the measurable dynamics, and each block of length `n` has
+entropy per step `log 2`. The Kolmogorov–Sinai entropy is therefore
+`log 2`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

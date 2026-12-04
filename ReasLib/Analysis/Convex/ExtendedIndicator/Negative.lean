@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
+
+/-!
+# Negative extended-real indicators
+
+Negating an extended indicator gives a function that is zero on the set and negative
+infinity outside it. The evaluation lemmas express both cases and give a piecewise formula.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 39.
+-/
 
 @[expose] public section
 

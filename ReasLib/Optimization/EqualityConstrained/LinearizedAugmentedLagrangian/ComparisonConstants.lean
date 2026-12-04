@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Run
 import Mathlib.Tactic.Positivity
+
+/-!
+# Comparison constants for the base method
+
+The primal comparison coefficient augments the proximal and penalty terms
+with the Lipschitz bounds for the objective gradient and constraint
+Jacobian. The multiplier comparison coefficient scales the squared
+primal coefficients by the inverse square of the linear independence
+constraint qualification (LICQ) modulus.
+
+The stochastic KKT residual coefficient is the maximum of the coefficients
+for squared primal steps and squared gradient errors, including the
+multiplier contribution to feasibility. This maximum is nonnegative.
+-/
 
 public section
 

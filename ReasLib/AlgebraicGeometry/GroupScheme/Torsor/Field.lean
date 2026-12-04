@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.QuasiCompact
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsor
 
+/-!
+# Group scheme torsors and quasi-compact coverings
+
+This module re-exports the definitions of torsors under group schemes for the fpqc
+and standard scheme precoverages, together with Mathlib's results on quasi-compact
+coverings of schemes.
+-/
+
 @[expose] public section
 
 noncomputable section

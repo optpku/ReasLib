@@ -9,6 +9,19 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.Linarith
 
+/-!
+# Convergence from a vanishing ADMM energy
+
+A vanishing energy that bounds positive multiples of the squared multiplier
+error and the squared second-block image error forces both errors to vanish.
+If the feasibility residual also vanishes, the first-block image error tends
+to zero by subtraction.
+
+Antilipschitz bounds on both constraint maps then give convergence of both
+primal blocks. Together with the multiplier limit this yields convergence in
+the product topology along the given filter.
+-/
+
 public section
 noncomputable section
 open Filter Topology

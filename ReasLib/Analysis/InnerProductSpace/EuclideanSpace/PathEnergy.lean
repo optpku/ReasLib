@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Path energy of Euclidean coordinate prefixes
+
+`nesterovChainQuadraticForm` sums the squares of the two endpoints of a
+coordinate prefix and the squared differences across consecutive coordinates
+in that prefix. This quadratic form is nonnegative and bounded above by four
+times the squared Euclidean norm of the full vector.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 2.
+-/
 
 public section
 

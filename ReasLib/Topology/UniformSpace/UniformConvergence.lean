@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Uniform convergence and passage to limits
+
+Uniform limits along a nontrivial filter preserve continuity at a point. If the approximating
+functions are continuous and the evaluation points converge, the resulting values converge to
+the value of the uniform limit at the limiting point.
+
+Suppose a sequence of metric-valued functions converges uniformly and each function has a limit
+along the same nontrivial filter on the domain. These individual limits form a Cauchy sequence.
+If the codomain is complete, that sequence and the uniform limit along the domain filter
+converge to the same value.
+-/
 
 @[expose] public section
 

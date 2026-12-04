@@ -10,6 +10,20 @@ import Mathlib.Tactic
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
 
+/-!
+# Halfspace descriptions of coordinate polyhedra
+
+A polyhedral convex set in a finite real coordinate space admits a finite
+description by dot-product inequalities. Finite systems of linear equations
+and inequalities define polyhedra, since each equality is a pair of opposite
+inequalities. A polyhedral set is a cone exactly when it admits a homogeneous
+halfspace description under the stated cone convention.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

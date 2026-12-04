@@ -8,6 +8,19 @@ module
 
 public import ReasLib.RepresentationTheory.Deformation.Local
 
+/-!
+# Deformations with fixed determinant
+
+A fixed determinant is specified by a continuous character to the units of the
+`ℓ`-adic integers that reduces to the determinant of the residual representation.
+A deformation over a local coefficient algebra must have the determinant obtained
+by extending that character along the coefficient map.
+
+The universal property requires that every deformation over a complete local
+test algebra with the same specified character arise, up to conjugacy, by
+extension of scalars along a unique local algebra homomorphism.
+-/
+
 @[expose] public section
 
 noncomputable section

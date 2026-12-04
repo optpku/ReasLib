@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Metropolis
 public import ReasLib.Probability.Kernel.Period.Irreducible
+
+/-!
+# Irreducibility and aperiodicity of Metropolis kernels
+
+An irreducible stochastic proposal with symmetric support gives an
+irreducible Metropolis kernel when every target singleton has positive mass.
+The Metropolis kernel is aperiodic if the proposal is aperiodic or fails
+to be reversible for the target. In the latter case, a positive holding
+probability at some state forces period one by irreducibility.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

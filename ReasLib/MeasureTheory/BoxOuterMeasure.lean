@@ -9,6 +9,21 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.OuterMeasure.OfFunction
 
+/-!
+# Outer measure from open coordinate boxes
+
+An open coordinate box in finite-dimensional real coordinate space has
+volume given by the product of its side lengths. The sequence-cover cost
+is the infimum of total box volumes over sequences covering the set, with
+a separate zero value for the empty set. Its outer-measure envelope defines
+`boxOuterMeasure` and bounds Lebesgue volume from above.
+
+In positive dimension the outer measure agrees with the product volume on
+open boxes. The module also gives lower bounds for closed-box covers. In
+dimension zero every open box is the whole singleton space and has volume
+one, so each sequence covering a nonempty set has infinite cost.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

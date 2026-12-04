@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurentChebyshev
@@ -5,6 +10,20 @@ public import ReasLib.Algebra.Polynomial.ChebyshevCache
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.Ring
+
+/-!
+# Evaluating a paired Laurent expression with a Chebyshev cache
+
+For paired Laurent coefficients with common denominator `D`, this module relates
+the associated real polynomial to an integer linear combination of first-kind
+Chebyshev polynomials. The weight at each positive degree is the sum of the integer
+numerators at the two opposite exponents. The degree-zero weight accounts for
+subtracting the rational constant `κ`.
+
+When the coefficient cache is valid up to the largest paired exponent, evaluating
+the integer coefficient list from the cache and dividing by `D` gives the value
+of the real polynomial minus `κ`.
+-/
 
 public section
 

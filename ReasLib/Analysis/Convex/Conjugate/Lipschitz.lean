@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Siyuan Shao, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Cofinite
@@ -9,6 +15,19 @@ import ReasLib.Analysis.Convex.SupportFunction.Separation
 import ReasLib.Analysis.Normed.Lp.Dual
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lipschitz bounds and the effective domain of the conjugate
+
+A proper convex function on real coordinate space has bounded conjugate
+effective domain exactly when the function is finite everywhere and globally
+Lipschitz. The least Lipschitz constant for the coordinate supremum norm is
+the supremum of the coordinate ℓ¹ norms on the conjugate effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 13.
+-/
 
 public section
 

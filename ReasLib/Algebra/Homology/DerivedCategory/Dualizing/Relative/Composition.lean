@@ -10,6 +10,13 @@ public import Mathlib.RingTheory.Flat.Stability
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Relative
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.ChangeOfRings
 
+/-!
+# Imports for relative duality under composition
+
+This module brings together stability of flatness, the relative dualizing
+imports, and the change-of-rings API for derived tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory

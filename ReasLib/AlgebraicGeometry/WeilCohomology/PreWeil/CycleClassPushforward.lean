@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.SchemeAxiomA8
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.SchemePushforward
 
+/-!
+# Imports for cycle classes and pre-Weil pushforward
+
+This module re-exports the scheme interfaces for axiom A8 and pre-Weil
+pushforward. Together they bring global-section spectra and pullback in each
+cohomological degree into the context with Chow cycle pushforward.
+-/
+
 @[expose] public section
 
 noncomputable section

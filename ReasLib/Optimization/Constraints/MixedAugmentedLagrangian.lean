@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.MixedConstraint
@@ -7,6 +13,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Augmented Lagrangians for mixed constraints
+
+Equality constraints contribute quadratic augmented terms. For each inequality the
+term is quadratic below the multiplier-to-penalty ratio and constant above it. With
+positive penalty parameters, eliminating nonnegative slack variables by pointwise
+minimization gives exactly this piecewise formula. The module also gives the projected
+inequality multiplier update and a coordinatewise test for reduction in constraint
+violation.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

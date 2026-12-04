@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChan
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Tensor.Right
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Monoidal
 
+/-!
+# Tensor products in cohomology base change
+
+This module re-exports the coefficient-ring, affine-chart, and stalk comparisons for
+cohomology base change. It also re-exports the right tensor construction for
+quasi-coherent derived objects and the monoidal structure for right derived tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

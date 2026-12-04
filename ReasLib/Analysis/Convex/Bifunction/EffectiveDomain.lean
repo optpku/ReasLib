@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
 public import ReasLib.Analysis.Convex.Bifunction.Orientation
+
+/-!
+# Effective domains of bifunctions
+
+For an extended-real-valued bifunction, the first effective domain consists of
+rows whose values are strictly above `-∞`. The second consists of columns whose
+values are strictly below `+∞`. Concavity in the first variable and convexity in
+the second imply convexity of the respective domains.
+
+In finite dimensions, if the product of the effective domains is nonempty,
+then each domain has nonempty relative interior.
+-/
 
 @[expose] public section
 

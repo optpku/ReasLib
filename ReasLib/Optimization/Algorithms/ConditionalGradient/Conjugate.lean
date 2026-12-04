@@ -12,6 +12,20 @@ public import ReasLib.Analysis.Convex.Conjugate.FenchelYoung
 public import ReasLib.Optimization.Optimality.StationaryPoint
 public import ReasLib.Optimization.Problems.GeneralizedConditionalGradient
 
+/-!
+# Fenchel conjugacy and the conditional-gradient gap
+
+The generalized conditional-gradient gap can be written as the Fenchel–Young residual
+for the regularizer evaluated at the current point and the negative gradient of the
+smooth term. Fenchel–Young equality characterizes vanishing of the gap by membership
+of the negative gradient in the regularizer's subdifferential. In finite dimensions
+this gives a stationarity test for the composite problem.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
+
 universe u
 
 open scoped Gradient

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Curvature
+
+/-!
+# Hessian matrix witnesses
+
+`HasHessianMatrixAt f x H` asserts that the Euclidean operator represented by `H`
+is the Fréchet derivative of the gradient of `f` at `x`. Such a witness implies
+differentiability of the gradient. Uniqueness of the derivative identifies the
+witness with `ConvexAnalysis.hessian f x` and its operator with `hessianAt f x`.
+
+## References
+
+* For the canonical Hessian matrix, see Wenyu Sun and Ya-Xiang Yuan,
+  *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 @[expose] public section
 

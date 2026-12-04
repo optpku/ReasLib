@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.DerivedBaseChange
 
+/-!
+# Ideal-sheaf annihilation and blowup cohomology
+
+This module re-exports the universal property of blowups, cohomology sheaves of
+derived modules on ringed spaces, and derived base change over affine schemes.
+The ideal-sheaf quotient theory included here equips a module sheaf annihilated by
+an ideal sheaf with a module structure over the quotient ring sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

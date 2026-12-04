@@ -12,6 +12,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Acyclicity
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology.MayerVietoris
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Affine open covers and cohomological bounds
+
+`Scheme.AffineOpenCover.HasCard` expresses the existence of a cover by
+`t` affine opens and is equivalent to the existence of a bundled affine
+open cover indexed up to equivalence by `Fin t`. On a quasi-compact
+scheme, finite affine open covers exist and `Scheme.AffineOpenCover.number`
+is their least cardinality.
+
+For a finite family of opens, `Scheme.AffineOpenCover.cohomologyBound` takes
+the maximum of the affine-cover number of each subfamily intersection
+plus the size of that subfamily, minus one in natural-number arithmetic.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

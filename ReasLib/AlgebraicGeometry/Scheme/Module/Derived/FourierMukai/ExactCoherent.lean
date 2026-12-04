@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Coherent.Compariso
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FourierMukai
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
 
+/-!
+# Fourier–Mukai functors and bounded coherent derived categories
+
+This module re-exports the coherent Fourier–Mukai and derived tensor, pullback,
+and pushforward interfaces for integral transforms. It also exports linearity and
+comparison for derived categories of coherent modules, together with single-degree
+embeddings and restriction of exact functors to bounded derived categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

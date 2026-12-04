@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,22 @@ module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Interval.Set.Basic
+
+/-!
+# Trust-region radius update intervals
+
+The admissible next radii depend on the reduction ratio and whether the
+trial step reaches the boundary. A rejected trial requires a positive
+radius at most the contraction factor times the current radius. A
+sufficiently successful boundary trial allows the radius to stay fixed
+or grow up to a capped bound. In the remaining case the next radius lies
+between the contracted and current radii.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

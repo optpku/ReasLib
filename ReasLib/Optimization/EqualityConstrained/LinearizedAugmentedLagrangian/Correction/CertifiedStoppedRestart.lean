@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,20 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedOutput
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestartCost
+
+/-!
+# Certified stopped restarts of the corrected method
+
+A certified restart attaches a finite analytic certificate to each
+stopped corrected attempt. The certificate gives a lower bound on the
+probability of acceptance and bounds the squared KKT residual integrated
+over the accepted event.
+
+The attempt count has a geometric tail and the restart terminates almost
+surely under the measurable localization and confidence assumptions.
+The bounds on expected work cover active iterations, derivative
+evaluations, primal and correction solves, and localization tests.
+-/
 
 public section
 

@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.RingTheory.Ideal.Cotangent
 
+/-!
+# Sections of the cotangent module of an ideal
+
+For an ideal `I` in a commutative ring `A` and an open subset `U` of `Spec A`,
+`Ideal.cotangentToSections` sends an element of `I` to its class in `I/I²` and
+then to the corresponding section of the associated sheaf over `U`.
+`Ideal.cotangentSectionsKernel` is the ideal of `A` consisting of the elements
+of `I` whose sections vanish on `U`.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

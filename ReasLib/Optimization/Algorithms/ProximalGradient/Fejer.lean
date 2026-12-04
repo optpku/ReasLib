@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
 public import ReasLib.Analysis.MetricSpace.Fejer
 import ReasLib.Optimization.Proximal.Optimality
+
+/-!
+# Fejér monotonicity of convex proximal gradient
+
+For a convex composite smooth problem, a proximal-gradient step taken with the constant
+curvature rule or B2 backtracking does not increase the squared distance to any
+minimizer. Applying this one-step inequality along the trajectory gives Fejér
+monotonicity with respect to the optimal set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

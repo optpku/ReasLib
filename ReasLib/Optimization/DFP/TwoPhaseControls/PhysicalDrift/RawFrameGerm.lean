@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawFrameSlope
@@ -6,6 +11,20 @@ import ReasLib.Analysis.Calculus.FiniteTaylorJet.UniformRemainder
 import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.ObservableGermTransport
 import ReasLib.Topology.Filter.UncurrySlice
 import Mathlib.Tactic.NormNum
+
+/-!
+# Raw relative-frame slope and angle near radius zero
+
+A neighborhood covered by the zero-radius branch and a domain with signed-frame
+data identifies the raw slope with the canonical slope. The same identification
+passes through arctangent to the raw angle, both jointly in parameter and radius
+and on each fixed-parameter slice. The slope and angle have constant term zero
+and linear term `-3 * r`.
+
+A common projection neighborhood with positive second-leg low gradient supplies
+the signed-frame data. The angle germ also transfers to the physical frame-angle
+observable.
+-/
 
 public section
 

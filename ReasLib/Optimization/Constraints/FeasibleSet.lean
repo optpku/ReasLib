@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -11,6 +17,25 @@ public import Mathlib.Tactic.FunProp
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Geometry.Manifold.Instances.Real
+
+/-!
+# Feasible sets for constrained optimization
+
+This module treats weak and strict inequality feasible sets and expresses Slater's condition
+as existence of a strictly feasible point. For finitely many continuous constraints, the
+strict feasible set lies in the interior, and a frontier point has a tight constraint.
+The module also treats linear equality slices, row-defined polyhedra, and feasible sets for
+simplex and dual optimization. Its feasible-ray lemma combines affine constraints with
+strict inequalities that persist locally by continuity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 3, 8, and 12.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapters 1 and 3.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 @[expose] public section
 

@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 public import ReasLib.RingTheory.Catenary.Field
 public import Mathlib.Algebra.Field.Defs
 
+/-!
+# Function fields and divisors on the projective line
+
+This module re-exports the standard affine chart coordinates `Y / X` and `X / Y` on the
+projective line, together with the maps on function fields induced by morphisms of integral
+schemes that preserve generic points. It also brings the principal-divisor and algebraic
+cycle constructions into scope, along with relative dimension functions defined using
+residue-field transcendence degrees.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

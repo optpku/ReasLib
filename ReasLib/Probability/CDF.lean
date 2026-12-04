@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -11,6 +16,23 @@ public import ReasLib.Probability.Expectation
 public import ReasLib.Probability.HasLaw
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.Order.AtTopBotIxx
+
+/-!
+# Cumulative distribution functions on the real line
+
+`finiteCdf` assigns to a finite measure the right-continuous function giving the
+mass of each closed lower half-line. Taking the Lebesgue–Stieltjes measure
+recovers the original measure. This correspondence gives bijections between
+probability measures and distribution functions, and between subprobability
+measures and defective distribution functions. The total mass is the supremum
+of the cumulative function.
+
+For real random variables the module relates distribution functions to laws,
+expectations, densities, and probability mass functions. Jumps give singleton
+masses, and the left limit uses open lower half-lines. For a nonempty finite
+sample the empirical CDF and its left limit count the proportions at or below
+and strictly below a threshold, respectively.
+-/
 
 public section
 

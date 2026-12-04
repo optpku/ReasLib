@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.LinearAlgebra.Matrix.Dual
+
+/-!
+# Translation and tilting of bifunctions
+
+Translating a bifunction shifts its parameter, while tilting subtracts a
+real linear functional of the objective variable. The section at the new
+parameter origin is the tilted original section at the translation point.
+The coordinate form uses the dot product to represent the linear tilt.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Convergence
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Terminal values of uniformly integrable martingales
+
+On a finite measure space, conditioning a terminal `L¹` class on each level of a
+discrete filtration produces a uniformly integrable martingale. If the terminal class
+is measurable for the supremum of the filtration, these conditional expectations
+converge to it in `L¹`.
+
+This construction is a linear equivalence from terminal `L¹` classes measurable for
+the supremum to the submodule of `L¹` processes admitting uniformly integrable
+martingale representatives.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

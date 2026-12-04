@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.SingularSystem
 public import ReasLib.Analysis.InnerProductSpace.Pseudoinverse
+
+/-!
+# Singular-system expansions
+
+A singular system for a continuous linear operator between Hilbert spaces
+expands its image in the left singular basis. Each coefficient is the
+corresponding right-basis coefficient of the input multiplied by the singular
+value. On the sum of the range and its orthogonal complement, the partial
+pseudoinverse has a right-basis expansion obtained by dividing the left-basis
+coefficients of the datum by the positive singular values.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 public section
 

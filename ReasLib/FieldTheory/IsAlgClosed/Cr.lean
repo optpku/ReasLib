@@ -9,6 +9,13 @@ module
 public import ReasLib.FieldTheory.Cr
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+/-!
+# The subfield of algebraic elements and algebraically closed fields
+
+This module re-exports the construction of the subfield of elements algebraic over the prime
+subfield, together with Mathlib's basic theory of algebraically closed fields.
+-/
+
 universe u
 
 @[expose] public section

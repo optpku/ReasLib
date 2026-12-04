@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.LinearAlgebra.Prod
 
+/-!
+# Injective hulls of modules
+
+`LinearMap.IsInjectiveHull` expresses that a map from a module into an
+injective module is an embedding with essential range. Essentiality means that
+every nonzero submodule of the target intersects the range nontrivially.
+`LinearMap.IsInjectiveHull.of` constructs the predicate from these two conditions.
+-/
+
 @[expose] public section
 
 universe u v w

@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Prod
+
+/-!
+# Integral operators from L² kernels
+
+A real kernel square-integrable for the product of two s-finite measures
+defines a continuous linear operator from `L²` of the first measure
+to `L²` of the second. Almost everywhere, its output is the integral
+of the kernel column against the input.
+
+The Cauchy–Schwarz inequality bounds the output pointwise by the input
+norm times the column norm. The column norms belong to `L²` of the
+second measure, giving a bound for the operator norm.
+-/
 
 open scoped ENNReal MeasureTheory
 open MeasureTheory MeasureTheory.Lp ContinuousLinearMap

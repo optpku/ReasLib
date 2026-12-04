@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Descent
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous.Quasicoherent
 public import Mathlib.CategoryTheory.Bicategory.Functor.Cat.ObjectProperty
 
+/-!
+# Quasi-coherence in the module-sheaf pullback pseudofunctor
+
+The scheme-module descent pseudofunctor assigns to each scheme its category
+of module sheaves, with pullback along morphisms. The definition
+`QCoh.descentObjectProperty` selects the quasi-coherent module sheaves
+in each of these categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory

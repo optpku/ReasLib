@@ -11,6 +11,13 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
 public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.MeromorphicStalk
 public import Mathlib.AlgebraicGeometry.Noetherian
 
+/-!
+# Imports for Cartier and Weil divisors
+
+This module brings together the interfaces for Cartier divisors and principal Weil divisors.
+It also re-exports meromorphic functions, function fields, and the Noetherian scheme API.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

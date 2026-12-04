@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
@@ -10,6 +15,32 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Gauges and Minkowski functionals
+
+The gauge of a set is described by the infimum of scales whose dilates
+contain the given vector. This module relates the real, extended-real,
+and `WithTop ℝ` versions, including their agreement under absorbency.
+For a convex set containing zero in its interior, the Minkowski gauge
+is finite and continuous, the real gauge is convex and positively
+homogeneous, and the strict unit sublevel set is the interior. If the
+set is also closed, the weak unit sublevel set recovers the set itself.
+
+The module also gives convexity of the extended-real gauge's epigraph,
+its scaling laws, and an upper bound on the gauge of a finite
+nonnegative combination by the corresponding combination of gauges.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 4, 5, and 15.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 8.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 3.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming* (2014), Section 6.3.2.
+-/
 
 @[expose] public section
 

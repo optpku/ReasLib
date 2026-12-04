@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.UpperShriek
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.InternalHom
 
+/-!
+# Hypotheses for the étale sheaf trace
+
+For a separated finite-type morphism with a chosen compactification, the
+trace is the counit of the adjunction between derived pushforward with
+compact support and exceptional inverse image. This file sets up that
+adjunction and its use with internal Homs by recording direct-image
+hypotheses for the compactifying factorization and tensor hypotheses on the
+derived categories of the source, ambient scheme, and target.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

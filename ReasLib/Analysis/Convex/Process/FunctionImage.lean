@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Image
 public import ReasLib.Analysis.Convex.Process.Indicator
+
+/-!
+# Infimal images under set-valued maps
+
+The infimal image of an extended-real function under a set-valued map takes
+the infimum of its values on the inverse fiber at each output point. An empty
+inverse fiber gives `⊤`.
+
+If the function never takes the value `⊥`, its infimal image agrees with the
+bifunction image formed using the indicator of the map's graph. The indicator
+is zero on the graph and assigns `⊤` off the graph.
+-/
 
 @[expose] public section
 

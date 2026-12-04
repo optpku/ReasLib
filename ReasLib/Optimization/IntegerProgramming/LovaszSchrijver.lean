@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Star.Real
@@ -8,6 +14,25 @@ public import ReasLib.Analysis.Convex.Homogenization
 public import ReasLib.Optimization.IntegerProgramming.ZeroOnePoints
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lovász–Schrijver relaxations
+
+The linear Lovász–Schrijver operator uses symmetric matrix witnesses whose first
+column, remaining columns, and complementary columns belong to the homogenized
+cone of the relaxation. The diagonal entries agree with the first column. The
+semidefinite operator also requires positive semidefiniteness.
+
+The semidefinite relaxation contains the binary hull and lies in the linear
+relaxation. On convex sets the linear operator gives a descending sequence of
+iterates. The module also constructs Bernoulli second-moment witnesses when the
+point and all its single-coordinate binary updates lie in the convex hull.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.3.
+-/
 
 @[expose] public section
 

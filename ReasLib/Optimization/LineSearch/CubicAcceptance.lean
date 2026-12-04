@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Goldstein
 public import ReasLib.Optimization.LineSearch.Wolfe
 import Mathlib.Tactic.NormNum
+
+/-!
+# Line-search acceptance for a cubic profile
+
+For the profile `φ(t) = -2t³ + 21t² - 60t + 50`, the module evaluates
+the objective and slope at zero and at the trial length `1 / 2`. These
+values verify Armijo sufficient decrease and the Goldstein condition with
+coefficient `1 / 10`, and weak Wolfe acceptance with curvature coefficient
+`4 / 5`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

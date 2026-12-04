@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.ConvolutionSemigroup
 public import ReasLib.Probability.InfiniteDivisibility.CharacteristicFunction
 import ReasLib.Probability.InfiniteDivisibility.PowerLimits
+
+/-!
+# Convolution semigroups from infinitely divisible laws
+
+Every infinitely divisible probability law on the real line occurs at time one
+in a convolution semigroup indexed by nonnegative real numbers. The construction
+uses a continuous exponent obtained from convolution roots. At each time the
+characteristic function is the exponential of that exponent multiplied by time,
+so convolution corresponds to addition of times.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

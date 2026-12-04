@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCodeExistence
 public import ReasLib.NumberTheory.Diophantine.MvPolynomial
+
+/-!
+# Polynomial codes for Diophantine representations
+
+Suppose a multivariate integer polynomial represents a relation on finite tuples of
+natural numbers by existentially quantifying over its witness variables.
+`PolynomialCode.exists_code_representsNat` gives a code of arity at most the combined
+number of input and witness variables. The relation holds exactly when the code
+evaluates to zero on an input list followed by some witness list.
+-/
 
 @[expose] public section
 

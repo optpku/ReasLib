@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ConeCompositionBarrier
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.Convex.SelfConcordance
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Tactic.NormNum
+
+/-!
+# Second derivative of a cone composition barrier
+
+With the second coordinate held fixed, the second directional derivative splits
+into an outer Hessian term, a partial gradient pairing with the second derivative
+of the inner map, and β³ times the squared Hessian local norm of the base barrier.
+For β ≥ 1 the resulting sum with β² in place of β³ is a lower bound.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

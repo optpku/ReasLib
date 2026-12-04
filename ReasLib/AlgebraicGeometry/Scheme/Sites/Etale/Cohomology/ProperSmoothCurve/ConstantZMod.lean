@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.HigherDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.ConstantPullback
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Constant residue class coefficients for proper smooth curves
+
+This module brings together properness, smoothness, and geometric connectedness
+with constructible étale sheaves and higher direct images. It re-exports the
+canonical identification of the pullback of a constant abelian étale sheaf
+with the constant sheaf on the source, which applies to `ZMod n` coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

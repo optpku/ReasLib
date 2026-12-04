@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import ReasLib.Combinatorics.SimpleGraph.Lattice
+
+/-!
+# Open bonds on the integer lattice
+
+A configuration specifies unordered pairs of sites. Intersecting those pairs
+with the nearest-neighbor edges of `ℤ^d` gives the open subgraph for that
+configuration. The connection event for two sites consists of configurations
+in which the sites are reachable from one another.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 2.
+-/
 
 @[expose] public section
 

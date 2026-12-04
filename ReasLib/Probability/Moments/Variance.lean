@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Moments.Variance
+
+/-!
+# Variance and standard deviation
+
+Standard deviation is the square root of variance. For a square-integrable
+real random variable, variance is the minimum expected squared distance to a
+constant and is zero exactly when the variable equals its mean almost surely.
+A finite bound on extended variance gives square integrability, and together
+with a bound on the mean it controls the second moment.
+
+The variance of a finite sum expands into the sum of the individual variances
+and the off-diagonal covariances. For pairwise uncorrelated variables, only
+the individual variances contribute.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 5–7.
+-/
 
 public section
 

@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
 public import ReasLib.AlgebraicGeometry.Crystalline.Sheaf
 public import ReasLib.AlgebraicGeometry.Crystalline.Pushforward.Abelian
 
+/-!
+# Abelian functoriality imports for crystalline sites
+
+This module collects the crystalline setup morphisms, the small-site
+structure sheaf imports, and the ingredients for functoriality with abelian
+coefficients. It brings together families of sheaves on thickenings with
+the site theory of cover lifting and pullback, module sheaves, and the
+abelian pushforward imports.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

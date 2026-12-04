@@ -24,6 +24,17 @@ public import ReasLib.CategoryTheory.Pretriangulated.DeltaFunctor.Morphism
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 
+/-!
+# Connecting maps for projection formula comparisons
+
+`ProjectionFormula.boundaryMap` associates a connecting morphism to a short
+exact sequence of module sheaves and a delta functor into the derived
+category of abelian groups. It applies degree-`i` cohomology to the
+delta morphism and uses the cohomology isomorphism for the shift by one.
+The result goes from degree `i` of the third term to degree `i + 1` of the
+first term.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

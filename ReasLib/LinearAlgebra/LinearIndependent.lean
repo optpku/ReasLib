@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+/-!
+# Linear dependence and maximal independent subsets
+
+A dependent finite family over the reals has a vanishing linear combination with
+at least one strictly positive coefficient. The result is stated both for a family
+restricted to a finite set and for a family indexed by `Fin`.
+
+Over a division ring, an inclusionwise maximal linearly independent subset of a set
+spans the same submodule as the full set.
+-/
 
 @[expose] public section
 

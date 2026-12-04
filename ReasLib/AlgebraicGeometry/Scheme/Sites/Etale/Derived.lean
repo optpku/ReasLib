@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 
+/-!
+# Unbounded derived categories of abelian étale sheaves
+
+This module brings together the derived category of abelian sheaves and the
+inverse and direct image functors on the small étale site. It re-exports the
+construction of unbounded derived adjunctions with an exact left adjoint,
+together with the comparison isomorphisms for composition and homology of
+derived functors induced by exact functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 import ReasLib.Analysis.Convex.CrossPolytopeGeometry
 import ReasLib.Analysis.Convex.FiniteCombination
+
+/-!
+# Coordinate ℓ₁ balls as cross-polytopes
+
+In positive dimension, the closed coordinate ℓ₁ ball of nonnegative
+radius `r` centered at `x₀` is the convex hull of the signed basis
+vertices `x₀ ± r • eᵢ`. At positive radius every point of the ball has a
+representation by nonnegative weights on these vertices summing to one.
+At radius zero the ball consists of its center.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 open scoped BigOperators
 

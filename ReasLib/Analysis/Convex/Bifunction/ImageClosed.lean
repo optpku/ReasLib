@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Pairing
@@ -7,6 +13,20 @@ public import ReasLib.Analysis.Convex.Bifunction.Domain
 import ReasLib.Analysis.Convex.Bifunction.Closure.Sections
 public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.Jensen.BallExtrema
+
+/-!
+# Image-closed convex bifunctions
+
+An image-closed convex bifunction satisfies Rockafellar convexity, avoids
+negative infinity, and has decision sections fixed by the lower ball envelope.
+Graph-closed convex bifunctions without negative-infinite values satisfy this
+condition.
+
+Taking the Fenchel conjugate of the pairing at a fixed parameter recovers the
+corresponding decision section, so the sectionwise pairings determine the
+bifunction. Image closure also gives joint convexity on the packed parameter
+and decision coordinates, and properness gives a proper convex graph function.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosSemidefCone
@@ -8,6 +14,21 @@ import ReasLib.LinearAlgebra.Matrix.PosSemidef.Trace
 import ReasLib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
 import Mathlib.Tactic.Linarith
+
+/-!
+# Trace bounds for powers of positive semidefinite matrices
+
+For a positive semidefinite matrix `X`, a real symmetric direction `H`,
+and nonnegative exponents `p` and `q`, the mixed trace
+`trace ((X^p H X^q)ᵀ H)` is bounded by the Frobenius pairing of
+`X^(p+q)` with `H²`. The proof diagonalizes `X` and compares weighted sums
+of squared entries. An eigenvalue pairing bounds the Frobenius pairing.
+The powers of `X` use the nonunital functional calculus.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+-/
 
 public section
 

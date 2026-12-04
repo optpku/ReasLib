@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.QuadraticAffine
@@ -9,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exact line search for centered positive-definite quadratics
+
+At a nonzero point, completing the square along the negative-gradient ray
+gives the minimizing step size `(gᵀ g) / (gᵀ G g)` and the associated objective
+decrease. At the origin the profile is constant, and the canonical rule chooses
+zero. The closed-form rule defines a full exact gradient sequence and agrees
+with the recorded step sizes in exact steepest-descent runs with strict decrease.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

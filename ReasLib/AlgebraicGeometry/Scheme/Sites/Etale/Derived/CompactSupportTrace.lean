@@ -31,6 +31,17 @@ public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Geometric stalks for compact-support trace constructions
+
+For a rational point of a scheme over a finite field,
+`CompactSupportTrace.geometricStalkFunctor` takes an étale module sheaf to
+its stalk at the associated geometric point. The module also supplies
+inverse-image identifications for equal and composite scheme morphisms and
+brings together Frobenius actions, constructible complexes of finite Tor
+dimension, and traces on perfect complexes.
+-/
+
 public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

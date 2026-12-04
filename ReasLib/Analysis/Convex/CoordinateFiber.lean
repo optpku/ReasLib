@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.CoordinateUpdate
 public import Mathlib.Analysis.Convex.Basic
+
+/-!
+# Coordinate slices of convex sets
+
+Fixing all but one coordinate of a convex subset of Euclidean space gives
+a convex set of possible values of the remaining coordinate. The same
+convexity holds for the coordinate projection, where the other
+coordinates may vary.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 public section
 

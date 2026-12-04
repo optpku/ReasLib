@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Group.Convolution
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
+
+/-!
+# Convolution on the natural numbers
+
+The mass of a singleton `{n}` under a convolution is the sum of the products
+of the factors' singleton masses over all pairs of natural numbers adding
+to `n`. This is the finite antidiagonal formula for the law of a sum of
+independent natural-valued random variables.
+-/
 
 public section
 

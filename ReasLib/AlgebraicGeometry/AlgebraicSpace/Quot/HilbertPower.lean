@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Hilbert
 public import ReasLib.CategoryTheory.Monoidal.InvertibleTensorPower
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 
+/-!
+# Tensor power and polynomial imports for Quot
+
+This module extends the imports for Hilbert polynomials of Quot families with
+invertible objects in monoidal categories, tensor powers, and the definitions
+for evaluating polynomials.
+-/
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

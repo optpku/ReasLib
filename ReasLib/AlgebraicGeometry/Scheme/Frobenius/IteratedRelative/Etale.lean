@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.IteratedRelative.Basic
 
+/-!
+# Iterated relative Frobenius and étale morphisms
+
+This module brings together the étale relative Frobenius API and the basic
+constructions for iterating relative Frobenius. The latter concerns the maps
+from a scheme over a characteristic-`p` base to its successive Frobenius
+twists over that base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

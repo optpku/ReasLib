@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Cohomology.AssociatedGrade
 
 @[expose] public section
 
+/-!
+# Ideal-power slices in blowup cohomology
+
+This module re-exports the quotients `I ^ q / I ^ (q + m)` as modules over
+`A ⧸ I ^ m` and the transition maps between diagonal slices. It brings these
+together with associated graded methods for blowups and the relation between
+ideal annihilation of `Ext¹` and scalar factorization for two-term complexes,
+alongside the theory of projective-factor ideals.
+-/
+
 open CategoryTheory
 open scoped BigOperators
 

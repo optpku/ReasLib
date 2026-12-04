@@ -8,6 +8,17 @@ module
 public import ReasLib.Optimization.Proximal.RealValued.Basic
 public import ReasLib.Topology.Semicontinuity.CompactMinimizers
 import Mathlib.Analysis.Normed.Group.Uniform
+
+/-!
+# Compact proximal sets for real-valued functions
+
+A lower semicontinuous, bounded-below real-valued function on a proper normed
+additive group has a nonempty compact proximal set at every base point.
+Adding the quadratic penalty bounds the sublevel set through the base point.
+This sublevel set is closed and compact, and minimizing there gives all
+global minimizers of the proximal objective.
+-/
+
 public section
 open Set
 

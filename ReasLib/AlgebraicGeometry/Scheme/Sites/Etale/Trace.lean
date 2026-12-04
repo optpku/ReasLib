@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 
+/-!
+# Small étale sheaf context for trace maps
+
+This module re-exports the extension by zero context on small étale sites.
+It makes available restriction along étale morphisms, site pullback, and
+sheafification for presheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

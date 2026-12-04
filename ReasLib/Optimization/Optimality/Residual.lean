@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.FeasibleSet
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
+
+/-!
+# Residual objectives for inequality constraints
+
+The residual objective is the maximum of the gap above a reference
+objective value and all the inequality constraint values. A
+nonpositive residual gives a feasible point with objective at most
+the reference value. When the reference is the attained constrained
+minimum, the residual is everywhere nonnegative and its global
+minimizers are exactly the constrained minimizers.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*
+  (2017), Chapter 3.
+-/
 
 @[expose] public section
 

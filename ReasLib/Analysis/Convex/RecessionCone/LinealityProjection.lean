@@ -12,6 +12,20 @@ public import ReasLib.Analysis.Convex.RecessionCone.Lineality
 public import ReasLib.Analysis.Convex.RecessionCone.LinearImage
 import Mathlib.Tactic
 
+/-!
+# Projection along the lineality space
+
+A nonempty convex set in a finite-dimensional real coordinate space is the
+inverse image of its projection onto a complement of its lineality space.
+Faces of the image pull back to faces. For a closed convex set with finitely
+many faces, the projected set is closed, has finitely many faces, and has no
+nonzero direction in which it recedes both ways.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise Topology

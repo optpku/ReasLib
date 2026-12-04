@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -18,6 +19,21 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RawStepAd
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RawSignInvariance
 import ReasLib.Topology.Filter.UncurrySlice
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
+
+/-!
+# Uniform independent-radius expansions for the two-leg DFP map
+
+An analytic normal form agrees locally with the mixed two-leg update on
+the control strip `|b| < 1 / 4`, including the removable value at radius
+zero. Its Taylor coefficients give the radius through degree two and
+the recovered shape and high scale through degree one.
+
+The truncated germ interface converts these coefficient identities and
+joint regularity into uniform remainders on compact parameter sets.
+In particular, the radius remainder is cubic and the two transverse
+remainders are quadratic, with bounds uniform over the bounded control
+and coefficient sets.
+-/
 
 public section
 

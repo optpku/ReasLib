@@ -9,6 +9,19 @@ module
 public import Mathlib.Algebra.Homology.SpectralSequence.Basic
 public import ReasLib.CategoryTheory.Filtration.Exhaustive
 
+/-!
+# Finite abutment of cohomological spectral sequences
+
+Finite abutment equips each target object `H n` with a finite decreasing filtration.
+At each bidegree `(p, q)`, the incoming and outgoing differentials vanish on all
+sufficiently late pages, and the page entry is isomorphic to the graded piece at
+filtration index `p` of `H (p + q)`.
+
+The integer-indexed definition uses finite filtrations. In the first-quadrant
+version, the filtration of `H n` starts at the whole object in degree `0` and
+reaches zero in degree `n + 1`.
+-/
+
 @[expose] public section
 
 universe v u

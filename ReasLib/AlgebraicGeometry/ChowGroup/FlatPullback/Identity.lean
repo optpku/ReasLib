@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Relative
 public import ReasLib.AlgebraicGeometry.CycleGroup.FlatPullback.FiniteLocallyFree
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenImmersion
 
+/-!
+# Relative Chow groups and flat pullback in relative dimension zero
+
+This module collects the imports for flat pullback on relative Chow groups,
+flat pullback of cycles along finite locally free morphisms, and the
+relative dimension of open immersions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

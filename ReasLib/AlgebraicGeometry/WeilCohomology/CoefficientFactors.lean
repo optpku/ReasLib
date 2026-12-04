@@ -11,6 +11,17 @@ public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+/-!
+# Coefficient factors of graded modules
+
+The scalar-extension units along a finite family of ring maps combine into a
+comparison map from a module to the product of its scalar extensions, viewed
+over the original ring. When the coefficient ring splits as a product of
+fields, `intermediateBettiNumbersIndependent` states that the dimensions
+over the field factors agree in each degree strictly between zero and a given
+bound.
+-/
+
 @[expose] public section
 
 open CategoryTheory

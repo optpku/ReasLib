@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Order.Interval.Finset.Fin
+
+/-!
+# Eigenvalue comparison on a subspace
+
+For symmetric operators `T` and `U` on an `N`-dimensional real inner
+product space, suppose the quadratic form of `T` is bounded above by
+that of `U` on a subspace `S`. If `N + j ≤ dim S + i`, then the
+`i`-th decreasing eigenvalue of `T` is at most the `j`-th decreasing
+eigenvalue of `U`, with indices starting at zero. The dimension condition
+ensures a nonzero vector in the intersection of `S` and the two spectral
+subspaces used for comparison.
+-/
 
 public section
 

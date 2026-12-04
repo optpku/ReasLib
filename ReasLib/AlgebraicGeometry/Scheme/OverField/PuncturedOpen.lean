@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Punctured opens in schemes over a field
+
+The punctured open at a point of a scheme over a field is the complement of
+the point's closure. For a finite family of pointed schemes, the corresponding
+open of the product is the intersection of the inverse images of these
+complements under the product projections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

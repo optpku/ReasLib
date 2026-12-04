@@ -16,6 +16,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.FinitePresentat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Flat
 public import ReasLib.LinearAlgebra.Trace.Projective
 
+
+/-!
+# Imports for traces of finite syntomic morphisms
+
+This module collects the algebraic trace for finite projective modules and the
+facts about finite locally free and syntomic morphisms used in the scheme
+setting. It also brings together dualizability of locally free modules, base
+change for modules on ringed spaces, and the monoidal structure of scheme
+pullback.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

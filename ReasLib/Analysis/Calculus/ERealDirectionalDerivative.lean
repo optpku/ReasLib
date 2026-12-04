@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.EReal.Inv
@@ -6,6 +11,22 @@ public import Mathlib.Topology.Order.Monotone
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Extended-real directional derivatives
+
+For an extended-real-valued function on a real module, the upper right
+directional derivative is the infimum of the suprema of the difference
+quotients over intervals `0 < t < a`. When the quotients are monotone in
+positive step size, this derivative is their infimum and their limit at zero
+from the right.
+
+A bilateral derivative exists exactly when the right-hand limits in opposite
+directions exist and are negatives of each other, under the stated finiteness
+condition at the base point. Further lemmas give a common positive step for two
+strict upper bounds and translate bounds on a positive-step quotient into
+affine upper bounds on the function value.
+-/
 
 @[expose] public section
 

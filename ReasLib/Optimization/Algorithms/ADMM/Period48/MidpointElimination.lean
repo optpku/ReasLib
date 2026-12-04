@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.FractionFree
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.PivotData
+
+/-!
+# Fraction-free elimination from the recorded midpoint
+
+A scalar recurrence starts with the recorded midpoint matrix and continues
+fraction-free elimination from pivot index 48. It agrees entry by entry with
+the corresponding matrix recurrence. Its last 48 pivots are checked against
+the second half of the recorded pivot table.
+-/
 
 @[expose] public section
 

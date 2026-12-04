@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Opens
 
+/-!
+# The identity functor on open sets
+
+A continuous self-map that pulls each open set back to itself induces a
+canonical natural isomorphism from its inverse-image functor to the
+identity functor on open sets. Its components are the isomorphisms
+given by the corresponding equalities of open sets.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace TopCat

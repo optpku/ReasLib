@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Nat.Factorial.BigOperators
+
+/-!
+# Falling products and factorial bounds
+
+The real product of the factors `n - i` for `0 ≤ i < k` equals `n! / (n - k)!`
+when `k ≤ n`. If `n < k`, the factor at `i = n` makes the product zero.
+
+The module also proves the natural-number bounds `2 ^ n ≤ (n + 1)!` and
+`2 ^ (n - 1) ≤ n!`, with subtraction in the second exponent taken in `ℕ`.
+-/
 
 @[expose] public section
 

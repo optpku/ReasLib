@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.Algebra.Group.Subgroup.Ker
+
+/-!
+# Images of vertex groups under functors
+
+A functor between groupoids induces a homomorphism on the vertex group at each
+object. When `f` factors through `p` by a lift taking the chosen object to `e`,
+the image of the vertex group under `f` is contained in the image under `p` at
+`e`, after transport along the equality of the base objects. Membership in the
+transported image is equivalent to membership in the original image after
+conjugation by the isomorphism given by that equality.
+
+The module also gives an injective, carrier-preserving map from subgroups of the
+vertex group to subgroups of `End`, whose multiplication reverses the order of
+composition used in the vertex group.
+-/
 
 public section
 

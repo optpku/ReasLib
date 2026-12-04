@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Derived
 
+/-!
+# Imports for vanishing in principal-open Čech cohomology
+
+This module brings together cohomology sheaves of derived modules on ringed
+spaces and the derived principal-open Čech interface on schemes. The imports
+provide the cohomology sheaf in each degree, the maps induced on those
+sheaves, and the common closed zero locus of a finite family of global
+sections for use in support and vanishing questions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

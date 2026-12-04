@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.HermitianDeterminant
@@ -5,6 +11,17 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.D
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientEvaluation
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientNormalization
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentDivision
+
+/-!
+# Shifted supply determinants on the unit circle
+
+At the start and lower relaxation endpoints, the integer determinant
+convolutions evaluate on the unit circle to the determinants formed from the
+Laurent quotients. Each real determinant is the product of the two diagonal
+values shifted by the margin, minus the squared modulus of the cross entry.
+The module identifies these expressions with the shifted supply determinants
+at the two endpoints.
+-/
 
 @[expose] public section
 

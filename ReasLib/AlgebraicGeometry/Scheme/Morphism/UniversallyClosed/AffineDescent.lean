@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Finite.AffineDescent
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Integral.Approximation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Separated.Descent
 
+/-!
+# Affine descent for universally closed morphisms
+
+This module re-exports base change along inverse systems with affine transition
+morphisms and criteria for affineness involving affine diagonals. It brings these
+together with the theory of finite morphisms, integral approximation, and descent
+of separatedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

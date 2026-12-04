@@ -8,6 +8,13 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 
+/-! # Global sections on a ringed site
+
+This module reexports the basic API for sheaves of modules over a commutative ring sheaf on a
+site. This includes the underlying ring sheaf, the structure sheaf as a module over itself,
+and restriction of scalars along morphisms of commutative ring sheaves on the same site.
+-/
+
 @[expose] public section
 
 open CategoryTheory

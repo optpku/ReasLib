@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GamblerRuin
@@ -8,6 +14,23 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Spectrum of the gambler's ruin chain
+
+For the walk on `{0, …, N}` with absorbing endpoints and right-step probability
+`r`, the real spectrum consists of `1` and the modes `σ cos (kπ / N)` for
+`1 ≤ k < N`, where `σ = sqrt (4 * r * (1 - r))`. The nonabsorbing eigenvalues
+have modulus at most `σ cos (π / N)`.
+
+The characteristic polynomial comes from the determinant recurrence for the
+tridiagonal interior block. Scaled Chebyshev polynomials of the second kind give
+the interior factor and its cosine roots.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

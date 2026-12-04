@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,14 @@ module
 
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+
+/-!
+# Rational test factors for the refined ADMM endpoint
+
+This module defines the lower and upper test factors as exact rational numbers in
+the reals and computes their difference. It proves that the lower factor exceeds
+`377 / 200` and that the upper factor lies below both two and the period-48 threshold.
+-/
 
 @[expose] public section
 

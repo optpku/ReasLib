@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.DomainGeometry
@@ -11,6 +16,21 @@ import ReasLib.Analysis.Convex.Conjugate.Homogeneity
 import ReasLib.Analysis.Convex.Subdifferential.RelativeInteriorSupport
 import ReasLib.Analysis.Convex.Subdifferential.DirectionalClosure
 import Mathlib.Tactic.Linarith
+
+/-!
+# Fenchel conjugates and minimum attainment
+
+For a closed proper convex function, attainment of the infimum on every nondegenerate
+affine line puts zero in the closure of the Fenchel conjugate's effective domain.
+If the global infimum is unattained, the conjugate has no subgradient at zero,
+which also excludes zero from the relative interior of its domain.
+
+When the primal objective has a real lower bound and no minimizer, the conjugate
+has upper directional derivatives of negative and positive infinity at zero in
+a pair of opposite directions. When zero lies in the closure of the conjugate's
+domain outside its relative interior, the primal recession function is zero in
+some nonzero direction and strictly positive in the opposite direction.
+-/
 
 public section
 

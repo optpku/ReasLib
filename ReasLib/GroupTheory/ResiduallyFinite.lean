@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Group.End
 import Mathlib.Data.Finite.Prod
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.ResiduallyFinite
+
+/-!
+# Residual finiteness of automorphism groups
+
+The automorphism group of a finitely generated residually finite group
+`G` is residually finite. For a nonidentity automorphism, choose an element
+it moves and a finite quotient `Q` that distinguishes the two elements.
+Finite generation makes the set of homomorphisms from `G` to `Q` finite.
+The action by precomposition with inverse automorphisms then separates the
+chosen automorphism from the identity in a finite permutation group.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 4.
+-/
 
 public section
 

@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Set.Lattice
 public import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Finset.Max
+
+/-!
+# Monotone sequences of sets
+
+An increasing sequence of sets has its union as its limit, and a decreasing
+sequence has its intersection as its limit. Every finite subset of the space
+lies in a single stage of an increasing exhaustion. A decreasing sequence
+with empty intersection becomes empty once it has passed sufficiently far
+beyond a finite stage, and every decreasing sequence with empty intersection
+is eventually contained in any given cofinite set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 1, 2,
+  and 19.
+-/
 
 public section
 

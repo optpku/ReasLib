@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.MeasurableSpace.Exchangeable
@@ -7,6 +13,19 @@ import Mathlib.Logic.Equiv.Fintype
 import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Probability.IdentDistribIndep
+
+/-!
+# The Hewitt–Savage zero–one law
+
+For a measurable i.i.d. sequence, every event in its exchangeable
+sigma-algebra has probability zero or one. The sigma-algebra describes
+events determined by the sequence and invariant under finite permutations
+of its coordinates.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

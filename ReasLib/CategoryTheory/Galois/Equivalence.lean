@@ -8,6 +8,14 @@ module
 
 public import Mathlib.CategoryTheory.Galois.Equivalence
 
+/-!
+# The equivalence with finite continuous actions
+
+For a Galois category equipped with a fiber functor `F`, this module records the
+equivalence given by `functorToContAction F`. It identifies the Galois category
+with finite sets carrying a continuous action of `Aut F`.
+-/
+
 @[expose] public section
 
 universe u v w

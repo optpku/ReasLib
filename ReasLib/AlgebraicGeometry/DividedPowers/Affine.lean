@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import ReasLib.RingTheory.DividedPowers.Localization
 
+/-!
+# Ideals with divided powers on affine spectra
+
+For an ideal `I` in a commutative ring `R`, `DividedPowers.affineIdeal`
+constructs the corresponding quasi-coherent ideal sheaf on `Spec R` by
+transporting `I` along the isomorphism from the global sections of
+`Spec R` to `R`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

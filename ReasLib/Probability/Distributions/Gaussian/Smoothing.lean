@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import ReasLib.Probability.Kernel.Translation
 import Mathlib.Probability.Kernel.WithDensity
 import Mathlib.Tactic.Positivity
+
+/-!
+# Gaussian smoothing of probability measures
+
+Convolving a probability measure on `ℝ` with a centered Gaussian of positive
+variance gives a Lebesgue density. At each point, `gaussianSmoothedDensity`
+averages the Gaussian density over its center with respect to the original
+measure. The resulting density is finite, integrates to one, and is continuous
+and integrable when viewed as a complex-valued function.
+-/
 
 public section
 

@@ -13,6 +13,17 @@ public import ReasLib.Analysis.Normed.Convex
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
+
+/-!
+# Augmented Lagrangians for equality constraints
+
+The augmented Lagrangian adds a multiplier applied to the constraint residual
+and a squared-norm penalty to the objective. For a convex objective, an affine
+residual, and a nonnegative penalty coefficient, a point minimizes the
+augmented Lagrangian exactly when the negative derivative of the multiplier
+and penalty terms belongs to the objective's subdifferential at that point.
+-/
+
 public section
 noncomputable section
 

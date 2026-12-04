@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.Finiteness
@@ -7,6 +12,17 @@ public import Mathlib.Algebra.Order.Hom.Basic
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 
 import ReasLib.GroupTheory.FreeGroup.SchreierRank
+
+/-!
+# Takahasi's theorem on ascending chains in free groups
+
+An ascending sequence of finitely generated subgroups of a free group
+with uniformly bounded ranks eventually stabilizes. Its union then
+equals one of the stages. If a free basis of the union were infinite,
+one could choose more basis elements than the rank bound and find
+them all in a single stage. Projecting onto those generators would
+give a quotient of that stage with rank exceeding the bound.
+-/
 
 universe u
 

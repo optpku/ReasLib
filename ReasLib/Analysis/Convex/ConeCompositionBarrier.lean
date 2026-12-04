@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Defs
+
+/-!
+# The cone composition barrier
+
+`coneCompositionBarrier F Φ ξ β` adds the inner barrier `F x`, weighted
+by `β³` for a nonnegative parameter `β`, to the potential `Φ (ξ x, z)`.
+The map `ξ` acts on the first coordinate and leaves the second coordinate
+available to the outer potential.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 5.
+-/
 
 @[expose] public section
 

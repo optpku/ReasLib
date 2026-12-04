@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Calculus.ERealDifferentiability
 public import ReasLib.Data.Real.Positive
 public import ReasLib.Analysis.InnerProductSpace.Quadratic
 public import ReasLib.Order.Minimizer.EReal
+
+/-!
+# Quadratic curvature models for proximal gradient
+
+A proximal-gradient step minimizes a model obtained by linearizing the
+smooth term, keeping the extended-real penalty, and adding a positive
+quadratic in the displacement. Completing the square relates the model
+to the forward proximal objective by a positive scaling and an additive
+constant. If the quadratic model upper-bounds the smooth term at the
+successor, minimizing the model decreases the composite objective.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

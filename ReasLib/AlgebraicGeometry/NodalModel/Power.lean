@@ -11,6 +11,17 @@ public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import ReasLib.RingTheory.ReesAlgebra.BlowupChart
 
+/-!
+# Nodal models of exponent n
+
+For an element `π` of a commutative ring `R` and a natural number `n`, the
+standard affine model has coordinate ring `R[x,y]/(xy - π^n)`. The module
+defines the coordinate classes, the distinguished ideal `(π, x, y)`, and
+the structure morphism of the spectrum to `Spec R`. It also defines
+evaluation of the two polynomial variables at a pair of elements of an
+`R`-algebra.
+-/
+
 @[expose] public section
 
 noncomputable section

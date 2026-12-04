@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
+
+/-!
+# Diagonal rescaling on the natural numbers
+
+`Nat.diagonalThresholdEnvelope` replaces arbitrary natural-number thresholds by a
+nondecreasing sequence that dominates the thresholds and their indices.
+`Nat.diagonalRescaling` takes one plus the greatest index whose envelope has been reached,
+with a default index of zero. The resulting positive sequence is nondecreasing and
+tends to infinity, and its chosen index satisfies the original threshold once the
+zeroth envelope has been reached.
+-/
 
 @[expose] public section
 

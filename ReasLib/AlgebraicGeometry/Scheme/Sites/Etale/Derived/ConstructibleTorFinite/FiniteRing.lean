@@ -15,6 +15,16 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Constructible complexes with projective stalks over finite rings
+
+For a finite Noetherian coefficient ring, `constructibleProjectiveStalkComplex`
+requires a bounded complex of constructible étale module sheaves whose terms
+have projective stalks at every separably closed field-valued point.
+`FiniteRing.ConstructibleTorFinite` is the full subcategory of derived objects
+isomorphic to the image of such a complex under localization.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

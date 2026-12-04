@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.FrobeniusOperatorNorm
@@ -8,6 +14,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Frobenius bounds for rank-one corrections
+
+The Frobenius norm of an outer product is the product of the Euclidean
+norms of its factors. Right multiplication by a scaled rank-one projector
+complement gives an exact squared-norm formula in terms of the matrix
+action on the projector direction. When the scale is close to the squared
+norm of that direction, the formula yields a contraction estimate. A mixed
+outer product adds an error controlled by the relative difference between
+its two vectors.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 5.
+-/
 
 public section
 

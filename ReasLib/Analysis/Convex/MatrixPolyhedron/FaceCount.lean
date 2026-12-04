@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ExposedFace
@@ -14,6 +20,22 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Counting exposed faces of polyhedra
+
+A nonempty codimension-two exposed face lies in at most two facets, and a
+nonempty polyhedron has at most two facets if its dimension modulo lineality is
+at most one. The module bounds the number of zero-dimensional exposed faces by
+twice the number of one-dimensional exposed faces plus two. In ambient dimension
+`d ≥ 3`, the number of exposed faces of dimension at least `d - 1` is bounded by
+twice the number of exposed faces of dimension `d - 2` plus three.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 5.6.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Closed
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversallyClosed
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Representable.Property
 
+/-!
+# Universal closedness and representable morphisms
+
+This module imports closed and universally closed morphisms of algebraic stacks
+and algebraic spaces. It also exposes the framework for expressing properties of
+representable morphisms of categories fibred in groupoids by requiring the property
+on each representing morphism over a scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

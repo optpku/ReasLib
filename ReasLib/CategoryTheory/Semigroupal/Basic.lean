@@ -9,6 +9,17 @@ module
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Monoidal.Category
 
+/-!
+# Semigroupal categories
+
+A semigroupal category has a tensor bifunctor and a natural associator satisfying
+the pentagon identity. Every monoidal category gives a semigroupal category by
+forgetting its unit and unitors.
+
+This file defines tensor products of objects, morphisms, and isomorphisms, as
+well as left and right whiskering and tensoring endofunctors.
+-/
+
 @[expose] public section
 
 universe v u

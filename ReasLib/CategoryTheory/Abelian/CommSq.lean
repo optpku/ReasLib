@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Abelian.CommSq
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Commutative squares and exact sequences in abelian categories
+
+This module re-exports Mathlib's theory of finite exact sequences and the
+exact sequence associated with a pushout square in an abelian category.
+It also makes available reflexive quivers and the cross-reference
+attributes used to tag declarations with external references.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

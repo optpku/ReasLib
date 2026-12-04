@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.MixedInteger
 public import ReasLib.Optimization.Constraints.CuttingPlane
 public import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Mixed-integer cuts and cut application
+
+A mixed cut stores the two coefficient blocks and the right-hand side of a linear
+inequality. A valid cut separates a selected point when the inequality is strictly
+violated there. The module gives the associated halfspace and characterizes membership
+after applying a family of cuts as membership in the original set together with
+satisfaction of every cut.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 1.2.2 and 1.2.3.
+-/
 
 open scoped Matrix
 

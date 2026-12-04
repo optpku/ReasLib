@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Stopping
 public import ReasLib.Probability.Process.FuturePath
+
+/-!
+# Stopping-time slices and future paths
+
+On the event that the stopping time equals a finite time `s`, the stopped value
+is `X s` and the future path at offset `t` is `X (s + t)`. For commutative
+time addition, this path agrees with the ordinary future path from `s`.
+
+For countable partially ordered time, a coordinatewise measurable process has
+a measurable stopped value, including the default evaluation at infinity.
+With additive time, applying this result at each offset gives measurability of
+the future path after the stopping time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

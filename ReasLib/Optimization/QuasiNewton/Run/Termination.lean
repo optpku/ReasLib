@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.Run
+
+/-!
+# Stationary tails of quasi-Newton runs
+
+Once the recorded gradient norm is at most the stopping tolerance, the
+stationary continuation rule keeps every later iterate equal to the
+stopping point. Uniqueness of the gradient at that point also fixes every
+later recorded gradient.
+-/
 
 public section
 

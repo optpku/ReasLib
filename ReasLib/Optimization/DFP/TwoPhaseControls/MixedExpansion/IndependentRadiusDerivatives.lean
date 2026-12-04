@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
+
+/-!
+# First-step DFP derivatives in the independent radius
+
+Holding the control and transverse slope parameters fixed, this module
+differentiates the first-step normalized metric and gradient residuals at zero
+radius. It gives explicit derivatives for the three metric entries and the two
+gradient coordinates. Each derivative is proportional to the independent
+control parameter, with the shape and high-coordinate slopes entering through
+the changing input state.
+-/
 
 public section
 

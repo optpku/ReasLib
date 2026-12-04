@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gateaux.LineDeriv
 public import ReasLib.Analysis.Normed.DirectionalContinuity
 import ReasLib.Analysis.Calculus.LineDeriv.FDeriv
+
+/-!
+# Continuity and Gâteaux derivatives on open sets
+
+Gâteaux differentiability at a point of an open set gives continuity along
+each line through the point, for parameters whose images lie in the set.
+If a field of Gâteaux derivatives is continuous in the operator norm on
+the open set, it gives a Fréchet derivative at every point there.
+-/
 
 public section
 

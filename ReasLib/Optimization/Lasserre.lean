@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Data.Real.StarOrdered
@@ -5,6 +11,25 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Order
+
+/-!
+# Normalized Lasserre moment matrices
+
+The order-`t + 1` subset moment matrix is indexed by sets of size at most
+`t + 1`, with each entry given by the moment of the union of its two indices.
+The set `K_t` requires this matrix to be positive semidefinite and the
+empty-set moment to be one.
+
+For two bounded index sets, a zero moment on the first forces the union
+moment to vanish, and a unit moment on the first leaves the second moment
+unchanged under union. Consequently a set of size at most `2 * t + 2` has
+unit moment if all its singleton moments equal one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.4.2.
+-/
 
 public section
 

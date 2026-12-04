@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Noetherian
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.Local
 public import ReasLib.RingTheory.Gorenstein.Local
 
+/-!
+# Local Gorenstein rings and field extensions
+
+This module re-exports local Noetherianity and stalk comparisons for
+field-extension base change, including the residue-field comparison map.
+It also re-exports the definition of a Gorenstein local ring as a Noetherian
+local ring of finite injective dimension as a module over itself.
+-/
+
 @[expose] public section
 
 open CategoryTheory

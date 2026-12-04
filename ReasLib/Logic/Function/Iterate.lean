@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Logic.Function.Iterate
+
+/-!
+# Recognizing positive iterates of a function
+
+A family of endomaps agrees with the positive iterates of `ψ` if its term at
+index one is `ψ` and each subsequent term is obtained by composing on the left
+with `ψ`. The lemma applies to recurrences specified only at positive indices.
+-/
 
 public section
 

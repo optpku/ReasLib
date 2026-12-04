@@ -10,6 +10,24 @@ public import ReasLib.Analysis.Convex.ExposedFace
 public import ReasLib.Analysis.Convex.RecessionCone.Topology
 public import Mathlib.Geometry.Convex.Cone.Basic
 
+/-!
+# Extreme and exposed directions
+
+A nonzero direction of a half-line face of a convex set is an extreme
+direction. It is exposed when the half-line face is exposed by a linear
+functional. For convex cones the corresponding rays start at the origin,
+and every exposed ray is extreme.
+
+Extreme directions of a closed convex set belong to its recession cone.
+In Euclidean space, passing to the recession cone preserves extremality
+and exposure of these directions. A closed convex set with trivial
+recession cone has no extreme directions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 18.
+-/
+
 @[expose] public section
 
 section

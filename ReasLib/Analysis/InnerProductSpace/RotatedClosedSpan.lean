@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -13,6 +18,22 @@ import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Closed spans of even and rotated basis vectors
+
+An orthonormal sequence gives two closed subspaces, one spanned by the
+even-indexed vectors and one spanned by rotating each even–odd pair by a
+prescribed angle and taking its rotated even vector. Inner-product coordinates
+on the two spans show that their intersection is trivial when all angles
+lie in (0, π/2]. If the squared sines of the angles are summable, the
+algebraic sum of the two closed subspaces fails to be closed.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 3.
+-/
 
 public section
 

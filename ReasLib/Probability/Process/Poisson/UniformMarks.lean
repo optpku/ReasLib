@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.UnitIntervalGrid
@@ -5,6 +11,21 @@ public import ReasLib.Probability.Distributions.Poisson.Splitting
 public import ReasLib.Probability.Independence.IID
 public import Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic
 import Mathlib.Tactic.FinCases
+
+/-!
+# Poisson counts from uniform marks on the unit interval
+
+Select a Poisson number of independent uniform marks on `[0, 1]`,
+with the number independent of the sequence of marks. Counting the
+selected marks in `(0, t]` gives a nondecreasing process starting at
+zero. Its increments are independent, and the count on `(s, t]`
+has Poisson parameter equal to the intensity times `t - s`.
+The proof splits the selected marks among the cells of a finite time grid.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

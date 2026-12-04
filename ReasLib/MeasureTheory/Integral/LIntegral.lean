@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+/-!
+# Linearity and monotone convergence for lower integrals
+
+The lower integral of a linear combination of measurable extended nonnegative
+functions is the corresponding combination of their lower integrals. Monotone
+convergence on a measurable set is stated using measurability on the subtype
+of points in that set.
+
+An almost-everywhere nonnegative and increasing sequence of integrable real
+functions with uniformly bounded integrals is bounded almost everywhere as a
+sequence of real values.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 8.2.
+-/
 
 public section
 

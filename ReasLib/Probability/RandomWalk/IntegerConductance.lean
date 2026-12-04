@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.IntegerEnvironment
@@ -8,6 +14,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Geometric conductances for biased walks on the integers
+
+The edge from `x` to `x + 1` has conductance `(p / (1 - p)) ^ x`, with the
+same weight in both directions. For `0 < p < 1`, normalizing by the total
+conductance at each vertex gives the nearest-neighbor walk with right-jump
+probability `p`. The module proves irreducibility and evaluates the geometric
+series of resistances along the nonnegative half-line for `p > 1 / 2`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

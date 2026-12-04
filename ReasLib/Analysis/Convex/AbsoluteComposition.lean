@@ -13,6 +13,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Convex functions of coordinatewise absolute values
+
+For a real-valued function on the nonnegative orthant, composing with
+coordinatewise absolute value gives a closed proper convex function exactly
+when the original function is lower semicontinuous, convex, finite at the
+origin, and coordinatewise nondecreasing.
+
+The forward implication recovers monotonicity from convexity and invariance
+under coordinate sign changes. The reverse implication uses the coordinatewise
+triangle inequality and monotonicity.
+-/
+
 namespace ERealConvex
 
 /-- Pointwise triangle inequality for affine combinations: `| (1-t)x + t y |` is bounded by the

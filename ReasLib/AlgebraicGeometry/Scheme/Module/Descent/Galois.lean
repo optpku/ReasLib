@@ -13,6 +13,16 @@ public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
 public import Mathlib.CategoryTheory.Category.Cat.Terminal
 public import Mathlib.CategoryTheory.SingleObj
 
+/-!
+# Categorical indexing for Galois descent of quasicoherent modules
+
+For a field extension `K/k`, `index` regards each element of `Gal(K/k)`
+as an endomorphism of the single object in its locally discrete bicategory.
+The module also supplies a point of the chosen terminal category in `Cat`.
+These constructions provide categorical inputs for Galois descent of
+quasicoherent modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

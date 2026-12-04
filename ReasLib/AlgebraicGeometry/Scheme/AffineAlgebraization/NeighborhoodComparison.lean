@@ -16,6 +16,16 @@ public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Sections over neighborhoods in affine algebraization
+
+For an affine algebraization setup, `idealOnOpen` restricts the ideal sheaf to
+the open complement, and `OpenNeighborhoods` indexes the opens containing
+the resulting closed fiber. Given a module sheaf on the complement,
+`neighborhoodSectionsDiagram` sends each such open to its underlying set of
+sections, with restriction maps for inclusions of opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

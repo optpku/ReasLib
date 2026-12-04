@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 
+/-!
+# Zariski-local properties at the target
+
+This module reexports the basic API for properties of scheme morphisms that can be
+checked after restricting to an open cover of the target. It also provides the
+affine-target criterion for such properties through `HasAffineProperty`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

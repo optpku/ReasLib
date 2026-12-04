@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
@@ -6,6 +12,22 @@ public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Normalized subgradient steps
+
+A continuous-dual subgradient is converted to a vector by the Riesz map and
+normalized to give a direction of unit length when the subgradient is nonzero.
+The squared-distance identity gives a positive threshold below which steps
+from a nonminimizer move strictly closer to a minimizer. The module records
+normalized runs and geometric step-size schedules, and bounds the new squared
+distance when the subgradient satisfies an angle inequality.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

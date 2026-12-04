@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+
+/-!
+# Sub-probability measures
+
+The predicate `IsSubProbabilityMeasure` characterizes measures of total mass at
+most one. This bound gives an instance of `IsFiniteMeasure` for every
+sub-probability measure.
+-/
 
 public section
 

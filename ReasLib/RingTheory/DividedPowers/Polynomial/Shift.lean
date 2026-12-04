@@ -9,6 +9,15 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.Defs
 public import ReasLib.RingTheory.DividedPowers.Polynomial
 
+/-!
+# Finite sums of divided-power monomials
+
+The map `DPPolynomial.Finite.ofSupport` sends a finitely supported family of
+coefficients over `B` to the corresponding one-variable divided-power
+polynomial. It takes the basis vector in degree `m` to the `m`th divided power
+of the variable and extends `B`-linearly.
+-/
+
 @[expose] public section
 
 universe u

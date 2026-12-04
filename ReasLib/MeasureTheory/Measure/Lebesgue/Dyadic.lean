@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.Order.Floor.Ring
+
+/-!
+# Dyadic partitions of the unit interval
+
+At level `n`, the `2^n` half-open dyadic cells form a measurable
+partition of `[0, 1)`. Each cell has Lebesgue mass `2⁻ⁿ` and splits
+into the two consecutive cells indexed by `2k` and `2k + 1` at the
+next level.
+-/
 
 public section
 

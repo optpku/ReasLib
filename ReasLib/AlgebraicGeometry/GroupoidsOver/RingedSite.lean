@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Basic
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.AssociatedStructureSheaf
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.StructureSheaf
 
+/-!
+# Ringed sites of categories fibred in groupoids
+
+This module re-exports ringed sites and their morphisms, together with the
+structure sheaf constructions for categories fibred in groupoids over schemes.
+Over the big fppf site of a scheme, the inherited structure sheaf is obtained
+by precomposing the base structure sheaf with the projection.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

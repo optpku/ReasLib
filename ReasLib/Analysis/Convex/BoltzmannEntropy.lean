@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -13,6 +14,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.DenselyOrdered
+
+/-!
+# Boltzmann entropy on the real line
+
+The Boltzmann entropy function extends (x mapsto xlog x - x) from
+the positive ray by its limiting value zero at the origin and by
+positive infinity on the negative ray. It is lower semicontinuous,
+strictly convex on its effective domain ([0,infty)), and belongs
+to (Gamma_0(mathbb R)).
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, second edition (2017), Chapter 9.
+-/
 
 @[expose] public section
 

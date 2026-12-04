@@ -17,6 +17,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Properties
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree.Dualizable
 
+/-!
+# Algebraic forms for the closed-immersion Gysin construction
+
+For a ring map `g : A ⟶ B`, `Gysin.algebraicFormToExterior` maps a presented
+relative de Rham form of degree `p` to the `p`th exterior power of the module
+of Kähler differentials. In degrees zero and one it uses the canonical
+identifications with the coefficient ring and the module of differentials.
+The comparison belongs to the setting for constructing Gysin maps along
+closed immersions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

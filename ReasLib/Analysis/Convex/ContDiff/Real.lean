@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ContDiff
@@ -11,6 +17,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Continuously differentiable convex functions on the real line
+
+The exponential, the absolute power `t ↦ |t| ^ p` for `p > 1`, and the penalty
+`t ↦ |t| - log (1 + |t|)` are continuously differentiable and convex on the
+whole real line. For the functions built from absolute value, the module
+also handles differentiability at the origin.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Section 2.1.1.
+-/
 
 open Set Filter
 open scoped Topology

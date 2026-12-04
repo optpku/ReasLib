@@ -22,6 +22,21 @@ public import Mathlib.RingTheory.RingHom.Finite
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+
+/-!
+# Power maps of a node
+
+For a field `k` and positive integers `n` and `m`, the substitutions
+`x ↦ x ^ n` and `y ↦ y ^ m` preserve the relation `x * y = 0` and induce
+a finite endomorphism of the nodal coordinate ring `k[x, y] / (x * y)`.
+
+The generic fibre is obtained by tensoring the target ring with the source
+total quotient ring. It is finite and projective over that quotient ring.
+The module also constructs the map localized away from `x + y` and its
+image, and proves finiteness there under the stated unit hypotheses on
+the exponents.
+-/
+
 @[expose] public section
 
 open MvPolynomial

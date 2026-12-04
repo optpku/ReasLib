@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.EmpiricalDistribution
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+
+/-!
+# The law of an empirical measure
+
+A finite prefix of measurable samples on a finite alphabet defines a
+measurable empirical measure, so its distribution is a law on probability
+measures. For independent, identically distributed samples, evaluating
+this law on a measurable set amounts to evaluating the product law of
+the prefix on the tuples whose empirical measures lie in that set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

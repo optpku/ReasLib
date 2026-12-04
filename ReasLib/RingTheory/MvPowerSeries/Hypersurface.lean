@@ -13,6 +13,15 @@ public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
+/-!
+# Power series, ideal quotients, and cotangent extensions
+
+This module re-exports the formal differentiation and inversion imports for
+multivariate power series together with ideal quotient operations and
+finite-dimensional linear algebra. It also re-exports the cokernel models
+for the first extension group of the naive cotangent complex.
+-/
+
 @[expose] public section
 
 universe u

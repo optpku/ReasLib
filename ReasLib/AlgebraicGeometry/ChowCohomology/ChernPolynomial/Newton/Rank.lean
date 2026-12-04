@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton
 
+/-!
+# Rank in the augmented Newton polynomials
+
+This module re-exports the Newton polynomial family with the rank variable
+in degree zero. In positive degrees, the variables encode the Chern classes
+whose elementary symmetric interpretation gives the power sums.
+-/
+
 @[expose] public section
 
 namespace AlgebraicGeometry.ChernPolynomial.Newton

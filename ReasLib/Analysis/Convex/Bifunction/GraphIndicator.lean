@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.IndicatorPairing
@@ -10,6 +16,20 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator.Negative
 import ReasLib.Analysis.Convex.ExtendedIndicator
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
+
+/-!
+# Graph indicators of linear maps
+
+The convex indicator of the graph of a linear map has an adjoint equal to the negative
+indicator of the graph of its algebraic adjoint. Its value at dual functionals `q` and
+`p` is zero when `p = q.comp A`, and negative infinity otherwise.
+
+Graph indicators are proper and have convex output slices. For coordinate linear maps,
+infimal composition of their convex graph indicators gives the graph indicator of the
+composite map. Inverting the convex graph indicator of a coordinate linear equivalence
+gives the concave indicator of the inverse graph. Taking the concave adjoint then gives
+the convex graph indicator of the coordinate adjoint of the inverse.
+-/
 
 @[expose] public section
 

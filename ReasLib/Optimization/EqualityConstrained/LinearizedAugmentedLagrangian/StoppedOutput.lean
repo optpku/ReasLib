@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Integral.Prod
@@ -7,6 +12,20 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.UniformOutput
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic.NormNum
+
+/-!
+# Uniform output from a finite stopped attempt
+
+The squared KKT residual at the successor of an independent uniform index is
+integrated over successful attempts. For a horizon `K ≥ 2`, the pathwise
+residual sum gives a bound after averaging over the `K - 1` indices. A
+canonical certificate bounds this integral by the success probability times
+its residual bound per success.
+
+The output record law is the product of the uniform index law and the
+pushforward law of the finite stopped observable. Integrating the residual
+over these records gives the same success-restricted integral.
+-/
 
 public section
 

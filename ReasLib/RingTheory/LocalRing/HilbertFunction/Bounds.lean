@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.LocalRing.HilbertFunction
 
+/-!
+# Imports for bounds on local Hilbert functions
+
+This module re-exports the relation ideal for the associated graded ring
+presentation determined by two elements of the maximal ideal. The ideal
+consists of the polynomials over the residue field that vanish under the
+presentation map.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.GeometricMean.Hessian
 public import ReasLib.Analysis.Convex.Continuous
 public import ReasLib.Analysis.Convex.FunctionOn
+
+/-!
+# Convexity of the negative geometric mean
+
+In positive dimension, the negative geometric mean is convex on the
+nonnegative orthant. The proof extends the convexity on the positive
+orthant to the boundary by continuity. The extended-real function
+defined by assigning positive infinity outside the nonnegative orthant
+has that orthant as its effective domain and is convex.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4.
+-/
 
 public section
 

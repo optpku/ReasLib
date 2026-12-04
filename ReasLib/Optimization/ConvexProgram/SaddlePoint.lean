@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -12,6 +13,20 @@ public import ReasLib.Data.EReal.SaddlePoint
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lagrangian saddle points of ordinary convex programs
+
+A saddle point of the coordinate Lagrangian maximizes over multipliers at the
+given primal point and minimizes over primal points at the given multiplier.
+When the ambient constraint set is nonempty, such a pair consists exactly of
+a Kuhn–Tucker multiplier and a primal optimum.
+
+The module also characterizes saddle points by primal feasibility, nonnegative
+inequality multipliers, complementary slackness, and stationarity. Stationarity
+means that zero belongs to the subdifferential of the weighted objective plus
+the extended indicator of the ambient constraint set.
+-/
 
 public section
 

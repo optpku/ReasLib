@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CyclicSupport
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Bounds for stable sets on cyclic supports
+
+This module defines the right-hand sides used in stable-set inequalities on
+cyclic supports. The odd-cycle bound is `(n - 1) / 2` for a cycle of odd length
+`n`. The web bound is `⌊n / (k + 1)⌋` for a web of length `n` and width `k`.
+Both definitions use natural-number division before casting to `ℝ`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 @[expose] public section
 

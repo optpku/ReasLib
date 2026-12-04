@@ -15,6 +15,14 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
+/-!
+# Dualizing complexes and local ring conditions
+
+This module re-exports dualizing complexes in the derived category of modules together with
+the finite étale completion module for punctured spectra. The ring-theoretic imports supply
+module depth, Serre's regularity and depth conditions, minimal primes, and Krull dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory

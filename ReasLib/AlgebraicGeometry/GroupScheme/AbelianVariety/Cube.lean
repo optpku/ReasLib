@@ -16,6 +16,15 @@ public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
 public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
 
+/-!
+# Pullback comparison for the theorem of the cube
+
+In the setting of the theorem of the cube for line bundles on abelian varieties, this module
+gives a private comparison of iterated pullbacks of a module sheaf. If two morphisms agree
+after precomposition, the iterated pullbacks are canonically isomorphic via pullback along
+the common composite.
+-/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory CartesianMonoidalCategory

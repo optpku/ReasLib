@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Pushforw
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Affine
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 
+/-!
+# Koszul complexes and derived pushforward from principal opens
+
+This module gathers the Koszul factorization imports for principal opens, unbounded
+derived pushforward along open inclusions, and the affine description of derived
+quasi-coherent modules. It also re-exports the derived-category Ext groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

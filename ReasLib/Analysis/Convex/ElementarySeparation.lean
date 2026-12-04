@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.ElementaryVector
@@ -8,6 +13,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Elementary separation of interval boxes
+
+Given a subspace of a finite-dimensional real coordinate space and a box of
+nonempty real intervals, exactly one of two alternatives holds. The box meets
+the subspace, or a vector in the orthogonal complement has strictly positive
+dot product throughout the box. In the latter case the separating vector
+can be chosen elementary, with minimal support among nonzero vectors in the
+orthogonal complement.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 22.
+-/
 
 public section
 

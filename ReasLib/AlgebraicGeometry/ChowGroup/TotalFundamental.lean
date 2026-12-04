@@ -12,6 +12,16 @@ public import Mathlib.Topology.Sober
 public import ReasLib.AlgebraicGeometry.ChowGroup.Total
 public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Cycle
 
+/-!
+# Relative dimensions of irreducible components
+
+For a quasi-compact scheme locally of finite type over a universally catenary base
+with a dimension function, `relativeDimensionDegrees` is the finite set of values
+of the induced dimension function at the generic points of the irreducible
+components. It records the component degrees for the grading of relative Chow
+groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

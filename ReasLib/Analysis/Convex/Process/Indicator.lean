@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Process
@@ -8,6 +14,21 @@ public import ReasLib.Analysis.Convex.Bifunction.Domain
 public import ReasLib.Topology.Semicontinuity.EReal
 import ReasLib.Analysis.Convex.Function.LinearPreimage
 import ReasLib.LinearAlgebra.FinAppend
+
+/-!
+# Indicator bifunctions of convex processes
+
+Taking the extended-real indicator of each fiber gives a bifunction
+whose uncurried form is the indicator of the graph. For a convex process
+this bifunction is jointly convex and proper, and its projected effective
+domain is the process domain. Its real epigraph is closed exactly when
+the process is closed. The negative indicator uses negative infinity
+outside each fiber.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 39.
+-/
 
 @[expose] public section
 

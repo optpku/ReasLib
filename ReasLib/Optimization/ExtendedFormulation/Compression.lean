@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming
@@ -8,6 +13,17 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Compression of nonnegative lifts
+
+A feasible system `A x + F z = b` with `z ≥ 0` admits a mixed equality and
+inequality formulation with the same projection onto the visible coordinates
+`x`. Both the total number of rows and the total number of variables can be
+bounded by the original combined dimension of `x` and `z`. The proof selects
+independent equality rows and uses a basis of columns to express basic
+coordinates in terms of the free coordinates.
+-/
 
 public section
 

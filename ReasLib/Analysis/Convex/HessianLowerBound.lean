@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,16 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Analysis.Convex.FirstOrder
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+/-!
+# Strong convexity from a Hessian lower bound
+
+For a twice continuously differentiable function on a real Hilbert space,
+a global Hessian lower bound `m * ‖v‖²` gives a first-order lower bound with
+quadratic term `(m / 2) * ‖y - x‖²`. Along the segment from `x` to `y`,
+subtracting the corresponding quadratic leaves a convex scalar function.
+The first-order bound implies strong convexity with parameter `m`.
+-/
 
 public section
 

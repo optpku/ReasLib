@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Count
@@ -6,6 +12,21 @@ public import ReasLib.Probability.Process.Markov.Recurrence
 import ReasLib.Probability.Kernel.Singleton
 import ReasLib.Probability.Process.Markov.Irreducibility
 import ReasLib.Probability.Process.Markov.Restart
+
+/-!
+# Recurrence and communication of states
+
+In a countable Markov chain, a state reachable with positive probability
+at a positive time from a recurrent state is itself recurrent. The two
+states hit each other at positive times almost surely. This also gives
+almost-sure entrance into sets containing a reachable state. The module
+proves recurrence of finite irreducible chains and supplies a transition
+matrix formulation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

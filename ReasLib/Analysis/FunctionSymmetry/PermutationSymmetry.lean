@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Permutation
 public import ReasLib.Order.Rearrangement
 public import ReasLib.Analysis.FunctionSymmetry.SymmetricFunction
+
+/-!
+# Permutation-symmetric functions
+
+A proper extended-real-valued function of finitely many real coordinates
+is permutation symmetric when every coordinate permutation leaves its
+value unchanged. Sorting the coordinates in decreasing order gives a
+representative of each orbit. The module characterizes symmetry by
+equality of the function's values at each vector and its decreasing
+rearrangement.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,20 @@ public import ReasLib.Optimization.DFP.Polar.Recurrence
 public import ReasLib.Analysis.PSeries
 public import Mathlib.Analysis.SumIntegralComparisons
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+/-!
+# Scale tails for the polar DFP recurrence
+
+The prescribed cycle scale is `(startIndex + j) ^ (-1 / 3)`. It tends to zero,
+and its powers of order greater than three are summable. For a positive
+starting index, integral comparison gives leading terms `3 * scale j` and
+`(3 / 2) * scale j ^ 2` for the quartic and quintic tails, with errors
+bounded by the first summand of the respective tail.
+
+Reindexing the quartic sum over a full turn gives a sum between consecutive
+cubic endpoints, with leading term `3 / (N * (N + 1))` and error at most
+`N ^ (-4)`.
+-/
 
 public section
 

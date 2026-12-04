@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Topology.Compactness.Compact
 
+/-!
+# Quasi-compactness and noncompactness
+
+`TopologicalSpace.IsQuasiCompact` expresses that every open cover of the whole space
+has a finite subcover, with no separation hypothesis. The module also gives the
+negation of `CompactSpace` from a `NoncompactSpace` instance.
+-/
+
 @[expose] public section
 
 universe u

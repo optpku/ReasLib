@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Logic.Basic
 public import Mathlib.Data.Set.Basic
+
+/-!
+# Binary relations and equivalence classes
+
+A binary relation on a set can be represented as a set of ordered pairs or as a
+predicate on two elements of the subtype. This module gives the equivalence between
+these representations and defines the class of elements related to a given point.
+
+For a reflexive, symmetric, and transitive relation, every point belongs to its
+own equivalence class. Any class containing the point equals its own class, and
+two points are related exactly when their classes coincide.
+-/
 
 public section
 

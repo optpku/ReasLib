@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 
+/-!
+# Basic projective spectrum imports
+
+This module re-exports the scheme `Proj` of a graded ring, its structure
+morphism to the spectrum of the degree-zero ring, and its affine cover by
+the basic opens of positive-degree homogeneous elements. The affine charts
+are spectra of the degree-zero parts of the corresponding localizations.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.Conjugate.FenchelYoung
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
+
+/-!
+# Fenchel–Young inequality in coordinates
+
+The sum of a proper convex function and its Fenchel conjugate at primal and
+dual points bounds their dot product above. Equality characterizes subgradient
+membership under the dot-product identification with the algebraic dual. For a
+closed proper convex function, exchanging the primal and dual points gives the
+reciprocal subgradient relation for the conjugate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 30.
+-/
 
 namespace ERealConvex
 

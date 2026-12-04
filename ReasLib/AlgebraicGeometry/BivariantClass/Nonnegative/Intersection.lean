@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Nonnegative.Rational
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.Data.Finset.NatAntidiagonal
 
+/-!
+# Nonnegative rational grading for bivariant intersection
+
+This module pairs the closed-immersion interface for bivariant intersection
+with the framework for nonnegative rational bivariant classes. It also
+re-exports bilinear algebra and the finite antidiagonals that index pairs
+of nonnegative degrees with a fixed sum.
+-/
+
 public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.CoordinateProgram
@@ -9,6 +15,21 @@ public import ReasLib.Analysis.Convex.Bifunction.CoordinateAdjoint
 import ReasLib.Analysis.Convex.Bifunction.ObjectiveSections
 import ReasLib.Analysis.Convex.Bifunction.PolyhedralMarginal
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Kuhn–Tucker vectors for bifunctions
+
+A Kuhn–Tucker vector for a concave program is a linear tilt for which the joint and marginal
+suprema both equal the finite unperturbed value. Equivalently, the marginal is finite at zero
+and the negative of the multiplier belongs to its concave subdifferential there.
+
+For a convex bifunction the module also defines primal and dual Kuhn–Tucker vectors using
+the primal marginal and the marginal of the concave adjoint. For a closed convex bifunction,
+the negative of a primal multiplier maximizes the unperturbed dual objective, and a dual
+multiplier minimizes the unperturbed primal objective. For a closed proper convex bifunction
+with a polyhedral concave adjoint, finiteness of the adjoint marginal at zero gives a tilt
+whose supremum equals that value.
+-/
 
 open scoped Matrix
 

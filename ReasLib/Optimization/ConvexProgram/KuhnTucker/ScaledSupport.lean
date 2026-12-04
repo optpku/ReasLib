@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.ConvexProgram.KuhnTucker
@@ -13,6 +19,28 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Kuhn–Tucker multipliers from scaled support
+
+Dividing a supporting inequality by its positive objective weight gives
+nonnegative inequality multipliers and a Kuhn–Tucker objective bounded below
+by the primal value on the whole constraint set. A theorem of alternatives
+extends support from the affine-feasible slice by adding the affine inequality
+and equality coefficients.
+
+If the optimal value is above negative infinity and a feasible point in the
+relative interior of the constraint set satisfies all nonaffine inequalities
+strictly, the primal value is finite and a Kuhn–Tucker vector exists. Its
+negative supports the perturbation function at zero. The module also treats
+the cases of strict inequality-only feasibility and affine constraints, and
+characterizes primal optimality by a Lagrangian saddle point or by the
+Kuhn–Tucker point conditions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 28.
+-/
 
 public section
 

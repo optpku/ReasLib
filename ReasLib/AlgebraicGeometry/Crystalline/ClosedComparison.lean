@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 
+/-!
+# The closed subscheme as a crystalline base
+
+Given a crystalline base, `Base.closedBase` uses the closed subscheme cut out by
+its divided power ideal as the source, with the identity as the map to that closed
+subscheme. The construction requires that `p` act nilpotently on the ring of
+functions of each affine open of the closed subscheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

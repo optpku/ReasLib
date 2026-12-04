@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallySmooth
 
+/-!
+# Smooth and formally smooth scheme morphisms
+
+This module re-exports smoothness and formal smoothness for scheme morphisms.
+The formal smoothness condition asks that the induced ring map for every
+pair of compatible affine opens be formally smooth.
+-/
+
 @[expose] public section
 
 open CategoryTheory

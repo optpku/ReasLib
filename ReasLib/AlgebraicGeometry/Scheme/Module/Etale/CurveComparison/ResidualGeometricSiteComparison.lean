@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricSheafCohomologyAction
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
 
+/-!
+# Forgetting the Galois action in the geometric étale comparison
+
+For a field `k` and a finite commutative coefficient ring `A`,
+`ResidualGeometricSiteComparison.forget` takes a discrete `A`-module with
+continuous action of the Galois group of an algebraic closure of `k` to
+its underlying `A`-module. This is the forgetful functor used to view
+Galois-equivariant geometric étale cohomology as ordinary coefficient
+modules.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

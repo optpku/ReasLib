@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Restart
@@ -7,6 +12,20 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# KKT residuals of safeguarded LALM restarts
+
+For a single attempt, independence of the uniform selector identifies the
+success-restricted squared KKT residual integral with its counterpart under
+the uniform product law. On the event of first success at a given attempt,
+independence across attempts factors out the probability of all earlier failures.
+Summing over these events under almost-sure termination bounds the returned
+residual by the uniform conditional bound for successful attempts.
+
+The selected primal point and multiplier are almost everywhere measurable and
+form a stochastic ε-KKT pair at the safeguarded iteration threshold.
+-/
 
 public section
 

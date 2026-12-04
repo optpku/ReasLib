@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 
+/-!
+# The top cohomology map into a lower truncation
+
+For an integer-indexed cochain complex in an abelian category, the cohomology
+in degree `n` maps canonically to the degree-`n` term of the truncation in
+degrees at least `n`. The map is the inclusion of cohomology into opcycles
+followed by the identification of opcycles with that term of the truncation.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

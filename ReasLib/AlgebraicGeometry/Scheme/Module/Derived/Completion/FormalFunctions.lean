@@ -19,6 +19,16 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived completion and formal functions
+
+This module re-exports the constructions used to compare cohomology and adic
+completion for proper morphisms over Noetherian bases. Its imports cover
+coherent modules, thickenings defined by powers of ideals, and derived
+sections under flat pullback. Adic completion and Milnor triangles provide
+the algebraic and derived inverse-limit constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

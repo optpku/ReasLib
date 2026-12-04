@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Pul
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Tangent
 public import ReasLib.CategoryTheory.Functor.Exactness.ShortExact
 
+/-!
+# Pointwise exactness and tangent tensors
+
+This module re-exports semilinear maps on the tensors `N ⊗[B] F(B)`
+together with pointwise short exactness and the module of pairs with
+equal images in a pullback. Pointwise short exactness checks injectivity,
+exactness, and surjectivity on the components at each algebra. The imports
+also expose the general categorical language of short exact sequences.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -18,6 +18,17 @@ public import ReasLib.AlgebraicGeometry.NumericalType.ForkedSix
 public import ReasLib.AlgebraicGeometry.NumericalType.ForkedSeven
 public import ReasLib.AlgebraicGeometry.NumericalType.ForkedEight
 
+/-!
+# Linear and forked configurations in numerical types
+
+This module brings together weighted path configurations and several finite
+forked configurations. The predicate `NumericalType.IsForkedChainConfiguration`
+describes a path with a final vertex attached two positions back in the vertex
+ordering. All selected vertices have the same weight. The intersection
+between distinct selected vertices equals that weight along edges and is
+zero elsewhere.
+-/
+
 @[expose] public section
 
 namespace NumericalType

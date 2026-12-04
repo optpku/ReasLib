@@ -8,6 +8,18 @@ module
 
 public import Mathlib.AlgebraicGeometry.Scheme
 
+/-!
+# Sectionwise pullbacks of structure sheaves
+
+For a commutative square of schemes, each open in the target corner gives a square of
+rings of sections on its inverse images. The map `sectionMap` uses commutativity to
+identify the inverse images obtained by following the two paths around the square.
+
+The predicate `IsStructureSheafPullback` requires each such square of rings to be a
+pullback. Thus sections on the target open correspond to pairs of sections on the
+two adjacent inverse images that agree on the inverse image in the source corner.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

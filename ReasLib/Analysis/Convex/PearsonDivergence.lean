@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Perspective.FiniteSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Joint convexity of the Pearson divergence
+
+For vectors `x` and `y` in finite real coordinates, the Pearson divergence
+is the sum of `(xᵢ - yᵢ)² / yᵢ` when every `yᵢ` is positive, and is `⊤`
+otherwise. Each summand on that domain is the perspective of the scalar
+function `t ↦ |t - 1|²`. The finite coordinate perspective sum yields a
+convex real-height epigraph in the pair `(x, y)`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 8.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.Topology.Sober
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
 
+/-!
+# Scheme modules, fibers, and relative flatness
+
+This module re-exports the theory of scheme fibers, sober spaces and relative
+flatness of sheaves of modules. Scheme fibers describe the source over a point
+of the base, while sobriety supplies generic points for irreducible closed subsets.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

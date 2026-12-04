@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CuttingStockOptimality
@@ -6,6 +11,17 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Sparse optimal cutting-stock assignments
+
+When each item width is positive and fits on a roll, some roll-count
+minimizer uses at most `∑ i, log₂ (b i + 1)` distinct patterns, where
+`b i` is the demand for item `i`. Among exact-demand optima, choose one
+with minimum support. Equal production vectors from distinct subsets of
+the active patterns would permit an exchange reducing that support.
+Counting the possible production vectors gives the logarithmic bound.
+-/
 
 public section
 

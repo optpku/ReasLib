@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -8,6 +14,24 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Convex.Fiberwise
+
+/-!
+# Homogenization of convex sets
+
+The homogenized lift sends a vector `x` to `(1, x)`. Taking nonnegative
+multiples of lifts of points in the convex hull gives the cone used in the
+Lovász–Schrijver construction. The height-one slice recovers the convex hull.
+
+For a convex set in a real module, homogenization gives a convex set of
+pairs `(r, x)` with `r ≥ 0` and `x ∈ r • C`. At height one, intersections
+recover intersections of the original sets, fiberwise addition recovers
+Minkowski addition, and ordinary addition recovers the convex join for
+nonempty convex sets.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 3 (set homogenization).
+-/
 
 @[expose] public section
 

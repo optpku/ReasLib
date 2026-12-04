@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Data.Set.Defs
 public import ReasLib.Combinatorics.SimpleGraph.CliqueMatrix
+
+/-!
+# Stable-set covering for graph coloring
+
+The maximal stable sets of a finite simple graph are the maximal cliques
+of its complement. The covering formulation assigns one binary variable to
+each maximal stable set and requires at least one selected set through every
+vertex. Its objective counts the selected sets, and `objectiveValues`
+collects the counts attained by feasible selections.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 2.14.
+-/
 
 public section
 

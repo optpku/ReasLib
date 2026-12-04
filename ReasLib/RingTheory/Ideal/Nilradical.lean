@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.RingTheory.Nilpotent.Lemmas
+
+/-!
+# The nilradical under ring equivalences
+
+The nilradical of a commutative semiring is the ideal of its nilpotent elements.
+`RingEquiv.map_nilradical` shows that a ring equivalence maps the nilradical of
+its source onto the nilradical of its target.
+-/
 
 public section
 

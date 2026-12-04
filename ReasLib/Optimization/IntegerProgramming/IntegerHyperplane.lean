@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace
 public import Mathlib.RingTheory.Ideal.Operations
+
+/-!
+# Lattice points on integer hyperplanes
+
+An integer normal and a rational level define a real dot-product
+hyperplane. A Bézout relation for the entries of the normal gives a
+lattice point at every integer level by scaling the Bézout vector.
+In positive dimension, normals whose entries generate the unit ideal
+satisfy this condition.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 1 and 9.
+-/
 
 @[expose] public section
 

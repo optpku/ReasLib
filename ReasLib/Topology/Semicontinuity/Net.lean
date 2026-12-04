@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Upper semicontinuity and limits of nets
+
+A function into a complete linear order is upper semicontinuous at a point
+if and only if the limsup of its values along each net converging to that
+point is at most the function value there. If upper semicontinuity fails,
+one can choose a point with value above a fixed threshold in each
+neighborhood. Reverse inclusion orders these neighborhoods into a directed
+set, giving a convergent net whose limsup violates the bound.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 1.
+-/
 
 open Filter
 

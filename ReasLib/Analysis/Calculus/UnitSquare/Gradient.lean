@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -15,6 +16,21 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.Ring
+
+/-!
+# Within-gradients on the unit square
+
+The coordinate partials are the within Fréchet derivative applied to the
+two coordinate vectors. They define the squared gradient magnitude and the
+pointwise dot product of two gradients. The lemmas give the expansion and
+derivative of the squared magnitude along a perturbation, establish
+smoothness under suitable hypotheses, and identify the coordinate partials
+with derivatives within horizontal and vertical slices.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

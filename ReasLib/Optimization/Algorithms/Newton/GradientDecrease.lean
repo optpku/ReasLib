@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
@@ -7,6 +13,23 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic gradient decrease in Newton's method
+
+For a twice continuously differentiable, strongly convex objective on a
+finite-dimensional real inner product space, the Hessian is invertible
+everywhere. This allows Newton iteration on the stationarity equation.
+
+If the Hessian is `L₃`-Lipschitz and the strong-convexity modulus is
+`σ₂ > 0`, the module gives a quadratic gradient-norm bound for steps from
+the region `4 L₃ ‖∇f(x)‖ ≤ σ₂²`. It uses the Newton equation to cancel
+the linear part of the gradient expansion.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 4.
+-/
 
 public section
 

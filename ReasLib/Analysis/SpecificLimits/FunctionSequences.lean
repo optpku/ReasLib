@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
@@ -11,6 +17,27 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Pointwise and uniform limits of real function sequences
+
+Powers on the unit interval converge pointwise to zero below one and to
+one at the endpoint. The convergence is nonuniform, and the endpoint limit
+on the half-open interval depends on the order of the limits. Even powers
+likewise converge nonuniformly on `[-1, 1]`, and converge uniformly to
+zero on smaller symmetric closed intervals.
+
+Division by the index gives uniform convergence to zero on the unit
+interval. Sine perturbations of the identity converge uniformly by a
+reciprocal-frequency error bound. Continuous cutoff ramps give a
+discontinuous pointwise limit on the nonnegative ray, and bounded
+reciprocal cutoffs have an unbounded pointwise limit on the unit interval.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 3.2.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Sections 6.1 and 6.2.
+-/
 
 @[expose] public section
 

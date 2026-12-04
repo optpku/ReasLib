@@ -13,6 +13,19 @@ public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.RingTheory.Derivation.Basic
 
+/-!
+# Connections and their de Rham complexes
+
+A connection on a `B`-module `M` is an additive map from `M` to `M ⊗[B] Ω`
+satisfying the Leibniz rule for a derivation `D` with values in the one-forms `Ω`.
+An `ExteriorCalculus` supplies the wedge maps and differential identities that
+extend the connection to module-valued forms.
+
+Integrability is the vanishing of the curvature, the composite from `M` to
+module-valued two-forms. It implies that consecutive extended differentials
+compose to zero in every degree, giving the de Rham cochain complex of the connection.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

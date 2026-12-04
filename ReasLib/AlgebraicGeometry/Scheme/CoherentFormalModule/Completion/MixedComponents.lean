@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.CanonicalExiste
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import Mathlib.Topology.Irreducible
 
+/-!
+# Completion and irreducible components
+
+This module reexports coherent completion and its inequalities together with
+the theory of opens in Noetherian schemes and irreducible subsets. Its exports
+also cover the existence of canonical dualizing complexes and cohomological
+dimension for local cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

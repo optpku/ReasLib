@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTA
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
 import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
+
+/-!
+# Objective-gap rate for FISTA
+
+The FISTA comparison point mixes a minimizer and the current iterate
+using the reciprocal momentum. The accepted quadratic model and the
+momentum recurrence make the energy consisting of squared residual
+distance and a weighted objective gap nonincreasing.
+
+With constant curvature or B3 backtracking, the gap at positive
+indices is bounded by `2 α Lf ‖x₀ - x⋆‖² / (k + 1)²`, where `α`
+controls the curvature estimates relative to the smoothness bound `Lf`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

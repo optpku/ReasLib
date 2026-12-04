@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Dynamics.Ergodic.StrongMixing
@@ -11,6 +17,20 @@ import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Failure of strong mixing for irrational circle rotations
+
+Every tail of the orbit of zero under an irrational rotation meets a
+neighborhood of the antipode. At the corresponding times, the closed quarter-arc
+about zero is disjoint from its pullback. Its self-correlation therefore vanishes
+at arbitrarily large times, ruling out convergence to the strictly positive
+square of the arc's measure and hence strong mixing.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 @[expose] public section
 

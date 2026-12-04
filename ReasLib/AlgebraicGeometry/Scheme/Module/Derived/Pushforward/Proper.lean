@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
+/-!
+# Derived pushforward along proper morphisms
+
+This module brings together higher direct images of coherent sheaves for proper
+morphisms over locally Noetherian bases and the derived direct-image functor on
+ringed spaces. It reexports the bounded derived subcategories defined by a
+condition on each cohomology sheaf, as used for bounded coherent cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor

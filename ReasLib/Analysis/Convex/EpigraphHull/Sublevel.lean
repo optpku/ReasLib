@@ -11,6 +11,20 @@ public import ReasLib.Analysis.Convex.Sublinear.EReal
 public import Mathlib.Topology.Algebra.Module.Basic
 import ReasLib.Analysis.Convex.Sublevel
 
+/-!
+# Unit sublevels of convex hulls of functions
+
+For a family of nonnegative positively homogeneous extended-real functions
+on `ℝⁿ`, the closure of the unit sublevel of the function hull is the
+closed convex hull of the union of the individual unit sublevels.
+The epigraph argument uses upward closure in the height coordinate and
+positive scaling to move points at heights just above one to height one.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
+
 public section
 
 open scoped BigOperators Pointwise Topology

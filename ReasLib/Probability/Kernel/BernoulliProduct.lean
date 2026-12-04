@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
@@ -7,6 +13,22 @@ public import Mathlib.Probability.Independence.Kernel.IndepFun
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.Kernel.CondDistrib
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+
+/-!
+# The Bernoulli product kernel
+
+A parameter in the unit interval determines the joint law of a finite vector
+of independent Bernoulli trials with that success probability. These laws form
+a Markov kernel. Combining the kernel with the uniform parameter law gives a
+joint law whose second marginal is the uniform mixture of the product laws.
+For a uniform parameter and a Boolean vector with the required conditional
+independence and Bernoulli marginals, the regular conditional law of the vector
+agrees almost everywhere with this kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 8 and 14.
+-/
 
 public section
 

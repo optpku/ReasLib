@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Asymptotic regularization parameter choice
+
+The vanishing regime requires both the regularization parameter and the
+squared data error divided by that parameter to tend to zero. Relative to a
+benchmark sequence, asymptotic optimality means asymptotic equivalence, and
+order optimality allows a positive constant multiple of the benchmark.
+Mean-square convergence is the vanishing of the expected squared
+estimation error.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 6 and 7.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.FifteenPowerCache
@@ -16,6 +22,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.PowerCache1024
+
+/-!
+# Bernstein interval certificates for the lower determinant numerator
+
+This module gives strict positivity of the lower endpoint's determinant
+numerator polynomial on a collection of closed subintervals of $[-1,1]$.
+On each interval an affine substitution reduces the calculation to $[0,1]$.
+Exact integer checks identify the scaled substituted polynomial with a
+degree-512 Bernstein expansion, whose 513 weights are all positive.
+The coefficient identities are recovered from homogeneous Horner encodings
+using explicit coefficient bounds.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Extension
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 
+/-!
+# Extension and support for perfect complexes
+
+This module collects the interfaces for extension, cohomology detection, and
+support of perfect complexes. It also re-exports categorical retracts and the
+full subcategory of derived modules whose cohomology sheaves are
+quasi-coherent.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpace.Hom.IsFlat

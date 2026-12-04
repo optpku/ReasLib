@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 
+/-!
+# Factorization diagrams for finite-type approximation
+
+For morphisms `f : X ⟶ B` and `π : B ⟶ Bi` of algebraic spaces, a diagram
+factors `f ≫ π` through an intermediate space `W`. The under category of
+`f ≫ π` in the slice over `Bi` packages these factorizations as objects and
+the maps between intermediate spaces that preserve both legs as morphisms.
+The construction applies to arbitrary factorizations of the composite.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

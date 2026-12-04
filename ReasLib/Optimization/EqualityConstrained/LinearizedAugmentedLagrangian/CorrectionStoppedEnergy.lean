@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -10,6 +11,20 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionPathEnergy
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Stopped energies of a corrected stochastic run
+
+The stopped base-step and gradient-error energies sum squared norms over
+the finite horizon, integrating each term on the event that the run has
+survived through that index. A measurable localization set containing the
+initial point and satisfying the region condition gives integrability on
+these survival events.
+
+For a horizon of at least two, applying the pathwise energy estimate to
+the active prefix and integrating bounds the stopped base-step energy by
+the initial step allowance plus a multiple of the stopped error energy.
+-/
 
 public section
 

@@ -8,6 +8,17 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Cartesian
 
+/-!
+# Cartesian sections
+
+For a functor `p : C ⥤ D`, a section is a functor `σ : D ⥤ C` whose composite
+with `p` is the identity on `D`. The section is cartesian if, for every arrow
+`f : U ⟶ V` in `D`, the arrow `σ.map f` is strongly cartesian over `f`.
+
+`Functor.IsCartesianSection` expresses these two conditions, and
+`Functor.IsCartesianSection.of` constructs the predicate from proofs of them.
+-/
+
 @[expose] public section
 
 open CategoryTheory

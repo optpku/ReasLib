@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+
+/-!
+# Stochastic processes and sample paths
+
+`IsStochasticProcess` expresses measurability of the random variable at
+each time, for an arbitrary time index and measurable state space. Constant
+families satisfy this property. Fixing a sample gives a path, whose value
+at any time agrees with the corresponding process coordinate.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+/-!
+# Duality of stochastic processes
+
+For two process families started at their indexing states, a complex-valued
+duality function gives integrable observables by evolving either state
+while holding the other fixed. Duality requires the resulting expectations
+to agree at every time and initial pair. The relation can be specialized
+to a fixed starting state or transferred to the swapped families by
+transposing the duality function.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 26.
+-/
 
 public section
 

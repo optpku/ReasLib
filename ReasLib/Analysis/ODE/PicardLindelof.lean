@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.ODE.ExistUnique
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+
+/-!
+# Local existence and uniqueness for scalar ODEs
+
+The Picard–Lindelöf theorem on a closed rectangle applies to a continuous
+scalar vector field that is uniformly Lipschitz in the state variable. For
+initial data in the interior, it gives a solution on a symmetric closed time
+interval that stays in the rectangle. The solution is continuous on the closed
+interval, satisfies the differential equation in its interior, and is unique
+among curves with these properties and the same initial value.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 6, Section 6.3.
+-/
 
 public section
 

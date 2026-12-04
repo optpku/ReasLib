@@ -21,6 +21,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
 
+/-!
+# Attachment and collapse maps for rational tails
+
+For a chosen irreducible component of a scheme over a field, this module
+constructs the reduced component, the scheme-theoretic closure of its open
+complement, and their scheme-theoretic intersection. Evaluation at a point of
+the intersection maps global functions on the component to the residue field
+at that point. When evaluation is bijective, `canonicalCollapse` maps the
+component to the complementary closure through the spectrum of that residue
+field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

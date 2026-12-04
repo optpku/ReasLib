@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -14,6 +15,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Series.Dissipation
+
+/-!
+# Descent with summable perturbations
+
+For nonnegative sequences satisfying
+`α (n + 1) + β n ≤ (1 + γ n) * α n + ε n`, summability of the
+multiplicative errors `γ` and the additive errors `ε` implies that
+`α` converges and `β` is summable. A discrete Gronwall bound
+first controls `α`. Subtracting the accumulated perturbations then
+produces a decreasing sequence bounded below, and telescoping bounds the
+total descent.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 5.
+-/
 
 open Filter
 open scoped BigOperators Topology NNReal

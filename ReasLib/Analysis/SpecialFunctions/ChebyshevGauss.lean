@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss
 
 -- The proof of unweighted vanishing unfolds the weighted quadrature sum.
 import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss
+
+/-!
+# Discrete orthogonality on the Chebyshev–Gauss grid
+
+On the grid of angles `(2i + 1)π / (2n)`, the first `n` cosine modes are
+orthogonal for the unweighted sum. Their squared norms are `n` for the
+constant mode and `n / 2` for the other modes. Evaluating first-kind Chebyshev
+polynomials at the cosines of these angles gives the same identities.
+
+The module also gives vanishing sums for modes whose index is not divisible
+by `2n`, and a geometric-sum formula for the complex exponential modes.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 5.
+-/
 
 public section
 

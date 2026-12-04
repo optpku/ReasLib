@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,19 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.GermCongruence
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import all ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet
+
+/-!
+# Fourth-order graph defects for the two-leg DFP map
+
+The shape and high coordinates of the test graph have arbitrary cubic and
+quartic terms in the signed scale. The graph defect in each coordinate is the
+difference between the two-leg output and the value of the test graph at the
+updated signed scale.
+
+Scale stationarity removes the mixed scale and transverse terms needed in the
+calculation. The resulting fourth-order Taylor jets of both defects are explicit
+cubic-plus-quartic polynomials in the signed scale.
+-/
 
 public section
 

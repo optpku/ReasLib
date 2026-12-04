@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
+/-!
+# Centralizers in tensor products
+
+This module re-exports Mathlib's formulas for the centralizer of either tensor
+factor when the other factor is free over the base ring. It also exposes the Lie
+bracket given by the associative commutator, results relating flatness and
+torsion-freeness, and the principal ideal ring structure on commutative simple rings.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

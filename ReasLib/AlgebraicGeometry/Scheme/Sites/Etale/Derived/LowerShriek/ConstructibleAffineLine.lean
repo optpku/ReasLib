@@ -12,6 +12,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Compact support on the relative affine line
+
+This module sets up the study of constructibility for compactly supported
+direct image along the affine line over an affine base. It fixes a sheaf
+of modules over a Noetherian coefficient ring and a compactification of
+the projection. The hypotheses provide extension by zero into the
+compactification, the right-derived proper direct image and small étale
+inverse images over the line and its base.
+-/
+
 @[expose] public section
 
 open CategoryTheory

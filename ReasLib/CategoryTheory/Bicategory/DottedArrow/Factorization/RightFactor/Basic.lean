@@ -10,6 +10,18 @@ public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Construction
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Factorization
 public import ReasLib.CategoryTheory.Functor.MappingPath
 
+/-!
+# Factoring the right edge of a dotted-arrow square
+
+When the right edge of a square is `f ≫ g`, composing an outer diagonal with `f`
+gives the diagonal for the square with right edge `g`. The two comparison
+2-isomorphisms for that composite are obtained by whiskering and reassociating.
+
+Given a filler of the square with right edge `g`, `DottedArrow.leftFactorSquare`
+forms the remaining square with right edge `f`. Its bottom edge is the chosen
+diagonal, and its square comparison is the chosen filler’s upper triangle.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

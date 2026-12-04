@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.AffineFunction.CoordinateDual
@@ -15,6 +20,25 @@ import ReasLib.Analysis.Convex.ProperFunctionOn.Jensen
 import ReasLib.Data.EReal.Infimum.Separable
 import ReasLib.Data.EReal.RealTranslation
 import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel duality for convex bifunction composition
+
+For bifunctions `F(u, x)` and `G(x, y)`, infimal composition eliminates the shared
+variable `x` from `F(u, x) + G(x, y)`. Fixing input and output dual variables gives two
+marginals on the middle space. `Bifunction.primalMiddle` takes an infimum over `u`
+after adding the input pairing, and `Bifunction.dualMiddle` takes a supremum over `y`
+of the output pairing minus `G(x, y)`. Joint proper convexity of the respective
+factors gives convexity of the first marginal and concavity of the second.
+
+At reversed input and output slopes, eliminating `u` and `y` gives the difference
+of the two marginals on their common effective domain and `⊤` outside it. Shifting
+the middle argument of `G` translates the argument of the second marginal. On the
+dual side, the adjoints are expressed through convex and concave Fenchel conjugates,
+and their supremal composition is the supremum of the Fenchel dual objective.
+Intersecting relative interiors of the projected effective domains give the
+Fenchel qualification for the two marginals.
+-/
 
 @[expose] public section
 

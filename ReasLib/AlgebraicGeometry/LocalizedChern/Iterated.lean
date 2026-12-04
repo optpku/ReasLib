@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Pullba
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily.BaseChange
 
+/-!
+# Iterated intersections for localized Chern classes
+
+This module re-exports the scheme and bivariant settings for iterated
+intersections, including the total degree of an ordered nonempty family.
+It gathers bivariant composition and proper pushforward with the deformation
+and definedness interfaces for localized Chern classes. The exports also
+cover derived pullback and base change of the relative projective-line family.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

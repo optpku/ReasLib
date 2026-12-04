@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
@@ -6,6 +12,20 @@ public import Mathlib.Data.PNat.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.MeasureSpace
 public import Mathlib.Order.LiminfLimsup
+
+/-!
+# Large deviation bounds at integer speed
+
+For a sequence of measures on `ℝ` indexed by positive integers, the speed-`n`
+bounds compare `log (μ n s) / n` with the negative infimum of an extended-real
+rate over `s`. The upper bound uses the limit superior on closed sets and the
+lower bound uses the limit inferior on open sets. Their conjunction gives the
+large deviation principle for this sequence.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 @[expose] public section
 

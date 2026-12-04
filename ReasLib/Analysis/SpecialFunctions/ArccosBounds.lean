@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
+
+/-!
+# Lower bounds for the arccosine
+
+The arccosine is convex on `[-1, 0]`, so every tangent based at an interior
+point gives a lower bound on that interval. On `[-1, 1]`, the normalized value
+`arccos t / π` is bounded below by `(1 - t) / 2` times a uniform constant
+strictly greater than `0.87856`. This comparison is used in Goemans–Williamson
+rounding for weighted max-cut.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.2.
+-/
 
 public section
 

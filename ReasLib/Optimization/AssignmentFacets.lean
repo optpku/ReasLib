@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -13,6 +19,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Facets of the assignment polytope
+
+For `n ≥ 3`, the facets of the polytope of doubly stochastic matrices
+are exactly the faces obtained by setting a single entry to zero.
+An explicit matrix on each such face is strictly positive in all
+other entries. Perturbations of that matrix identify the direction
+space of the face as the kernel of coordinate evaluation inside the
+space of matrices with zero row and column sums.
+
+For `n = 2`, the facets are the two permutation-matrix endpoints
+of the segment. The `n = 1` polytope has no facets.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.18.
+-/
 
 public section
 

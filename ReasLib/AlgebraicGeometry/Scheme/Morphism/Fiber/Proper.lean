@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Scheme-theoretic fibers and proper morphisms
+
+This module re-exports Mathlib's construction of the fiber over a point by base change
+to its residue field. It also re-exports properness for scheme morphisms, defined by
+separatedness, universal closedness, and local finite type, along with its stability
+under base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

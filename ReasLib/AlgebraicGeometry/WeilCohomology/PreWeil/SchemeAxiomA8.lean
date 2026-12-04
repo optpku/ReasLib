@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections
 public import ReasLib.AlgebraicGeometry.WeilCohomology.GradedPullback
 
+/-!
+# Imports for axiom A8 of scheme pre-Weil cohomology
+
+This module makes the global sections of schemes over a field and the graded
+pullback maps in Weil cohomology available together.
+-/
+
 @[expose] public section
 
 noncomputable section

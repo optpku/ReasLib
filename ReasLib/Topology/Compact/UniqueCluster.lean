@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Separation.Hausdorff
+
+/-!
+# Convergence to a unique cluster point
+
+A net taking values in a compact subset of a Hausdorff space converges to
+its unique cluster point. Compactness supplies a cluster point for any subnet
+that stays outside a neighborhood of the proposed limit, so uniqueness
+forces eventual membership in every neighborhood of that limit.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, 2nd ed., Chapter 1.
+-/
 
 open Filter
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.Restriction
 
+/-!
+# Imports for cospans in bivariant theory
+
+This module re-exports the bivariant restriction module, including the
+limits used for fiber products of schemes. It also brings the Chow group
+modules for flat pullback and relative Gysin operations into scope.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

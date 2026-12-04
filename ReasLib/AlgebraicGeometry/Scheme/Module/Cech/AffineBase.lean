@@ -15,6 +15,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.Cover
 public import Mathlib.Algebra.Homology.TotalComplex
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Čech cochains over an affine base
+
+For a morphism `f : X ⟶ Spec A` and a family of opens of `X`,
+`rowOverSpecFunctor` forms an integer-graded Čech complex of `A`-modules from a
+module over the inverse-image structure sheaf. The scalar action on the Čech
+sections uses the identification of the global sections of `Spec A` with `A`.
+`rowOverSpec` applies this construction to an `𝒪_X`-module by restricting its
+scalars along `f`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

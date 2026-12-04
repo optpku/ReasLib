@@ -17,6 +17,19 @@ import ReasLib.Analysis.Convex.Set
 import ReasLib.Geometry.Convex.Cone.Hull
 import ReasLib.Set.Pointwise
 
+/-!
+# Closed convex hulls of unions of polyhedra
+
+The closed convex hull of a finite union of nonempty polyhedra is polyhedral.
+It is the union of weighted Minkowski sums indexed by the standard simplex.
+A positive weight scales the corresponding polyhedron, while a zero weight
+contributes its recession cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 open scoped BigOperators Pointwise
 
 namespace IsPolyhedralConvexSet

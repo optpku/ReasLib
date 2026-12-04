@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Defs
@@ -12,6 +17,20 @@ public import Mathlib.Tactic.NormNum
 public import ReasLib.Analysis.Calculus.Gradient.PiLp
 public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
+
+/-!
+# Smoothness from block partial gradients
+
+For a differentiable function on a finite ℓ² product of real Hilbert spaces,
+a slice that varies only one block has gradient equal to the corresponding
+block partial gradient. For a nonnegative function, block smoothness bounds
+the squared norm of that partial gradient by twice the block modulus times
+the function value.
+
+For a convex function, subtracting a supporting affine function gives the
+nonnegative auxiliary function needed to sum these estimates. The full
+gradient is Lipschitz with constant at most the sum of the block moduli.
+-/
 
 @[expose] public section
 

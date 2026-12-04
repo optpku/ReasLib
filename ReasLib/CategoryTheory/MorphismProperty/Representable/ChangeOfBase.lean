@@ -8,6 +8,16 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 public import Mathlib.CategoryTheory.Limits.Preserves.Yoneda
 
+/-!
+# Change of base for relatively representable presheaf morphisms
+
+Let `f : F ⟶ G` be a relatively representable morphism of presheaves. For maps
+`a : yoneda.obj A ⟶ G` and `b : yoneda.obj B ⟶ G`, a morphism `t : A ⟶ B`
+over `G` induces a map between the objects representing the pullbacks of `f`
+along `a` and `b`. The induced map commutes with the projections to `A` and
+`B`, and the resulting square over `t` is a pullback in the base category.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

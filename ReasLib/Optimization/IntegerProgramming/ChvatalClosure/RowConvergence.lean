@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace.Dimension
@@ -5,6 +11,23 @@ public import ReasLib.Optimization.IntegerProgramming.ChvatalClosure.ExposedFace
 public import ReasLib.Optimization.IntegerProgramming.IntegerHull.IntegralSystem
 import ReasLib.Analysis.Convex.MatrixPolyhedron.RationalFace
 import Mathlib.Tactic.Linarith
+
+/-!
+# Validity of integer hull rows after iterated Chvátal closure
+
+The row convergence argument starts from an integral bound valid on a rational
+polyhedron. If the bound is greater than the target integer hull bound, its
+equality face has no integer point. Under the convergence hypothesis for
+lower-dimensional rational polyhedra, the face disappears after finitely many
+closure steps. The bound can then be reduced by one. Repeating the argument
+makes each row of an integral presentation of the integer hull valid after
+finitely many steps.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.2.
+-/
 
 open scoped Matrix
 

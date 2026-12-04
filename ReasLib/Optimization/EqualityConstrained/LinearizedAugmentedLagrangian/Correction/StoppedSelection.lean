@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestart
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedOutput
+
+/-!
+# Output selection for a stopped restart attempt
+
+The output index selects a primal point and a multiplier from a finite
+stopped attempt. The paired index and attempt record has the reference output
+law. Evaluating the record gives the selected point and multiplier almost
+surely, and recovers the success indicator and the squared KKT residual
+restricted to success. The selected point and multiplier are almost everywhere
+measurable.
+-/
 
 public section
 

@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LinearImage
+
+/-!
+# Proper convexity under linear precomposition
+
+Precomposing a proper convex extended-real function on a real coordinate space
+with a linear map preserves proper convexity if the image meets the effective
+domain. In the reverse direction, proper convexity of the composite implies
+proper convexity of the original function when the map is surjective.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 26 and 30.
+-/
 
 @[expose] public section
 

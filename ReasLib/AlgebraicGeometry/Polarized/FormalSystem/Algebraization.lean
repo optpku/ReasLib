@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Polarized.FormalSystem
 
+/-!
+# Polarized formal systems for algebraization
+
+This module re-exports the setting for sequential polarized towers over
+inverse limits of rings. It brings together inverse systems of rings,
+proper flat schemes of finite presentation and their pullbacks, and the
+sheaf and ampleness tools for compatible invertible modules on the tower.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits

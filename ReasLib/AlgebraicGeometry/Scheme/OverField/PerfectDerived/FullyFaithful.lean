@@ -14,6 +14,14 @@ public import Mathlib.Topology.KrullDimension
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Triangulated.Functor
 
+/-!
+# Sheaf and functor tools for full faithfulness on perfect complexes
+
+This module re-exports skyscraper sheaves, coherent modules, and supports
+for use with perfect derived categories. It also exposes shifted morphisms,
+triangulated functors, and Krull dimension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

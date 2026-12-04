@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTARate
@@ -6,6 +12,23 @@ public import ReasLib.Optimization.ConditionNumber
 import ReasLib.Analysis.Convex.StrongConvexity.Minimizer
 import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Restarted FISTA for strongly convex objectives
+
+Strong convexity of the smooth term turns the FISTA objective-gap bound
+into a contraction from one restart to the next. For a cycle of length
+`N`, the contraction factor is `4 κ / (N + 1)²`, where `κ` is the
+ratio of the smoothness bound to the strong convexity parameter.
+
+Choosing `N = ⌈√(8 κ - 1)⌉` makes each cycle at least halve the gap.
+A logarithmic bound on the total iteration count then guarantees that
+the last completed restart is within the prescribed objective tolerance.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

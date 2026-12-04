@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.MixedInteger
@@ -8,6 +14,24 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Parity of integer vectors
+
+Reducing each coordinate modulo two gives a parity signature. Integer
+vectors with the same signature have an integer midpoint, and an
+injective family of signatures in dimension `n` has at most `2^n`
+members.
+
+In the plane, four lattice points with nonintegral pairwise midpoints
+occupy the four distinct parity classes. Their sum is even in each
+coordinate, so its half is a lattice point.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 6.
+-/
 
 public section
 

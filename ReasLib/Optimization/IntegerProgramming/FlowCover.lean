@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -16,6 +17,21 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Flow-cover inequalities for a single node
+
+A flow cover is a set of arcs whose capacities sum to more than the shared budget.
+Its inequality bounds cover flow plus a penalty for each inactive cover arc by that
+budget. The penalty is the positive part of the arc capacity minus the cover excess.
+The module proves validity on the single-node flow set and its convex hull, describes
+the tight face, and expresses the inequality in terms of normalized slacks.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 7.
+-/
 
 public section
 

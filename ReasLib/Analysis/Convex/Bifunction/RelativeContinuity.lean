@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Family
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 public import ReasLib.Analysis.Convex.Bifunction.Orientation
 public import ReasLib.Analysis.Normed.ClosedBall
 import Mathlib.Tactic
+
+/-!
+# Continuity on relatively open products
+
+A real-valued function that is concave in its first argument and convex
+in its second is jointly continuous on a product of relatively open
+convex Euclidean sets. It is Lipschitz on every closed bounded subset
+of that product. The proof obtains uniform bounds for the two families
+of sections over the compact coordinate projections, then combines
+their Lipschitz estimates using the triangle inequality.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 35.
+-/
 
 @[expose] public noncomputable section
 

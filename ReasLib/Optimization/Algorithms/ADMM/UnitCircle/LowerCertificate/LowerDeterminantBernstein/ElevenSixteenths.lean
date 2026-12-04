@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SixtyFourPowerCache
@@ -7,6 +13,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant positivity on `[11/16, 45/64]`
+
+The affine substitution `x = (44 + t) / 64` maps the unit interval onto this
+subinterval. A bounded integer encoding verifies the degree-512 Bernstein
+expansion after clearing denominators. Strict positivity of all the Bernstein
+weights yields strict positivity of the rational lower determinant polynomial.
+-/
 
 @[expose] public section
 

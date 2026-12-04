@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.Compositi
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Separated
 
+/-!
+# Proper pushforward and compact supports on the small étale site
+
+This module re-exports compact-support direct image in the proper and
+separated locally quasi-finite settings, along with restriction along
+open immersions. It also re-exports the composition isomorphisms for
+étale base change and abelian direct image, and the derived direct image
+of étale sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

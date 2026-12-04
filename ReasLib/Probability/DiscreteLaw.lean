@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Probability.HasLaw
@@ -6,6 +12,22 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Probability.HasLawExists
 import Mathlib.Probability.IdentDistrib
+
+/-!
+# Discrete laws and probability mass functions
+
+A random variable has a discrete law when its distribution is represented
+by a probability mass function. On a space with measurable singletons,
+the canonical mass at a point is the measure of its fiber. These masses
+sum to one and give a weighted-sum formula for the expectation of an
+integrable real variable.
+
+Measurable maps push the mass function forward, and a finite independent
+family with a discrete joint law has joint masses given by products of
+the marginal masses. The module also realizes finite probability vectors
+as common laws of i.i.d. sequences and recovers a mass function from any
+measurable natural-number-valued random variable.
+-/
 
 public section
 

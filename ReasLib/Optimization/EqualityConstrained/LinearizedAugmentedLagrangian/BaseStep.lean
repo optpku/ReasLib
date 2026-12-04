@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunConstruction
@@ -9,6 +14,25 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Bounds for a base linearized augmented Lagrangian step
+
+The primal step minimizes the linearized model, and the multiplier update
+adds the penalty times the constraint at the new point. Expressing the
+model stationarity equation using this updated multiplier introduces the
+constraint Taylor remainder. On a segment contained in the regularity
+region, the remainder is bounded quadratically in the step norm. The
+parameter inequalities then give bounds on the primal step radius and
+the updated multiplier under the respective gradient and regularity
+hypotheses.
+
+## References
+
+* Benqi Liu, Kangkang Deng, Zichen Wang, and Zaiwen Wen,
+  *A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical
+  Multiplier Updates*, Section 3.
+-/
 
 public section
 

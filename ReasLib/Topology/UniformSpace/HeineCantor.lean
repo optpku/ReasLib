@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.UniformSpace.HeineCantor
+
+/-!
+# Continuity on compact uniform spaces
+
+A map from a compact uniform space to any uniform space is continuous if and
+only if it is uniformly continuous. The forward implication is the Heine–Cantor
+theorem, and the reverse implication holds for all uniform spaces.
+-/
 
 namespace CompactSpace
 

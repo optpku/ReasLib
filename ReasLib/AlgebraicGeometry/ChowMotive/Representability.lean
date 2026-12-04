@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.ChowMotive.ChowGroup
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.CategoryTheory.Yoneda
 
+/-!
+# Tate degrees for corepresenting Chow groups
+
+The lemma `chowTate_degree` rewrites the Chow degree `i + m` of an
+object with Tate index `m` as the difference between the target index
+`m` and the source index `-i`. This is the graded Hom degree for maps
+from the Tate object of index `-i`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

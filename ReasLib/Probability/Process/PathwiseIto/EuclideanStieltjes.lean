@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathwiseIto.Euclidean
 public import ReasLib.Probability.Process.PathVariation.CovariationStieltjes
+
+/-!
+# The Euclidean pathwise Itô formula with signed Stieltjes measures
+
+When signed measures represent the pairwise quadratic covariations of a
+continuous Euclidean path, the Itô correction is one half the sum over
+coordinate pairs of the signed Lebesgue–Stieltjes integrals of the
+corresponding Hessian entries along the path. Under the stated
+regularity hypotheses, the increment of the function along the path
+is the pathwise Itô integral plus this correction.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

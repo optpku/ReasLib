@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.EnvelopeDescent
 
+/-!
+# Derived Chern class imports for pullback
+
+This module re-exports the envelope descent module for derived Chern
+classes. That module collects imports on derived pullback and the
+behavior of envelopes under base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

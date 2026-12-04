@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -5,6 +11,21 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic.Ring
+
+/-!
+# Rays and affine hulls of tableau relaxations
+
+The tableau equations determine the basic coordinates from the nonbasic ones.
+The point with all nonbasic coordinates zero is the base point, and each nonbasic
+coordinate gives one ray. The relaxation consists of the base point plus
+nonnegative combinations of these rays. Arbitrary real combinations give its
+affine hull, whose dimension equals the number of nonbasic coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.1.
+-/
 
 @[expose] public section
 

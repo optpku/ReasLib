@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Base
 public import ReasLib.RingTheory.DividedPowers.Category
 public import ReasLib.AlgebraicGeometry.DividedPowers.Affine
 
+/-!
+# Divided-power base imports for crystalline Frobenius
+
+This module brings together prime-local crystalline bases, the category of
+divided-power rings, and the ideal sheaf associated to an ideal on an affine
+spectrum. These imports provide the ring and scheme descriptions of the
+divided-power base used for Frobenius.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

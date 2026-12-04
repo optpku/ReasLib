@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Farkas
+
+/-!
+# Rational nonnegative solutions
+
+A finite row-vector system with rational coefficients and right-hand side
+has a nonnegative rational solution whenever it has a nonnegative real
+solution. The proof casts rational row multipliers into the reals and
+transfers the Farkas feasibility criterion back to the rationals. The module
+also provides the specialization to a two-column matrix.
+-/
 
 public section
 

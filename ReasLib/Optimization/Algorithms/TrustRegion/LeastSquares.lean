@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.Subproblem
 import Mathlib.Tactic.Ring
+
+/-!
+# Least-squares trust-region subproblems
+
+For a residual vector `r` and Jacobian `J`, the Levenberg–Marquardt
+trust-region model is half the squared norm of `J s + r`. Its quadratic
+form has constant term `‖r‖² / 2`, gradient `Jᵀ r`, and Hessian
+approximation `Jᵀ J`.
+
+A step solves the resulting subproblem precisely when it lies in the
+closed trust-region ball and minimizes the affine residual model there.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 @[expose] public section
 

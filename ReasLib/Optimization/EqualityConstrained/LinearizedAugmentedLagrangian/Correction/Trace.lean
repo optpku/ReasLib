@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -9,6 +10,19 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticRun
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Evaluation and solve counts for corrected LALM
+
+The deterministic trace records the exact gradient, base-model step, and
+correction at each transition. The length of a prefix gives the number of
+gradient evaluations, primal solves, and correction solves.
+
+For a stochastic prefix, each SPIDER refresh uses the refresh batch size in
+gradient evaluations, and each recursive update uses twice the inner batch
+size. Each transition counts two constraint evaluations, two Jacobian
+evaluations, one primal solve, and one correction solve.
+-/
 
 public section
 

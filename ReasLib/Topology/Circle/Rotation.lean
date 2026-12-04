@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Homotopy.Basic
+
+/-!
+# Rotations of the unit circle
+
+Right multiplication by a fixed unit complex number `c` is homotopic to the
+identity on the circle. A path from `c` to `1` supplies the multiplier at
+each time of the homotopy.
+-/
 
 public section
 

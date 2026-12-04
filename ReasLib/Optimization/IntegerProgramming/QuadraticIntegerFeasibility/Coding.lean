@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.QuadraticIntegerFeasibility
 public import Mathlib.Computability.Primrec.List
+
+/-!
+# Primitive-recursive coding of quadratic integer systems
+
+Equivalences with products and lists give primitive-recursive codings
+for linear terms, quadratic terms, constraints, and complete feasibility
+instances. The constructor lemmas show that building these objects from
+their raw index, coefficient, and list data is primitive recursive.
+-/
 
 @[expose] public section
 

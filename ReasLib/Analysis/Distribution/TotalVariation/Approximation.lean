@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.TotalVariation
@@ -8,6 +13,23 @@ import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Dual approximations of total variation
+
+A dual approximation takes the supremum of penalized divergence integrals over admissible
+test fields. For a continuous penalty that vanishes at zero, the fixed-field integral
+is affine in the `L¹` input and the supremum is convex as an extended-real function.
+The smooth norm and Huber approximations also satisfy convexity inequalities.
+
+On a finite-measure domain the smooth norm approximation lies above total variation
+with an additive error bounded by `β` times the domain volume. The Huber approximation
+lies below total variation with an additive error bounded by `ε / 2` times the volume.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

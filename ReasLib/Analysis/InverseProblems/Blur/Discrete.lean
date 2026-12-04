@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -6,6 +12,23 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Vec
 public import ReasLib.Analysis.InverseProblems.Blur
 import Mathlib.Tactic.Ring
+
+/-!
+# Discrete planar image blur
+
+Sampling a point spread kernel at pairs of grid points and multiplying by
+the cell area gives a four-index kernel. Discrete blur sums its weighted
+input pixels, and an observed image adds a noise array to that result.
+Indexing image vectors by pixel pairs represents the same blur by matrix
+multiplication.
+
+For a translation-invariant kernel on a midpoint grid, the sampled weights
+depend only on the signed output-minus-input pixel offsets.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 5.
+-/
 
 public section
 

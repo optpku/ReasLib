@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.K0.Ring
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Pullback
 
+/-!
+# Pullback of perfect complexes and K-theory
+
+This module re-exports the tensor product and Grothendieck group machinery for
+perfect complexes, together with derived pullback of perfect complexes on
+ringed spaces. Derived pullback preserves perfectness, as needed to pull back
+their classes in K-theory.
+-/
+
 @[expose] public section
 
 open CategoryTheory

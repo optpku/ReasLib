@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.BaseChange
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Derived base change and adjunction counits
+
+This module re-exports derived base change for schemes and the categorical
+constructions that take mates of squares of adjoints. The latter include an
+objectwise description of the base change map in terms of an adjunction counit.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

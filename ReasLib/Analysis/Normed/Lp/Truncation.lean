@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -10,6 +11,17 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Finite prefixes of square-summable sequences
+
+Truncation retains a sequence below a given cutoff and sets all later terms to
+zero. Its squared ℓ² norm is the finite sum of squared norms before the cutoff,
+and the prefixes converge pointwise to the original sequence. A uniform bound on
+their ℓ² norms gives square summability and the same bound for the full sequence.
+The prefix estimates also give square summability of a two-block sequence from
+square summability in each block.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Sites.Point.MorphismOfSites
 public import Mathlib.CategoryTheory.Sites.Point.Category
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LocallyConstantPullback
 
+/-!
+# Base-change adjunction for ambient étale sheaves
+
+For a morphism of connected schemes and finite ring coefficients, this module
+records the adjoint functor instances for base change on the small étale
+sites. Sheaf pullback is left adjoint to continuous direct image, so pullback
+preserves the colimits used to realize sheaves from representations.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.GeometricPoint

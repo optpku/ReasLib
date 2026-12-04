@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.CategoryTheory.IsConnected
+
+/-!
+# Connected categories and zigzags
+
+In a nonempty category, connectedness is equivalent to the existence of a zigzag
+between every pair of objects. The arrows along a zigzag may point in either
+direction. The theorem `CategoryTheory.isConnected_iff_zigzag` packages both
+directions of this characterization.
+-/
 
 @[expose] public section
 

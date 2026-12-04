@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
+
+/-!
+# Radon–Nikodym densities for signed measures
+
+A signed measure has a real integrable density with respect to a σ-finite
+measure exactly when it vanishes on every null set of the base measure.
+The theorem identifies this condition with vector-measure absolute
+continuity and takes the signed Radon–Nikodym derivative as the density.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 7.
+-/
 
 public section
 

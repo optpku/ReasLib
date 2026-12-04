@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Exponential.MGF
 public import ReasLib.Probability.Moments.Determinacy
 
 import Mathlib.Tactic.Linarith
+
+/-!
+# Moment determinacy of the exponential law
+
+A positive-rate exponential law has a finite absolute exponential moment at
+half its rate. Consequently, its characteristic function is real analytic
+on the real line, and any probability law with all absolute moments finite
+and the same raw moments equals this exponential law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

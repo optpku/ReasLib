@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Infima of Lagrangian slices
+
+The dual objective at a fixed multiplier is the infimum of the Lagrangian over
+the primal variable, with values in `WithBot ℝ`. It lies below every primal
+evaluation and equals the evaluation at any minimizer of the slice. If the
+slice takes values below every real threshold, its infimum is bottom.
+-/
 
 @[expose] public section
 

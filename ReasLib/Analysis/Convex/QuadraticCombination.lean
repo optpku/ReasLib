@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -9,6 +15,21 @@ import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Nonnegative combinations of two quadratic polynomials
+
+Suppose that at each real input at least one of two quadratic
+polynomials is nonnegative, and at least one of their quadratic
+coefficients is nonnegative. Then one fixed convex combination has
+nonnegative values on the whole real line and a nonnegative
+quadratic coefficient.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods:
+  Nonlinear Programming* (2006), Chapter 13.
+-/
 
 open Filter
 

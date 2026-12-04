@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
+
+/-!
+# The Newton step equation on a Hilbert space
+
+A displacement is a Newton step for a real-valued functional when the
+gradient at the base point plus the Hessian applied to the displacement
+vanishes. The module defines this relation on a real Hilbert space and
+gives its equivalent form as a linear equation for the displacement.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.IntCoefficients
@@ -9,6 +14,20 @@ import Mathlib.Data.List.Perm.Subperm
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Laurent expressions with integer numerators
+
+`Polynomial.RatLaurent.ofIntCoefficients` assigns the coefficient `p_i / D`
+to exponent `offset + i`. At a nonzero complex input `z`, the value is
+Horner evaluation of the integer numerator list multiplied by `z^offset / D`.
+The evaluation lemmas cover zero-padded addition, scaling, monomials, and
+convolution with added offsets and multiplied denominators.
+
+A symmetric exponent window can also be enumerated as zero followed by pairs
+`j, -j` for positive `j`. The permutation lemmas relate the dense numerator
+list to the corresponding paired Laurent terms.
+-/
 
 @[expose] public section
 

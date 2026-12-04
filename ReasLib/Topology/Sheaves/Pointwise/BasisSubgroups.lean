@@ -12,6 +12,20 @@ public import Mathlib.Data.Set.Restrict
 public import Mathlib.Topology.Sheaves.Sheaf
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Subgroups of pointwise products on a basis
+
+Given a family of abelian groups indexed by the points of a space, `BasisSubgroups` assigns a
+subgroup of the pointwise product to each basic open. Restriction along inclusions of basic
+opens preserves membership in the assigned subgroups. The full pointwise products give one
+such assignment.
+
+A tuple over any open is locally admissible if each point has a basic neighborhood within
+that open on which the restricted tuple belongs to the assigned subgroup. On the discrete
+two-point space with integer fibres, the module gives an assignment that admits every tuple
+on proper opens and only the zero tuple on the whole space.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace

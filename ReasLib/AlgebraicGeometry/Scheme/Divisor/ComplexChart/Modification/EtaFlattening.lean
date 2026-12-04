@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Modification
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Modification.FiniteFreeLocus
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for eta flattening after divisor-chart modification
+
+This module brings together the eta-flattening imports for divisor charts and the
+modification imports for perfect complexes. It re-exports the interfaces for
+perfectness under derived eta and for the locus where cohomology stalks are finite free.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory RingedSpace.ModuleDerived

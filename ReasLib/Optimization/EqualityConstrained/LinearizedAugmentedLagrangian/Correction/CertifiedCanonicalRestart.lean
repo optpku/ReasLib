@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -11,6 +12,19 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.CanonicalRestart
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.CertifiedStoppedRestart
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedScheduleCertificate
+
+/-!
+# Certified canonical restarts for corrected LALM
+
+A certificate for a stopped SPIDER attempt pulls back along each measure-preserving
+noise projection of the countable restart product. Every copy inherits the same
+residual bound per unit of success probability, and the construction supplies
+independent attempts with uniform output selectors.
+
+The module constructs certificates from a scheduled corrected run. It also gives
+a construction from finite path and exit controls together with a bound on the
+success-restricted residual numerator.
+-/
 
 public section
 

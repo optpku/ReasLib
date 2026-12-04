@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver.LiftProject
 public import ReasLib.Optimization.IntegerProgramming.SequentialConvexification
+
+/-!
+# Finite convergence of the Lovász–Schrijver operator
+
+For a polyhedron in the `n`-dimensional unit cube, `n` applications of the
+linear Lovász–Schrijver operator give the convex hull of its binary points.
+The iterates form a descending chain containing that hull. Comparing each
+iterate with the corresponding stage of sequential convexification gives the
+reverse inclusion at the final stage.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.3.
+-/
 
 public section
 

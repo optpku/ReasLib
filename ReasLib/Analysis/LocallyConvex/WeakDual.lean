@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.LocallyConvex.Separation
+
+/-!
+# Closed convex membership in the weak dual
+
+A continuous linear functional belongs to a weak-* closed convex set if
+and only if, in every direction, some functional in the set has an
+evaluation at least as large. Hahn–Banach separation gives the converse
+because every continuous linear functional on the weak dual is evaluation
+at a vector of the original space.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 public section
 

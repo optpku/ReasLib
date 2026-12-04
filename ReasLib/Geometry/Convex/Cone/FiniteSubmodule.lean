@@ -9,6 +9,16 @@ module
 public import ReasLib.Geometry.Convex.Cone.PositiveSpan
 import Mathlib.Tactic
 
+/-!
+# Finite conic generators for real coordinate subspaces
+
+The coordinate cone `cone n S` is monotone in its generating set `S`.
+Every real subspace of `Fin n → ℝ` admits a finite set of vectors in the
+subspace whose coordinate cone contains the subspace. The proof takes a
+basis and its negatives, so coefficients of either sign can be represented
+using nonnegative multiples of these generators.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise Topology

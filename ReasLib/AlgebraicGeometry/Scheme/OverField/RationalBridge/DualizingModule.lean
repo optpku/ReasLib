@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal.Properties
 
+/-!
+# Duality tools for rational bridges
+
+This module re-exports the rational bridge contraction setup together with
+Riemann–Roch for curves, pullbacks of invertible modules, and proper dualizing
+complexes for curves. It also exposes nodality and related scheme properties.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

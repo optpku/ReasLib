@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Derivative and gradient of the Hilbert space norm
+
+At a nonzero point `x` in a real Hilbert space, the Fréchet derivative of the norm
+pairs a direction with the unit vector `‖x‖⁻¹ • x`. That unit vector is the gradient
+of the norm at `x`. The derivative formula follows by taking the square root of
+the squared norm near `x`.
+-/
 
 public section
 

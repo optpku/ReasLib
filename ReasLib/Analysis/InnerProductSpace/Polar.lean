@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Analysis.LocallyConvex.Polar
+
+/-!
+# Polar submodules and orthogonal complements
+
+For the real inner-product bilinear form, a vector belongs to the polar
+submodule of `L` exactly when it pairs to zero with every vector in `L`.
+Thus this polar submodule equals the orthogonal complement of `L`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 3.16.
+-/
 
 public section
 

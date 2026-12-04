@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 public import ReasLib.CategoryTheory.Pretriangulated.Homological.ShiftVanishing
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Perfect complexes and cohomological boundedness
+
+This module gathers the triangulated closure properties of perfect complexes
+with coherent sheaves on locally noetherian schemes and smooth and proper
+morphisms. It re-exports criteria for the values of a homological functor to
+vanish on shifts outside a bounded range.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

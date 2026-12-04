@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Pi
 public import ReasLib.Data.EReal.Function
+
+/-!
+# Sectionwise convexity and concavity
+
+Jensen convexity and concavity for extended-real-valued functions on a
+set compare convex combinations that remain in the set. A
+concave-convex bifunction has concave first-variable sections and
+convex second-variable sections. A convex-concave bifunction reverses
+those inequalities. When both conditions hold on the whole spaces,
+every section in either coordinate satisfies both Jensen inequalities.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

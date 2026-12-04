@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WeakOracle
 import ReasLib.Analysis.Convex.WeakOracleExistence
+
+/-!
+# Reductions between weak optimization and weak separation
+
+The two reduction structures convert an oracle for one weak problem on a
+circumscribed convex set into a solver for the other. Each bounds the recorded
+runtime by polynomial overhead plus the oracle-call bound times the oracle
+runtime bound evaluated at the query-size bound.
+
+Both directions are inhabited in this recorded-runtime model. The witnesses
+use classical choice to obtain answer maps and record zero runtime and zero
+oracle calls.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 7, Section 7.6.
+-/
 
 @[expose] public section
 

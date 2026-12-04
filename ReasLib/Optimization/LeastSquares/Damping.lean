@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Star.Real
@@ -8,6 +14,24 @@ public import ReasLib.Optimization.LeastSquares.NormalEquation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Damping and the Levenberg–Marquardt step norm
+
+Positive damping makes the regularized normal matrix `Jᵀ J + μ I` positive
+definite. The normal-equation step uniquely minimizes the damped quadratic
+model, whose gap from the minimum is a positive quadratic form in the
+displacement from that step.
+
+Changing the damping adds a multiple of the squared step norm to the model.
+Comparing the two minimizers shows that the step norm strictly decreases as
+positive damping increases when the least-squares gradient is nonzero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 7.3.
+-/
 
 public section
 

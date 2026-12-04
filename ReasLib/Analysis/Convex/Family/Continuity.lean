@@ -10,6 +10,20 @@ public import ReasLib.Analysis.Convex.Family
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.Linarith
 
+/-!
+# Joint continuity of convex families
+
+A real-valued family that is convex in its spatial argument on a relatively open
+convex set in a finite-dimensional real normed space is jointly continuous there
+if it is continuous in the locally compact parameter at every point of a dense
+subset of that set. The results cover open domains directly and relatively open
+domains by passing to coordinates on their affine spans.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 10.
+-/
+
 public section
 
 open Set Filter

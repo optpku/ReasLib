@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Opera
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Topology
 public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence.Flat
 
+/-!
+# Flat base change inputs for right adjoints
+
+This module brings together the right-adjoint base-change interface, stability
+properties of finitely presented scheme morphisms, and the Tor-independence
+criterion for flat base change.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

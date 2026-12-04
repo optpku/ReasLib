@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.SupportingHyperplane
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.LocallyConvex.Separation
+
+/-!
+# Supporting inequalities for closures of convex sets
+
+In a finite-dimensional real inner product space, a point outside a nonempty
+convex set admits a nonzero normal whose inner product with each displacement
+from the point to the closure is nonpositive. A frontier point admits a
+supporting hyperplane, and a point outside the closure admits strict separation
+from the closure.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 1.
+-/
 
 @[expose] public section
 

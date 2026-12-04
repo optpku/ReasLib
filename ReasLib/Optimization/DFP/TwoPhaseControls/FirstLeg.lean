@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -18,6 +19,20 @@ public import ReasLib.Optimization.DFP.SpectralRecovery
 import all ReasLib.Optimization.DFP.SpectralRecovery
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+
+/-!
+# First-leg metric and gradient for the two-phase DFP map
+
+For a canonical input of radius `ε ^ 2`, explicit formulas cancel the
+common scale powers in the first inverse-DFP update and its output gradient.
+The oriented eigenframe diagonalizes the output metric and gives the
+coordinates used in spectral recovery.
+
+Near `(ε, p, h) = (0, 2, 1)`, the low eigenvalue has an explicit factor
+`ε ^ 4`, and the high gradient coordinate and recovered radius have
+factors `ε ^ 2`. The remaining spectral, gradient, radius, and shape
+factors are jointly real analytic at the base point.
+-/
 
 public section
 

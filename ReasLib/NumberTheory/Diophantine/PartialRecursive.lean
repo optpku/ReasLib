@@ -11,6 +11,18 @@ public import Mathlib.NumberTheory.Dioph
 import ReasLib.Computability.RegisterMachineCode
 import ReasLib.NumberTheory.Diophantine.RegisterMachineSelector
 
+/-!
+# Diophantine graphs and domains of partial recursive functions
+
+The graph of a partial recursive function on the natural numbers is
+Diophantine. The proof compiles a code for the function into a register machine
+and uses a Diophantine description of the machine's acceptance relation.
+
+Existentially quantifying over the output gives a Diophantine description of
+the domain. A recursively enumerable unary predicate is the domain of a
+partial recursive function, so it too is Diophantine.
+-/
+
 public section
 
 namespace Nat.Partrec

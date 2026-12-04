@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -14,6 +15,22 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Equal marginal and sum laws do not imply independence
+
+Two laws on `Fin 4 × Fin 4` can have the same coordinate marginals and the
+same law of the coordinate sum. The example pairs the uniform product law
+with a different mass table that has the same row, column, and antidiagonal
+sums.
+
+This gives a dependent pair of real random variables with the same marginal
+laws and sum law as an independent pair on the same probability space.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 open MeasureTheory
 open scoped BigOperators ENNReal NNReal

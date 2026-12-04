@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.Logic.Function.Basic
+
+/-!
+# Testing the identity via infinite cyclic retractions
+
+A split retraction from `R` onto the infinite cyclic group induces a map from
+`F ∗ R` to the free product of `F` with that cyclic group. If the family of
+induced maps separates points, a word is the identity exactly when every map
+sends it to the identity. A decision procedure for this universal test then
+gives a decision procedure for equality with the identity.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 @[expose] public section
 

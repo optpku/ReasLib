@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Topology.Order.DenselyOrdered
+
+/-!
+# Joint upper images of real functions
+
+A vector belongs to the joint upper image when all its coordinates bound the
+corresponding function values at one common point. The image is upward closed
+and is convex for a family of convex functions on a common convex set.
+Nonnegative weighted inequalities pass from the function values to the upper
+image. If every positive constant is a simultaneous strict upper bound at
+some point, the origin is in the closure.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 3.
+-/
 
 public section
 

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantPowerCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientCache
+
+/-!
+# Cached determinant power coefficients
+
+An integer-weighted sum of first-kind Chebyshev polynomials through degree
+512 can be converted to monomial coefficients with the two-level cache.
+Computing the coefficient of degree `j` only requires Chebyshev rows of
+degree at least `j` and of the same parity. The cached sum agrees with the
+sparse list-based sum, giving the direct monomial coefficients for the start
+and lower determinant expansions.
+-/
 
 @[expose] public section
 

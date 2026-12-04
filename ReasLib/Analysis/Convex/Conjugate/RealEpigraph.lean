@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Primal
@@ -6,6 +11,20 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Real epigraphs of Fenchel conjugates and biconjugates
+
+A pair `(u, μ)` lies in the real-height epigraph of the primal conjugate
+exactly when the affine function `x ↦ ⟪x, u⟫ - μ` minorizes the original
+function. If the conjugate has nonempty effective domain, separation by
+these minorants shows that the biconjugate's real-height epigraph is the
+closed convex hull of the original real-height epigraph.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 @[expose] public section
 

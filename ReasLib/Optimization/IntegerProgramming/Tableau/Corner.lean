@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.LinearImage
@@ -15,6 +21,24 @@ import Mathlib.Analysis.Convex.Hull
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Gomory corner polyhedra of rational tableaux
+
+The corner is the convex hull of the rational tableau relaxation's points with
+integer basic coordinates. Projecting to the nonbasic variables gives the hull
+of the nonnegative ray coefficients that reconstruct those points. When the
+affine span of the relaxation meets the mixed-integer lattice, the corner is
+polyhedral and has affine dimension equal to the number of nonbasic variables.
+Nonnegative steps along nonbasic coordinate axes preserve the projected corner,
+which allows nontrivial valid lower inequalities to be normalized to a unit bound
+with nonnegative coefficients.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.1.
+-/
 
 public section
 

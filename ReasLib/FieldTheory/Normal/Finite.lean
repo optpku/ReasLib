@@ -9,6 +9,19 @@ module
 public import Mathlib.FieldTheory.Normal.Closure
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Finite normal intermediate fields
+
+Every finite intermediate field of a normal extension `L/K` lies in a finite normal
+intermediate field, obtained by taking its normal closure in `L`. The same conclusion holds
+for a finite set of elements of `L` by first adjoining the set to `K`.
+
+If `M/K` is an intermediate normal extension and `M'/M` is finite inside `L`, then `M'`
+is contained in an intermediate field finite over `M` and normal over `K`. The containing
+field is the compositum of `M` with a finite normal extension of `K` containing a finite
+set of generators for `M'/M`.
+-/
+
 @[expose] public section
 
 open IntermediateField

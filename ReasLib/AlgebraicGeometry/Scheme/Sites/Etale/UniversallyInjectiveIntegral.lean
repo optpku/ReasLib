@@ -16,6 +16,15 @@ public import ReasLib.CategoryTheory.Sites.AlmostCocontinuous.Colimits
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 
+/-!
+# Étale site context for universally injective integral morphisms
+
+This module collects the small-to-big étale site comparison and the site-theoretic
+tools for almost cocontinuity, reflection, and direct image. It also re-exports
+universally injective morphisms and the categorical tools for epimorphisms,
+monomorphisms, and preservation of finite connected limits.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

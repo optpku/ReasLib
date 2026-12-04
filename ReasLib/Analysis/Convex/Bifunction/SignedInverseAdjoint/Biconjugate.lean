@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SignedInverseAdjoint
 public import ReasLib.Analysis.Convex.Function.LinearPreimage
 import ReasLib.Analysis.Convex.Bifunction.Biadjoint
 import ReasLib.LinearAlgebra.FinAppend
+
+/-!
+# Biconjugacy for signed inverse adjoints
+
+Applying the signed inverse adjoint twice recovers a coordinate bifunction that is
+jointly lower semicontinuous, proper, and convex. The result uses Fenchel biconjugacy
+on the concatenated coordinates. Negating the first block is an involution preserving
+the dot product, so the two sign changes cancel in the double adjoint.
+-/
 
 @[expose] public section
 

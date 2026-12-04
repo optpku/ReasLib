@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -5,6 +11,22 @@ public import ReasLib.Analysis.Convex.Homogenization
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Ring
+
+/-!
+# Moment matrices for zero and singleton vectors
+
+The singleton moment matrix has first column equal to the homogenized point
+and a diagonal lower block. Its data columns are the homogenized coordinate
+unit vectors scaled by the corresponding coordinates. Its quadratic form
+expresses the weight on zero as one minus the sum of the coordinate weights.
+This proves positive semidefiniteness when the coordinates are nonnegative
+and their sum is at most one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 @[expose] public section
 

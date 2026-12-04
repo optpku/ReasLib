@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomComplex
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+/-!
+# Products for local Hom complexes
+
+This module re-exports the local Hom complex setup for étale module sheaves
+and categorical products, which assemble the local Hom terms along a degree
+diagonal. The source is a chain complex over a ring and the target is a
+cochain complex over a commutative ring mapping into its center.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

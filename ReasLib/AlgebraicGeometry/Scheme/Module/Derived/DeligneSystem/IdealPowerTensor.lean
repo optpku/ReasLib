@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor.Instances
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Locality
 
+/-!
+# Ideal-power inverse systems and derived tensor products
+
+This module gathers the positive inverse systems from ideal-power filtrations
+and the Deligne-system interface for bounded coherent complexes with constant
+restriction to an open. It also exports derived tensor and monoidal
+interfaces and the locality interface for Deligne systems on finite open covers.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

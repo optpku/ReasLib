@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
@@ -6,6 +11,20 @@ public import ReasLib.Analysis.Convex.SupportFunction
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.Data.Real.Positive
 import Mathlib.Tactic.Linarith
+
+/-!
+# Proximal mapping of a support function
+
+For a nonempty complete convex set `C` in a real inner-product space
+and a positive scale `λ`, the proximal point of the scaled support
+function `λ σ_C` at `x` is `x - λ P_C(x / λ)`. The metric projection
+`P_C` supplies a supporting linear functional that certifies the
+unique proximal point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

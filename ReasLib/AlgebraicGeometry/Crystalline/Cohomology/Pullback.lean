@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.Abelian
 public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality.Coefficients
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.DerivedSections
 
+/-!
+# Pullback infrastructure for crystalline cohomology
+
+This module reexports the crystalline functoriality interfaces for abelian
+sheaves and module coefficients. It also exports the derived sections
+interface on the small Zariski site, the setting for comparing cohomology
+along a morphism of schemes over a fixed divided-power base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

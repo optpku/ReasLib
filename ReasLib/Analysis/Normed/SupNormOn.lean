@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
@@ -5,6 +11,24 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Setwise supremum norms and uniform convergence
+
+`supNormOn` takes the real supremum of the pointwise norms on a set. On a compact
+set, continuous summands whose supremum norms are summable have partial sums
+that converge uniformly to the pointwise series.
+
+For real-valued functions with bounded differences, uniform convergence is
+equivalent to convergence of the supremum norm of the error to zero. A sequence
+of bounded real-valued functions has a uniform limit exactly when it is Cauchy
+in the supremum norm.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 3, Section 3.7.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 6, Section 6.1.
+-/
 
 @[expose] public section
 

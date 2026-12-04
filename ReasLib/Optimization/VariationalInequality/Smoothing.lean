@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RegularizedMax
@@ -9,6 +15,20 @@ import Mathlib.Tactic.Ring
 public import ReasLib.Optimization.VariationalInequality
 import ReasLib.Optimization.Duality.Minimax
 import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Smoothing for affine variational inequalities
+
+Subtracting a scaled prox regularizer from the payoff gives a smoothed
+maximum whose supremum formula is explicit for the affine variational
+inequality. The module combines this formula with a minimax identity under
+monotonicity, existence of a solution and bounded payoff slices, and relates
+the maximin to the negative minimax with reversed displacement.
+
+The rounding lemma takes the natural floor of the threshold formed from the
+prox diameter bound, the bilinear operator bound, the strong convexity
+parameter and the prescribed tolerance.
+-/
 
 public section
 

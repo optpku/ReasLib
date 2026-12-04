@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Ring.ULift
 
+/-!
+# Characteristic zero under universe lifting
+
+An additive monoid with one of characteristic zero retains characteristic zero after
+applying `ULift`. Projecting an equality of natural number casts with `ULift.down`
+reduces injectivity of the lifted cast to injectivity of the original cast.
+-/
+
 @[expose] public section
 
 universe u v

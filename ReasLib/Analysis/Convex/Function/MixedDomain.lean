@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure.Operations
 import ReasLib.Analysis.Convex.EffectiveDomain
 import Mathlib.Data.Fintype.EquivFin
+
+/-!
+# Mixed domain qualifications for finite sums
+
+Split a finite family of proper convex functions at an index `k`. Suppose a
+point belongs to every effective domain before `k` and to the relative
+interior of every effective domain from `k` onward. Then both partial
+sums are proper convex functions, and a point lies in the effective domain
+of the first sum and in the relative interior of the effective domain of
+the second.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 20.
+-/
 
 public section
 

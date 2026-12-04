@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Homeomorph.Defs
+
+/-!
+# Well-posed operator equations
+
+An equation `K f = g` between topological spaces is well-posed if each datum `g`
+has a unique solution `f` that depends continuously on `g`. The module
+characterizes well-posedness by the existence of a continuous two-sided inverse.
+For a continuous forward map `K`, well-posedness is equivalent to `K` being a
+homeomorphism.
+-/
 
 @[expose] public section
 

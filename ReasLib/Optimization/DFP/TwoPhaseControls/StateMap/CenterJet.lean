@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,17 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import ReasLib.Analysis.Calculus.FiniteTaylorJet.Ext
 import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.PureScaleJets
+
+/-!
+# Second derivatives along graphs tangent to the DFP scale axis
+
+At the base state `(0, 2, 1)`, the transverse component of the two-leg state
+map has zero second derivative along the pure scale axis. For a twice
+continuously differentiable graph tangent to this axis, the transverse second
+derivative of the composed map is therefore the stable linearization applied
+to the graph's transverse second derivative. Its coordinates are
+`(-p''(0) / 9 + 2 * h''(0) / 3, 0)`.
+-/
 
 public section
 

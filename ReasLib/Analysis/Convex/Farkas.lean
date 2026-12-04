@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.OrthantImage
@@ -6,6 +11,20 @@ public import Mathlib.Analysis.Convex.Cone.Dual
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Farkas's lemma for homogeneous inequalities
+
+For a real matrix `A`, the inequality `c · x ≤ 0` holds for every `x` satisfying
+`A x ≤ 0` exactly when `Aᵀ y = c` has a nonnegative solution `y`. Equivalently,
+`c` lies in the image of the nonnegative orthant under `Aᵀ`. The module also
+identifies the dual of the negative transpose image with the cone of solutions
+to `A x ≤ 0`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+-/
 
 open Matrix
 

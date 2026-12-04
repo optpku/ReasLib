@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
@@ -6,6 +12,23 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Seminorm.BilinearForm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic Fenchel smoothing
+
+The smoothed value is the supremum of the Fenchel pairing difference over covectors
+where the conjugate is finite, with a quadratic penalty in the dual norm induced
+by a positive-definite bilinear form. The module gives formulas for evaluating the
+supremum at a maximizing covector.
+
+If the dual norm on this finite domain is bounded by `L`, adding the penalty with
+parameter `μ` decreases the value by at most `μ L² / 2`. This gives an approximation
+bound for the original function at points where it equals the zero-penalty supremum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Section 6.1.1.
+-/
 
 public section
 

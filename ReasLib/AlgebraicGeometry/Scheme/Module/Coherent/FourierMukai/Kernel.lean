@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.SchemeTheoreticSupport
 
+/-!
+# Imports for Fourier–Mukai kernels
+
+This module collects the ingredients for working with sheaves on the fiber
+product of two schemes over a field. It re-exports coherent and
+quasi-coherent module theory, relative flatness, and scheme-theoretic
+support defined by annihilators on affine opens. It also exposes fiber
+products and finite morphisms for describing the support and its projections.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.FlowCover
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.IntegerProgramming.Knapsack
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Knapsack cover inequalities from flow covers
+
+The substitution `y j = a j * x j` embeds binary knapsack points in the
+single-node flow set. For a minimal cover, its excess over capacity is
+positive and is at most every weight in the cover. The flow-cover
+inequality then simplifies to the usual bound that at most `|C| - 1`
+items of the cover `C` can be selected.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 7.3.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Correspondence.Chow
 public import ReasLib.AlgebraicGeometry.BivariantClass.FlatPullback
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 
+/-!
+# Imports for flat pullback of graph correspondences
+
+This module re-exports the graph and Chow correspondence imports together
+with flat pullback for bivariant classes and the theory of open immersions.
+These imports provide the setting for restricting graph correspondences
+along open immersions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

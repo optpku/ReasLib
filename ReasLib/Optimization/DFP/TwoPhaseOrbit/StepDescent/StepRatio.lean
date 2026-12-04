@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent.PredictedDecrea
 import ReasLib.Analysis.Normed.QuadraticBounds
 import ReasLib.Optimization.DFP.AbstractSecantStep.PhaseBounds
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.ExactCycle.Transport
+
+/-!
+# Squared step norm relative to predicted DFP decrease
+
+Along a sufficiently small invariant slow curve, the squared endpoint
+displacement divided by the predicted decrease differs from the phase
+line ratio by at most a constant times the cycle scale. The phase ratios
+are two thirds and one third. Orthogonal transport carries the abstract
+secant estimate to the physical orbit, and the uniform norm and decrease
+bounds give a common error constant for both phases.
+-/
 
 public section
 

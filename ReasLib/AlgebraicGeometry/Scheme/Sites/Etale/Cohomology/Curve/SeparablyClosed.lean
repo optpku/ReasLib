@@ -13,6 +13,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Étale cohomology of curves over separably closed fields
+
+This module re-exports pullback on global étale cohomology and the condition
+that sections of an abelian sheaf locally have finite additive order. The
+geometric imports provide schemes over a field, proper morphisms, Krull
+dimension, and separably closed fields.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

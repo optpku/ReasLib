@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.LocalizationAw
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
 
+/-!
+# Derived completeness on a ringed site
+
+This module gathers the imports for localization away from a section, ideal sheaves, and
+sequential homotopy limits. It re-exports the passage from an ideal sheaf to the corresponding
+ideal in each ring of sections, and the characterization of sequential homotopy limits by
+Milnor triangles.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules.RingedSite

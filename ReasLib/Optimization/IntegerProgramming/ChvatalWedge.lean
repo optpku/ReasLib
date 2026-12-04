@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ChvatalClosure
@@ -11,6 +16,16 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A wedge with large Chvátal rank
+
+The two-dimensional wedge with slopes of magnitude `t` has an integer hull
+whose second coordinate is at most one. After `j` pure-integer Chvátal rounds,
+the iterate still contains the wedge obtained by lowering both right-hand
+sides by `j / 2`. For `j < t` its apex lies above the integer-hull bound.
+This gives a lower bound of `t` on the rank whenever the rank exists.
+-/
 
 public section
 

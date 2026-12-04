@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Group.Real
 
 import Mathlib.Algebra.GroupWithZero.Action.Units
+
+/-!
+# Recovering residuals after division by a scalar
+
+A vector or real residual that vanishes whenever its scalar denominator vanishes
+can be recovered by multiplying its quotient by that denominator, with quotient
+defined to be zero at zero. For a nonzero denominator, a norm bound proportional
+to its absolute value gives a uniform bound on the scaled vector.
+-/
 
 public section
 

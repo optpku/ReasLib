@@ -8,3 +8,12 @@ module
 
 public import ReasLib.RingTheory.LocalRing.FiniteType.Semilocal
 public import ReasLib.RingTheory.LocalRing.FiniteType.ClosedFiber
+
+/-!
+# Finite-type algebras over local domains
+
+This module re-exports semilocality results for finite-type algebras over one-dimensional
+local domains when the extension of fraction fields is finite. It also re-exports results
+on primes in the closed fiber and their residue fields under a finite fraction-field
+extension.
+-/

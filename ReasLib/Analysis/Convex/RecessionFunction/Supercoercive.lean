@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import ReasLib.Analysis.Convex.RecessionFunction.Calculus
 public import ReasLib.Analysis.Normed.Coercive
+
+/-!
+# Recession function of a supercoercive function
+
+A supercoercive proper lower semicontinuous convex function on a real
+Hilbert space grows faster than the norm at infinity. Its recession
+function is the extended-real indicator of the origin, with value zero
+at zero and positive infinity in every nonzero direction.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 9.
+-/
 
 public section
 

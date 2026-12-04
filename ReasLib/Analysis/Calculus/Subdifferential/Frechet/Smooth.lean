@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Basic
+
+/-!
+# Fréchet subgradients and differentiability
+
+A continuous linear functional is the Fréchet derivative of a real-valued
+function at a point exactly when it is a Fréchet subgradient of the function
+there and its negative is a Fréchet subgradient of the negated function.
+At a differentiable point the subdifferential is the singleton containing
+the derivative. Adding a differentiable term translates the Fréchet
+subdifferential by the derivative of that term.
+-/
 
 @[expose] public section
 

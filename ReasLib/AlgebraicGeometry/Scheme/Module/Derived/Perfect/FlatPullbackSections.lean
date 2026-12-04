@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Functorial
 
+/-!
+# Derived sections and flat pullback
+
+This module collects the global-sections Künneth interface together with
+flatness, finite presentation, perfectness, and quasi-coherent cohomology.
+It also re-exports two-variable internal Hom functoriality and sequential
+homotopy colimits of functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

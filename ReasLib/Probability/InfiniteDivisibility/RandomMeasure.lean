@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomMeasure
 public import ReasLib.Probability.Independence.IID
 public import ReasLib.Probability.InfiniteDivisibility
 public import ReasLib.Probability.Convolution.IndependentSum
+
+/-!
+# Infinite divisibility of random measures
+
+An infinitely divisible random measure can be written, for each positive integer
+`n`, as a sum of `n` independent identically distributed random measures on
+the same probability space. The case `n = 1` gives measurability and almost-sure
+local finiteness. The law of a summand is an additive convolution root of the law
+of the original measure-valued map.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 24.
+-/
 
 public section
 

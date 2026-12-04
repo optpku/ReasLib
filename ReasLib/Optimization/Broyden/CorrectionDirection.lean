@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.InverseUpdate.Compact
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.DFP.InverseUpdate.ColumnFormula
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# The inverse Broyden correction direction
+
+For a symmetric inverse approximation `H`, the correction direction is the
+difference of the normalized step and inverse-metric gradient difference,
+scaled by the square root of the inverse-metric quadratic form. When the secant
+pairing is nonzero and the quadratic form is positive, the inverse BFGS update
+equals the inverse DFP update plus the outer product of this direction with itself.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
+
+/-!
+# Superdifferentials of extended-real functions
+
+The superdifferential at a point consists of the linear functionals whose affine
+bounds through the function value lie above the function everywhere. Negating
+the function and the slope turns this upper supporting inequality into the
+subgradient inequality.
+-/
 
 @[expose] public section
 

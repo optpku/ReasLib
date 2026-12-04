@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Righ
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint.BaseChange.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint.OpenRestriction
 
+/-!
+# Inputs for proper flat base change of right adjoints
+
+This module re-exports the affine and flat base-change inputs together with
+the open-restriction interface for right adjoints to derived pushforward on
+complexes with quasicoherent cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

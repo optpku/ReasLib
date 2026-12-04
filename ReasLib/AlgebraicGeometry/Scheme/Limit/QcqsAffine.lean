@@ -8,6 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 
+/-!
+# Limits of quasi-compact, quasi-separated schemes with affine transitions
+
+`QcqsAffineLimit` packages a chosen limiting cone for a nonempty directed
+inverse system of quasi-compact, quasi-separated schemes with affine
+transition morphisms. It also records a distinguished stage.
+`QcqsAffineLimit.withBase` selects a different stage while retaining the
+same limiting cone.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

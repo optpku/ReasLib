@@ -12,6 +12,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
+/-!
+# Recession directions of the parabolic epigraph
+
+The epigraph of the square function is closed and has the nonnegative
+vertical ray as its recession cone. Projection onto the horizontal
+coordinate sends this ray to zero, while the projected epigraph is the
+whole real line. Thus a linear image can have additional recession
+directions even when both sets are closed.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
+
 public section
 
 /-- The parabola set `{x | x1 ≥ x0^2}` is closed. -/

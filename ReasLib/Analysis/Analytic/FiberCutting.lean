@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.FiberCritical
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Analytic.Uniqueness
+
+/-!
+# Analytic cuts along fibers
+
+On a preconnected subset of a compact set, a positive analytic barrier that vanishes
+on the complementary part of the compact set can be multiplied by a positive
+quadratic in a test function. If the test function has a nonzero derivative in a
+vertical direction at one point, the resulting barrier can be chosen to have
+a nonzero vertical derivative there.
+
+When the vertical directions are realized by curves in the fibers, maximization
+on the compact fibers shows that the zero set of the barrier's derivative along
+the analytic vertical field has the same projection image as the original set.
+Analytic uniqueness gives the cut empty interior.
+-/
 
 public section
 

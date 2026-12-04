@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback.S
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.StructureSheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback.Sections
 
+/-!
+# Derived pullback and the structure sheaf
+
+This module re-exports the structure sheaf viewed as an object of the derived
+category of modules and the imports for derived pullback of a module sheaf
+placed in a single cohomological degree. It also re-exports the imports for
+pullback of compatible module sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

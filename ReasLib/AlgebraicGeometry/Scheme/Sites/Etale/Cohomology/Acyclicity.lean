@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsWithSupport
 public import ReasLib.CategoryTheory.Sites.Cech.Sheaf
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 
+/-!
+# Abelian pushforward on the small étale site
+
+`etaleAbelianPushforward` is the direct image induced by base change of
+étale schemes along a scheme morphism. This module also provides the
+preadditive structure and zero morphisms induced by the abelian category
+structure on small étale sheaves of abelian groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

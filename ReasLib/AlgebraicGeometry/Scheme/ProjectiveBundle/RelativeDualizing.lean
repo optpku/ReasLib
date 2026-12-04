@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Stru
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
 
+/-!
+# Relative duality imports for projective bundles
+
+This module brings together relative projective space, properness of projective
+bundles, and the cohomology of their integral twists. It also reexports
+derived-category infrastructure for quasi-coherent modules, including the
+structure sheaf, right adjoints to derived pushforward, and cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

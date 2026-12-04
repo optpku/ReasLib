@@ -6,6 +6,16 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.CategoryTheory.Fibered.Inertia.Sets.AbsoluteTransformations.Maps.Construction
+
+/-!
+# Computations for maps of set-fibred inertia
+
+This module re-exports the construction interface for the forgetful map from
+inertia to the original set-fibred category, the section that assigns the
+identity automorphism, and the objectwise equivalence. The namespaces for
+computations with the forgetful map and the identity section are currently empty.
+-/
+
 @[expose] public section
 universe u v vS w
 namespace CategoryTheory

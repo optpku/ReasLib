@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.InverseUpdate.QuadraticForm
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# The inverse DFP update in Euclidean coordinates
+
+The update to an inverse Hessian approximation `H` adds the outer product of
+the step `s` divided by `sᵀ y` and subtracts the outer product of `H y` divided
+by `yᵀ H y`, where `y` is the change in gradient. For symmetric `H`, the
+formula agrees with the inverse DFP update on finite-index matrices.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

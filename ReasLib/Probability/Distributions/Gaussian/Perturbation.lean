@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Vanishing Gaussian perturbations
+
+Chebyshev's inequality bounds the probability that the absolute value of a
+centered Gaussian of variance `v` exceeds a positive threshold `ε` by
+`v / ε²`. In particular, centered Gaussian perturbations of variance
+`1 / (n + 1)` converge to zero in probability. Adding these perturbations
+preserves and reflects convergence in distribution to the same limit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
@@ -9,6 +15,20 @@ import ReasLib.Analysis.Convex.FinitelyGeneratedCone.Closed
 import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
 import ReasLib.Analysis.Convex.RecessionCone.BoundedSum
 import ReasLib.Data.Set.Union
+
+/-!
+# Convex hulls of polyhedra with a common recession cone
+
+The convex hull of a finite union of real matrix polyhedra is polyhedral when
+every member has the same recession cone. For nonempty members, their bounded
+polytope parts can be combined into a single polytope while the common recession
+cone is retained.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.9.
+-/
 
 public section
 

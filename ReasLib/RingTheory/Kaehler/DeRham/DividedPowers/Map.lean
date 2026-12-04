@@ -8,6 +8,15 @@ module
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 
+/-!
+# The semilinear map on Kähler differentials
+
+For a tower of commutative rings `A → B → C`, the canonical map on relative
+Kähler differentials sends `db` to the differential of the image of `b` in `C`.
+`CrystallinePDDeRham.kaehlerMap` views this map as semilinear along `B → C`,
+so multiplication by a scalar in `B` becomes multiplication by its image in `C`.
+-/
+
 @[expose] public section
 open KaehlerDifferential.DeRham
 universe u

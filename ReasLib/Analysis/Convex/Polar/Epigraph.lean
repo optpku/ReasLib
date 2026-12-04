@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polar.Prod
@@ -7,6 +12,23 @@ public import ReasLib.Analysis.Convex.FunctionClosure
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NormNum
+
+/-!
+# Polarity of epigraphs and convex functions
+
+For a nonnegative extended-real function vanishing at the origin, the
+real-height epigraph of its polar is obtained by taking the product
+polar of the original epigraph and negating the height coordinate.
+
+When the original function is convex, its bipolar has the closure of the
+original epigraph as its epigraph and agrees with its convex closure.
+Polarity is therefore an involutive equivalence on nonnegative closed
+convex functions vanishing at the origin.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
 
 public section
 

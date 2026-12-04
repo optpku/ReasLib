@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Series.Bounded
@@ -7,6 +13,20 @@ import Mathlib.Probability.BorelCantelli
 import Mathlib.Tactic.Ring
 import ReasLib.MeasureTheory.OuterMeasure.BorelCantelli
 import ReasLib.Probability.Independence.Measurable
+
+/-!
+# Kolmogorov's three-series theorem
+
+For a sequence of independent measurable real random variables, fix a positive
+cutoff and truncate each term to zero where its absolute value exceeds the
+cutoff. The original partial sums converge almost surely exactly when the
+exceedance probabilities are summable, the series of truncated expectations
+converges in its given order, and the truncated variances are summable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

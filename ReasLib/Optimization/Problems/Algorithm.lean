@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.Basic
+
+/-!
+# Algorithms for abstract problems
+
+An algorithm supplies an answer in the instance-dependent answer type for
+every problem instance and assigns a natural-number running time to each
+instance. The constructor takes these two functions directly, and the
+solver witnesses that every instance has an answer.
+-/
 
 @[expose] public section
 

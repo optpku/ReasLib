@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.TotalVariation
@@ -7,6 +13,23 @@ import Mathlib.MeasureTheory.VectorMeasure.Decomposition.JordanSub
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Total variation and maximal coupling
+
+The total variation distance between two probability measures bounds from
+below the off-diagonal mass of every coupling. On a Polish Borel space with
+measurable diagonal, a Hahn decomposition gives a coupling that attains the
+bound. It puts the common part of the two measures on the diagonal and uses
+a scaled product of their residual measures for the remaining mass.
+
+The total variation norm of the signed difference is twice this minimum
+disagreement probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17 and 18.
+-/
 
 open MeasureTheory
 open scoped ENNReal ProbabilityTheory

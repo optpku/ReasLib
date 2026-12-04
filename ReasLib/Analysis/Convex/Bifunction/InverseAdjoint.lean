@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction
 public import ReasLib.Analysis.Convex.Bifunction.CoordinateProgram
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Inversion and adjoints of bifunctions
+
+Inverting a bifunction swaps its two arguments and negates its value.
+Inversion commutes with taking the adjoint when the original and inverse
+have opposite convexity orientations. The change of variables swaps the
+two dual arguments, and negation exchanges the infimum and supremum in
+the two adjoint formulas.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 36.
+-/
 
 @[expose] public section
 

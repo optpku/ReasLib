@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -23,6 +28,22 @@ public import ReasLib.Optimization.LineSearch.GradientAngle
 import ReasLib.Optimization.LineSearch.ProfileDeriv
 public import ReasLib.Optimization.LineSearch.Step
 public import ReasLib.Optimization.SublevelSet
+
+/-!
+# Global convergence of exact line search
+
+Suppose the gradient is uniformly continuous on the initial sublevel set and
+the search directions make a uniformly acute angle with the negative gradient.
+Exact line search then reaches a stationary iterate, sends the objective to
+negative infinity, or yields gradients tending to zero. The module also proves
+gradient convergence for a nonstationary run on an open twice continuously
+differentiable domain with compact relative initial sublevel set in a proper space.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 open Filter
 open scoped Gradient Topology

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
@@ -5,6 +11,22 @@ public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Order.PiLex
 public import ReasLib.Optimization.IntegerProgramming.Gomory
 import Mathlib.Order.OrderIsoNat
+
+/-!
+# Lexicographic Gomory cutting-plane runs
+
+At each nonterminal stage, the first fractional tableau coordinate selects the next
+Gomory cut. Boundedness, strict lexicographic descent, and an eventual floor bound
+for the selected coordinate force successive prefixes of the tableau solution to
+stabilize at integer values. This gives finite termination for pure integer runs.
+The mixed-integer result applies the same argument to the prefix formed by the
+objective and the integer-constrained coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 5.
+-/
 
 @[expose] public section
 

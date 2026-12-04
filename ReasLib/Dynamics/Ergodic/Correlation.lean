@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.Ergodic.Ergodic
@@ -12,6 +18,20 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import ReasLib.Dynamics.BirkhoffSum.Convergence
 import ReasLib.Dynamics.BirkhoffSum.Measurable
+
+/-!
+# Ergodicity and Cesàro averages of event correlations
+
+A probability-preserving map `τ` is ergodic exactly when, for every pair of
+measurable events `A` and `B`, the Cesàro averages of
+`P (A ∩ (τ^[k]) ⁻¹' B)` converge to `P A * P B`. The forward implication
+uses the Birkhoff averages of the indicator of `B`. For the converse, testing
+an invariant event against itself forces its probability to be zero or one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

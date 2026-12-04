@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PredictableSimple.L2
 public import ReasLib.Probability.Process.ElementaryIntegral
 import Mathlib.Topology.DenseEmbedding
+
+/-!
+# Brownian Itô integrals on the predictable L² closure
+
+`BrownianItoIntegral` is a continuous linear extension of the elementary
+terminal Brownian integral to the time-space `L²` closure of square-integrable
+predictable simple processes. Density gives uniqueness, and convergence of
+simple integrands in the closure gives `L²` convergence of their integrals.
+
+The finite-time integral applies the terminal map to an integrand cut off at
+that time. Interval integrals are differences of these values, with the terminal
+integral used for an infinite right endpoint.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -13,6 +14,23 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# The star-triangle transformation
+
+A three-legged star with branch conductances `c i` reduces to a triangle
+with edge conductance `c i * c j / ∑ k, c k` between distinct terminals.
+For fixed terminal voltages, the star's center takes their
+conductance-weighted average.
+
+The weighted variance identity equates the Dirichlet energy of the star
+at this center voltage with the energy of the reduced triangle. When all
+branch conductances vanish, both energies are zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

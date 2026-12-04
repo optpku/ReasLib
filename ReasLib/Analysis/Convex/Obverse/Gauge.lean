@@ -16,6 +16,23 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
+/-!
+# Obverses of indicators and gauges
+
+The obverse of the extended indicator of a set in finite real coordinates is its
+Minkowski gauge. The gauge is the infimum of positive dilation factors whose
+dilates contain the point, with value `⊤` when no such factor exists.
+
+For a closed convex set containing the origin, the gauge has the original set as
+its unit sublevel set, and taking its obverse recovers the extended indicator.
+When the set is absorbing and contains the origin, the extended gauge agrees
+with the real gauge.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
+
 public section
 
 open scoped Pointwise Topology

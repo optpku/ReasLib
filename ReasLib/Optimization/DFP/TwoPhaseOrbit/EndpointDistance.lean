@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -18,6 +19,17 @@ import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Distances from orbit endpoints to the limiting circle
+
+For a sufficiently small invariant slow-curve orbit, the distance of endpoint
+`k` to the limiting circle is asymptotic to `(13 / 3) * G * ε`, where `G` is
+the limiting amplitude and `ε` is the scale of cycle `k / 2`. The squared
+cycle scale is little-o of this distance, and a uniform quadratic lower bound
+holds at every endpoint. Consecutive endpoints are at most a constant times
+the squared cycle scale apart.
+-/
 
 public section
 

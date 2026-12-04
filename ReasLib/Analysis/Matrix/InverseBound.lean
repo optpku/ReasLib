@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Norm
 public import ReasLib.Analysis.Normed.VectorNorm
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Lower bounds for the action of an invertible matrix
+
+A matrix bound consistent with a vector norm gives a lower bound on the norm of
+`A *ᵥ x` for an invertible real square matrix `A`. The estimate divides the norm of
+`x` by the matrix bound on `A⁻¹`. A separate version applies when the matrix bound
+is itself a matrix norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 public section
 

@@ -15,6 +15,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Map
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Kummer
 
+/-!
+# Kummer coefficients and pullback on small étale sites
+
+This module reexports the Kummer construction for roots of unity and base
+change on the small étale sites of schemes, including the pullback and direct
+image adjunction for sheaves. It also exposes sheaf cohomology and maps on Ext.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite

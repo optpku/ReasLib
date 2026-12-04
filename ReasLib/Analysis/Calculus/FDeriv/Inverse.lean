@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -7,6 +12,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Normed.Operator.LowerBound
+
+/-!
+# Local estimates for invertible Fréchet derivatives
+
+For a C¹ self-map of a complete normed space with invertible derivative at a point,
+the derivatives remain invertible nearby and their inverses are continuous at
+the point and locally bounded in operator norm. The module also gives a common
+ball for estimates on the derivative, its inverse, and the first-order remainder.
+
+An invertible derivative bounds the norm of the function increment above and below
+by multiples of the displacement from the base point. At a regular zero, where a
+real self-map vanishes, is C¹ nearby, and has invertible derivative, these become
+two-sided bounds on the residual norm.
+-/
 
 public section
 

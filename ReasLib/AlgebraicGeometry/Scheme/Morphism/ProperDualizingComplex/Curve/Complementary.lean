@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.C
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
 
+/-!
+# Complementary closed subschemes in curve duality
+
+This module collects the imports for studying a reduced equidimensional closed
+subcurve of a proper reduced equidimensional Gorenstein curve. The exported
+constructions include the scheme-theoretic closure of the open complement and the
+ideal sheaves of its intersection with the subcurve. The union and intersection
+imports relate their structure sheaves by a Mayer–Vietoris sequence.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

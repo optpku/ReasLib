@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.UniverseLift
 
+/-!
+# Universe lifts for modules on a ringed site
+
+This module re-exports the basic theory of modules on a ringed site and the
+universe-lift functor for `ModuleCat`, which raises the universe of the
+underlying types of modules over a fixed ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

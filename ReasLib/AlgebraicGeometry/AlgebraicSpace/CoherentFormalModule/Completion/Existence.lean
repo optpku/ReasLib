@@ -9,6 +9,13 @@ module
 public import Mathlib.CategoryTheory.Equivalence
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CoherentFormalModule.Completion.ProperSupport
 
+/-!
+# Imports for existence in coherent completion
+
+This module re-exports the proper-support completion interface for coherent formal modules
+on algebraic spaces. It also makes Mathlib's categorical equivalences available.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

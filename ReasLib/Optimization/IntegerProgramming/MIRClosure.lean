@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
@@ -6,6 +12,24 @@ public import ReasLib.Optimization.IntegerProgramming.SplitCuts
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Mixed integer rounding and split closures
+
+A mixed integer rounding inequality is obtained by rounding an aggregate with
+integer coefficients on the designated integer coordinates and compensating
+for its nonnegative slack. The mixed integer rounding closure consists of the
+points of the relaxation that satisfy all such inequalities.
+
+Each rounding inequality is valid on its corresponding split hull. For a
+finite linear system, the basic split cuts can in turn be recovered from
+rounding inequalities, so the two closures agree.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.
+-/
 
 open scoped Matrix SplitHullNotation
 

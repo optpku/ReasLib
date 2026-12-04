@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LSmooth.GradientBounds
@@ -9,6 +14,17 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Smoothness of the squared scalar product loss
+
+For the loss `(x, y) ↦ (1 / 2) * (x * y)²`, each frozen-coordinate slice
+has a globally Lipschitz gradient with modulus `max 1 (|c|²)`, where
+`c` is the frozen coordinate. The joint gradient on the ℓ² product is
+Lipschitz on each bounded set. Its first component changes by `y²` between
+`(0, y)` and `(1, y)`, so the joint gradient admits no global Lipschitz
+constant.
+-/
 
 public section
 

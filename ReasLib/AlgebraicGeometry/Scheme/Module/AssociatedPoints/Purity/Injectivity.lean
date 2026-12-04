@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative.
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Injectivity
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Relative.TensorPullback
 
+/-!
+# Purity and injectivity at weakly associated points
+
+This module collects affine schemes, purity of module sheaves, and fibre
+specialization. It also re-exports the weakly associated point contexts for
+testing injectivity on stalks and for studying tensor products with fibre
+pullbacks.
+-/
+
 @[expose] public section
 
 open CategoryTheory

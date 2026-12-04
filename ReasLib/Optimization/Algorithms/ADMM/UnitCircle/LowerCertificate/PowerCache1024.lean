@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Integer powers of 1024 for determinant certificates
+
+A lookup tree stores `1024 ^ m` for exponents through 512. The cache check
+verifies the initial value and the recurrence obtained by multiplying by
+1024. The evaluator uses direct exponentiation above the cache bound and
+is proved correct for every natural exponent.
+-/
 
 @[expose] public section
 

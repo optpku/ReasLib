@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -17,6 +18,24 @@ import ReasLib.Analysis.Convex.FunctionClosure.RelativeInterior
 import ReasLib.Analysis.Convex.ImproperFunction
 import ReasLib.LinearAlgebra.Matrix.Dual
 import Mathlib.Tactic.NormNum
+
+/-!
+# Directional derivatives and subdifferential support
+
+At a finite point of an extended-real convex function on a Euclidean coordinate
+space, supporting slopes are the linear minorants of the right directional
+derivative. They form a closed convex set whose support function is the
+convex-function closure of that derivative.
+
+An empty subdifferential forces the directional derivative to be negative infinity
+toward the relative interior of the effective domain and positive infinity in
+the opposite direction. For a proper convex function with a nonempty bounded
+subdifferential, all right directional derivatives at that point are finite.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 open scoped Pointwise
 

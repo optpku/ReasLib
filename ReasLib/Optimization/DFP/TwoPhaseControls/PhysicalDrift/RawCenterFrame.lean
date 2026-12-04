@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
@@ -5,6 +10,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterCont
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+
+/-!
+# Raw frames and normalized center displacements
+
+The raw evaluator applies two DFP steps and transports the metric and gradient
+from the first step into its oriented eigenframe. The displacement identities
+extract the signed radius from each step. A `CenterRaw.BracketCertificate`
+packages those identities together with orthogonality of the intermediate frame.
+It expresses the full center displacement as the normalized weighted bracket
+scaled by the product of the control and the radius.
+-/
 
 public section
 

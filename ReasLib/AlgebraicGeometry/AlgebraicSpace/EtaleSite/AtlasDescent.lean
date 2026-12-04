@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
 public import ReasLib.CategoryTheory.Sites.Descent.TypeSheaf
 
+/-!
+# The kernel pair of an atlas
+
+For a map `U ⟶ X` from a scheme to an algebraic space, the kernel pair
+`R = U ×_X U` has target and source given by the first and second projections.
+When the map is an atlas, these are the arrows of the groupoid used for atlas
+descent. The module defines composition on the pullback of composable arrows
+by pairing the target of the first arrow with the source of the second.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits

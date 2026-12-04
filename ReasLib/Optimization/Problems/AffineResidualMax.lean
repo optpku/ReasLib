@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.StructuredObjective
 import ReasLib.Analysis.Convex.CrossPolytopeGeometry
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.Ring
+
+/-!
+# Max representations of absolute affine residuals
+
+The largest absolute residual of finitely many affine functionals can be
+expressed as a supremum of weighted residuals over the `ℓ¹` unit ball,
+or with signed coefficients obtained from a simplex. The explicit max
+structure uses a linear coupling and penalty. The induced penalty on a dual
+vector is the infimum of the coefficient costs over its admissible representations.
+-/
 
 public section
 

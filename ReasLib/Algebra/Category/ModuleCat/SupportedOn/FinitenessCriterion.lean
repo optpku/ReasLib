@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Finiteness
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Annihilator
 
+/-!
+# Finiteness and annihilator imports for prescribed support
+
+This module gathers the finiteness and annihilator imports for modules with
+prescribed support. The exports cover finite and locally free modules,
+localization at primes, depth, and closed-support and dualizing-complex
+constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

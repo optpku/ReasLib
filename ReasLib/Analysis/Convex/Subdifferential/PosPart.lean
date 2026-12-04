@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 import Mathlib.Tactic.Linarith
+
+/-!
+# Subgradients of the positive part at zero
+
+The subdifferential at zero of `x ↦ max x 0`, viewed as a `WithTop ℝ`-valued
+function, is the closed interval `[0, 1]`. Testing a supporting slope at
+`-1` and `1` gives the two bounds. Every slope in the interval gives a global
+linear lower bound by considering the two signs of the input.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 3.
+-/
 
 namespace WithTopConvexAnalysis
 

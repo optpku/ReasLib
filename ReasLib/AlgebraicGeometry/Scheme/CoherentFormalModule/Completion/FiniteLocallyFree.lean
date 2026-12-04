@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiAffine.Ample
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 
+/-!
+# Finite locally free coherent modules
+
+This file defines the object property `CoherentCompletion.finiteLocallyFree` on
+coherent modules over a scheme. It holds when the underlying sheaf of modules is
+finite locally free, so locally it is a finite direct sum of copies of the
+structure sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

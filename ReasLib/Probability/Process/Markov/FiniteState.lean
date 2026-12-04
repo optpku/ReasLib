@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Realization
 public import ReasLib.Probability.Kernel.Matrix
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+
+/-!
+# Conditional expectations for finite-state Markov chains
+
+For a finite-state matrix chain, the conditional expectation of a real
+observable of the next state given the natural filtration is a finite
+weighted sum over all states. The weights are the entries in the
+transition row indexed by the current state. The proof decomposes the
+observable into indicators of the possible next states.
+-/
 
 public section
 

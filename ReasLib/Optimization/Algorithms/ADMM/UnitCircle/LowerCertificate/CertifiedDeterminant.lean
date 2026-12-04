@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantEvaluation
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantConvolutionChecks
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantConvolution
+
+/-!
+# Exact determinants for the ADMM lower certificate
+
+Exact integer convolution certifies the stored Laurent coefficients for the
+shifted quotient determinants at the start and lower parameters. On the unit
+circle, the real part of each determinant is the product of the shifted real
+diagonals minus the squared modulus of the complex cross entry.
+
+Each shifted supply determinant factors as the corresponding Laurent
+evaluation times the fourth power of the modulus of the delay symbol.
+-/
 
 public section
 

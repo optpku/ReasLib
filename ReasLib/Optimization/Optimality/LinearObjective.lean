@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Values of linear maximization problems
+
+The linear objective values on a feasible set are the image under the
+dot product with the objective vector. An optimal point belongs to
+the set and attains the greatest value, which then equals the real
+conditional supremum. The module also defines a `WithBot ℝ` version of
+the value, supplies bounds on subsets from attained optima, and proves
+monotonicity under inclusion when the larger objective image is
+bounded above.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.5.
+-/
 
 public section
 

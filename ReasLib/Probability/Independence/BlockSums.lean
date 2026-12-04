@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Intervals
@@ -5,6 +11,20 @@ public import Mathlib.Probability.IdentDistrib
 public import ReasLib.Probability.Independence.Blocks
 
 import Mathlib.Probability.IdentDistribIndep
+
+/-!
+# Independence and laws of block sums
+
+The sums of an independent sequence of integer-valued random variables over
+adjacent half-open blocks are independent when the block endpoints are
+nondecreasing. If the variables are also identically distributed, the law of
+a block sum depends only on its length. These facts give independent and
+stationary increments for partial sums of an i.i.d. sequence.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

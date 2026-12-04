@@ -10,6 +10,14 @@ public import ReasLib.RingTheory.CohenMacaulay.Module
 public import ReasLib.RingTheory.Etale.Depth
 public import ReasLib.RingTheory.KrullDimension.Etale
 
+/-!
+# Cohen-Macaulay modules and étale maps
+
+This module re-exports the local and primewise Cohen-Macaulay conditions for
+modules. It also brings together the imports for comparing depth under flat
+local maps and local Krull dimension under étale maps.
+-/
+
 @[expose] public section
 
 namespace RingHom.Etale

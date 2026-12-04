@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.Flat.LocalAlgebra.Flattening
 public import ReasLib.RingTheory.LocalRing.Finite
 
+/-!
+# Local-algebra flattening and finite algebras
+
+This module brings together the local-algebra flattening framework, which
+concerns flatness at the closed point after tensor-product base change, and the
+theory of finite algebras over local rings, including criteria involving the
+prime ideals over the closed point of the base.
+-/
+
 @[expose] public section
 
 universe u v w x

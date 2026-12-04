@@ -12,6 +12,14 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.CohenMacaulay.Module
 public import ReasLib.RingTheory.Completion.LocalRing
 
+/-!
+# Local algebra imports for hypersurfaces
+
+This module re-exports ideal quotients and the definitions of regular local rings
+and local rings complete with respect to their maximal ideals. It also exports
+the local and primewise Cohen-Macaulay conditions for modules.
+-/
+
 @[expose] public section
 
 universe u

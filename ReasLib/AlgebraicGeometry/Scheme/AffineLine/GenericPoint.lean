@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import ReasLib.FieldTheory.RatFunc.Localization
 
+/-!
+# Imports for the generic point of the affine line
+
+This module re-exports the canonical map from the localization of `k[X]` at
+a nonzero polynomial to the rational function field `k(X)`. On spectra, this
+map describes the generic point in the corresponding principal open. The
+other public imports concern finite-type and quasi-compact scheme morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

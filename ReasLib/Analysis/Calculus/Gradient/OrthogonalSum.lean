@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import ReasLib.LinearAlgebra.EuclideanSpace.OrthogonalSum
 import Mathlib.Tactic.Linarith
+
+/-!
+# Extending objectives to Euclidean orthogonal sums
+
+The left and right coordinate projections split the inner product and squared norm
+of a Euclidean orthogonal sum into contributions from each summand. Extending a
+left-hand objective by adding half the squared norm of the right coordinate gives
+a gradient whose components are the original gradient and the right coordinate.
+At a point embedded in the left summand, the extended gradient is the embedded
+original gradient, and differentiability is equivalent to that of the original objective.
+-/
 
 public section
 

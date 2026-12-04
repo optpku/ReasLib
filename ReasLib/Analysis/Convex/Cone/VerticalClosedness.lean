@@ -15,6 +15,20 @@ import ReasLib.Analysis.Convex.RecessionCone.Hull
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Closedness of vertical cones
+
+The vertical cone of a nonempty, closed, bounded constraint set is closed when
+the constraints exclude zero and the feasible set is nonempty and full-dimensional.
+The proof uses an interior feasible point to exclude zero from the convex hull of
+the augmented generators, then appends the height coordinate to apply a
+finite-dimensional cone-hull closedness result.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
+
 public section
 
 open scoped Pointwise

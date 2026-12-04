@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convolution.AddCircle
 public import ReasLib.Analysis.Fourier.AddCircle
+
+/-!
+# Fourier characters under periodic convolution
+
+Convolution by a continuous complex-valued function on the unit additive circle
+acts on each Fourier character by multiplication by the corresponding Fourier
+coefficient of the function. On a trigonometric polynomial, the action is given
+by applying these multipliers term by term to the finite Fourier sum.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 5.4.
+-/
 
 public section
 

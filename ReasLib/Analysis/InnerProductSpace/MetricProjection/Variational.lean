@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Variational characterization of projected steps
+
+Let `xStar` belong to a complete convex subset of a real inner product space.
+Taking a positive step from `xStar` in direction `-g` and projecting back returns
+`xStar` exactly when every feasible displacement from `xStar` has nonnegative
+inner product with `g`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 11.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Environment
@@ -7,6 +13,22 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+
+/-!
+# Conductances for a walk in an integer environment
+
+Each edge between consecutive integers receives the reciprocal of a product of
+left-to-right transition odds. The products are taken from the origin in the
+appropriate direction, so the ratio of adjacent edge weights recovers the local odds.
+
+For an elliptic environment these symmetric weights are positive and finite on
+nearest-neighbor edges. Normalizing by the total outgoing weight recovers the
+environment's transition matrix, and the resulting walk is irreducible.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

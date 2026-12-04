@@ -9,6 +9,14 @@ module
 public import Mathlib.CategoryTheory.Action.Continuous
 public import Mathlib.Topology.Category.FinTopCat
 
+/-!
+# The underlying-set functor for finite continuous actions
+
+For a topological group `G`, `DiscreteContAction.forgetFinite` sends a finite
+discrete continuous `G`-action to its underlying type and an equivariant
+morphism to its underlying function.
+-/
+
 @[expose] public section
 
 open CategoryTheory

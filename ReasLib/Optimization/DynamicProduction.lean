@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -5,6 +10,22 @@ public import ReasLib.Analysis.Convex.GeometricMean
 public import ReasLib.Optimization.Algorithms.Subgradient.BarrierRate
 public import ReasLib.Optimization.StaticProduction
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+/-!
+# Growth rates of dynamic production strategies
+
+The average growth rate of a realized strategy is the geometric mean of
+its positive stage outputs. A bound on the shortfall in average log output
+against a static strategy gives a multiplicative lower bound on the dynamic
+growth rate after exponentiation. With an optimal static strategy, the
+bound compares the dynamic rate with the best static efficiency, discounted
+by the exponential of the negative barrier subgradient error bound.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 7.
+-/
 
 open scoped BigOperators
 

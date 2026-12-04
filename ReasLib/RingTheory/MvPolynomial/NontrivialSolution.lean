@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+/-!
+# Nontrivial zeros of multivariate polynomials
+
+`MvPolynomial.IsNontrivialSolution f α` expresses that the tuple `α` lies in the
+zero set of `f` and differs from the zero tuple. The polynomial has finitely many
+indexed variables and coefficients in a commutative semiring. The constructor
+`MvPolynomial.IsNontrivialSolution.of` packages the nonzero and vanishing conditions.
+-/
+
 universe u
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.NormPow
@@ -10,6 +16,27 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Real powers, roots, and the absolute cube
+
+Real powers are jointly continuous in the positive base and real exponent.
+Every nonnegative real has a unique nonnegative root of each positive natural
+degree, and the root function has an explicit derivative at positive arguments.
+The absolute cube has derivatives `3 * x * |x|` and `6 * |x|`, and the
+second derivative fails to be differentiable at zero.
+
+Further lemmas give limits of powers and roots, identities for powers of cubes,
+a logarithmic criterion for bounding a geometric term, and a bound on a
+truncated square by a higher absolute power.
+
+## References
+
+* Terence Tao, *Analysis II*, Sections 4.2 and 4.5.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Sections 2.6 and 4.4.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapters 1 and 7.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

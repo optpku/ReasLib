@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Complexity.QuerySolver
 public import ReasLib.InformationTheory.EncodingSize
+
+/-!
+# Optimization and separation queries with rational input
+
+An optimization query uses a rational coefficient vector and returns a real
+feasible point maximizing its dot product over the given set. A separation
+query either certifies membership or returns a valid inequality
+`c ⬝ᵥ y ≤ 1` that the query point violates.
+
+Both solver interfaces bound runtime by a polynomial in the encoding size
+of the rational query vector.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 7.5.
+-/
 
 @[expose] public section
 

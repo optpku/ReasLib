@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
@@ -8,6 +13,22 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.Ring
+
+/-!
+# Expected predictive and residual risk
+
+For a fixed influence matrix `A`, predictive error adds noise transformed by
+`A` to the deterministic residual. The residual of noisy data instead uses
+noise transformed by `A - 1`. Under semidiscrete white noise the expected
+normalized squared norms both split into a deterministic squared residual
+and a variance term. For the respective noise matrix `B`, the variance term
+is the noise variance times the trace of `Bᵀ * B`, divided by the data
+dimension. If `A` is symmetric these traces simplify to traces of squares.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

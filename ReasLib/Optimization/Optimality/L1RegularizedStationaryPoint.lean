@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Composition
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.L1
 public import ReasLib.Optimization.Optimality.StationaryPoint
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Stationarity with ℓ₁ regularization
+
+Stationarity for `f + λ ‖·‖₁` requires differentiability of `f` at the
+candidate point and membership of its negative gradient in the
+subdifferential of the regularizer, interpreted as a functional.
+For `λ ≥ 0`, the gradient component is `-λ` on positive coordinates,
+`λ` on negative coordinates, and lies in `[-λ, λ]` at zero
+coordinates.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*
+  (2017), Chapter 3.
+-/
 
 @[expose] public section
 

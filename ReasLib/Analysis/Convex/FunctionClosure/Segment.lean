@@ -12,6 +12,22 @@ import ReasLib.Analysis.Convex.IntrinsicInterior
 import Mathlib.Topology.Algebra.Affine
 import Mathlib.Topology.Order.LiminfLimsup
 
+/-!
+# Convex closure as a segment limit
+
+Starting at a relative-interior point of the effective domain, the limit of
+a convex function along the segment toward an endpoint equals the convex
+closure at that endpoint. A proper function permits any endpoint. An improper
+function requires the endpoint to lie in the closure of the effective domain.
+
+For a closed proper convex function, the segment may start anywhere in the
+effective domain, and the limit equals the function value at the endpoint.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 7.
+-/
+
 open scoped Topology
 
 /-- The segment map tends to its endpoint as `t → 1`. -/

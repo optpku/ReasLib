@@ -11,6 +11,20 @@ public import ReasLib.RingTheory.DividedPowers.AdicCompletion
 public import ReasLib.RingTheory.RingHom.Quotient
 public import Mathlib.RingTheory.AdicCompletion.RingHom
 
+/-!
+# Completed crystalline objects
+
+Fix a prime `p` and a map from a divided-power base to a ring `C` that kills the
+base divided-power ideal and in which `p` is nilpotent. A `CompletedCrisObject`
+factors this map through a `p`-adically complete divided-power ring whose
+distinguished ideal is the kernel of its surjection to `C`. The module gives the
+canonical map from `C` to the quotient by this ideal and defines the morphisms
+that preserve divided powers and commute with both structural maps.
+
+The exponent used at stage `e` of the `p`-adic inverse system is `e` plus twice
+the least exponent for which the corresponding power of `p` vanishes in `C`.
+-/
+
 @[expose] public section
 
 noncomputable section

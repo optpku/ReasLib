@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.TotalVariation
@@ -5,6 +11,23 @@ public import ReasLib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Optimization.PairDifferenceProximal
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+
+/-!
+# Proximal maps for split total variation
+
+Each parity block of one-dimensional total variation penalizes differences
+on disjoint adjacent pairs. The proximal objective therefore separates
+into two-coordinate problems with an absolute-difference penalty and
+scalar squared distances on any unpaired coordinates.
+
+For each block the proximal set is a singleton. Its point applies the
+two-coordinate shrinkage formula to each pair and leaves unpaired
+coordinates at their input values.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

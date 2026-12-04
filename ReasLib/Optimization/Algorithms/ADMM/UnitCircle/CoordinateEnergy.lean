@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Bilateral
@@ -9,6 +15,20 @@ import ReasLib.Analysis.Normed.Lp.SquaredNorm
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Bilateral coordinate energy for causal ADMM signals
+
+Each coordinate of a square-summable two-block sequence extends by zero to a
+bilateral complex ℓ² sequence. The extension respects real linear operations
+and the one-step causal delay. The discounting identities relate this extension
+to the weighted histories used in the supply sums.
+
+Summing the squared bilateral norms over all coordinates and both blocks gives
+the temporal sum of the two squared Euclidean block norms. This energy lies
+between one and two times the squared temporal ℓ² norm formed with the maximum
+of the two block norms at each time.
+-/
 
 @[expose] public section
 

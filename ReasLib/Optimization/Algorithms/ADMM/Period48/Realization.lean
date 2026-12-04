@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polytope
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.Algorithms.ADMM.Period48.Support
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.NormNum
+
+/-!
+# Euclidean realization of the period-48 projection cycle
+
+A factor `S` with `Sᵀ S` equal to the period-48 Gram matrix turns the
+coefficient vectors into Euclidean vertices and multiplier directions.
+The inner products of their images are the Gram pairings used in the
+support inequalities.
+
+For each multiplier factor at or above the critical value, the realized
+families form a projection cycle on the same two compact convex
+polytopes. At the critical value, all second-block supports are strict.
+In the first block the origin support is strict, and the only vanishing
+nonself support at phase `i` is against phase `i - 10`.
+-/
 
 @[expose] public section
 

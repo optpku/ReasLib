@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Inclusion
 public import ReasLib.CategoryTheory.Sites.BeckChevalley
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
 
+/-!
+# Setup for comparing small and big crystalline and Zariski sites
+
+The base ideal sheaf is quasi-coherent and carries divided powers compatible
+with restriction to basic opens. The source lies over the closed subscheme
+cut out by that ideal and has `p` nilpotent on affine sections. This module
+brings the crystalline inclusion and Zariski comparison interfaces together
+with Beck–Chevalley base change for studying the small and big sites.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

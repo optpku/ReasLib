@@ -13,6 +13,24 @@ import ReasLib.Analysis.AffineSpace.Hyperplane
 import ReasLib.Analysis.Convex.ExposedFace
 import ReasLib.Analysis.Convex.SupportingHyperplane
 
+/-!
+# Faces and relative interiors
+
+If a face meets the relative interior of a subset of the ambient set, it contains
+that subset. Convex faces are relatively closed in the ambient set, and a proper
+convex face of a convex set has smaller affine dimension and lies in its relative
+boundary.
+
+For a nonempty Euclidean convex set, the relative interiors of its nonempty convex
+faces partition the set into maximal relatively open convex subsets. In particular,
+every relative boundary point of a closed convex set belongs to the relative
+interior of a proper face.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 18.
+-/
+
 public section
 
 /-- If the relative interior of a subset `D` of a Euclidean convex set `C` meets a face `C'`

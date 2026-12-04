@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -7,6 +13,20 @@ public import ReasLib.Optimization.MixedInteger
 
 import ReasLib.LinearAlgebra.PrimitiveIntegerVector
 import ReasLib.Optimization.IntegerProgramming.SplitHalfspace
+
+/-!
+# The integer hull of a halfspace
+
+For a nonzero integer row `a` and real bound `c`, the convex hull of
+the lattice points satisfying `a · x ≤ c` is a single rounded halfspace.
+Its normal is obtained by dividing `a` by the gcd of its entries, and its
+right-hand side is the floor of `c` divided by that gcd.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.5.1.
+-/
 
 public section
 

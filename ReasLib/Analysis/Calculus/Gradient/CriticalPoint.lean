@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.CriticalPoint
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+/-!
+# Critical points and vanishing gradients
+
+A critical point of a real-valued function on a complete real inner-product
+space is a point of differentiability at which the gradient vanishes. The
+module also gives the first-order necessary condition for a differentiable
+local minimizer in an open set, in both Fréchet derivative and gradient form.
+-/
 
 public section
 

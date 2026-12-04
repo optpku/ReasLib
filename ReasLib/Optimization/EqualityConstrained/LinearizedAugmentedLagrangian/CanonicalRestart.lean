@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Restart
@@ -5,6 +10,19 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticLyapunov
 import ReasLib.Probability.Independence.MeasurePreserving
+
+/-!
+# Canonical full-trajectory LALM restarts
+
+A scheduled stochastic LALM trajectory on the oracle product space is pulled back
+along the noise projection of each block in a countable product. Each block also
+provides a uniform output index independent of its trajectory. The pairs of output
+indices and trajectory observables are mutually independent across blocks.
+
+Global smoothness of the constraint map gives a scheduled trajectory and hence a
+safeguarded restart coupling for any localization set. Each block carries the full
+trajectory, while execution of the attempt stops at its first localization exit.
+-/
 
 public section
 

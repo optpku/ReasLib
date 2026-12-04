@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Restart
@@ -6,6 +11,17 @@ public import Mathlib.Algebra.Order.Floor.Div
 import ReasLib.Data.ENat.PrefixSum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Work bounds for safeguarded LALM restarts
+
+Each attempt is charged for the prefix through the earlier of the first localization
+exit and the horizon. The total iteration and SPIDER gradient counts are bounded by
+their full-horizon budgets times the number of attempts. One logical constraint
+evaluation, Jacobian evaluation, linear solve, and membership test is charged per
+transition. A uniform success probability of at least one minus confidence yields
+expected costs bounded by the per-attempt budgets divided by one minus confidence.
+-/
 
 public section
 

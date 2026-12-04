@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Order.LiminfLimsup
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Data.ENNReal.Real
 public import Mathlib.Topology.Order.OrderClosed
+
+/-!
+# The root test for real series
+
+The series indexed from one is absolutely summable if the roots
+`|x (n + 1)|^(1/(n + 1))` are eventually bounded above and their limsup is less
+than one. A real limsup greater than one implies divergence. The module also
+turns bounds on roots into bounds on powers and shows that an infinite limsup
+of term norms in the extended nonnegative reals precludes summability.
+
+## References
+
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis*, Section 2.6.
+-/
 
 @[expose] public section
 

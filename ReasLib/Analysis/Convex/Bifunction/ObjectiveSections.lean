@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.DualProgram
@@ -6,6 +11,21 @@ public import ReasLib.Data.EReal.RealTranslation
 import ReasLib.Analysis.Convex.Conjugate.Concave.SignTransport
 import ReasLib.Analysis.Convex.LinearImage
 public import ReasLib.LinearAlgebra.CoordinateProjection
+
+/-!
+# Conjugacy of primal and dual objective sections
+
+The zero-perturbation section of the adjoint is the concave conjugate
+of the negated primal marginal, and conjugating that section recovers
+the negative of the convex closure of the marginal. For a closed proper
+convex bifunction, the primal zero section is the Fenchel conjugate of
+the negated dual marginal. Its own conjugate is the negative of the
+concave closure of the dual marginal.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 30.
+-/
 
 public section
 

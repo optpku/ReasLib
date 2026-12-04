@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Thickenings and conormal base change
+
+This module re-exports scheme thickenings and the base change theory of conormal sheaves
+for scheme immersions. The conormal comparison for a cartesian square is an epimorphism
+and becomes an isomorphism under flat base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Data.Finset.Card
+
+/-!
+# The unique disjointness matrix
+
+The rows and columns of `U^n` are indexed by subsets of `Fin n`.
+Its entry at two subsets is zero exactly when they share a single
+element. It is one when they are disjoint or share at least two
+elements.
+-/
 
 public section
 

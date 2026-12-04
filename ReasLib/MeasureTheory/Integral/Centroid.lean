@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -10,6 +15,16 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Order.IntermediateValue
+
+/-!
+# Volume of centered convex sets on the real line
+
+A nondegenerate interval whose Lebesgue average of the identity is zero has half
+its length in the nonpositive half-line. The module derives the bound
+`1 - Real.exp (-1)` on that volume fraction, also treating degenerate closed
+intervals, and extends the bound to convex sets of finite positive volume by
+identifying them almost everywhere with their bounding intervals.
+-/
 
 public section
 

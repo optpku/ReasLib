@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Trigonometric
@@ -10,6 +16,23 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
+
+/-!
+# A continuous nowhere differentiable cosine series
+
+The Weierstrass function here is the sum of cosines with coefficients
+`4⁻⁽ⁿ⁺¹⁾` and frequencies `32ⁿ⁺¹ * π`. The geometric bound on the
+coefficients gives uniform convergence of the partial sums and continuity.
+
+Suitable quarter-turn shifts give unbounded difference quotients at every
+point, ruling out differentiability. A separate mesh estimate gives, at
+every point and every scale `m ≥ 1`, a secant within distance `32⁻ᵐ`
+whose absolute slope is at least `8ᵐ / 2`.
+
+## References
+
+* Terence Tao, *Analysis II*, Sections 3.7 and 4.7.
+-/
 
 @[expose] public section
 

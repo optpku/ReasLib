@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.InnerPolarCone.Bipolar
 import ReasLib.Analysis.Convex.ConeProjection
+
+/-!
+# Negative polar cones and adjoints
+
+For a continuous linear map between real Hilbert spaces, the negative polar
+of the preimage of a nonempty closed convex cone is the closure of the adjoint
+image of the cone's negative polar. Equivalently, the preimage of such a cone
+under the adjoint is the negative polar of the original map's image of the
+cone's negative polar.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 public section
 

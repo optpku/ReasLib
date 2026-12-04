@@ -16,6 +16,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Closed proper convex radial functions
+
+In positive Euclidean dimension, the radial composition `x ↦ g (‖x‖)`
+is closed proper convex exactly when the extended-real profile `g` is convex,
+nondecreasing, and lower semicontinuous on the nonnegative ray and finite at
+zero. The module also proves the convexity and lower semicontinuity implications
+individually.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
+
 namespace ERealConvex
 
 /-- If `g` is monotone on `nonnegRay` and `g 0` is finite, then `x ↦ g (euclidNorm n x)` never

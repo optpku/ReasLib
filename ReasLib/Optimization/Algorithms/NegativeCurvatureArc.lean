@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.DescentPair
 public import ReasLib.Optimization.LineSearch.NegativeCurvatureArc
+
+/-!
+# Negative-curvature arc search runs
+
+A negative-curvature arc run records its iterates and descent pairs on a
+specified domain. At each iterate admitting a descent pair, geometric
+backtracking selects the first acceptable point on the quadratic arc
+determined by that pair. The selected point is the next iterate.
+
+A terminating run also records an index at which no descent pair exists.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

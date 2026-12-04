@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.PhaseRadiusApproximation
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeTailUniform
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeBounds
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
+
+/-!
+# Separation of DFP endpoints at different cycle scales
+
+Fix `κ` strictly between `1 / √2` and one. On sufficiently small invariant
+slow-curve orbits with a limiting center and positive limiting amplitude,
+if the later endpoint's cycle scale is at most `κ` times the earlier
+scale, the two radii about the limiting center differ by at least a fixed
+positive multiple of the earlier scale. This yields a uniform
+squared-scale lower bound on the distance between the endpoints.
+-/
 
 public section
 

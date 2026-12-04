@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.ExpectedRisk
 public import ReasLib.Analysis.InverseProblems.SpectralRepresentation
+
+/-!
+# Spectral formulas for expected predictive and residual risk
+
+With compatible forward and reconstruction factorizations under semidiscrete
+white noise, both expected risks have the same bias sum in the right singular
+coordinates of the true solution. The variance term for predictive risk sums
+squared filter weights, while the residual risk sums their squared deviations
+from one. Both variance terms are scaled by the noise variance divided by
+the data dimension.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

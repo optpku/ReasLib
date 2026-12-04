@@ -11,6 +11,16 @@ public import Mathlib.Algebra.Homology.Augment
 public import ReasLib.Algebra.Module.LocalizedModule.Away.Map
 public import ReasLib.AlgebraicTopology.Cech.OrderedIndex
 
+/-!
+# Ordered Čech terms for localizations of modules
+
+For a finite family `f` of ring elements and an `R`-module `M`, the degree-`p`
+term is the product over strictly increasing `(p + 1)`-tuples of indices. The
+factor for a tuple is `M` localized away from the product of the corresponding
+entries of `f`. The augmentation from `M` to the degree-zero term collects the
+canonical maps into the localizations at the individual entries.
+-/
+
 @[expose] public section
 
 noncomputable section

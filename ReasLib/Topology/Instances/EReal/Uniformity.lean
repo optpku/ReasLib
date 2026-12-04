@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Topology.EMetricSpace.Weak
 import Mathlib.Topology.MetricSpace.Basic
+
+/-!
+# Uniformity from the extended distance on the extended real line
+
+The extended distance equips `EReal` with a pseudoemetric structure and hence a
+uniformity for uniform convergence of extended-real-valued functions. For
+`0 ≤ a ≤ b`, the distance equals `(b - a).toENNReal`. In particular, a nonnegative
+real bound on the additive error from `a` to `b` also bounds their distance.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

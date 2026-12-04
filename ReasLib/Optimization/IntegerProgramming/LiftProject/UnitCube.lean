@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LiftProject
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.IntegerProgramming.ZeroOneCube
 public import ReasLib.Optimization.MixedInteger
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.Order.Interval.Set.Pi
+
+/-!
+# Lift-and-project closure of the unit cube
+
+Every point of the unit cube is a convex combination of its two
+projections onto the slices where a chosen coordinate is zero and one.
+Thus each coordinate lift-and-project hull is the whole cube, as is
+their intersection. Its extreme points are exactly the binary vectors,
+so twice each extreme point lies in the integer lattice.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.6.
+-/
 
 public section
 

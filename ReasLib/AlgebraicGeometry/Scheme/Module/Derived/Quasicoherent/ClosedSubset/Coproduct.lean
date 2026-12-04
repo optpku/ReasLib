@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Coproduct
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.ClosedSubset
 
+/-!
+# Coproduct interfaces for derived modules with closed support
+
+This module brings together the ambient interfaces for studying coproducts of
+complexes with quasi-coherent cohomology and the full subcategory of such
+complexes supported on a prescribed closed subset.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

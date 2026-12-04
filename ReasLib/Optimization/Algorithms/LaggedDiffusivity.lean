@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -9,6 +14,20 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Lagged diffusivity for discrete inverse problems
+
+The diffusion matrix `L(x)` at the current iterate enters both the gradient
+`Kᵀ (K x - d) + α L(x) x` and the approximate Hessian `Kᵀ K + α L(x)`.
+The run clauses specify the initial point, the negative inverse-Hessian step
+stored at the successor index, and the iterate update using the currently
+stored step.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 @[expose] public section
 

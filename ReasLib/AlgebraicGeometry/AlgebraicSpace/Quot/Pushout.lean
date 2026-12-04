@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFiniteP
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
+/-!
+# Pushout comparison imports for Quot
+
+This module re-exports the pushout comparison for set-valued presheaves, which
+sends a section on the fourth vertex of a commutative square to a pair of
+sections agreeing on the common source. It brings this comparison together
+with imports for finitely presented quotients, morphisms of algebraic spaces
+locally of finite presentation, and affine morphisms and thickenings of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

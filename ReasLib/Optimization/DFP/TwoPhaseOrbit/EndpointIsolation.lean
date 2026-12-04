@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointSet
 public import ReasLib.Topology.MetricSpace.Isolation
+
+/-!
+# Isolation distances and interpolation radii for DFP endpoints
+
+The isolation distance of an endpoint is its infimum distance to the union
+of the limiting circle and the endpoint range with that point removed.
+The interpolation radius is one quarter of this distance. Injectivity of
+the endpoint sequence makes the closed interpolation balls pairwise
+disjoint. At an endpoint outside the limiting circle with positive isolation
+distance, the interpolation ball is also disjoint from the circle.
+-/
 
 public section
 

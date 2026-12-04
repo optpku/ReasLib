@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomSingleTarget
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldHomNormalizedTrace
 
+/-!
+# Character cochains over a field
+
+This module reexports local Hom and character-duality infrastructure for
+discrete Galois modules, together with the cochain construction that places a
+target in degree two. It also exposes the imports used to compare the Hom
+target with the normalized roots-of-unity trace.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme

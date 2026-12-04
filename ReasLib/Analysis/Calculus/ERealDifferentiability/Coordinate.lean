@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDifferentiability.FiniteRemainder
 public import ReasLib.Analysis.Calculus.Gradient.Coordinate
 public import ReasLib.Analysis.Convex.FunctionOn
+
+/-!
+# Coordinate differentiability of extended-real functions
+
+A coordinate gradient on `Fin n → ℝ` is specified by the vanishing of a first-order error
+quotient along a restricted punctured neighborhood. Coordinate differentiability also requires
+the function to be finite near the base point.
+
+This condition is equivalent to Fréchet differentiability of the real representative at a
+point in the interior of the finite domain. The module identifies the chosen coordinate
+gradient with the Euclidean gradient of that representative.
+-/
 
 open scoped Topology
 

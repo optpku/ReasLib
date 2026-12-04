@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GeneratingFunction.Analytic
@@ -9,6 +15,22 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Moment growth and determinacy of laws on the natural numbers
+
+The limsup of the `n`-th roots of the `n`-th moments of a law on the
+natural numbers bounds the growth of the coefficients of its probability
+generating function. The series is summable at complex arguments with
+modulus strictly below the reciprocal of that limsup. When the limsup is
+less than one, the generating function is determined by its derivatives
+at one under the same growth condition. The law, viewed on the reals,
+is determined by its moments.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

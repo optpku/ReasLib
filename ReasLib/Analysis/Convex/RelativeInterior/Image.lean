@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.QuasiRelativeInterior
@@ -5,6 +11,22 @@ import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Convex.Intrinsic
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Tactic.Abel
+
+/-!
+# Relative interiors of images and differences
+
+In finite dimensions, taking the relative interior of a nonempty convex
+set commutes with linear images and with Minkowski differences of
+nonempty convex sets. For strong relative interiors, the origin
+condition for `D - L '' C` is equivalent to the product origin condition
+for `C ×ˢ D` minus the graph of `L`. A cone condition checked on generating
+subsets of `C` and `D` suffices for both origin conditions.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and
+  Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 public section
 

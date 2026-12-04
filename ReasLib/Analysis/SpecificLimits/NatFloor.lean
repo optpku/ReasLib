@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Semifield
@@ -8,6 +14,19 @@ import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A natural-floor stopping index
+
+For a fixed positive scale `K`, the stopping index `⌊K ^ 2 / δ⌋₊` tends to
+infinity as the positive noise level `δ` tends to zero. The corresponding
+noise multiplier `δ * sqrt (⌊K ^ 2 / δ⌋₊) / K` is nonnegative and bounded above
+by `sqrt δ`, so it tends to zero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 public section
 

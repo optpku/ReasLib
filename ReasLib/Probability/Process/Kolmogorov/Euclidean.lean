@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.ClosedCube
@@ -13,6 +19,23 @@ import Mathlib.Topology.Bases
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Kolmogorov continuity for Euclidean parameters
+
+For a process indexed by `ℝ^d`, the cube condition bounds the moment of order
+`α` of each increment by a constant times the time-parameter distance raised
+to `d + β`. For a process on a probability space with values in a complete
+second-countable metric space, the bound gives a modification on the cube
+whose paths are Hölder of every prescribed order `0 < γ < β / α`.
+If the bound holds on every positive-radius centered cube, with constants
+allowed to depend on the cube, the cube modifications yield a locally
+`γ`-Hölder modification on all of `ℝ^d`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

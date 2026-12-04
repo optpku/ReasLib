@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HessianSecant
@@ -11,6 +17,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Weak Wolfe–Powell steps for strongly convex objectives
+
+For a twice continuously differentiable, strongly convex objective on a real
+Hilbert space with a global upper Hessian bound, this module gives two-sided
+bounds on the displacement of a weak Wolfe–Powell step. The bounds are
+proportional to the gradient norm times the cosine of the angle between the
+search direction and the negative gradient.
+
+The lower bound and sufficient decrease give an objective decrease
+proportional to the squared gradient norm times the squared cosine.
+Strong convexity then gives a one-step contraction of the objective gap
+to a global minimizer.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

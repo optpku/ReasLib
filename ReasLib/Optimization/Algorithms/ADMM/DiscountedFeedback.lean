@@ -6,9 +6,28 @@ public import ReasLib.Analysis.Normed.Lp.Feedback
 import Mathlib.Tactic.NormNum
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
+-/
+
+/-!
+# Stability of discounted proximal feedback
+
+The discounted proximal input is constructed causally for two closed proper
+convex blocks. With discount strictly between zero and one and zero
+subgradients at the origin, an a priori norm estimate uniform over the
+homotopy parameter interval `[0, 1]` gives square-summable input at parameter
+one for every square-summable forcing sequence.
+
+The continuation argument uses uniqueness on each finite prefix and a norm
+bound for the feedback operator on prefixes.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
 -/
 
 @[expose] public section

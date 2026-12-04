@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.FirstHit
@@ -7,6 +13,21 @@ public import ReasLib.Probability.RandomWalk.PotentialEntrance
 import ReasLib.Probability.Process.EntranceTime
 import ReasLib.Probability.Process.Markov.Communication
 import ReasLib.Probability.Process.Markov.Irreducibility
+
+/-!
+# Voltage and hitting probabilities on finite networks
+
+In a finite irreducible conductance network, the electrical potential with boundary
+values zero and one equals the probability that the associated walk first enters the
+two-point boundary at the vertex assigned one. The walk reaches the boundary almost
+surely, and first entrance includes time zero, so the formula holds from every
+starting vertex. For distinct boundary vertices it is the probability of visiting
+the vertex assigned one before the vertex assigned zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

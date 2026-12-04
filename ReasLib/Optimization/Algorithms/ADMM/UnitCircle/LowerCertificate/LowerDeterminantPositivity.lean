@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LeafPositivity
@@ -13,6 +19,14 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.L
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein.TwentyThreeThirtySeconds
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein.ThreeQuarters
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein.Interval22
+
+/-!
+# Lower determinant positivity on [-1, 1]
+
+The strict positivity certificates for 24 closed subintervals cover the whole
+frequency interval. Applying them to the rational lower determinant polynomial
+gives a single strict positivity theorem for every real argument in `[-1, 1]`.
+-/
 
 public section
 

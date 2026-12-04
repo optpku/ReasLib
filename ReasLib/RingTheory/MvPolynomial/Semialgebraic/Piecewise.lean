@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Function
 import Mathlib.Algebra.MvPolynomial.Rename
+
+/-!
+# Semialgebraic graphs on zero-pattern pieces
+
+A function with values in `WithTop ℝ` is semialgebraic when its finite graph
+is given by polynomial values on finitely many pieces of the following form.
+Each piece imposes zero equations on a designated set of coordinates and
+strict polynomial inequalities on the remaining coordinates. The graph
+presentation adds an equation equating the output to the piece's polynomial.
+-/
 
 public section
 

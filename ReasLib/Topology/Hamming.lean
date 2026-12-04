@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Lower semicontinuity of the Hamming count
+
+The function `l0Indicator` is zero at the origin and one elsewhere. Its sublevel sets are
+empty, the singleton origin, or all of the real line, so it is lower semicontinuous.
+On a finite real coordinate space, the Hamming count is the sum of these indicators over
+the coordinates. This gives lower semicontinuity of the real-valued count in the product
+topology.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 2.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver
 
+/-!
+# Open immersions and compactifications with fixed interior
+
+This module reexports the category of compactifications with a prescribed
+interior over a base scheme. It also reexports separated schemes of finite
+type over the base, giving the setting for studying compactifications of
+open immersions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Chvatal
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Blossom facets of the matching polytope
+
+The blossom face for a vertex set is the slice of the matching polytope where its
+odd-set inequality holds at equality. The half-incidence vector of an odd cycle
+shows that the blossom row for its vertex set is irredundant in the linear
+description of the matching polytope. Consequently every nonbipartite graph has
+a facet defined by a blossom inequality.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 public section
 

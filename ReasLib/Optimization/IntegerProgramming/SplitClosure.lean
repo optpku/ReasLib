@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.MixedInteger
@@ -14,6 +20,25 @@ import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import ReasLib.Data.Int.Division
 import ReasLib.LinearAlgebra.PrimitiveIntegerVector
+
+/-!
+# Split hulls and split closures
+
+An integral split divides the feasible points into the two halfspaces
+`π · x ≤ π₀` and `π · x ≥ π₀ + 1`. The split hull is the convex hull of
+their union within the feasible set, and the split closure intersects the
+split hulls. Primitive normals suffice for the pure-integer closure.
+
+For mixed-integer systems, split normals are supported on the designated
+integer coordinates. The module relates the split hull and split-inequality
+descriptions and shows that the split closure lies between the convex
+hull of the mixed-integer feasible points and the original polyhedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 5.
+-/
 
 open scoped BigOperators Matrix
 

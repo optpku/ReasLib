@@ -9,6 +9,18 @@ module
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.Algebra.Order.Ring.Basic
 
+/-!
+# Order on the complex numbers
+
+There is no partition of the complex numbers into positive, negative, and zero classes
+such that negation exchanges the two sign classes and the positive class is closed under
+addition and multiplication. Whichever sign the imaginary unit has, either it or its
+negative is positive, and squaring it forces `-1` to be positive.
+
+The same obstruction rules out a linear order making the usual complex field operations
+into a strict ordered ring.
+-/
+
 @[expose] public section
 
 namespace Complex

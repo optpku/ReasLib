@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Specialization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.MinimalModel
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Basic
 
+/-!
+# Model-theoretic inputs for semistable reduction
+
+This module reexports the setup for regular and minimal models of curves,
+together with nodal morphisms, fibre specialization, arithmetic genus and
+rational curves. It also provides the ring-theoretic interfaces for extending
+a discrete valuation ring and localizing integral closures at primes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

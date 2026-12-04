@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LineSlice
@@ -11,6 +17,21 @@ import ReasLib.Analysis.Convex.Function
 import ReasLib.Topology.Semicontinuity.CompactMinimizers
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Attainment along affine lines
+
+A ray contained in a nonempty line sublevel of a closed convex function gives a
+recession direction. For a polyhedral feasible set, the closed convex indicator
+extension of a closed proper convex objective attains its infimum on every affine
+line when the objective is bounded below on the feasible set and affine along
+every recession ray. The argument handles bounded feasible intervals, half-lines,
+and full lines.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 27.
+-/
 
 public section
 

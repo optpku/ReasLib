@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 
+/-!
+# Imports for Poincaré duality in de Rham cohomology
+
+This module collects the cup product and affine-base de Rham cohomology
+interfaces for the study of duality over a field. It also reexports global
+sections of differentials, equidimensionality, and perfect pairings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ComplexShape TopologicalSpace

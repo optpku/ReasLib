@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticSchedule
@@ -5,6 +10,19 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Probability.Independence.InfinitePi
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunConstruction
 import Mathlib.Tactic.FunProp
+
+/-!
+# Canonical stochastic runs of the linearized augmented Lagrangian method
+
+The canonical probability space is the product of copies of the oracle law
+indexed by iteration and batch position. The primal point, multiplier, and
+previous raw SPIDER estimate are constructed measurably from finite sample
+histories. The pre-batch state is independent of the current oracle batch.
+
+For a globally smooth constraint map, the construction gives a stochastic
+trajectory whose primal step minimizes the linearized augmented Lagrangian
+model. It also realizes the SPIDER batch schedule for any finite horizon.
+-/
 
 public section
 

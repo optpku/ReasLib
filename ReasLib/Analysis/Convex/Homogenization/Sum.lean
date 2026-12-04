@@ -13,6 +13,24 @@ import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 import ReasLib.Analysis.Convex.ConvexHull
 import ReasLib.Analysis.Convex.RecessionCone.WeightedSum
 
+/-!
+# Sums of homogenized cones
+
+For a finite nonempty family of nonempty convex sets, the cone over the
+convex hull of the union and the Minkowski sum of the individual height-one
+cones have the same closure. For closed bases, a condition on zero sums of
+recession directions allows this closure to be computed as the sum of the
+closed cones. Its height-one slice describes the closed convex hull by
+weighted Minkowski sums, with each zero weight contributing the corresponding
+recession cone. Its height-zero slice gives the recession cone of the hull's
+closure. A common recession cone ensures that the hull is already closed and
+has that same recession cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
+
 public section
 
 open scoped Pointwise BigOperators

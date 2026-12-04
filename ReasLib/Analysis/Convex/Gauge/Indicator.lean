@@ -10,6 +10,19 @@ public import ReasLib.Analysis.Convex.Gauge.Polar
 public import ReasLib.Analysis.Convex.Conjugate.Indicator
 import Mathlib.Tactic.Push
 
+/-!
+# Polar gauges of extended-real indicators
+
+The polar gauge of an extended-real indicator is zero where all dot products
+with the indicated set are nonpositive and positive infinity elsewhere. For a
+convex cone containing the origin, the Fenchel conjugate of the indicator agrees
+with this polar gauge. Both are the indicator of the negative polar cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
+
 public section
 
 open scoped Matrix

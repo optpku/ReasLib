@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
@@ -11,6 +17,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Module
+
+/-!
+# Subgradient characterization of proximal points
+
+For a proper convex extended-real-valued function on a real inner product
+space, `prox[f] x = {u}` is equivalent to the residual `x - u` representing
+a subgradient at `u`. Equivalently, the pairing of the residual with
+`y - u` is bounded above by `f y - f u`. Proximal membership also gives
+finiteness at `u` and this supporting inequality directly. For a positively
+scaled penalty, the residual divided by the scale supports the original
+function on its effective domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

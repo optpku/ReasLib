@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -9,6 +10,16 @@ module
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestart
 import Mathlib.Analysis.SpecificLimits.Basic
 import ReasLib.MeasureTheory.Integral.Countable
+
+/-!
+# Attempt count bounds for stopped correction restarts
+
+For independent stopped attempts on a measurable localization set, the tail of the
+one-based attempt count is the event that all attempts in the corresponding prefix
+fail. A uniform failure probability bound of `confidence < 1` yields the tail bound
+`confidence ^ t` after `t` attempts. The resulting geometric series gives almost-sure
+termination and an expected attempt count at most `1 / (1 - confidence)`.
+-/
 
 public section
 

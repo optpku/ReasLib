@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Descent
 
+/-!
+# Descent along surjective morphisms between affine schemes
+
+A morphism property `P` satisfies `AffineDescendsAlong P Q` if it descends
+along surjective morphisms `S' ⟶ S` with property `Q` and with both schemes
+affine. For any `X ⟶ S`, the criterion recovers `P` for this morphism from
+`P` for its pullback `X ×[S] S' ⟶ S'`.
+-/
+
 @[expose] public section
 
 universe u

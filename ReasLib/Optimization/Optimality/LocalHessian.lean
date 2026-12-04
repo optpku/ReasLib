@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -11,6 +17,16 @@ import ReasLib.Analysis.Calculus.Gradient.Hessian
 import ReasLib.Analysis.Calculus.Gradient.Optimality
 import ReasLib.Analysis.Calculus.LineMap
 import ReasLib.Optimization.LineSearch.Taylor
+
+/-!
+# Local Hessian bounds for objective gaps and gradients
+
+For a twice continuously differentiable objective on a ball about a local minimizer,
+the objective gap equals the integral of the Hessian quadratic form along the segment
+from the minimizer, weighted by `1 - t`. The unweighted integral gives the gradient
+paired with the displacement. Uniform Hessian bounds on the ball give quadratic bounds
+on the gap and a lower bound on the gradient norm in terms of the distance to the minimizer.
+-/
 
 public section
 

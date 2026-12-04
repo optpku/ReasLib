@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Bilateral
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
 public import ReasLib.Optimization.Algorithms.ADMM.DiscountedSequence
+
+/-!
+# Fourier symbols of the discounted ADMM operators
+
+On bilateral ℓ² sequences the discounted difference and multiplier-normal
+operators are linear combinations of the identity and the one-step delay.
+Fourier synthesis turns these operators into multiplication by their symbols
+almost everywhere. The point and normal outputs likewise become row products
+with the two-component frequency state, and Parseval gives the residual energy
+as a Haar integral.
+
+Discounting and zero extension send a delay by `j` in a one-sided history to
+the bilateral delay multiplied by `α^j`.
+-/
 
 @[expose] public section
 

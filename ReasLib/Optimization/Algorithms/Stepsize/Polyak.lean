@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Analysis.Normed.Group.Basic
+
+/-!
+# Polyak's stepsize rule
+
+For a nonzero chosen subgradient, Polyak's rule divides the difference between
+the real part of the current objective value and the supplied optimal value by
+the squared subgradient norm. The convention at the zero subgradient is a
+stepsize of one.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

@@ -5,9 +5,21 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
+-/
+
+/-!
+# Zero extension of summable sequences
+
+A summable integer-indexed series supported on the nonnegative integers
+has the same sum as its restriction to the natural numbers. Conversely,
+zero extension of a summable natural-number sequence in a normed
+additive commutative group is summable on the integers and preserves its
+sum. Both statements use the decomposition of the integers into
+nonnegative and strictly negative indices.
 -/
 
 public section

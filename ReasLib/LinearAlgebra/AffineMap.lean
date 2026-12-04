@@ -1,3 +1,10 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Pengfei Hao, Chenyi Li, Siyuan Shao,
+  Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
@@ -11,6 +18,27 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
+
+/-!
+# Affine maps on modules
+
+A function between real modules is affine exactly when it preserves all two-point affine
+combinations, or equivalently when subtracting its value at zero gives a linear map. For real
+coordinate spaces this gives the representation as a linear map plus a translation, and
+the inverse is affine when the linear part is invertible.
+
+The module also gives formulas for preimages, displacements along affine lines, and weighted
+sums, and shows that a real-valued affine map on a nonempty affine subspace extends to the
+ambient space.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapter 1.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 1.
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 7.
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions*, Section 5.
+-/
 
 public section
 

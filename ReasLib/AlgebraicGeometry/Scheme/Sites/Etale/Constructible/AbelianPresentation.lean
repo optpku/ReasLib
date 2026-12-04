@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero.Finit
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+/-!
+# Presentation tools for constructible étale abelian sheaves
+
+This module re-exports constructibility by finite locally closed stratifications and
+the extension-by-zero setup for constant modular coefficients and finite sums.
+It also brings affine morphisms and the categorical language of kernels and cokernels
+into scope.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 
+/-!
+# Resolution inputs over completed group rings
+
+This module re-exports the completed-ring target for residual coefficients,
+projective resolutions, homology under extension of complexes by zero, and
+exact change of rings. The curve comparison uses completed group rings of the
+absolute Galois group and, over a finite field, of the profinite integers.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

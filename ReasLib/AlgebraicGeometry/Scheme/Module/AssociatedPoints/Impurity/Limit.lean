@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative.
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Impurity in inverse systems of schemes
+
+This module collects the import contexts for impurity descent and base change
+of relative associated points, together with quasi-coherent sheaves and finite
+type morphisms. Its limit imports supply the reduced closures and residue
+fields of the stagewise images of a point in an inverse limit of schemes with
+affine transition maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

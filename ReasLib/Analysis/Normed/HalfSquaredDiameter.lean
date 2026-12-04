@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.Order.Compact
+
+/-!
+# Half-squared diameter bounds
+
+`Set.HasHalfSquaredDiameterBound` gives a common upper bound on half the
+squared distance between any two members of a set. Every compact set in a
+normed additive group admits such a bound, by continuity of the squared
+distance on the product of the set with itself. The same bound applies
+when one point is chosen from a subset, such as a set of minimizers.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+-/
 
 universe u
 

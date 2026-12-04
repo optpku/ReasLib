@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.SmoothFactorization.GeometricallyIntegral
 
+
+/-!
+# Affine smooth factorization
+
+This module re-exports smooth factorization for finite-type morphisms and the
+étale-neighborhood setup for geometrically integral fibers through
+`SmoothFactorization.GeometricallyIntegral`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

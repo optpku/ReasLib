@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.PerfectDerived.FourierMukai
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 
+/-!
+# Fourier–Mukai transforms and triangulated functors
+
+This module re-exports Fourier–Mukai transform machinery for perfect
+complexes over a field. It also exposes proper and smooth morphisms,
+presentations of projective morphisms, and the existence of a shift
+comparison making a functor triangulated.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

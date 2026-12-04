@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.MixedIntegerFeasibility
 public import ReasLib.Complexity.NP
 public import ReasLib.Complexity.AnswerReduction
 public import ReasLib.Complexity.Completeness
+
+/-!
+# Complexity of mixed-integer linear feasibility
+
+This module proves NP-completeness of the decision problem for nonnegative
+mixed-integer linear systems with rational data in ReasLib's polynomial-time
+map model. The verifier uses a unit certificate and returns the instance's
+supplied Boolean answer, with a recorded cost of one. The many-one reductions
+branch on the source problem's supplied answer and choose either the empty
+feasible system or the infeasible system consisting of the inequality
+`0 ≤ -1`.
+-/
 
 open scoped BigOperators Matrix
 

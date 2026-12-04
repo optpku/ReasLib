@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Topology.Separation.Hausdorff
 
+/-!
+# Compact Hausdorff spaces
+
+`TopologicalSpace.IsCompactHausdorff` combines two conditions on a topological
+space. Every open cover has a finite subcover, and any two distinct points have
+disjoint open neighborhoods.
+-/
+
 @[expose] public section
 
 namespace TopologicalSpace

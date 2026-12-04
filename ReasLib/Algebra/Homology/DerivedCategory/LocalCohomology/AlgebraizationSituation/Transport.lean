@@ -11,6 +11,16 @@ public import ReasLib.RingTheory.Ideal.Localization
 public import ReasLib.RingTheory.AdicCompletion.FiniteModule
 public import ReasLib.RingTheory.AdicCompletion.Noetherian
 
+/-!
+# Localization and completion in algebraization
+
+This module re-exports the depth conditions for algebraization, the extension of
+ideals to prime localizations, and the corresponding quotients. It also exposes
+the tensor-product description of adic completion for finite modules, the
+Noetherianity of completions of Noetherian rings, and comparison with the quotient
+by the defining ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

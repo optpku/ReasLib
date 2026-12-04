@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.AbsLogSumExp
 public import ReasLib.Optimization.Constraints.ExactPenalty
 import Mathlib.Tactic.Ring
+
+/-!
+# Log-sum-exp penalties for mixed constraints
+
+The penalty applies log-sum-exp to the absolute coordinates of the signed constraint
+violation vector. The uncentered expression bounds each absolute violation from above.
+Centering subtracts the logarithm of the number of constraints from the kernel, so the
+uncentered penalized objective differs from the centered one by a constant and equals
+the original objective plus that constant at feasible points.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

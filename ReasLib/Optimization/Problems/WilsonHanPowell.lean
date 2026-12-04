@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Wilson–Han–Powell quadratic subproblems
+
+The sequential quadratic programming model minimizes
+`gᵀ d + (1 / 2) dᵀ B d` over directions `d`. Its linearized equality
+residuals must vanish, and its linearized inequality residuals must be
+nonnegative. A solution is a feasible direction attaining the minimum
+of this quadratic model.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 12.
+-/
 
 @[expose] public section
 

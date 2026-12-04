@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.HasLaw
@@ -11,6 +17,19 @@ import Mathlib.Tactic.NormNum
 import ReasLib.Probability.Martingale.Basic
 import ReasLib.Probability.Martingale.PartialSum
 import ReasLib.Probability.RandomWalk.FairSigns
+
+/-!
+# Martingales of the symmetric simple random walk
+
+An integer-valued walk starting at zero with measurable positions and independent
+symmetric Rademacher increments is a martingale after casting its positions to `ℝ`.
+Each position is square-integrable, and its square is a submartingale. Both results
+use the natural filtration of the real-valued walk.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

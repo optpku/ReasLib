@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -5,6 +11,24 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Tactic.Linarith
+
+/-!
+# Mellin transforms of nonnegative measures
+
+The Mellin transform at a real exponent is the extended nonnegative integral
+of the corresponding power. For the law of a nonnegative random variable it
+is the extended expectation of that variable's power. At a positive exponent
+the transform is positive whenever the variable is positive with positive
+probability.
+
+A finite Mellin moment controls exponents between that exponent and zero. A
+finite negative moment forces the mass at zero to vanish, and for measures
+with zero mass at zero, taking reciprocals reverses the exponent.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 14 and 15.
+-/
 
 public section
 

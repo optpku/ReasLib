@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +10,21 @@ public import ReasLib.Analysis.Normed.Nonexpansive
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Relaxations of firmly quasinonexpansive maps
+
+If `T` is firmly quasinonexpansive, the relaxation `(1 - λ) • x + λ • T x`
+at any `λ ≥ 0` satisfies a squared-distance estimate relative to each fixed
+point. The estimate subtracts `λ (2 - λ) ‖T x - x‖²` from the original
+squared distance. For `0 < λ < 2`, this gives strict decrease whenever
+`x` is moved by `T`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 universe u
 

@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Hom
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Over
 
+/-!
+# Global sections on a slice site
+
+For a type-valued sheaf on the slice site over an object `U`, a section over
+the identity of `U` gives a global section. The construction uses the
+sheafified Yoneda correspondence and the fact that the sheafified representable
+of the identity object is terminal.
+-/
+
 @[expose] public section
 
 noncomputable section

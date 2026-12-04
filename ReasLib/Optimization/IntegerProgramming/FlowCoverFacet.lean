@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -16,6 +17,25 @@ import ReasLib.LinearAlgebra.Dual.Kernel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Facets from single-node flow covers
+
+A flow cover has total capacity exceeding the node budget. If one of its
+capacities exceeds that excess, the flow-cover inequality exposes a facet
+of the convex hull of the single-node flow set. Differences of tight points
+span the intersection of the ambient direction space with the supporting
+kernel.
+
+For a nonempty proper cover with all capacities strictly between zero and the
+budget, the reverse implication follows from two independent equations on
+the equality face when the excess reaches the maximum cover capacity.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 7.
+-/
 
 public section
 

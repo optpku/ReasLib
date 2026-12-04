@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import ReasLib.Algebra.Category.CommAlgCat.IndEtale.Objects
 public import ReasLib.RingTheory.RingHom.IndEtale.Composition
 
+/-!
+# Transport of algebras along a base ring equivalence
+
+A ring equivalence `e : R ≃+* S` gives an `S)-algebra structure on an
+`R)-algebra by precomposing its structure map with `e.symm`. An algebra
+homomorphism over `R` then gives an algebra homomorphism over `S` between
+the transported algebras, with the same underlying ring homomorphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionParameters
@@ -5,6 +10,22 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunConstruction
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+
+/-!
+# Deterministic corrected LALM runs
+
+A run minimizes the quadratic base model, adds a second-order correction
+to the trial point, and updates the multiplier using the constraint at the
+corrected point. The damped normal equation characterizes the base step,
+and admissible parameters give a unique run from the prescribed initial
+data. Prefix admissibility requires both segments of each transition to
+stay in the regularity region.
+
+The lifted iterate includes the preceding base step, whose weighted squared
+norm augments the Lagrangian in the Lyapunov potential. Convergence of the
+lifted iterates to a state with zero step gives convergence of the primal
+and multiplier iterates.
+-/
 
 public section
 

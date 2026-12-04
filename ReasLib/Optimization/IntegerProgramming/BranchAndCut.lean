@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.BranchAndBound
 public import ReasLib.Optimization.Constraints.MixedCut
 public import Mathlib.Data.Set.Finite.Basic
+
+/-!
+# Branch-and-cut for mixed-integer linear programs
+
+A cut-strengthening step intersects an active LP relaxation with finitely
+many halfspaces that are valid for the mixed-integer feasible set and
+strictly violated at the selected LP maximizer. Branching by additional
+constraints is available when that maximizer is mixed-integer infeasible
+and cut strengthening is unavailable there. The transition relation also
+includes infeasibility pruning, bound pruning, and incumbent updates.
+
+A certified run starts from the root LP relaxation and requires incumbent
+consistency and a valid transition at each nonterminal stage.
+-/
 
 public section
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Ordered minimal covers for knapsack lifting
+
+A knapsack cover is presented as an initial segment of the items, with
+nonincreasing weights on that segment. The module defines its partial weight
+sums and its excess over capacity. It expresses suffix weights as differences
+of partial sums and shows that minimality of the cover bounds the excess by
+each individual cover weight.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.2.1.
+-/
 
 @[expose] public section
 

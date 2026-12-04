@@ -10,6 +10,16 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
 public import ReasLib.Analysis.Convex.Subdifferential.Sum
 public import ReasLib.Analysis.Convex.Subdifferential.SupportContinuous
 
+/-!
+# Sum rule in the continuous dual
+
+At a point where one of two globally convex real-valued functions is continuous, the
+subdifferential of their sum is the Minkowski sum of their subdifferentials in the
+continuous dual. The algebraic sum rule gives a decomposition into supporting slopes.
+Continuity of the first summand makes its slope continuous, and subtracting that slope
+from the original continuous subgradient gives continuity of the second slope.
+-/
+
 @[expose] public section
 
 open Set

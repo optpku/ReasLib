@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Category.Grp.Ulift
 public import Mathlib.Algebra.Homology.Embedding.Basic
 public import Mathlib.CategoryTheory.IsomorphismClasses
 
+/-!
+# Ordered Čech indices and crystalline base coefficients
+
+This module reexports the strictly increasing tuples of cover indices used
+in the alternating crystalline Čech construction. It also exports the
+crystalline base coefficient ring and its maps induced by pullback of
+global functions.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CrystallineModuleSheaf CrystallineCoefficients CechCrisCover

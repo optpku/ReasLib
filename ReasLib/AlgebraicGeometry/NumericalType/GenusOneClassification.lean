@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.NumericalType.Equivalence
 public import ReasLib.AlgebraicGeometry.NumericalType.Genus
 public import ReasLib.AlgebraicGeometry.NumericalType.Minimality
 
+/-!
+# Configurations of genus-one numerical types
+
+`IsGenusOneConfiguration` lists the thirty-four configurations up to reindexing.
+For a fixed configuration, `HasScaledConfiguration` uses one scale for the
+multiplicities and another for the intersection matrix and weights, with the
+component genera specified separately. The variable families prescribe
+multiplicities, off-diagonal intersections and weights on cycles, chains and
+forked chains, with all component genera zero.
+-/
+
 @[expose] public section
 
 namespace NumericalType

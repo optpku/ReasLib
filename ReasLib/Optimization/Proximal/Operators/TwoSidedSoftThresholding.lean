@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
@@ -5,6 +10,20 @@ public import ReasLib.Optimization.Proximal.Operators.SoftThresholding
 public import Mathlib.Data.ENNReal.Basic
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Two-sided soft thresholding
+
+Each coordinate is soft thresholded using its own nonnegative threshold.
+The resulting magnitude is clipped to the prescribed upper bound and the
+input sign is restored. An infinite upper bound leaves that coordinate
+unclipped. The module also proves box membership and monotonicity of the
+clipped magnitudes as the threshold multiplier increases.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

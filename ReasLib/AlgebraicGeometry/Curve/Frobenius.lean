@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Curve.Nonconstant
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
+/-!
+# Frobenius and purely inseparable maps of curves
+
+This module reexports relative Frobenius for schemes and varieties,
+including iteration, composition and naturality. It brings these
+constructions together with the purely inseparable and nonconstant
+morphism interfaces used to study curves over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateData
+
+/-!
+# Rational entries for the affine ADMM descent test
+
+Exact lookup formulas give the entries of the candidate descent matrix,
+the triangular factor, and the diagonal pivots for the affine
+finite-memory certificate. They allow the matrix factorization to be
+checked in rational arithmetic.
+-/
 
 @[expose] public section
 

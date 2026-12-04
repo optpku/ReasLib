@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Object
 public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
+/-!
+# Limit interfaces for crystalline categories
+
+This module reexports prime-local crystalline bases and crystalline objects
+together with the categorical interfaces for finite nonempty limits and
+colimits and preservation of limits.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

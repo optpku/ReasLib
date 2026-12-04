@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.Probability.Distributions.Uniform
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Lower integrals with a finite uniform marginal
+
+On a product whose first marginal is uniform on a nonempty finite set, the
+lower integral over a restriction in the second coordinate is bounded above
+by the uniform average of the lower integrals of the sections. The inequality
+applies to arbitrary nonnegative extended-real functions and arbitrary
+restricting sets.
+-/
 
 public section
 

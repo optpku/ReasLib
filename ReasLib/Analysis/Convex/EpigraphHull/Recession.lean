@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EpigraphHull
@@ -9,6 +15,20 @@ import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Convex hulls of functions with common recession
+
+For a nonempty finite family of closed proper convex functions with the same recession
+function, their convex hull function is closed and proper and has that same recession
+function. Its epigraph is the convex hull of the union of the individual epigraphs.
+A convex combination of family values attains the hull formula, with the chosen base
+points averaging to the prescribed argument.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
 
 public section
 

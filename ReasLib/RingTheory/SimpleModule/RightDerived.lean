@@ -14,6 +14,15 @@ public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.CategoryTheory.Preadditive.LeftExact
 
+/-!
+# Right-derived functor imports for modules
+
+This module re-exports the construction of right-derived functors by applying an additive
+functor to injective resolutions and taking cohomology. It brings together the abelian
+category structures on modules and abelian groups, enough injectives for modules, and
+the theory of left exact functors.
+-/
+
 @[expose] public section
 
 universe u

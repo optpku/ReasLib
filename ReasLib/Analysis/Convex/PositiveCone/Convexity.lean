@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Span.Defs
@@ -7,6 +13,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Convexity and addition of positive cones
+
+A positive cone is convex exactly when it is closed under addition.
+Conversely, a convex set containing zero is a positive cone exactly when
+it is closed under addition.
+
+Adding the nonnegative ray through a point of a convex positive cone
+leaves the cone unchanged. Adding the full line through that point gives
+the conical hull of the cone translated by the negative of the point.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 open Set
 open scoped Pointwise

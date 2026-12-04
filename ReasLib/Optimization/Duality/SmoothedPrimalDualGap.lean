@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -18,6 +19,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Smoothed primal-dual gaps with linear averaging
+
+The dual average uses weights proportional to `i + 1`. A smoothing parameter
+balances the direct approximation bias against the residual term that is
+inversely proportional to the parameter. With the assumed smoothed residual
+bound, the unsmoothed gap is nonnegative and bounded by a term of order
+`1 / N` plus a smooth-model term of order `1 / N²`. The module also gives
+iteration bounds for a prescribed gap tolerance.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), as credited at the ReasBook project level.
+-/
 
 noncomputable section
 

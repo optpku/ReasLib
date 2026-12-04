@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Data.Real.Basic
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
+
+/-!
+# Recession directions and lineality of sets
+
+A recession direction preserves a set under translation by each nonnegative
+multiple. The lineality space consists of directions allowing translation by
+every scalar multiple and is the intersection of the recession cone and its
+negative under the ordered-module hypotheses. The module bundles these
+constructions as a cone containing zero and a submodule, respectively. A set
+is pointed when its lineality is trivial, and a pointed set has a pointed
+recession cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.6.
+-/
 
 @[expose] public section
 

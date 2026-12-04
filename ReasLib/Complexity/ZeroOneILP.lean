@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.SAT.ZeroOneILP
 public import ReasLib.Complexity.Hardness
+
+/-!
+# Complexity of binary integer linear feasibility
+
+The canonical translation from SAT to integer linear feasibility with binary
+variables preserves the Boolean answer and has a quadratic output encoding
+bound. The module packages this translation as a many-one reduction and as
+an answer reduction.
+
+In ReasLib's map model, a reduction to SAT can branch on the source problem's
+supplied Boolean answer and choose a fixed satisfiable or unsatisfiable formula.
+Composing with the translation gives NP-hardness of binary integer linear
+feasibility under answer reductions.
+-/
 
 open scoped BigOperators
 

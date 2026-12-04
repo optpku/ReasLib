@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.EnvelopeDescent
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton
 
+/-!
+# Newton polynomial imports for derived Chern classes
+
+This module re-exports the envelope descent setting for derived Chern
+classes and the integral Newton polynomials that express power sums in
+terms of elementary symmetric functions. The augmented polynomial family
+uses the rank variable in degree zero and the Chern variables in positive
+degrees.
+-/
+
 @[expose] public section
 
 open CategoryTheory

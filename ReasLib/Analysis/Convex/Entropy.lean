@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
@@ -21,6 +27,20 @@ import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.ProxRegularizer
 public import ReasLib.Analysis.Convex.StrongConvex
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+/-!
+# Negative entropy on the standard simplex
+
+The sum of the coordinate terms `xᵢ log xᵢ` is strongly convex on the standard simplex
+with respect to the ℓ¹ norm. Adding the logarithm of the number of coordinates gives
+a prox function that vanishes at the barycenter and attains its maximum at each vertex.
+The module also gives strong convexity and prox diameter bounds in the coordinate supremum norm
+and expands affine suprema penalized by normalized entropy.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapters 2 and 6.
+-/
 
 public section
 

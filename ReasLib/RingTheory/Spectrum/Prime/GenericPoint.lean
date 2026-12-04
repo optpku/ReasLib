@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# Generic points of the prime spectrum
+
+The canonical correspondence between points of a prime spectrum and its
+irreducible closed subsets takes a point to the closure of its singleton.
+This module identifies the underlying set of the corresponding irreducible
+closed subset with that closure.
+-/
+
 @[expose] public section
 
 universe u

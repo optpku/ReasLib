@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
@@ -11,6 +17,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Regularized power barriers
+
+On the positive ray, the function `x ↦ x² / 2 + 1 / (p x^p) - 1 / p`
+has self-concordance constant `1 + p / 2` for `p > 0`. The module computes
+its Hessian quadratic form, local norm, and third directional derivative.
+As `p` tends to zero from above, these functions converge pointwise to
+`x ↦ x² / 2 - log x`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

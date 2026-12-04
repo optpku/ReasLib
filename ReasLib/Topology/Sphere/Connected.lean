@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Category.TopCat.Sphere
 public import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Normed.Module.Connected
+
+/-!
+# Local path connectedness and path connectedness of spheres
+
+The bundled topological sphere `TopCat.sphere n` is locally path connected in
+every dimension. Its Euclidean unit sphere model inherits local path
+connectedness from its manifold charts.
+
+The theorem `TopCat.sphere.pathConnectedSpace_of_two_le` gives path connectedness
+for `2 ≤ n` by transferring path connectedness of the unit sphere in
+`(n + 1)`-dimensional Euclidean space along the homeomorphism to the bundled sphere.
+-/
 
 public section
 

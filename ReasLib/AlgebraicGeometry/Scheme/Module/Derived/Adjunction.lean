@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Adjunction
 public import Mathlib.AlgebraicGeometry.Scheme
 
+/-!
+# Derived pullback and pushforward adjunction for schemes
+
+This module makes the ringed-space adjunction between left derived pullback
+and right derived pushforward available alongside the basic scheme API.
+-/
+
 @[expose] public section
 
 open CategoryTheory

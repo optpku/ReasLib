@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Optimization.QuasiNewton.Secant
+
+/-!
+# Runs of the quasi-Newton minimization method
+
+A run records iterates, gradients, inverse Hessian approximations, search
+directions, and step sizes. Above the gradient-norm stopping threshold it takes
+a positive step along the negative approximate inverse applied to the gradient.
+The next inverse approximation sends the gradient difference to the actual
+displacement. At or below the threshold the iterate stays fixed, and every tail
+of a run satisfies the same laws.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 public section
 

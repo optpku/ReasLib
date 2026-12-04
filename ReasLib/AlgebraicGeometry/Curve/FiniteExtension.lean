@@ -24,6 +24,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.RingTheory.Pullback.Surjective
 
+/-!
+# Coefficient rings for finite extension curves
+
+For a field extension `k → k'`, the pullback ring `k ×_{k'} k'[x]`
+uses evaluation at zero on the polynomial ring. Its polynomial subring
+description consists of polynomials whose constant coefficient lies in the
+image of `k`. The module also defines the kernel of the projection to `k`
+and the structure map of the polynomial chart to `Spec k`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

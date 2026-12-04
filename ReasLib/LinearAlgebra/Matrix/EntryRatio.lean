@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+
+/-!
+# Entry ratios of real two-by-two matrices
+
+The ratio of the lower-left entry to the upper-left entry is invariant under
+multiplication of the matrix by a nonzero scalar. The identity uses Lean's total
+division and also applies when the upper-left entry vanishes. Consequently, the
+ratio for a product is invariant under independent sign choices for its factors.
+-/
 
 public section
 

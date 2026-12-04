@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
@@ -12,6 +18,23 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Optimization.LineSearch.DescentDirection
 import ReasLib.Optimization.LineSearch.Taylor
+
+/-!
+# Accumulation directions for exact line search
+
+Consider iterates updated by exact line search over nonnegative step lengths,
+with directions whose gradient pairings are nonpositive. At a joint
+subsequential limit of the iterates and directions, the limiting direction
+is orthogonal to the gradient. For a twice continuously differentiable
+objective, the Hessian quadratic form is also nonnegative in that direction.
+A fixed trial step giving strict decrease at the limit would force a
+uniform objective drop along the subsequence.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

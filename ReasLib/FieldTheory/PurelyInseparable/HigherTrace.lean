@@ -12,6 +12,15 @@ public import Mathlib.Algebra.Polynomial.Derivation
 public import Mathlib.Data.ZMod.Basic
 public import ReasLib.LinearAlgebra.Quotient.Descent
 
+/-!
+# Power basis for higher trace constructions
+
+For prime `p` and a nontrivial `ℤ/pℤ`-algebra `R`, the quotient
+`R[X]/(X ^ p - a)` has an `R`-basis given by the powers of the adjoined root
+from degree zero through degree `p - 1`. This module supplies the private
+power basis used to extract coefficients for higher traces.
+-/
+
 public section
 
 noncomputable section

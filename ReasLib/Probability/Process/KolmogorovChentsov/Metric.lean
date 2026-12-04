@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Kolmogorov
@@ -8,6 +14,22 @@ import Mathlib.Topology.MetricSpace.HolderNorm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Kolmogorov–Chentsov for metric-valued processes
+
+For processes with values in a complete second-countable metric space, a
+Kolmogorov increment bound on a finite time interval gives a Hölder
+modification on that interval. Bounds on all finite horizons give a single
+modification with locally Hölder paths for each positive exponent admissible
+on every horizon. On any fixed interval and for any exponent admissible
+there, a deterministic Hölder constant can be chosen to hold with arbitrarily
+high probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 open MeasureTheory
 open scoped ENNReal NNReal

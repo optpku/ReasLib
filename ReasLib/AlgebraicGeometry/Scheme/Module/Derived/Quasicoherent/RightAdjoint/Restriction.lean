@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
 
+/-!
+# Bounded-below restriction inputs for derived right adjoints
+
+This module combines the adjunction and tensor tools for derived pushforward
+with the comparison from bounded-below to unbounded derived categories with
+cohomology in a specified class.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory DerivedCategory.Plus.CohomologyIn

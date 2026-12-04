@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.HasCondDistrib
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+
+/-!
+# Conditional distributions under independence
+
+For independent, almost everywhere measurable random variables under a finite measure,
+the conditional distribution of one given the other is realized by the constant kernel
+at its marginal law. In the real-valued case, conditioning `X + Y` on `X = x` gives
+the convolution of the Dirac measure at `x` with the law of `Y`, for almost every
+`x` under the law of `X`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

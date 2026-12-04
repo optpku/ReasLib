@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Spectrum
@@ -8,6 +14,24 @@ import ReasLib.Analysis.Normed.Convergence
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Sequences
 import Mathlib.Tactic.Linarith
+
+/-!
+# Accumulation points of negative-curvature line searches
+
+Subsequential limits of a quadratic backtracking run with descent pairs
+remain in the compact restricted initial sublevel set. With bounded
+direction sequences and a twice continuously differentiable objective
+on an open domain, a uniform descent-angle bound and a lower bound on
+the linear direction norm relative to the gradient norm imply stationarity.
+Unit directions for the least Hessian eigenvalues yield positive
+semidefiniteness at the limit. The module also proves a zero-eigenvalue
+result for unit Hessian eigenvector directions in finite dimension.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

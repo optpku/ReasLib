@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -10,6 +16,24 @@ import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Invariant measures for the reset walk
+
+From state `n`, the walk moves to `n + 1` with probability `p n` and
+otherwise resets to zero. The balance equations make the invariant mass
+at `n` equal to the mass at zero times the product of the upward
+probabilities before `n`.
+
+An invariant measure with positive finite mass at zero exists exactly
+when the infinite product of upward probabilities vanishes. An invariant
+measure with positive mass at zero and finite total mass exists exactly
+when the prefix products are summable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

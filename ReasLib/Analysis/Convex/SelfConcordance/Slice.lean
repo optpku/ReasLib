@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
 public import ReasLib.Analysis.Calculus.Gradient.DirectionalSlice
 import ReasLib.Analysis.Convex.BarrierExponential
+
+/-!
+# Directional slice bounds for self-concordant barriers
+
+A univariate barrier on an open interval around zero gives a nonnegative
+second derivative, a cubic bound on the third derivative, and a squared
+first-derivative bound at zero. For a `C³` function on an open subset of a
+real Hilbert space, such inequalities on all line slices yield the
+corresponding pointwise Hessian, third directional derivative, and gradient
+bounds. The slice inequalities can be supplied by barriers agreeing with
+each slice near zero.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

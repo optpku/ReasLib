@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
@@ -5,6 +11,23 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Analysis.Matrix.PosDef
 import ReasLib.Analysis.Matrix.SpectrumExtrema
+
+/-!
+# Eigenvalue bounds and spectral condition numbers
+
+For a nonempty real Hermitian matrix, the first and last entries of the
+decreasing eigenvalue list give the spectral endpoints. All eigenvalues
+and all Rayleigh quotients of nonzero vectors lie in the closed interval
+between those endpoints.
+
+The module defines the spectral condition number as the largest
+eigenvalue divided by the smallest and proves that both endpoints are
+positive for positive-definite matrices.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 7.
+-/
 
 noncomputable section
 

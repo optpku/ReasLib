@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolyhedralExtremeRay
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Extreme generators of pointed polyhedra
+
+Homogenization takes a nonempty pointed polyhedron to a pointed polyhedral cone.
+Its positive-height extreme rays normalize to vertices of the original polyhedron,
+and its zero-height extreme rays project to extreme rays of the recession cone.
+Every point of a pointed polyhedron is therefore the sum of a convex combination
+of vertices and a conic combination of extreme ray generators.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 3.12 and 3.14.
+-/
 
 public section
 

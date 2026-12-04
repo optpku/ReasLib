@@ -11,6 +11,21 @@ public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.MinMax
 
+/-!
+# Strict sublevels of an infimal maximum
+
+Given two functions on an additive group with values in a complete linear
+order, take the infimum over all decompositions of a point of the larger
+of the two component values. At every threshold the strict sublevel of
+this infimal maximum is the Minkowski sum of the two input strict
+sublevels. The strict inequality ensures that some decomposition has
+both component values below the threshold.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 5.
+-/
+
 public section
 
 namespace Set

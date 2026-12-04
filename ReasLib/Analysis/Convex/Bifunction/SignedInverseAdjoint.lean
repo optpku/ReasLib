@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.CoordinateAdjoint
+
+/-!
+# Signed inverse adjoints of coordinate bifunctions
+
+For an extended-real bifunction on two real coordinate spaces, `Bifunction.inverseAdjoint`
+takes the Fenchel conjugate of the bifunction viewed as a function on a single coordinate
+space. It evaluates that conjugate at the concatenated dual vector `(-uStar, xStar)`.
+The evaluation lemma exposes the sign convention on the first dual block.
+-/
 
 @[expose] public section
 

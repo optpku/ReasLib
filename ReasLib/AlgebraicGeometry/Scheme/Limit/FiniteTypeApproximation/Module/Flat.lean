@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 
+/-!
+# Relative flatness in module approximation
+
+This module brings together the finite-type approximation setting for coherent
+scheme modules and the relative flatness API for module sheaves on ringed
+spaces. The latter uses the module obtained by restricting scalars along the
+inverse-image map of structure sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

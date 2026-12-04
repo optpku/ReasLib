@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
@@ -5,6 +10,15 @@ import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Clarke derivatives of the absolute value
+
+The Clarke directional derivative of the real absolute value in direction `d`
+is `d` at positive points, `-d` at negative points and `|d|` at zero.
+The corresponding Clarke differentials consist of the linear functionals with
+slope `1`, slope `-1` and slope in `[-1, 1]`, respectively.
+-/
 
 public section
 

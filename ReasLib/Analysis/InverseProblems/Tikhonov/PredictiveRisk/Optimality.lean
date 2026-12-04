@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.ParameterChoice
@@ -10,6 +16,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Optimality of the Tikhonov predictive-risk benchmark
+
+In the nonsaturated regime, the predictive-risk model balances a positive
+power of the parameter against a negative power. At a positive solution of
+the root equation, the objective at a scaled parameter factors into a
+positive constant and a weighted arithmetic–geometric mean expression.
+Equality occurs only at unit scale, so the root uniquely minimizes the
+objective over positive parameters.
+
+The explicit benchmark `TikhonovPredictiveRisk.betaPred` satisfies the root
+equation and defines an optimal family at positive sample sizes. The
+optimality statements also cover successor indexing. A family of positive
+minimizers agrees eventually with the benchmark and is asymptotically optimal.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

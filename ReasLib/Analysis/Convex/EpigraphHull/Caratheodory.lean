@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EpigraphHull
@@ -12,6 +18,27 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Set.Lattice
 import ReasLib.Data.EReal.PositiveScaling
 import ReasLib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Carathéodory formulas for convex hulls of functions
+
+The convex hull of a family of proper extended-real convex functions on
+`ℝⁿ` is an infimum of weighted costs over convex combinations of at most
+`n + 1` affinely independent points. The function labels may repeat.
+For a single function that never takes `⊥`, the formula uses `n + 1`
+points and allows zero weights.
+
+At nonzero vectors, corresponding formulas for the generated positively
+homogeneous convex hull use linear combinations with positive or
+nonnegative coefficients. In the family case, a point of the effective
+domain has such a representation using points from the original domains.
+Consequently a linear functional that vanishes on those domains also
+vanishes on the generated domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 17 and 21.
+-/
 
 public section
 

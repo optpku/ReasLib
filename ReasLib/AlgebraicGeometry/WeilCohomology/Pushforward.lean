@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
+/-!
+# Algebraic setting for cohomological pushforward
+
+For a category of objects with cohomology algebras over a characteristic-zero
+field, this module sets up notation for pullback as an algebra homomorphism,
+pushforward as a linear map in the opposite direction, and trace as a
+linear functional on each cohomology algebra.
+-/
+
 @[expose] public section
 
 open CategoryTheory

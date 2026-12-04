@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
@@ -6,6 +11,20 @@ import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.InnerProductSpace.AlgebraicDual
 public import ReasLib.Analysis.Convex.SubdifferentialAffine
 public import ReasLib.Analysis.Convex.SubdifferentialSum
+
+/-!
+# Euclidean subdifferentials
+
+The Euclidean subdifferential represents continuous linear subgradients by vectors through
+the inner product. In finite dimension, this also represents every algebraic subgradient.
+The module derives firm nonexpansiveness from subgradient inequalities and strong monotonicity
+from quadratic lower support bounds. At interior points of the finite domains, it gives
+rules for sums and for precomposition by a negative adjoint.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 5 and 15.
+-/
 
 @[expose] public section
 

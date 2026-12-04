@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Gauge
@@ -17,6 +22,26 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Homeomorph.Lemmas
 import ReasLib.Data.Real.Supremum
+
+/-!
+# Intersection cuts for corner polyhedra
+
+A corner point is obtained by adding a nonnegative combination of rays to an apex.
+For a closed convex set containing the apex in its interior, each intersection-cut
+coefficient is the reciprocal of the exit parameter on its ray, or zero for a ray
+that stays in the set. The coefficients can also be expressed as values of the gauge
+of the set translated to the origin.
+
+If the interior avoids the relevant mixed-integer lattice, lattice points of the
+corner satisfy the cut inequality with right-hand side one. The module also proves
+monotonicity under inclusion of the convex set and describes the equality line in
+a two-ray corner.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 open scoped BigOperators Matrix
 

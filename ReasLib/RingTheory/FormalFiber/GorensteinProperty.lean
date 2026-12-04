@@ -9,6 +9,14 @@ module
 public import ReasLib.RingTheory.FormalFiber.FieldProperty.Laws
 public import ReasLib.RingTheory.Gorenstein.Ring
 
+/-!
+# Gorensteinness as a field algebra property
+
+`FieldAlgebraProperty.gorensteinRing` holds for an algebra over a field precisely when its
+underlying commutative ring is Gorenstein. This lets the formal fiber framework express
+Gorensteinness for fibers viewed as algebras over residue fields.
+-/
+
 @[expose] public section
 
 universe u v

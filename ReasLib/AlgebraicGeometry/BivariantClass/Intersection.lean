@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.Composition
 
+/-!
+# Closed immersions over the base in bivariant intersection theory
+
+A closed immersion `i : Z ⟶ X` into a scheme over `S` makes `Z` a
+scheme over `S` by composition. The instance in this module records that
+the underlying map of the induced slice morphism `Over.homMk i` is a
+closed immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

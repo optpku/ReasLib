@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -8,6 +9,16 @@ public import Mathlib.MeasureTheory.SetSemiring
 import ReasLib.Set.CountableUnion
 public import ReasLib.Data.Set.Trace
 import ReasLib.Set.Finpartition
+
+/-!
+# Semirings of sets
+
+Finite and countable unions of members of a set semiring can be rewritten as
+pairwise disjoint unions of members of the same semiring. The finite
+decomposition gives a finite family, and the countable one partitions each
+successive difference into finitely many pieces. Set semirings are also
+preserved by preimages and by taking traces on subsets.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
@@ -12,6 +17,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Cutoff criteria for uniform integrability
+
+For a family in real `L¹`, the excess above a nonnegative cutoff `g`
+is the positive part of `|f| - g`. The strict tail integrates `|f|`
+over the set where `|f| > g`. The excess is bounded by that tail,
+and the tail at twice the cutoff is bounded by twice the excess.
+
+These bounds give equivalent criteria using integrable cutoffs on
+any measure space, and either criterion implies uniform integrability.
+On a finite measure space, uniform integrability is equivalent to
+the corresponding criteria with constant cutoffs.
+-/
 
 public section
 

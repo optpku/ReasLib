@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
+
+/-!
+# Two-sided Armijo rule for gradient descent
+
+The Armijo predicate requires positive step sizes and differentiability at
+each iterate. It bounds the actual objective decrease between two fractions
+of the decrease predicted by the linear approximation along the step,
+with parameters `0 < α < β < 1`. The accompanying lemmas expose these
+bounds and the gradient and positivity assumptions for each step.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 1.
+-/
 
 universe u
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.RestrictedConjugate
@@ -5,6 +10,21 @@ public import ReasLib.Analysis.Convex.Bifunction.Domain
 import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.Bifunction.SimpleExtension.LowerSections
 public import ReasLib.Analysis.Convex.Bifunction.Domain.RestrictedFormula
+
+/-!
+# Pairings of restricted section conjugates
+
+The restricted supremum formula determines the primal bifunction and confines
+its parameter domain to the prescribed set. Its sections are fixed by the lower
+ball envelope. For a continuous concave-convex kernel with a closed convex dual
+constraint set, Fenchel biconjugacy recovers the lower simple extension on the
+parameter set, including for an empty dual constraint set. Off the parameter
+set, both pairing and extension are negative infinity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

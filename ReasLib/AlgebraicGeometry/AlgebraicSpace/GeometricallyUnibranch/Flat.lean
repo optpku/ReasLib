@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricallyUnibranch
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
 
+/-!
+# Geometric unibranchness and flatness of algebraic spaces
+
+This module gathers the theory of geometric unibranchness at points of algebraic spaces
+via étale scheme charts and the theory of flat morphisms of algebraic spaces.
+The flatness API includes tests using scheme base changes, étale presentations,
+and Zariski coverings.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicSpace

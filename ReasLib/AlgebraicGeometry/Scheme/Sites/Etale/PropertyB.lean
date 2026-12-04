@@ -12,6 +12,17 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Map
 
+/-!
+# Property (B) for scheme morphisms
+
+For a morphism `X ⟶ Y`, property (B) concerns étale covers of
+`X ×[Y] V` for étale objects `V ⟶ Y`. Given such a cover, there must
+be an étale cover of `V` such that over each of its members the base
+change of `X` splits as a coproduct indexed by the original cover.
+The map from each summand to `X ×[Y] V` must factor through the
+corresponding member of the original cover.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry MorphismProperty

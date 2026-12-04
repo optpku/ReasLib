@@ -16,6 +16,18 @@ public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
+/-!
+# Constant-term subrings over a Laurent series field
+
+For a field `k`, `PowerSeries.LaurentConstant` defines two subrings of
+`PowerSeries (LaurentSeries k)` by restricting the constant coefficient to
+the image of `k` or of `Polynomial k`. The first subring includes into the
+second. In the polynomial-constant subring, the module defines the ideal of
+series with zero constant coefficient and the larger ideal obtained by adjoining
+the constant series given by the image of the polynomial variable. The larger
+ideal is designated for localization.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.MethodRadiusBound
@@ -10,6 +16,21 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Nat
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Real.Sqrt
+
+/-!
+# Relative-scale subgradient method
+
+The method runs a fixed-length subgradient solver at a radius estimated from
+the current objective value. It stops at the first block whose new value is
+at least `1 / √e` times the preceding value. The analysis gives exponential
+decay before stopping and bounds the number of blocks and total lower-level
+steps. Under the final-block accuracy hypotheses the terminal value is at
+most `1 + δ` times the optimum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 7.
+-/
 
 @[expose] public section
 

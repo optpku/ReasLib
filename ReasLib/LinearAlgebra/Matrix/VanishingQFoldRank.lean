@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Rank
@@ -5,6 +10,21 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.Multilinear.Basic
+
+/-!
+# Rank bounds from vanishing column products
+
+Suppose that for every tuple of `q > 1` rows of a matrix over a field,
+the sum over columns of the products of the selected entries is zero.
+The matrix then has rank at most half its number of columns. The
+formal statement includes a `q`-th root of `-1` hypothesis, which the
+proof leaves unused.
+
+Multilinearity extends the vanishing condition to the row span.
+Taking coordinatewise `(q - 1)`-st powers of a basis normalized at
+pivot columns gives an equally large independent family in the
+orthogonal complement for the dot product.
+-/
 
 open scoped BigOperators
 

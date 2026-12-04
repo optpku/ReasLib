@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -5,6 +10,16 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Gomory's corner relaxation
+
+Starting with rational tableau equations and integrality on a prefix of
+the coordinates, Gomory's corner relaxation retains nonnegativity on the
+nonbasic variables and drops it on the basic variables. The corner polyhedron
+is the convex hull of this relaxation and contains every globally
+nonnegative mixed-integer tableau point.
+-/
 
 open scoped BigOperators
 

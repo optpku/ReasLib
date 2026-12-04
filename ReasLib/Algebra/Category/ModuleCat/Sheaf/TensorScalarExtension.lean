@@ -8,6 +8,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SameSiteTensorExtension
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 
+/-!
+# Coefficient presheaves for tensor scalar extension
+
+A presheaf of rings with commutative section rings can be viewed as a presheaf of
+commutative rings, with the same ring operations and restriction maps. Morphisms
+of ring presheaves lift to these commutative views, providing coefficient maps
+for the tensor construction. The identity morphism of a coefficient sheaf is
+locally injective and locally surjective.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

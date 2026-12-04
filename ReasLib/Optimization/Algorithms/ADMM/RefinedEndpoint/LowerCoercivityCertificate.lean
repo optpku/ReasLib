@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.LowerCoercivityFromDeterminants
 import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantPositivity
 import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantPositivity
 import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantCertificate
+
+/-!
+# Verified coercivity at the refined lower ADMM factor
+
+At the two endpoints of the test interval, the determinant polynomials agree
+with the shifted minors of the supply symbol on the unit circle. The real part
+of a unit complex number lies in `[-1, 1]`, so the verified polynomial positivity
+bounds apply to those minors. The resulting certificate supplies a uniform
+positive coercivity margin on an interval extending past the refined lower factor.
+-/
 
 public section
 

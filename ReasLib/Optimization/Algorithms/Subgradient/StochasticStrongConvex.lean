@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.Notation
@@ -20,6 +26,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Stochastic projected subgradient rates under strong convexity
+
+For a strongly convex constrained objective with modulus `σ > 0`, the
+stepsizes `2 / (σ (n + 1))` give an inverse-linear expected objective-gap
+bound. With measurable iterates and conditional second moments bounded by
+`L²`, the bound is `2 L² / (σ (k + 1))` for both the running best value
+and the objective at the weighted average.
+
+The average uses weights `2n / (k (k + 1))` for `k > 0` and is the
+initial point at `k = 0`. The proof uses a conditional squared-distance
+recurrence, a weighted telescoping sum, and convexity at the average.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 public section
 

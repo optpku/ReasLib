@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
+/-!
+# Flat finite-presentation base change of affine-transition limits
+
+For a directed inverse system of quasi-compact, quasi-separated schemes with
+affine transition morphisms, this module constructs the cone obtained by base
+change along a flat morphism of finite presentation into the distinguished
+stage. Its vertex is the pullback of the original limit over that stage.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import ReasLib.CategoryTheory.Sites.Topos.Point.TypeImage
 
+/-!
+# Geometric points of the small étale site
+
+This module reexports the site point associated to a geometric point of a
+scheme and the stalk formed as a colimit over pointed étale neighborhoods.
+It also exports the type-valued inverse image of a topos point and its
+adjunction with direct image from types to sheaves.
+-/
+
 open CategoryTheory AlgebraicGeometry
 
 @[expose] public section

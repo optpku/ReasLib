@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.AtlasLift
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.CategoryTheory.Limits.FinallySmall
 public import Mathlib.CategoryTheory.Adjunction.Basic
+
+/-!
+# Étale neighborhoods and atlas charts
+
+This module reexports atlas charts for the étale site of an algebraic space
+and lifts of geometric points to schemes in its small étale site. It also
+reexports Mathlib's description of points of the étale site of a scheme,
+together with categorical tools for final smallness and adjunctions.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace

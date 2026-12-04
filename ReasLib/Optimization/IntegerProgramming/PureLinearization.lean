@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ZeroOnePolynomialProgram
 public import ReasLib.Optimization.MixedZeroOne
 import Mathlib.Tactic
+
+/-!
+# Pure binary linearization of polynomial programs
+
+Every binary polynomial program admits a finite binary linear reformulation.
+The construction uses selector variables indexed by binary assignments.
+Projecting a feasible point onto the original coordinates recovers a feasible
+point with the same objective value, and every original feasible point lifts
+with its objective value preserved.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.12.
+-/
 
 public section
 

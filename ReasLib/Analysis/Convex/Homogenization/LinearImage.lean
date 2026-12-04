@@ -11,6 +11,23 @@ public import ReasLib.Analysis.Convex.RecessionCone.Lineality
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# Linear images of height-one cones
+
+`LinearMap.heightLift` extends a linear map of Euclidean spaces by preserving
+the height coordinate and applying the map to the remaining coordinates. For
+convex `C`, the lifted map sends the height-one cone of `C` onto the height-one
+cone of its image.
+
+If every nonzero recession direction of `closure C` in the original map's
+kernel belongs to the lineality space, the analogous kernel condition holds
+for the lifted map on the closure of the height-one cone.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
+
 public section
 
 noncomputable section

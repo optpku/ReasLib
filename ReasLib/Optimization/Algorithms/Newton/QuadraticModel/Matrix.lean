@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
 public import ReasLib.Optimization.Algorithms.Newton.QuadraticModel
+
+/-!
+# Matrix form of the second-order Taylor model
+
+In real Euclidean space, the second-order Taylor model at `x` can be evaluated
+using the Hessian matrix in the standard orthonormal basis. Its quadratic
+term at a trial point `y` is half the pairing of `y - x` with the Hessian
+matrix acting on that displacement.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 1
+-/
 
 public section
 

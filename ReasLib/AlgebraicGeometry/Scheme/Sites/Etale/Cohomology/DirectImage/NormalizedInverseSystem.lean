@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.DirectImage.InverseSystem
 public import ReasLib.CategoryTheory.Limits.PreorderNormalization
 
+/-!
+# Étale direct images for normalized inverse systems
+
+This module re-exports the comparison isomorphisms for small étale pullbacks
+and direct images along compatible maps of inverse systems of schemes. It
+also brings in the preorder normalization setup, with adjoined identities
+and equalizers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

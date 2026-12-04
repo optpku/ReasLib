@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -7,6 +12,18 @@ public import ReasLib.Analysis.Normed.Lp.CoordinateSlice
 public import ReasLib.Analysis.Normed.Lp.PrefixMix
 public import ReasLib.Logic.Function.Trajectory
 public import ReasLib.Optimization.Proximal.WithTop
+
+/-!
+# Cyclic PALM on a finite product
+
+A cyclic proximal alternating linearized minimization sweep visits the
+Euclidean blocks in order. At each stage it linearizes the smooth
+coupling in the active block and applies the proximal map of that
+block's penalty. The gradient and slice modulus use the mixed state
+with earlier blocks updated and later blocks held at their previous
+values. The run characterization gives the corresponding coordinate
+recurrence for more than two blocks with multipliers greater than one.
+-/
 
 public section
 

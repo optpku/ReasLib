@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.DerivedResolutionComparison
 public import Mathlib.Algebra.Homology.Single
 
+/-!
+# Right-derived comparisons and single complexes
+
+This module reexports bounded-below right-derived functor comparisons and
+the construction of complexes concentrated in a single degree, as used to
+view objects of an abelian category in its derived category.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

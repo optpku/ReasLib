@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -11,6 +16,23 @@ public import ReasLib.Optimization.FeasibleRegion
 public import ReasLib.Analysis.Convex.RecessionCone.Set
 import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
 import ReasLib.Optimization.MixedInteger.Flattening
+
+/-!
+# Recession cones of rational mixed polyhedra
+
+Concatenating the variable blocks turns the mixed matrix inequality into
+one ordinary matrix inequality. For a nonempty rational mixed polyhedron,
+a recession direction satisfies the homogeneous inequality obtained by
+setting the right-hand side to zero.
+
+Two nonempty systems with the same coefficient blocks therefore have
+the same recession cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.12.
+-/
 
 public section
 

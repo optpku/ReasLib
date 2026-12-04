@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -7,6 +13,24 @@ public import ReasLib.Analysis.Convex.PositiveHomogeneous
 public import ReasLib.Data.EReal.SMul
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
+
+/-!
+# Right scalar multiplication of convex functions
+
+The right scalar multiple of an extended-real function is obtained by
+dilating its epigraph and taking the infimum of the real heights at each
+point. At a positive scale `λ` the value is `λ f (x / λ)`. At scale zero,
+a nonempty epigraph yields the indicator of the origin. Invariance under all
+positive scales characterizes positive homogeneity.
+
+The module also computes the scales of shifted indicators and gives
+formulas for sums and maxima from unit-scale epigraphs using Minkowski sums
+and intersections.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 5 and 9.
+-/
 
 @[expose] public section
 

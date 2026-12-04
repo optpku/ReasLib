@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Analysis.PSeries
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleAsymptotics
+
+/-!
+# Summability of powers of the DFP slow scale
+
+For sufficiently small positive orbits on the invariant slow graph, the scale
+`ε n` is asymptotic to `((9 / 2) * n) ^ (-1 / 3)` with a real exponent.
+Comparison with the corresponding power series proves that the fourth powers
+are summable and the series of squares diverges.
+-/
 
 public section
 

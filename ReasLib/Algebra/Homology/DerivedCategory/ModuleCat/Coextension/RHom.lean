@@ -12,6 +12,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Homology
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived coextension and derived Hom
+
+This module reexports derived coextension of scalars alongside the derived
+internal Hom model for modules and the embedding of modules in degree zero.
+It also reexports homology comparisons for derived change of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory

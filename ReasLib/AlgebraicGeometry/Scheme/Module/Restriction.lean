@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
+/-!
+# Additivity of restriction along open immersions
+
+Restriction along an open immersion of schemes is an additive functor on sheaves of
+modules. The instance `AlgebraicGeometry.Scheme.Modules.restrictFunctor_additive`
+uses the natural isomorphism between restriction and pullback along the open immersion
+to transfer additivity from pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory

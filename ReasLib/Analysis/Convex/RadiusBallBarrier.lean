@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.UnitBallBarrier
 public import ReasLib.Analysis.Convex.Conjugate.Scaling
+
+/-!
+# Square-root barriers on balls of positive radius
+
+The extended-real square-root barrier is `-√(α² - ‖x‖²)` on the closed
+ball of radius `α` and positive infinity outside. When `α > 0`, it is
+`α` times the unit-ball barrier evaluated at `x / α`. The same scaling
+gives its Fenchel conjugate `α √(1 + ‖y‖_*²)`, where `‖y‖_*` is the dual norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

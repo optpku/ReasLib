@@ -14,6 +14,16 @@ public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 
+/-!
+# Property (A) for morphisms of schemes
+
+A morphism `X ⟶ Y` has Property (A) if, for every étale `U ⟶ X` and
+point of `U`, some étale `V ⟶ Y` makes `X ×_Y V` a coproduct with a
+summand admitting an `X`-morphism to `U` whose image contains the chosen
+point. This file also defines direct image of abelian sheaves by
+precomposition with base change on the small étale sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

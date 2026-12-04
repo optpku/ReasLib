@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -8,6 +14,21 @@ public import Mathlib.Probability.Kernel.WithDensity
 import ReasLib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.Ring
+
+/-!
+# Marginal and conditional laws from joint densities
+
+For a pair of real random variables with a joint Lebesgue density, integrating
+out the second coordinate gives the first marginal density. Dividing the joint
+density by that marginal density gives the regular conditional density of the
+second variable given the first, almost everywhere under the first marginal law.
+Conditioning in the other direction gives a ratio of integrals for the conditional
+expectation of an integrable transform of the first variable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

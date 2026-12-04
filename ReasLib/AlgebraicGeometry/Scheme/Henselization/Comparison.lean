@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Henselization
 public import ReasLib.AlgebraicGeometry.Scheme.Henselization.Neighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 
+/-!
+# Henselizations and pointed étale neighborhoods
+
+This module re-exports the spectra of henselizations and strict henselizations
+of scheme local rings, the lifting interface for pointed étale neighborhoods,
+and the residue field maps induced by scheme morphisms.
+-/
+
 open CategoryTheory Opposite
 open AlgebraicGeometry
 

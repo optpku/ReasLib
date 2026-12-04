@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Exponential
@@ -9,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Moment-generating functions of the exponential law
+
+For an exponential law of positive rate `θ`, the moment-generating
+function is `θ / (θ - t)` for real tilts `t < θ`. The extended
+logarithmic function is the logarithm of this expression on that
+interval and is infinite for `t ≥ θ`, where the exponential moment
+diverges. The complex moment-generating function has the same rational
+formula on the half-plane `Re z < θ`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

@@ -8,6 +8,19 @@ public import ReasLib.Optimization.Proximal.RealValued.Nonconvex
 public import ReasLib.Analysis.Calculus.NormalCone
 public import ReasLib.Optimization.Proximal.Indicator
 import Mathlib.Tactic
+
+/-!
+# Nonconvex proximal mappings for extended-real functions
+
+At a point where an extended-real-valued function is finite, proximal
+minimality is equivalent to a global quadratic lower support inequality.
+This yields a Fréchet subgradient from the proximal residual and a Fréchet
+normal from the residual of a metric projection. The same comparison gives
+forward–backward descent under a quadratic upper model. For convergent
+proximal points, lower semicontinuity at a finite limit and a bound on center
+distance divided by step size give convergence of the objective values.
+-/
+
 @[expose] public section
 open Set Filter Topology InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

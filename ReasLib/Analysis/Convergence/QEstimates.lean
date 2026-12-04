@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -7,6 +12,21 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# One-step estimates for Q-convergence
+
+An eventual linear estimate bounds the next norm error by a fixed fraction
+of the current error. A superlinear estimate uses positive factors tending
+to zero, and a quadratic estimate bounds the next error by a constant
+times the squared current error. For a convergent sequence the quadratic
+estimate implies the superlinear estimate, which in turn implies the
+linear estimate.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.Algebra.Ring.Commute
@@ -9,6 +14,19 @@ import Mathlib.Tactic.Push
 public import ReasLib.Algebra.Module.ZLattice.ShortestVector
 import ReasLib.Analysis.InnerProductSpace.Orthogonal
 import ReasLib.Analysis.Normed.Group.Int
+
+/-!
+# Shortest vectors in the integer span of an orthogonal basis
+
+In the integer span of a nonempty finite orthogonal real basis, a basis vector
+of least norm is a shortest nonzero vector. Orthogonality makes the squared
+norm of an integer linear combination a sum of squared norms, and a nonzero
+integer coefficient has absolute value at least one.
+
+Every shortest nonzero vector is a basis vector up to sign. A single nonzero
+coordinate already accounts for the minimum squared norm, so all other
+coordinates vanish and the nonzero coefficient is `1` or `-1`.
+-/
 
 public section
 

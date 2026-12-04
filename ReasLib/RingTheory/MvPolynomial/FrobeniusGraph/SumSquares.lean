@@ -12,6 +12,16 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Group.Irreducible.Defs
 public import Mathlib.Algebra.MvPolynomial.Variables
 
+/-!
+# Sum of squares on the Frobenius graph
+
+The polynomial `sumSquares` is `x^2 + y^2 + u^2 + v^2` over the integers.
+For prime `p`, reducing modulo `p` and substituting `u = x^p` and `v = y^p`
+gives `s + s^p` for `s = x^2 + y^2), by the Frobenius identity. The
+definitions `sumSquaresFactorLeft` and `sumSquaresFactorRight` give the
+factors `s` and `s^(p - 1) + 1`.
+-/
+
 @[expose] public section
 
 noncomputable section

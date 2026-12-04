@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -5,6 +11,18 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Dynamics.BirkhoffSum.Average
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-!
+# Birkhoff averages of indicators
+
+The Birkhoff average of the real-valued indicator of a set is its empirical
+visit frequency along the orbit. The formula counts the times from zero up to
+but excluding `n` at which the orbit belongs to the set and divides by `n`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

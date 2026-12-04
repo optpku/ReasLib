@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 
+/-!
+# Higher direct images of modules on ringed topoi
+
+This module re-exports the ordinary module direct image for morphisms of ringed topoi,
+the abelian category structure on module sheaves, and the machinery for right derived
+functors. Higher direct images are the right derived functors of ordinary direct image
+in each degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

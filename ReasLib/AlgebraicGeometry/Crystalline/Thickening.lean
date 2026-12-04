@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Site
 
+/-!
+# Crystalline site imports for thickenings
+
+This module re-exports the crystalline site imports, which bring together
+divided-power thickening objects, their morphisms, and the site constructions
+for Zariski coverings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

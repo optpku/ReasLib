@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
 public import ReasLib.AlgebraicGeometry.BivariantClass.Vanishing
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Proper
 
+/-!
+# Proper pushforward and localized extensions
+
+This module collects bivariant restriction and the Chow complex for closed
+covers with preliminaries for proper pushforward and vanishing. The imports
+also include the relation between closed immersions and proper monomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

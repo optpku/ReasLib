@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -13,6 +14,20 @@ public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import Mathlib.Data.EReal.Operations
 import Mathlib.Tactic.NormNum
+
+/-!
+# The power kernel on the unit square
+
+On the open unit square, the kernel `(u, v) ↦ u^v` is concave in the base and
+convex in the exponent. Its upper simple extension to the whole plane fails both
+global saddle orientations. The module also defines the extended-real formulas
+for the upper and lower closures. The formulas agree away from the origin and
+take the values `1` and `0`, respectively, at the origin.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 34.
+-/
 
 @[expose] public section
 

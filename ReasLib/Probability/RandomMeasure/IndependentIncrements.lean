@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Kernel.Defs
+
+/-!
+# Independent increments of random measures
+
+A random measure has independent increments if its masses on every finite
+family of pairwise disjoint measurable sets are jointly independent. The
+module defines this property for measure-valued maps and for kernels. For
+measure-valued maps, restriction to a measurable set preserves the property
+because intersecting the evaluation sets with that set preserves disjointness.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 24.
+-/
 
 public section
 

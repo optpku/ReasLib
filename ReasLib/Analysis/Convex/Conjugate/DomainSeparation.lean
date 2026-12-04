@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.DomainSupport
 public import ReasLib.Analysis.Convex.HyperplaneSeparation
 public import ReasLib.Analysis.AffineSpace.Hyperplane
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
+
+/-!
+# Separation and relative-interior feasibility for convex domains
+
+A subspace is properly separated from the effective domain of a proper convex
+function exactly when an orthogonal direction has nonpositive conjugate
+recession and its opposite has strictly positive conjugate recession.
+For the range of a linear map, such directions lie in the kernel of its
+adjoint. The absence of these directions is equivalent to the range meeting
+the relative interior of the effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

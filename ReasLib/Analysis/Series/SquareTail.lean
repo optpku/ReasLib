@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.SumIntegralComparisons
 public import Mathlib.Analysis.PSeries
+
+/-!
+# Square tails and absolute summability
+
+Eventual decay of the tail sum of squares at a rate `k^(-(1 + ε))`, with
+`ε > 0`, implies absolute summability by weighted square estimates and
+Cauchy–Schwarz. Consequently, a sequence that fails absolute summability has
+square tails at least this large at infinitely many positive indices.
+
+When each squared term is bounded by the decrement of a nonnegative sequence,
+telescoping bounds the square tail by that sequence's current value. This gives
+the same infinitely frequent lower bound for the controlling sequence.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

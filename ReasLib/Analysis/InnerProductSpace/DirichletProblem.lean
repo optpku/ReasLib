@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
+
+/-!
+# The Dirichlet problem in Euclidean space
+
+A Dirichlet solution on a set `G` is harmonic near each point of `G`,
+continuous on its closure, and equal to the prescribed datum on its
+frontier. For an open set, the harmonicity condition is equivalent to
+twice continuous differentiability and vanishing Laplacian on `G`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 public section
 

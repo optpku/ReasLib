@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import ReasLib.Optimization.DFP.TwoPhaseControls.NormJet
 import Mathlib.Analysis.Asymptotics.Lemmas
+
+/-!
+# Gradient-norm decrease and increase along the slow-graph jets
+
+For paths with the prescribed slow-graph coordinate jets, the first-leg
+drop and second-leg rise in the normalized gradient norm are both
+asymptotic to `2 * ε ^ 3` as `ε` tends to zero from the right. Thus, for
+sufficiently small positive `ε`, the intermediate norm is strictly below
+both the initial and final norms. The inequalities also hold after
+multiplying all three norms by any positive amplitude.
+-/
 
 public section
 

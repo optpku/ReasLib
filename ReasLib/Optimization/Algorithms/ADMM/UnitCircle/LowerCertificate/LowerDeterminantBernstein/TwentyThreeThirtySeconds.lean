@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein.Dyadic32
@@ -6,6 +12,17 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantCoefficients
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
+
+/-!
+# Lower determinant positivity on [23/32, 3/4]
+
+The affine map `t ↦ (23 + t) / 32` carries the unit interval to this dyadic interval.
+After clearing denominators, the degree-512 lower determinant numerator has 513
+positive Bernstein weights. Bounds on the power coefficients make a single exact
+integer evaluation sufficient to verify the expansion. Rescaling by the positive
+common denominator gives strict positivity of the rational polynomial on the
+closed interval.
+-/
 
 @[expose] public section
 

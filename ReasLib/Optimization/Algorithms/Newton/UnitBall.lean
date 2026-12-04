@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.UnitBall
@@ -8,6 +14,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Newton dynamics inside and outside the unit interval
+
+For the scalar equation `t / √(1 + t²) = 0`, the derivative is nonzero
+everywhere and the Newton map is `t ↦ -t³`. The absolute value after
+`k` steps is `|t₀|^(3^k)`.
+
+The orbit tends to zero from `|t₀| < 1`, alternates between the two
+endpoints for `|t₀| = 1`, and diverges in absolute value for `|t₀| > 1`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 1.
+-/
 
 public section
 

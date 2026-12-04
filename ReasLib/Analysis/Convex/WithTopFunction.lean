@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
@@ -10,6 +15,26 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.Convex.Homogeneity
 import ReasLib.Analysis.Convex.Function
+
+/-!
+# Convex functions with values in `WithTop ℝ`
+
+This module develops effective domains, real representatives at finite
+points, and the embedding into the extended reals. Extending a real objective
+by `+∞` outside its feasible set makes that set the effective domain. Positive
+homogeneity preserves the effective domain under nonnegative scaling.
+
+Convexity of the real-height epigraph is equivalent to convexity of the real
+representative on the effective domain. The module also gives an affine-ray
+criterion, describes constrained epigraphs and real sublevels, and expresses
+the epigraph of a pointwise maximum as the intersection of epigraphs.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapters 3, 5, and 6.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 39.
+-/
 
 @[expose] public section
 

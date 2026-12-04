@@ -16,6 +16,16 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.FieldTheory.Frobenius.Polynomial
 public import ReasLib.FieldTheory.Polynomial.SeparableDegree
 
+/-!
+# Separable roots and the Frobenius image
+
+In an extension of fields of characteristic `p`, a root of a separable polynomial
+whose coefficients are `p`th powers in the base field is itself a `p`th power in
+the extension. The result also applies inside an intermediate field containing the
+root. Injectivity of Frobenius then shows that any `p`th root in the ambient field
+already belongs to that intermediate field.
+-/
+
 @[expose] public section
 
 open Polynomial

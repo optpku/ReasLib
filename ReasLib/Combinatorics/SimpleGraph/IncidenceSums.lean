@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.Incidence
@@ -8,6 +14,24 @@ public import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Sums of incident edge weights
+
+Multiplying the vertex-by-edge incidence matrix by a vector of edge
+weights gives the sum of incident weights at each vertex. Summing over
+a vertex subset counts internal edges twice and cut edges once. The same
+identity holds for the sum of degrees by assigning unit weight to each edge.
+
+A matching contributes at most one at each vertex, and a perfect matching
+contributes exactly one. If the total edge weight is half the number of
+vertices and the incident sums are at least one, every incident sum is one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 4 and 7.
+-/
 
 public section
 

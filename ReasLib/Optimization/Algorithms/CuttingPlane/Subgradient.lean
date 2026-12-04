@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
@@ -5,6 +11,20 @@ public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.SampledAffineMinorant.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Optimization.Constraints.Polyhedron
+
+/-!
+# Subgradient cutting-plane runs
+
+A run on a polyhedral feasible set samples the convex objective and one subgradient
+at each iterate. Each sample defines an affine minorant. The stage linear program
+maximizes an auxiliary value constrained to lie below all the minorants sampled so
+far. The run records this value and a feasible point attaining it as the next iterate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Logic.Function.Iterate
+
+/-!
+# The Euclidean algorithm on natural numbers
+
+The algorithm repeats the step `(x, y) ↦ (y, x % y)` until the second coordinate
+is zero. For `0 < a` and `b ≤ a`, the terminal state from `(a, b)` is
+`(Nat.gcd a b, 0)`. The evaluator and iteration counter use `b` as a sufficient
+step budget.
+
+The iteration count is at most `1 + 2 * Nat.log2 a`. The logarithmic bound
+comes from the fact that two steps bring the first coordinate down to at most
+half its previous value, whenever both steps are taken.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.5.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
@@ -7,6 +13,23 @@ import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Stationarity for nonsmooth functions
+
+Directional, lower Dini, and Clarke stationarity require nonnegative
+directional slopes in their respective senses. Clarke stationarity is
+equivalent to membership of zero in the Clarke differential. Local
+minima are Dini stationary, and local extrema of locally Lipschitz
+functions are Clarke stationary. The function `x ↦ min x 0` shows that
+Clarke stationarity alone can hold at a point with a negative lower
+Dini directional derivative.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

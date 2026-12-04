@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Metric projection onto a set
+
+A projection point attains the infimum distance to the set. This condition is
+equivalent to membership in the set-valued metric projection, defined by minimizing
+distance over the set. In a proper pseudometric space the projection onto a
+nonempty closed set is nonempty. If the two points of a pair are equidistant
+from the given point, both belong to its projection.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 7.
+-/
 
 open Metric
 

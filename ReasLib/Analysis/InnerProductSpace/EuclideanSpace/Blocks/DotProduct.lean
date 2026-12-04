@@ -9,6 +9,19 @@ module
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 
+/-!
+# Dot products of appended coordinate blocks
+
+The dot product of two vectors formed with `Fin.append` is the sum of the
+dot products on their two blocks. For the coordinate equivalence that appends
+a real scalar to a vector, the resulting dot product is the original vector
+dot product plus the product of the appended scalars.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

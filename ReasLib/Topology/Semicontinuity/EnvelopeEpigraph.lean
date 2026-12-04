@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Topology.Semicontinuity.Envelope
@@ -5,6 +11,16 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Data.EReal.Function
 import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Tactic.Linarith
+
+/-!
+# Epigraphs of lower semicontinuous envelopes
+
+The real-height epigraph of the lower semicontinuous envelope is the closure
+of the original epigraph. The effective domain of the envelope contains the
+original effective domain and lies inside its closure. The module also shows
+that epigraph closure is upward closed in the height coordinate and that
+membership bounds the neighborhood liminf from above.
+-/
 
 public section
 

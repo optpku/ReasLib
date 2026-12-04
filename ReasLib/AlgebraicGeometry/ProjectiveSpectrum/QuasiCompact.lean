@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 
+/-!
+# Affine open covers of `Proj`
+
+This module re-exports Mathlib's basic results on the projective spectrum of a graded ring.
+These include the open cover by `D₊(f)` for homogeneous elements `f` of positive degree,
+with each chart identified with the spectrum of the degree-zero part of the localization at `f`.
+-/
+
 @[expose] public section
 
 universe u v

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -17,6 +18,16 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterSmoothnes
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+
+/-!
+# Taylor jets of the two-phase DFP norms
+
+The two normalized step norms and the three normalized gradient norms
+have a joint order-seven Taylor jet at zero, uniform on closed balls of
+graph coefficients. Along the polynomial slow graph, explicit remainder
+bounds give order-six jets for the step norms and order-five jets for
+the gradient norms at the initial, intermediate, and final states.
+-/
 
 public section
 

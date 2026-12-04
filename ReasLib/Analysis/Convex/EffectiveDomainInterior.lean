@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.IntrinsicInterior
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Abel
+
+/-!
+# Relative interior of the effective domain
+
+Translating an effective domain by the negative of a relative-interior point makes zero an
+interior point in the direction space of its affine span. For a convex extended-real-valued
+function, finiteness at one relative-interior point implies that the function never takes
+the value `⊥` on its effective domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

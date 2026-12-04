@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
+/-!
+# Cohomology and finite morphisms
+
+This module re-exports finite, separated, and quasi-finite morphisms of schemes and the theory
+of Noetherian schemes. It also provides access to coherence of sheaves of modules on ringed sites,
+support of scheme modules via their nonzero stalks, and higher direct images of modules on
+ringed spaces via the right derived functors of pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

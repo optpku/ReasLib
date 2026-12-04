@@ -15,6 +15,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Powers of closed gauges and their conjugates
+
+A closed proper convex function positively homogeneous of degree `p > 1`
+is a normalized power `k^p / p` of a closed gauge `k`. Its Fenchel conjugate
+is `(k°)^q / q`, where `k°` is the polar gauge and `1 / p + 1 / q = 1`.
+The module proves the converse homogeneity statement and recovers the two
+gauges by taking the corresponding extended-real roots.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
+
 public section
 
 open scoped Matrix Pointwise

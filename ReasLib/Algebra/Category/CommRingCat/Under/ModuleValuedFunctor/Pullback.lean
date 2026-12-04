@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
 public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.LinearAlgebra.Prod
 
+/-!
+# Pointwise pullback modules
+
+For two morphisms of module-valued functors with a common target,
+`pullbackObj` forms the pullback module over an algebra `B`. It is the
+submodule of the product of the source modules consisting of pairs
+with equal images in the target module.
+-/
+
 @[expose] public section
 
 open CategoryTheory

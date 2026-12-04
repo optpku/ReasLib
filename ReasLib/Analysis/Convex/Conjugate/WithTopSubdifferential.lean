@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Primal
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 import Mathlib.Tactic.Linarith
+
+/-!
+# Fenchel duality at subgradients
+
+For a function with values in `WithTop ℝ`, a subgradient at a point belongs
+to the finite domain of the Fenchel dual and gives equality in the
+Fenchel–Young inequality. The primal point then gives an affine lower
+support for the dual on its finite domain. In particular, a nonempty
+subdifferential guarantees that the dual has a nonempty finite domain and
+that the bidual agrees with the primal at that point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapters 3 and 6.
+-/
 
 public section
 

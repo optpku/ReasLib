@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.MassPartition
@@ -8,6 +14,22 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Tactic.NormNum
+
+/-!
+# Ranked rearrangements of mass sequences
+
+A ranked rearrangement is a decreasing mass partition obtained by permuting the
+coordinates of a real sequence. Such a rearrangement is unique when it exists.
+The total map `rankedRearrangement` returns that partition on rearrangeable
+sequences and the singleton mass partition elsewhere.
+
+The module proves measurability by expressing each ranked coordinate on the
+rearrangeable set as an order statistic of the input sequence.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

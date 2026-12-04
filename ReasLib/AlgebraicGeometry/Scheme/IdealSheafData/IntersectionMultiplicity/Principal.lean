@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionMultiplicity.RegularSequence
 public import Mathlib.RingTheory.QuotSMulTop
 
+/-!
+# Intersection multiplicity and quotients by a scalar
+
+This module re-exports tools for Serre intersection multiplicities, ideal stalks,
+and Hilbert–Samuel multiplicities, including the multiplicity formula using Tor.
+It also exposes Mathlib's module quotients by the image of scalar multiplication.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

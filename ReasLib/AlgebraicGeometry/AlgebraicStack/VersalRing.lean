@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Versal
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.FieldValuedPoint
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.FiniteTypeOver
 
+/-!
+# Background for versal rings of algebraic stacks
+
+This module re-exports the residue-field maps for complete local algebras over
+a scheme and the theory of versal formal objects over schemes. It also brings
+in the field-valued point and finite-type modules for algebraic stacks.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Functor IsLocalRing

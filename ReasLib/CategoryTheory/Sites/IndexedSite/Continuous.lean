@@ -9,6 +9,16 @@ module
 public import ReasLib.CategoryTheory.Sites.IndexedSite
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 
+/-!
+# Continuous functors between indexed sites
+
+`PreZeroHypercover.IsContinuous` defines continuity for a functor between sites
+specified by indexed covering families. Applying the functor to the arrows of
+any chosen cover gives a chosen cover of the image of its target, with the same
+index type. For each arrow in a chosen cover and each base-change map into its
+target, the functor preserves the pullback of that pair of arrows.
+-/
+
 @[expose] public section
 
 universe w uC uD vC vD

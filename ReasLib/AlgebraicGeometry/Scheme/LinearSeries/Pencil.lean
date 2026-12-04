@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Nonconstant
 
+/-!
+# Linear pencils and maps to the projective line
+
+A base-point-free linear pencil gives a map to the projective line.
+This module re-exports the projective-line chart coordinates, maps on
+function fields of integral schemes, and the degree of a finite extension
+of function fields. It also exports the predicate for a morphism to have
+two source points with distinct images.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

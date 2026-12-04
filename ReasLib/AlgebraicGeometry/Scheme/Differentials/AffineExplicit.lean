@@ -15,6 +15,19 @@ public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Differentials.AffineInverse
 
+/-!
+# Affine charts for comparison of relative differentials
+
+For a commutative square of rings, extension of scalars identifies the two modules of
+Kähler differentials when the extension on the source side is formally étale and the
+extension on the base side is formally unramified. The module also gives the bundled
+comparison for a square with étale horizontal maps.
+
+For a commutative square of schemes, compatible affine opens at the four corners
+give a basis on the upper source. The module records this basis and describes the
+restriction of the universal differential to an open subscheme using the pullback unit.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

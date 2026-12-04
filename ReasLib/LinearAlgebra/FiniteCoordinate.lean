@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Real.Basic
 import Mathlib.Logic.Equiv.Set
+
+/-!
+# Finite coordinates for real-valued functions
+
+The equivalence `finCoordinateEquiv` reindexes real-valued functions on a finite type
+as vectors indexed by `Fin` of the same cardinality. The set
+`finCoordinateSet P` is the image of `P` under this equivalence, and membership
+is characterized by applying the inverse reindexing.
+-/
 
 @[expose] public section
 

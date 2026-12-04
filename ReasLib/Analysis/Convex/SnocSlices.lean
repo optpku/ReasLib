@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Join
@@ -5,6 +10,16 @@ public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.Module.Pi
 import Mathlib.Tactic.Linarith
+
+/-!
+# Convex hulls of coordinate slices
+
+Appending a zero coordinate defines a linear embedding and appending a one
+defines an affine embedding. For two nonempty convex sets embedded at heights
+zero and one, the section of their joint convex hull at height `t ∈ [0, 1]`
+consists of the weighted combinations of their points with weights `1 - t`
+and `t`.
+-/
 
 @[expose] public section
 

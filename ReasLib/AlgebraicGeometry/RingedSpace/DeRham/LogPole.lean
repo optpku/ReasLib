@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Differentials.Stalk
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Ideal.Stalk.Generator
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
 
+/-!
+# Stalkwise differential spans for logarithmic poles
+
+For a scheme morphism and a stalk element representing a local equation,
+`differentialSpan` sends a scalar to its multiple of the relative Kähler
+differential of that equation. Its image is the cyclic submodule generated
+by that differential in the stalk of the relative differentials.
+-/
+
 @[expose] public section
 
 open CategoryTheory

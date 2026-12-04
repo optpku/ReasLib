@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Aff
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Pseudo-coherence and affine space
+
+This module brings together finite-dimensional affine space, finite type scheme morphisms,
+and relative pseudo-coherence via restriction of scalars along polynomial presentations.
+It reexports the affine tilde construction and the ringed-space framework for
+pseudo-coherence under derived pushforward along closed embeddings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

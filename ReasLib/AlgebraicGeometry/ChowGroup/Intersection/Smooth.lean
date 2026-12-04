@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenIm
 public import ReasLib.AlgebraicGeometry.BivariantClass.Smooth
 public import ReasLib.AlgebraicGeometry.ChowGroup.Intersection.Over
 
+/-!
+# Intersection theory for smooth schemes
+
+This module re-exports smoothness over a field, relative dimension for open
+immersions, and the bivariant modules used for smooth morphisms. It brings
+these together with the intersection theory over a base, where diagonal
+pullback geometry relates exterior products to intersection products.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

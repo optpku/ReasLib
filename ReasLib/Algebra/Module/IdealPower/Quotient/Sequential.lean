@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Module.IdealPower.Submodule
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Sequential systems of adic quotients
+
+For an ideal `I` and a module `M`, the quotients `M / I^n M` form a sequential
+inverse system with the canonical reduction maps. For a fixed `m`, the quotients
+`I^m M / I^(m + n) M` form another such system. The file also defines the maps
+from `I^m M` to the stages of this fixed-numerator system.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

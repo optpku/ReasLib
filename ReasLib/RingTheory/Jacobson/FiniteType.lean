@@ -13,6 +13,15 @@ public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 
+/-!
+# Finite residue fields of finitely generated rings
+
+Every nonzero element of a reduced, finitely generated ℤ-algebra has nonzero image in
+some finite residue field. The Jacobson property gives a maximal ideal avoiding the
+element, and its residue field is a finite extension of a prime field of positive
+characteristic.
+-/
+
 @[expose] public section
 
 universe u v

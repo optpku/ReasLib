@@ -10,6 +10,18 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Algebra.Ring.Real
 
+/-!
+# Pointwise limits of convex functions
+
+A pointwise limit along a nontrivial filter of real-valued convex functions
+on a common convex set is convex on that set. The proof passes the convexity
+inequality to the limit at two points and their convex combination.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
+
 public section
 
 open Filter

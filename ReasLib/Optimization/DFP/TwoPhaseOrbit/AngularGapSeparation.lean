@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointAngleGap
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointPolarAngle
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.PhaseRadiusApproximation
 public import ReasLib.Geometry.Euclidean.Plane.ComplexPolar
+
+/-!
+# Endpoint separation from angular gaps
+
+Measure the polar angles of the endpoints about the limiting orbit center.
+For sufficiently small slow-curve orbits with a positive limiting amplitude,
+a principal angular gap of at least a quarter of the earlier scale squared
+gives a Euclidean distance bounded below by a positive multiple of that scale
+squared when the two scales are comparable. Consecutive endpoints satisfy the
+same order of separation by the lower bound on their angular increments.
+-/
 
 public section
 

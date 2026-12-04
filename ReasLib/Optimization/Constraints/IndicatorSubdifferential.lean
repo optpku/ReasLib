@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.IndicatorReformulation
@@ -7,6 +13,21 @@ import ReasLib.Analysis.Convex.SubdifferentialSum
 import ReasLib.Analysis.Convex.SubdifferentialExistence
 import ReasLib.Optimization.Optimality.FritzJohn
 import Mathlib.Tactic.Linarith
+
+/-!
+# Subdifferential of the indicator reformulation
+
+A convex inequality program can be written as the sum of its real-valued
+objective and the extended-real indicators of the zero sublevel sets of its
+constraints. If those sets have a common relative interior point, the
+algebraic subdifferential of this sum is the Minkowski sum of the objective
+and indicator subdifferentials.
+
+Under Slater's condition, the subdifferential is nonempty exactly at feasible
+points. There it is the union of the Minkowski sums of the objective
+subdifferential and the scaled constraint subdifferentials, over all
+nonnegative multiplier vectors satisfying complementary slackness.
+-/
 
 public section
 

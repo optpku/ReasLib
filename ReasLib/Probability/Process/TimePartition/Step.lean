@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.TimePartition
@@ -5,6 +11,23 @@ public import Mathlib.Data.Real.Basic
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
+
+/-!
+# Step approximations on time partitions
+
+A partition row gives a step function on `[0, T]` by sampling a real-valued
+function at the predecessor of each time in that row. The module expresses this
+step function as a constant plus a finite linear combination of indicators of
+closed initial intervals.
+
+For a continuous function and an admissible sequence of partitions, uniform
+continuity on `[0, T]` and the vanishing mesh give a step approximation to any
+prescribed positive uniform error.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Rate
@@ -10,6 +16,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Zify
+
+/-!
+# Best gradient norm for reciprocal-step gradient descent
+
+For a smooth convex objective with a global minimizer, the step size
+`1 / L` gives a bound on the smallest gradient norm in a finite window.
+The window estimate combines objective decrease with the value gap at
+its starting iterate. Choosing the start near the midpoint gives a
+best gradient norm of order `1 / T` among iterates `0, …, T`, and
+the finite-dimensional formulation gives a squared-norm bound at an
+iterate attaining the minimum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 2.
+-/
 
 public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Gauge
 public import ReasLib.Analysis.Convex.Sublinear
+
+/-!
+# Gauges of unit sublevel sets
+
+At any point where a real-valued positively homogeneous function has
+nonnegative value, the gauge of its unit sublevel equals that value.
+The admissible positive dilation factors are exactly those at least as
+large as the function value. In particular, the gauge recovers a
+nonnegative sublinear function on a finite real coordinate space.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
 
 public section
 

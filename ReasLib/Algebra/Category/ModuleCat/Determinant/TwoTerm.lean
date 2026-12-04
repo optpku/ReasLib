@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Determinant.ExteriorPower
 public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
 public import ReasLib.Algebra.Homology.CochainComplex.TwoTerm
 
+/-!
+# Determinants of two-term complexes of modules
+
+This module re-exports the construction that puts a module morphism in cochain
+degrees `-1` and `0`, together with determinant lines and the rank-zero
+condition for two-term complexes. It also re-exports the projection from the
+determinant submodule of a module to a chosen exterior degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

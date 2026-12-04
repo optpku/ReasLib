@@ -15,6 +15,21 @@ public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.NormNum
 
+/-!
+# Implicit functions and regular level sets
+
+Near a zero of a continuously differentiable real function with nonzero last
+partial derivative, the zero set is the graph of a unique local `C¹`
+function. Its partial derivatives are the negatives of the corresponding
+partial derivatives of the defining function divided by the last partial.
+Permuting coordinates gives a local graph whenever any partial is nonzero.
+
+The module also packages implicit-function data for the map
+`(x, y) ↦ (x, f (x, y))` and proves that a strictly differentiable map
+with surjective derivative into a finite-dimensional real space lifts a
+local affine line to a curve with prescribed tangent.
+-/
+
 @[expose] public section
 
 namespace IsContDiffImplicitAt

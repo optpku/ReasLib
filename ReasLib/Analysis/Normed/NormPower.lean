@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.MeanInequalitiesPow
+
+/-!
+# Real powers of norms
+
+Taking a real power `p > 1` of the norm gives a strictly convex function
+on a strictly convex real normed space. In a seminormed additive group,
+for `p ≥ 1` the powered norm of a sum is bounded by `2 ^ (p - 1)` times
+the sum of the powered norms.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapter 8.
+-/
 
 public section
 

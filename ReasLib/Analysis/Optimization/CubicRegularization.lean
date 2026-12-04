@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Spectrum
+
+/-!
+# Cubic regularization measures
+
+The cubic-regularization decrement is `L` times the gradient norm divided
+by the square of the infimum of the real Hessian spectrum. It is nonnegative
+for nonnegative `L`. The local optimality measure is the maximum of the
+square root of the scaled gradient norm and the scaled negative spectral
+infimum, so it bounds each term individually.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 4, Section 4.1.
+-/
 
 @[expose] public section
 

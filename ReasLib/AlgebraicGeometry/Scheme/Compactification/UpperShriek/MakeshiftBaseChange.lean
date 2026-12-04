@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.LocalDescription
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek.BaseChange.Perfect
 
+/-!
+# Affine inputs for upper-shriek base change
+
+This module re-exports the local description interface for upper shriek and the
+module-category base-change interface for perfect ring maps. These imports bring
+together bounded-below affine models for quasicoherent cohomology and the
+Tor-independence framework used in base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

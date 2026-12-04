@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Differentials.FittingIdeal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Flat
 
+/-!
+# Imports for the Kähler different and the trace section
+
+This module gathers the imports for the relative dualizing
+different and its trace section alongside the Kähler different,
+the zeroth Fitting ideal sheaf of the relative differentials.
+The syntomic imports supply the flatness and local finite
+presentation setting for comparing these constructions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

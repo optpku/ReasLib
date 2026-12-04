@@ -11,6 +11,14 @@ public import ReasLib.CategoryTheory.Fibered.Stack.Prestack
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Sites.Over
 
+/-!
+# Prestack prerequisites for algebraic spaces
+
+This module re-exports the functor associating an algebraic space over `S` to a scheme
+over `S`, along with the framework for descent of morphisms in fibered categories.
+It also exposes over categories and the Grothendieck topologies induced on them.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

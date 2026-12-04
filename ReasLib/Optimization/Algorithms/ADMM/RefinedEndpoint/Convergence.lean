@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint
@@ -10,6 +15,19 @@ import ReasLib.Optimization.Algorithms.ADMM.ImageConvergence
 import ReasLib.Optimization.Algorithms.ADMM.Period48.Endpoint
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Convergence near the refined ADMM endpoint
+
+A positive unit-circle coercivity margin for the balanced lag weights yields convergence
+of the reduced trajectory for relaxation factors in `(1, 2)`. The reduced limit
+then gives the full convergence conclusions for the original matrix problem.
+
+A lower coercivity certificate combines with the classical convergence range to
+give convergence through the refined lower test factor and on a positive extension
+past it. Together with a strict upper bound, this encloses the uniform convergence
+endpoint in an interval of known rational width.
+-/
 
 @[expose] public section
 

@@ -7,6 +7,15 @@ Authors: Wanyi He, Chenyi Li, Zichen Wang
 module
 public import Mathlib.Analysis.Normed.Module.Dual
 
+/-!
+# Continuous-dual subdifferential within a set
+
+`subdifferentialWithinAt f s x` consists of the continuous linear functionals
+whose affine support through the value `f x` is a lower bound for `f` on `s`.
+The base point can lie outside `s`. The membership lemma unfolds the definition
+to the supporting inequality.
+-/
+
 @[expose] public section
 
 /-- Continuous linear supports on a set. The base point need not belong to the set. -/

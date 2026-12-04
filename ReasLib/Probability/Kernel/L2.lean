@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Probability.Kernel.Basic
+
+/-!
+# Markov kernel operators on L²
+
+An operator realizes kernel averaging on the real space `L²(π)` when its
+values agree almost everywhere with the row integrals of representatives.
+Such a continuous linear operator is unique. Given a realization, existence
+of a self-adjoint realization is equivalent to self-adjointness of that
+operator.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

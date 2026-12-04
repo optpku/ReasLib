@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# Continuous planar image blur
+
+A point spread kernel assigns a weight to each input point for each output
+point. The blurred image integrates the product of that weight and the input
+image over the plane. Integrating an image over a pixel region gives its
+pixel energy. If the kernel depends only on the displacement from input to
+output, the blur is convolution with the displacement kernel.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 5.
+-/
 
 public section
 

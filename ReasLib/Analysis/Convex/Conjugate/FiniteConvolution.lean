@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.InfimalConvolution
 import ReasLib.Data.EReal.IndependentSum
 import ReasLib.Data.EReal.Infimum
+
+/-!
+# Conjugates of finite infimal convolutions
+
+The coordinate Fenchel conjugate of a finite infimal convolution is the
+pointwise sum of the conjugates when each summand avoids negative infinity.
+Applying this identity to the conjugates of proper convex functions gives
+the pointwise sum of their convex closures.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

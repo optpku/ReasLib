@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial
 
+/-!
+# Newton polynomials and Chow Chern polynomial evaluation
+
+This module re-exports the integral Newton polynomials that express power sums
+in the elementary symmetric polynomials. It also brings in the operational
+Chow Chern class and weighted polynomial setting for substituting Chern classes
+into those polynomials.
+-/
+
 @[expose] public section
 
 open CategoryTheory

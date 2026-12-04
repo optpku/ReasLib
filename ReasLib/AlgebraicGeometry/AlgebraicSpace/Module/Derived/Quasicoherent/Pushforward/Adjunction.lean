@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoher
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import Mathlib.CategoryTheory.Shift.Adjunction
 
+
+/-!
+# Imports for derived pullback and pushforward adjunctions
+
+This module re-exports material on the monoidal structure of derived pullback, shifts for
+derived pushforward, and the restriction of these functors to complexes with quasi-coherent
+cohomology on algebraic spaces. It also re-exports general results on shifts and adjunctions
+and on restricting an adjunction to full subcategories preserved by its two adjoints.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver
@@ -6,6 +12,21 @@ import ReasLib.Analysis.Convex.SupportingHyperplane
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lovász–Schrijver and coordinate lift-and-project hulls
+
+When a coordinate takes values in the unit interval on a set, the linear
+Lovász–Schrijver relaxation is contained in the convex hull of the two slices
+where that coordinate is zero or one. The corresponding column and its
+complement give the two parts of the convex decomposition. In a unit box the
+containment holds for every coordinate.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.3.
+-/
 
 public section
 

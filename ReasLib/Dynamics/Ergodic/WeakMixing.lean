@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.Ergodic.Ergodic
@@ -7,6 +13,20 @@ import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Weak mixing and ergodicity
+
+Weak mixing requires the Cesàro averages of the absolute differences between
+event correlations and the products of the event probabilities to tend to zero.
+Strong mixing implies this condition by Cesàro convergence. Weak mixing forces
+every invariant measurable event to have probability zero or one and therefore
+implies ergodicity under measure preservation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

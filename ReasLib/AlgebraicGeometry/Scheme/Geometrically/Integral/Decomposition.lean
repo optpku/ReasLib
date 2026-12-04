@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Geometric integrality and schemes over a field
+
+This module re-exports Mathlib's theory of geometric integrality, which concerns
+schemes that remain integral after extension of the base field. It also exports
+ReasLib's treatment of schemes over a field as objects over its spectrum, with
+open subschemes and their inclusion morphisms.
+-/
+
 @[expose] public section
 
 universe u

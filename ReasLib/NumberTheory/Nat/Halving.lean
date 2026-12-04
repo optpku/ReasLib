@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Nat.Log
+
+/-!
+# Logarithmic bounds for repeated halving
+
+A sequence of positive natural numbers that at least halves at every step has
+at most `Nat.log2 (u 0)` such steps. After `i` steps, the value multiplied by
+`2 ^ i` is at most the starting value, so positivity bounds the number of steps.
+
+For a boundary whose non-axis segments each give a halving step, at most three
+additional axis segments raise the total bound to `3 + Nat.log2 (u 0)`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.4.
+-/
 
 @[expose] public section
 

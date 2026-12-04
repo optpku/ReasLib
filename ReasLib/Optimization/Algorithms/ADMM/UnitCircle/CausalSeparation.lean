@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.CausalSupply
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.ZeroStateSignals
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.SupplySeparation
+
+/-!
+# Frequency-domain separation for causal ADMM feedback
+
+For a square-summable two-block output and a discount in `[0, 1)`, the causal
+feedback pairing is the sum of the bilateral zero-state time supplies over
+the physical coordinates. A positive semidefinite unit-circle supply symbol
+after subtraction of the frequency-dependent margin bounds this pairing above
+by minus `c₀ * (1 - α) / 6` times the output's coordinate energy.
+-/
 
 @[expose] public section
 

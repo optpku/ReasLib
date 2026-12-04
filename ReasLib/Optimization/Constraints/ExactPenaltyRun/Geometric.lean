@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExactPenaltyRun
+
+/-!
+# Geometric growth of the exact penalty parameter
+
+An exact penalty run multiplies the penalty parameter by ten at every transition to
+a new stage. At every reached stage k ≥ 1, including a terminal stage, the parameter
+therefore equals the initial parameter times 10 raised to the power k − 1.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 public section
 

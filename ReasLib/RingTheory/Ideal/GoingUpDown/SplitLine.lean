@@ -14,6 +14,17 @@ public import Mathlib.RingTheory.Ideal.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+/-!
+# The split line localized away from `XY - 1`
+
+Over a field `k`, the relation `Y² = Y` defines two components, given by
+`Y = 0` and `Y = 1`. Inverting `XY - 1` keeps the entire first component
+and removes the point `X = 1` from the second.
+`GoingUpDown.SplitLine.splitLineAway` presents this coordinate ring by
+localizing `k[X][Y]` and then quotienting by the idempotent relation.
+The induced `k[X]`-algebra structure gives the projection to the affine line.
+-/
+
 @[expose] public section
 
 noncomputable section

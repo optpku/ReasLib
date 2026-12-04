@@ -12,6 +12,14 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.RingTheory.Length
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Module length and polynomial rings
+
+This module reexports Mathlib's definition of module length and its additivity
+in short exact sequences. It also reexports basic univariate polynomial theory,
+the real and complex number types, and attributes for external cross-references.
+-/
+
 @[expose] public section
 
 namespace Module

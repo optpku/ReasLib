@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
+
+/-!
+# Vanishing outside a closed ball
+
+A point outside a closed ball enlarged by a positive buffer stays outside
+the original ball under a perturbation of norm smaller than the buffer.
+For a function vanishing outside the original ball, both endpoint values
+and their difference then vanish.
+-/
 
 public section
 

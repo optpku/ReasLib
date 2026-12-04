@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Cosimplicial
 public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.GlobalSections
 public import Mathlib.Algebra.Homology.Embedding.Basic
 
+/-!
+# Čech and global sections infrastructure for crystalline cohomology
+
+This module reexports restriction of sections between Čech intersections,
+the crystalline global sections infrastructure, and embeddings of complexes
+with different indexing shapes.
+-/
+
 @[expose] public section
 
 noncomputable section

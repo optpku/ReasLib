@@ -11,6 +11,16 @@ public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import ReasLib.CategoryTheory.Sites.FullyFaithful
 public import Mathlib.CategoryTheory.IsomorphismClasses
 
+/-!
+# Change of universe for pro-étale cohomology
+
+This module brings together fully faithful inclusions of bounded big pro-étale
+sites and the comparison of derived sections for abelian sheaves. The comparison
+is set up on the slice over an object and on the slice over its image under the
+inclusion. Pointwise right Kan extension along the opposite slice functor
+provides the setting for extending abelian presheaves to the larger site.
+-/
+
 @[expose] public section
 
 noncomputable section

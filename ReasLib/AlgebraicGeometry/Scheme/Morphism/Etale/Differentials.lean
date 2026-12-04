@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Differentials.AffineExplicit
 
+/-!
+# Relative differentials and étale morphisms
+
+This module re-exports étale morphisms of schemes and the affine-chart
+comparison of relative differentials. The affine comparison identifies the
+modules of Kähler differentials after extension of scalars in a commutative
+square with étale horizontal maps. It also describes the compatible affine
+opens used to make this comparison on schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

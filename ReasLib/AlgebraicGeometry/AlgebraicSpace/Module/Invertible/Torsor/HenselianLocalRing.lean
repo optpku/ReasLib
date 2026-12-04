@@ -15,6 +15,15 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.Topology.Sober
 
+/-!
+# Invertible module torsors and henselian local rings
+
+This module collects imports on multiplicative torsors of invertible modules and
+the functoriality of henselian local rings of algebraic spaces via pointed étale
+neighbourhoods. It also brings in residue-field transcendence degree and
+purely transcendental extensions, which are isomorphic to rational function fields.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

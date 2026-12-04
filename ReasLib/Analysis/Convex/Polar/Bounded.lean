@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polar.Bipolar
@@ -6,6 +12,21 @@ public import Mathlib.Topology.Bornology.Constructions
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Tactic.NormNum
+
+/-!
+# Boundedness and interior for unit polars
+
+For a closed convex set containing the origin in a finite-dimensional
+Hausdorff real locally convex space, the unit polar is pointwise bounded
+exactly when the origin lies in the interior of the original set. In the
+other direction, the set is pointwise bounded under evaluation by the
+algebraic dual exactly when the origin lies in the interior of the polar
+for the weak topology induced by evaluation.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Data.EReal.Operations
 import Mathlib.Tactic.Ring
+
+/-!
+# Proximal mappings of linear and affine functionals
+
+For the functional `u ↦ ⟪a, u⟫` on a real inner product space,
+completing the square in the proximal objective gives the unique
+minimizer `x - a` at center `x`. Adding a finite constant to the
+functional leaves this minimizer in place.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

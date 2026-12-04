@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.MixedInteger
 public import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Cutting planes in mixed-integer space
+
+A cutting plane at a mixed-space point is a linear inequality valid on the given set and
+strictly violated at the chosen point. This module expresses validity in the coordinate
+space obtained by concatenating the two blocks of variables. It relates that inequality
+to the sum of the two block dot products and proves that the excluded point lies outside
+the set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.2.2.
+-/
 
 open scoped Matrix
 

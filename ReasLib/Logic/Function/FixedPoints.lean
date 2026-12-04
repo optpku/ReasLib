@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Dynamics.FixedPoints.Defs
+
+/-!
+# Fixed points in a set
+
+For a self-map `T`, `fixedPointSetOn D T` consists of the points in `D` satisfying
+`T x = x`. For a map `T : D → E` defined on a subset of the ambient type `E`,
+`fixedPointsWithin T` is a set in the subtype `D` and compares each output with
+the corresponding input in `E`. Both constructions have membership lemmas.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Geometry.Convex.Cone.HilbertBasis
@@ -15,6 +21,24 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Total dual integrality
+
+A rational inequality system is totally dual integral if every integral objective
+with an attained primal maximum has an integral dual optimum. This property is
+equivalent to the rows tight on each nonempty face forming a rational Hilbert basis.
+With an integral right-hand side, total dual integrality implies integrality of
+the feasible polyhedron. Dividing a rational system by a suitable positive integer
+gives a totally dual integral system. Every rational polyhedron also admits a totally
+dual integral description with an integer matrix, and an integral rational
+polyhedron admits one with an integer right-hand side as well.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 public section
 

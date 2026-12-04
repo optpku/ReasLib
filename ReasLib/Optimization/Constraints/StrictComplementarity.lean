@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ActiveSet
+
+/-!
+# Strict complementarity on the active set
+
+Strict complementarity requires each constraint with zero value at the
+given point to have a positive multiplier. When the multipliers are
+nonnegative on the active set, failure of strict complementarity is
+equivalent to the existence of an active index with zero multiplier.
+-/
 
 public section
 

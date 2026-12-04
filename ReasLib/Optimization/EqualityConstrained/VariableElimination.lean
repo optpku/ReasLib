@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Logic.Function.Defs
 public import ReasLib.Optimization.EqualityConstrained.ReducedGradient
 public import ReasLib.Optimization.LineSearch.FeasibleStep
+
+/-!
+# Variable elimination for equality constraints
+
+An elimination map `φ` represents the zeros of the constraint as the graph
+`x_B = φ x_N`. This graph defines a reduced feasible set and objective in
+the nonbasic variables. At an active stage the basic Jacobian determines a
+multiplier, and the nonbasic stationarity residual agrees with the reduced
+gradient. If its norm exceeds the tolerance, the method takes an exact
+feasible line-search step in the reduced space and lifts the result back to
+the graph.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 11.2.
+-/
 
 @[expose] public section
 

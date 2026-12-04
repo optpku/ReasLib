@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
@@ -8,6 +13,18 @@ public import ReasLib.Analysis.Convex.Conjugate.Concave
 import ReasLib.Data.EReal.Infimum.Separable
 import ReasLib.Data.EReal.RealTranslation
 import Mathlib.Tactic.NormNum
+
+/-!
+# Fenchel weak duality in real coordinates
+
+For a proper convex function and a proper concave function, the infimum of
+their difference on the common effective domain bounds the supremum of the
+concave conjugate minus the convex conjugate. The same dual objective is the
+concave conjugate of the negative translated primal value function.
+
+A one-dimensional counterexample shows that properness alone does not give
+the corresponding lower bound using the difference of two convex conjugates.
+-/
 
 open scoped Pointwise Matrix
 

@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedTransport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ModuleRestrictionIso
 
+/-!
+# Restriction of scalars for discrete representations
+
+This module re-exports pointwise completed group ring actions and their
+transport for discrete representations. It also exports the construction
+that turns an additive equivalence compatible with a ring map into an
+isomorphism after restriction of scalars.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 noncomputable section

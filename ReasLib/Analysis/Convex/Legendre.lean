@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
 public import Mathlib.LinearAlgebra.Matrix.Dual
+
+/-!
+# Essential smoothness and Legendre type
+
+For extended-real convex functions on real coordinate space, essential
+smoothness requires a unique subgradient at each point of the interior
+of the effective domain. The norms of these subgradients must tend to
+infinity along interior sequences converging to the frontier. Essential
+strict convexity requires strict convexity on every convex subset of
+the domain of the subdifferential.
+
+For a proper Jensen convex function, being of Legendre type on the
+interior of its effective domain is equivalent to essential smoothness
+and strict convexity of the real restriction to that interior.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 26.
+-/
 
 @[expose] public section
 

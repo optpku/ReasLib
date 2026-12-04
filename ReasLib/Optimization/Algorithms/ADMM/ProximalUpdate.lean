@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import ReasLib.Optimization.Algorithms.ADMM.PrimalUpdate
 public import ReasLib.Order.Minimizer
+
+/-!
+# Proximal ADMM updates
+
+Each primal block objective adds a quadratic form centered at that block's
+previous iterate to the shifted ADMM objective. The first minimization uses
+the previous second block, and the second minimization uses the new first
+block. Both use the previous multiplier.
+
+`IsADPMMTrajectory` records the initial values, global minimization of the
+two proximal subproblems, and the affine multiplier update using the new
+constraint residual.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

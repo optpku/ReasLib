@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.RingTheory.AdjoinRoot
 
+/-!
+# The affine family defined by a square root of `-t`
+
+Over the complex affine line with coordinate `t`, the total space is the spectrum
+of the algebra obtained by adjoining a root of `u² + t` to `ℂ[t]`. The morphism
+to the base is induced by the inclusion of the coefficient algebra.
+-/
+
 @[expose] public section
 
 noncomputable section

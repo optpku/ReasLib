@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallyEtale.Restriction
 public import Mathlib.Data.List.TFAE
 
+/-!
+# Locality of formal properties of scheme morphisms
+
+This module re-exports the local theory of formally unramified morphisms, which can
+be checked on the ring maps for affine opens in the source and target. It also
+includes the formally étale restriction module and the list-based API for stating
+that several conditions are equivalent.
+-/
+
 @[expose] public section
 
 open CategoryTheory

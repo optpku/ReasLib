@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Sections
@@ -6,6 +11,19 @@ public import ReasLib.Analysis.Convex.Conjugate.Sum
 import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.LinearAlgebra.FinAppend
 import Mathlib.Tactic.FinCases
+
+/-!
+# Infimal convolution of convex bifunctions
+
+At each parameter, second-variable infimal convolution takes the infimum of the sum of
+two slice values over all decompositions of the decision vector. If the two slices
+avoid negative infinity, the parameter belongs to the domain of the convolution
+exactly when both slices have nonempty effective domains.
+
+For globally proper bifunctions with convex slices, the convolution has convex
+slices and each slice's Fenchel conjugate is the sum of the input slice conjugates.
+Joint convexity of the inputs also gives joint convexity of the convolution.
+-/
 
 @[expose] public section
 

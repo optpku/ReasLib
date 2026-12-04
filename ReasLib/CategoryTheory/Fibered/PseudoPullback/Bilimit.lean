@@ -10,6 +10,16 @@ import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Projections
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Bilimit.Basic
 
+/-!
+# Pseudopullbacks of based categories and bilimits
+
+This module brings together the projections for pseudopullbacks of categories over a
+fixed base and the basic bicategorical API for bilimits of pseudopullback squares.
+The projection cone has two legs to the source categories and an invertible comparison
+between their composites into the common target. The bilimit API expresses the
+universal property of such a square as a conical bilimit of its cospan.
+-/
+
 @[expose] public section
 
 open CategoryTheory

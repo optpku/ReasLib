@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import Mathlib.Topology.Defs.Filter
+
+/-!
+# Monotone pointwise convergence
+
+A family of functions on a common domain increases or decreases pointwise to a limit if,
+at each point, its values are monotone or antitone in the index and converge along
+`atTop` to the value of the limit function. The `PointwiseMonotoneConvergence` scope
+provides the notation `F ↑ f` and `F ↓ f` for these two properties.
+-/
 
 public section
 

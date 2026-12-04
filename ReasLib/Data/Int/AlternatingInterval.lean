@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Int.Interval
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Alternating exhaustion of the integers
+
+`Int.alternatingIcc` is an increasing sequence of finite closed integer
+intervals. Its even stages are `[-k, k]` and its odd stages are
+`[-k, k + 1]`. Every integer `z` belongs to the even stage indexed by
+twice its absolute value, so the union of the intervals is all of `ℤ`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

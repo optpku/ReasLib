@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Admissible
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai
 
+/-!
+# Quasi-coherent tools for Fourier–Mukai representability
+
+This module re-exports the basic operations for integral transforms together
+with the exact functor and product interfaces for quasi-coherent modules.
+It also exposes scheme fiber products and the morphism APIs for affine
+diagonals, quasi-compactness, and quasi-separatedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,18 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 
+/-!
+# Free actions of internal groups
+
+Let `G` be a group object in a cartesian monoidal category and `X` a `G`-module object.
+For each object `Z`, the group of generalized points `Z ⟶ G` acts on `Z ⟶ X.X`.
+The action on `X` is free if, for every `Z` and every generalized point of `X`,
+two generalized elements of `G` that send the point to the same point are equal.
+
+`CategoryTheory.Mod.IsFree` expresses this condition and supplies the cancellation instance
+for each `Z`. `CategoryTheory.Mod.isFree_iff` states the condition explicitly.
+-/
+
 @[expose] public section
 
 open CategoryTheory

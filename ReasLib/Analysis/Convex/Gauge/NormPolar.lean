@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge.Norm
 public import ReasLib.Analysis.Convex.Gauge.PolarSupport
 import ReasLib.Analysis.Convex.SupportFunction.Separation
+
+/-!
+# Polar norm gauges
+
+The polar gauge of a norm gauge is the support function of its unit ball and is
+itself a norm gauge. More generally, the support function of a symmetric bounded
+convex set with the origin in its interior is finite, even, and strictly positive
+away from the origin, so it is a norm gauge.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

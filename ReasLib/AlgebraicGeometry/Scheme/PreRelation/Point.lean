@@ -9,6 +9,20 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation
 import ReasLib.AlgebraicGeometry.Scheme.Pullback.Point
 
+/-!
+# Equivalence relations on the underlying points of a scheme
+
+A pre-relation relates two underlying points when some point of the relation
+scheme maps to them under the target and source maps. The theorem
+`pointRelIsEquivalence` shows that a pre-equivalence relation on
+scheme-valued points induces an equivalence relation on these underlying points.
+
+Residue-field spectra provide test schemes for applying the pre-equivalence
+axioms. For transitivity, the proof lifts two composable witnesses to a point
+of the fiber product and uses its residue-field spectrum as the common test
+scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

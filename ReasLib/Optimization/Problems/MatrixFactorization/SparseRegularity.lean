@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Coordinates
@@ -8,6 +14,17 @@ import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Piecewise
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Topology.Algebra.MvPolynomial
+
+/-!
+# Regularity of sparse nonnegative matrix factorization
+
+The constrained objective limits the number of nonzero entries in each factor,
+and the penalized objective charges for them. Both enforce nonnegativity.
+On each fixed support, the finite part of either objective is the polynomial
+Frobenius loss plus a constant. With nonnegative budgets or positive penalty
+weights, respectively, the objectives are semialgebraic, proper, and lower
+semicontinuous, yielding the Kurdyka–Łojasiewicz property in factor coordinates.
+-/
 
 public section
 

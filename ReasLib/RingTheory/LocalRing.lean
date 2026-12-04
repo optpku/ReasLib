@@ -34,3 +34,15 @@ public import ReasLib.RingTheory.LocalRing.Unibranch
 public import ReasLib.RingTheory.LocalRing.AdjoinRoot
 public import ReasLib.RingTheory.LocalRing.Wedge.Compatibility
 public import ReasLib.RingTheory.LocalRing.Wedge.StrictHenselianDvr
+
+/-!
+# Local rings
+
+This module re-exports dimension-one local algebra, including orders of vanishing,
+and imports for Kollár's local-ring criterion and determinantal constructions. It also
+collects finite and finite-type algebra over local rings, criteria for lifting freeness
+across principal quotients, and residue-field constructions including the
+Jacobi–Zariski sequence for cotangent modules. The public imports cover branch numbers,
+unibranch and geometrically unibranch rings, and wedge constructions involving strictly
+henselian discrete valuation rings.
+-/

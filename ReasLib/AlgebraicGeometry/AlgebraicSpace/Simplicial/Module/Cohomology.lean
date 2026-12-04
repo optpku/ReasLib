@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SpacesPullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Cohomology
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.QCoh.Category
 
+/-!
+# Modules and cohomology on simplicial algebraic spaces
+
+This module re-exports the framework for pulling back module sheaves on algebraic spaces and
+studying their cohomology via derived global sections on ringed topoi. It also brings into scope
+the full subcategory of quasi-coherent modules on the spaces-étale total site of a simplicial
+algebraic space.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry

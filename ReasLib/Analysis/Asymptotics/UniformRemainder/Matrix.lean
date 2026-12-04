@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+
+/-!
+# Uniform remainder bounds for matrix products
+
+Pointwise multiplication of rectangular matrix-valued remainders preserves uniform
+power bounds in the Euclidean operator norm. Submultiplicativity gives the product
+of the two coefficients and the sum of the two orders on the common parameter set.
+-/
 
 public section
 

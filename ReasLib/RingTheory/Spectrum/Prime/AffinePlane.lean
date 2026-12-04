@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.JacobsonSpace
 
+/-!
+# Background for the affine plane
+
+This module re-exports polynomial algebra, finite tuple notation, and Hilbert's
+Nullstellensatz for multivariate polynomials. It also exposes the Zariski topology
+on prime spectra and the theory of Jacobson spaces, where closed points are dense
+in every closed subspace.
+-/
+
 @[expose] public section
 
 universe u

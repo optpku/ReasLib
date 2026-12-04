@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 public import ReasLib.Combinatorics.SimpleGraph.LexProd
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Data.Int.SuccPred
+
+/-!
+# Ladder graphs
+
+The bi-infinite ladder has two integer-indexed rows joined by a rung in each
+column. It is the Cartesian product of the undirected Hasse graph on the integers
+and a two-vertex path.
+
+The module also defines a seven-column ladder as a Cartesian product of paths
+and a crossed version as their lexicographic product. In the crossed version
+every vertex in one column is joined to both vertices in the next. The two
+endpoints of the central rung form the designated boundary.
+-/
 
 @[expose] public section
 

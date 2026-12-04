@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -5,6 +11,19 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.Kernel.Matrix
 public import ReasLib.Probability.TransitionMatrix
+
+/-!
+# Transition entropy of finite Markov chains
+
+`transitionEntropy` sums the entropies of the rows of a finite stochastic
+matrix, weighted by the singleton masses of a probability measure. For an
+invariant probability measure, this weighted one-step quantity defines
+`stationaryMarkovEntropyFormula`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 @[expose] public section
 

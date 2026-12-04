@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -11,6 +12,19 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.IterationBudget
 public import ReasLib.Analysis.Asymptotics.NatCeil
 import Mathlib.Tactic.NormNum
+
+/-!
+# Expected work of safeguarded corrected LALM restarts
+
+At the confidence-adjusted horizon, the expected work is bounded using the cost
+of one full attempt and the geometric factor `1 / (1 - confidence)`.
+
+For fixed confidence in `(0, 1)` under the localization hypotheses, the expected
+numbers of iterations, constraint and Jacobian evaluations, primal solves, and
+correction solves are `O(ε⁻²)`. The expected number of stochastic-gradient
+evaluations under the SPIDER schedule is `O(ε⁻³)` as the positive tolerance
+tends to zero.
+-/
 
 public section
 

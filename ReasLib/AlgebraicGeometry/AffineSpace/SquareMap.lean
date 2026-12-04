@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 public import ReasLib.AlgebraicGeometry.AffineSpace.MorphismProperties
 
+/-!
+# The square map on the affine line
+
+For a field `k`, `squareMap` is the endomorphism of the affine line over
+`Spec k` that pulls its coordinate `x` back to `x ^ 2`. On `k)-points it
+sends each element to its square.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Coh
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfect.Tensor
 
+/-!
+# Derived pushforward and tensor for pseudo-coherent complexes
+
+This module collects the cohomology sheaf and quasi-coherence interfaces for
+pseudo-coherent complexes and the imports for studying their derived global sections.
+It also reexports the perfect-complex framework for derived pushforward and tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory

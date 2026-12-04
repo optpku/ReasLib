@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.DirectionalDerivative
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Right directional derivatives on the effective domain
+
+At an interior point of the effective domain of a convex function with
+values in `WithTop ℝ`, every direction stays feasible for sufficiently small
+positive steps and the real secant slopes converge to a finite limit.
+For a closed convex function the resulting map of directions is sublinear.
+In the direction of any feasible point, its value is bounded above by
+the difference in function values.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 3.
+-/
 
 public section
 

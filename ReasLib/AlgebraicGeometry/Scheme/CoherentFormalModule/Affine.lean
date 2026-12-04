@@ -11,6 +11,17 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 
+/-!
+# Affine coherent formal module systems
+
+An affine coherent formal module system along an ideal `I` is an inverse system of finite
+modules whose stage `n` is killed by `I ^ n`. The transition from stage `n + 1` identifies
+its quotient by `I ^ n` with stage `n`.
+
+The module defines the full subcategory of such systems and, over a Noetherian base ring,
+takes their inverse limits in the category of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

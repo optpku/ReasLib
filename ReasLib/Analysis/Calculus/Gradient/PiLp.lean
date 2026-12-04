@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Analysis.Normed.Lp.CoordinateSlice
 import Mathlib.Analysis.Calculus.FDeriv.Add
+
+/-!
+# Block gradients on finite ℓ² products
+
+A block partial gradient is the corresponding coordinate of the joint gradient on a
+finite ℓ² product of complete real inner product spaces. Pairing with a direction
+supported in one block reduces the product inner product to the inner product in
+that block. At a point of differentiability, the block partial gradient equals
+the gradient of the slice obtained by fixing all other blocks.
+-/
 
 @[expose] public section
 

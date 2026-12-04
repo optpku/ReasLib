@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.DividedPowers.Thickening.Category
 
+/-!
+# The quotient algebra of a divided power thickening
+
+For a divided power thickening of a ring `C` with thickening ring `B`,
+`DividedPowerThickening.quotientAlgebra` equips the quotient of `B` by its
+divided power ideal with a `C`-algebra structure. Its structure map comes
+from the quotient identification carried by the thickening.
+-/
+
 @[expose] public section
 
 universe u v

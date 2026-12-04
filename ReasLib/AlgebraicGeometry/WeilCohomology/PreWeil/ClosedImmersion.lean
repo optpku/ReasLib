@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.SchemePushforward
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Imports for closed immersions in pre-Weil cohomology
+
+This module brings the geometry of closed immersions of schemes into scope
+alongside the scheme pre-Weil pushforward context, where Chow cycle
+pushforward and graded cohomology can be considered together.
+-/
+
 @[expose] public section
 
 noncomputable section

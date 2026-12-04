@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CanonicalRun
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedAttempt
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticSchedule
+
+/-!
+# Canonical stopped attempts for corrected LALM
+
+The corrected stopped recursion on the iid oracle product space starts at the
+prescribed active state and reads only the preceding sample rows before each batch.
+For a measurable localization set, the finite states are measurable and each
+pre-batch state is independent of the fresh row.
+
+A measurable localization set containing the initial point and satisfying the
+corrected region condition supports an absorbing attempt. The construction also
+applies to the horizon-dependent SPIDER refresh period and batch sizes.
+-/
 
 public section
 

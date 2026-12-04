@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Bounds in conditionally complete lattices
+
+If every element of one nonempty set lies below every element of a second
+nonempty set, the first is bounded above, the second is bounded below, and
+the first supremum is at most the second infimum. In a conditionally complete
+linear order with strictly monotone left addition, a nonempty bounded-above
+set contains a point within any positive additive tolerance of its supremum.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I* (2025), Section 1.2.
+-/
 
 /-- If every element of a nonempty set `A` is below every element of a nonempty set
 `B`, then `A` is bounded above, `B` is bounded below, and `sSup A ≤ sInf B`. -/

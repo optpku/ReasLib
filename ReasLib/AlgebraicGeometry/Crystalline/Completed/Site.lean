@@ -12,6 +12,16 @@ public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.CategoryTheory.Sites.Grothendieck
 public import ReasLib.CategoryTheory.Sites.Chaotic
 
+/-!
+# The site of completed crystalline thickenings
+
+The underlying category of the completed crystalline site is the opposite
+of the category of completed crystalline thickenings of a target ring over
+a divided-power base. Each thickening is a `p`-adically complete
+divided-power ring surjecting onto the target. The module reexports the
+chaotic Grothendieck topology, for which every presheaf is a sheaf.
+-/
+
 @[expose] public section
 
 noncomputable section

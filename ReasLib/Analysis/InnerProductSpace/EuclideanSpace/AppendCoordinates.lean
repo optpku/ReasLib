@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 public import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Appending coordinates in Euclidean space
+
+The linear equivalence `prodLinearEquiv_append` sends a real coordinate vector
+and a scalar to the vector with that scalar appended as its last coordinate.
+The lemmas identify the original coordinates and the last coordinate, and show
+that a block can be prepended either before or after appending the scalar.
+
+For coordinate vectors over a semiring, the dot product with a concatenated
+vector splits into the sum of the dot products on its two blocks.
+-/
 
 public section
 

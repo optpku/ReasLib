@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.GaloisFiber
 
+/-!
+# Imports for geometric fibres and continuous Galois actions
+
+This module re-exports the étale-site point API through `GaloisFiber`, together
+with continuous actions and the profinite topology on Galois groups. These imports
+supply the geometric and group-theoretic setting for fibres of étale coverings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

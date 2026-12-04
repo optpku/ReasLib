@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+
+/-!
+# Subdifferentials in Euclidean coordinates
+
+Precomposing a real-valued function on Euclidean space with `WithLp.toLp 2` gives a
+function on coordinate vectors. Its continuous-dual subdifferential is the image of the
+Euclidean subdifferential under `EuclideanSpace.coordinateDual`, which identifies
+Euclidean subgradient vectors with linear functionals on coordinate space.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

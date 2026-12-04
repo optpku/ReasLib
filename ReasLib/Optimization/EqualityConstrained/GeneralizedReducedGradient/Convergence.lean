@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -14,6 +15,23 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
+
+/-!
+# Convergence of generalized reduced-gradient runs
+
+For a nonterminating sufficient-decrease run with zero stopping tolerance,
+the reduced-gradient norms tend to zero or the objective values tend to
+`-∞`. The convergence theorem assumes twice continuously differentiable
+objective and constraint maps, uniform bounds on the inverse basic
+Jacobian blocks and reciprocal initial steplengths, and a uniform
+acceptance threshold. Summing the objective drops controls the reduced
+gradients when the objective values have a finite limit.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), as credited at the ReasBook project level.
+-/
 
 @[expose] public section
 

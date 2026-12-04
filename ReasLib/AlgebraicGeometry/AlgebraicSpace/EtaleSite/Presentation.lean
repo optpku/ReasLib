@@ -13,6 +13,18 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 
+/-!
+# The small étale site of an algebraic space
+
+For an algebraic space `X` over a scheme `S`, `smallEtaleSite X` has étale
+maps from schemes over `S` to `X` as objects. A morphism of charts is a
+map of schemes over `S` that commutes with the maps to `X`.
+
+The projection `smallEtaleToOver` forgets the map to `X`. Pulling back the
+étale precoverage on schemes over `S` along this projection gives
+`smallEtalePrecoverage`, which generates `smallEtaleTopology`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry MorphismProperty

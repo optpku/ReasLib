@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.CentralLimitTheorem
@@ -7,6 +13,21 @@ import Mathlib.Probability.Moments.CovarianceBilin
 import Mathlib.Tactic.FunProp
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Convergence
 import ReasLib.Probability.Moments.CovarianceMatrix
+
+/-!
+# The multivariate central limit theorem
+
+For one-based i.i.d. square-integrable random vectors with mean zero, the laws
+of their partial sums divided by the square root of the number of terms
+converge weakly to the centered Gaussian with the common covariance matrix
+`C`. A projection in direction `v` has variance `vᵀ C v`. Applying the scalar
+central limit theorem to these projections gives the characteristic-function
+limit used in Lévy's continuity theorem.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Topology.ContinuousMap.Oscillation
@@ -6,6 +11,19 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Arzelà–Ascoli on the nonnegative half-line
+
+A family of real-valued continuous paths has compact closure in the topology of
+uniform convergence on compact sets if and only if its values at zero are bounded
+and its common oscillation modulus on each interval `[0, N]` tends to zero as
+the mesh size tends to zero.
+
+A finite subdivision of the interval from zero to a fixed time propagates the
+bound at zero to a bound on the evaluations at that time. This supplies the
+pointwise compactness hypothesis for Arzelà–Ascoli.
+-/
 
 public section
 

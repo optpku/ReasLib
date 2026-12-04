@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import ReasLib.Optimization.DFP.Polar.ScaleTails
 public import ReasLib.Optimization.DFP.Polar.Normalized.Recurrence
 public import Mathlib.Topology.Sequences
+
+/-!
+# Angular geometry of polar DFP data
+
+Each angular increment is positive and comparable to the square of the
+current cycle scale. The accumulated angles diverge while the increments
+vanish, so first crossings of periodic targets approach any prescribed unit
+direction. The module also gives exact full turns at cubic indices, chord
+identities, and bounds on accumulated angles over windows of nearby indices.
+-/
 
 public section
 

@@ -12,6 +12,19 @@ public import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 
+/-!
+# Finite-prefix bounds for subgradient descent
+
+A subgradient step bounds the comparison gap by the drop in squared distance
+to a reference point plus a squared step error. Summing the inequality
+telescopes the distance terms and gives a weighted bound for any common
+lower bound on the objective values in the prefix.
+
+With bounded selected subgradients, the module bounds the smallest objective
+value in the prefix and specializes the estimate to constant positive stepsizes
+and to normalized updates of a fixed positive length.
+-/
+
 @[expose] public section
 
 section

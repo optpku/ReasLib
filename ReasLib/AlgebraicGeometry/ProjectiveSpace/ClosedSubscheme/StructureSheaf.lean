@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 
+/-!
+# Structure sheaves of projective closed subschemes
+
+For a closed subscheme of standard projective space over a field,
+`pushforwardStructureSheaf` gives its structure sheaf as a module on the ambient
+projective space. It is the pushforward of the unit module along the closed
+immersion determined by the ideal sheaf data.
+-/
+
 @[expose] public section
 
 universe u

@@ -9,6 +9,19 @@ module
 public import ReasLib.Analysis.Convex.LinearImage
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 
+/-!
+# Linear maps on Euclidean epigraphs
+
+A linear map on the base lifts to the space with an appended height coordinate by leaving
+height fixed. The product, Euclidean, and coordinate lifts give the same images after
+transport by the append equivalences. In both appended representations, the epigraph of a
+precomposition is the preimage of the original epigraph under the lifted map.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
+
 public section
 
 /-- The Euclidean lift of a linear map applies it to the base coordinates and preserves

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.DualBlockProximalGradient
@@ -8,6 +14,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Rates for randomized dual block proximal gradient
+
+The randomized dual iteration agrees pathwise with block proximal
+gradient applied to the negated dual objective. For independent,
+uniformly sampled blocks, this representation yields a sublinear
+expected dual gap. Strong convexity bounds the squared distance of a
+recovered primal point to a primal minimizer by `2 / σ` times the
+dual gap, giving a corresponding bound in expectation.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 public section
 

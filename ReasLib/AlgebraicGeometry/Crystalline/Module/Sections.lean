@@ -18,6 +18,15 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.ULift
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import ReasLib.AlgebraicGeometry.Crystalline.Module
 
+/-!
+# Abelian global sections of crystalline modules
+
+`abelianGlobalSections` evaluates the underlying abelian presheaf of a module
+sheaf on the whole thickening. A comparison morphism from a pulled-back module
+induces a map on global sections by pulling back sections along the thickening
+morphism and then applying the comparison.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Scheme.Crystalline
 open AlgebraicGeometry.Scheme.Modules

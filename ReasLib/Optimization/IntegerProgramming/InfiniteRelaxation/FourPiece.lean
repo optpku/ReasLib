@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.FourPiecePeriodic
@@ -12,6 +18,25 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Minimal validity of the four-piece group function
+
+The unshifted four-piece coefficient has matching affine branches at the
+interior breakpoints and glues continuously across integer endpoints.
+For `0 < t` and `1 / 2 + t ≤ f < 1`, it is nonnegative and satisfies the
+group symmetry identity. A finite check at locally convex breakpoints
+proves subadditivity, yielding minimal validity for the scalar pure
+integer infinite relaxation.
+
+The module also computes a central additivity rectangle and characterizes
+when its coordinate and sum projections cover the central cell.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 6.
+-/
 
 @[expose] public section
 

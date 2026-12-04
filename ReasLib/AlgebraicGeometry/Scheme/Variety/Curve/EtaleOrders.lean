@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Units
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Étale neighborhoods for orders of vanishing on a curve
+
+For a smooth curve over an algebraically closed field, this module defines the
+canonical maps from the spectra of the residue fields at the generic point and
+at closed points. An integral affine open in an object of the small étale site
+is itself an étale object, with an inclusion into the original object. The
+module also shows that every object of the site is locally Noetherian.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Etale.Small

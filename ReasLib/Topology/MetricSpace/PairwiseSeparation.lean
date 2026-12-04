@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import Mathlib.Data.Set.Pairwise.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Pairwise separation in pseudometric spaces
+
+Positive distance bounds between distinct images imply injectivity of an
+indexed family. A lower bound on distances from a point to all other points
+of a set also bounds the infimum distance to the nonempty punctured set and
+keeps every strictly smaller closed ball disjoint from it.
+
+Closed balls around distinct indices are pairwise disjoint when each sum of
+radii is strictly smaller than the distance between the corresponding centers.
+-/
 
 public section
 

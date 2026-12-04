@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import ReasLib.RingTheory.Depth.Localization
 public import ReasLib.RingTheory.Ideal.Localization
 
+/-!
+# Closed support, dualizing complexes, and localization
+
+This module brings closed-support cohomology into scope alongside dualizing
+complexes and the embedding of modules into the derived category. It also
+re-exports results and constructions for localizing ideals and studying depth
+under localization.
+-/
+
 @[expose] public section
 
 open CategoryTheory

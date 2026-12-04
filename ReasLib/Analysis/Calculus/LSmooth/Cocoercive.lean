@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
@@ -9,6 +14,18 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Tactic.TFAE
 public import Mathlib.Topology.MetricSpace.ProperSpace
 import ReasLib.Analysis.Calculus.Gradient.Optimality
+
+/-!
+# Smoothness and cocoercivity of convex gradients
+
+For a differentiable convex function on a real Hilbert space and `L > 0`,
+global `L`-smoothness is equivalent to `1 / L`-cocoercivity of the gradient,
+a quadratic upper model, and a first-order gap bound in terms of the
+squared gradient difference. Convexity of the difference between the
+quadratic `x ↦ (L / 2) * ‖x‖²` and the objective gives another
+characterization. The module also treats the zero-smoothness case, in
+which the function is affine.
+-/
 
 @[expose] public section
 

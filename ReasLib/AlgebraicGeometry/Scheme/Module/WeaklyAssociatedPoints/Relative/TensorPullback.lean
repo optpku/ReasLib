@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints
 import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.Fiber
 
+/-!
+# Tensor products and fiberwise weakly associated points
+
+This module collects scheme fibers and the theory of associated and weakly associated
+points of scheme modules. It also re-exports the tensor product and flatness imports
+for scheme modules, along with generators for sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

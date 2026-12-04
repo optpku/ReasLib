@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Functor.GroupoidAction.Associated
@@ -8,6 +13,18 @@ public import ReasLib.CategoryTheory.Action.OrbitCategory.Hom
 public import ReasLib.Algebra.Group.Action.QuotientStabilizer
 
 import all ReasLib.CategoryTheory.Action.OrbitCategory.Hom  -- Unfold evaluation at the identity coset.
+
+/-!
+# Classification of connected groupoid coverings
+
+For a connected groupoid `B` with base object `b`, a coset action of the vertex group
+`End b` induces a transitive action of `B`. Its category of elements gives a connected
+covering of `B`. At the point over `b` represented by the identity coset and the
+identity arrow, the image of the vertex group recovers the original subgroup.
+
+These constructions identify the orbit category of `End b`, the category of transitive
+`B`-actions, and the category of connected coverings of `B` up to equivalence.
+-/
 
 public section
 

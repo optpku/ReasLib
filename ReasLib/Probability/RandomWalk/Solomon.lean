@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.EnvironmentConductance
@@ -19,6 +25,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Solomon's resistance criterion for walks in an environment
+
+For a nearest-neighbor walk on `ℤ` in a fixed elliptic environment, the effective
+resistance from zero to infinity is the parallel combination of the two directional
+resistance series. If both series diverge, the walk is recurrent and its liminf and
+limsup are almost surely `-∞` and `+∞`. If at least one series is finite, the walk
+escapes to one end almost surely. The probability of escape towards either end is
+the resistance of the opposite ray divided by the sum of the two ray resistances,
+with probability one when the opposite ray has infinite resistance.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

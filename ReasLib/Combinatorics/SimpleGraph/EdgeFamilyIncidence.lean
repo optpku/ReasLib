@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.IncidenceRank
 public import ReasLib.Combinatorics.SimpleGraph.IncidenceDeterminant
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+
+/-!
+# Incidence determinants for connected edge families
+
+For an incidence-independent edge family that generates a connected subgraph other
+than a tree, the number of vertices incident to the chosen edges equals the number
+of chosen edges. Restricting the unsigned incidence matrix to these vertices and
+edges gives a square matrix. Its integer determinant is `2` or `-2` for any
+bijection used to index the columns by the support vertices.
+-/
 
 public section
 

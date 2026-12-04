@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import ReasLib.Analysis.InverseProblems.RegularizationError
+
+/-!
+# Expected squared estimation error
+
+For a forward operator, a reconstruction operator, and a fixed true input,
+the expected squared estimation error is the integral of the squared
+reconstruction error over noise realizations. The definition accepts an
+explicit noise map and a measure on its sample space.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

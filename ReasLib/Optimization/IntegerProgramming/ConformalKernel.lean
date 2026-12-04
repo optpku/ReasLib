@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Subdeterminant
@@ -8,6 +14,22 @@ import ReasLib.Optimization.IntegerProgramming.KernelExtremeRay
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Sign-compatible decomposition in a left kernel
+
+The sign-compatible kernel cone of a vector consists of left-kernel vectors
+with the same weak coordinate signs, including zeros wherever the given vector
+vanishes. For an integral matrix with `m` rows and an absolute subdeterminant
+bound `Δ`, a real left-kernel vector with a coordinate of magnitude greater
+than `m * Δ` admits a nonzero integer left-kernel summand. Both the summand and
+the remainder belong to the original sign-compatible cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.2.
+-/
 
 open scoped Matrix
 

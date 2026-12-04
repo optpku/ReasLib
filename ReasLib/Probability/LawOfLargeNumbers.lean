@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum
@@ -20,6 +26,21 @@ import Mathlib.Tactic.Ring
 import ReasLib.Probability.Moments.Variance
 import ReasLib.Probability.Series.Independent
 import ReasLib.Probability.Series.RademacherMenshov
+
+/-!
+# Weak and strong laws of large numbers
+
+The weak and strong laws express convergence of centered empirical averages
+to zero in probability and almost surely, respectively. This module proves
+the weak law for pairwise uncorrelated sequences with bounded variances and
+gives strong-law criteria for pairwise independent sequences, identically
+distributed observations via truncation, and independent sequences with
+summable variances weighted by the reciprocal squares of the indices.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 5 and 11.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -9,6 +10,22 @@ module
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.EuclideanKKT
 public import ReasLib.Optimization.EqualityConstrained.LinearProblem
 import ReasLib.LinearAlgebra.Matrix.Euclidean.Adjoint
+
+/-!
+# Coordinate KKT conditions for affine equalities
+
+An affine equality-constrained problem with constraint matrix `A` and
+target `b` is presented as an indexed family of residuals given by the
+coordinates of `Aᵀx - b`. The presentation preserves the objective and
+feasible set. At a point where the objective is differentiable, the
+Euclidean KKT condition for multiplier `λ` is equivalent to feasibility
+and the matrix stationarity equation `∇f(x) = Aλ`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 11.
+-/
 
 @[expose] public section
 

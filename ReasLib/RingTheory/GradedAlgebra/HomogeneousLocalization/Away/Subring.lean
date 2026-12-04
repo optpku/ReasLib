@@ -8,6 +8,14 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 
+/-!
+# Homogeneous localization as a subring
+
+For an `ℕ`-graded commutative ring, `HomogeneousLocalization.Away.subring` realizes
+the homogeneous localization away from `f` inside the ordinary localization at
+the powers of `f`. The subring is the range of the canonical algebra map.
+-/
+
 @[expose] public section
 
 universe u v

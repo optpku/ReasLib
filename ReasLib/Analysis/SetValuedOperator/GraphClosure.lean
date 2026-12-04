@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Set.Graph
 public import Mathlib.Topology.Constructions
+
+/-!
+# Graph closure of a set-valued map
+
+Taking the closure of each fiber of a set-valued map gives a graph contained in
+the closure of the original graph, since each fiber embeds continuously at its
+fixed base point. If the resulting graph is closed in the product topology, it
+equals the closure of the original graph.
+-/
 
 @[expose] public section
 

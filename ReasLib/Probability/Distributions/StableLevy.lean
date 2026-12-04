@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -7,6 +13,20 @@ public import ReasLib.Probability.Distributions.LevyKhinchin
 public import ReasLib.Probability.InfiniteDivisibility
 
 import ReasLib.Probability.Distributions.LevyKhinchin.Transform
+
+/-!
+# Stable Lévy measures and characteristic exponents
+
+The stable Lévy density is proportional to `|x|^(-α-1)`, with separate
+coefficients on the positive and negative half-lines. The normalized exponent
+uses zero Gaussian coefficient and, for `α ≠ 1`, drift `(cPlus - cMinus) / (α - 1)`.
+At index one an arbitrary drift contributes a separate linear term to the
+exponent, hence a phase factor to the characteristic function.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

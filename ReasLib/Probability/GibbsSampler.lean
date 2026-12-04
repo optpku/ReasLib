@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import ReasLib.Probability.TransitionMatrix
 public import ReasLib.Probability.Kernel.Matrix
+
+/-!
+# The random-scan Gibbs sampler
+
+A transition chooses a site according to a prescribed probability mass
+function and resamples that site's spin from the target law conditioned
+on the configuration outside the site. For finite spin spaces and positive
+mass on every single-site conditioning fiber, the resulting matrix has
+probability mass functions as rows and defines a Markov kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.StdSimplex
@@ -12,6 +18,23 @@ import ReasLib.Analysis.Optimization.Bregman.Quadratic
 import ReasLib.Optimization.Algorithms.MirrorDescent.Euclidean
 import ReasLib.Optimization.Algorithms.MirrorDescent.StepBounds
 import Mathlib.Tactic.NormNum
+
+/-!
+# Euclidean mirror descent on the simplex
+
+The half-squared Euclidean norm is a Bregman potential of modulus one on the
+standard simplex. Its Bregman distance from the uniform point to any
+feasible comparator is at most one.
+
+Projected subgradient iterates started at the uniform point satisfy the
+mirror-descent trajectory conditions for this potential. With a bounded
+subgradient norm and the prescribed constant stepsize, the best objective
+gap through iteration `N` is at most `√2 L_f / √(N + 1)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.Sou
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.CompactificationChange
 
+/-!
+# Compactification tools for compact-support cohomology
+
+This module gathers source-restriction and compactification-change tools for
+separated schemes of finite type over a field. It exports the compactification
+and derived functor interfaces used for upper shriek, as well as the common
+dense refinements used to compare two compactifications of the same scheme.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory
 open RingedSpace.ModuleDerived.KFlat

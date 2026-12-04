@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
@@ -7,6 +12,16 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+
+/-!
+# Uniform absolute continuity of measures
+
+`Measure.TotallyContinuous ν μ` means that for each positive error bound, a
+single threshold on the `μ`-mass of a measurable set suffices to bound its
+`ν`-mass by that error. This transfers convergence of set masses to zero
+along a filter and implies absolute continuity. When `ν` is finite, absolute
+continuity also implies this uniform bound.
+-/
 
 @[expose] public section
 

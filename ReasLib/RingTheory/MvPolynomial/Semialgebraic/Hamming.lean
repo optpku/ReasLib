@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.InformationTheory.Sparsity
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Piecewise
 import Mathlib.Data.Fintype.Powerset
+
+/-!
+# Semialgebraicity of the Hamming norm
+
+For a real vector with finitely many coordinates, the Hamming norm counts
+its nonzero entries. Its graph is a finite union indexed by the sets of
+coordinates that vanish. Each piece imposes zero equalities on those
+coordinates and strict positivity of the squares of the other coordinates.
+On that piece the count is the number of coordinates minus the size of the
+zero set.
+-/
 
 public section
 

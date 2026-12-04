@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
+
+/-!
+# Translation and intrinsic interiors
+
+In a topological affine space with continuous translations, a point
+belongs to the intrinsic interior of a set exactly when its translate
+belongs to the intrinsic interior of the translated set. The theorem
+uses translation as a continuous affine equivalence.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 29.
+-/
 
 public section
 

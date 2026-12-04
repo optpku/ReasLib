@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.FlatRepresentative
 
+/-!
+# Imports for Tor dimension of sheaves of modules
+
+This module re-exports slice sites and the passage from exact functors to
+derived categories. It also provides the tensor product of module sheaves
+induced by monoidal sheafification and the predicate that a derived object
+admits a termwise flat cochain representative supported in a given interval.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

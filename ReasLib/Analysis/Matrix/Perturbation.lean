@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.LocalDifference
@@ -8,6 +14,23 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Local perturbation estimates for matrices
+
+A local bound on the max-entry difference from a fixed base point gives
+an operator-norm bound with a dimension-dependent factor. Expanding
+`Bᵀ B - Aᵀ A` into two products, each containing `B - A`, transfers a
+local difference estimate to the Gram field.
+
+For a locally controlled matrix field that is positive definite near
+the base point, the inverses have a uniform operator-norm bound on a
+smaller neighborhood and satisfy a first-order max-entry estimate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 7.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Coordinate
@@ -5,6 +11,25 @@ public import ReasLib.Analysis.Convex.Conjugate.Cofinite
 public import ReasLib.Analysis.Convex.Legendre.Duality
 import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
+
+/-!
+# Legendre conjugacy on the whole Euclidean space
+
+The gradient of an everywhere differentiable convex function is bijective
+exactly when the function is strictly convex and its Fenchel conjugate is
+finite everywhere. Under bijectivity, the conjugate is differentiable,
+strictly convex and co-finite. Its gradient is the inverse of the original
+gradient, under the Euclidean coordinate identification.
+
+The real conjugate is evaluated by subtracting the primal value from the
+duality pairing at the inverse-gradient point. Its extended-real lift
+agrees with the Fenchel conjugate, and applying the Legendre construction
+again recovers the primal function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 public section
 

@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LagrangianRelaxation
+
+/-!
+# Surrogate relaxation and dual bounds
+
+A surrogate relaxation replaces a system of inequalities by a single
+weighted inequality while retaining the base feasible set. With nonnegative
+weights, every feasible point of the original maximization problem satisfies
+the weighted inequality, so the supremum over the relaxed set bounds the
+original value from above.
+
+The surrogate dual takes the infimum of these bounds over nonnegative
+weights. Its value lies between the original optimum and the Lagrangian
+dual value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 8.5.
+-/
 
 open scoped Matrix
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension.Trivialization
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension.Pushout
 
+/-!
+# Extension classes and pushouts over first-order thickenings
+
+This module brings together the re-exports for trivial module extensions,
+isomorphism classes of extensions, and pushouts of mixed-scalar extensions.
+It also exposes the abelian-category theory of the Baer sum and the description
+of extension classes by `Ext` in degree one.
+-/
+
 @[expose] public section
 
 open CategoryTheory

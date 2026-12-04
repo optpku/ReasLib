@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
@@ -6,6 +11,18 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Almost-everywhere convergence from summable deviations
+
+Borel–Cantelli gives almost-everywhere convergence to a prescribed limit when the
+measures of the deviation events are summable at each positive threshold. For
+real-valued functions, summable `Lᵖ` norms of the deviations suffice when
+`1 ≤ p < ∞`. On a σ-finite space the event criterion can be checked on every
+finite measurable set. A related criterion for successive increments gives
+pointwise Cauchy sequences almost everywhere and yields a measurable limit in a
+complete separable metric Borel space.
+-/
 
 public section
 

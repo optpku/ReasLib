@@ -11,6 +11,15 @@ public import ReasLib.RingTheory.Localization.ClosedFiber.UniversallyInjective
 
 @[expose] public section
 
+/-!
+# Relative associated primes and the closed fiber
+
+This module brings together the theory of relative associated primes and the
+closed-fiber localization framework for universal injectivity. The closed fiber
+over a local base is formed by reducing the algebra and its module modulo the
+maximal ideal of the base.
+-/
+
 universe u v w
 
 namespace relativeAssassin

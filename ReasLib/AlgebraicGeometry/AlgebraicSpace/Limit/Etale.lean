@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Etale morphisms and inverse systems of algebraic spaces
+
+This file sets up the context for studying etale morphisms under base change
+along an inverse system of algebraic spaces over a scheme. The indexing
+preorder is nonempty and directed, and the transition morphisms are affine.
+At the chosen stage, the base and the two spaces to be compared are
+quasi-compact. The file currently contains only the setup.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure.Concave
+
+/-!
+# Closed concavity and concave closure
+
+For an extended-real-valued concave function on a real coordinate space that
+never takes positive infinity, closed concavity is equivalent to being fixed
+by concave closure. Negation reduces the result to convex closure and the
+lower semicontinuity of the convex closure of the negated function.
+-/
 
 public section
 

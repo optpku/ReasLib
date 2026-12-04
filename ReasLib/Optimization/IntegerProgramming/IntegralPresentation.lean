@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
@@ -9,6 +15,21 @@ import ReasLib.Optimization.MixedInteger
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Integer presentations of rational polyhedra
+
+Clearing denominators row by row gives an equivalent inequality system with an
+integer matrix and integer right-hand side, using the same number of rows. The
+cleared slack at an integer point is integral and has the same sign as the
+original row slack. For an integer coefficient matrix and a rational right-hand
+side, flooring the bounds preserves the real feasible set if that set is integral.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.6, 5.2.2, and 6.5.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
@@ -10,6 +15,19 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Convex.Basic
+
+/-!
+# Affine subsets of real coordinate space
+
+`IsAffineSet` expresses closure under two-point affine combinations in `ℝ^n`.
+This condition characterizes carriers of affine subspaces. Every nonempty affine set
+is a translate of a unique linear subspace, whose dimension gives the signed affine
+dimension. The empty affine set has dimension `-1`.
+
+The affine hull consists of all finite affine combinations of points of the set,
+with coefficients summing to one. The module also shows that affine sets are convex
+and that solution sets of real matrix equations are affine.
+-/
 
 public section
 

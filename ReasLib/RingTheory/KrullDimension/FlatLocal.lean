@@ -12,6 +12,14 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
+/-!
+# Imports for the dimension theory of flat local maps
+
+This module re-exports the theory of flat and essentially finite type ring homomorphisms,
+along with basic results on residue fields of local rings and the maps they inherit from
+local homomorphisms. It also re-exports the basics of Krull dimension and algebraic independence.
+-/
+
 @[expose] public section
 
 universe u v

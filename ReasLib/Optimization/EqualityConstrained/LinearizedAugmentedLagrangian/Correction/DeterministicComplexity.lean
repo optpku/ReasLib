@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -18,6 +19,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Deterministic complexity of corrected LALM
+
+Under the corrected deterministic region condition, a Lyapunov lower bound and
+one-step descent control the sum of squared base steps. The corrected residual
+comparison bounds the mean squared KKT residual at successor iterates 2 through
+`K` by the deterministic complexity constant divided by `K - 1`.
+
+At the prescribed budget, some successor is an approximate KKT pair for the
+given positive tolerance. Iterations, first-order evaluations, primal solves,
+and correction solves are all `O(ε⁻²)` as the tolerance tends to zero.
+-/
 
 public section
 

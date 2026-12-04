@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.Violation
+
+/-!
+# Approximate optimality and feasibility
+
+For a real-valued objective on a set `X`, an ε-optimal point belongs to
+`X` and has objective gap at most ε relative to a supplied reference
+value. Approximate feasibility for a finite system of inequalities
+requires, in addition, that the Euclidean norm of the positive part of
+the constraint vector be at most ε.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*
+  (2017), Chapter 8.
+-/
 
 @[expose] public section
 

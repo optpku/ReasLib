@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Optimal parameter families
+
+`ParameterChoice.IsOptimalParameterFamily` compares each parameter's
+objective value with all values on the admissible set for that index.
+The admissible sets may vary with the index. Reindexing by successor
+and imposing membership gives the equivalent formulation with
+admissible minimizers at each positive natural index.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*
+  (2002), Chapter 7.
+-/
 
 public section
 

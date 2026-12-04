@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.InvertibleKernel
 
+/-!
+# Presentation independence for upper shriek
+
+This module re-exports finite polynomial presentations of ring maps. Such a
+presentation factors a ring map through a polynomial ring in finitely many variables
+by a surjection that agrees with the ring map on coefficients. The module also
+imports derived coextension for invertible kernels as a private dependency.
+-/
+
 @[expose] public section
 
 open CategoryTheory

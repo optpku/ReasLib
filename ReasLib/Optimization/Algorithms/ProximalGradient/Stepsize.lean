@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
 public import ReasLib.Optimization.Proximal.MoreauEnvelope
 import Mathlib.Tactic.Module
+
+/-!
+# Dependence of the proximal-gradient residual on curvature
+
+At a fixed point in the interior of the smooth term's effective domain, the
+proximal-gradient displacement is the gradient mapping scaled by the reciprocal
+of the curvature parameter. A proximal support inequality gives a quadratic
+comparison between the mapping norms at two positive curvatures.
+
+The norm is nondecreasing in the curvature, while its quotient by the curvature
+is nonincreasing. The module also compares weighted squared residuals under
+curvature bounds and gives a difference identity for the forward-gradient inputs
+at two points.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.CondDistrib
 public import Mathlib.Probability.Kernel.Condexp
+
+/-!
+# Regular conditional distributions
+
+A regular conditional distribution given a sub-σ-algebra is a Markov kernel
+measurable in that σ-algebra whose evaluations agree almost surely with the
+corresponding conditional probabilities. It disintegrates the joint law of the
+input and the observable, and integrates measurable, integrable tests to give
+conditional expectations.
+
+For a finite measure and an observable with standard Borel target, the module
+proves existence of such a kernel. It also relates this construction to conditional
+distributions along a random variable and to pushforwards of conditional expectation
+kernels.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

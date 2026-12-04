@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.DualActiveSet.Step
@@ -7,6 +13,25 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The dual method on a quadratic program with two inequalities
+
+The objective is `‖x‖² / 2 - 3x₁ - x₂), subject to
+`x₀ + x₁ + x₂ ≤ 1` and `x₁ - x₂ ≤ 1`. The dual active-set method
+starts at the unconstrained minimizer `(0, 3, 1)` and adds one
+constraint per full step, first reaching `(-1, 2, 0)` and then
+`(-1, 3 / 2, 1 / 2)`.
+
+The module verifies the search directions, step sizes, multiplier
+updates, and stopping condition. An objective-gap identity proves
+that the terminal point is the unique constrained minimizer.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

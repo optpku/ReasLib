@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.QuadraticForm
@@ -17,6 +23,23 @@ public import ReasLib.Analysis.Convex.FunctionClosure
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import ReasLib.Analysis.Convex.QuadraticAffine
+
+/-!
+# Fenchel conjugates of quadratic functions
+
+On a finite-dimensional real normed space, half the squared norm conjugates to
+half the squared dual norm. On real coordinate space with the dot product,
+half the squared Euclidean norm is the unique fixed point of Fenchel
+conjugation. The conjugate of a positive semidefinite quadratic form uses
+the pseudoinverse on the range and is positive infinity outside it. For a
+symmetric positive definite matrix the formula uses the matrix inverse
+everywhere.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 12 and 15.
+-/
 
 @[expose] public section
 

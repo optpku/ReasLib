@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Topology.EMetricSpace.Lipschitz
+
+/-!
+# Lower-bounded smooth objectives
+
+This module bundles continuous differentiability, a global Lipschitz bound
+on the gradient, and boundedness below for a real-valued objective on a
+Hilbert space. It also defines an ε-solution relative to a starting point
+as one whose objective value is at most the starting value and whose
+gradient norm is at most ε.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 1.
+-/
 
 public section
 

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.DirectImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 
+/-!
+# Module pushforward and finite presentation on algebraic spaces
+
+This module re-exports direct image for module sheaves on the small étale site, where
+direct image is right adjoint to pullback. It also re-exports the definitions and
+properties of finite morphisms and morphisms of finite presentation of algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

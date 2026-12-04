@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
@@ -6,6 +12,19 @@ public import ReasLib.Analysis.Convex.RecessionCone.Set
 import ReasLib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lineality and polar sets
+
+If a set contains zero and equals its bipolar, its lineality submodule is the
+orthogonal complement of the direction of the affine span of its polar. Thus
+a vector is a recession direction in both signs exactly when its inner
+product with every vector in the polar vanishes.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
 
 public section
 

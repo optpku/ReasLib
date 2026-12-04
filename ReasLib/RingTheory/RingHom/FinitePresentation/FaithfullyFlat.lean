@@ -15,6 +15,23 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import ReasLib.RingTheory.RingHom.FaithfullyFlat.Approximation
 
+/-!
+# Coefficient models and faithfully flat descent of finite presentation
+
+A finite submersive presentation over an `R`-algebra gives a model over the polynomial
+ring over `R` on the coefficients of its defining relations. The construction lifts
+those relations, takes their quotient, and inverts the Jacobian determinant. The resulting
+presentation has the same relative dimension, so in relative dimension zero the model
+is étale over the polynomial coefficient ring.
+
+The descent lemmas use standard opens in the spectral image of an étale algebra. When
+that algebra maps to a faithfully flat `A`-algebra, the defining elements of those opens
+generate the unit ideal in `A`. A single relation recording a finite expression for `1`
+then gives a finitely presented base over which the étale algebra becomes faithfully
+flat. A further lemma descends finite presentation along a faithfully flat tensor
+factor and then composes with the finitely presented base map.
+-/
+
 @[expose] public section
 
 universe u v w

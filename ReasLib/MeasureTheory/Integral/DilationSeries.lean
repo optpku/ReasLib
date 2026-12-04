@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
@@ -9,6 +14,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Almost-everywhere summability of dilation samples
+
+For a normed-group-valued function integrable on the nonnegative ray,
+the norms of its values at the positive integer multiples of `t`
+form a summable series for Lebesgue-almost every `t` on that ray.
+In particular, the sampled series of a real-valued function converges
+absolutely almost everywhere.
+
+The proof works on windows `(a, 2 * a]`. Changing variables produces
+reciprocal weights whose sum over the windows meeting a fixed point is
+bounded by a finite harmonic block estimate.
+-/
 
 open Set
 open scoped BigOperators Interval

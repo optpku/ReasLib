@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -11,6 +17,21 @@ import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# A facet bound for the hull of two split branches
+
+In ambient dimension at least three, the number of facets of a split hull is
+bounded using the exposed face counts of its two branches in dimensions one
+through two below the ambient dimension. Each hull facet is the convex hull
+of its two branch traces. Counting the possible pairs of traces gives a bound
+that is the product of two branch bounds.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

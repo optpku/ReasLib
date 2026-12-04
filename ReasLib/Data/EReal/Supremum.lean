@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Zhiyan Wang
+-/
+
 module
 
 import Mathlib.Tactic.Linarith
@@ -8,6 +14,25 @@ public import Mathlib.Data.Set.NAry
 public import ReasLib.Data.Real.Positive
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Order.Monotone
+
+/-!
+# Suprema of extended-real values
+
+The supremum of sums over independent indices is the sum of the separate suprema.
+For two families with a common index, the supremum of a nonnegatively weighted
+sum is bounded above by the weighted sum of their suprema.
+
+Translation by a finite real commutes with indexed suprema. Positive real scaling
+preserves suprema and infima in the stated forms, and negation interchanges
+suprema and infima.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 4 and 6.
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 1, 7, and 9.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 12.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Basic
 public import ReasLib.CategoryTheory.Sites.Topos.Sections
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
+/-!
+# Global sections of sheaves of rings
+
+The global sections ring is the limit of the underlying presheaf of rings.
+Forgetting to types preserves this limit under the object-universe bound, even when the
+site objects and morphisms lie in different universes. The equivalence
+`RingedSite.ToposHom.ringSectionsEquiv` identifies its elements with families of
+sections compatible with every restriction map.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

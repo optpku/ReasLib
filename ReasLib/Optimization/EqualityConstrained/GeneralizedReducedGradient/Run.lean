@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -10,6 +11,25 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import ReasLib.Optimization.EqualityConstrained.ReducedGradient
+
+/-!
+# Generalized reduced-gradient runs
+
+The stage data record the transposed basic and nonbasic constraint
+Jacobians. The basic gradient determines the multiplier equation, and
+subtracting the nonbasic multiplier term from the nonbasic gradient gives
+the reduced gradient.
+
+A run records the iterates, initial steplengths, and continuation test.
+The accepted-step extension records a positive step, a trial point with
+small constraint residual and strict objective decrease, and the update
+to the next iterate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), as credited at the ReasBook project level.
+-/
 
 @[expose] public section
 

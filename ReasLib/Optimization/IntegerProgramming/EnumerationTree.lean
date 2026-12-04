@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.Perm.DomMulAct
+
+/-!
+# Symmetry in binary enumeration trees
+
+An enumeration node records which variables are fixed to zero or one and
+which binary assignments are feasible. A subgroup of variable permutations
+defines when nodes and solutions are isomorphic. An isomorphic node earlier
+in the enumeration order suffices for pruning because it represents every
+solution at the current node up to relabelling. The module also states the
+solution-level witness required by an orbital-fixing rule.
+-/
 
 open Set
 

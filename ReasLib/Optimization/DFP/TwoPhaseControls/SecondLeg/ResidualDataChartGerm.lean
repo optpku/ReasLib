@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,19 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentR
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseDerivativeConcrete
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseCubicConcrete
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.LowGradientScaleChartCertificate
+
+/-!
+# Residual chart for the second-leg low gradient
+
+A `LowGradientScaleChartCertificate` identifies the generic low-gradient chart
+path with the second-leg low gradient factor on a fixed shape and height slice.
+The powers of the scale in the metric entries and high gradient component leave
+the low gradient's linear and quadratic coefficients unchanged. With `C³`
+regularity, a zero quadratic coefficient gives a zero second scale derivative.
+
+The module also identifies the second-leg metric, gradient, and normalized
+factor pairs with the independent-radius formulas at `b = ε` and `r = ε ^ 2`.
+-/
 
 public section
 

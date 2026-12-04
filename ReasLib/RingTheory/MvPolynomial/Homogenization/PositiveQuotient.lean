@@ -10,6 +10,21 @@ public import ReasLib.RingTheory.GradedAlgebra.Quotient
 public import ReasLib.RingTheory.MvPolynomial.Homogenization
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Quotient by the positive-degree homogenized ideal
+
+For an ideal in a polynomial ring in `n` variables, this module uses homogenization
+in `n + 1` variables to construct an ideal generated in positive degrees. Each
+element of the original ideal is homogenized in the larger of its total degree
+and one. The degree-`d` piece of the quotient is the image of the degree-`d`
+homogeneous submodule under the quotient map.
+
+## References
+
+* [The Stacks Project, Proj of a graded ring, Tag 052N](https://stacks.math.columbia.edu/tag/052N)
+  uses a homogenized presentation to realize a finite type algebra by degree-zero localization.
+-/
+
 @[expose] public section
 
 noncomputable section

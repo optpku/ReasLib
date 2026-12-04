@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
@@ -6,6 +11,19 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Tactic.Linarith
+
+/-!
+# Row sums over column color classes
+
+The function `Matrix.columnColorSum` sums the entries of a row over columns of
+one color. Summing these class sums over all colors recovers the full row sum.
+For integer class sums that differ pairwise by at most one, an integer upper
+bound on their average is an upper bound on each class sum.
+
+Auxiliary lemmas treat repeated columns. They show that repetition preserves
+total unimodularity and express a color-class row sum using the number of copies
+of each original column assigned that color.
+-/
 
 public section
 

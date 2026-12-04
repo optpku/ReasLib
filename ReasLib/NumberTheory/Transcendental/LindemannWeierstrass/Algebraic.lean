@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
+/-!
+# Integer polynomial witnesses for algebraic complex numbers
+
+A complex number algebraic over `ℚ` is a root of a nonzero polynomial in
+`ℤ[X]`. The proof uses the equivalence of algebraicity over an integral
+domain and over its fraction field.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

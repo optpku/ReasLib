@@ -9,6 +9,20 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Infinitesimal neighbourhoods of immersions
+
+For an immersion, let `I` be the ideal sheaf of its canonical closed
+factor in the open coborder. The `n`th infinitesimal neighbourhood is the
+closed subscheme of that open defined by `I ^ (n + 1)`.
+
+The original immersion factors through this neighbourhood. The map from
+the source is a closed immersion that is surjective on points, and the
+`(n + 1)`st power of its kernel ideal sheaf vanishes. Thus it is an
+`n`th-order thickening, and the map from the neighbourhood to the ambient
+scheme is an immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

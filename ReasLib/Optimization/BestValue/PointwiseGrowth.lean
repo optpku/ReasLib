@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.PointwiseGrowth
 public import ReasLib.Optimization.BestValue
+
+/-!
+# Best objective gap and pointwise growth
+
+For a real-valued function on a metric space, the best objective value on a finite
+prefix minus the value at a reference point is bounded by the pointwise growth
+function at that reference point, evaluated at the smallest sampled distance to it.
+The bound is in `WithTop ℝ` to allow unbounded growth on the corresponding ball.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

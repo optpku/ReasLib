@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
 public import Mathlib.Data.List.TFAE
 
+/-!
+# Generic rank of a scheme module
+
+On an integral scheme `X`, `genericRank` is the dimension of the stalk
+of a module sheaf at the generic point, viewed as a vector space over the
+function field of `X`. The rank is a cardinal and is defined for arbitrary
+module sheaves on `X`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory

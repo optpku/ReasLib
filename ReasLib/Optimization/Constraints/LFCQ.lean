@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Linear function constraint qualification
+
+The linear function constraint qualification holds at a point if each
+constraint active there agrees on the entire decision space with a real
+linear map. The active index set is supplied as a function of the point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 8.2.
+-/
 
 public section
 

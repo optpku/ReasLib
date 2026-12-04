@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.Tactic.TFAE
 import ReasLib.MeasureTheory.MeasurableSpace.Generate
+
+/-!
+# Complementing independent events
+
+Complementing any selection of events in an indexed family preserves and
+reflects joint independence. Each event and its complement generate the same
+sigma-algebra. Thus independence of the original family is equivalent to
+independence after some selection of complements, and to independence after
+every selection.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

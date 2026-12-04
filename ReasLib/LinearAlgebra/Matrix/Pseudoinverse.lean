@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Moore–Penrose inverses of real matrices
+
+`Matrix.IsMoorePenroseInverse A B` states the two reflexive inverse identities
+and the symmetry of both products `A * B` and `B * A`. These identities imply
+`Aᵀ * A * B = Aᵀ` and show that `B * A` fixes vectors in the range of `Aᵀ`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 @[expose] public section
 

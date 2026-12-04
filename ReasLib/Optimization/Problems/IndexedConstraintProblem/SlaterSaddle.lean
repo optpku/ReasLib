@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -13,6 +14,21 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Order.SaddlePoint
 public import Mathlib.Order.WithBot
 import Mathlib.Tactic
+
+/-!
+# Slater's condition and Lagrangian saddle points
+
+For a convex objective with concave nonnegativity constraints, a strictly
+feasible point gives Slater's condition. A supporting hyperplane to the convex
+perturbation set then yields nonnegative multipliers at which the dual infimum
+equals the attained primal minimum. Thus a feasible point is a global minimizer
+exactly when it belongs to a Lagrangian saddle pair with admissible multipliers.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.VertexRayDual
@@ -6,6 +12,21 @@ import ReasLib.LinearAlgebra.Matrix.Kernel
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Facets in the vertex and ray representation
+
+For a full-dimensional pointed polyhedron given by its vertices and representatives
+of its extreme recession rays, a valid inequality defines a facet exactly when
+its coefficient pair generates an extreme ray of the cone of valid inequalities
+and is tight at a listed vertex. Points of the equality face admit lifted
+representations in which positive vertex weights occur only at tight vertices
+and positive ray weights occur only on rays with zero slope.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 3.18.
+-/
 
 public section
 

@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Functor.Flat
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
+/-!
+# Representably coflat functors and triangulated subcategories
+
+This module re-exports representably flat and coflat functors. A functor `F` is representably
+coflat when the category of arrows from `F` to each target object is filtered.
+It also re-exports the theory of triangulated subcategories specified by object properties,
+including their inherited pretriangulated structures and the morphisms whose cones belong to
+such a subcategory up to isomorphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

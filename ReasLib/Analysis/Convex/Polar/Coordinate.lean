@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Scaling of coordinate polars
+
+The coordinate unit polar consists of vectors whose dot product with
+every point of the given set is at most one. Scaling the set by a
+positive scalar scales its unit polar by the reciprocal scalar. The
+identity follows by moving the scalar across the dot product.
+-/
 
 public section
 

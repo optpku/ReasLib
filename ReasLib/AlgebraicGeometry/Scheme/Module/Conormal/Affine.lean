@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
+/-!
+# Conormal sheaves and modules on affine schemes
+
+This module re-exports the conormal sheaf of a closed immersion, its comparison
+with the cotangent sheaf of the kernel ideal, and the tilde construction sending
+a module over a commutative ring to a quasi-coherent sheaf on its spectrum.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopCat TopologicalSpace

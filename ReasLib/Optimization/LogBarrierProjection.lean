@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.NegativeLogSum
 public import ReasLib.Optimization.LevelSetProjection
 public import ReasLib.Optimization.Proximal.LogBarrier
+
+/-!
+# Projection onto a positive-product superlevel set
+
+On the positive orthant, a lower bound on the product of the coordinates is
+a sublevel condition for the sum of their negative logarithms. The module
+evaluates the projection residual at the explicit logarithmic-barrier
+proximal coordinates. If a positive multiplier makes their product equal
+to the threshold, the vector of those coordinates is the unique projection.
+-/
 
 @[expose] public section
 

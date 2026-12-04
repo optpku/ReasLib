@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Stationarity
@@ -9,6 +15,21 @@ import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Optimization.Algorithms.AlternatingMinimization.CompositeDecomposition
 import ReasLib.Optimization.Algorithms.AlternatingMinimization.Recovery
 import ReasLib.Optimization.Optimality.StationaryPoint
+
+/-!
+# Global minimizers from convex alternating minimization
+
+For a smooth convex term plus proper convex separable penalties, a
+coordinatewise minimum is a global minimizer. For an exact cyclic trajectory
+with bounded real sublevel sets, the cluster-point argument recovers block
+optimality by passing through limits of the intermediate sweep states.
+The resulting theorems give boundedness of the trajectory and global
+optimality of each sequential cluster point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 public section
 

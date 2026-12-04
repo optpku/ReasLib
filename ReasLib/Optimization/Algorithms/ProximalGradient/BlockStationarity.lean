@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.EuclideanTuple
@@ -8,6 +14,21 @@ import ReasLib.Analysis.Convex.Subdifferential.Scaling
 import ReasLib.Optimization.Proximal.Optimality
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Tactic.Abel
+
+/-!
+# Block proximal-gradient residuals and stationarity
+
+For a differentiable term and a separable convex penalty, a block
+proximal-gradient residual vanishes exactly when the negative partial
+gradient belongs to that block's penalty subdifferential. The
+coordinatewise subgradient inequalities assemble into the subgradient
+condition for the whole composite objective, so stationarity is
+equivalent to simultaneous vanishing of all block residuals.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 11.
+-/
 
 public section
 

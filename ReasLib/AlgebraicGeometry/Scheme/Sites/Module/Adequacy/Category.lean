@@ -19,6 +19,15 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Ade
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.CategoryTheory.Adjunction.Exactness
 
+/-!
+# Categorical infrastructure for adequate module sheaves
+
+This module gathers the full-subcategory framework for adequate modules on
+standard scheme sites, along with affine evaluation, descent, and
+sheafification. Its imports also cover kernels, cokernels, extensions, and
+colimits for module-valued functors, together with categorical exactness.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

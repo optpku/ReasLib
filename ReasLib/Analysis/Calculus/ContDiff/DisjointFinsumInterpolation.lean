@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumJets
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Values and gradients of disjoint sums at support centers
+
+Consider a pointwise sum whose summands are supported in pairwise disjoint
+closed balls with radii tending to zero. At a center outside the closed cluster
+set that belongs to its summand's support, the sum has the value of that
+summand. Under the same support assumptions, continuously differentiable
+summands give the corresponding identity for the Fréchet derivative. For
+real-valued summands on a complete real inner product space, this transfers a
+gradient certificate from the active summand to the sum.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -10,6 +11,23 @@ public import Mathlib.Analysis.Convex.Extrema
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Indexed feasible sets and active constraints
+
+An indexed constraint family defines a feasible set by setting the equality
+constraints to zero and requiring the inequalities to be nonnegative. The
+active indices are the equality indices and the tight inequality indices.
+
+Affine equalities and concave inequalities give a convex feasible set. With
+linear equalities and concave inequalities, a feasible local minimizer of a
+globally convex objective is a global minimizer on that set.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 8.
+-/
 
 @[expose] public section
 

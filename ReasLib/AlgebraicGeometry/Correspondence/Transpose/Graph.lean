@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 public import ReasLib.AlgebraicGeometry.Correspondence.Transpose
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Graph
 
+/-!
+# Transposed graphs over a field
+
+For a morphism `f : Y ⟶ X` of schemes over a field, `SchemeOverField.transposedGraph`
+is the map from the underlying scheme of `Y` to the underlying scheme of `Y × X`
+obtained from the graph of `f` by exchanging the product factors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

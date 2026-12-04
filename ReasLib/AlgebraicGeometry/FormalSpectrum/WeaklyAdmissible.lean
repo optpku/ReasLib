@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.LocallyTopologicallyRingedSpace
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.OpenPrime
 public import ReasLib.RingTheory.Topology.WeakIdealBasis
 
+/-!
+# Open primes and weak ideals of definition
+
+This module re-exports the subspace of the prime spectrum consisting of open prime
+ideals and the neighborhood-basis module for weak ideals of definition. It also
+re-exports locally topologically ringed spaces, whose sheaves take values in
+topological commutative rings and whose underlying ring stalks are local.
+-/
+
 @[expose] public section
 
 universe u

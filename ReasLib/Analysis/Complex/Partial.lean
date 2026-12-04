@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Analysis.Complex.Norm
 
+/-!
+# Partial reciprocal and division of complex numbers
+
+The partial reciprocal and quotient take values in `Option ℂ`, with
+`none` for a zero denominator. For a nonzero denominator, the
+reciprocal uses the conjugate divided by the squared norm, and the
+returned values agree with field inversion and division.
+-/
+
 @[expose] public section
 
 namespace Complex

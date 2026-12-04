@@ -15,6 +15,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSiteTensorUnit
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
+/-!
+# The constant integer sheaf for de Rham class representatives
+
+For a scheme `X`, `ClassRepresentative.integerObject X` places the constant
+integer sheaf in cohomological degree zero in the derived category of abelian
+sheaves on the Zariski site of `X`. This supplies a degree-zero source object
+for discussing integral classes alongside the de Rham complex.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory ComplexShape

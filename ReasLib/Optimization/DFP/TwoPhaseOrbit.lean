@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,21 @@ import all ReasLib.Geometry.Euclidean.Plane.Rotation
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
+
+/-!
+# Exact planar two-phase DFP orbits
+
+A physical state records the signed scale, shape, high eigenvalue, gradient
+amplitude, oriented frame, and point at a cycle boundary. These data recover
+the gradient and inverse-Hessian approximation and determine the intermediate
+and next states. Phase validity ensures that the two transitions agree with the
+corresponding abstract DFP secant steps in displacement, metric, and gradient.
+
+Iterating the physical transition from a slow-curve state realizes the signed
+state map in normalized coordinates. On an invariant slow graph with the
+prescribed Taylor data, sufficiently small positive initial scales give valid,
+exact DFP cycles at every index.
+-/
 
 public section
 

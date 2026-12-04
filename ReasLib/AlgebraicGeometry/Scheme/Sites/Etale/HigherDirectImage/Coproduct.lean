@@ -11,6 +11,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Limit.Coproducts
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+/-!
+# Derived étale pushforward and coproducts
+
+This module re-exports total derived pushforward of abelian étale sheaves,
+the termwise complex model for coproducts in derived categories, and the
+derived-category t-structure. The local setup fixes a family of objects in
+the derived category on the source and assumes coproducts of that shape
+on both the source and the target.
+-/
+
 @[expose] public section
 
 open CategoryTheory

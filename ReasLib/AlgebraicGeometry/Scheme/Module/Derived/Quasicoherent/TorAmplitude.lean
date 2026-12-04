@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 
+/-!
+# Tor-amplitude inputs for complexes with quasicoherent cohomology
+
+This module brings together the derived tensor product of modules on a scheme,
+the full subcategory of complexes with quasicoherent cohomology, and the
+cohomology and Tor-dimension interfaces for the underlying ringed space.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

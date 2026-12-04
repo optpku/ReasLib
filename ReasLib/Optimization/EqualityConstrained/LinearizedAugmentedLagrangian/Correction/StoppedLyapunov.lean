@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.FirstExit
@@ -5,6 +10,21 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedPath
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Lyapunov descent along finite stopped paths
+
+The finite Lyapunov value combines the augmented Lagrangian of the
+actual stopped point and multiplier with a term for the preceding base
+step. At every positive active transition it decreases by a multiple of
+the squared base step up to an allowance for the current and preceding
+squared gradient errors. This includes the transition that first leaves
+the localization set.
+
+An upper bound at the first successor and a lower bound at the final
+active-prefix endpoint combine with this descent inequality to give a
+witness for telescoping along the stopped path.
+-/
 
 public section
 

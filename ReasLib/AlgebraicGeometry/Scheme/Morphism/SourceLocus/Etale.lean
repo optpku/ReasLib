@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SourceLocus
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 
+/-!
+# Source loci and étale locality
+
+This module re-exports the construction of a source locus as the union of the opens on
+which a morphism has a given property. It also re-exports the framework for properties
+that can be checked in étale neighborhoods on both source and target, and the definition
+of étaleness at a point via the induced ring map on compatible affine neighborhoods.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

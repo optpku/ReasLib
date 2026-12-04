@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.FinitePresentation
 
+/-!
+# Relative dualizing sheaves in the syntomic setting
+
+This module collects affine-section constructions for relative dualizing sheaves,
+tensor invertibility for modules on schemes, and local finite presentation for
+syntomic morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

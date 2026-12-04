@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.UncapacitatedFacilityLocation.Relaxation
@@ -8,6 +14,23 @@ import ReasLib.Optimization.IntegerProgramming.IntegerHull
 import ReasLib.Optimization.IntegerProgramming.ZeroOne
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lagrangian relaxation of facility location
+
+The continuous relaxation dualizes the customer assignment equations and retains the
+nonnegativity, linking, and opening bounds. For fixed multipliers the maximization
+separates by facility. Its value is the sum of the positive parts of the reduced
+facility profits plus the sum of the assignment multipliers.
+
+Taking the infimum over multipliers gives the LP relaxation value. The equality is
+stated in `WithBot ℝ` so it also covers an infeasible LP.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 8.1.1.
+-/
 
 open scoped BigOperators Matrix
 

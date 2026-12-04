@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.InducedTopology
 
+/-!
+# Small étale sites and localization
+
+This module re-exports the small étale site of an algebraic space, étale
+morphisms of algebraic spaces, and the structure presheaf assigning global
+sections to scheme charts. It also provides access to Mathlib's constructions
+of Grothendieck topologies on over categories and topologies induced along
+functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

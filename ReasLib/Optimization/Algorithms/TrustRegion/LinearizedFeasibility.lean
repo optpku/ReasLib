@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.Residual
 public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
+
+/-!
+# Linearized feasibility in a trust region
+
+The scaled affine residual is `θ c + Aᵀ d`. Feasibility sets its equality
+block to zero and requires nonnegative entries in its inequality block,
+together with a bound on the step in a supplied norm.
+
+The mixed Euclidean formulation treats working-set inequalities as
+affine equalities and requires nonnegative residuals outside the working
+set. The associated homogeneous null space uses the equality Jacobian
+and the Jacobian columns for the working set.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

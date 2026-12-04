@@ -14,6 +14,16 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.RingHom.Flat
 public import ReasLib.RingTheory.CompleteIntersection.Fiber
 
+/-!
+# Geometric fiber properties and finiteness of ring maps
+
+This module re-exports results on geometric connectedness, irreducibility, and
+reducedness for scheme morphisms. These properties describe the behavior of
+fibers under field extension. It also re-exports the ring-theoretic theory of
+flatness, finite type, and finite presentation, together with material on
+complete intersections and fibers.
+-/
+
 @[expose] public section
 
 universe u

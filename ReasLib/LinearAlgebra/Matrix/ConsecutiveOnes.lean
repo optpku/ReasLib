@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -6,6 +11,18 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Data.List.FinRange
 import Mathlib.Tactic.Ring
+
+/-!
+# The consecutive-ones property
+
+An integer matrix has the consecutive-ones property when the columns with entry
+one in each row form an interval or are empty. Restricting to a subset of columns
+in their original order preserves the property.
+
+The exhaustive Boolean tester checks rows and triples of column indices. Its
+correctness and polynomial bounds on callback visits are proved in terms of
+the matrix dimensions.
+-/
 
 public section
 

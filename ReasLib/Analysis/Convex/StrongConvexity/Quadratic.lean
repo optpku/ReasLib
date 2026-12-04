@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
@@ -7,6 +13,21 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Matrix.Symmetric
+
+/-!
+# Strong convexity of quadratic-affine functions
+
+For a quadratic-affine function with symmetric quadratic coefficient matrix
+`A`, the strong convexity condition with modulus `σ` is equivalent to positive
+semidefiniteness of `A - σ I`. This gives a spectral criterion in positive
+dimension, where the smallest eigenvalue is the greatest admissible modulus.
+The existence of a positive modulus is equivalent to positive definiteness,
+with a separate treatment of the zero-dimensional case.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+-/
 
 public section
 

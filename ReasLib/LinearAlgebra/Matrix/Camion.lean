@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -18,6 +19,25 @@ import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.LinearAlgebra.Matrix.TotalUnimodularBicoloring
+
+/-!
+# Camion's criterion for total unimodularity
+
+A matrix with entries in `{-1, 0, 1}` is totally unimodular exactly when it has
+no finite square submatrix with both of the following properties: each row
+and column has an even number of nonzero entries, and the sum of all entries
+is congruent to two modulo four.
+
+An equitable row bicoloring forces every signed column sum of an even-support
+submatrix to be zero. Conversely, a finite row restriction that admits no
+equitable bicoloring yields a square submatrix with the required parity
+obstruction.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.11.
+-/
 
 open scoped BigOperators Matrix
 

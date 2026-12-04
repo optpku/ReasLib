@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.ChebyshevTree512
 import Mathlib.Data.Fintype.Fin
+
+/-!
+# First-kind Chebyshev recurrence at indices 463 through 478
+
+This module verifies `T_{n+2} = 2 X T_{n+1} - T_n` in the degree-512 coefficient
+table for `n` from 463 through 478. With coefficients in ascending order,
+prefixing a zero to the doubled row implements multiplication by `2 X` on the
+original row, and zero-padded addition of the negated starting row implements
+subtraction.
+-/
 
 public section
 

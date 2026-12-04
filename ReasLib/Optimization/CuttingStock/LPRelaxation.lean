@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CuttingStock
 public import ReasLib.Optimization.CuttingStock.ColumnGeneration
 import all ReasLib.Optimization.CuttingStock
 import all ReasLib.Optimization.CuttingStock.ColumnGeneration
+
+/-!
+# Linear programming relaxation for cutting stock
+
+The restricted master problem uses nonnegative real coefficients on an active
+set of cutting patterns to meet the item demands at minimum total cost. Its
+assignments extend to the full master by summing the coefficients of indices
+that represent the same pattern, preserving coverage and cost.
+
+If the maximum pricing value is at most one, a nonnegative price vector is
+feasible for the full dual. Equality of the restricted primal cost and the
+dual objective then certifies optimality in the full master. A pattern with
+pricing value above one has negative reduced cost.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 8.2.2.
+-/
 
 @[expose] public section
 

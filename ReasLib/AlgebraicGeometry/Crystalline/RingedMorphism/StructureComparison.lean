@@ -17,6 +17,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Presheaf
 
+/-!
+# Open support and representables for crystalline comparison
+
+A scheme map to the base factors through an open subscheme precisely when the
+inverse image of that open is the whole source. The private constructions
+express this as an equivalence for maps in the slice category. They also
+construct the component on a presheaf of a transformation given on
+representables, using the canonical colimit indexed by its category of elements
+when the source functor is a left adjoint.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

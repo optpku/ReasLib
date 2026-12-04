@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -12,6 +18,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
+
+/-!
+# Quasinonexpansive maps and their fixed points
+
+Firm quasinonexpansiveness on a subset of a real inner product space admits
+several equivalent inner-product inequalities at fixed points and is equivalent
+to quasinonexpansiveness of the reflected map. For quasinonexpansive maps,
+fixed-point sets are convex on convex domains and can be expressed by
+intersecting half-spaces with the domain. They are closed and convex when
+the domain is closed and convex.
+
+A finite average with positive weights summing to one has exactly the common
+fixed points of its component maps when they are quasinonexpansive and have
+a common fixed point.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Opposites
@@ -5,6 +10,19 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Category.TopCat.Basic
 public import ReasLib.CategoryTheory.Action.OrbitCategory.Hom
 import ReasLib.Topology.Algebra.Group.OrbitMap
+
+/-!
+# Fixed points as a functor on the orbit category
+
+For a `G`-space `X`, an orbit morphism from `G ⧸ H` to `G ⧸ K` induces
+a map from `X^K` to `X^H`. If `α` sends the identity coset to `γK`,
+the induced map sends `x` to `γ • x`. This is independent of the choice
+of `γ` because `K` fixes `x`.
+
+When each group element acts continuously, these maps are continuous on the
+fixed-point subspaces. They respect identities and reverse composition,
+giving the functor `fixedPointsFunctor` from the opposite orbit category to `TopCat`.
+-/
 
 @[expose] public section
 

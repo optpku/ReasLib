@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.Invariance
@@ -6,6 +12,21 @@ public import ReasLib.Probability.Kernel.Period.Irreducible
 public import Mathlib.Probability.Kernel.Composition.ParallelComp
 import Mathlib.Probability.Kernel.Composition.Lemmas
 import ReasLib.Probability.Kernel.MeasureComp
+
+/-!
+# Parallel composition of Markov kernels
+
+Parallel composition evolves the two coordinates independently. Taking a power
+of the parallel composition gives the parallel composition of the same powers of
+the factors, and the product of invariant probability measures is invariant for
+the resulting kernel. For aperiodic discrete factors irreducible with respect to
+counting measure, the parallel composition is also irreducible with respect to
+counting measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

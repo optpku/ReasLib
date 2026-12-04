@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -16,6 +17,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Oracle and solve counts for scheduled corrected runs
+
+The gradient-evaluation count is bounded by the refresh work plus the
+work of evaluating both points in each SPIDER difference batch. At a
+horizon given by the ceiling of a fixed multiple of `ε⁻²` plus two,
+the scheduled gradient count is `O(ε⁻³)` as positive `ε` tends to zero.
+
+The constraint and Jacobian evaluation counts and the primal and
+second-order correction solve counts are each `O(ε⁻²)`.
+-/
 
 public section
 

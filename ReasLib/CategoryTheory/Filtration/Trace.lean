@@ -14,6 +14,16 @@ public import ReasLib.CategoryTheory.Filtration.FiniteProjective
 public import ReasLib.LinearAlgebra.Trace.CommutatorQuotient.FiniteProjective
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Traces for filtered finite projective modules
+
+This module re-exports the functors for filtration stages, quotients by a stage,
+and associated graded objects, along with the finite projectivity results for
+filtered modules. It also re-exports the trace of an endomorphism of a finite
+projective left module with values in the additive commutator quotient of the
+base ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits FilteredObject ModuleCat Ring

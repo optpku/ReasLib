@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,22 @@ module
 
 public import ReasLib.Analysis.Convex.Farkas.Euclidean
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+
+/-!
+# Farkas's lemma for mixed equality and inequality normals
+
+A finite system of homogeneous constraints in a real Hilbert space admits no
+strict descent direction precisely when the objective gradient is a linear
+combination of the equality normals plus a nonnegative combination of the
+inequality normals. The proof replaces each equality normal by two opposite
+normals and applies the inequality formulation of Farkas's lemma in their
+finite-dimensional span together with the objective gradient.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Section 8.2.
+-/
 
 @[expose] public section
 

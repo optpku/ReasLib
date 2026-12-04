@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GeneratingFunction
@@ -6,6 +12,24 @@ public import ReasLib.Probability.RandomSum
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.Probability.Independence.Integration
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Generating functions of random sums
+
+On `[0, 1]`, the probability generating function of a natural-valued random
+variable `X` is the expectation of `z ^ X`. The generating function of a
+finite sum of independent variables is the product of their generating
+functions.
+
+When the number of summands is independent of the entire sequence of
+independent, identically distributed summands, the generating function of the
+random sum is the generating function of the count composed with the common
+generating function of the summands.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 public section
 

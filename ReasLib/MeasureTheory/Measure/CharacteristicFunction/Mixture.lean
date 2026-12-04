@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+
+/-!
+# Characteristic functions of mixtures
+
+The characteristic function of a weighted sum of two finite real measures
+is the corresponding weighted sum of their characteristic functions when
+both weights are finite. In particular, the equal-weight mixture of the
+point mass at zero and the pushforward of a measure by doubling has
+characteristic function `t ↦ 1 / 2 + φ(2 * t) / 2`, where `φ` is the
+characteristic function of the original measure.
+-/
 
 public section
 

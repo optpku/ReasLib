@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.LinearEquality
@@ -6,6 +11,22 @@ import ReasLib.Optimization.Constraints.LinearEquality.Geometry
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Quartering line search under linear equality constraints
+
+The line search starts at a feasible point in the affine fiber `Aᵀ x = b`.
+At each stage the trial step starts at the larger of twice the preceding
+step size and the positive floor `γ`. The search repeatedly quarters that
+seed and takes the first step meeting the acceptance test. The run records
+the accepted step and quartering count, and the lemmas give positivity of the accepted step and
+minimality of the quartering count.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 11.5.
+-/
 
 public section
 

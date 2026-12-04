@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.LogNormal
@@ -10,6 +16,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Moment indeterminacy of the standard log-normal law
+
+Multiplying the standard log-normal density by `1 + sin (2π log x)` on
+the positive half-line gives a probability law with the same moments.
+The sine term is strictly positive on a fixed interval, giving that
+interval strictly more mass and distinguishing the two laws. Thus the
+standard log-normal law is not determined by its moments.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

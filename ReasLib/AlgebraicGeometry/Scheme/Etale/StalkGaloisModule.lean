@@ -11,6 +11,16 @@ public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 
+/-!
+# Change of coefficients for étale stalks
+
+A map of points of a site induces a map between the stalks of a presheaf.
+When a change-of-coefficients functor preserves filtered colimits, it commutes
+with forming those stalks. This module proves naturality of the comparison
+isomorphism in the map of points, so in particular the comparison respects the
+maps induced by Galois automorphisms of a geometric point.
+-/
+
 open CategoryTheory Opposite
 open CategoryTheory.Action ModuleCat
 open AlgebraicGeometry

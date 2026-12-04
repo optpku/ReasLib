@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Notation
@@ -8,6 +14,22 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A semidefinite relaxation of a signed halfspace in the unit cube
+
+Intersect the four-dimensional unit cube with
+`x₁ - 2 x₂ + 4 x₃ + 5 x₄ ≥ 3`. Membership in one semidefinite
+Lovász–Schrijver round is equivalent to the existence of six
+off-diagonal entries satisfying the linearized row inequalities and
+the pairwise McCormick inequalities and making the lifted matrix
+positive semidefinite. The relaxation contains the convex hull of
+the feasible binary points.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.3.
+-/
 
 open scoped Matrix LovaszSchrijverNotation
 

@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ActiveSet
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Reduced Hessians for active coordinate sets
+
+For an active set of coordinates, let `D_A` and `D_I` be the complementary
+diagonal masks on the active and inactive coordinates. The reduced Hessian
+`D_I * H * D_I + D_A` keeps the inactive principal block of the original
+Hessian, puts the identity on the active block, and zeros the cross terms.
+For the nonnegative orthant, the active indices are the vanishing coordinates.
+-/
 
 public section
 

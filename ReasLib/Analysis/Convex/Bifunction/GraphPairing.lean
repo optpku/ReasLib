@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Graph
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 import ReasLib.Data.EReal.PositiveScaling
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Joint graph convexity and sectionwise Fenchel pairings
+
+Joint Jensen convexity of the coordinate graph of a bifunction with no bottom
+values implies convexity of each decision section. It also implies that at each
+fixed dual decision vector, the Fenchel conjugate of the decision section is
+concave as a function of the parameter. These are the two conditions in
+Rockafellar's sectionwise definition of convexity for bifunctions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.LargeDeviations.Varadhan
@@ -6,6 +12,21 @@ import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
+
+/-!
+# Large deviations under exponential tilting
+
+Exponential tilting reweights `μ_ε` by `exp (φ / ε)` and normalizes to a
+probability measure. If the original family satisfies a large deviations principle
+with good rate `I`, a continuous potential with integrable weights and negligible
+upper exponential tails preserves the principle. The new rate at `x` is the gap
+between the supremum of `φ - I` and its value at `x`. The proof uses Varadhan's
+lemma to identify the logarithmic limit of the normalizing factor.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

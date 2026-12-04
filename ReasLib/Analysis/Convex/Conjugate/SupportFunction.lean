@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.Separation
+
+/-!
+# Conjugates of support functions
+
+In a finite-dimensional real inner product space, the Fenchel conjugate of a
+set's support function is the extended indicator of its closed convex hull.
+The conjugate is zero on that hull. Strict separation supplies a direction
+along which the conjugate payoff is unbounded above at each point outside the
+hull.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 universe u
 

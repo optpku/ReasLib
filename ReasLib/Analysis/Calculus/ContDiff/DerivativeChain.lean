@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+
+/-!
+# Continuous differentiability from chains of derivatives
+
+On an open subset of the real line, a chain of continuous functions in
+which each member is the derivative of the previous one through order `m`
+makes the first function `Cᵐ`. For functions valued in a complete real
+normed space, uniform convergence at every order preserves the derivative
+relations and hence gives the same regularity for the limiting function.
+-/
 
 public section
 

@@ -11,6 +11,18 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.CategoryTheory.Functor.TypeValuedFlat
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
+/-!
+# Étale neighbourhoods of a point
+
+An étale neighbourhood of a point of a scheme is an étale scheme over the base
+together with a chosen point lying over the given point. These neighbourhoods form
+the category of elements of the functor taking an étale scheme to the set of
+points over the given point. Its morphisms preserve the chosen points.
+
+The elementary étale neighbourhoods form the full subcategory where the structural
+map induces an isomorphism on residue fields at the chosen point.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Sites.Derived.Sections.Presheaf
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
 public import Mathlib.CategoryTheory.Functor.OfSequence
 
+/-!
+# Prime-power stages and homotopy limits for crystalline cohomology
+
+This module reexports the crystalline base stages `Spec (A / (p ^ e))`
+and the divided-power condition on sufficiently deep stages. It also exports
+derived sections attached to presheaves and the homotopy limit predicate for
+sequential inverse systems.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite CrystallineModuleSheaf

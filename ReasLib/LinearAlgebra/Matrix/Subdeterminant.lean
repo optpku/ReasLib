@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -10,6 +16,21 @@ import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Tactic.NormNum
+
+/-!
+# Bounds for square subdeterminants
+
+This module studies the maximum absolute determinant of a square submatrix.
+For integer matrices the maximum is attained and is at least one, by the empty
+minor. Stacking a matrix with its negative preserves the bound. For real
+matrices the module also describes the maximum of one and the absolute minors,
+and recovers an integer bound when all entries are integral.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 5.1.2 and 5.6.
+-/
 
 public section
 

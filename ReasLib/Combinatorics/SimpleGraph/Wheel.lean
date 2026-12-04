@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+
+/-!
+# The wheel on a five-cycle
+
+`wheelFive` adds a hub adjacent to every vertex of a five-cycle. On
+`Option (Fin 5)`, the hub is `none` and the rim vertices are the `some` values.
+The adjacency lemmas give the rim and hub cases, and adjacency is decidable.
+-/
 
 @[expose] public section
 

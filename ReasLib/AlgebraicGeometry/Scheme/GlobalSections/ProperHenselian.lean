@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.RingTheory.Henselian
 public import ReasLib.Topology.Sheaves.Spectral.GlobalSections
 
+/-!
+# Proper morphisms, henselian rings, and sheaves on spectral spaces
+
+This module re-exports scheme pullbacks and proper morphisms alongside the theory of henselian
+rings. It also exports the sheaf and spectral-space APIs used in studying global sections over
+henselian bases.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopCat TopologicalSpace

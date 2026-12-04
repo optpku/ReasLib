@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.LocalizedChern.TotalCap
 public import ReasLib.AlgebraicGeometry.Scheme.K0.Support.Comparison
 public import ReasLib.AlgebraicGeometry.Scheme.K0.Support.ChernCharacter
 
+/-!
+# Grothendieck groups with support and Chow groups
+
+This module re-exports the interfaces for localized Chern classes and rational
+Chow groups, the comparison between coherent sheaves and perfect complexes
+with prescribed support, and the supported Chern character imports.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Convergence
@@ -7,6 +13,25 @@ public import ReasLib.Optimization.Algorithms.ADMM.ReducedConvergence
 public import ReasLib.Optimization.Algorithms.ADMM.ReducedOrbitLimit
 public import ReasLib.Optimization.Algorithms.ADMM.ReducedTransport
 public import ReasLib.Optimization.Algorithms.ADMM.UniformConvergence
+
+/-!
+# Convergence of exact two-block ADMM
+
+For closed proper convex objectives with a KKT point, a positive penalty and
+relaxation in `(0, 377/200]`, exact ADMM converges in both constraint images.
+The primal residual and second-image increments tend to zero, the objective
+values tend to the optimum, and the multipliers converge to an optimal
+multiplier.
+
+The argument passes to a proximal iteration in the constraint images.
+If both constraint maps are injective, the image limits also give convergence
+of the full primal-dual trajectory to a KKT triple.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 public section
 

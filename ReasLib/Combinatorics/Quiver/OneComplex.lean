@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Combinatorics.Quiver.Symmetric
 public import Mathlib.Data.Quot
+
+/-!
+# One-dimensional complexes and their quivers
+
+A one-dimensional complex consists of vertices, oriented edges with two
+endpoint maps, and a fixed-point-free involution reversing each edge. It
+determines a quiver whose arrows are the oriented edges with the prescribed
+endpoints and whose reversal is induced by the involution.
+
+Geometric edges are the classes of oriented edges modulo reversal. Two
+oriented edges represent the same geometric edge exactly when they are equal
+or are reverses of one another.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977),
+  Section 3.2.
+-/
 
 @[expose] public section
 

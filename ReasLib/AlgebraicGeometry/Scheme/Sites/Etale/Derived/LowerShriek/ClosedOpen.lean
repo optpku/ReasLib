@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ClosedOpen
 
+/-!
+# Closed–open localization setup for étale pushforward with proper support
+
+A closed immersion and its open complement give the two pieces of a
+closed–open decomposition. This module chooses compactifications over the
+same base for the ambient scheme and both pieces. It collects the hypotheses
+for extension by zero on the open piece, inverse and direct image on the
+closed piece, and right-derived direct image along the three proper maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
@@ -5,6 +11,20 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import ReasLib.Data.ENNReal.RatioProduct
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Weighted Pólya urns
+
+The next color is drawn with probability proportional to the weight assigned
+to its count in the draw history. The module expresses the draw rule through
+finite prefix events and computes the probabilities of monochromatic runs
+following a prefix. If the weights are strictly positive and the sum of their
+reciprocals diverges, each color is drawn infinitely often almost surely.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

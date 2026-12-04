@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.TopExtension
+
+/-!
+# Extending real-valued convex functions by positive infinity
+
+`extendRealByTop` retains the real values on a set and assigns `+∞` outside it.
+For a real-valued function convex on a nonempty subset of `Fin n → ℝ`, this extension
+is proper convex on the whole space. A point of the original set gives a finite point
+of the epigraph, and the extension never takes the value `-∞`.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.QuasiSplitting.ResiduePoint
 
+/-!
+# Étale localization for quasi-splitting
+
+This module re-exports the residue-point API for groupoid schemes together with
+the quasi-splitting hypotheses. These hypotheses concern the source and target
+maps and quasi-finiteness of the source at the identity arrow of a chosen point.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Limits AlgebraicSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -7,6 +13,22 @@ public import ReasLib.Data.EReal.FiniteSum
 public import ReasLib.Algebra.BigOperators.FiniteSum
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Finite separable sums of extended-real functions
+
+A separable sum on a finite product adds the values of its coordinate
+functions. The module gives conditions for the sum to inherit
+properness, lower semicontinuity, and convexity. For proper summands
+the effective domain on the finite `L²` product is the product of the
+coordinate domains. Evaluating on the diagonal recovers the pointwise
+finite sum of functions with a common domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 6
+  and 11.
+-/
 
 @[expose] public section
 

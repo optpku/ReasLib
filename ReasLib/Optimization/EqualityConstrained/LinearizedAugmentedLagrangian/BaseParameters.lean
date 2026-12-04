@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Run
+
+/-!
+# Base parameters for the linearized augmented Lagrangian method
+
+Regularity bounds and the candidate step radius, proximal weight, penalty
+weight, and multiplier bound determine the constants for model descent and
+for comparing primal and multiplier steps. An admissible parameter
+certificate records positivity and the four scalar inequalities on these
+quantities. A certificate for an initialized run also bounds the initial
+multiplier norm and the initial constraint residual scaled by the penalty
+weight.
+
+## References
+
+* Benqi Liu, Kangkang Deng, Zichen Wang, and Zaiwen Wen,
+  *A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical
+  Multiplier Updates*, Section 4.
+-/
 
 public section
 

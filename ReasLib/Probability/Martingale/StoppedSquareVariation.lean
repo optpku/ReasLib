@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Martingale.SquareVariation
@@ -10,6 +16,24 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Square variation at stopping times
+
+The first time the next value of predictable square variation reaches a
+threshold is a stopping time. Stopping there keeps square variation at or
+below the threshold at every deterministic horizon.
+
+For a martingale with square-integrable stages, the expected square of the
+increment between ordered bounded stops equals the expected increase in
+predictable square variation. At a finite stop with integrable square
+variation, the centered bounded truncations converge in `L²`. This gives the
+stopped second-moment identity and preservation of the initial expectation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 10 and 11.
+-/
 
 public section
 

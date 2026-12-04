@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Algebra.Order.Group.Abs
+
+/-!
+# Set-valued hard thresholding
+
+The operator `hard_thresholding a` compares the absolute value of an input
+in a linearly ordered additive group with the threshold `a`. It returns
+zero below the threshold and the input above it. At equality both values
+belong to the output set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

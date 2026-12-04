@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.InformationTheory.EncodingSize
 public import ReasLib.LinearAlgebra.Matrix.GeneratedLattice
+
+/-!
+# Rational bases and their lattices
+
+A nonsingular rational matrix encodes a basis of real Euclidean space through its
+columns. Its encoding size is the sum of the rational encoding sizes of its
+entries, and its lattice consists of the integer linear combinations of its
+columns. Right multiplication by a unimodular integer matrix produces another
+basis of the same lattice.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 9.1.
+-/
 
 open Module
 open scoped BigOperators Matrix

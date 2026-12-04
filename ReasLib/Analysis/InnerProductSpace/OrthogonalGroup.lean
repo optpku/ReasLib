@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Data.Matrix.Action
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Orthogonal matrices acting on Euclidean space
+
+Multiplication by a real orthogonal matrix preserves the Euclidean norm. Given
+a distinguished coordinate, every Euclidean vector is the image of the vector
+whose distinguished coordinate is its norm and whose other coordinates are
+zero. Thus the orthogonal group acts transitively on each sphere centered at
+the origin.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

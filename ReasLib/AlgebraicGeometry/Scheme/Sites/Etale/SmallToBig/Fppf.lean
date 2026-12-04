@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Comparison
 
+/-!
+# Étale relocalization and fppf comparison imports
+
+This module collects the small-to-big étale relocalization imports and the
+infrastructure for comparison with fppf sites. The bundle includes morphisms
+of sites, sheaf extension for standard scheme topologies, and the flatness
+and finite presentation properties of syntomic morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

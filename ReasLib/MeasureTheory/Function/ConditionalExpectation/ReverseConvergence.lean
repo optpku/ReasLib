@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.ConditionalExpectation.ReverseL2
@@ -8,6 +13,19 @@ import Mathlib.Probability.StrongLaw
 import Mathlib.Probability.Martingale.OptionalStopping
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
+
+/-!
+# Convergence along decreasing σ-algebras
+
+For an integrable real function, conditional expectations along a decreasing
+sequence of sub-σ-algebras converge in `L¹` and almost everywhere to the
+conditional expectation onto their intersection, provided the measure
+restricted to that σ-algebra is σ-finite. On a finite measure space, truncation
+reduces the norm convergence to the `L²` case. Finite blocks in reverse order
+form martingales, and maximal estimates on those blocks give almost-everywhere
+convergence. Finite-measure sets in the intersection extend the results to the
+σ-finite case.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Integration
@@ -6,6 +11,20 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedSelection
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# KKT residual of the first successful stopped attempt
+
+Each event on which a given attempt is accepted first is the intersection of
+its success event with all earlier failures. Independence factors the residual
+integral on that event into the probability of earlier failure and the
+current success-restricted integral. Almost-sure termination lets the
+disjoint first-success events account for the full returned mean square.
+
+The module proves almost-everywhere measurability of the returned pair and
+transfers a uniform per-success bound to a stochastic approximate KKT
+guarantee at the canonical iteration threshold.
+-/
 
 public section
 

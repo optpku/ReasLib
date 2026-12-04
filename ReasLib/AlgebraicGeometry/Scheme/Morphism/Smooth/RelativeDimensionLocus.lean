@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Differentials
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 
+/-!
+# Relative dimension and differentials of smooth morphisms
+
+This module re-exports pointwise upper bounds on fibre dimension and the
+constant relative dimension condition for locally finite type morphisms, which
+requires each nonempty fibre to be equidimensional of the prescribed dimension.
+It also re-exports the theory of relative differentials for smooth morphisms,
+whose rank at a point equals the local fibre dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

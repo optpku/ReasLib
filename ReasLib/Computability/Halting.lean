@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Computability.Reduce
+
+/-!
+# The halting predicate on denumerable types
+
+Every denumerable type contains a recursively enumerable subset with
+undecidable membership in the computability sense. A computable equivalence
+with partial-recursive codes pulls back the predicate that a code terminates
+on input zero. Recursive enumerability is preserved by this pullback, and a
+computable membership predicate would give a decision procedure for halting
+at zero.
+-/
 
 public section
 

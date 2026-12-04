@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.Polar.SequenceProperties
 public import ReasLib.Optimization.DFP.Polar.PointGeometry
+
+/-!
+# Full-turn distances in the polar DFP counterexample
+
+At consecutive cubic endpoint indices the polar directions agree after one
+complete turn. The distance between the iterates has a leading term proportional
+to `1 / (N (N + 1))`, with an error bounded by a constant times `N⁻³`.
+The module transfers this estimate to the certified planar strong-Wolfe
+counterexample and chooses one family that also satisfies the sequence
+comparisons for every sufficiently late start.
+-/
 
 public section
 

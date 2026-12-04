@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -11,6 +12,19 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondGradientGermTransport
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawObservable
+
+/-!
+# Transport of the amplitude and frame-angle germs
+
+Joint eventual equality near each parameter triple at radius zero transports
+truncated independent-radius germs from normal forms to the mixed observables.
+The amplitude is transported through quadratic order and the frame-angle
+increment through linear order.
+
+When the raw amplitude agrees locally with the normalized low coordinate of
+the second gradient, the amplitude has constant term one, zero linear term,
+and the explicit quadratic coefficient of that coordinate.
+-/
 
 public section
 

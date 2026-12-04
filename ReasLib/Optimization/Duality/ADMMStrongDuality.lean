@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
@@ -11,6 +16,19 @@ public import ReasLib.Optimization.Duality.FenchelRockafellar
 public import ReasLib.Analysis.Convex.Conjugate.Indicator
 public import ReasLib.Data.EReal.Supremum
 public import ReasLib.Optimization.Problems.ADPMM
+
+/-!
+# Strong duality for the ADMM problem
+
+For the two-block objective `h₁ x + h₂ z` with constraint `A x + B z = c`, the
+primal value is the Fenchel infimum of the product objective plus the indicator of
+the affine constraint set. The support function of this set is finite on the
+range of the dual constraint map and is infinite elsewhere.
+
+Blockwise relative-interior feasibility supplies the Fenchel qualification.
+Under the AD-PMM hypotheses, the ADMM primal and dual values coincide and the
+dual supremum is attained.
+-/
 
 @[expose] public section
 

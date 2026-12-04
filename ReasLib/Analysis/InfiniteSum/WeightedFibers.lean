@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+
+/-!
+# Grouping weighted series by fibers
+
+A map from an index type to a set of keys groups real coefficients into fibers,
+with one weight for each fiber. Summability of the weighted terms allows the
+sum to be computed by summing the coefficients within each fiber and multiplying
+by its weight. Absolute summability also passes to the grouped terms.
+
+Restricting to a subset of keys preserves the weighted sum when every discarded
+fiber has coefficient sum zero.
+-/
 
 public section
 

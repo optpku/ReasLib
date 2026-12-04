@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure
+
+/-!
+# Partial closures of constant saddle functions
+
+The first-coordinate concave closure and the second-coordinate convex closure
+both fix every constant extended-real kernel, including the infinite constants.
+A finite constant kernel is concave-convex on any constraint product and is
+upper closed on the full product.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 34.
+-/
 
 @[expose] public section
 

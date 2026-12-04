@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathVariation
@@ -10,6 +16,23 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Pathwise quadratic variation
+
+For a continuous real path with continuous square variation along an admissible
+partition sequence, this file chooses the limiting variation path and proves that it
+is increasing and starts at zero. The associated Lebesgue–Stieltjes measure gives
+each initial interval the mass prescribed by the variation path.
+
+When each squared increment is weighted by a continuous function evaluated at its
+left endpoint, the sums converge to the integral of that function against the
+variation measure on the given time interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

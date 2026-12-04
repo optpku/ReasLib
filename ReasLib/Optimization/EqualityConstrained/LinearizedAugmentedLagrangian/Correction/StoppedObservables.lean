@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,19 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedAttempt
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRecord
+
+/-!
+# Finite observables for stopped corrected LALM attempts
+
+The measurable finite record collects all latent sample rows before the horizon,
+the padded primal and multiplier paths through the terminal index, and the base
+steps before the horizon. Its primal and multiplier coordinates agree with the
+corresponding stopped-attempt observables.
+
+The success record requires each positive primal coordinate through the horizon
+to lie in the localization set. Its preimage under the finite observable is
+exactly the terminal success event.
+-/
 
 public section
 

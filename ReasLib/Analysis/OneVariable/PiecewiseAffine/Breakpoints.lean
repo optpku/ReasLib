@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LocalConvexity
@@ -9,6 +15,22 @@ import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Topology.Separation.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Intrinsic breakpoints of piecewise-affine functions
+
+The intrinsic breakpoints on `[0, 1]` are the endpoints and those interior
+points that occur as breakpoints in every piecewise-affine representation.
+An interior point outside this set has an affine neighbourhood and is locally
+convex. For a period-one function, the left and right affine slopes at a point
+agree with the corresponding slopes at its fractional part. Unequal side slopes
+on `[0, 1)` force an intrinsic breakpoint.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 6, Section 6.5.
+-/
 
 @[expose] public section
 

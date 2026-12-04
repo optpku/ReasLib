@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential.ConvexComposite
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.Problems.ConvexComposite
 import ReasLib.Optimization.Optimality.NonsmoothStationarity
 import ReasLib.Analysis.Calculus.ClarkeDirectionalDerivative
 import ReasLib.Analysis.Convex.Lipschitz
+
+/-!
+# First-order models for convex composite objectives
+
+For a smooth inner map followed by a convex outer function, the directional
+model is the supremum of the outer subgradient pairings with the linearized
+step. It is continuous in the direction and equals the composite objective's
+Clarke directional derivative. With local Lipschitz continuity, nonnegativity
+in every direction is equivalent to zero belonging to the Clarke differential.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 14.
+-/
 
 public section
 

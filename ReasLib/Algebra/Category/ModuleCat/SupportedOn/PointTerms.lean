@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.NonminimalPrimes
 
+/-!
+# Minimal points and local prime ideals
+
+For a subset `T` of the prime spectrum, `MinimalPoints T` is the full subcategory
+on the points of `T` that have no distinct generalization in `T`.
+For each prime `p`, `extendedPrime p` extends `p` along the localization map
+to the local ring at `p`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Set

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
@@ -9,6 +15,24 @@ public import ReasLib.Probability.Independence.IID
 
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.MeasureTheory.Function.FactorsThrough
+
+/-!
+# Conditional expectations and probabilities
+
+Conditioning a real random variable or an event on a measurable observation
+gives an almost-everywhere measurable factorization through that observation.
+The module proves a Bayes formula using set integrals of conditional
+probabilities, as well as conditional Markov and Cauchy–Schwarz inequalities.
+
+For independent integrable variables, conditioning their sum on one of the
+variables leaves that variable plus the mean of the other. For a finite
+i.i.d. family, conditioning any integrable coordinate on the total sum gives
+the sample mean almost surely.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

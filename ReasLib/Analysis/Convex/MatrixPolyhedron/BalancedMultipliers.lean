@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 import Mathlib.Tactic.Linarith
+
+/-!
+# Balanced row multipliers and affine hulls
+
+A balanced row has both a nonnegative and a nonpositive multiplier representation
+with the same value on the right-hand side. For a nonempty feasible region these
+are exactly the rows whose dot products are constant on the region. In Euclidean
+coordinates they form the orthogonal complement of the direction of the affine
+hull, giving a dimension formula.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 3.18.
+-/
 
 open scoped Matrix
 

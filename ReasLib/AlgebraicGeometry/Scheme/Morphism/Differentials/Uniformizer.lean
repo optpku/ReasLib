@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 
+/-!
+# Relative differentials, fibre dimension and residue fields
+
+This module brings together relative differentials of ringed-space morphisms
+and the description of their stalks by Kähler differentials. It also reexports
+local fibre dimension, relative algebraic and separable closures of residue
+fields over a field, and the basic API for smooth morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.LocalizedChern.Classes
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Canonical
 public import ReasLib.AlgebraicGeometry.BivariantClass.Nonnegative.Intersection
 
+/-!
+# Imports for the Chern character with support
+
+This module collects the Grothendieck group with support, the universal property
+for invariants additive on distinguished triangles, and the localized and
+operational Chern class interfaces. It also re-exports intersection operations
+for bivariant classes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace

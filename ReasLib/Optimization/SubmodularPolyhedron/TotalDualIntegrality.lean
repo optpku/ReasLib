@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Incidence
@@ -13,6 +19,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import all ReasLib.Optimization.LinearProgramming
 import ReasLib.Optimization.LinearProgramming.Duality
+
+/-!
+# Total dual integrality of submodular systems
+
+The inequalities `∑ j ∈ S, x j ≤ f S` are represented by a subset-incidence
+matrix. For integer-valued submodular `f`, every integral objective with a
+finite primal optimum has an integral dual optimum. The proof sorts the
+objective coefficients and uses their successive differences as dual
+weights on nested subsets. Total dual integrality then gives integrality of
+the submodular polyhedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.7.
+-/
 
 open scoped BigOperators Matrix
 

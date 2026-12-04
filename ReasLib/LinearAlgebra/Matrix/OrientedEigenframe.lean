@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2.Eigenframe
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
+
+/-!
+# Gradient-oriented eigenframes in dimension two
+
+The sign of the low eigenvector of a real symmetric two-by-two matrix is chosen
+so that its inner product with the gradient is positive whenever that inner
+product is nonzero. The chosen vector and its quarter-turn form a special
+orthogonal frame on the chart `a < d`. Conjugation by this frame diagonalizes the
+matrix with the low eigenvalue first. The coordinate lemmas describe the sign
+choice for a vector with positive first coordinate in the fixed eigenframe and
+for its negation.
+-/
 
 public section
 

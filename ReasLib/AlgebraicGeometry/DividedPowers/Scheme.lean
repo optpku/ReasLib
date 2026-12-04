@@ -11,6 +11,18 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 
+/-!
+# Divided power schemes
+
+A `DividedPowerScheme` is a scheme with a quasi-coherent ideal sheaf and a
+divided power structure on the ideal of sections over each affine open. These
+structures are compatible with restriction to basic opens.
+
+A morphism `DividedPowerScheme.Hom X Y` pulls the target ideal sheaf into the
+source ideal sheaf. For each affine open of the target and each affine open of
+the source lying over it, the induced map on sections preserves divided powers.
+-/
+
 open CategoryTheory AlgebraicGeometry SheafOfModules
 
 @[expose] public section

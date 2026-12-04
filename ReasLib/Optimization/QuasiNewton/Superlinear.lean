@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.QOrder
@@ -11,6 +16,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A secant-error criterion for Q-superlinear convergence
+
+For a quasi-Newton iteration converging to a root under the local regularity
+assumptions, Q-superlinear convergence is equivalent to vanishing Jacobian
+approximation error along the steps, normalized by their lengths. The proof
+relates this quotient to a residual quotient using a two-point linearization
+estimate. An iteration that reaches the root has a constant tail and both
+quotients vanish there.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 public section
 

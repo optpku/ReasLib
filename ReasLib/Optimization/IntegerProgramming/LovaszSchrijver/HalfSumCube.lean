@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.IterationRank
@@ -12,6 +18,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Semidefinite Lovász–Schrijver rank of the half-sum cube
+
+Intersect the unit cube in dimension `n` with the halfspace where the
+coordinate sum is at least one half. The integer hull requires a sum
+of at least one. For positive `n` and `k ≤ n`, the constant point with
+coordinates `1 / (2 * n - k)` survives `k` semidefinite Lovász–Schrijver
+rounds. Its sum is below one for `k < n`, giving a rank lower bound
+of `n`. The induction uses points with prescribed zero coordinates
+and certificates built from singleton moment matrices.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.6.
+-/
 
 @[expose] public section
 

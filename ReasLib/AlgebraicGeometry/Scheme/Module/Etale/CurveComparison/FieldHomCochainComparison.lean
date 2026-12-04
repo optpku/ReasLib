@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomDiagonalProduct
 public import Mathlib.Data.Fintype.Fin
 
+/-!
+# Local Hom cochains over a field
+
+This module reexports the local Hom complex for étale module sheaves and
+products used to assemble its terms along cochain diagonals. It also exposes
+the sheaf pullback and direct image tools used to relate sections over a scheme
+to its base field.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

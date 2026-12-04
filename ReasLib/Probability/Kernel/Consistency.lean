@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 public import Mathlib.Probability.Kernel.Composition.Comp
+
+/-!
+# Consistency of transition kernels
+
+A family of kernels indexed by strictly ordered pairs is consistent if composing
+the transitions from `r` to `s` and from `s` to `t` gives the transition from
+`r` to `t`. A one-parameter family whose composition corresponds to addition
+induces a consistent family by assigning to each time pair the kernel at its
+time difference.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 14.
+-/
 
 public section
 

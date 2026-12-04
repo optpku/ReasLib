@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.LogSumExp
@@ -10,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Log-sum-exp smoothing of the coordinatewise maximum
+
+For a positive smoothing parameter `μ` and a positive number `n` of
+coordinates, subtracting `μ log n` from the scaled log-sum-exp gives a
+convex approximation from below to the coordinatewise maximum. Its
+gradient is `1 / μ`-Lipschitz in the Euclidean norm, and the pointwise
+error is at most `μ log n`. For one coordinate the error vanishes. For
+more than one coordinate, `log n` is a strictly positive error constant.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

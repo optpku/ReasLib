@@ -8,6 +8,18 @@ module
 
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Base change for a grid of adjunctions
+
+This module re-exports the adjunction base-change construction, which takes
+mates of squares of left or right adjoints. It includes the objectwise right
+mate and its characterization by adjunction transposition.
+
+The local setup arranges functors in a three-by-three grid with pairs of
+oppositely directed vertical functors, the setting for comparing horizontal
+and vertical pasting of squares.
+-/
+
 open scoped CategoryTheory.TwoSquare
 
 namespace CategoryTheory.DerivedBaseChange

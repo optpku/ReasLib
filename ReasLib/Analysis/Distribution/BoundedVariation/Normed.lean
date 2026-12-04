@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Analysis.Distribution.BoundedVariation
+
+/-!
+# The normed space of functions of bounded variation
+
+The space `BV(Ω)` inherits its real vector-space operations from
+`L¹(Ω)`. Subadditivity and absolute homogeneity of total variation give
+the normed-space axioms for the sum of the `L¹) norm and total variation.
+Each summand is bounded by the BV norm. The underlying `L¹` projection
+is injective and continuous linear with operator norm at most one.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

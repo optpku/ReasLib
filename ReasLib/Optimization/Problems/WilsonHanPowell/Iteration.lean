@@ -1,9 +1,35 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import ReasLib.Optimization.Problems.WilsonHanPowell.Stage
 public import ReasLib.Optimization.QuasiNewton
+
+/-!
+# Wilson–Han–Powell SQP iterations
+
+A recorded run for an equality-constrained problem solves a quadratic
+model over the linearized constraints at each stage. When the direction
+exceeds the stopping tolerance, a step is chosen by an inexact line
+search on the ℓ¹ exact penalty with summable errors.
+
+The module identifies the stored derivatives with objective, constraint,
+and Lagrangian gradients. It also gives stage formulas for the trial point,
+the multiplier update from the next constraint Jacobian, and the
+quasi-Newton update using the displacement and Lagrangian gradient
+difference. Auxiliary lemmas describe convex combinations used to modify
+the secant vector.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 12.
+-/
 
 @[expose] public section
 

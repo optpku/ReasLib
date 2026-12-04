@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.EReal.Operations
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+
+/-!
+# Constancy and lineality of recession profiles
+
+The constancy space of an extended-real recession profile consists of
+directions where both signed values are nonpositive. Its lineality space
+consists of directions where negating the direction negates the value.
+When the zero sublevel of the profile is a set's recession cone, the
+constancy space is the intersection of that cone with its negative.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionFunction.Epigraph
@@ -6,6 +12,24 @@ public import ReasLib.Analysis.Convex.GammaZero
 
 public import ReasLib.Analysis.Convex.Conjugate.DomainSupport
 import ReasLib.Analysis.Convex.Conjugate.Homogeneity
+
+/-!
+# Sublinearity of recession functions
+
+The recession function of a bottom-free extended-real function that is
+Jensen convex on its nonempty effective domain is positively homogeneous
+and subadditive. This follows from the convex cone structure of the
+translation recession cone of its epigraph. The module also gives a
+positive-homogeneity result for nonnegative closed convex coordinate
+functions that vanish at the origin, using the support function of the
+effective domain of the conjugate.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 10.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
 
 public section
 

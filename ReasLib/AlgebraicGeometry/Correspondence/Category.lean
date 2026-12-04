@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Correspondence.Chow
 public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 
+/-!
+# Imports for the category of Chow correspondences
+
+This module re-exports the Chow correspondence constructions over a field,
+including their grading and the maps for composing correspondences. It also
+brings in the graph correspondence imports, which relate morphisms of schemes
+over the field to classes on products.
+-/
+
 @[expose] public section
 
 open CategoryTheory hiding Category

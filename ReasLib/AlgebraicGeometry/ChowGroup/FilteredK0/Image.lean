@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowGroup.FilteredK0
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedCycle.TwoPeriodic
 
+/-!
+# Coherent support filtrations and two-periodic homology
+
+This module brings together relative Chow groups, the filtration of coherent
+Grothendieck groups by support dimension, and the associated-cycle theory used
+to study the homology sheaves of two-periodic complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import ReasLib.Optimization.Problems.ADMM
 public import ReasLib.Optimization.Proximal.QuadraticPerturbation
 public import ReasLib.Order.Minimizer
+
+/-!
+# Problem assumptions for the alternating direction proximal multiplier method
+
+`IsADPMMProblem` packages regularity of the two convex block objectives and
+positive semidefiniteness of the proximal operators. It requires attainment
+of the linearly perturbed proximal subproblems and a point satisfying the
+coupling equality in the relative interiors of both effective domains. The
+bundle also supplies nonemptiness of the primal solution set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

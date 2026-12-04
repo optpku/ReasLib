@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+
+/-!
+# Nullspace components in inverse problems
+
+For a bounded linear forward map on a real Hilbert space, the nullspace
+component of an input is its orthogonal projection onto the kernel. The
+remaining component is the projection onto the kernel's orthogonal
+complement and produces the same forward data as the original input.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

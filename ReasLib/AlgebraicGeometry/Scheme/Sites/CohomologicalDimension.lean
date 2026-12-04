@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.CategoryTheory.Sites.HigherDirectImage
 
+/-!
+# Site cohomology for schemes
+
+This module re-exports quasi-compact and quasi-separated morphisms of schemes,
+base change on small étale sites, and the site-theoretic interfaces for torsion
+abelian sheaves and higher direct images.
+-/
+
 @[expose] public section
 
 open CategoryTheory

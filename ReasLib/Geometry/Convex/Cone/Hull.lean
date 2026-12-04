@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.NNReal.Defs
@@ -9,6 +15,26 @@ import Mathlib.Data.Finsupp.Order
 import ReasLib.Geometry.Convex.Conic
 
 public import Mathlib.Analysis.Convex.Hull
+
+/-!
+# Cone hulls and nonnegative combinations
+
+Membership in the pointed cone hull of a finite family is equivalent to a
+nonnegative linear combination of its generators. Equivalently, the hull is the
+image of the nonnegative orthant under the linear combination map. Over the reals
+it is also the convex hull of the sums with natural-number coefficients.
+
+Adjoining the origin to the generators of a convex cone hull gives the pointed
+cone hull. For a convex set, its pointed cone hull consists of the origin and the
+positive multiples of its points. The convex cone hull commutes with linear
+equivalences and is unchanged by taking the convex hull of the generators first.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
+
 
 public section
 

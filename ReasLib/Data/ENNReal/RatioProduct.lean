@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.ENNReal.BigOperators
+
+/-!
+# A bound for products of weight ratios
+
+For nonnegative weights `a j` and a common offset `c`, the product of the first
+`m` ratios `a j / (a j + c)` is at most `(1 + c * ∑ j, (a j)⁻¹)⁻¹`, where
+the sum runs over those same indices. The ratios are formed in `NNReal`, while the
+reciprocals and the bound are taken in `ℝ≥0∞` so that zero weights are covered.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

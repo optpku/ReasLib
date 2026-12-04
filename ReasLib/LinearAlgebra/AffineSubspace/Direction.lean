@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Ziyu Wang, Wanli Ma, Yunxi Duan, Suwan Wu, Siyuan Shao
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -10,6 +16,29 @@ import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Quotient.Defs
+
+/-!
+# Directions of affine subspaces
+
+A nonempty affine subspace is the translate of its direction through any of its points, and
+its direction consists of the pairwise differences of its points. A linear map that is
+constant on a set kills the direction of its affine span. For a nonempty solution set of a
+matrix equation the direction is exactly the kernel of the matrix, and quotienting an affine
+subspace by its direction sends the subspace to a single point.
+
+The module also relates the dimension of an affine span to linear equivalences, inclusion of
+affine subspaces, and the singleton case. Taking a nonzero step along a line preserves the
+affine span of the two points, and taking a positive step in every direction forces the
+affine span to be the whole space.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapter 1.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapters 2–4.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 6, 11, and 13.
+-/
 
 open scoped Pointwise Matrix
 

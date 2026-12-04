@@ -14,6 +14,20 @@ public import Mathlib.Data.Real.Sqrt
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Order.Filter.Extr
 
+/-!
+# Optimal stepsizes for a fixed iteration count
+
+Over a nonempty finite index set of size `n`, the ratio of `α + β * ∑ i, (t i)^2`
+to `∑ i, t i` is minimized over positive steps by the constant choice
+`√(α / (β * n))` when both coefficients are positive. The minimum is
+`2 * √(α * β / n)`. The proof first bounds the sum of squares in terms of the
+total step length, then minimizes the resulting scalar bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

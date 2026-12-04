@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.BoxIntegral.Riemann
@@ -5,6 +11,21 @@ import ReasLib.MeasureTheory.MeasurableFunction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+
+/-!
+# Almost-everywhere continuity of Riemann-integrable functions
+
+A real-valued Riemann-integrable function on a finite-dimensional box is
+continuous within its closed hull at almost every point. The proof compares
+Riemann sums with different tags on the same partition to show that the set
+of points with oscillation above any positive threshold has measure zero.
+On `[0, 1]`, this also gives almost-everywhere measurability for Lebesgue
+measure restricted to the interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 4.
+-/
 
 public section
 

@@ -12,6 +12,19 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import ReasLib.AlgebraicGeometry.Scheme.Characteristic.Prime
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
+/-!
+# Root-adjunction covers in characteristic `p`
+
+For a prime `p`, `adjoinRootAlphaPHom` is the morphism
+`Spec (R[z] / (z^p - c)) ⟶ Spec R`. In characteristic `p`, an `IsAlphaPCover`
+has this form over an affine open cover of the target.
+
+`IsFiniteCompositionOfAlphaPCover` describes finite composites of these covers,
+including the identity as the empty composite. `IsIteratedAlphaPCover` requires
+such a factorization after restriction to each member of an affine open cover
+of the target.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

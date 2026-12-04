@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Realization
@@ -5,6 +11,25 @@ public import ReasLib.Probability.Kernel.MeasureComp
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Probability.Kernel.Integral
+
+/-!
+# From one-step Markov laws to kernel powers
+
+A one-step conditional law on the generated history gives a recursion
+for the law at later times restricted to a history event. Iterating
+this recursion yields the conditional transition law given the history
+and the marginal law started at each state, both expressed using powers
+of the one-step kernel.
+
+For a realized chain, these identities also turn integrals over history
+events into kernel averages. When the event fixes the current state, the
+mass of its intersection with a future state event factors into the
+history mass and the transition probability from that state.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17–18.
+-/
 
 public section
 

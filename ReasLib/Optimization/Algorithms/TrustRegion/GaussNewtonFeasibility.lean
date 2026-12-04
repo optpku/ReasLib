@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.LinearizedFeasibility
 public import ReasLib.Optimization.Constraints.Violation
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Gauss–Newton steps for linearized feasibility
+
+The residual objective is the Euclidean norm of the coordinatewise negative
+part of the affine constraint residual. A Gauss–Newton step minimizes this
+objective and has least norm among its minimizers. Feasibility of the
+positively scaled inequality-only trust region forces the unscaled residual
+at this step to vanish. Given a step with zero residual, scaled feasibility
+is equivalent to its scaled norm being within the trust-region radius.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

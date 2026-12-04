@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -14,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Average stochastic moments for corrected runs
+
+For an admissible finite corrected run, the SPIDER recursion bounds the
+accumulated squared gradient error by the refresh variance and a term
+proportional to the accumulated squared base steps. Corrected descent
+bounds the step sum in terms of the initial potential allowance and
+the same accumulated gradient error.
+
+When the product of the estimator and descent coefficients is at most
+one half, the error term can be absorbed. Both horizon averages are then
+bounded by terms proportional to the refresh variance divided by the
+refresh batch size and the initial step bound divided by the horizon.
+-/
 
 public section
 

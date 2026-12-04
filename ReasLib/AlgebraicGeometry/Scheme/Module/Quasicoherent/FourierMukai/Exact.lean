@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.ExactKernel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Naturality
 
+/-!
+# Imports for exact Fourier–Mukai functors
+
+This module re-exports the Fourier–Mukai interfaces for exact kernels and
+naturality. The imports bring together right-derived functors, flatness of
+scheme modules, and restriction of natural transformations to full
+subcategories.
+-/
+
 @[expose] public section
 
 open CategoryTheory

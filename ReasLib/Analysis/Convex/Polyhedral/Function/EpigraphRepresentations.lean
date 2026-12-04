@@ -13,6 +13,23 @@ import ReasLib.Analysis.Convex.MixedHull.FixedCoefficients
 import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Tactic
 
+/-!
+# Finite generation of convex functions and their epigraphs
+
+A coefficient representation of an extended-real convex function yields a
+finitely generated epigraph in coordinates with height appended. Conversely,
+finite generators of the epigraph give an infimum formula for the function.
+At a fixed input, use nonnegative coefficients that produce the input and
+take the infimum of the corresponding combination of heights.
+
+These conversions identify polyhedral convex functions with finitely
+generated convex functions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StrictConvexSpace
@@ -6,6 +12,22 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import ReasLib.Analysis.MetricSpace.Projection
+
+/-!
+# Nearest-point projections in normed spaces
+
+The set-valued projection `P[C] x` consists of the points of `C` whose distance
+to `x` attains the infimum over `C`. It is the singleton `{x}` when `x ∈ C`,
+and restricting the feasible set preserves the projection when the restriction
+keeps all the minimizers.
+
+In a proper normed space every nonempty closed set admits nearest points.
+Strict convexity of the norm ensures uniqueness on convex sets.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

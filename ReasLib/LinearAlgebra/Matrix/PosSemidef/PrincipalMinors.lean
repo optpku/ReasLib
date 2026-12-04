@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Data.Real.StarOrdered
+
+/-!
+# Principal minors of positive semidefinite matrices
+
+A real symmetric matrix is positive semidefinite exactly when all of its
+principal minors are nonnegative. In the inductive proof, a zero leading
+pivot forces the rest of its row and column to vanish by the two-by-two
+principal minors. At a positive pivot, the principal minors of the Schur
+complement inherit nonnegativity. The module also characterizes positive
+semidefiniteness by the existence of a real factorization `A = Uᵀ * U`.
+-/
 
 open scoped Matrix MatrixOrder
 

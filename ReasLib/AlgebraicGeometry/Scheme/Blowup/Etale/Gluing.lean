@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Etale.Triangle
 
+/-!
+# Étale sheaves and blowup comparison
+
+This module re-exports the étale blowup triangle module, which brings together
+finite-type ideal sheaves, torsion abelian sheaves, and bounded cohomology in
+derived categories for blowup comparisons on the small étale site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

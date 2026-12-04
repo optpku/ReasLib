@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.ENat.BigOperators
+
+/-!
+# Prefix sums with an extended natural count
+
+`ENat.prefixSum` accumulates natural-valued costs up to a count. A finite count
+gives the ordinary sum over the corresponding initial segment of natural numbers.
+An infinite count gives infinity even if every cost vanishes. If every cost is at
+most a positive budget, the prefix sum is at most the count times that budget.
+-/
 
 public section
 

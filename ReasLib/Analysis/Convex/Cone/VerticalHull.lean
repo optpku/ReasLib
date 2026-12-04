@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Prod
+
+/-!
+# Vertical cone hulls of constraint pairs
+
+Adjoining the upward unit vector to a set of normal–offset pairs and taking the
+pointed cone hull gives `coneK`. The module identifies this construction with
+the convex cone hull with zero adjoined. It proves convexity and closure under
+addition, nonnegative scaling, and increasing the height at a fixed normal.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
 
 public section
 

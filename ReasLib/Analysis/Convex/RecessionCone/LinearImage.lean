@@ -15,6 +15,21 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 
+/-!
+# Closure and recession cones under linear images
+
+For a nonempty convex Euclidean set, closure commutes with a linear image
+when every recession direction of the closure in the kernel is a lineality
+direction. Under the same condition the recession cone of the image of the
+closure is the image of its recession cone. In particular, a closed convex
+set has closed image if the kernel contains only the zero recession
+direction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
+
 public section
 
 open scoped Pointwise Topology

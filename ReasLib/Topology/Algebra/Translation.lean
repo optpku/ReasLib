@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
+
+/-!
+# Interiors under translation
+
+Translation by a fixed vector in a finite-dimensional real coordinate space is a
+homeomorphism. The interior of the preimage of a set under this translation is the
+preimage of the interior. Thus a point lies in the interior of the translated
+preimage exactly when its translate lies in the interior of the original set.
+-/
 
 public section
 

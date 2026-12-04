@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.Polyhedral.Function
 import ReasLib.Analysis.Convex.Polyhedral.Function.EpigraphRepresentations
 import ReasLib.Analysis.Convex.Polyhedral.LinearMap
 import ReasLib.Analysis.Convex.MatrixPolyhedron.ClosedSum
+
+/-!
+# Attainment on polyhedral feasible sets
+
+A polyhedral or finitely generated convex extended-real objective attains its
+infimum on a nonempty polyhedral feasible set whenever it has a real lower
+bound there. The module also proves attainment for closed proper convex
+objectives that are affine along the lines parallel to their recession
+directions. In both results, closedness of the set of feasible epigraph
+heights gives a minimizer.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 27.
+-/
 
 public section
 

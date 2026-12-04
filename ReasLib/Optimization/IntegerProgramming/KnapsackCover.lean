@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Pi
@@ -7,6 +13,22 @@ import Mathlib.Data.Finset.CastCard
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Cover inequalities for binary knapsacks
+
+A set `C` of items whose total weight exceeds capacity gives the valid inequality
+`∑ j ∈ C, x j ≤ |C| - 1` for the binary knapsack polytope. The associated
+linear functional has coefficient one on `C` and zero elsewhere. If `C` is
+minimal, selecting all its items except any one gives a feasible point that is
+tight for the inequality. The module also relates deletion of items to cover
+minimality and embeds indicators of feasible supports into the polytope.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 7.1 and 7.7.
+-/
 
 @[expose] public section
 

@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.Additive
 
+/-!
+# Open restrictions and base change over a fixed scheme
+
+For restriction of bivariant classes to components, this module packages two
+constructions in the category of schemes over a base scheme `S`. An open
+subscheme of `X` inherits its map to `S` through its inclusion into `X`. The
+fiber product of `Y'` and `X` over `Y` inherits its map to `S` through the
+projection to `X`. Both maps to `X` are morphisms over `S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

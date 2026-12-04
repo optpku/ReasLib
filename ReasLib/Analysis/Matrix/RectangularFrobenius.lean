@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.RectangularSVD
 public import ReasLib.Analysis.Matrix.Frobenius
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 import Mathlib.Tactic.Linarith
+
+/-!
+# Frobenius geometry of rectangular matrices
+
+Orthogonal changes of the row and column bases preserve the Frobenius
+norm. In fixed orthogonal bases, rectangular diagonal matrices have
+Frobenius distance equal to the Euclidean distance between their diagonal
+profiles. Taking the ordered singular values is nonexpansive from
+Frobenius distance to Euclidean distance.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 public section
 

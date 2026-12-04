@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Operations
+
+/-!
+# Active and inactive constraints
+
+For constraints written as `0 ≤ c i f`, the active indices have zero slack and the inactive
+indices have strictly positive slack. At a feasible point these sets are complementary. The
+associated face is the subset of the feasible set on which every constraint active at the
+reference point remains an equality, so it depends only on the reference point's active set.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

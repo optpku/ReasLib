@@ -14,6 +14,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import Mathlib.CategoryTheory.GradedObject
 public import Mathlib.Data.Finsupp.Multiset
 
+/-!
+# Graded polynomial module sheaves
+
+For a sheaf of modules `M` on a scheme, this file defines the graded polynomial
+module sheaf with coefficients in `M`. Its degree-`n` piece is a coproduct of
+copies of `M`, one for each multiset of size `n` on the set of variables, or
+equivalently one for each monomial of total degree `n`.
+-/
+
 @[expose] public section
 
 noncomputable section

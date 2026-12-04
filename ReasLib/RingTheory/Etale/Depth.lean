@@ -10,6 +10,14 @@ public import Mathlib.RingTheory.RingHom.Etale
 public import Mathlib.RingTheory.Unramified.LocalRing
 public import ReasLib.RingTheory.Flat.Fiber.Depth
 
+/-!
+# Étale maps, depth, and closed fibers
+
+This module re-exports étale ring homomorphisms and the theory of unramified
+maps of local rings. It also makes available the depth and closed-fiber
+interfaces used to study flat local maps.
+-/
+
 @[expose] public section
 
 namespace RingHom.Etale

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Torsion
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Étale base change and torsion over fields
+
+This module collects the small étale base-change interface and torsion conditions on
+geometric stalks. The prime-to-characteristic condition requires each stalk element to
+have an integer annihilator with nonzero image in the field of the geometric point.
+The exports also include quasi-compactness and quasi-separatedness of scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

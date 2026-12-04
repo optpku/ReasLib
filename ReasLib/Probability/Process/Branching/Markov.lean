@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Branching
@@ -12,6 +18,21 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.Kernel.CondDistrib
+
+/-!
+# Markov property of Galton–Watson processes
+
+For independent offspring counts with common law `q`, the branching process has
+the Markov property in its natural history. Conditional on a current population
+of `m`, the next population has the law of the sum of `m` independent counts
+with law `q`. The module gives this conditional law in transition-kernel form
+and gives the transition-matrix formula for singleton events. These one-step
+identities also apply to processes satisfying `IsGaltonWatsonProcess`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

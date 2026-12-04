@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.GroupTheory.PresentedGroup
@@ -12,6 +17,19 @@ import Mathlib.Tactic.Group
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+
+/-!
+# The group in which a generator centralizes a square
+
+For the presentation `⟨x, y | x⁻¹ y² x = y²⟩`, this file studies the normal
+closures of `x` and `z = xy`. Each is free of rank two, and their intersection
+is the commutator subgroup, which has a free basis indexed by the integers.
+
+The proof uses a semidirect product in which the image of `y` swaps two free
+generators, and an automorphism of the presented group that sends `x` to `xy`
+and fixes `y`.
+-/
+
 
 @[expose] public section
 

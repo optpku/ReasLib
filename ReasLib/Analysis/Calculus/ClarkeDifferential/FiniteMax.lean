@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
@@ -11,6 +17,22 @@ import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Convex.Hull
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Order.Lattice
+
+/-!
+# Clarke differential of a finite maximum
+
+For the pointwise maximum of a nonempty finite family of real-valued
+functions on a real Hilbert space, the active indices are those that attain
+the maximum at the base point. If every branch is continuously
+differentiable there, the maximum is locally Lipschitz and its Clarke
+differential is the convex hull of the active gradients, viewed as
+continuous linear functionals.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 14.
+-/
 
 @[expose] public section
 

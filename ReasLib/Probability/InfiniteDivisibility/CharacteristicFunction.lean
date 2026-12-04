@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.InfiniteDivisibility
@@ -8,6 +14,22 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Tactic.FunProp
+
+/-!
+# Infinite divisibility of characteristic functions
+
+A characteristic function on the real line is infinitely divisible if it has
+a characteristic-function root of every positive integer order. Convolution
+powers of probability laws become pointwise powers of characteristic functions,
+so infinite divisibility of a law is equivalent to infinite divisibility of
+its characteristic function. The module also proves bounds on characteristic
+functions and on the change in their squared-modulus defect when the frequency
+doubles.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

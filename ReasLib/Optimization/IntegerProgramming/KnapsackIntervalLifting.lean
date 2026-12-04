@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CoverLifting
@@ -13,6 +19,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Interval formulas for lifting knapsack cover inequalities
+
+The partial sums of the descending weights of a minimal cover determine valid
+coefficients for items outside the cover. A weight between the partial sums
+at `h` and `h + 1` can receive coefficient `h`, while cover coefficients
+remain one and the right-hand side stays at the cover size minus one.
+
+If the weight is at least the cover excess below the next partial sum, the
+facet-defining coefficient is forced to equal `h`. If it lies strictly
+between that threshold and the next partial sum, facet coefficients are
+between `h` and `h + 1`, and some facet-defining lifting attains `h + 1`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.2.1.
+-/
 
 @[expose] public section
 

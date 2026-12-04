@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -17,6 +18,21 @@ import Mathlib.MeasureTheory.Integral.Indicator
 import ReasLib.Probability.ConvergenceInDistribution
 import ReasLib.Probability.Process.PartialSum.Convergence
 import ReasLib.Probability.Process.PartialSum.Filtration
+
+/-!
+# A Gaussian limit with rare jumps
+
+An independent rare-jump perturbation of an i.i.d. centered real sequence
+of variance one vanishes in probability after summing and scaling by
+`1 / √n`. The perturbed sums therefore retain the standard Gaussian weak
+limit. The rare jumps still contribute to the truncated second moments,
+which gives a positive lower bound on the Lindeberg expression and makes the
+Lindeberg condition fail for the corresponding array.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

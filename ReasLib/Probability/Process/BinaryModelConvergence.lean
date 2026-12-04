@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.Martingale.Convergence
 public import ReasLib.Probability.Process.BinaryModel
 import ReasLib.MeasureTheory.Function.UniformIntegrable
+
+/-!
+# Convergence of binary martingales
+
+A real martingale for its natural filtration with binary finite truncations,
+zero initial value, and bounded `L²` seminorms converges almost surely and
+in `L²` to its canonical limit process. The limit belongs to `L²`, has mean
+zero, and is strongly measurable for the supremum of the filtration.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 22.
+-/
 
 public section
 

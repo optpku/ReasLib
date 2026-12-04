@@ -7,6 +7,16 @@ Authors: Anqing Shen, Yifan Bai, Chenyi Li, Zaiwen Wen
 module
 public import Mathlib.Analysis.Normed.Module.Dual
 
+/-!
+# The Fréchet subdifferential in the continuous dual
+
+A continuous linear functional is a Fréchet subgradient at `x` if it
+supports the increment of a real-valued function from below near `x`,
+up to an error bounded by `ε ‖y - x‖` for each positive `ε`. The
+definition applies to arbitrary real-valued functions on real normed
+spaces.
+-/
+
 @[expose] public section
 
 open Set Filter Topology

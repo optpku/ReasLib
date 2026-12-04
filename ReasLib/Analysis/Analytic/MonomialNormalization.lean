@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Analytic.MixedMonomialChart
@@ -10,6 +15,23 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Convex.Topology
+
+/-!
+# Local monomial normalization on mixed orthants
+
+`exists_local_normalized_mixed_charts` gives a finite chart cover for a family
+of tests analytic in finitely many monomial features and ordinary coordinates.
+The images stay in the lifted orthant and cover its lift near the origin.
+On each chart, every test is zero or a real-power monomial times a
+nonvanishing analytic unit.
+
+The scalar construction uses monomial comparisons to extract common factors
+and studies the order on ordinary lines by a vertical Taylor expansion.
+Induction on dimension and ordinary order, with recentering on orthant faces,
+gives local covers that preserve the generalized coordinate factors. Refining
+compact subsets of chart domains one test at a time preserves the
+factorizations already obtained.
+-/
 
 public section
 

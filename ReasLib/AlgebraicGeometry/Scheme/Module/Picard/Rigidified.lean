@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Base change for rigidified Picard theory
+
+For a scheme `X` over a field `k`, a morphism `T' ⟶ T` of `k`-schemes induces
+`baseChangeMap` from `X ×ₖ T'` to `X ×ₖ T`. A section of the structure map of
+`X` induces `baseChangeSection`, a section of the projection `X ×ₖ T ⟶ T`
+along which a line bundle can be rigidified.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

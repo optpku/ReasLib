@@ -14,6 +14,26 @@ public import ReasLib.Analysis.Convex.Gauge.Like
 import ReasLib.Analysis.Convex.Gauge.PolarSupport
 import Mathlib.Tactic.Linarith
 
+/-!
+# Composition of gauges with scalar functions
+
+Composing a finite gauge with a nondecreasing scalar function that is
+closed and convex on the nonnegative ray and finite at a positive
+argument gives a proper convex function. A separate epigraph argument
+gives lower semicontinuity when a scalar function with closed epigraph
+on that ray is composed with a continuous nonnegative function.
+
+For a closed gauge and a nondecreasing scalar function that fixes positive
+infinity and is finite at a positive argument, the Fenchel conjugate of
+the composition is the monotone conjugate of the scalar function on the
+nonnegative ray evaluated at the polar gauge. The module also relates
+sublevel sets of these compositions to sublevel sets of their gauges.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped Matrix

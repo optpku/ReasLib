@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Cohe
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.ProjectionFormula
 public import ReasLib.CategoryTheory.Monoidal.Closed.LaxMonoidal
 
+/-!
+# Tools for the sheaf-valued trace of derived pushforward
+
+This module collects lax monoidal derived pushforward and the resulting internal-Hom
+comparison for lax monoidal functors. It also exposes the projection formula, the
+comparison with the derived category of quasi-coherent modules, and the tools for
+the derived coherator on schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

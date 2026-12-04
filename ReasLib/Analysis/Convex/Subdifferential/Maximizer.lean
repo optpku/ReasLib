@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
+
+/-!
+# Subgradients at constrained maximizers
+
+An algebraic subgradient at a point where an extended-real-valued function attains a
+finite maximum over a set also attains its own maximum over that set at the same
+point. When the point is feasible, the subgradient therefore belongs to the normal
+cone of the constraint set. A strictly lower function value anywhere rules out the
+zero subgradient.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 32.
+-/
 
 @[expose] public section
 

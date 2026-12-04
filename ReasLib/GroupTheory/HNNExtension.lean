@@ -3,9 +3,24 @@ module
 public import Mathlib.GroupTheory.HNNExtension
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
+-/
+
+/-!
+# Stable-letter inversion and HNN normal forms
+
+Reversing the isomorphism between the associated subgroups of an
+HNN extension gives an isomorphic extension. The equivalence fixes
+the embedded base group and inverts the stable letter.
+
+This equivalence transports reduced-word evaluation and normal
+forms for the reversed subgroup order. A reduced word with at least
+one stable letter represents a nonidentity element. Equal evaluations
+have the same ordered list of stable-letter signs. Choosing right
+coset transversals gives unique normal words.
 -/
 
 public section

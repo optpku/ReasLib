@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback.Tensor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.ExtensionComparison
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 
+/-!
+# Sections and tensor products under module pullback
+
+This module re-exports pullback of module sheaves on algebraic spaces, pullback
+of compatible sections, and the tensor and unit comparisons for pullback.
+It also brings together the ringed-site construction of pure tensor sections
+and the comparison modules for universe lifts and extension from small charts.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry

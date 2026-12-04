@@ -9,6 +9,17 @@ module
 public import Mathlib.Algebra.Colimit.Ring
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
+/-!
+# Rational functions on schemes
+
+The ring of rational functions on a scheme is the direct limit of its rings of
+sections over dense open subsets, with restriction as the transition map. A
+section on a dense open defines a partial map to the affine line over the
+integers, and pulling back the coordinate of the affine line recovers the section
+representing the rational function. For an integral scheme, rational maps to
+this affine line are equivalent to elements of the function field.
+-/
+
 @[expose] public section
 
 noncomputable section

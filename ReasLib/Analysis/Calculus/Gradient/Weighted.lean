@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosDef
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+
+/-!
+# Gradients and Hessians in a matrix-weighted inner product
+
+For the inner product induced by a positive definite real matrix `A`, the
+weighted gradient in Euclidean coordinates is obtained by applying `A⁻¹`
+to the ordinary gradient of the coordinate pullback. The weighted Hessian
+transported to the same coordinates is the Hessian of that pullback followed
+by the action of `A⁻¹`.
+-/
 
 public section
 

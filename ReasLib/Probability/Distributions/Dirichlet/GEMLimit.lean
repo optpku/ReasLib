@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.GEM
@@ -17,6 +23,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The GEM limit of size-biased Dirichlet laws
+
+As the dimension grows, the padded beta inputs for the size-biased
+symmetric Dirichlet construction converge weakly on sequence space to
+the product of independent `Beta(1, θ)` laws for `θ > 0`. The continuous
+stick-breaking map then gives weak convergence of the corresponding
+size-biased Dirichlet sequences to the `GEM(0, θ)` law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 24.
+-/
 
 public section
 

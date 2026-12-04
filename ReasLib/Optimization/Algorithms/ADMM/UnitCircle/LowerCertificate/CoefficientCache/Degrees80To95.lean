@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientTree
 public import ReasLib.Algebra.Polynomial.ChebyshevRows.Degrees80To95
+
+/-!
+# Chebyshev coefficient trees for degrees 80 through 95
+
+The integer monomial coefficients of $T_{80}$ through $T_{95}$ are stored in
+lookup trees with leaves in increasing exponent order. The row proofs check
+that the trees are valid and flatten to the corresponding first-kind Chebyshev
+coefficient lists.
+-/
 
 @[expose] public section
 

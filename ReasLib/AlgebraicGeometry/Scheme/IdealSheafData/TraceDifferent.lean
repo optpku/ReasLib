@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.RingTheory.DedekindDifferent.TraceDifferent
 
+/-!
+# Affine ideal sheaves and the trace different
+
+This module re-exports the construction of an ideal sheaf on `Spec A` from an ideal
+of the coordinate ring `A`, using the canonical identification of `A` with the
+global sections. It also exposes the algebraic API for the different and its
+comparison with the relative dualizing module.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Dia
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
+/-!
+# Limits and fibre products in finite-type approximation
+
+This module brings together scheme factorization diagrams and the limit
+constructions used with them. Its imports include stability of morphism
+properties under base change and products, as well as the finite-type and
+finite-presentation APIs for scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

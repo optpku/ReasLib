@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Comp
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Compactification
 
+/-!
+# Fixed-interior refinements of curve compactifications
+
+This module re-exports refinements of compactifications with a fixed open
+interior, the compactification results for curves over a field, and the
+change-of-compactification interface for compactly supported étale cohomology.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

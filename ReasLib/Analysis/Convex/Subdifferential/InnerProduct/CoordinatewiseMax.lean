@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
@@ -5,6 +11,24 @@ public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.StdSimplex
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.L1
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Subgradients of the coordinatewise maximum
+
+On a nonempty finite coordinate space, the maximum coordinate is a convex
+function. Its Euclidean subdifferential is the face of the standard simplex
+supported on the coordinates attaining the maximum. The continuous-dual
+subdifferential is the Riesz image of this face. Every coordinate is active at
+a constant vector, so the face is the whole simplex.
+
+The module also centers a vector by subtracting its maximum coordinate from
+every entry. The centered entries are nonpositive and at least one is zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 6.
+-/
 
 @[expose] public section
 

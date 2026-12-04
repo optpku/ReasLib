@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.Category
 public import ReasLib.CategoryTheory.DerivedCategory.Countable
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
+/-!
+# Countability in derived categories of scheme modules
+
+This module re-exports countability for categories and derived categories,
+along with the setting of finite-type schemes over a base. It also
+re-exports coherent modules, perfect complexes, and bounded derived
+categories specified by a condition on cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

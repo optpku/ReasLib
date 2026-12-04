@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge.Function
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.Convex.FunctionClosure
 import ReasLib.Analysis.Convex.Conjugate.Homogeneity
 import ReasLib.Analysis.Convex.Polar.Bipolar
 import ReasLib.Data.EReal.SMul
+
+/-!
+# Closed gauges from support functions
+
+An extended-real gauge on a finite real coordinate space is closed when its
+real-height epigraph is closed. The support function of a nonempty convex set
+containing the origin is a closed gauge. Taking the support function of the polar
+of a closed convex set containing the origin recovers that set as the unit sublevel,
+by the bipolar theorem.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

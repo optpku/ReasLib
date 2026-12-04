@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Filtration
 public import Mathlib.RingTheory.HopkinsLevitzki
 
+/-!
+# The zero filtration of an Artinian local algebra
+
+On an Artinian complete local algebra, the constant filtration by the zero ideal is adic.
+It is cofinal with the powers of the maximal ideal because that ideal is nilpotent.
+-/
+
 @[expose] public section
 
 open CategoryTheory IsLocalRing

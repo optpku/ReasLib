@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Adjoints in real coordinates
+
+`LinearMap.coordinateAdjoint` transports the Euclidean adjoint to a linear map
+on finite real coordinate functions. Its defining identity moves the original
+map from one argument of the dot product to the other. This identity implies
+that the adjoint of a surjective map is injective and that taking the adjoint
+twice recovers the original map.
+-/
 
 @[expose] public section
 

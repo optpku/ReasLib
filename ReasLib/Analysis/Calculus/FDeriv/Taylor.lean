@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -5,6 +10,17 @@ public import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.MeanValue
 import ReasLib.Analysis.Calculus.FDeriv.Quadratic
+
+/-!
+# Second-order Fréchet Taylor expansion
+
+For a real-valued function `J` on a real normed space, assume that `D`
+is its Fréchet derivative near `x` and that `D` has derivative `B` at
+`x`. Subtracting `J x + D x h + (1 / 2) * B h h` from `J (x + h)`
+leaves a remainder that is little-o of `‖h‖²` as `h` tends to zero.
+The proof uses symmetry of the second derivative and a mean-value
+estimate for the remainder.
+-/
 
 open Asymptotics
 open scoped Topology

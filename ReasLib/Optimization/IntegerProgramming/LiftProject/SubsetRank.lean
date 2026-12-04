@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.SupportingHyperplane
+
+/-!
+# Subset bounds on iterated lift-and-project closures
+
+Let a polyhedron have its first `p` coordinates in the unit interval.
+After `k ≤ p` rounds of simultaneous lift-and-project on those coordinates,
+the resulting set lies in the convex hull of the original points binary
+on `J`, for every `k`-element subset `J` of the prefix. At `k = p`
+this gives containment in the convex hull of points binary on the whole prefix.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.6.
+-/
 
 public section
 

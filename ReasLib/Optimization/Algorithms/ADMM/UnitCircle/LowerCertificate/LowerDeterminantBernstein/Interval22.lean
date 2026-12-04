@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.FactorialCache
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
@@ -8,6 +14,15 @@ public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Data.Int.PowerCache
 public import ReasLib.Data.Tree.Lookup
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant positivity on `[7/8, 15/16]`
+
+The certificate rewrites the degree-512 numerator under `x = (14 + t) / 16`.
+Equality of bounded integer encodings identifies the scaled affine polynomial
+with its Bernstein expansion. The positive weights then give strict positivity
+of the rational lower determinant over the entire closed interval.
+-/
 
 @[expose] public section
 

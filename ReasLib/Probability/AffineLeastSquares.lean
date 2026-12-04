@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -10,6 +11,21 @@ public import ReasLib.Probability.AffineEstimation
 public import ReasLib.Probability.LinearLeastSquares
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
+
+/-!
+# Affine least-squares estimation
+
+For square-integrable target and observation vectors, the mean squared error
+of an affine estimator splits into the error of its linear part on centered
+data plus the squared norm of its deterministic bias. Choosing the intercept
+to cancel the bias reduces the problem to centered linear least squares.
+With nonsingular observation covariance, the covariance formula yields an
+admissible affine estimator that minimizes mean squared error.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

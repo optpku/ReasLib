@@ -11,6 +11,15 @@ public import ReasLib.RingTheory.Ideal.FiniteGeneration.Family
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExtendedCech
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteType
 
+/-!
+# Imports for ideal sheaves on ringed sites
+
+This module collects the global-sections infrastructure over a commutative base ring,
+finite indexed generating families for ideals, and finite-type sheaves of modules.
+It also re-exports the extended alternating Čech complex associated to a finite family
+of global sections of the structure sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf.CommAlg

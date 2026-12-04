@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.Complex.AbelLimit
+
+/-!
+# The alternating harmonic series
+
+The ordered partial sums of `(-1)^n / (n + 1)` converge to
+`Real.log 2`. Abel's limit theorem identifies the limit from the
+power series for the logarithm. The absolute values form the divergent
+harmonic series, so the convergence is conditional. The module also
+gives conditional summability for the opposite sign convention.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 2, Section 2.6.
+-/
 
 @[expose] public section
 

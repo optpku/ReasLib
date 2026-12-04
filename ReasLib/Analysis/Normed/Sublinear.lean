@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.EReal.Inv
 public import ReasLib.Analysis.Convex.Sublinear
+
+/-!
+# Sublinearity of the norm
+
+The norm on a real seminormed space is sublinear as an extended-real-valued function,
+by positive homogeneity and the triangle inequality. On a nontrivial real normed
+space, doubling a nonzero vector quadruples its squared norm, so the squared norm
+fails positive homogeneity and hence sublinearity.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 10.
+-/
 
 public section
 

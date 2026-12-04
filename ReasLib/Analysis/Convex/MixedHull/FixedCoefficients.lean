@@ -9,6 +9,20 @@ module
 public import ReasLib.Analysis.Convex.MixedHull
 import Mathlib.Tactic
 
+/-!
+# Coefficients for finite mixed convex hulls
+
+A point lies in the mixed convex hull of two fixed finite families exactly
+when it is the sum of a convex combination of the point family and a
+nonnegative linear combination of the direction family. The coefficients
+are indexed by the original families, with only the point coefficients
+required to sum to one.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

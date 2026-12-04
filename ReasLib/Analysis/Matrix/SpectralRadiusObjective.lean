@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import ReasLib.Analysis.Matrix.GramOperator
+
+/-!
+# Spectral radius of a linear matrix family
+
+`Matrix.spectralRadiusObjective` maps a Euclidean coefficient vector to the
+real spectral radius of the associated linear combination of a fixed family
+of real symmetric matrices. The evaluation lemma writes the matrix as the
+sum of the coefficient matrices weighted by the coordinates of the vector.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 @[expose] public section
 

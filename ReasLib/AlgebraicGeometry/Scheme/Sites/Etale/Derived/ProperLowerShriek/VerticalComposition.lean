@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Pushforward.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ProperLowerShriek
 
+/-!
+# Vertically composing proper direct-image squares
+
+This file sets up two vertically composable commutative squares with proper
+vertical sides and separated, locally quasi-finite, locally finite-type
+horizontal maps. The six small étale sites carry the sheafification and
+derived category hypotheses for comparing the successive interactions of
+derived proper direct image and compactly supported pushforward with the
+one for the outer rectangle.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

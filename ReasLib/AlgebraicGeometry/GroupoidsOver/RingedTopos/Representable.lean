@@ -12,6 +12,18 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfCocontinuous
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Square
 public import ReasLib.CategoryTheory.Fibered.Representable.Comparison
 
+/-!
+# Ringed topoi and representable fibred groupoids
+
+This module collects the site-theoretic and categorical background for comparing
+fibred groupoids presented by schemes with the big sites of those schemes. It
+re-exports standard ringed sites on schemes, constructions for morphisms of
+ringed topoi associated with cocontinuous functors, and the 2-morphism framework
+for squares of ringed topoi. It also re-exports the framework for representable
+presentations of fibred groupoids and the smallness condition on compatible
+sections used in pushforward along their morphisms.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory Functor Opposite
 open FiberedCategoryOver.Groupoids

@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.UnitSquare
 public import Mathlib.MeasureTheory.Function.L1Space.AEEqFun
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Prod
+
+/-!
+# Divergence pairing on the unit square
+
+This module uses volume restricted to the square to form the `L¹` class of an
+integrable function. It pairs that class with a unit-square test field by
+integrating the product of its representative and the field's divergence, first
+in the second coordinate and then in the first.
+-/
 
 public section
 

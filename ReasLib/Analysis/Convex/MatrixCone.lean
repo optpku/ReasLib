@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Farkas
@@ -5,6 +11,19 @@ public import ReasLib.Analysis.Convex.PolarCone
 public import ReasLib.Analysis.Convex.SupportFunction
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Polar cones of homogeneous matrix inequalities
+
+For the cone defined by `Ax ≤ 0`, the polar consists of the functionals represented
+by `Aᵀ λ` with `λ ≥ 0` under the coordinate dot product. A Farkas implication
+characterizes membership in that transpose image. The support function of the
+original cone is the extended-real indicator of the polar.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+-/
 
 @[expose] public section
 

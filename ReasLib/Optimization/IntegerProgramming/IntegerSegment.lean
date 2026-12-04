@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.MixedInteger
@@ -10,6 +16,22 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lattice points on segments
+
+Reflection about the midpoint of a segment with integer endpoints preserves
+lattice points. It gives an interior lattice point in the first half whenever
+there is one anywhere in the interior, and a point strictly before the midpoint
+when there are two distinct interior lattice points. If the relative interior
+contains exactly one lattice point, it is the midpoint and the endpoint
+difference is twice an integer vector.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

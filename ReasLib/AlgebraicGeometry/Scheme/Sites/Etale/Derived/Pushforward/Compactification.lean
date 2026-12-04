@@ -15,6 +15,17 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.H
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
+/-!
+# Étale direct image along a compactification
+
+For a factorization of a separated morphism of finite type as an open
+immersion followed by a proper map, this module gives the adjunction
+between composition with the open immersion and pullback on small
+étale sites. It identifies the ordinary direct image with the composite
+of the two ordinary direct images and names the right-derived direct
+image along the open immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

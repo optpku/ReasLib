@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Algebra.Module.Injective
 
+/-!
+# Baer's criterion for injective modules
+
+This file states Mathlib's Baer criterion as an equivalence with injectivity on
+the left. An `R`-module is injective if and only if every linear map from a
+left ideal of `R` into the module extends to a linear map defined on `R`.
+-/
+
 @[expose] public section
 
 universe u v

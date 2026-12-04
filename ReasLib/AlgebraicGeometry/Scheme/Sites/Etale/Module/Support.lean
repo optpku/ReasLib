@@ -12,6 +12,15 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
 
+/-!
+# Prerequisites for support of étale sheaves of modules
+
+This module re-exports associated module constructions on the standard
+scheme sites, including the small étale site. It also collects presheaf
+submodules, the abelian category of sheaves of modules, restriction of
+schemes to open subsets, and right derived functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.StdSimplex
 public import ReasLib.Analysis.Convex.SupportFunction.CoordinatewiseMax
 public import ReasLib.Optimization.Proximal.SupportFunction
+
+/-!
+# Proximal mapping of the coordinatewise maximum
+
+The coordinatewise maximum is the support function of the standard simplex.
+For a positive weight `λ`, project `x / λ` onto that simplex in Euclidean
+coordinates and send each projection point `u` to `x - λ • u`. The
+resulting set is the proximal mapping of the weighted maximum at `x`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 public section
 

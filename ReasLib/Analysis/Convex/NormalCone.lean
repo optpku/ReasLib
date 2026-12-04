@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -6,6 +12,25 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import ReasLib.Analysis.Convex.Cone
 public import Mathlib.Data.Matrix.Mul
 public import ReasLib.Analysis.Convex.PolarCone.Topology
+
+/-!
+# Algebraic and coordinate normal cones
+
+At a point of a set, the algebraic normal cone consists of linear functionals
+that are nonpositive on every displacement from that point to another point of
+the set. Away from the set the normal cone is empty. In finite real coordinates
+the same membership condition is expressed by the dot product and yields a
+convex cone at each feasible point.
+
+The algebraic polar of a nonempty closed convex cone in finite dimensions is
+its normal cone at zero. Taking the origin normal cone of the polar in the
+primal space recovers the original cone.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 2 and 14.
+-/
 
 @[expose] public section
 

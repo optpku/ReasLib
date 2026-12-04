@@ -15,6 +15,15 @@ public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Injective
 public import ReasLib.Algebra.Module.Injective.Hull
 public import ReasLib.RingTheory.LocalRing.ResidueField.Surjective
 
+/-!
+# The kernel annihilator of a surjective ring map
+
+For a surjection `f : R →+* S` of commutative rings and an `R`-module `E`,
+`RingHom.kernelAnnihilator` bundles the submodule of elements of `E` killed by
+every element of `ker f` as an `S`-module. The scalar action comes from the
+identification of `R ⧸ ker f` with `S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

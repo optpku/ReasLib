@@ -10,6 +10,15 @@ public import Mathlib.Order.WithBotTop
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Local
 public import ReasLib.RingTheory.Depth
 
+/-!
+# Local completion and module depth
+
+This module re-exports the local rings and adically completed stalk rings used in
+affine algebraization, together with the extensions of the defining and maximal
+ideals. It also exports module depth via regular sequences and the order
+types obtained by adjoining top and bottom elements.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

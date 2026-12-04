@@ -9,6 +9,19 @@ module
 public import ReasLib.Analysis.Convex.Face.Direction
 import Mathlib.Tactic
 
+/-!
+# Representatives of extreme directions
+
+Any two direction vectors of the same half-line differ by a positive scalar.
+Consequently, a set with finitely many faces has a finite set of extreme directions
+such that every extreme direction is a positive multiple of one of them. The
+representatives are obtained by choosing a direction from each half-line face.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise Topology

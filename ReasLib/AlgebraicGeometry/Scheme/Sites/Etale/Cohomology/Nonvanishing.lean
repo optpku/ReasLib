@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.CategoryTheory.Limits.IsLimit
 
+/-!
+# Étale cohomology over finite étale inverse systems
+
+This module re-exports étale global sections and sheaf cohomology for use
+with locally ℓ-power-torsion coefficients. Its setup uses inverse systems
+of finite étale schemes over a quasi-compact, quasi-separated base, with
+constant degree prime to ℓ at each stage.
+-/
+
 @[expose] public section
 
 open CategoryTheory

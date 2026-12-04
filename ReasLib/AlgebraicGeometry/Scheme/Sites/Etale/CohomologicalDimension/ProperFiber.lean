@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.CategoryTheory.Sites.HigherDirectImage
 
+/-!
+# Proper morphisms, fiber dimension, and higher direct images
+
+This module re-exports the Krull dimension of the scheme-theoretic fiber
+over a point of the target, together with proper morphisms and pullback
+for the small étale site. It also exposes torsion conditions and the
+higher direct image functors for abelian sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf

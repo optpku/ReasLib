@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -8,6 +9,16 @@ Upstream source: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930b
 module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform
+
+/-!
+# The all-ones composition term and predecessor secants
+
+In the graph jet transform, the composition indexed by all ones evaluates the
+top stable coefficient on repeated first-order inverse-coordinate values.
+When the lower endpoint jets come from a predecessor function, this term
+equals the factorial-normalized secant of its order-$(r - 1)$ derivative
+minus the specified defect.
+-/
 
 public section
 

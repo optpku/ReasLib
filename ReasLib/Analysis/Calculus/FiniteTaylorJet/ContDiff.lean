@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,20 @@ public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Continuity
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 public import Mathlib.Analysis.Analytic.CPolynomial
+
+/-!
+# Continuous differentiability of Taylor jet composition
+
+A family of continuous multilinear maps with real scalar arguments is
+`C¹` if its value on the all-ones tuple is `C¹`. This identifies the
+regularity of a multilinear coefficient with that of its value on a
+single tuple.
+
+For two families of finite Taylor jets depending on a real parameter,
+coefficientwise `C¹` regularity is preserved by composition when the input
+jet has real scalar source. Each composed coefficient is computed as a
+finite sum of multilinear evaluations.
+-/
 
 public section
 

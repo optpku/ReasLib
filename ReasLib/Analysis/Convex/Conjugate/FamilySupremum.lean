@@ -11,6 +11,21 @@ import ReasLib.Analysis.Convex.FunctionClosure.Operations
 import ReasLib.Analysis.Convex.Conjugate.DomainSupport
 import ReasLib.Analysis.Convex.EpigraphHull.Recession
 
+/-!
+# Conjugates of pointwise suprema
+
+For a family of proper convex functions on real coordinate space, the conjugate of
+the pointwise supremum of their closures is the closed convex hull of the conjugates.
+For a nonempty finite family whose effective domains have a common closure, the
+conjugate of the original supremum equals the convex hull of the conjugates. Its
+value at each dual point is attained by a weighted sum of conjugate values with
+that point as barycenter.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
+
 public section
 
 namespace ERealConvex

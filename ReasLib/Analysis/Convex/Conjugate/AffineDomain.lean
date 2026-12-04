@@ -10,6 +10,21 @@ public import ReasLib.Analysis.Convex.Conjugate.DomainSupport
 public import ReasLib.Analysis.Convex.RecessionFunction.Lineality
 public import ReasLib.Analysis.Convex.SupportFunction.Affine
 
+/-!
+# Affine domains and recession linearity of Fenchel conjugates
+
+The effective domain of the conjugate of a closed proper convex function is
+affine exactly when the primal recession function is infinite outside its
+linearity space. The span of the conjugate's recession linearity space is
+orthogonal to the direction of the primal affine domain hull. For a closed
+function the dual identity also holds, giving complementary dimension
+formulas for the domain and lineality.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 13.
+-/
+
 public section
 
 namespace ERealConvex

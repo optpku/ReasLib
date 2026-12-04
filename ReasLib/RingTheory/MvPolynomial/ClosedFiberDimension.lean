@@ -14,6 +14,18 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 
+/-!
+# Polynomial maps for closed fibers
+
+This file defines two polynomial-ring maps used to study fiber dimension.
+The map `fiberDimHom` fixes the generators with `(i : ℕ) + r < n` and multiplies
+each remaining generator by `X 0`. The map `unequalComponentsHom` sends its
+two generators to `X 0 * X 1` and `X 0 * X 2`. Its fiber over the origin is
+defined by these two products and is the union of the plane `X 0 = 0` and
+the line `X 1 = X 2 = 0`. The ideals `planePrime` and `linePrime` define
+these two components over a field.
+-/
+
 universe u v
 
 noncomputable section

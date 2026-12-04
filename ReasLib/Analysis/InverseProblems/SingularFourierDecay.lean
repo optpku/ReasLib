@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import ReasLib.Analysis.InnerProductSpace.SingularSystem
+
+/-!
+# Algebraic decay of singular Fourier coefficients
+
+For an infinite singular system, the generalized Fourier coefficients of a vector
+are its inner products with the right singular vectors. Positive integer indexing
+starts with the singular vector at internal index zero. The exact algebraic decay
+condition requires the squared coefficient at each positive index `i` to equal
+`b * (i : ℝ) ^ (-q)`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

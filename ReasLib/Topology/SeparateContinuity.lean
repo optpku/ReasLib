@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Monoid
+
+/-!
+# Separate continuity of a rational function
+
+The function `separateContinuityExample` sends `(x, y)` to `xy / (x² + y²)`
+away from the origin and takes the value zero at the origin. The module proves
+that every one-variable section is continuous on the real line. A section
+with fixed coordinate zero is constant, and every other section has a
+strictly positive denominator.
+-/
 
 /-- The function `f(x,y) = xy / (x^2 + y^2)` for `(x,y) ≠ (0,0)`, and `0` at `(0,0)`. -/
 @[expose] public noncomputable def separateContinuityExample : ℝ × ℝ → ℝ :=

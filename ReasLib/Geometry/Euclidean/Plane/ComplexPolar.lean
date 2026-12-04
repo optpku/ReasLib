@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Analysis.Complex.PolarOrthonormal
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
+
+/-!
+# Complex polar coordinates in the Euclidean plane
+
+The standard real-linear isometry from `ℂ` to the Euclidean plane sends
+`r * exp (θ * I)` to the first coordinate vector rotated by `θ` and scaled
+by `r`.
+
+For two points approximated by polar vectors about a common center, a positive
+lower bound on both radii gives a lower bound on their distance. The bound is
+the larger of the absolute radial difference and the absolute principal angular
+difference scaled by twice the lower radius bound divided by `π`, less the
+two approximation errors.
+-/
 
 public section
 

@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteCoextension
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+/-!
+# Normalized dualizing complexes and finite local maps
+
+This module re-exports normalized dualizing complexes, finite coextension,
+and local ring homomorphisms. These are the ingredients for studying
+coextension along a local map whose target is a finite module over its
+source.
+-/
+
 @[expose] public section
 
 open CategoryTheory

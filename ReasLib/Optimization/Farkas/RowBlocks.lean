@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Farkas.Rows
+
+/-!
+# Farkas certificates for blocks of constraints
+
+These alternatives concern finite real linear systems with strict inequalities, weak
+inequalities, or equalities. When the weak tail is feasible, infeasibility of the
+system with a strict prefix is certified by nonnegative multipliers that cancel
+the normals, give a nonpositive weighted bound, and give positive weight to some
+strict row. Infeasibility of the weak tail alone has a certificate supported on
+the tail with a strictly negative weighted bound. For a system of weak inequalities
+and equalities, the multipliers on the equality rows may have either sign.
+-/
 
 open scoped BigOperators Matrix
 

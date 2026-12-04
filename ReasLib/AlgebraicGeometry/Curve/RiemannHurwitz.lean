@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 public import ReasLib.AlgebraicGeometry.Scheme.Differentials.FittingIdeal
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Ingredients for the Riemann–Hurwitz formula
+
+This module reexports the arithmetic-genus setup and the function-field
+degree and separability interfaces for curve morphisms. It brings them
+together with ramification and the Kähler different, the zeroth Fitting
+ideal sheaf of the relative differentials.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

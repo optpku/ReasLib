@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 
+/-!
+# Degrees of closed points
+
+For a variety `X` over a field `k`, `Scheme.Hom.closedPointDegree` assigns to
+each closed point `x` the degree of the residue field extension
+`κ(x)/k` induced by the structure morphism of `X`.
+-/
+
 universe u
 
 @[expose] public section

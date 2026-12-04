@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.Lift
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension.ExistenceObstruction
 
+/-!
+# Lifting modules over a first-order thickening of the base
+
+This module collects the first-order thickening interfaces for flatness over
+the base and isomorphism classes of flat lifts. It also exports lifts of
+module maps along the thickening and the Ext² existence-obstruction framework
+for module extensions with a prescribed infinitesimal map.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

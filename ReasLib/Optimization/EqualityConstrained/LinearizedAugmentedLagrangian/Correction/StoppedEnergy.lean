@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -13,6 +14,19 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Energy observables for finite stopped attempts
+
+The squared clipped gradient error, squared base step, and squared
+corrected displacement are measurable and integrable along a finite
+stopped path. Each is zero on inactive transitions and outside the
+horizon. Summing the squares along a sample path defines pathwise
+energies whose expectations equal the corresponding sums of integrals.
+
+The displacement energy is bounded by the base-step energy multiplied
+by the square of the corrected displacement factor.
+-/
 
 public section
 

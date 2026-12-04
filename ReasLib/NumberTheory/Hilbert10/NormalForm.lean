@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.NumberTheory.Diophantine.MvPolynomial
 public import ReasLib.RingTheory.MvPolynomial.RightRename
+
+/-!
+# Finite polynomial normal form for Diophantine relations
+
+A relation on a finite tuple of natural numbers is Diophantine exactly when it is
+the set of inputs for which a multivariate polynomial with integer coefficients
+vanishes at some tuple of natural-number witnesses. The input and witness
+variables occupy the two summands of the polynomial's variable type.
+
+The proof replaces Mathlib's Diophantine polynomial by a multivariate polynomial
+and renames its finitely many used witness variables to `Fin m`. The normal form
+for `Fin n` inputs then extends to any finite input type by reindexing.
+-/
 
 @[expose] public section
 

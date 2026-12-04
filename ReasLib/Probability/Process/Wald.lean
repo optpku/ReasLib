@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum
@@ -8,6 +14,25 @@ public import Mathlib.Probability.Process.Stopping
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Wald's identity for independent random counts
+
+For an integrable natural-valued count independent of the entire sequence of
+identically distributed integrable increments, the stopped sum is integrable
+and its expectation is the mean count times the common mean increment.
+
+With independent increments and square-integrable count and increments, the
+Blackwell–Girshick formula gives the variance of the stopped sum. Its two
+terms are the mean count times the common increment variance and the count
+variance times the square of the common increment mean. The proofs compute
+moments on the events where the count takes a fixed value and pass from
+finite truncations to the full sum.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

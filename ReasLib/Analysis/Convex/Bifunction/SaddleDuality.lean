@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction
@@ -6,6 +12,28 @@ public import ReasLib.Analysis.Convex.Bifunction.SaddleConjugate
 public import Mathlib.Analysis.Convex.Intrinsic
 import ReasLib.Data.EReal.Infimum
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Saddle conjugates and bifunction duality
+
+When the sectionwise conjugates of a kernel recover a bifunction and its
+coordinate adjoint, the upper and lower saddle conjugates give pairings of
+the inverse bifunction and the inverse adjoint, respectively. For an
+image-closed convex bifunction satisfying the inner-product equation,
+applying the inverse-adjoint operation twice recovers the original Fenchel
+pairing through sectionwise biconjugation. With the section recovery
+identities for the dual kernel, both of its saddle conjugates equal this
+pairing.
+
+Agreement of the upper and lower saddle conjugates at zero yields equality
+of the minimax and maximin values. The common value is finite when zero
+lies in the relative interior of both coordinate domains of the lower
+conjugate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 37.
+-/
 
 public section
 

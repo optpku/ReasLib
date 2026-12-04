@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,18 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.PeanoComparison
+
+/-!
+# Congruence modulo a power at zero
+
+The relation `EqModPow n f g` means that the difference of two real functions
+is bounded by a constant times `|ε| ^ n` on a neighborhood of zero.
+The module develops the arithmetic of these congruences, including sums,
+products, and multiplication by a power of the parameter. It also verifies
+proposed reciprocal, quotient, and positive square-root expansions from
+product or square identities under local continuity and nonvanishing or
+positivity hypotheses.
+-/
 
 public section
 

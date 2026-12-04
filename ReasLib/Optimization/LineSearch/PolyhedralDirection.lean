@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import ReasLib.Optimization.Constraints.Polyhedron
 public import ReasLib.Optimization.LineSearch.FeasibleStep
+
+/-!
+# Choosing feasible descent directions in a polyhedron
+
+For the constraints `Aᵀ x ≥ b`, the primal objective pairs the search
+direction with the gradient on the normalized feasible-direction set.
+Any such direction with a strictly negative pairing gives feasible
+descent. The dual objective is the negative Euclidean norm of
+`∇ f(x) - A λ`, with nonnegative multipliers on active constraints
+and zero multipliers on inactive constraints.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 11.
+-/
 
 @[expose] public section
 

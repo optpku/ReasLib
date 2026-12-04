@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -23,6 +24,19 @@ meta import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalReconstruc
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Exact rational interval certificates for ADMM
+
+Four rational tables give finite-memory certificates on adjoining closed
+intervals of the multiplier step size. The validity checks verify table
+dimensions and nonnegative weights, symmetry of endpoint storage,
+annihilation of constant modes by the descent matrices, and strict
+pivot bounds for the endpoint matrix tests.
+
+Together the four intervals give a certificate for every multiplier
+step size in `[3/2, 377/200]`, including the shared endpoints.
+-/
 
 public section
 

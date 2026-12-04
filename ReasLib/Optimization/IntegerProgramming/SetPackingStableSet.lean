@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SetFamily
 public import ReasLib.Combinatorics.SimpleGraph.IntersectionGraph
 public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Combinatorics.SimpleGraph.Clique
+
+/-!
+# Set packing as a stable-set problem
+
+The intersection graph of a Boolean matrix has columns as vertices, with
+two distinct columns adjacent if a row contains a true entry in both.
+A binary vector packs the row supports exactly when its support is a
+stable set of this graph.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.1.
+-/
 
 open scoped BigOperators
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Tactic.Push
+
+/-!
+# Connected sets and open separations
+
+A space admits a cover by two disjoint nonempty open sets exactly when its
+universal set fails to be preconnected. For a nonempty subset, disconnectedness
+is equivalent to such a separation by restrictions of ambient open sets.
+Two points lie in the same connected component exactly when a connected set
+contains both of them.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 2
+  (the separation criterion for nonempty subsets of metric spaces).
+-/
 
 @[expose] public section
 

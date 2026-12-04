@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Domain
 public import ReasLib.Analysis.Convex.Bifunction.SimpleExtension
+
+/-!
+# Saddle domains of simple extensions
+
+For a kernel that is finite on a product of nonempty sets `C ×ˢ D`, both the
+lower and upper simple extensions have first saddle domain `C` and second
+saddle domain `D`. These domains are determined by strict bounds on entire
+slices, above `-∞` in the first case and below `+∞` in the second.
+
+The saddle effective domain is therefore `C ×ˢ D` for each extension. Its
+nonemptiness gives properness in the sense of `IsProperSaddleFunction`.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,19 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.DirectImage.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseSystem
 
+/-!
+# Étale direct image in inverse systems
+
+A compatible family of morphisms between two inverse systems of schemes gives
+commutative squares at each transition. This module uses those squares to compare
+the two composites of pullback on the small étale sites and to identify the
+corresponding composites of direct image on abelian sheaves.
+
+For a cone over the base system, `baseConePullbackMap` uses the counit of the
+transition adjunction to compare pulling a transition direct image to the cone
+point with pulling the sheaf back along the later projection.
+-/
+
 @[expose] public section
 
 open CategoryTheory

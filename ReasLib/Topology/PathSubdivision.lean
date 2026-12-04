@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Path
@@ -6,6 +12,18 @@ public import Mathlib.Topology.Sets.OpenCover
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Tactic
+
+/-!
+# Subdivisions subordinate to open covers
+
+A path admits a finite, strictly increasing subdivision of its parameter interval such
+that each truncated path lies in a single member of a given open cover. For reparametrized
+subpaths, the module gives both a monotone sequence of break points eventually equal to 1
+and finite subdivision data.
+
+A continuous map from the unit square admits a finite grid with a common subdivision on
+both axes, with each closed cell mapping into one member of the cover.
+-/
 
 universe u v
 

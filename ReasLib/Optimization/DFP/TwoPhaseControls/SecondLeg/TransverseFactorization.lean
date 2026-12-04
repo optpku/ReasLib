@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,15 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseDerivative
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+
+/-!
+# Cubic bounds from transverse factorization
+
+When the derivative of the low second-leg gradient factor with respect to shape
+and height is the cube of signed scale times a continuous linear-map coefficient,
+the coefficient is bounded locally. A single positive constant therefore bounds
+the derivative norm by a multiple of the absolute scale cubed near `(0, 2, 1)`.
+-/
 
 public section
 

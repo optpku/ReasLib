@@ -21,6 +21,28 @@ public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
+/-!
+# Eigenvalues and spectral formulas for matrices
+
+This module develops orthogonal diagonalization and decreasing eigenvalue
+coordinates for real symmetric matrices. It bounds unit-vector quadratic
+forms by the largest eigenvalue and gives simultaneous orthogonal
+diagonalizations for commuting real symmetric matrices, including formulas
+for trace pairings in a common eigenbasis.
+
+For Hermitian matrices, the trace of a matrix function is the sum of the
+scalar function on the eigenvalues with multiplicity, and the real spectral
+radius is the supremum of their absolute values. For real symmetric
+matrices the sum of absolute eigenvalues defines the Schatten one norm
+and its unit ball.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapters 6 and 7.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Matrix Matrix.Norms.Frobenius RealInnerProductSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -6,6 +12,22 @@ public import Mathlib.Data.EReal.Operations
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Stepsize rules for conditional gradient
+
+The predefined rule uses `2 / (k + 2)` at iteration `k`. The adaptive rule
+divides the current gap by the smoothness constant times the squared direction
+norm and caps the result at one. It uses a full step when that denominator
+vanishes and belongs to `[0, 1]` whenever the gap is nonnegative.
+
+Exact line-search stepsizes minimize the composite objective along the segment
+from the current iterate to the search point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

@@ -18,6 +18,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.FinitePresentation
 
+/-!
+# Imports for projective deformations
+
+This module reexports the theory of flat and proper morphisms, thickenings, and morphisms of
+finite presentation. It also exports relative ampleness, graded powers of invertible sheaves,
+higher direct images, and results on finite presentation and base change for relative Proj.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

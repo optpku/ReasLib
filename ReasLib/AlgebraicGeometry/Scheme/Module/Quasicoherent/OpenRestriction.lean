@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Abelian.SerreQuotient
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.CategoryTheory.Equivalence
 
+/-!
+# Tools for restricting quasi-coherent modules to opens
+
+This module re-exports the quasi-coherent pullback setting and the support
+of a module sheaf, defined by its nonzero stalks. It also exposes the
+categorical machinery for Serre quotients and their exact quotient
+functors, alongside quasi-compact morphisms and equivalences.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.DivergencePairing
 
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
+
+/-!
+# The Sobolev space W¹,¹
+
+On a Euclidean open set, `W11` is the submodule of scalar and vector `L¹`
+pairs satisfying the weak gradient identity. Pairing the scalar component
+with the divergence of an admissible test field gives the negative integral
+of the inner product of the vector component with that field.
+
+The module provides the two projections, their linearity laws, and the
+integral of the norm of the weak gradient.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

@@ -9,6 +9,21 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
 
+/-!
+# The `L²` inner product of periodic functions
+
+For continuous one-periodic complex functions, integrating `f * conj g`
+over `[0, 1]` defines a Hermitian inner product, linear in the first
+argument. This module defines orthogonality, the associated `L²` norm
+and distance, and convergence in that distance. It proves Cauchy–Schwarz
+and Pythagoras and shows that the first exponential mode has norm one
+and is orthogonal to the constant mode.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 5.2.
+-/
+
 @[expose] public section
 
 /-- The integral pairing of continuous one-periodic complex functions, linear in the first argument. -/

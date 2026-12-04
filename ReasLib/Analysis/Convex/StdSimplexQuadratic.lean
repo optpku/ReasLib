@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
@@ -7,6 +13,20 @@ public import ReasLib.Analysis.Normed.Lp.PiLp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The quadratic prox function on the standard simplex
+
+The quadratic prox function is half the sum of squared deviations from
+the uniform coordinate `1 / n`. On the simplex the sum of squared deviations
+equals the sum of squared coordinates minus `1 / n`. The module proves the
+prox-diameter bound `1 - 1 / n` and strong convexity with modulus one in the
+coordinate supremum norm.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 6.
+-/
 
 public section
 

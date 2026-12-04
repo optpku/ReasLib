@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.FDeriv.Matrix
@@ -16,6 +22,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+
+/-!
+# Local convergence of rank-one Broyden iteration
+
+For a system of nonlinear equations, sufficiently small errors in the starting
+point and its initial Jacobian approximation give a well-defined rank-one Broyden
+iteration under the local quasi-Newton assumptions. An operator-norm bound on the
+update controls the Jacobian error on a Lyapunov domain and gives linear convergence.
+Square summability of the secant error ratios then gives Q-superlinear convergence
+to the selected zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Optimization.LeastSquares.NormalEquation
 import ReasLib.Optimization.Algorithms.TrustRegion.LeastSquares
 import ReasLib.Optimization.Algorithms.TrustRegion.Optimality
+
+/-!
+# Levenberg–Marquardt steps and the least-squares trust region
+
+A feasible step globally minimizes half the squared linearized residual norm
+on a ball of positive radius exactly when it has a nonnegative multiplier
+satisfying the shifted normal equation and complementary slackness. A solution
+of the normal equation with positive damping minimizes the model on the ball
+whose radius is the norm of that step.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 public section
 

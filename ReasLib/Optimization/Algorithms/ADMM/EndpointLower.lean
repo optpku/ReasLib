@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Convergence
@@ -5,6 +11,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineCe
 import ReasLib.Optimization.Algorithms.ADMM.ImageConvergence
 import ReasLib.Optimization.Algorithms.ADMM.Period48.Endpoint
 import Mathlib.Tactic.NormNum
+
+/-!
+# A lower bound on the uniform convergence endpoint for ADMM
+
+An affine finite-memory certificate gives uniform convergence of exact
+two-block ADMM for positive multiplier step sizes up to and including
+`377 / 200 + 1 / 100000000`. This puts the uniform convergence endpoint
+strictly above `377 / 200`.
+-/
 
 public section
 

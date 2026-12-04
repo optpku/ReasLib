@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Sites.DerivedConstantInte
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Sites.DerivedLowerShriek
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived sections of abelian sheaves on algebraic stack sites
+
+This module re-exports sections and global sections of abelian sheaves, right-derived
+sections, and comparison maps for functors of sites. It also re-exports the derived
+lower shriek and its compatibility with the constant integer sheaf for the lisse-étale
+and flat-fppf site inclusions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.GroupoidsOver CategoryTheory

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Hessian.Operator
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.Algebra.Module.Equiv
+
+/-!
+# The Newton decrement
+
+The Newton decrement is the square root of the inverse-Hessian quadratic form
+on the gradient of a real-valued function on a real Hilbert space. The definition
+uses the totalized inverse of the Hessian operator. The scoped notation
+`λ[f; x | hx]` expresses the same quantity at a point of a domain with a
+positive-definite Hessian.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 5.
+-/
 
 public section
 

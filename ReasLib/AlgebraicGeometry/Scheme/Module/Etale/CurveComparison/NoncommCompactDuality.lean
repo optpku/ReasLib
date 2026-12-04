@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompactCharacters
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+/-!
+# Imports for compact character duality
+
+This module re-exports the compact character interface for finite, possibly
+noncommutative coefficient rings, together with restriction and extension of
+scalars for modules.
+-/
+
 @[expose] public section
 open CategoryTheory Opposite
 noncomputable section

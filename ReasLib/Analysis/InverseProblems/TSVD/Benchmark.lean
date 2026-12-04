@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Power-law benchmarks for truncated singular value decomposition
+
+The estimation benchmark floors a real power-law profile to obtain a
+truncation index. The module gives the filter threshold associated with
+that integer index, the power-law benchmark for the threshold, and the
+constant in the expected squared estimation-error benchmark. The
+discrepancy principle has a separate real index benchmark with the same
+exponent on the noise variance divided by sample size and a different
+coefficient.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

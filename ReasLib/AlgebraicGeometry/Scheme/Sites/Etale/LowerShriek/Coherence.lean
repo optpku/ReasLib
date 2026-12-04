@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.BaseChange
 
+/-!
+# Composition and base-change setup for étale compact supports
+
+This module reexports the composition isomorphisms for pullback of small
+étale objects and ordinary direct image of abelian sheaves, together with
+the cartesian-square setup for direct image with compact support. The
+local setup records a triple of composable morphisms and a pair of
+vertically composable cartesian squares for separated, locally
+finite-type morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

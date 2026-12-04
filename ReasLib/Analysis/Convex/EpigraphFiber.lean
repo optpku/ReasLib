@@ -9,6 +9,23 @@ Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
 public import ReasLib.Analysis.Convex.RecessionCone.Topology
 import Mathlib.Topology.Order.Monotone
 
+/-!
+# Vertical sections of projected epigraphs
+
+For a map `A` and an objective `h`, the projected epigraph records the
+pairs `(A x, t)` with `h x ≤ t`. On a nonempty fiber of `A`,
+the objective attains its minimum exactly when the vertical section is a
+principal upper set.
+
+For a real-valued objective, a closed convex projected epigraph with no
+downward recession direction has vertical sections that are either empty
+or closed upper half-lines.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
+
 public section
 
 /-- If `x0` minimizes `h` on the fiber `A x = y`, then the vertical section of `F`

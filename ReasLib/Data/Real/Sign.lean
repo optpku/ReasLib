@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Real.Sign
+
+/-!
+# The sign of a real number
+
+Multiplying a real number by its sign gives its absolute value, and the
+absolute value of the sign is at most one. These identities supply the
+coordinatewise sign choice in the support function of the sup-norm unit ball.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

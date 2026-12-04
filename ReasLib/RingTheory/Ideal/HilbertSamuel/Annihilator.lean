@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.Module.Support.Annihilator
 public import ReasLib.RingTheory.Module.Support.FiniteLength
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Hilbert–Samuel invariants and module support
+
+This module re-exports the Hilbert–Samuel polynomial constructions and the
+multiplicity defined from the normalized leading coefficient. It also brings
+together module Krull dimension, support, annihilators, and finite length for
+studying these invariants over the quotient by a module's annihilator.
+-/
+
 @[expose] public section
 
 universe u v

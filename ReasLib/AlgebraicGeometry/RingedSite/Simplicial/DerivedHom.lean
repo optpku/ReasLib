@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Simplicial.Cartesian
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Flat
 
+/-!
+# Cartesian modules and flatness for simplicial ringed sites
+
+This module re-exports the restriction comparisons for module sheaves on
+simplicial ringed sites and for their unbounded derived categories. It also
+re-exports the theory of flat morphisms of ringed topoi, where flatness means
+that extension of scalars along the inverse-image structure map is exact.
+-/
+
 @[expose] public section
 
 open CategoryTheory

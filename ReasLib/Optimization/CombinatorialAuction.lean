@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SetFamily
+
+/-!
+# Combinatorial auction winner determination
+
+Each bid specifies a bundle of objects and a real value. Grouping bids
+by object gives a set-packing formulation in which accepted bids are
+selected by a binary vector and each object belongs to at most one
+accepted bundle. The attainable auction values are the totals of the
+selected bid values over feasible selections.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 public section
 

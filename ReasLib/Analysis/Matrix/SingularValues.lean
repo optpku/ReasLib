@@ -14,6 +14,24 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Logic.Equiv.Fin.Basic
 
+/-!
+# Singular values of real matrices
+
+The singular values of a real rectangular matrix are nonnegative and ordered
+decreasingly. They are related to the eigenvalues of the Gram matrix
+`Aᵀ * A` by squaring, and the first singular value gives the Euclidean
+operator norm. The singular-value sequence vanishes beyond the smaller
+matrix dimension, so it can be represented by a finite vector.
+
+The module identifies the sum of squared singular values with the trace
+of the Gram matrix, and provides a rectangular diagonal matrix with the
+same singular values and trace pairing formulas for such diagonal matrices.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator

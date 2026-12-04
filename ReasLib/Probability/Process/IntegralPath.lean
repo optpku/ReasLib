@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Integral.FundamentalTheorem
 public import ReasLib.Probability.Process.FiniteVariation
 import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import ReasLib.MeasureTheory.Integral.Variation
+
+/-!
+# Indefinite integral paths and their variation
+
+Integrating a locally integrable real function from zero to nonnegative time
+gives a continuous path of locally bounded variation. Its total variation on
+a compact interval is the integral of the absolute value of the integrand
+there. The module also defines the accumulated drift of a real process by
+integrating its sample paths in time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 21 and 25.
+-/
 
 public section
 

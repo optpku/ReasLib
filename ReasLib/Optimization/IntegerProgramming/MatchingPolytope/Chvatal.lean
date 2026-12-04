@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.IncidenceSums
@@ -13,6 +19,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Chvátal rank of the matching degree system
+
+Rounding nonnegative combinations of degree and nonnegativity constraints
+produces the odd-set blossom inequalities. One Chvátal closure of the degree
+relaxation therefore gives the matching polytope.
+
+The degree system has rank zero for bipartite graphs and rank one for
+nonbipartite graphs. In the latter case, assigning weight one half to the
+edges of an odd cycle gives a point that satisfies the degree constraints
+and violates a blossom inequality.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 public section
 

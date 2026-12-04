@@ -11,6 +11,14 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Point
 
+/-!
+# Imports for countable isomorphism loci
+
+This module reexports countability and algebraically closed fields together with
+finite type scheme morphisms and the spectrum of a field as the terminal object in
+the category of schemes over that field.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -9,6 +9,14 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
+/-!
+# Matrix determinants and adjugates
+
+This module re-exports Mathlib's square-matrix determinant and its algebraic
+properties, along with Cramer's rule and the adjugate. The adjugate identities
+relate multiplication by a matrix to scalar multiplication by its determinant.
+-/
+
 @[expose] public section
 
 universe u

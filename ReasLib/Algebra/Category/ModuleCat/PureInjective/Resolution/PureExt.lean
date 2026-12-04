@@ -12,6 +12,14 @@ public import ReasLib.Algebra.Category.ModuleCat.PureInjective.Resolution
 public import ReasLib.Algebra.Category.ModuleCat.PureProjective.Resolution.HomComplex
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
 
+/-!
+# Integer-indexed pure injective coresolutions
+
+For use with the Hom complex in pure Ext, a pure injective coresolution is viewed as an
+integer-indexed cochain complex. Its terms and differentials in nonnegative degrees come
+from the original coresolution, and its terms in negative degrees are zero.
+-/
+
 @[expose] public section
 
 noncomputable section

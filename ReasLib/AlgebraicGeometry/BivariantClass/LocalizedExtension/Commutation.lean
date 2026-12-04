@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.LocalizedExtension
 public import ReasLib.AlgebraicGeometry.BivariantClass.Commutation
 public import ReasLib.AlgebraicGeometry.ChowCohomology.Restriction
 
+/-!
+# Imports for commutation of localized extensions
+
+This module re-exports the bivariant modules for localized extension and
+commutation, together with the restriction module for Chow cohomology. These
+imports cover closed covers in Chow theory and composition of bivariant classes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

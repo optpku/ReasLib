@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Completeness
 
+/-!
+# Derived completion on a ringed site
+
+This module re-exports the imports for derived completeness on a ringed site. They cover
+localization away from a section, the ideals of sections associated to an ideal sheaf,
+and sequential homotopy limits characterized by Milnor triangles.
+-/
+
 @[expose] public section
 
 open CategoryTheory SheafOfModules.RingedSite

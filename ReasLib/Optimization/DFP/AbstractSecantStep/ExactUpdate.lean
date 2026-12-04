@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Optimization.DFP.AbstractSecantStep
 public import ReasLib.Optimization.DFP.InverseUpdate.Scaling
+
+/-!
+# Scale invariance of the abstract inverse DFP update
+
+With inverse Hessian `H`, gradient `g`, and secant matrix `A`, both secant vectors
+share the same step-length factor. Cancelling it gives an exact rank-two formula
+in terms of `v = H g` and `w = A v`. Thus two abstract steps with the same
+`H`, `g`, and `A` give the same next inverse Hessian regardless of their
+positive step scales.
+-/
 public section
 
 open scoped Matrix

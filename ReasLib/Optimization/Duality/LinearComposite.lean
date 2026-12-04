@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
@@ -10,6 +15,20 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 public import ReasLib.Optimization.Duality.FenchelRockafellar
 import ReasLib.Optimization.Problems.ADMM.LinearComposite
+
+/-!
+# Duality for linear-composite objectives
+
+The objective `f x + g (A x)` is split into a separable objective and the
+indicator of the graph of `A`. The graph's support function restricts the
+Fenchel dual to the functionals that annihilate the graph.
+
+Under the dual-based proximal-gradient hypotheses, this formulation gives
+equality of the primal infimum and the Lagrange dual supremum, and the dual
+maximum is attained. Strong convexity of `f` makes the dual gap bound
+`σ / 2` times the squared distance from a primal point recovered by conjugate
+maximization to a primal minimizer.
+-/
 
 public section
 

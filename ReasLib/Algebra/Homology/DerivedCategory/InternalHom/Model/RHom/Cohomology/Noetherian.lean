@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Derived Hom cohomology over Noetherian rings
+
+This module re-exports the cohomology of the canonical module `RHom` and its
+comparison with shifted derived morphisms, along with injective amplitude for
+derived module complexes and degreewise conditions on cohomology. It also
+re-exports Mathlib's category of finitely generated modules and its definitions
+of Noetherian rings and modules.
+-/
+
 @[expose] public section
 
 universe u

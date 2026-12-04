@@ -11,6 +11,19 @@ public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 public import Mathlib.Algebra.Homology.Homotopy
 
+/-!
+# Differential forms on a completed inseparable extension
+
+The relative Kähler one-forms on the completed extension are quotiented by the
+divided-power differentiation relations for the base ideal and the new coordinate.
+The universal derivation followed by this quotient gives the derivation with values
+in divided-power one-forms.
+
+Positive-degree forms are the adic completions of the exterior powers of these
+one-forms. Degree zero is the completed extension ring itself. The terms with
+coefficients are completed tensor products of the coefficient module with these forms.
+-/
+
 public section
 
 open CategoryTheory

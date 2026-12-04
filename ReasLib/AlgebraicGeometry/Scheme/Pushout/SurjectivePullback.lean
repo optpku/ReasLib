@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Scheme
 public import ReasLib.RingTheory.Pullback.Spectrum
 
+/-!
+# Spectra of surjective ring pullbacks
+
+This module re-exports the scheme API and the prime-spectrum diagram associated
+to a surjective ring pullback. The two ring projections induce maps from the
+spectra of the two factors to the spectrum of the pullback ring. The maps
+from the common target ring induce the other two sides of the diagram.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

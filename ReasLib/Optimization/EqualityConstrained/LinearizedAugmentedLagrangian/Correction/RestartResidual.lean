@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -16,6 +17,20 @@ public import Mathlib.Probability.Independence.Integration
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Residual bounds for the first successful corrected LALM attempt
+
+Within each attempt, independence of the uniform selector from the trajectory
+gives a bound on the squared KKT residual integrated over successful paths.
+Independence across attempts lets that bound pass to the first successful
+attempt by summing over the disjoint first-acceptance events.
+
+Under the localization hypotheses the returned primal and multiplier are almost
+everywhere measurable. Their mean squared residual is at most the stochastic
+complexity constant divided by `(1 - confidence) * (K - 1)`, yielding a stochastic
+approximate KKT pair at the confidence-adjusted iteration threshold.
+-/
 
 public section
 

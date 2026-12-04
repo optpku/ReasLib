@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Affine.BoundedBelow
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 
+/-!
+# Upper shriek on schemes and over rings
+
+This module re-exports upper shriek defined using compactifications and
+upper shriek for derived categories of modules over rings. It also exposes
+the bounded-below quasi-coherent theory on affine schemes and the
+bounded-below model of the right adjoint to derived pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.IntervalExtension
@@ -6,6 +11,18 @@ public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import Mathlib.Topology.MetricSpace.Pseudo.Real
 public import ReasLib.MeasureTheory.Integral.UniformConvergence
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+
+/-!
+# Uniform limits of derivatives on closed intervals
+
+Uniform convergence of derivatives on a real closed interval, together with
+convergence at one point, gives uniform convergence of the functions. The
+limit is reconstructed by integrating the limiting derivative from that
+point. The same argument gives a version for within derivatives of
+continuously differentiable functions. For a series, summable sup norms of
+the derivatives give uniform convergence of the derivative series, and
+convergence at one point then yields termwise differentiation.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Diagram
 public import Mathlib.CategoryTheory.Limits.Indization.Category
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Constructible étale sheaves and essentially constant diagrams
+
+This module re-exports constructibility for sheaves of sets, abelian groups, and
+modules alongside the ind-object category and the cone and cocone descriptions of
+essentially constant diagrams. The scheme setting for these notions is
+quasi-compact and quasi-separated.
+-/
+
 @[expose] public section
 
 open CategoryTheory

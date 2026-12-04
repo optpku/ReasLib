@@ -27,6 +27,21 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.Order.Preorder.Finite
 
+/-!
+# Orbits of groupoid schemes with finite structure maps
+
+The orbit of a point in the object scheme is the image under the target map
+of the fiber of the source map over that point. A finite source map gives
+finite orbits, and composition of arrow points gives transitivity of orbit
+membership.
+
+When both the source and target maps are finite, distinct points in an orbit
+are incomparable in the specialization order. The proof lifts a specialization
+along the closed source map and uses discreteness of the target fibers to
+obtain a strict specialization within the finite orbit, contradicting
+minimality of the chosen point.
+-/
+
 @[expose] public section
 
 universe u

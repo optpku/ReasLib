@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedOutput
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRestartCost
+
+/-!
+# Certificates for finite stopped LALM restarts
+
+A certified restart attaches a finite success and residual certificate to each
+attempt. The certificates give success probability at least `1 - confidence` and
+bound the success-restricted second moment of the independently selected residual.
+
+For confidence in `(0, 1)`, the attempt count has a geometric tail and the restart
+terminates almost surely. Expected active transitions and work are bounded by the
+corresponding single-attempt budgets divided by `1 - confidence`. The work bounds
+count stochastic gradients, constraints, Jacobians, base linear-system solves,
+and localization membership tests.
+-/
 
 public section
 

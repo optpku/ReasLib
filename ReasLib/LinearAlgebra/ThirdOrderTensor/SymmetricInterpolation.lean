@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.ThirdOrderTensor.Interpolation
@@ -7,6 +12,20 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Symmetric third-order tensor interpolation
+
+A symmetric tensor interpolates vector data `a i` at sites `s i` when contraction against
+`s i` in both of its last two indices gives `a i`. The module constructs symmetric tensors
+by summing rank-one products with a coefficient vector in each of the three slots in turn
+and the site vector in the other two slots.
+
+For linearly independent sites, evaluating these combinations at the sites gives a linear
+equivalence from coefficient families to data families. Applying its inverse yields the
+unique symmetric interpolant of least full Frobenius norm. The minimizing property follows
+from orthogonality to symmetric tensors with zero data.
+-/
 
 public section
 

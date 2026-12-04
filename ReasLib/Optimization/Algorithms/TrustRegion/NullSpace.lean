@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -5,6 +11,25 @@ public import ReasLib.Analysis.Matrix.Pseudoinverse
 public import ReasLib.Optimization.Algorithms.TrustRegion.Subproblem
 public import ReasLib.Optimization.EqualityConstrained.NullSpace
 public import ReasLib.Optimization.EqualityConstrained.NullSpaceBasis
+
+/-!
+# Null-space trust-region method for equality constraints
+
+The stopping residual adds the constraint residual norm and the norm
+of the gradient projected into null-space coordinates. Each active stage
+tests the incoming penalty against a threshold computed from the normal
+step and the Jacobian pseudoinverse. The trial step must give sufficient
+model reduction in terms of both feasibility and the reduced gradient,
+using the radius left after the normal step.
+
+The actual-to-predicted reduction ratio governs acceptance of the trial
+point and selection of the next trust-region radius.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

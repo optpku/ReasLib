@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Uniform
@@ -5,6 +11,20 @@ public import ReasLib.Probability.GibbsSampler
 public import ReasLib.Probability.Ising
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Gibbs sampling for the finite Ising model
+
+Every single-site conditioning fiber has positive mass under the Ising Boltzmann
+law. A Gibbs update changes only the selected spin, with a logistic conditional
+probability determined by its neighbors. On a nonempty site space, the transition
+matrix for a uniformly chosen update site averages these single-site transition
+weights.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

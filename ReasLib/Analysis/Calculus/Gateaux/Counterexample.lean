@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gateaux.LineDeriv
@@ -10,6 +15,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A Gâteaux differentiable map that fails to be continuous
+
+The function on the Euclidean plane given by `x³ y / (x⁶ + y²)` off the
+origin and zero at the origin has derivative zero along every line through
+the origin. Along the cubic curve `(t, t³)` its value is one half for every
+nonzero `t`. This proves discontinuity and hence failure of Fréchet
+differentiability. The module also transports the example to a one-dimensional
+Euclidean codomain.
+-/
 
 @[expose] public section
 

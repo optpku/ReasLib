@@ -23,6 +23,30 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+/-!
+# Effective and finite domains of extended-real functions
+
+The effective domain consists of points with value below positive
+infinity and is the projection of the epigraph with real heights. The
+finite domain restricts this set to real values. For functions that avoid
+negative infinity, the effective domain of a sum is the intersection of
+the summands' effective domains. Finite domains obey the analogous
+intersection formula for pointwise sums, and composition pulls domains
+back along the argument map.
+
+For a bifunction, the domain records the inputs whose slices have
+nonempty effective domain. The module also gives sequential criteria for
+continuity on a domain and shows that short rays from interior points
+stay in the domain.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2nd ed., 2017), Chapters 1, 8, and 9.
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 2, 3, and 5.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 39.
+-/
+
 @[expose] public section
 
 universe u v

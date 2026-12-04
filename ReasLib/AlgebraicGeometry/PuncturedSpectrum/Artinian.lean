@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 
+/-!
+# Punctured spectra and Artinian local cohomology
+
+This module collects results on Artinian local cohomology alongside the construction of
+the punctured spectrum of a local ring. It also re-exports results on global sections of
+scheme modules and the category of coherent sheaves of modules on a ringed space.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

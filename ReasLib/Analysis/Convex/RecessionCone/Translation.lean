@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import ReasLib.Analysis.Convex.PositiveCone.Convexity
 import Mathlib.Tactic.Abel
+
+/-!
+# Translation recession cones
+
+The translation recession cone consists of displacements whose left
+translations carry a set into itself. It contains zero and is closed under
+addition. For a real convex set it is convex and stable under positive
+scaling, and natural multiples of its directions generate points in the
+original set from each of its points.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

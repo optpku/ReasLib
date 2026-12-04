@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
 
+/-!
+# Monoidal derived pullback for ringed spaces
+
+This module re-exports derived pullback and derived tensor products of modules on ringed spaces,
+together with the monoidal structure on ordinary pullback of module sheaves. It also re-exports
+the ringed-site construction of strong monoidal derived pullback using K-flat complexes with flat
+terms and an invertible comparison with ordinary pullback.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory
 noncomputable section

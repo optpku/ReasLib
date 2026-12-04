@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
 public import ReasLib.Optimization.LinearProgramming
+
+/-!
+# Objective thresholds as linear constraints
+
+The extra row `-c ⬝ᵥ x ≤ -z` encodes that a feasible point attains
+at least the objective level `z`. The module gives the matrix and
+right-hand side for a fixed threshold and splits their products with
+row multipliers into the original and extra-row contributions.
+
+A second formulation puts the objective level among the variables, so
+feasibility of the pair `(z, x)` means that `x` is feasible and its
+objective value is at least `z`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 3.3.
+-/
 
 open scoped BigOperators Matrix
 

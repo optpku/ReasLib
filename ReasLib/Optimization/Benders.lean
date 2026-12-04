@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Optimization.Optimality.OptimalValue
 import Mathlib.Tactic.Linarith
+
+/-!
+# Benders reformulation by feasibility and optimality cuts
+
+Fixing a master variable gives a linear subproblem with a residual
+right-hand side. Feasibility cuts describe the projection onto the
+master variable, while optimality cuts bound the auxiliary objective
+variable. If the cuts recover both the feasible projection and the
+subproblem value, the original and master problems have equal
+extended-real suprema. The reformulation applies to both inequality
+and equality subproblem constraints.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 8.
+-/
 
 public section
 

@@ -8,6 +8,17 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
 
+/-!
+# Exceptional inverse image on the small étale site
+
+Exceptional inverse image is the right adjoint to derived pushforward with
+compact support. This file records the compactification hypotheses for that
+pushforward along a separated finite-type morphism, including the Kan
+extensions for extension by zero along the open part and the right
+derived direct image along the proper part. The section on torsion repeats
+the compactification setup for a morphism presented explicitly over the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory

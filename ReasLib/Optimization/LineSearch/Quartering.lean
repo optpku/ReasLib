@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Quartering trials for linearly constrained search
+
+The trial sequence starts at the larger of twice the previous step length
+and a prescribed parameter. Each subsequent trial divides the preceding
+length by four. The first-acceptance predicate records the selected length
+and its quartering count, together with rejection of every earlier trial.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 11.
+-/
 
 public section
 

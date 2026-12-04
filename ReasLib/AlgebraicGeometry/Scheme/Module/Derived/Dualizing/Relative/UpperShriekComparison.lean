@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Pseu
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Dualizing
 
+/-!
+# Exceptional inverse image and relative dualizing sheaves
+
+This module brings together the compactification-based exceptional inverse
+image pseudofunctor and the exceptional inverse image imports using dualizing
+complexes. It also re-exports the relative dualizing sheaf framework, including
+restriction maps for sections on nested affine opens.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Combinatorics.Clutter
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Order.Minimal
 public import Mathlib.Order.Preorder.Finite
+
+/-!
+# Blockers of finite set families
+
+A transversal is a subset of the ground set that meets every member of a family.
+The blocker consists of the inclusion-minimal transversals and is itself a clutter
+on the same ground set. Every transversal contains a member of the blocker.
+
+For a clutter, taking the blocker twice recovers the original family.
+-/
 
 public section
 

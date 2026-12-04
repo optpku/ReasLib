@@ -10,6 +10,18 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.Topology.Algebra.Ring.Basic
 
+/-!
+# Topologically finite type algebras and homomorphisms
+
+An algebra `A` over `R` is topologically of finite type if some polynomial algebra
+`MvPolynomial (Fin n) R` admits an `R`-algebra map to `A` with dense range.
+Equivalently, finitely many elements generate a dense `R`-subalgebra of `A`.
+
+For a ring homomorphism, the condition uses the algebra structure it induces
+on the target. For an algebra homomorphism, it is the condition on the
+underlying ring homomorphism.
+-/
+
 @[expose] public section
 
 universe u v w

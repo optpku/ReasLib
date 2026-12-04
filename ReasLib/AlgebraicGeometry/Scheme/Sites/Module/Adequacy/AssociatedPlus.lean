@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Adequacy.Adjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Adequacy.Category
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
 
+/-!
+# Bounded-below derived functors and adequate module sheaves
+
+This module collects the imports for studying association in the bounded-below
+derived setting. It brings together quasicoherent pullback and its behavior
+with respect to quasi-isomorphisms, the association–restriction adjunction
+for adequate modules, and the functor from the bounded-below homotopy category
+to the bounded-below derived category induced by an additive functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

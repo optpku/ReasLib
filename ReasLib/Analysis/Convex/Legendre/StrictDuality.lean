@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Legendre.Subdifferential
 public import ReasLib.Analysis.Convex.ProperFunctionOn.Jensen
 public import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import Mathlib.Tactic
+
+/-!
+# Essential strict convexity and Fenchel duality
+
+A closed proper convex function on finite real coordinates is essentially
+strictly convex if and only if its Fenchel conjugate is essentially smooth.
+A slope supporting the original function at two points makes the function
+affine along their segment. Fenchel–Young equality exchanges points and
+supporting slopes, relating uniqueness of the supporting point to uniqueness
+of the conjugate subgradient.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 26.
+-/
 
 @[expose] public noncomputable section
 namespace ReasLib

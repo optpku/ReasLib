@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -11,6 +16,19 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.BinaryWeights
 import ReasLib.Optimization.LinearProgramming.Duality
 import all ReasLib.Optimization.LinearProgramming
+
+/-!
+# Lagrangian relaxations of generalized assignment
+
+For binary assignments with machine-independent item sizes, relaxing the
+item assignment constraints gives one knapsack problem per machine.
+Relaxing machine capacities instead gives an independent choice for each
+item, including the option to leave it unassigned.
+
+The Lagrangian dual values are infima over nonnegative multipliers. The
+capacity dual equals the ordinary linear programming relaxation value and,
+for nonnegative capacities, bounds the assignment dual from above.
+-/
 
 open scoped BigOperators Matrix
 

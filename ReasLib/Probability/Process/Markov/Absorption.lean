@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -9,6 +15,21 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Tactic.Finiteness
 import Mathlib.Tactic.Linarith
+
+/-!
+# Absorbing a Markov chain at a state
+
+Replacing the row at `a` in a stochastic matrix by the point mass at `a`
+makes that state absorbing. The absorbed chain's mass at an endpoint
+`w ≠ a` equals the original chain's probability of reaching `w` at that
+time while avoiding `a` throughout. Summing over these endpoints gives
+the total mass outside `a`, which tends to zero when the original chain
+hits `a` almost surely from every starting state.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

@@ -13,6 +13,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.M
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.QuasiFinite
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 
+/-!
+# Pushforward with compact support along étale morphisms
+
+This file records the hypotheses for extension by zero along a locally
+quasi-finite étale morphism, using sheafification and left Kan extension on
+the small étale sites. For a separated étale morphism with a compactification,
+it also sets up the comparison with extension by zero along the compactifying
+open immersion followed by derived proper pushforward, with torsion
+coefficients in the compactification setup.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

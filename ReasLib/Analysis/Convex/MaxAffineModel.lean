@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FiniteMax
 public import ReasLib.Analysis.Convex.GradientModel
+
+/-!
+# Affine models of finite maxima
+
+The model of a finite maximum at a base point takes the maximum of the first-order
+Taylor models of its components. It is convex and can be evaluated with an added
+quadratic regularization term.
+
+For convex components differentiable at a feasible base point, that point minimizes
+the original objective on the convex feasible set exactly when its model is everywhere
+at least the objective value at the base point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 2.
+-/
 
 public section
 

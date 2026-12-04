@@ -17,6 +17,15 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.CategoryTheory.Galois.GaloisObjects
 
+/-!
+# Finite étale covers and generic fibers
+
+This module re-exports Galois category machinery for finite étale covers
+together with scheme fibers and geometric connectedness. It also brings
+together normality, smoothness, local Noetherianity, quasi-compactness, and
+quasi-separatedness for studying covers on the generic fiber of a family.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.PreGaloisCategory

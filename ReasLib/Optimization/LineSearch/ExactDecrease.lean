@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvex
@@ -9,6 +15,22 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Objective decrease under strong convexity
+
+For a differentiable objective with an `η`-strongly monotone gradient, a
+nonnegative step whose endpoint slope is nonpositive decreases the
+objective by at least `(η / 2)` times the squared displacement norm.
+The bound follows by integrating the directional derivative. It applies
+to exact minimization on the nonnegative ray and, in particular, to
+differentiable globally `η`-strongly convex objectives.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

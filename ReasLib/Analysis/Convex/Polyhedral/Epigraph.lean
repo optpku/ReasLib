@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -9,6 +14,23 @@ import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduct
 import Mathlib.Tactic.Linarith
+
+/-!
+# Polyhedral epigraphs in coordinate space
+
+An extended-real function with a polyhedral real epigraph is convex and lower
+semicontinuous, and it is closed if it is proper. Fixing the height in a
+halfspace presentation of the epigraph gives a polyhedral presentation of
+each real sublevel set.
+
+The module also gives a properness criterion in terms of the effective
+domain and exclusion of minus infinity. A real affine functional has an
+epigraph given by a single closed halfspace.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 19 and 31.
+-/
 
 public section
 

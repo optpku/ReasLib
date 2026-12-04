@@ -9,6 +9,14 @@ module
 public import ReasLib.FieldTheory.PurelyInseparable.HigherTrace
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
 
+/-!
+# De Rham forms and restriction of scalars for purely inseparable extensions
+
+This module re-exports the de Rham wedge product through the higher-trace module for
+extensions presented by `X ^ p - C a` in characteristic `p`. It also re-exports
+restriction of scalars for modules, including the induced submodules and inclusions.
+-/
+
 @[expose] public section
 
 noncomputable section

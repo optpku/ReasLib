@@ -12,6 +12,21 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import ReasLib.Analysis.Convex.LinearImage
 
+/-!
+# Fenchel conjugates of linear images and pullbacks
+
+Taking the Fenchel conjugate of a fiber infimum along a Euclidean linear
+map amounts to precomposing the original conjugate with the adjoint. This
+formula allows arbitrary extended-real functions and assigns positive
+infinity to empty fibers. For a convex function, the conjugate of its
+closure pulled back along the linear map is the closure of the fiber
+infimum of its conjugate along the adjoint.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
+
 public section
 
 namespace ERealConvex

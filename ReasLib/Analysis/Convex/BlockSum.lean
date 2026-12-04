@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
@@ -9,6 +15,21 @@ import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.Analysis.Convex.Function.Pointwise
 import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Separable convex sums over coordinate blocks
+
+For a finite sum of extended-real functions evaluated on disjoint coordinate
+blocks, the effective domain is the intersection of the block preimages of
+the summand domains, provided the summands avoid negative infinity. Proper
+convex summands give a proper convex sum, and projecting its effective domain
+onto a block recovers that summand's domain. The support function of the sum's
+effective domain splits into the sum of the block-domain support functions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

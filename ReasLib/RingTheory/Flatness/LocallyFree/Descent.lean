@@ -12,6 +12,14 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import ReasLib.RingTheory.Flat.FaithfullyFlat.Projective
 public import ReasLib.RingTheory.Flatness.LocallyFree
 
+/-!
+# Local freeness and faithfully flat descent
+
+This module re-exports local freeness on standard open covers, including finite local freeness
+and its constant-rank form. It also brings together the interfaces for faithfully flat ring
+maps, projective modules, and finitely presented modules used in descent.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

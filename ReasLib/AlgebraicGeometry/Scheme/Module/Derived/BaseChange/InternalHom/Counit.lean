@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward.C
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.BaseChange.InternalHom
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.InternalHom
 
+/-!
+# Adjunction background for base change of derived internal Hom
+
+This module re-exports the internal Hom comparison for base change, the
+composition of derived pushforwards, and the interaction of internal Hom
+with monoidal adjunctions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

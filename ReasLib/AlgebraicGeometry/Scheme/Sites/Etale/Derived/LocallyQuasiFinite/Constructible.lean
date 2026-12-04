@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQu
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LocallyQuasiFinite
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Constructibility setup for derived quasi-finite pushforward with proper support
+
+This module sets up the constructibility question for derived pushforward with
+proper support along a locally quasi-finite morphism of finite presentation.
+The coefficients lie in a commutative Noetherian ring. The imports connect the
+sheaf-level constructibility setting with the derived functor and the
+subcategory specified by a property of the cohomology sheaves in every degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

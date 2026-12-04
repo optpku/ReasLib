@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.LeftDerived
 public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.KProjective.Bounded.Global
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Bounded-above left derived functors and projectives
+
+This module brings together the canonical bounded-above left derived functor and the
+framework for computing derived functors on bounded-above K-projective complexes.
+The canonical API includes the degree-zero embedding, the total left derived functor,
+its degree functors, and a resolution-independent predicate for their degreewise vanishing.
+-/
+
 @[expose] public section
 
 open CategoryTheory

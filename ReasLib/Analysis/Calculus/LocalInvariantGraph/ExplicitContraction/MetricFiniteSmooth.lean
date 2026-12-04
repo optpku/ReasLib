@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,21 @@ public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.HolonomicTopSection
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.HolonomicTopSectionCertificate
 import all ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricPicardCertificate
+
+/-!
+# Finite smoothness of metric graph-transform fixed points
+
+A holonomic certificate supplies, at each positive order through $ν$,
+a continuous multilinear Taylor coefficient whose left currying
+differentiates the preceding coefficient. These witnesses give global
+$C^ν$ regularity by the successor criterion for Taylor jets.
+
+For a fixed small Lipschitz graph in a complete finite-dimensional
+fiber, the metric bunching inequalities produce the certificate by
+induction. The first-order, second-order, and higher-order steps
+construct the corresponding holonomic top sections.
+-/
+
 public section
 
 noncomputable section

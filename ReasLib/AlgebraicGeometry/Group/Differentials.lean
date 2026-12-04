@@ -14,6 +14,14 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+/-!
+# The right unit section of a group scheme
+
+For a group object `G` over a scheme `S`, this file defines the section of the first
+projection `G ×ₛ G ⟶ G` that sends `g` to `(g, e)`. Its second component is the
+structure morphism to the base followed by the unit section.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

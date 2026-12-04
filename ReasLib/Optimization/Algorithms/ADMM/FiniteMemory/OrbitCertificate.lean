@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.OrbitHistory
@@ -6,6 +12,25 @@ public import ReasLib.Optimization.Algorithms.ADMM.ReducedEnergy
 import Mathlib.Data.Fin.Rev
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+
+/-!
+# Applying finite-memory certificates to reduced ADMM orbits
+
+Subgradient graph membership for the generated orbit pairs yields the
+supporting inequalities required by a finite-memory certificate. With zero
+subgradients at the reference origin, the tilted objective values and
+directed interpolation gaps are nonnegative.
+
+Certificate descent gives summability of the two-block objective merit and
+of the squared multiplier increments. The storage lower bound and
+monotonicity bound the reduced state uniformly, including the initial
+indices before the first full history window.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 public section
 

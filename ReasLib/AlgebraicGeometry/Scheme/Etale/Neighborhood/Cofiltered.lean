@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood.Refinement
 
+/-!
+# Étale neighborhood refinements
+
+This module re-exports the refinement module for pointed étale neighborhoods.
+In this setting a refinement is a morphism over the base scheme that carries
+the chosen point to the chosen point of the target neighborhood.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree.RecessionEnlargement
@@ -5,6 +11,23 @@ public import ReasLib.Optimization.IntegerProgramming.LatticeFree.RecessionEnlar
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.FacetInterior
 public import ReasLib.Optimization.IntegerProgramming.IntegerVectorParity
 public import ReasLib.Optimization.LinearProgramming.StrictFeasibility
+
+/-!
+# Maximal lattice-free sets
+
+A full-dimensional maximal lattice-free set is a polyhedron, and its
+recession cone equals its lineality space. Among full-dimensional
+lattice-free sets, maximality is characterized by being a polyhedron
+with an integer point in the relative interior of every facet.
+
+The integer points chosen on distinct facets have distinct coordinatewise
+parity classes. Otherwise their midpoint would be an interior integer
+point. This bounds the number of facets in dimension `p` by `2^p`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.2.2.
+-/
 
 public section
 

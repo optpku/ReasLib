@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.DirichletUniqueness
 public import ReasLib.Probability.Kernel.Matrix
 public import ReasLib.Probability.Process.Markov.Irreducibility
+
+/-!
+# Uniqueness of the Dirichlet problem for a Markov chain
+
+For an irreducible discrete-time Markov chain given by a transition
+matrix, two real functions harmonic off a nonempty boundary with finite
+complement agree everywhere if their boundary values agree. In
+particular, a solution of the Dirichlet problem with prescribed boundary
+values is unique whenever it exists.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

@@ -13,6 +13,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Localization
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteCoextension
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.FlatExtension
 
+/-!
+# Gorenstein rings and formal fibers
+
+This module re-exports the formal-fiber conditions for field-algebra properties and the
+Gorenstein ring predicate, which tests Gorensteinness at each prime localization of a
+Noetherian ring. Its exports also include dualizing complexes over Noetherian rings,
+characterized by finite injective dimension, finite cohomology modules, and an invertible
+homothety map.
+-/
+
 @[expose] public section
 
 open CategoryTheory

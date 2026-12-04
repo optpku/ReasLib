@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+
+/-!
+# Almost-everywhere convergence from summable integrals
+
+If the lower integrals of a sequence of nonnegative, almost-everywhere
+measurable real functions have finite sum, the pointwise series is
+finite almost everywhere. Its terms therefore converge to zero
+almost everywhere.
+
+With geometric bounds `(1 / 4) ^ n` on the integrals for `n ≥ 1`,
+the module gives pointwise convergence outside a measurable set
+whose measure is at most any prescribed positive tolerance.
+-/
 
 open Filter
 open scoped ENNReal Topology

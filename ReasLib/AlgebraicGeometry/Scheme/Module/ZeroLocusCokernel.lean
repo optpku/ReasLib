@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.RingTheory.Normal.Local
 public import ReasLib.RingTheory.Normal.Nagata
 
+/-!
+# Zero schemes, cokernels, and modifications
+
+This module re-exports global sections of schemes and their modules, cokernels of
+module maps, and zero schemes cut out by sections of invertible modules. It also
+brings together modifications of integral schemes, normality and Nagata ring
+conditions, and the algebraic notions of Krull dimension and module length.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace

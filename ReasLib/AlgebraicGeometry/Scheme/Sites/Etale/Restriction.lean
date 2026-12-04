@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
+/-!
+# Restriction along an étale morphism
+
+An étale morphism `j : U ⟶ X` induces a functor from the small étale
+site of `U` to that of `X`. It sends an étale object over `U` to the
+same scheme over `X` by composition with `j`. Precomposition with this
+site functor gives restriction of presheaves from `X` to `U`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

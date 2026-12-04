@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.IndexedFeasibleSet
 public import ReasLib.Optimization.Problems.MinimizationProblem
+
+/-!
+# Minimization with indexed constraints
+
+A real-valued objective comes with a single family of constraints indexed by a
+partition into equalities and nonnegativity inequalities. Forgetting the
+constraint presentation leaves a minimization problem on the same feasible set.
+The module identifies tight inequalities, their subset with positive multipliers,
+and the condition that the objective and constraints are linear.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 8.
+-/
 
 @[expose] public section
 

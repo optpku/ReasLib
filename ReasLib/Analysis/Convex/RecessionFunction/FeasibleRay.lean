@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionFunction
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 import Mathlib.Tactic.Linarith
+
+/-!
+# Slope bounds along feasible rays
+
+For a proper convex extended-real function, an affine ray based in its
+effective domain has nonpositive slope in a recession direction of the
+function. If the ray stays in a set on which the function has a real lower
+bound, its slope is nonnegative. A direction in the recession cone of
+the feasible set gives such a ray from any feasible base point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 @[expose] public section
 

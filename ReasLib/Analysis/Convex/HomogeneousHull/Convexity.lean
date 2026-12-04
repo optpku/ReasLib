@@ -14,6 +14,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Convexity and sublevels of the positively homogeneous hull
+
+For a proper lower semicontinuous convex function on a locally
+convex real space, positivity at the origin ensures that the
+positively homogeneous hull avoids negative infinity. Subadditivity
+then follows from convexity of the original function. If the value
+at the origin is also finite, the hull is proper and convex.
+
+In finite dimension, if the original function has negative
+infimum, the hull's nonpositive sublevel is contained in the
+closure of its strictly negative sublevel.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 14.
+-/
+
 public section
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]

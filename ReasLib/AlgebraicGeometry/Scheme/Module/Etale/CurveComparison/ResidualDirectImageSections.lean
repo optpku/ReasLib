@@ -7,6 +7,17 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricCochainPullback
 
+/-!
+# Arithmetic direct image on small étale sites
+
+For a morphism `j : X ⟶ P` of schemes over a field and a coefficient ring
+`R`, `ResidualDirectImageSections.pushforward` sends sheaves of
+`R`-modules on the small étale site of `X` to sheaves on that of `P`.
+It is induced by the functor that pulls étale objects over `P` back along
+`j`, so direct-image sections over an étale object are sections over
+its pullback to `X`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

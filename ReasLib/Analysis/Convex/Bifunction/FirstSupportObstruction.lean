@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.SliceDerivativeDomain
 import Mathlib.Tactic
+
+/-!
+# Obstructions to the first-variable directional derivative formula
+
+At a finite base point, the directional derivative in the zero
+direction is zero. The infimum of the corresponding pairings with
+first-variable supergradients is zero exactly when the supergradient
+set is nonempty. An empty set gives a pairing infimum of positive
+infinity, so the formula fails in the zero direction.
+
+For concave first-variable slices, emptiness also yields opposite
+directions with opposite infinite derivative values. The module
+isolates the nonempty unbounded case when the formula is assumed
+in every first direction and the supergradient set fails to be
+both nonempty and bounded.
+-/
 
 @[expose] public noncomputable section
 

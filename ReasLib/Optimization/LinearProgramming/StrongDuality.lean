@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Normality
 public import ReasLib.Optimization.LinearProgramming.PerturbationAdjoint
 import ReasLib.Analysis.Convex.Polyhedral.Epigraph
+
+/-!
+# Strong duality for linear programming
+
+For a proper polyhedral linear programming perturbation bifunction, the primal
+infimum and the adjoint supremum at zero perturbation agree unless both programs
+are infeasible. In that exceptional case the primal infimum is positive infinity
+and the dual supremum is negative infinity. The proof uses normality to identify
+the primal value with its closure at zero, which conjugacy identifies with the
+dual value.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 30.
+-/
 
 namespace LinearProgramming
 

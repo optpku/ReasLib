@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricSource
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.MappedResolutionComparison
 
+/-!
+# Geometric base change of an arithmetic morphism
+
+`geometricMap` sends a morphism of schemes over a field `k` to its base
+change to an algebraic closure of `k`. It is the map between the defining
+pullbacks induced by the original morphism and the identity on the base
+change field. This supplies the geometric morphism used for cochain pullback.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

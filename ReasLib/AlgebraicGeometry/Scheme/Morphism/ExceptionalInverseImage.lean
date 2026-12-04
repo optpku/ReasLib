@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Scheme
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
 
+/-!
+# Scheme and derived pushforward imports for exceptional inverse images
+
+This module re-exports schemes and the derived direct-image API for modules on
+ringed spaces. The latter includes cochain-level pushforward followed by localization
+to the derived category, as well as notation for derived pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory

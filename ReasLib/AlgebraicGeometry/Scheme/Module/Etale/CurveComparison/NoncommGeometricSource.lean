@@ -13,6 +13,16 @@ public import ReasLib.Algebra.Homology.Embedding.Functor
 public import Mathlib.FieldTheory.Galois.Profinite
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.GeometricCohomology
 
+/-!
+# Sections and pullback with noncommutative coefficients
+
+For module sheaves on the small étale site, global sections are evaluation at the
+terminal étale object and inverse image is the sheaf pullback along a scheme morphism.
+The composition isomorphism identifies successive inverse images with inverse image
+along the composite using the pullback adjunctions. These functors work over an
+arbitrary coefficient ring and supply the inputs for geometric sections.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open CategoryTheory.Functor

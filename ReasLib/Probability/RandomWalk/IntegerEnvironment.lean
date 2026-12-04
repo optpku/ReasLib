@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Integer
@@ -7,6 +13,21 @@ import ReasLib.Probability.Kernel.Period
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# The constant-bias environment on the integers
+
+A constant right-jump probability `p` gives an environment whose transition matrix
+agrees with the translated nearest-neighbor step law. For `0 < p < 1`, the environment
+is elliptic and the kernel is irreducible by monotone paths between integer sites.
+
+The rightward Solomon series has geometric terms with ratio `(1 - p) / p` and
+is finite when `p > 1 / 2`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure
@@ -13,6 +19,22 @@ import ReasLib.Analysis.Convex.FunctionClosure.RelativeInterior
 import ReasLib.Analysis.Convex.RecessionCone.Epigraph
 import ReasLib.Analysis.Convex.RecessionCone.Hull
 import ReasLib.Data.EReal.RealBounds
+
+/-!
+# Closure of a positively homogeneous convex hull
+
+Positive right scalar multiplication dilates the real epigraph. For a closed
+proper convex function with strictly positive value at the origin, the closure
+of the generated epigraph cone is the union of the positive dilates and the
+recession epigraph. This gives an attained pointwise infimum for the closed
+homogeneous hull, with the recession value included among the candidates.
+If the effective domain contains the origin, the generated hull is already
+closed and the infimum over positive scales suffices.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
 
 public section
 

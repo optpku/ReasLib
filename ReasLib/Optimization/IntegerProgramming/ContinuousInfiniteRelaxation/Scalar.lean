@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ContinuousInfiniteRelaxation
@@ -8,6 +13,16 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The scalar continuous infinite relaxation
+
+A finitely supported nonnegative assignment on the real line is feasible
+when its weighted sum plus the shift `f` is an integer. The scalar model
+is identified with the vector model in dimension one. For `0 < f < 1`,
+the Minkowski gauge of `[-f, 1 - f]` gives the piecewise-linear split
+coefficient, which is a minimal valid function.
+-/
 
 public section
 

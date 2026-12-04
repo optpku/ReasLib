@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# SOS2 branching for separable approximations
+
+Convex weights interpolate breakpoint coordinates and sampled objective
+values for each variable of a separable nonlinear program. The SOS2
+condition confines positive weights to at most two consecutive breakpoints.
+At an interior breakpoint, either the mass strictly to its left or the
+mass strictly to its right vanishes. Thus every SOS2 assignment satisfying
+the parent branch constraints satisfies the constraints of at least one child.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.5.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -7,6 +12,20 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Convexity and differentiation of interval primitives
+
+The oriented interval integral of a nondecreasing real function
+from any fixed basepoint is convex as a function of the upper
+endpoint. Strict increase of the integrand gives strict convexity.
+For a primitive based at zero, a nonnegative value of the integrand
+at zero also gives monotonicity on the nonnegative ray.
+
+For a locally Lebesgue integrable real function, the derivative
+of its primitive from zero agrees almost everywhere with the
+integrand.
+-/
 
 public section
 

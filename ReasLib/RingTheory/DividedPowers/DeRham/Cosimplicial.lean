@@ -16,6 +16,21 @@ public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Nilpotent.Defs
 
+/-!
+# Completed divided-power envelopes and cosimplicial reindexing
+
+Given a polynomial algebra map to an algebra `C`, each tensor power of the
+polynomial algebra maps to `C` by applying the same map on every factor. This
+module takes divided-power envelopes of the kernels of these maps and defines
+their `p`-adic completions as algebras over the base, together with the ideals
+induced by the envelope ideals.
+
+Reindexing along a simplex map respects the base divided powers and sends the
+source kernel into the target envelope ideal. With divided powers on the
+induced ideals, the module also defines the relative divided-power differentials
+of the completed algebras, degree by degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite KaehlerDifferential.DeRham

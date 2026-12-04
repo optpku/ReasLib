@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Curve.SemistableReduction.Bound
 public import ReasLib.AlgebraicGeometry.Curve.SemistableReduction.Model
 
+/-!
+# Imports for semistable reduction of curves
+
+This module collects finite separable field extensions and the base change
+of schemes along field extensions. It also exports the numerical bound for
+semistable reduction and the imports for regular models, nodal fibres,
+and specialization over discrete valuation rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

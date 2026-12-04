@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalChebyshevChecks
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.D
 import ReasLib.Data.List.GetD
 import Mathlib.Data.List.OfFn
 import Mathlib.Tactic.Ring
+
+/-!
+# The diagonal certificate polynomial
+
+The checked Chebyshev transform identifies the rational diagonal certificate with
+the real polynomial of the start diagonal Laurent quotient minus the fixed margin
+`κ`. The first Bernstein certificate therefore shows that the real part of the
+quotient at a unit-circle point exceeds `κ` when its real coordinate lies in
+`[-1, -3/4]`.
+-/
 
 public section
 

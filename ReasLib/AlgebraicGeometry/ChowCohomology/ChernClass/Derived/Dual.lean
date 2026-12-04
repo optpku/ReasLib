@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.EnvelopeDescent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Duality
 
+/-!
+# Derived duality imports for Chern classes
+
+This module re-exports the envelope descent imports for Chern classes of
+complexes, including localized cap products, together with duality for
+perfect complexes in the closed monoidal derived category. In this setting
+the dual is the internal Hom into the tensor unit.
+-/
+
 @[expose] public section
 
 open CategoryTheory

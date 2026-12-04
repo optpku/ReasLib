@@ -12,6 +12,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.RHom
 public import ReasLib.CategoryTheory.DerivedCategory.Colimit.Sequential
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Homological.IsOf
 
+/-!
+# Derived ideal-power torsion and sequential colimits
+
+This module re-exports derived ideal-power torsion, the inverse system of degree-zero
+complexes associated to the quotients `A ⧸ I ^ (n + 1)`, and the derived internal Hom
+infrastructure for modules. It also exposes termwise sequential colimits of complexes
+as presentations of homotopy colimits when sequential colimits are exact, together
+with the intrinsic homotopy colimit interface for homological functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

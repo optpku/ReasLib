@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.Convex.Combination
 public import ReasLib.Optimization.MixedInteger
 
 import Mathlib.Analysis.Convex.Segment
+
+/-!
+# Surrounding a real vector by lattice points
+
+For each coordinate of a real vector, take its floor and ceiling. The
+product of these pairs consists of integer vectors, and its convex hull
+contains the original vector. This gives a finite set of lattice points
+whose convex hull contains any prescribed point of the ambient space.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 5.6.
+-/
 
 public section
 

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFiniteP
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Fiber.GeometricallyReduced
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Constructibility and geometrically reduced fibres of algebraic spaces
+
+This module re-exports étale-local constructibility of subsets of points and the
+geometrically reduced fibre locus, which is tested on field-valued representatives
+of points. It also re-exports quasi-compactness for algebraic spaces and their
+morphisms, and local finite presentation tested on étale scheme squares.
+-/
+
 @[expose] public section
 
 open CategoryTheory

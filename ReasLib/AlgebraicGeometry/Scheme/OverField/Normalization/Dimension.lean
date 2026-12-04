@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Integral.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.Proper
 
+/-!
+# Dimension and normalization over a field
+
+This module combines the dimension theory of integral morphisms with imports
+for normalization of proper and projective schemes over a field. The integral
+normalization morphism connects these subjects.
+-/
+
 @[expose] public section
 
 universe u

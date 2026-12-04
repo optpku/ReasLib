@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Combination
@@ -6,6 +11,21 @@ public import ReasLib.Analysis.Convex.RegularizedMax.Gradient
 public import ReasLib.Optimization.Duality.SmoothedPrimalDualGap
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Weighted linearizations of a smoothed primal objective
+
+A maximizing dual branch supplies one dual point at each primal sample.
+The average with normalized weights proportional to `i + 1` is feasible
+when the dual feasible set is convex. The weighted sum of primal tangent
+models is bounded by the total weight times the unregularized dual slice
+evaluated at that average. The inequality uses convexity of the offsets
+and a nonnegative strongly convex dual prox function.
+
+## References
+
+* Yurii Nesterov, *Smooth minimization of non-smooth functions*, Section 4.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/BFGSMinimumQOrder_Liu_2026/README.md (formalization contributor).
@@ -15,6 +16,16 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Matrix.Hermitian
+
+/-!
+# Q-order of exact line-search iterates
+
+Suppose exact line-search iterates converge to a critical point and eventually
+differ from it. If the objective is twice continuously differentiable at the
+limit with positive-definite Hessian, the iterates have Q-order at least one.
+The proof bounds the objective gap above and below by multiples of the
+squared distance to the limit, then uses the decrease along exact steps.
+-/
 
 public section
 

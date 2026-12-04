@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
+
+/-!
+# Measurability on countable covers
+
+A countable measurable cover of a space gives a measurable map to the natural numbers
+by assigning each point its first covering index. Its fibers are the disjointed pieces
+of the cover.
+
+A function is almost everywhere measurable if, on each member of a countable
+null-measurable cover of a conull set, it agrees with an almost everywhere measurable
+function.
+-/
 
 public section
 

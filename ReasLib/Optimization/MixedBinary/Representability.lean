@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -15,6 +20,24 @@ import ReasLib.Optimization.IntegerProgramming.ZeroOne
 import ReasLib.Optimization.MixedInteger.Flattening
 import Mathlib.Logic.Equiv.Set
 import Mathlib.Tactic.Linarith
+
+/-!
+# Mixed-binary and mixed-integer representability
+
+A mixed-binary linear representation gives a mixed-integer linear
+representation after concatenating the integer and real coordinates.
+Each binary auxiliary variable becomes an integer variable with bounds
+`0 ≤ z ≤ 1`.
+
+For a bounded subset of the mixed lattice the converse holds. A finite
+cover by rational polytopes gives a formulation using binary variables
+to select a member of the cover.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.12.
+-/
 
 open scoped BigOperators Matrix MixedIntegerNotation
 

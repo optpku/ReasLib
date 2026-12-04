@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,19 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+
+/-!
+# Finite records of stopped attempts
+
+A horizon-`K` record contains the `K` latent sample rows, the primal and
+multiplier states through index `K`, and the base steps below `K`. Success
+means that each primal state at indices `1` through `K` lies in the
+localization set.
+
+A measurable localization set makes success a measurable finite intersection.
+The module also defines the measurable success and failure events on records
+paired with an output index.
+-/
 
 public section
 

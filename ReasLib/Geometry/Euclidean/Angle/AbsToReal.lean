@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+/-!
+# Continuity of the absolute principal angle
+
+For a real angle modulo `2π`, the absolute value of its principal
+representative is `Real.arccos` of its cosine. This identity proves that
+`θ ↦ |θ.toReal|` is continuous on the entire angle space, including at the
+branch cut.
+-/
 
 public section
 

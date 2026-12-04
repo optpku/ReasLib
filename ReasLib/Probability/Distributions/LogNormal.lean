@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
@@ -10,6 +16,20 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The log-normal distribution and its moments
+
+The standard log-normal law is the image of the standard Gaussian under the
+exponential map. Its density is supported on the positive half-line, and its
+natural-order moment of order `n` is `exp (n² / 2)`. Multiplying the density by
+`1 + α sin (2π log x)` for `α ∈ [-1, 1]` gives probability measures with the same
+moments, because the oscillatory part integrates to zero at every natural order.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

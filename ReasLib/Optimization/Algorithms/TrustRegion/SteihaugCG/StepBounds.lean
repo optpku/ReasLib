@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.SteihaugCG.Identities
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Model decrease and step bounds for Steihaug CG
+
+For a symmetric Hessian approximation and a run with a continuing interior
+history, a continuing conjugate-gradient update strictly decreases the
+quadratic model and increases the weighted norm of the step.
+
+The returned step lies within the weighted trust region. A residual stop
+returns the new interior step, whereas a boundary hit or nonpositive
+curvature returns a step of norm exactly equal to the radius. The
+non-initial exit bounds compare the returned norm with the norm before
+the final iteration.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 noncomputable section
 

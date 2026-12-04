@@ -1,7 +1,41 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Extended-real-valued functions
+
+Real-valued functions lift pointwise to `EReal` or to the subtype
+`]-∞, +∞]`. An everywhere finite function is recovered by lifting its
+`toReal` values. For functions with values in `]-∞, +∞]`, the real range
+collects their finite values, and a function on real inputs can be
+extended to send `+∞` to `+∞`.
+
+Real-height epigraphs encode the reverse of pointwise order by inclusion.
+The file also defines the real graph and the strict and nonstrict
+real-threshold sublevel sets. Intersecting all nonstrict real sublevels
+gives the set where the function takes the value `⊥`. For a real-valued
+function, equality of its extended-real supremum with a value at a point
+characterizes global maximizers.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapters 1, 8, and 9.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 3, for the real-part construction.
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5,
+  for the finite-value lift in the infimal convolution application.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15,
+  for the use of nonnegative extended-real functions.
+-/
 
 @[expose] public section
 

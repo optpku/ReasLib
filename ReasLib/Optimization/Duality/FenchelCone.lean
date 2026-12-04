@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Duality.FenchelKuhnTucker
@@ -8,6 +13,26 @@ public import ReasLib.Analysis.Convex.Polyhedral.LinearMap
 import ReasLib.Analysis.Convex.Polyhedral.Function.Conjugate
 import ReasLib.Analysis.Convex.Polyhedral.Function.Indicator
 public import ReasLib.Data.EReal.Supremum
+
+/-!
+# Fenchel duality over a convex cone
+
+For a closed proper convex function on a finite-dimensional real coordinate
+space and a nonempty closed convex cone, the primal problem minimizes the
+function over the cone. The dual infimum minimizes its Fenchel conjugate over
+the positive dual cone. Primal or dual relative-interior qualifications give
+equality of the primal infimum with the negative of the dual infimum and
+attainment on the opposite side. For polyhedral cones the qualifications use
+the whole cone or dual cone in place of its relative interior.
+
+Feasible primal and dual points attain equality exactly when the dual vector
+is a subgradient at the primal point and their dot product is zero. The
+nonnegative orthant is polyhedral and is its own positive dual.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 31.
+-/
 
 @[expose] public section
 

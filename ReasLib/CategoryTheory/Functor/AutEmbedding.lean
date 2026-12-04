@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Functor.Category
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.Algebra.Group.Pi.Basic
 
+/-!
+# Endomorphisms and functor categories
+
+This module re-exports Mathlib's endomorphism monoids and automorphism groups,
+arrow categories with commutative squares as morphisms, and functor categories
+with natural transformations as morphisms. It also re-exports the category of
+types and functions and pointwise algebraic structures on dependent function types.
+-/
+
 @[expose] public section
 
 universe u v w z

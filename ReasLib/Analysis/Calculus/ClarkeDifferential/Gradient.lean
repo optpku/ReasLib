@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential.ContDiff
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# The Clarke differential of a smooth scalar field
+
+For a real-valued function on a real Hilbert space that is `C¹` at a point,
+the Clarke differential there is the singleton consisting of the Fréchet
+derivative. Under the Riesz identification this functional is represented by
+the gradient. The module gives singleton and membership formulations for both
+pointwise and global `C¹` hypotheses.
+-/
 
 public section
 

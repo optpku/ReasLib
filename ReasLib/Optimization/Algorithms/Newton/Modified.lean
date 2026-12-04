@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -5,6 +11,23 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import ReasLib.LinearAlgebra.Matrix.ModifiedCholesky
 public import ReasLib.Optimization.LineSearch.Step
+
+/-!
+# Modified Newton iteration with diagonal correction
+
+A modified Newton run uses a Gill–Murray modified Cholesky factorization
+to supply a diagonal correction to the Hessian. The corrected matrix is
+positive definite, and the search direction solves its linear system
+with the negative gradient as the right-hand side.
+
+The run records the safeguard and the shift associated with the
+correction. An exact line search along the nonnegative ray selects the
+step along the computed direction.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

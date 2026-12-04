@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Hilbert.SmoothProperCurve
 
+/-!
+# Complete linear systems on curves
+
+This module collects projective spaces of vector spaces, linear equivalence and degree of
+divisors, and the Hilbert and Picard schemes of curves. The Abel map sends an effective divisor
+on a smooth projective curve to the class of its associated invertible sheaf in the
+corresponding degree component of the relative Picard scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

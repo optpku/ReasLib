@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.GysinAtInfinity
 public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
 
+/-!
+# Infinity divisors and proper pushforward
+
+This module collects the infinity divisor, its affine complement and the
+compactification interface for relative projective-line families. It also
+re-exports the cartesian square used to evaluate bivariant classes on a
+composite in the proper pushforward setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

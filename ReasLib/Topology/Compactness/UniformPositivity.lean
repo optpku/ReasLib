@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Real
@@ -6,6 +11,16 @@ import Mathlib.Data.Fintype.Order
 import Mathlib.Tactic.Choose
 import Mathlib.Topology.Order.Compact
 import ReasLib.Analysis.Normed.CompactFiber
+
+/-!
+# Uniform positivity near a compact slice
+
+A real-valued function on `ℝ × Θ` that is continuous at every point of the zero
+slice and strictly positive there has a positive lower bound on a common interval
+around zero, uniformly over the nonempty compact base `Θ`. A nonempty finite
+family of such functions shares one lower bound and one interval. The module
+also provides versions for jointly continuous functions.
+-/
 
 public section
 

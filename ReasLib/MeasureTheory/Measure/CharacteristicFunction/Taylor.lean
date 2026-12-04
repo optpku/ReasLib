@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import ReasLib.Analysis.Complex.ExpTaylor
 import ReasLib.Probability.Moments.AbsoluteMoment
+
+/-!
+# Taylor expansions of characteristic functions
+
+A real probability measure with finite second moment has a quadratic
+characteristic-function expansion at zero. The first two moments determine
+the linear and quadratic coefficients, and the remainder is `o(t²)`.
+
+For expansions about an arbitrary frequency, the module bounds the
+truncation error by a factorial-scaled absolute moment. It gives convergence
+of the Taylor sums when the scaled moments tend to zero or when the
+corresponding exponential of the absolute value is integrable.
+-/
 
 public section
 

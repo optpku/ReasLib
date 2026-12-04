@@ -12,6 +12,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
+/-!
+# Tensor product of additive commutative groups
+
+The equivalence between additive commutative groups and modules over the
+universe-lifted integers transports the module tensor product to `AddCommGrpCat`.
+The resulting tensor object is the underlying additive group of the module tensor
+product, and the tensor unit is the additive group of the universe-lifted integers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory

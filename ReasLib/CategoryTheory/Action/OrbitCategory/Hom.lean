@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.Group.Action.QuotientHom
 public import ReasLib.CategoryTheory.Action.OrbitCategory
+
+/-!
+# Morphisms in the orbit category
+
+Evaluation at the identity coset identifies the equivariant maps
+`G ⧸ H → G ⧸ K` with the `H`-fixed cosets of `G ⧸ K`. A coset `γK`
+is fixed by `H` precisely when `γ⁻¹ H γ ≤ K`. For a fixed coset `x`,
+the inverse sends `x` to the map `gH ↦ g • x`.
+
+`Subgroup.orbitCategoryHomEquivFixedPoints` packages the two constructions
+as an equivalence.
+-/
 
 @[expose] public section
 

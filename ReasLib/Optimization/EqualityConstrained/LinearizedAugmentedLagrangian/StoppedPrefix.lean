@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedSemantics
@@ -6,6 +11,16 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
+
+/-!
+# Bounds on the active prefix of a stopped LALM attempt
+
+The finite stopped-prefix invariant bounds the model steps and the multipliers
+through the last executed transition, including the first exit endpoint when
+there is one. The clipped stochastic recursion and the localization buffer
+establish this invariant for the canonical prefix. The multiplier update then
+bounds the constraint violation at the first exit endpoint.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+/-!
+# Window integrals for the real Fourier transform
+
+The real-line Fourier kernel `exp(-2π i x ξ)` has unit modulus. For an
+integrable signal, its Fourier transform splits into integrals over
+`[0, T]` and its complement. On any set where the signal is integrable,
+the norm of the kernel integral is bounded by the integral of the
+signal's norm over that set.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

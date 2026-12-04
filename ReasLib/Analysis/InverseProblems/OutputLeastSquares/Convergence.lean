@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.WeakConvergence
@@ -9,6 +14,22 @@ import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.Normed.Module.Convex
 import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
 import ReasLib.Analysis.Optimization.DirectMethod
+
+/-!
+# Weak subsequence convergence for output least squares
+
+In the vanishing regularization regime, an output least-squares minimizing
+sequence has a subsequence converging weakly to the true parameter. A
+coercive, sequentially weakly lower semicontinuous penalty supplies the bounds
+used to extract a subsequence and show that the residual tends to zero. Weak
+continuity of the forward map and uniqueness of the parameter producing the
+true data identify the weak limit. Global injectivity is a sufficient condition
+for this uniqueness.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 6.
+-/
 
 public section
 

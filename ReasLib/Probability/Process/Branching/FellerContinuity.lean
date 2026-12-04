@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Branching.FellerMoments
@@ -8,6 +14,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Continuous versions of Feller branching diffusions
+
+The fourth moment of an increment admits a bound proportional to the squared
+time difference on each finite horizon. The Kolmogorov continuity criterion
+then gives a nonnegative modification with almost surely continuous paths
+under a fixed initial law. For a Markov realization of the Feller branching
+kernels, the initial coordinate selects a single version that has this
+property under each starting law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

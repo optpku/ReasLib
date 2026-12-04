@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficient rows for degrees 481–496
+
+The rows give the integer monomial coefficients of the first-kind Chebyshev
+polynomials of degrees 481 through 496 for the ADMM unit-circle lower
+certificate. Each list starts at the constant coefficient and includes zeros
+at powers of parity opposite to the degree of its polynomial.
+-/
 
 @[expose] public section
 

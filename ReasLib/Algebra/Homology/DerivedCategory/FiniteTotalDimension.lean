@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Compact
 public import ReasLib.RingTheory.GlobalDimension.Basic
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+/-!
+# Finite total dimension in derived categories
+
+This module re-exports finite total dimension and duality for graded vector spaces,
+the theory of perfect and compact objects in derived categories, and finite global
+dimension for rings. It also exposes change-of-rings functors for modules.
+-/
+
 @[expose] public section
 
 noncomputable section

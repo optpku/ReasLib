@@ -16,6 +16,24 @@ import ReasLib.Data.EReal.PositiveScaling
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# Gauges on finite real coordinate spaces
+
+A gauge is a nonnegative, convex, positively homogeneous extended-real
+function that vanishes at the origin. The module characterizes gauges by
+their epigraphs as convex cones contained in the nonnegative-height
+half-space and derives subadditivity and scaling of positive sublevels.
+
+The unit sublevel recovers the gauge through the extended-real Minkowski
+construction. For closed gauges, the unit sublevel is the unique closed
+convex representative under the stated gauge hypotheses. The module also
+relates finite gauges to Mathlib's real-valued set gauge.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 public section
 
 open scoped Pointwise

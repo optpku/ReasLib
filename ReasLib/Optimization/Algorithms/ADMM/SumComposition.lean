@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.LinearImage
 public import ReasLib.Optimization.Algorithms.ADMM.LinearComposite
 public import ReasLib.Optimization.Proximal.Envelope
+
+/-!
+# ADMM splitting for a sum with a linear composition
+
+For the objective `f₁(x) + f₂(A x)`, the split formulation introduces copies
+`w = x` and `z = A x`. The `x` update solves a linear equation with normal
+operator `I + A† A`, which is invertible for a continuous linear map between
+real Hilbert spaces. The two copies are then selected by proximal updates,
+and their multipliers are incremented by the corresponding constraint
+residuals times the penalty.
+
+The trajectory predicate records the five initial values and these update laws.
+-/
 
 noncomputable section
 public section

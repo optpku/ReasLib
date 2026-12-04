@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Legendre.Subdifferential
 public import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import ReasLib.Analysis.Convex.Conjugate.Proper
+
+/-!
+# Legendre duality
+
+For a lower semicontinuous proper convex function on a finite real coordinate space,
+Legendre type on the interior of the effective domain is equivalent to the same
+property for its Fenchel conjugate. The unique subgradient selections are inverse
+homeomorphisms between the two interiors. A Legendre conjugate package records
+well-definedness of the conjugate value on the image of the Legendre map.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 26.
+-/
 
 @[expose] public section
 

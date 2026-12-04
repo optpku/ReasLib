@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunctionOn
@@ -19,6 +24,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.IntrinsicInterior.Coordinates
 import ReasLib.Analysis.Convex.Polyhedral.Function
+
+/-!
+# Separation and Fenchel conjugate gaps
+
+For proper convex functions in finite-dimensional coordinates, a real
+lower bound `α` on `f - g`, together with the relative-interior qualification,
+gives a dual vector at which `g* - f*` is at least `α`. The separation
+construction lifts the epigraph of `f` and the shifted hypograph of `g`
+using a balance coordinate. Separator coefficients yield an affine function
+between `g + α` and `f`. The module also develops the infimum of the shifted
+difference on slices of fixed displacement and shows how affine minorants
+of this infimum give conjugate gap bounds.
+-/
 
 open scoped Pointwise
 

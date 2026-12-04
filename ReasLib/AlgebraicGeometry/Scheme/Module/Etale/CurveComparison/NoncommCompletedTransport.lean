@@ -10,6 +10,16 @@ public import ReasLib.RepresentationTheory.CompletedGroupRing.Continuous
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteFieldCompletedTransport
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 
+/-!
+# Transport for completed group rings
+
+Re-exports the maps on open normal quotients and their group algebras induced by
+a continuous group isomorphism. The finite-field transport setup brings together
+completed group rings, the profinite description of the absolute Galois group,
+and geometric cyclotomic coefficients. Exact change of rings for modules is
+also available through the Mathlib import.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

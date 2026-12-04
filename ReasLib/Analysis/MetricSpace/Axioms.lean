@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
+
+/-!
+# Axioms for a real-valued distance
+
+`MetricAxioms` records nonnegativity, symmetry, the triangle inequality, and
+the condition that distance vanishes exactly on the diagonal. The axioms
+are also expressed using strict positivity off the diagonal. Pulling back
+a distance along an injective map preserves the axioms, and a function
+satisfies them exactly when it is the distance of a metric space structure.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Chapter 1.
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis, Volume I* (2025), Chapter 7.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
 
 @[expose] public section
 

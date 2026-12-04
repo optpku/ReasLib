@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Symmetry of the derivative of a within-set gradient
+
+Let `U` be an open neighborhood of `x` in a real Hilbert space and suppose
+`f` is Fréchet differentiable within `U` near `x`. Any Fréchet derivative of
+`gradientWithin f U` at `x` within `U` is symmetric and self-adjoint.
+The proof transfers symmetry of the second Fréchet derivative through the
+Riesz correspondence.
+-/
 
 public section
 

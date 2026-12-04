@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Coherent.Quasicohe
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint.PlusModel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.SheafyTrace.Proper
 
+/-!
+# Exceptional inverse image and proper pushforward
+
+This module re-exports the exceptional inverse image assignments built using
+dualizing complexes and compactifications. For proper pushforward it brings
+together the bounded-below quasicoherent right adjoint models, the inclusion
+of bounded-below coherent complexes into quasicoherent complexes, and the
+sheaf-valued trace imports.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

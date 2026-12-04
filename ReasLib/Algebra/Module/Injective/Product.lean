@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Algebra.Module.Injective
 
+/-!
+# Products of injective modules
+
+An arbitrary dependent product of injective modules over a ring is injective
+under the universe smallness assumption on the ring. `Module.Injective.product`
+exposes this closure property using Mathlib's `Module.Injective.pi`.
+-/
+
 namespace Module.Injective
 
 universe u v w

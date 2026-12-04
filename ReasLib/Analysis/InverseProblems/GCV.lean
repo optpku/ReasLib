@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.PredictiveRisk
@@ -7,6 +13,24 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Generalized cross-validation
+
+Generalized cross-validation divides the mean squared regularized residual by the
+square of the normalized trace of the identity minus the influence matrix. The
+parameter criterion minimizes this objective over the supplied family. An
+alternative definition uses a supplied estimate of the complementary trace.
+
+With compatible forward and reconstruction spectral representations, the numerator
+uses left singular data coordinates weighted by squared filter complements. The
+denominator uses the square of the sum of those complements, with the dimension
+accounting for normalization.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 @[expose] public section
 

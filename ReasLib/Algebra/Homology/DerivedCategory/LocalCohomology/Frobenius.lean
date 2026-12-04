@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.CharP.Frobenius
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.BaseChange
 
+/-!
+# Frobenius and local-cohomology base change
+
+This module re-exports the fact that vanishing of a prime in a ring is
+preserved by ring maps, the characteristic condition used for Frobenius.
+Its local-cohomology imports bring together Čech constructions, derived
+extension of scalars for ideal-power torsion, and adjunctions for base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

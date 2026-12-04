@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
 public import ReasLib.Optimization.Proximal.Defs
 public import ReasLib.Optimization.Proximal.Operators.SoftThresholding
 public import Mathlib.Analysis.Normed.Group.Real
+
+/-!
+# Proximal mapping of the absolute-value penalty
+
+For `lam ≥ 0`, the proximal mapping of `u ↦ lam * |u|` is the singleton
+given by soft thresholding at `lam`. The proof compares the proximal
+objective to the corresponding candidate on each of the three branches
+`x < -lam`, `-lam ≤ x ≤ lam`, and `lam < x`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

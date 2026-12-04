@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.SymmetricFrobenius
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+
+/-!
+# Frobenius constraints on symmetric matrices
+
+A finite family of real symmetric matrices defines a linear map sending
+a symmetric matrix to its Frobenius inner products with that family.
+Pulling back a singleton under this map gives an affine subspace.
+Membership in it is equivalent to satisfying each prescribed
+inner-product equation.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

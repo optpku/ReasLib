@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.EtaleNeigh
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import Mathlib.CategoryTheory.Filtered.Basic
 
+/-!
+# Étale neighborhoods and cofiltered categories
+
+This module reexports the category of étale neighborhoods of a geometric point.
+Its objects are étale maps to the algebraic space equipped with a chosen lift
+of the point. It also reexports representability of algebraic spaces by schemes
+and the categorical definitions and lemmas for filtered and cofiltered categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 /-
@@ -9,6 +14,23 @@ Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b6274
 public import ReasLib.Topology.Covering.Connected
 public import ReasLib.Topology.Covering.UniversalOrbit
 public import ReasLib.CategoryTheory.Action.OrbitCategory.OrbitSpace
+
+/-!
+# Classification of connected coverings by a universal cover
+
+Given a universal covering `p : E → B` with locally path-connected total space and
+a point `e : E`, the subgroup `H` of the fundamental group at `p e` acts on `E`
+by deck transformations. The quotient covering `E / H → B` has fundamental-group
+image `H` at the orbit of `e`.
+
+The functor taking each subgroup to this covering and each equivariant coset map
+to its induced map of coverings is an equivalence from the orbit category of
+the fundamental group to the category of connected coverings over `B`.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 8.
+-/
 
 @[expose] public section
 

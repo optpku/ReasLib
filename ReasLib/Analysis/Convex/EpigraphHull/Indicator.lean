@@ -9,6 +9,20 @@ module
 public import ReasLib.Analysis.Convex.EpigraphHull
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 
+/-!
+# Convex hulls of indicator functions
+
+The convex hull of a family of extended-real indicator functions on
+`ℝⁿ` is the indicator of the convex hull of the union of their sets.
+The epigraph of each indicator is the product of its set with the
+nonnegative half-line, so taking the convex hull acts on the set
+coordinate while preserving the vertical half-line.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
+
 public section
 
 /-- The convex hull of indicator functions is the indicator of the convex hull of the union. -/

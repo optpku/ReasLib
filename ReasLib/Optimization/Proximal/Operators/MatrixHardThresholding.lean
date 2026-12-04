@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.Normed
@@ -10,6 +15,17 @@ import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Entrywise hard thresholding of matrices
+
+`Matrix.hardThresholding s U` is the set of nearest matrices to `U` in
+Frobenius norm among matrices with at most `s` nonzero entries. Minimizers
+exist and can be obtained by retaining `s` positions of largest absolute
+value and zeroing all other entries when there are at least `s` positions.
+A matrix that already meets the sparsity bound is its own unique minimizer.
+A nonzero tie at the cutoff can give distinct minimizers.
+-/
 
 public section
 

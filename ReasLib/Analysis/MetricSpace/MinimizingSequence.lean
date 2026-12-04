@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import ReasLib.Analysis.MetricSpace.Fejer
+
+/-!
+# Convergence of Fejér-monotone minimizing sequences
+
+In a proper metric space, a sequence that is Fejér monotone with respect to
+the minimizers of a continuous objective converges to a minimizer if its
+objective values tend to the attained minimum. Fejér monotonicity keeps the
+sequence in a compact closed ball, and continuity makes every cluster point
+a minimizer.
+-/
 
 @[expose] public section
 

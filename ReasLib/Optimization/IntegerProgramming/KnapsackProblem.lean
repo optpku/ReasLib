@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Operations
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
 public import ReasLib.Optimization.IntegerProgramming.PureIntegerLinearProgram
+
+/-!
+# Integer knapsack problems
+
+An integer knapsack problem has positive item weights, a real capacity, and
+a linear objective. Its feasible vectors have nonnegative integer
+coordinates and total weight at most the capacity. The module defines the
+set of attainable objective values and shows that casting feasible vectors
+to reals gives the feasible points of the corresponding one-row pure
+integer linear program.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 2.1.
+-/
 
 open scoped BigOperators Matrix
 

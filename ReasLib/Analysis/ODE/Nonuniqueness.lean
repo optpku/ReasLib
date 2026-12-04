@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Pow
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Nonuniqueness for a scalar initial-value problem
+
+The continuous right-hand side of `f′ = 2 * √|f|` allows two distinct global solutions
+with initial value `f 0 = 0`. One is the zero function and the other is the signed square
+`x ↦ x * |x|`.
+
+## References
+
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis*, Section 6.3.
+-/
 
 public section
 

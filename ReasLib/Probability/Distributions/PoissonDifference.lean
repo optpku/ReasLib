@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Bessel
@@ -10,6 +16,22 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Differences of independent Poisson counts
+
+The integer-valued difference of two independent Poisson counts has a law
+given by the pushforward of the product under subtraction, or by convolution
+with the reflected second law. For equal rate `r`, the mass at zero is the
+sum of the squared Poisson masses, which equals `exp (-2r) I₀(2r)`. It can
+also be expressed as a sum of even-count Poisson masses of rate `2r`
+weighted by normalized central binomial coefficients.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17
+  for the Bessel expression in the Poissonized random walk.
+-/
 
 public section
 

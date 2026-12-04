@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -7,6 +8,20 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 module
 
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+/-!
+# The Bernoulli rate function for symmetric signs
+
+On `[-1, 1]` the finite branch of the rate function for symmetric signs is
+`log 2` minus the binary entropy at `(1 + x) / 2`. It is continuous
+and strictly convex on this interval, decreases on the left half, and
+increases on the right half. Its value is zero at the origin and `log 2`
+at both endpoints.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 @[expose] public section
 

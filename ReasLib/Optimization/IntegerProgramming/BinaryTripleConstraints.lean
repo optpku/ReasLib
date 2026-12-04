@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.EnumerationTree
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
+
+/-!
+# A branching tree for binary triple constraints
+
+The binary feasible set requires the sum of any three distinct coordinates
+to be at most two, and the objective counts the ones. The prescribed
+enumeration tree continues along the zero branch while at least three
+variables remain free. Its one branch is a leaf representing the orbital
+fixing of the other unfixed variables to zero.
+
+The subtree recursion gives an exact count of `2 * n - 3` nodes for
+dimensions `n ≥ 3`.
+-/
 
 open scoped BigOperators
 

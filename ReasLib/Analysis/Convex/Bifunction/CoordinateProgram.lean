@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.Convex.Bifunction.Adjoint
 import ReasLib.Analysis.Convex.LinearImage
+
+/-!
+# Convex and concave programs in coordinates
+
+The graph function combines parameter and decision coordinates into a
+single vector to express joint convexity and concavity. The associated
+programs take the infimum or supremum over the decision coordinates at
+each parameter. The coordinate adjoints use the corresponding extrema
+over both blocks with signed dot-product terms.
+
+The perturbation function of a concave program is concave. Its effective
+domain consists precisely of the parameters with a section value above
+negative infinity.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import ReasLib.Analysis.Convex.Jensen
 public import ReasLib.Analysis.Convex.ProperFunction
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Proper lower semicontinuous convex functions
+
+The class `Γ₀(H)` consists of lower semicontinuous functions with values in
+`(-∞, +∞]` that satisfy Jensen's inequality on a nonempty effective domain.
+Their real-height epigraphs and sublevel sets are convex. On sequential spaces,
+the module relates this class to the extended-real formulation `gamma H`
+by imposing properness.
+
+Addition preserves membership when the effective domains meet. Precomposition
+by a continuous affine map preserves membership when its range meets the
+effective domain, in particular for continuous linear equivalences.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

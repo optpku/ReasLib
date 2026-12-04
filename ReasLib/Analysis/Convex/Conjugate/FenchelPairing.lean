@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import ReasLib.Analysis.Convex.EffectiveDomain
+
+/-!
+# Fenchel pairing on effective domains
+
+For extended-real functions on finite-dimensional real coordinate spaces, this
+module defines convex and concave conjugates with the extrema restricted to
+their effective domains. Both conjugates use the coordinate dot product.
+The convex conjugate takes a supremum over points with value below `⊤`,
+and the concave conjugate takes an infimum over points with value above `⊥`.
+
+`ERealConvex.fenchelPairing` compares the supremum of the concave conjugate
+minus the primal function with the infimum of the convex conjugate minus the
+dual function, each over the corresponding effective domain. It returns their
+common extended-real value when they agree and `none` otherwise.
+-/
 
 @[expose] public section
 

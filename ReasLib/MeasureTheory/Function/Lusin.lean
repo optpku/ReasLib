@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -11,6 +16,21 @@ import Mathlib.Tactic.Ring
 import ReasLib.MeasureTheory.Measure.CountableUnion
 import ReasLib.Topology.Continuity
 import ReasLib.Topology.LocallyFinite.Intervals
+
+/-!
+# Lusin's theorem
+
+On the real line, a Borel measurable real function is continuous on a
+closed set whose complement has arbitrarily small Lebesgue measure. The
+local result on each integer unit interval gives the global result by a
+locally finite union.
+
+For a finite Borel measure on a Polish space, almost-everywhere
+measurability is equivalent to continuity on compact sets with
+arbitrarily small complement measure. For a locally finite σ-finite
+Borel measure on a Polish space, the corresponding characterization
+uses closed sets.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 import Mathlib.Algebra.BigOperators.Fin
@@ -5,6 +11,25 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 public import ReasLib.LinearAlgebra.Matrix.UnitLowerTriangular
+
+/-!
+# Rank-one updates of LDLᵀ factorizations
+
+Given a unit lower triangular matrix `L`, a diagonal `d`, a vector `y`,
+and a scalar `α` over a field, the sweep in `LDLRankOneUpdate` updates
+the factors of `L * diagonal d * Lᵀ` by the rank-one term `α y yᵀ`.
+It records the running scalar, residual vectors, updated pivots, and
+coefficients used to update the columns of the lower factor.
+
+The pivot coordinates of the residual vectors form the forward-substitution
+solution of `L *ᵥ p = y`. If all updated pivots are nonzero, the output
+lower factor and diagonal reconstruct the perturbed matrix.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 1.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 
+/-!
+# Pushforward of algebraic cycles
+
+This module re-exports Mathlib's pushforward of algebraic cycles along
+quasicompact morphisms. The pushforward weights contributions by residue
+field degrees at points where the specified source and target weights agree.
+The other imports cover proper morphisms, universal catenarity, and relative
+dimension functions formed using residue field transcendence degrees.
+-/
+
 @[expose] public section
 
 open CategoryTheory

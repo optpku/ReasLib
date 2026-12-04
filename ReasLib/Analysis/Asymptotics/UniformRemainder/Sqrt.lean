@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Uniform remainder bounds for square roots
+
+For a positive real base `a`, the change in its square root under a perturbation
+is bounded by the absolute perturbation divided by `√a`. Thus taking the square
+root of `a + R` and subtracting `√a` preserves the order of a uniform bound
+for `R` and divides its coefficient by `√a`.
+-/
 
 public section
 

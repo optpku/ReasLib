@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WeightedL1Box
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.Proximal.Scalar.AbsoluteValueBox
 public import ReasLib.Optimization.Proximal.Separable
 public import ReasLib.Optimization.Proximal.Operators.TwoSidedSoftThresholding
 public import ReasLib.Optimization.LevelSetProjection
+
+/-!
+# Weighted ℓ¹ proximal mappings and box-constrained projections
+
+The weighted ℓ¹ penalty on a symmetric coordinate box splits into scalar
+penalties. Its proximal mapping is a singleton obtained by soft-thresholding
+each coordinate by its weight and clipping to the box. For the projection
+onto the intersection of the box with a weighted ℓ¹ sublevel set, the
+clipped point suffices when it is feasible. Otherwise a root of the
+nonincreasing constraint residual gives the multiplier for the thresholds.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

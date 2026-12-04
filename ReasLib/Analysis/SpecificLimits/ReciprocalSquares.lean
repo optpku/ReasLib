@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.PSeries
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+
+/-!
+# A finite bound for shifted reciprocal squares
+
+On a half-open natural interval `[a, b)`, the sum of `1 / (k + 2)^2`
+is bounded by `1 / (a + 1) - 1 / (b + 1)`. The bound is the telescoping
+sum of differences of consecutive reciprocals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

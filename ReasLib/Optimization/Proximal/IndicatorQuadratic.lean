@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +10,17 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Minimizing an affine quadratic over a set
+
+A feasible point `p` uniquely minimizes an affine quadratic plus the
+extended indicator of `X` if the residual `center - dual - p` satisfies
+the supporting inequality `⟪center - dual - p, p - z⟫ ≥ 0` for all
+`z ∈ X`. On feasible points the objective gap is the sum of this inner
+product and half the squared distance from `p`. Infeasible points have
+value `⊤`.
+-/
 
 public section
 

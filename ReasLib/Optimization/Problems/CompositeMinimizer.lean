@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Optimization.Bregman
@@ -7,6 +13,20 @@ public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Analysis.Convex.Subdifferential.Optimality
 public import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Minimizers of Bregman-regularized objectives
+
+In a finite-dimensional real normed space, a proper, lower semicontinuous convex
+function `ψ` plus a Bregman potential `ω` on its effective domain has a unique
+global minimizer. If the intrinsic interiors of the two effective domains intersect,
+the subdifferential sum rule splits the zero subgradient at that minimizer and
+shows that `ω` has a subgradient there.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 universe u
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.WeightedGram
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.Matrix.EuclideanSeminorm
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import ReasLib.Analysis.Matrix.EuclideanAction
+
+/-!
+# Dual norms from positive-definite weighted Gram matrices
+
+If a positive-definite matrix is the Gram sum of a family of vectors with
+simplex weights, the weighted mean of their squared induced dual norms
+equals the ambient dimension. The identity follows by multiplying the
+Gram sum by its inverse and taking the trace. Consequently, a common
+upper bound on the dual norms must have square at least the dimension.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 public section
 

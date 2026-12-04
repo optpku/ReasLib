@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
 
+/-!
+# Coherent modules and finite-type approximation
+
+This module re-exports the affine finite-type approximation interface and the
+theory of coherent sheaves of modules on schemes. On a locally Noetherian
+scheme, a quasi-coherent module is coherent precisely when its sections on
+affine opens are finitely generated over their coordinate rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

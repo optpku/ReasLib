@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Optimization.BregmanFDeriv
@@ -16,6 +22,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import ReasLib.Analysis.Convex.StrongConvexity
+
+/-!
+# Negative entropy and Bregman distance
+
+At a point with strictly positive coordinates, the gradient of negative entropy has
+components `log (x i) + 1`. On the probability simplex, the associated Bregman distance
+from a strictly positive base point is the Kullback–Leibler divergence, including
+when some coordinates of the target vanish. It bounds half the squared ℓ¹ distance
+from below. At the uniform base point in positive dimension `n`, it is at most `log n`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 9.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Branching
@@ -7,6 +13,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Branch-and-bound with one integer variable
+
+For a mixed-integer linear program with one integer coordinate, the module defines
+the node LPs and the rules for branching and fathoming by an LP lower bound. If the
+root LP has a unique minimizer with a fractional integer coordinate, any child LP
+minimizer has that coordinate at the corresponding floor or ceiling. A valid
+enumeration tree rooted at the unrestricted node then has at most three nodes
+whenever the root LP has a unique minimizer.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.5.
+-/
 
 open scoped Matrix
 

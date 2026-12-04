@@ -10,6 +10,18 @@ import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.CategoryTheory.PUnit
 public import ReasLib.CategoryTheory.Bicategory.Equivalence.ObjectProperty
 
+/-!
+# Biterminal objects in bicategories
+
+An object `x` is biterminal if, for every object `y`, the hom-category `y ⟶ x` is
+equivalent to the terminal category `Discrete PUnit`. The module defines this condition
+as an object property and provides instances expressing that there is a `1`-morphism from
+every `y` to `x` and a unique `2`-morphism between any two such `1`-morphisms.
+
+For a `(2,1)`-category, this recovers the notion of final object in the
+[Stacks Project, 2-fibre products](https://stacks.math.columbia.edu/tag/003P).
+-/
+
 @[expose] public section
 
 universe w v u

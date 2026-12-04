@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ChvatalClosure.IntegerHull
@@ -7,6 +12,16 @@ import ReasLib.Optimization.IntegerProgramming.RationalLinearSystem
 import ReasLib.Optimization.LinearProgramming.AffineHull
 import Mathlib.Order.Iterate
 import Mathlib.Tactic.Choose
+
+/-!
+# Finite convergence of the Chvátal closure
+
+Repeated pure-integer Chvátal closure reaches the integer hull of a rational
+polyhedron in finitely many steps, so its Chvátal rank exists. The argument
+uses a finite inequality description of the integer hull and combines the
+iteration bounds for its individual rows. If a nonempty rational polyhedron's
+affine span contains no integer point, a single closure step gives the empty set.
+-/
 
 open scoped Matrix
 

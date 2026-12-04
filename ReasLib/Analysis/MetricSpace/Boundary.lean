@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.Homeomorph.Lemmas
+
+/-!
+# Boundaries in metric spaces
+
+A point belongs to the frontier of a set in a pseudometric space exactly when every
+open ball of positive radius about it meets both the set and its complement. In a real
+seminormed space the frontier of an open ball of positive radius is the corresponding
+sphere. The equality induces a homeomorphism between the two subtypes.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 7.2.
+* Terence Tao, *Analysis II*, Chapter 1, Section 1.2.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

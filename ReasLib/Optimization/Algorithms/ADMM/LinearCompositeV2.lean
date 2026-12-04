@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.PrimalUpdate
 public import ReasLib.Optimization.Algorithms.ADMM.LinearComposite
 public import ReasLib.Optimization.Algorithms.ADMM.SumComposition
 public import Mathlib.Analysis.InnerProductSpace.Basic
+
+/-!
+# The linear-composite ADMM primal update
+
+The explicit primal update for a continuous linear map `A` solves a
+quadratic subproblem using the inverse of `I + A† A`, where `A†` is
+the Hilbert-space adjoint. The normal equation cancels the cross term
+when the objective is expanded about the computed point. The remaining
+difference is the sum of squared distances in the domain and under
+`A`, which proves global minimality.
+
+This solve realizes the sum-composition ADMM primal step with the
+auxiliary block set to the current primal iterate and its multiplier
+set to zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 noncomputable section
 

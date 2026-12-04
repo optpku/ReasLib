@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen, Weiran Shi, Yunxi Duan
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function.Pointwise
@@ -8,6 +14,25 @@ import ReasLib.Analysis.Convex.FunctionClosure.EuclideanEpigraph
 import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import ReasLib.Order.FiniteFamily
+
+/-!
+# Convex closure of sums and suprema
+
+A finite sum of proper convex functions has the expected relative-interior
+formula for its effective domain when the component domains share a
+relative-interior point. Under that qualification, convex closure commutes with
+the sum. Closure also commutes with a pointwise supremum that is finite at a
+common relative-interior point. For a nonempty finite family, equality of the
+effective-domain closures supplies this qualification.
+
+For closed proper functions, a finite value of the sum or supremum ensures
+that the resulting function is closed and proper, and its recession function
+is the sum or supremum of the component recession functions, respectively.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 9 and 16.
+-/
 
 public section
 

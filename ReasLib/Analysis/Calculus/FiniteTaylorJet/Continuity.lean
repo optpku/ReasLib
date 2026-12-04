@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Operations
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
+
+/-!
+# Coefficientwise continuity of finite Taylor jets
+
+For a real Cᵐ map, every coefficient of its order-m Taylor jet depends continuously
+on the base point. Pairing jets preserves coefficientwise continuity, as does
+composition for real-parameter families with a scalar input to the inner jet.
+For one-variable jets the scalar coefficients come from evaluation on all ones.
+That evaluation also determines the multilinear coefficient and detects its
+continuity.
+-/
+
 public section
 
 namespace FiniteTaylorJet

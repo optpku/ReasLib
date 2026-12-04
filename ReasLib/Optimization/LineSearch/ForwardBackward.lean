@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Interval
 public import Mathlib.Order.Interval.Set.UnorderedInterval
+
+/-!
+# Forward–backward bracketing
+
+The forward–backward search orients a signed trial step by comparing two
+objective values. It then accepts strictly decreasing trials and multiplies
+the signed step by a fixed factor after each acceptance. At the first failure,
+the previous accepted point and the failed trial bound a closed interval.
+Under the stated conditions the intervening accepted point certifies this
+interval as a search bracket.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

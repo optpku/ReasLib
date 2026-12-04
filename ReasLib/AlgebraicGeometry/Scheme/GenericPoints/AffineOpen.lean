@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 
+/-!
+# Limits and colimits of schemes
+
+This module re-exports Mathlib's constructions of limits and colimits of
+schemes. These include finite limits, the empty scheme as the initial object,
+and disjoint unions as coproducts.
+-/
+
 @[expose] public section
 
 open TopologicalSpace

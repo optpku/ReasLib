@@ -13,6 +13,20 @@ public import ReasLib.Data.EReal.RealBounds
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduct
 import Mathlib.Tactic
 
+/-!
+# Max-affine representations of polyhedral convex functions
+
+An extended-real function that never takes the value negative infinity is
+polyhedral convex exactly when it admits a finite max-affine representation
+with a polyhedral domain constraint. On the domain it is the supremum of the
+affine pieces, expressed as a real supremum in Lean. An extended indicator
+assigns positive infinity outside the domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
+
 @[expose] public section
 
 open scoped BigOperators Pointwise

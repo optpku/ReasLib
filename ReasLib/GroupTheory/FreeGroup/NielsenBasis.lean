@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Algebra.Group.FreeGroup.ClosureBasis
@@ -7,6 +13,20 @@ import all ReasLib.Algebra.Group.FreeGroup.Basis
 import all ReasLib.GroupTheory.FreeGroup.Nielsen
 import Mathlib.Algebra.Group.Submonoid.Membership
 import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+/-!
+# Free bases from Nielsen-reduced subsets
+
+A Nielsen-reduced subset containing no inverse pairs is a free basis of
+the subgroup it generates. A signed canonical generator lies in that
+subgroup exactly when it belongs to the symmetrization of the subset.
+Consequently, a Nielsen-reduced free basis for the entire free group
+has the same symmetrization as the canonical basis.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 public section
 

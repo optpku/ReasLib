@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.BinaryWeights
@@ -10,6 +16,22 @@ import Mathlib.Tactic.SplitIfs
 public import ReasLib.Analysis.Convex.Polytope
 public import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# The traveling salesman polytope
+
+Hamiltonian tours are represented by permutation orders and their incidence
+vectors on the undirected edges of a complete graph. The polytope is the convex
+hull of these vectors. For `n ≥ 3`, its affine hull is given by the equations
+requiring incident-edge sum two at each vertex, so its dimension is
+`choose n 2 - n`. Normalized binary weights on the tours select exactly the
+same incidence vectors in the master formulation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 7 and 8.
+-/
 
 open SimpleGraph
 open scoped BigOperators

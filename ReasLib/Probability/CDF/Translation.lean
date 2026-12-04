@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.CDF
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Topology.Algebra.Monoid
+
+/-!
+# Translations of distribution functions
+
+`StieltjesFunction.translate` sends a real Stieltjes function `F` to
+`x ↦ F (x + a)`. Translation preserves both the defective and the ordinary
+distribution-function properties. For an ordinary distribution function and
+fixed `x`, the translates `F (x + n)` and `F (x - n)` tend to one and zero,
+respectively.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

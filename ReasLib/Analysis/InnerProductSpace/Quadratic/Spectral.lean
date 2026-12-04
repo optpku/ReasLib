@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Symmetrization and diagonalization of real quadratic forms
+
+Taking the symmetric part of a real linear operator preserves its
+dot-product quadratic form. For a symmetric positive semidefinite operator,
+the spectral theorem gives an invertible linear change of coordinates
+expressing the quadratic form as a weighted sum of coordinate squares
+with nonnegative weights.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 12.
+-/
 
 public section
 

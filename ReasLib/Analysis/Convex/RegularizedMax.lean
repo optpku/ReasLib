@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -7,6 +13,23 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Ring
+
+/-!
+# Regularized maximum objectives
+
+A smoothed primal objective adds a primal offset to the supremum of a
+dual maximand. The maximand couples the primal and dual variables
+bilinearly and subtracts a dual penalty and a weighted regularizer.
+For fixed dual variable it is affine in the primal variable. The module
+defines the argmax set, evaluates the supremum at its members, and gives
+a specialization with a linear-plus-quadratic dual penalty.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions* (2005), Section 2.
+-/
 
 @[expose] public section
 

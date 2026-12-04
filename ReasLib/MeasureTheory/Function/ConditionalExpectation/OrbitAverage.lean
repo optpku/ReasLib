@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.OrbitAverage
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+
+/-!
+# Conditional expectation by finite group averaging
+
+For a finite group acting measurably and preserving a probability measure,
+the orbit average of an integrable real observable agrees almost everywhere
+with its conditional expectation onto the common invariant σ-algebra.
+The orbit average is invariant and preserves the integral over every
+invariant measurable set.
+-/
 
 public section
 

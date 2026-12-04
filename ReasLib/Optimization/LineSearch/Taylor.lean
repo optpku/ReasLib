@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -10,6 +16,22 @@ import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Calculus.LineMap
 import ReasLib.Analysis.Calculus.Gradient.Hessian
 import ReasLib.Optimization.LineSearch.ProfileDeriv
+
+/-!
+# Taylor expansion along a search line
+
+For a twice continuously differentiable objective on an open neighborhood
+of the step segment, the line profile has a Taylor expansion with a
+gradient pairing as its linear term. The remainder integrates the Hessian
+quadratic form along the segment with weight one minus the segment parameter.
+A global Hessian upper bound gives a quadratic upper bound on the objective
+change for every real step length.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

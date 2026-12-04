@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.FractionFree
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.PivotData
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingMidpointCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointElimination
+
+/-!
+# Exact pivot certificate for the period-48 matrix
+
+The first 48 pivots are computed from `2K - I₉₆`, and the certified midpoint
+allows the remaining 48 to be checked in a separate run. The two lists match
+the exact integer pivot table. Every pivot is at least one, so the leading
+principal determinants are strictly positive.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
+
+/-!
+# Oriented convex sets
+
+A convex set can be given supremum orientation, corresponding to its extended
+indicator, or infimum orientation, corresponding to the negative indicator.
+The oriented support bracket evaluates a dual functional over the set and
+takes the extended-real supremum or infimum according to the orientation.
+Reversing the orientation twice restores the original choice.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 39.
+-/
 
 @[expose] public section
 

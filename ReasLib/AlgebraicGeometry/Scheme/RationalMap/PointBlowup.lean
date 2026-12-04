@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.RationalMap.Modification
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.PointDomination
 
+/-!
+# Modifications of rational maps and point blowups
+
+This module gathers the imports for proper modifications of the source of a partial map
+and for domination by point blowups. The blowup imports cover principalization of ideals
+and the universal property of blowups.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

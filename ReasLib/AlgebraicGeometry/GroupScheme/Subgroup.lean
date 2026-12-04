@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 
+/-!
+# Open and closed subgroup schemes
+
+An open or closed subgroup scheme of a group scheme over `S` is a group-object
+morphism over `S` whose underlying scheme morphism is an open or closed immersion,
+respectively. The bundled types `Scheme.OpenSubgroup` and `Scheme.ClosedSubgroup`
+provide constructors from such morphisms and recover the inclusion over `S`.
+-/
+
 @[expose] public section
 
 universe u

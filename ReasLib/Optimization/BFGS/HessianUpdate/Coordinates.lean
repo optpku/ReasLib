@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.InverseUpdate.Compact
 public import ReasLib.Optimization.DFP.HessianUpdate
 public import ReasLib.Optimization.Broyden.RankOne
+
+/-!
+# Coordinate formulas for BFGS and DFP updates
+
+The BFGS Hessian update is a rank-two correction that sends the step
+`s` to the gradient difference `y` when its two denominators are nonzero.
+The inverse update sends `y` to `s` under nonzero secant curvature and
+admits an expanded formula and, for symmetric matrices, a residual
+formula. Exchanging the secant vectors in the inverse update gives the
+DFP Hessian update and its corresponding secant and residual identities.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public noncomputable section
 variable {n : ℕ}

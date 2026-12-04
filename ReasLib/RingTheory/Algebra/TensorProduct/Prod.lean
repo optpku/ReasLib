@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Pi
 
+/-!
+# Tensor square of a product algebra
+
+For two commutative algebras over a commutative ring `A`,
+`Algebra.TensorProduct.prodTensorSquare` identifies the tensor square of their product
+with the product of the four ordered pairwise tensor products over `A`.
+The equivalence distributes the tensor product over the binary product in each argument.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

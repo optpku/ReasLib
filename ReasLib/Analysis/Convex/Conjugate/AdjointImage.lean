@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.LinearImage
@@ -10,6 +16,20 @@ import ReasLib.Analysis.Convex.Conjugate.Homogeneity
 import ReasLib.Analysis.Convex.FunctionClosure.LinearPreimage
 import ReasLib.Analysis.Convex.RecessionFunction.LinearImage
 import ReasLib.Analysis.Convex.EpigraphHull.Recession
+
+/-!
+# Fenchel conjugates of linear pullbacks
+
+When the range of a linear map meets the relative interior of a convex
+function's effective domain, the conjugate of its pullback is the infimum of
+the original conjugate over each adjoint fiber. Every infimum below positive
+infinity is attained. For proper convex functions the fiber infimum is closed,
+and closure commutes with pullback under the same qualification.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

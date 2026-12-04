@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.InfiniteRelaxation.FourPiece
@@ -9,6 +15,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Extremality of the unshifted four-piece function
+
+For `0 < t` and `2 / 3 + t ≤ f < 1`, the unshifted four-piece periodic function
+is extreme for the scalar pure integer infinite relaxation at shift `f`.
+If it is the midpoint of two valid functions, the components are minimal and
+inherit its tight subadditivity equations. These equations force agreement on
+each of the four affine intervals in `[0, 1]`. Periodicity extends the agreement
+to all real arguments.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Ade
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Linearity
 public import Mathlib.Algebra.Category.ModuleCat.Descent
 
+/-!
+# Imports for adequacy and flat base change
+
+This module re-exports kernel presentations for module-valued functors and the
+flat base change condition. That condition asks for the canonical
+extension-of-scalars map to be an isomorphism along every flat algebra map.
+The imports also provide descent for modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits RingHom

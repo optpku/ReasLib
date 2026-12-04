@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -10,6 +11,17 @@ public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+
+/-!
+# Stochastic gradients on a region
+
+An `EqualityConstrained.StochasticOracle` equips a sampled Euclidean objective
+with differentiability, measurability and integrability assumptions. On the
+specified region, the sampled objective and its gradient have the deterministic
+objective and gradient as their respective expectations. The oracle bounds the
+second moment of the gradient error and gives a mean-square Lipschitz bound
+for gradients at two points evaluated with the same sample.
+-/
 
 public section
 

@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.BoxIntegral.Riemann
 import ReasLib.MeasureTheory.Measure.Lebesgue.CantorSet
 import ReasLib.MeasureTheory.MeasurableSpace.Cardinality
 import Mathlib.Tactic.FunProp
+
+/-!
+# A Riemann-integrable function that fails Borel measurability
+
+The indicator of a non-Borel subset of the Cantor set is Riemann integrable
+on `[0, 1]`. The subset has null closure because the Cantor set is closed and
+has measure zero. The indicator restricted to the closed interval fails Borel
+measurability because its level set at `1` recovers that subset.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 4.
+-/
 
 public section
 

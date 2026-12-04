@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -21,6 +22,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalInterpol
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Entrywise verification of the lower certificate matrices
+
+At both endpoints of each of the four certificates, the lower matrix entries
+are checked against the rational candidates used for LDL elimination. Each
+entry starts with the symmetrized storage coefficient and subtracts the
+interpolation correction, expressed using tabulated moments, and the
+`ζ`-weighted current-pair coefficient.
+-/
 
 open scoped BigOperators
 

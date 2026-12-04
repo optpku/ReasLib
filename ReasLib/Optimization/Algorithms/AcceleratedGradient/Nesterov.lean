@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Descent
 public import ReasLib.Optimization.Algorithms.Acceleration
 import all ReasLib.Optimization.Algorithms.Internal.ObjectiveGap
+
+/-!
+# Accelerated gradient for smooth convex objectives
+
+For a convex objective with an `L`-Lipschitz gradient, a step of size `1 / L` from
+an affine interpolation point bounds the new objective gap by a weighted previous
+gap and a difference of squared distances of the auxiliary iterates. The one-step
+bound holds for weights in the closed unit interval.
+
+A recurrence on the positive weights makes the resulting potential telescope.
+Choosing the weights `2 / (n + 2)` yields an inverse-square objective gap bound
+and convergence of the objective values to the minimum.
+-/
 
 @[expose] public section
 

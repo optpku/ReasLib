@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Wolfe
 import Mathlib.Analysis.Calculus.Deriv.Add
+
+/-!
+# A differentiable profile with no weak Wolfe step
+
+The decreasing affine profile `t ↦ -t` has constant slope `-1`. The weak
+Wolfe–Powell curvature inequality for this profile would require the curvature
+parameter to be at least one. Thus every real trial step fails the rule for
+admissible parameters.
+-/
 
 public section
 

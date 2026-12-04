@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
@@ -9,6 +15,24 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+
+/-!
+# Coordinate minimizers of Powell's example
+
+Powell's three-variable objective couples pairs of coordinates and adds
+squared positive-part penalties outside the interval `[-1, 1]`. Each
+coordinate slice reduces, up to a constant, to a scalar penalty minus a
+linear term with parameter `a`.
+
+The scalar minimizers form the whole interval when `a = 0`. For positive
+and negative `a` the unique minimizers are `1 + a / 2` and `-1 + a / 2`,
+respectively. Cyclic symmetry gives the corresponding argmin formulas
+for all three coordinates.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

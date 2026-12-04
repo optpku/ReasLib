@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -11,6 +12,20 @@ public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
+
+/-!
+# Binary selectors
+
+A binary integer vector whose coordinates sum to one has a unique active
+coordinate. Every weighted sum against that vector evaluates to the weight at
+the active coordinate. The file also relates Boolean assignments to their
+integer encodings and constructs a one-hot vector for each choice of coordinate.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 public section
 

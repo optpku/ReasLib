@@ -14,6 +14,16 @@ public import ReasLib.RingTheory.Depth.Localization
 public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.Algebra.Regular.Defs
 
+
+/-!
+# Local cohomology and principal quotients
+
+This module collects local cohomology and regularity of elements together with
+localization of ideals and depth at primes. The public imports also provide universal
+catenarity and conditions on the fibers of local completion, including
+Cohen–Macaulayness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

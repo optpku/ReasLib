@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroupoid
 public import ReasLib.AlgebraicTopology.Groupoid.Covering
 import ReasLib.CategoryTheory.Groupoid.Covering.Lifting
+
+/-!
+# Lifting functors induced by continuous maps
+
+Let `p : E → B` be a path-connected covering map and let `f : X → B` be
+continuous with `X` path-connected. Fix `x : X` and a point of the fiber over
+`f x`. The functor induced by `f` between fundamental groupoids has a unique
+lift through the functor induced by `p` taking `x` to the chosen point exactly
+when the image of the vertex group at `x` is contained in the image of the
+vertex group at the chosen point. The two images are compared in the vertex
+group at `f x` using the fiber equality.
+-/
 
 universe u v w
 

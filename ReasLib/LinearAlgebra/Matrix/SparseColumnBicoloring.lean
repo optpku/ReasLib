@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.TotalUnimodularBicoloring
 public import ReasLib.LinearAlgebra.Matrix.TotalUnimodular
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Preimage
+
+/-!
+# Row bicoloring for matrices with sparse columns
+
+An integer matrix with entries in `{0, 1, -1}` and at most two nonzero entries
+per column is totally unimodular exactly when its rows can be partitioned into
+two colors whose column sums differ by at most one. The column bound ensures
+that restricting such a coloring to any subset of rows preserves the balance.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.2.
+-/
 
 public section
 

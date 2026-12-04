@@ -15,6 +15,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
 public import ReasLib.CategoryTheory.Pretriangulated.CompactObject.Generation
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Orthogonal
 
+/-!
+# Generation tools for derived modules with quasicoherent cohomology
+
+This module reexports the comparison with the derived category of quasicoherent
+modules and the structure and closure tools for subcategories defined by a
+cohomology condition. It also brings together the interfaces for perfect
+complexes and compact objects with weak generation by shifts and classical
+generation of the compact objects.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.AsymmetricTravelingSalesman
@@ -6,6 +11,17 @@ public import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.NormNum
+
+/-!
+# The MTZ formulation of asymmetric traveling salesman
+
+The Miller–Tucker–Zemlin formulation combines binary unit-degree arc
+assignments with vertex potentials that increase along selected arcs
+away from a distinguished root. The degree equations make the selected
+arcs a circulation, and the potential inequalities force every selected
+simple circuit to contain the root. A feasible assignment therefore
+yields a Hamiltonian tour. The module also describes the attained costs.
+-/
 
 public section
 

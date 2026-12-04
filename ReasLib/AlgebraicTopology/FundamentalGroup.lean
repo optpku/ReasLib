@@ -20,6 +20,25 @@ public import Mathlib.Topology.Category.TopCat.Opens
 import ReasLib.Topology.Homotopy.Relative
 public import ReasLib.CategoryTheory.Conj
 
+/-!
+# Fundamental groups
+
+Basepoint change along a path acts on loop classes by conjugation and respects path
+concatenation and reversal. When the fundamental group is abelian, this equivalence
+is independent of the chosen path between the basepoints.
+
+Continuous maps induce homomorphisms compatible with basepoint change. A homotopy
+relates the homomorphisms at its ends by transport along the path traced by the
+basepoint. Homotopy equivalences induce group isomorphisms, and the fundamental group
+of a product is the product of the fundamental groups. The file also gives triviality
+results for contractible spaces and retracts with trivial ambient fundamental group.
+
+Covering maps induce injective homomorphisms. Lifting loops realizes conjugates of
+the image subgroup at points in the same fiber. At the unit of an H-space, pointwise
+multiplication and concatenation of loop classes agree by the Eckmann–Hilton argument,
+so the fundamental group there is abelian.
+-/
+
 @[expose] public section
 
 open Path.Homotopic.Quotient

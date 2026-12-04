@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Reset
@@ -7,6 +13,22 @@ import ReasLib.Probability.Kernel.InvariantDistributions
 import ReasLib.Probability.Process.Markov.Communication
 import ReasLib.Probability.Process.Markov.Irreducibility
 import ReasLib.Probability.Process.Markov.ReturnCycle
+
+/-!
+# Recurrence of the reset walk
+
+The probability that the first positive return to zero takes more than
+`n` steps is the product of the first `n` upward probabilities. Summing
+these tails gives the extended expected first return time.
+
+When every upward probability `p n` is positive, the chain is recurrent
+exactly when the series of reset probabilities `1 - p n` diverges. It is
+positive recurrent exactly when the prefix-product series is finite.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

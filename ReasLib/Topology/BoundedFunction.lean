@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Topology.UniformSpace.UniformConvergence
+
+/-!
+# Bounded functions and uniform convergence
+
+`BoundedFunction.space` consists of functions whose ranges fit inside a ball in
+the metric codomain. Boundedness is preserved by uniformly bounded changes and
+by uniform limits of sequences of bounded functions.
+
+The uniform distance between two bounded functions is the supremum of their
+pointwise distances, with value zero on an empty domain. For sequences of
+bounded functions, uniform convergence is equivalent to this distance to the
+limit tending to zero. The module also defines the subset of bounded continuous
+functions and shows that uniform limits of continuous functions are continuous.
+-/
 
 @[expose] public section
 

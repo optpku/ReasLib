@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Submodule.Invariant
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Matrices acting as the identity on an orthogonal complement
+
+The predicate `Matrix.IsBlockIdentityOn B V` says that the real matrix `B`
+preserves the Euclidean subspace `V` and fixes its orthogonal complement
+pointwise. The induced endomorphism on `V` agrees with the ambient matrix action
+after inclusion.
+-/
 
 public section
 

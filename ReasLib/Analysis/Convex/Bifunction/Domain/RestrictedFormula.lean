@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Domain
+
+/-!
+# Bifunction domains from restricted pairing formulas
+
+A restricted infimum formula for the coordinate adjoint implies
+that its domain lies in the dual restriction set, because every
+adjoint section outside that set is constantly negative infinity.
+On the primal side, a Fenchel pairing kernel with a prescribed
+domain of slices having a value above negative infinity upgrades
+an existing primal-domain inclusion to equality.
+-/
 
 @[expose] public section
 

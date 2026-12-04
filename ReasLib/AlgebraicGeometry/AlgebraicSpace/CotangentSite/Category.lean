@@ -12,6 +12,21 @@ public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
 
+/-!
+# Polynomial affine presentations on the small étale site
+
+For an algebraic space `X` over `Spec Λ`, an object of `Cotangent.category Λ X`
+is an étale chart of `X` equipped with a map over `Spec Λ` to a scheme
+isomorphic over the base to the spectrum of a polynomial `Λ`-algebra.
+Morphisms are commuting squares of chart maps and maps of polynomial affine
+targets.
+
+The forgetful functor to the small étale site is fibered. Restricting a
+presentation along a chart morphism keeps the polynomial affine target and
+precomposes the presentation map. The resulting comparison morphism is
+strongly cartesian.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

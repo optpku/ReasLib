@@ -17,6 +17,19 @@ public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
+/-!
+# Integer-weighted sums on étale stalks
+
+For a locally quasi-finite morphism locally of finite type, `WeightingTrace.stalkDesc`
+maps the direct sum of copies of an abelian sheaf's stalk at a geometric point of the
+target back to that stalk. The summands are indexed by geometric lifts, and each
+summand map is multiplication by the integer weight at the underlying source point.
+
+The module also views abelian étale sheaves as sheaves of modules over the
+universe-lifted integers and identifies the lift of the constant integer sheaf with
+the constant sheaf of the corresponding coefficient module.
+-/
+
 -- Local declaration justification (metaprogramming implementation): Exposed constructors
 -- require private proof laws to remain accessible under Lean module visibility checks.
 set_option backward.privateInPublic true

@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import ReasLib.AlgebraicTopology.SemilocallySimplyConnected
 public import ReasLib.AlgebraicTopology.UniversalCover
+
+/-!
+# Topology on the universal-cover path classes
+
+A basic sheet through a path class consists of its extensions by paths in an open
+neighborhood of its endpoint. The generating sheets use path-connected neighborhoods
+whose inclusions induce the trivial map on the based fundamental group.
+
+When the base is locally path connected and semilocally simply connected, such
+neighborhoods can be chosen inside every open neighborhood. The resulting sheets form
+a topological basis. The endpoint projection is continuous and open, and it maps each
+basic sheet onto its indexing neighborhood.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Homogeneity
@@ -6,6 +11,22 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Subgradients of positively homogeneous functions
+
+For a real-valued function positively homogeneous of degree one, the vector
+subdifferential at a point consists of the subgradients at the origin whose
+pairing with the point equals the function value there. For a function with values
+in `WithTop ℝ` whose finite part is positively homogeneous of degree `p` on its
+effective domain, every subgradient at a finite point satisfies the Euler identity.
+Its pairing with that point equals `p` times the finite function value.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

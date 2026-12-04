@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.BlockCoordinateDescent.PALMOmegaLimit
@@ -8,6 +13,17 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# PALM rates under a power Kurdyka–Łojasiewicz inequality
+
+A convergent PALM run with a power Kurdyka–Łojasiewicz witness at its
+limit satisfies distance bounds governed by the exponent `θ`. The
+iterates reach the limit in finitely many steps for `θ = 0` and
+converge geometrically for `0 < θ ≤ 1 / 2`. For `1 / 2 < θ < 1`
+the distance at positive indices is bounded by a constant times
+`k ^ (-((1 - θ) / (2 * θ - 1)))`.
+-/
 
 public section
 

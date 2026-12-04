@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gateaux.Integral
@@ -9,6 +14,16 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Taylor remainder bounds for Hölder Gâteaux derivatives
+
+On a convex subset of a real normed space, a Gâteaux derivative field with
+Hölder constant γ and positive exponent p gives a first-order Taylor remainder
+bounded by `γ / (p + 1)` times the distance between the two points to the
+power p + 1. A continuous linear functional reduces the estimate to integration
+of the scalar derivative along the joining segment.
+-/
 
 public section
 

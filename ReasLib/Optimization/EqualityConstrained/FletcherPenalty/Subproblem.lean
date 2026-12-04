@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Pseudoinverse
 public import ReasLib.Optimization.Constraints.SmoothExactPenalty
 import Mathlib.Tactic.Linarith
+
+/-!
+# The equality subproblem for Fletcher's smooth penalty
+
+The quadratic direction subproblem imposes the linearized equality
+`A(x)ᵀd + c(x) = 0`. For positive quadratic weight, feasibility and
+stationarity suffice for optimality. A Moore–Penrose inverse gives an
+explicit residual-corrected multiplier for the feasible subproblem.
+That multiplier defines the smooth penalty `f(x) - π(x)ᵀc(x)`. The
+feasible-set and multiplier predicates agree with the general smooth
+exact penalty construction specialized to equality constraints.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 10.
+-/
 
 @[expose] public section
 

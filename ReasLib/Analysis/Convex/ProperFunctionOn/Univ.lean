@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunctionOn
+
+/-!
+# Proper convex functions on the whole space
+
+On a real coordinate space, proper convexity on `Set.univ` is equivalent to convexity of
+the real-height epigraph together with properness of the extended-real function.
+On the whole space, the restricted epigraph is the real-height epigraph, and its
+nonemptiness is equivalent to nonemptiness of the effective domain. The module also
+provides a direct lemma extracting extended-real properness from proper convexity.
+-/
 
 @[expose] public section
 

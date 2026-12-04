@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Dirichlet energy and effective conductance
+
+The Dirichlet energy of a potential is half the sum over ordered vertex pairs of
+the conductance times the squared potential difference. Effective conductance is
+the infimum of this energy among finite-energy potentials that are zero on one
+boundary set and one on the other.
+
+On finite networks all potentials have finite energy. Reindexing the vertices or
+adjoining isolated vertices preserves the effective conductance between the
+corresponding boundary sets.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

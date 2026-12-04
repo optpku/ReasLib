@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.TransitionMatrix
+
+/-!
+# Transition matrix for the independent coalescent
+
+The matrix on pairs of states uses independent transitions while the two
+coordinates are distinct. Once they meet, it makes a single transition with
+the original matrix and assigns that destination to both coordinates.
+The resulting matrix is stochastic whenever the original matrix is stochastic.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Linear maps on coordinate spaces
+
+Reindexing a family of vectors along an equivalence gives a linear equivalence.
+For a finite family of pairs, one linear map retains all first coordinates and
+sums the second coordinates. A real linear functional on a finite coordinate
+space is determined by its values on the coordinate basis.
+
+The module also describes vectors supported on a prescribed set. If the
+coordinates on a set sum to zero, their contribution can be written using
+differences of coordinate basis vectors with a common index in that set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 4, 6, and 9.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 7.1 and 7.7.
+-/
 
 @[expose] public section
 

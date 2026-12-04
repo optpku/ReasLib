@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosDefSpectrum
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Kantorovich inequality for positive definite matrices
+
+For a real positive definite matrix and a nonzero vector, the fourth power of the
+Euclidean norm, divided by the product of the matrix and
+inverse quadratic forms, is at least `4 m M / (m + M)^2`, where `m` and `M`
+are the least and greatest eigenvalues. The proof bounds the reciprocal
+function by its endpoint secant in spectral coordinates. The inequality
+is stated for both coordinate functions and Euclidean vectors.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

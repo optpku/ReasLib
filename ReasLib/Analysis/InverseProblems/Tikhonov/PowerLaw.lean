@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.SpectralFilter
@@ -6,6 +12,23 @@ public import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring.Basic
+
+/-!
+# Tikhonov filters with power-law spectral decay
+
+For positive scale `c` and parameter `α`, the mesh size `(α / c) ^ (1 / p)`
+absorbs the ratio `α / c` when raised to the power `p`. This rescaling puts
+the power-law Tikhonov denominator in terms of the rescaled mode.
+
+For positive integer modes `k` with spectral value `c * k ^ (-p)`, the discrete
+filter is `1 / (1 + (n * α / c) * k ^ p)`. The squared deviation from one,
+weighted by the spectral value and a second decay factor `b * k ^ (-q)`,
+has numerator proportional to `k ^ (p - q)`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

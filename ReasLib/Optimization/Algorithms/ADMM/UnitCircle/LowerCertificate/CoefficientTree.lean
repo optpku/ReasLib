@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.ElementLookup
 public import Mathlib.Data.Int.Notation
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Tree lookup for determinant coefficients
+
+A coefficient row pairs an integer lookup tree with its declared size. A valid
+row that flattens to a coefficient list gives the same coefficient at every index
+as list lookup with zero beyond the end. The same agreement holds after selecting
+a row from two trees whose branch splits and corresponding rows match.
+-/
 
 @[expose] public section
 

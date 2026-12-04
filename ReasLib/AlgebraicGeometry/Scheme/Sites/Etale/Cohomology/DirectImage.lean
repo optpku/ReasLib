@@ -15,6 +15,16 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+/-!
+# The étale cohomology presheaf of a morphism
+
+For a morphism `f : X ⟶ Y`, an abelian étale sheaf `F` on `X`, and a degree
+`p`, this module defines the cohomology presheaf on the small étale site of `Y`.
+Its value at an étale `V ⟶ Y` is the degree-`p` cohomology of `F` on
+`V ×_Y X`. The evaluation lemma identifies this value with the cohomology
+presheaf on `X` evaluated at the base-changed object.
+-/
+
 @[expose] public section
 
 open CategoryTheory

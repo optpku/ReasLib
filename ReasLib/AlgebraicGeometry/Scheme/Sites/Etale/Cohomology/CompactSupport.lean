@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Adic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 
+/-!
+# Étale cohomology and compactifications
+
+This module brings together compactifications with fixed interior, global
+sections on small étale sites, and the inverse-limit construction of ℓ-adic
+cohomology. Its imports give the setting for compact support on a separated
+scheme of finite type over an algebraically closed field, where one uses
+extension by zero along the open immersion into a compactification.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite

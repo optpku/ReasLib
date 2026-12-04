@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Subdifferential of the norm
+
+For the norm on a real inner product space, viewed as a function into
+`WithTop ℝ`, the subdifferential at zero is the closed unit ball. At a nonzero
+point `x`, it is the singleton containing the unit vector in the direction of
+`x`. The module also combines these formulas into a piecewise description.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 3.
+-/
 
 public section
 

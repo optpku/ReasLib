@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Data.Finset.Laminar
@@ -6,6 +11,17 @@ public import ReasLib.LinearAlgebra.Matrix.TotalUnimodularBicoloring
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.NormNum
+
+/-!
+# Total unimodularity of laminar incidence matrices
+
+In a laminar family, any two sets that intersect are nested. The integer
+incidence matrix with these sets as row supports is totally unimodular.
+For any selection of rows, the proof colors each row by the parity of the
+number of selected strict supersets of its support. The rows containing a
+given element form an inclusion chain, so their colors alternate and the
+difference of the two color sums is zero or one in each column.
+-/
 
 open scoped BigOperators
 

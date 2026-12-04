@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.RingHom.IndEtale.Basic
 public import ReasLib.RingTheory.RingHom.IndZariski
 public import ReasLib.RingTheory.RingHom.Local.Properties
 
+
+/-!
+# Ind-étale and ind-Zariski ring maps
+
+This module re-exports ind-étale and ind-Zariski ring maps, defined using filtered colimits
+of étale maps and local isomorphisms, respectively. It also re-exports predicates for local
+isomorphisms, isomorphisms on local rings, open immersions, and maps with Noetherian target.
+-/
+
 @[expose] public section
 
 universe u

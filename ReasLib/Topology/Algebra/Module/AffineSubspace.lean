@@ -11,6 +11,21 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Tactic.Linarith
 
+/-!
+# Separation and relative openness for affine spans
+
+In a real vector space with the module topology, a point outside the affine
+span of a nonempty set can be strictly separated from that set by a continuous
+linear functional. The construction uses a functional constant on the affine
+span. Translating a relatively open set by one of its points identifies it
+with an open subset of the direction submodule of its affine span.
+
+In finite-dimensional real normed spaces, a quotient map restricted to a
+submodule is open onto its image. In particular, a quotient of real
+coordinate space sends open subsets of an affine span's direction to open
+subsets of the image direction.
+-/
+
 public section
 
 /-- A point outside the affine span of a nonempty set `S` admits a continuous linear

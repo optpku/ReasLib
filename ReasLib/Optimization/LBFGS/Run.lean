@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LBFGS
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.QuasiNewton.Secant
 public import ReasLib.Optimization.LineSearch.Wolfe
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Limited-memory BFGS runs
+
+A Euclidean L-BFGS run computes each active search direction using the latest
+`min k m` secant pairs and takes a positive step satisfying the Wolfe conditions.
+After the first step, the initial operator for the recursion is the identity
+scaled by `(sᵀ y) / ‖y‖²` from the latest pair. The run laws give positive secant
+curvature at active steps and ensure that the iterate and gradient stay fixed
+once the gradient norm meets the stopping tolerance.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

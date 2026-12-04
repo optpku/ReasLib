@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 import Mathlib.Tactic.FunProp
 public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Connected.LocallyPathConnected
+
+/-!
+# Path-connected evenly covered neighborhoods
+
+A fundamental neighborhood of a base point is an open, path-connected
+neighborhood over which the covering is the projection from a product with
+the discrete fiber. A smaller open, path-connected neighborhood of the same
+point inherits the trivialization.
+
+`IsPathConnectedCoveringMap` requires surjectivity and a fundamental
+neighborhood at each base point. Every surjective covering of a locally
+path-connected base satisfies this condition. The total space of such a
+covering is locally path-connected.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 3.1.
+-/
 
 @[expose] public section
 

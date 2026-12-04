@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Siyuan Shao, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.DomainSupport
@@ -8,6 +14,21 @@ import ReasLib.Analysis.Convex.Translation
 import ReasLib.Analysis.Convex.AffineFunction
 import ReasLib.Analysis.Convex.FunctionOnOperations
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Geometry of the effective domain of a conjugate
+
+For a closed proper convex function, subtract the linear functional represented
+by a given covector. The recession function of this tilt characterizes whether
+the covector belongs to the closure, relative interior, interior, or affine span
+of the effective domain of the original Fenchel conjugate. Nonnegativity in all
+directions characterizes closure membership, and positivity in all nonzero
+directions characterizes interior membership.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 13.
+-/
 
 public section
 

@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.DerivedRestriction
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.CompletedConstantModel
 
+/-!
+# Local models for derived pro-étale sheaves
+
+This module reexports derived restriction along pro-étale base change, locally constant
+sheaves, and weakly contractible objects. It also exports the predicate for a derived
+sheaf to admit a bounded complex model whose terms are completed constant sheaves of
+finite projective modules over the completed coefficient ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

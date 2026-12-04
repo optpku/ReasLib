@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -10,6 +16,28 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+/-!
+# Inverse BFGS updates
+
+For a current inverse Hessian approximation `H`, a step `s`, and a
+gradient difference `y`, the module gives the inverse BFGS update in
+expanded, factorized, and residual forms. The factorized form sandwiches
+`H` between rank-one perturbations of the identity and adds a multiple
+of `s sᵀ`.
+
+The update sends `y` to `s` when the curvature pairing is nonzero and
+preserves positive definiteness under positive curvature. Starting from
+the identity gives the memoryless update, with a Gram-matrix expression
+plus a rank-one term.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 1.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

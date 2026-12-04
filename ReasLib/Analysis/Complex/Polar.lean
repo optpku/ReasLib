@@ -12,6 +12,17 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+/-!
+# Principal polar coordinates of complex numbers
+
+The sine and cosine coordinates of a unit-circle point determine a
+unique angle in `(-π, π]`. Equal positive-radius polar exponentials
+have the same radius and angles differing by an integer multiple of
+`2π`. Every nonzero complex number therefore has a unique polar
+representation with positive radius and angle in `(-π, π]`, given
+by its norm and principal argument.
+-/
+
 @[expose] public section
 
 namespace Real

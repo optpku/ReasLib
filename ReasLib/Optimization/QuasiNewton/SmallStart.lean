@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.LocalConvergence
@@ -16,6 +22,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local convergence of quasi-Newton methods from nearby starts
+
+For a Euclidean equation `F(x) = 0`, additive update bounds or bounds
+controlled by the larger of two successive iterate errors give
+neighborhoods of the zero and its derivative or inverse derivative.
+Every start in these neighborhoods admits a well-defined trajectory, and
+all such trajectories converge linearly. If the corresponding
+approximation errors have a subsequence tending to zero, the trajectory
+converges Q-superlinearly.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

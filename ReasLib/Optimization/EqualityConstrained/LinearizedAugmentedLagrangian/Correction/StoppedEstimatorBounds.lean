@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -13,6 +14,20 @@ import ReasLib.Probability.Independence.IntegralBound
 import ReasLib.Optimization.Algorithms.SPIDER.BatchMoments
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# SPIDER estimator bounds for finite corrected attempts
+
+Independence from the fresh batch lets statewise moment estimates bound the
+active raw gradient error. A refresh resets its mean square to at most the
+noise variance divided by the refresh batch size. Between refreshes, the
+bound accumulates squared displacements scaled by the oracle's squared
+mean-square Lipschitz constant divided by the inner batch size.
+
+Clipping contracts the error. Summing over the finite horizon and comparing
+corrected displacements with base steps bounds the stopped clipped error energy
+by the refresh noise budget plus a multiple of the stopped base-step energy.
+-/
 
 public section
 

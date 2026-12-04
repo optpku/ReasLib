@@ -11,6 +11,21 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+/-!
+# Integral lattices and discriminant groups
+
+An `IntegralLatticePair` consists of a full integral lattice for a symmetric
+positive-definite rational bilinear form and a saturated sublattice. The
+rational span of the sublattice and its orthogonal complement split the
+ambient space. The two orthogonal projections send the ambient lattice
+into the respective integral dual lattices.
+
+Each projection induces an injection from the ambient lattice modulo the
+sum of the sublattice and its orthogonal lattice into the corresponding
+discriminant group. Projection also induces maps from the ambient
+discriminant group to the cokernels of those injections.
+-/
+
 @[expose] public section
 
 open LinearMap LinearMap.BilinForm

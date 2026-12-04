@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Smooth
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.Basic
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Representation
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Smooth
+
+/-!
+# Smooth calculus for limiting vector subgradients
+
+A real-valued function whose Fréchet derivatives are represented by a vector
+field continuous at the base point has a singleton limiting subdifferential
+there. Adding such a differentiable function translates the limiting
+subdifferential by its derivative vector at the base point. Both results
+apply in real inner product spaces, including incomplete ones.
+-/
 
 @[expose] public section
 

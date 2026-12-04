@@ -15,6 +15,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
+/-!
+# Site and sheaf imports for pro-étale extension by zero
+
+This module brings together restriction on the small pro-étale site, pullback of
+sites, and sheaves of modules. It also imports scheme limits and the theory of
+open immersions, closed immersions, and quasi-compact morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

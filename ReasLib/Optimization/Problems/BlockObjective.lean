@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Analysis.Normed.Lp.PiLp
+
+/-!
+# Block objectives on finite products
+
+On a finite dependent ℓ² product, `PiLp.blockObjective` adds the sum of the
+coordinate costs to a real-valued coupling that can depend on every coordinate.
+The objective takes values in `WithTop ℝ`, so a coordinate cost can be infinite.
+-/
 
 public section
 

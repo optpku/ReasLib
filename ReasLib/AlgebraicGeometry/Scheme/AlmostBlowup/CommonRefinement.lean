@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation.Yoneda
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.ClosedImmersion
 
+/-!
+# Imports for common refinements of almost blowup squares
+
+This module re-exports the almost blowup approximation imports along with
+ideal subobjects and finite-type ideal sheaf data. The limit imports concern
+closed immersions and preservation of directed limits by functors of points.
+-/
+
 @[expose] public section
 
 open CategoryTheory

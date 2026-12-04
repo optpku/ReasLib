@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen, Zichen Wang, Wanli Ma, Changyu Zou, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Module.Torsion.Free
+
+/-!
+# Extreme points and extreme subsets
+
+An extreme point lies on no open segment with distinct endpoints in the set. A convex
+subset is extreme when it contains every closed segment whose endpoints lie in the ambient
+set and whose interior meets the subset. Extreme subsets are preserved by affine preimages
+and injective affine images. The module also describes finite families that list every
+extreme point exactly once and proves that the endpoint of a half-line is extreme.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 8.3.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 18.
+-/
 
 public section
 

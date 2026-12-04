@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -12,6 +18,28 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
+
+/-!
+# Firmly nonexpansive maps and operators
+
+Firm nonexpansiveness on a subset of a real inner product space bounds
+the squared norm of each output difference by its inner product with the
+input difference. It is equivalent to firm nonexpansiveness of `Id - T`,
+nonexpansiveness of `2T - Id`, and one-half averagedness. The module also
+gives the averagedness constant for relaxed maps and a squared-distance
+decrease at fixed points.
+
+Orthogonal projections are firmly nonexpansive. Composing a firmly
+nonexpansive map on either side with a linear contraction and its adjoint
+preserves firm nonexpansiveness. For a bounded linear endomorphism `T` of
+a real Hilbert space, equivalent tests include firm nonexpansiveness of
+`T†`, the operator norm bound `‖2T - Id‖ ≤ 1`, and positivity of
+`T + T† - 2 T†T`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 4 and 5.
+-/
 
 @[expose] public section
 

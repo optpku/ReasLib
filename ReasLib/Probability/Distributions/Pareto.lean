@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Pareto
@@ -8,6 +14,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The symmetric Pareto distribution
+
+The symmetric Pareto law is the equally weighted mixture of a Pareto law
+with scale one and shape `1 / α` and its reflection. For `0 < α < 1 / 2`
+it has mean zero and variance `1 / (1 - 2 * α)`. At `α = 1 / 2` the
+mass outside `[-R, R]` is `R⁻²` and the second moment truncated to that
+interval is `2 log R` for `R ≥ 1`. The full second moment is infinite.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

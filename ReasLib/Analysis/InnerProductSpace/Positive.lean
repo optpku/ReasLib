@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import ReasLib.Analysis.InnerProductSpace.Monotone
+
+/-!
+# Positive operators and quadratic lower bounds
+
+A positive linear endomorphism of a real inner product space is monotone,
+since its quadratic form is nonnegative. In nonzero finite dimension
+its operator norm is its largest eigenvalue, obtained by maximizing the
+Rayleigh quotient.
+
+For a bounded operator, `IsStronglyPositive` expresses a uniform positive
+quadratic lower bound `c * ‖x‖ ^ 2 ≤ ⟪L x, x⟫_ℝ` for all `x`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 @[expose] public section
 

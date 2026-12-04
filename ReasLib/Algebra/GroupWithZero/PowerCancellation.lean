@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
+
+/-!
+# Cancelling a common power in a quotient
+
+In a commutative group with zero, suppose two functions factor as a common
+power of the argument times their respective residual functions. At every
+nonzero argument, the quotient of the original values equals the quotient
+of the residual values, since the common power is nonzero.
+-/
 
 public section
 

@@ -15,6 +15,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 
+/-!
+# Derived étale functors with module coefficients
+
+For sheaves of modules over a ring on the small étale site, this module defines
+direct image and compares it with direct image of the underlying abelian sheaves.
+It defines `Rf_*` and `RΓ(X, -)` as total right derived functors.
+
+The torsion condition requires every cohomology sheaf to be locally torsion
+after forgetting the module structure. The compact-support admissibility
+condition allows bounded-below objects with torsion cohomology and, when the
+coefficient ring is additively torsion, every derived object.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

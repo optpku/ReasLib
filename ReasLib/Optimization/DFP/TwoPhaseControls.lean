@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,19 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+
+/-!
+# Two-phase controls for planar DFP
+
+The two controls share a scale `ε` and have step ratios `2 / 3` and
+`1 / 3`. Their symmetric secant matrices have unit diagonal and off-diagonal
+entries `ε` and `-2 * ε`, respectively. The corresponding canonical
+radius is `ε ^ 2`.
+
+At zero scale both matrices are the identity. For positive scale below
+one quarter, both are positive definite and their eigenvalues lie in
+`[1 / 2, 3 / 2]`.
+-/
 
 public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticExit
@@ -6,6 +11,20 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import Mathlib.Probability.Process.HittingTime
 import ReasLib.MeasureTheory.Integral.Countable
 import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Safeguarded restarts for stochastic LALM
+
+Independent scheduled attempts are accepted when they survive in the
+localization set through the horizon. Each attempt has a uniform output
+selector independent of its trajectory, and the first accepted attempt
+supplies the returned primal point and multiplier.
+
+Under the region condition, the failure bound for one attempt gives a
+geometric tail for the number of attempts. The restart terminates almost
+surely, and its expected attempt count is at most
+`1 / (1 - confidence)` for a confidence parameter strictly between zero and one.
+-/
 
 public section
 

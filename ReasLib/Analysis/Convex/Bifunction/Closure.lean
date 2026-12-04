@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionClosure.Concave
@@ -10,6 +16,21 @@ import ReasLib.Analysis.Convex.FunctionClosure.LinearPreimage
 import ReasLib.Analysis.Convex.Function.Pointwise
 import ReasLib.Analysis.Convex.LinearImage
 import Mathlib.Tactic.FinCases
+
+/-!
+# Closure of convex and concave bifunctions
+
+The graph function on concatenated coordinates defines properness,
+closedness, and polyhedrality for a bifunction. Its convex or concave
+closure induces the corresponding bifunction closure.
+
+Closed proper bifunctions are fixed by graph closure. Closed improper
+bifunctions take only infinite values, and the improper fixed points
+are precisely the constant positive and negative infinity functions.
+
+The Fenchel perturbation `(u, x) ↦ f x - g (A x + u)` has a closed convex
+graph function when `f` is proper closed convex and `g` is proper closed concave.
+-/
 
 @[expose] public section
 

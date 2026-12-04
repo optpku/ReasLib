@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Run
+
+/-!
+# Operational traces of deterministic LALM
+
+The trace records the exact objective gradient and the certified solution of the
+Jacobian-induced linear system at each transition. A prefix of length `K` uses
+`K` objective-gradient evaluations, Jacobian evaluations, and linear solves. It
+uses `K + 1` constraint evaluations, including the initial constraint value.
+-/
 
 public section
 

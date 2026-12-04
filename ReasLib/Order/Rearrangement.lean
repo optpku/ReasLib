@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Rearrangement
@@ -13,6 +19,20 @@ public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Fin.Rev
 import Mathlib.Data.Fintype.Sort
 import Mathlib.Order.Monotone.MonovaryOrder
+
+/-!
+# Decreasing rearrangements of finite real tuples
+
+`descendingRearrangement` sorts the coordinates into weakly decreasing order.
+It is invariant under coordinate permutations and idempotent. The
+Hardy–Littlewood–Pólya inequality bounds the dot product of two tuples by
+the dot product of their decreasing rearrangements. Equality holds exactly
+when one permutation sorts both tuples into decreasing order.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 @[expose] public section
 

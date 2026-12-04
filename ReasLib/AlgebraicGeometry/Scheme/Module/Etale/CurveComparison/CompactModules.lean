@@ -11,6 +11,17 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.CategoryTheory.Action.Basic
 public import Mathlib.CategoryTheory.Abelian.Transfer
 
+/-!
+# Compact modules and continuous representations
+
+`CompactModule Λ` is the preadditive category of compact Hausdorff
+`Λ`-modules with continuous addition, negation, and multiplication by each
+fixed scalar. Its morphisms are continuous linear maps, and its forgetful
+functor to ordinary modules is additive. `CompactRepresentation.Cat` is the
+full subcategory of group actions for which the map `G × M → M` is jointly
+continuous.
+-/
+
 @[expose] public section
 
 open CategoryTheory

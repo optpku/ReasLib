@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EReal
@@ -14,6 +20,22 @@ import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Positivity
+
+/-!
+# Recession cones of sublevel sets
+
+For a closed proper convex function, every nonempty real sublevel set
+has the same recession directions. These are the directions of
+nonpositive recession value, or equivalently the directions along
+which the function is nonincreasing from every base point. The
+lineality of these sublevel sets is the constancy space of the
+recession profile. In finite dimension, one nonempty bounded sublevel
+set implies boundedness of every real sublevel set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

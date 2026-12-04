@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Semialgebraic
@@ -9,6 +14,18 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.LeftRightNhds
+
+/-!
+# Power desingularizers for semialgebraic objectives
+
+A pointwise Kurdyka–Łojasiewicz witness for a Euclidean objective with
+semialgebraic finite graph can be replaced by a scaled power with
+exponent in `(0, 1]`. The proof takes the infimum of the norms of local
+Fréchet subgradients on each positive value level, adjoining one to
+keep each fiber nonempty. The resulting scalar profile is semialgebraic.
+Its power lower bound passes to limiting subgradients and determines the
+new desingularizer.
+-/
 
 public section
 

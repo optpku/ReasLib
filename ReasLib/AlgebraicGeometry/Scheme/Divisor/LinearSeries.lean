@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.CurveDeg
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LinearSubsystem
 public import ReasLib.AlgebraicGeometry.Scheme.LinearSeries
 
+/-!
+# Linear series associated to divisors
+
+This module collects the interfaces for degrees of effective Cartier divisors on proper curves,
+linear subsystems of divisors, and linear series on schemes over a field. The degree interface
+relates the finite subscheme cut out by an effective Cartier divisor to its associated invertible
+sheaf. The linear series imports bring together global sections, finite-dimensional linear
+algebra, and duality.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

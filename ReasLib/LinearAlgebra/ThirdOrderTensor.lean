@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Third-order tensors over the reals
+
+A third-order tensor is represented by a real coordinate array indexed by three copies of
+`Fin n`. Fixing the first index gives a horizontal matrix face. The module defines rank-one
+outer products and contraction in the last two indices. Contracting a rank-one tensor scales
+its first vector by the product of two dot products.
+
+The module also defines the ℓ² norm of the horizontal face sup norms and the full Frobenius
+norm obtained by putting all coordinates in a nested Euclidean space. In that space, the
+inner product against a rank-one tensor is the dot product of its first vector with the
+corresponding contraction.
+-/
 
 noncomputable section
 

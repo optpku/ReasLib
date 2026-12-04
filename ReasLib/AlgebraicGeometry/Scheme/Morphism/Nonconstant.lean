@@ -8,6 +8,13 @@ module
 
 public import Mathlib.AlgebraicGeometry.Scheme
 
+/-!
+# Nonconstant morphisms of schemes
+
+`AlgebraicGeometry.Scheme.Hom.IsNonconstant` expresses that the image of the
+underlying map on points contains at least two distinct points.
+-/
+
 @[expose] public section
 
 open CategoryTheory

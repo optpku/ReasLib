@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.PoincareDuality.Forms
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Imports for Hodge cohomology duality over a field
+
+This module pairs the imports for duality of differential forms with the
+category of schemes over a field. These are the inputs for Hodge cohomology
+duality on smooth proper equidimensional schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory

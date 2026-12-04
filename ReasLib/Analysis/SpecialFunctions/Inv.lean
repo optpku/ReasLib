@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.OneVariable.Darboux
@@ -6,6 +12,19 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Reciprocal functions on real intervals
+
+On every interval `(0, b)` with `b > 0`, the reciprocal `1 / x` exceeds
+arbitrarily large bounds. The shifted reciprocal `1 / (1 + x)` is Riemann
+integrable on `[0, b]`, as shown by making the gap between its upper and
+lower Darboux sums arbitrarily small.
+
+## References
+
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis*, Sections 3.3 and 5.1.
+-/
 
 @[expose] public section
 

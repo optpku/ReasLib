@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Leray
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 
+/-!
+# Étale cohomology setup for the projective line
+
+This module re-exports relative projective space, whose one-dimensional
+case gives the projective line over a scheme. It also brings in scheme
+fibers, Henselian rings, and the étale Leray and abelian inverse image
+constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.CoordinateEnergy
@@ -8,6 +14,17 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Initialization
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
+
+/-!
+# Discounted square summability of normalized ADMM orbits
+
+For positive multiplier and coercivity parameters, balanced lag moments
+and a unit-circle coercivity bound imply discounted stability. If the
+normalized point and normal signals satisfy the subgradient graphs of
+closed proper convex functions containing the zero subgradient pair, both
+state histories starting at time one are discounted square summable for
+discounts sufficiently close to one from below.
+-/
 
 public section
 

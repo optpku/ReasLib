@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.FourierMotzkin
+
+/-!
+# Iterated Fourier–Motzkin elimination
+
+Starting with a finite system in `n` variables, the stage recursion keeps
+the coefficient matrix and right-hand side together as the row index type
+changes. At each positive dimension it eliminates the last variable. The
+dimension at stage `k` is `n - k`, and the system is stationary at dimension
+zero.
+
+The successor feasibility theorem identifies the reduced solution set with
+the projection of the preceding one. Rational entries of a real coefficient
+matrix remain rational through the elimination stages.
+-/
 
 open scoped Matrix
 

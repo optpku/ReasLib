@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import ReasLib.Analysis.InnerProductSpace.SingularSystem
+
+/-!
+# Algebraic decay of squared singular values
+
+For an infinite singular system, this module packages the exact power law
+`sᵢ² = c i⁻ᵖ` for every positive index. The defining equivalence unfolds
+the decay hypothesis into a pointwise formula that can be used in spectral
+estimates.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

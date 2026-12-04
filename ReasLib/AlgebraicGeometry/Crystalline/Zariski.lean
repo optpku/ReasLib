@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 
+/-!
+# Crystalline and Zariski sites
+
+This module exposes relative crystalline sites over prime-local divided-power
+bases alongside the big and small Zariski sites of schemes. It also reexports
+the sheaf functors and morphisms of topoi associated to cocontinuous site
+functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

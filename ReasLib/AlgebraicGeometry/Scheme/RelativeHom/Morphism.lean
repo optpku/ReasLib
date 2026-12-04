@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Relative morphisms after base change
+
+For schemes `Z`, `X`, and `T` over `S`, `RelativeHom.BaseChangeMorphism` is the type
+of morphisms from `T ×_S Z` to `T ×_S X` over `T`. Both fiber products use their
+first projections as structure morphisms to `T`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

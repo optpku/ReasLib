@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -13,6 +18,30 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+
+/-!
+# Characterizations and estimates for the real logarithm
+
+`LogAxioms` packages the derivative, order, range, endpoint, and
+algebraic laws of the logarithm. `Real.log` satisfies these laws, and
+any two functions satisfying them agree on positive arguments.
+
+The analytic lemmas compute the second derivative of a logarithmic
+composition, minimize `log v + a / v` over positive `v` for
+positive `a`, and compare lower bounds for powers with bounds on
+`n * (1 - r)`. Logarithms of successive positive ratios telescope
+to the logarithm of the endpoint ratio. This gives bounds for
+accumulated iteration counts in constrained minimization. The module
+also defines the pointwise logarithmic transform of a real-valued
+function.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 5, Section 5.4.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapters 2 and 7.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 @[expose] public section
 

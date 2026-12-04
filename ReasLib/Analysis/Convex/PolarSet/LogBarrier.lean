@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolarSet.Volume
 public import ReasLib.Analysis.Calculus.Gradient.DirectionalSlice
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# The universal barrier as a logarithm of polar volume
+
+The universal barrier on the interior of a set in a finite-dimensional real
+inner product space is defined as a scalar multiple of the logarithm of its
+normalized polar volume. Its ambient extension agrees with this formula
+on the interior and is zero elsewhere. Along any line through an interior
+point, the ambient extension agrees locally with the interior formula.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

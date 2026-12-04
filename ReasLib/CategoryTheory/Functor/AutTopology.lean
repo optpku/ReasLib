@@ -11,6 +11,16 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
+/-!
+# Pointwise convergence of automorphisms
+
+For a type `X`, `Aut.typeTopologicalSpace` equips `Aut X` with the topology
+of pointwise convergence on discrete `X`. It is the coarsest topology making
+evaluation at each point continuous. A basic neighborhood of an automorphism
+consists of the automorphisms agreeing with it on a specified finite set of
+points.
+-/
+
 @[expose] public section
 
 universe u v w

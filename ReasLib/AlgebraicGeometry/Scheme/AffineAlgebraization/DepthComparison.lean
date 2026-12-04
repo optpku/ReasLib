@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.Serre
 public import Mathlib.Order.WithBotTop
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Depth tools for affine algebraization
+
+This module re-exports the cohomology comparison imports, constructions for
+reduced closures of points, and tools for coherent sheaf restriction and depth.
+The imports also cover dualizing complexes, cohomological dimension for local
+cohomology, and adic completion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

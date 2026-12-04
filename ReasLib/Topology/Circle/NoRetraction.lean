@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Topology.Circle.ClosedUnitDisk
 import ReasLib.AlgebraicTopology.FundamentalGroup
 import ReasLib.Topology.Circle.StandardLoopClass
+
+/-!
+# The disk does not retract onto its boundary
+
+The inclusion of the unit circle into the closed complex unit disk has no continuous
+left inverse. A retraction would make the identity on the circle's fundamental group
+factor through the trivial fundamental group of the disk. The circle's fundamental
+group is infinite, so such a factorization is impossible.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 1, Section 6.
+-/
 
 public section
 

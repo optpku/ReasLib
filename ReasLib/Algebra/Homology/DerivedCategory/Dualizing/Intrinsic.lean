@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.InjectiveAmplitude
 public import Mathlib.Algebra.Homology.DerivedCategory.Linear
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Intrinsic dualizing complexes
+
+The predicate `IsDualizing` describes a complex over a commutative Noetherian
+ring in terms of its cohomology and morphisms in the derived category. It requires
+finite injective dimension and finitely generated cohomology in each degree.
+Every endomorphism must be multiplication by a unique scalar, and all morphisms
+from the complex to a nonzero shift of itself must vanish.
+-/
+
 @[expose] public section
 
 open CategoryTheory

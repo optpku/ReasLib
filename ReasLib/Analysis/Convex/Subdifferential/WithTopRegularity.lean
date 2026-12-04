@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
@@ -8,6 +13,22 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 import ReasLib.Analysis.Convex.FirstOrder
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Continuous
+
+/-!
+# Regularity from subgradients of extended-real convex functions
+
+A constrained subgradient gives a continuous affine minorant touching the real
+representative at its base point. Nonempty constrained subdifferentials throughout
+a set imply lower semicontinuity there and also imply convexity when the set is convex.
+
+Subgradient norm bounds control differences of finite function values. The module
+derives Lipschitz estimates from uniformly bounded choices of subgradients and
+from affine growth bounds on a ball.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 public section
 

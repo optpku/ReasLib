@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeBounds
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Amplitude loss over comparable DFP cycle scales
+
+Fix a scale comparison factor `κ` between `1 / sqrt 2` and `1`. On a
+sufficiently small positive invariant slow-curve orbit, if the later scale
+exceeds `κ` times the earlier scale, every intervening cycle loses amplitude
+by at least a uniform positive multiple of the fourth power of the earlier
+scale. The estimate uses the one-cycle fourth-order loss and monotonicity of
+the scale throughout the interval.
+-/
 
 public section
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.InteriorPoint
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Interior-point penalty iterations
+
+Starting from a strictly feasible point and a positive parameter, each active
+stage chooses a global minimizer of the barrier objective on the strictly
+feasible set and uses it as the next iterate. The run stops when the
+scaled barrier sum at that point is at most the prescribed tolerance.
+Otherwise the next stage multiplies the parameter by ten.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.3.
+-/
 
 @[expose] public section
 

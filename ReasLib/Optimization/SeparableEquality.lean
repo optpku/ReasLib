@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -10,6 +16,24 @@ import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.Data.EReal.Infimum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Separable minimization with linear equality constraints
+
+A block vector minimizes a sum of block objectives subject to a shared linear
+equality. At a fixed multiplier the Lagrangian splits into independent block
+objectives. Given a Kuhn–Tucker multiplier, a feasible vector is optimal exactly
+when each block minimizes its corresponding objective.
+
+The dual function is the linear multiplier term minus the sum of Fenchel
+conjugates evaluated at the negative transposed block maps. The module proves
+weak duality and characterizes Kuhn–Tucker multipliers by dual maximization
+when such a multiplier exists.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 28.
+-/
 
 @[expose] public section
 

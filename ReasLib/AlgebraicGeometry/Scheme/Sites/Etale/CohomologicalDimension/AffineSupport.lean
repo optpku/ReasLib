@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianSupport
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
 public import Mathlib.AlgebraicGeometry.AffineScheme
 
+/-!
+# Étale cohomological dimension and support on affine schemes
+
+This module re-exports étale cohomological dimension together with the
+dimension theory of locally algebraic schemes over a field and the support
+operations for abelian étale sheaves. Sheaf support is detected by nonzero
+geometric stalks, while section support is the complement of the largest
+Zariski open on which the section vanishes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

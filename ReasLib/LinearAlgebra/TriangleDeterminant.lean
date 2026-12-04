@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
@@ -6,6 +11,15 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The signed area determinant of a planar triangle
+
+`PlanarTriangle.det u v w` is the determinant of the edge vectors `v - u` and
+`w - u`, equal to twice the signed area of the triangle. If the determinant
+vanishes and the first edge is nonzero, the second edge is a scalar multiple of
+the first. This gives the nonvanishing result for noncollinear vertices.
+-/
 
 public section
 

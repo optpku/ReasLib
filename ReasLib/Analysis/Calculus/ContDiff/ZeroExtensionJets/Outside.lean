@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.ZeroExtensionJets
+
+/-!
+# Derivatives of zero extensions off a closed set
+
+The indicator of the complement of a closed set agrees locally with the
+original function at every point of that complement. Consequently
+extending by zero on the closed set preserves the Fréchet derivative
+there, and preserves the gradient for real-valued functions on a real
+Hilbert space.
+-/
 
 public section
 

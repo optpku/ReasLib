@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.NonnegativePolyhedron
@@ -17,6 +23,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The integer decomposition property
+
+A set has the integer decomposition property if each integer point in its
+`k`-fold dilate is a sum of `k` integer points of the original set, for every
+positive integer `k`. For a rational polyhedron of the form `x ≥ 0`, `A x ≤ b`,
+this property yields an integer point in every nonempty exposed face and hence
+implies integrality. Such a system has the decomposition property when `A` is
+totally unimodular and `b` is integral.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

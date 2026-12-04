@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Adjoint
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 public import ReasLib.Analysis.Convex.Conjugate.Concave
+
+/-!
+# Coordinate adjoints and pairings
+
+Dot products identify the dual coordinates used in the bifunction adjoint.
+The adjoint pairing is the concave conjugate of an adjoint section in the
+parameter coordinate. Starting from the sectionwise Fenchel pairing, one
+concave conjugation gives the coordinate adjoint and a second gives the
+adjoint pairing. The module also gives the translation and tilt identities
+and defines the inner-product equation as equality of the two pairings.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 33.
+-/
 
 @[expose] public section
 

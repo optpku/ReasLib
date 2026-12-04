@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -13,6 +19,25 @@ import ReasLib.Analysis.Convex.FunctionScaling
 import ReasLib.Optimization.Problems.CompositeMinimizer
 import ReasLib.Optimization.Problems.MirrorC
 import ReasLib.Optimization.Proximal.LinearizedSecondProxObjective
+
+/-!
+# Non-Euclidean proximal-gradient steps
+
+The local model combines the first-order expansion of the smooth term,
+the convex penalty, and a Bregman distance weighted by the positive
+curvature parameter. Scaling this model by the reciprocal curvature and
+shifting by a constant preserves its minimizers and gives the
+corresponding Mirror-C update.
+
+The module relates minimization over the potential's finite domain to
+minimization of the extended-real model on the whole space. Under the
+stated convexity and domain assumptions it gives existence and uniqueness
+of the next iterate and establishes the domain conditions used in backtracking.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

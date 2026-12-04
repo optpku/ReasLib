@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -7,6 +12,16 @@ public import ReasLib.Optimization.LineSearch.Wolfe
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Weak Wolfe–Powell steps for a quartic objective
+
+The objective is `x₁^4 + x₁^2 + x₂^2`, restricted to the line from `(1, 1)`
+in direction `(-3, -1)`. With sufficient-decrease parameter `1 / 10` and
+curvature parameter `1 / 2`, the step `1 / 2` meets both weak Wolfe–Powell
+inequalities and reaches `(-1 / 2, 1 / 2)`. The unit step fails sufficient
+decrease, and the step `1 / 10` fails weak curvature.
+-/
 
 public section
 

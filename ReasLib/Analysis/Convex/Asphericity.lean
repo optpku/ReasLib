@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Seminorm.DualBall
 public import ReasLib.Analysis.Convex.Subdifferential.WithTopRiesz
+
+/-!
+# Asphericity at the origin
+
+Asphericity bounds the set of continuous linear slopes supporting a real-valued function
+at zero between dual closed balls with radii `0 < γ₀ ≤ γ₁`. For the ambient norm
+seminorm these are operator-norm balls. In a complete real inner-product space the Riesz
+identification gives the equivalent containment of the vector subdifferential at zero
+between ordinary closed balls.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 7.
+-/
 
 @[expose] public section
 

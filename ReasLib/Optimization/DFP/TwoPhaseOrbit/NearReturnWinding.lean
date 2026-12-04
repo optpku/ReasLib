@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointAngleGap
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Positivity
 import ReasLib.Topology.Circle.AngleLift
+
+/-!
+# Positive winding at DFP endpoint near returns
+
+Along a sufficiently small invariant slow curve, the lifted polar angle
+decreases by at least half the squared cycle scale at each endpoint.
+The drop to any later endpoint is at least as large as the first gap.
+If the total drop is an integer multiple of `2 * π` plus a remainder
+of magnitude less than a quarter of the starting squared scale, the
+winding number is positive.
+-/
 
 public section
 

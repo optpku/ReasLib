@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.VectorBundle
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 
+/-!
+# Single-degree vector bundles and binary biproducts
+
+This module re-exports binary biproducts and the predicates for derived modules
+represented by a finite locally free sheaf in a single degree. The predicates specify
+either a constant fiber rank or a pointwise strict upper bound on the fiber rank.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

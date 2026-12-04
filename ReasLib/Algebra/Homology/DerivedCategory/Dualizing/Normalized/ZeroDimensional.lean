@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteLength
 
+/-!
+# Normalized dualizing complexes in dimension zero
+
+This module re-exports Krull dimension and the finite-length setup for
+normalized dualizing complexes. The latter brings together finite-length
+modules, Matlis duality, and the degree-zero embedding of modules into the
+derived category.
+-/
+
 @[expose] public section
 
 open CategoryTheory

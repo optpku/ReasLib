@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.StructureSheaf
 public import ReasLib.AlgebraicGeometry.Crystalline.Module
 
+/-!
+# Crystalline module imports for restriction to thickenings
+
+This module collects the crystalline structure sheaf and module sheaf
+imports. The module data assign a sheaf of modules on each thickening and
+give a map from the pullback of the target module to the source module
+along each morphism of thickenings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

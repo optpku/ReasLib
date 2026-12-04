@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Righ
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.BaseChange.RightAdjoint
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.BaseChange.Trace
 
+/-!
+# Base change tools for the right adjoint of derived pushforward
+
+This module re-exports the right-adjoint and derived pullback composition interfaces.
+It also collects Tor-independent base change for complexes with quasi-coherent
+cohomology, the correspondence of mates across adjunctions, and the description
+of the base change map in terms of an adjunction counit.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

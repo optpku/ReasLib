@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# Real diagonal matrices with positive entries
+
+`Matrix.IsPositiveDefiniteDiagonalMatrix` expresses that a real square matrix is
+diagonal with strictly positive diagonal entries. The module proves that such a matrix
+is Hermitian and positive definite.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 7.
+-/
 
 open Matrix
 

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Functor.PresheafFiber.Map
 public import Mathlib.AlgebraicGeometry.Spec
 
+/-!
+# Henselizations and maps of étale sites
+
+This module re-exports scheme henselizations, the map on geometric points
+given by postcomposition, and base change on small étale sites. It also
+provides access to étale stalk rings and the presheaf fiber framework used
+to describe them.
+-/
+
 open CategoryTheory CategoryTheory.Limits Opposite CategoryOfElements
 open AlgebraicGeometry
 

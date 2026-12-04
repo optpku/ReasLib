@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.AffineOpen.DimensionOne
 public import ReasLib.AlgebraicGeometry.Scheme.AffineOpen.FiniteComponents
 public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
 
+/-!
+# Affine neighborhoods and finite irreducible components
+
+This module re-exports affine-neighborhood results for finite sets on schemes with finitely
+many irreducible components. It also exports the finiteness condition for irreducible
+components on quasi-compact opens, its consequences for minimal primes of affine section rings,
+and the comparison of generic points across dense open subschemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

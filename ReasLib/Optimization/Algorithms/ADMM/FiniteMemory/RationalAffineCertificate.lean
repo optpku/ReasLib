@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -10,6 +11,24 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineMa
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineDescentPivots
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineLowerPivots
 import Mathlib.Tactic.NormNum
+
+/-!
+# A finite-memory certificate above 377/200
+
+The fourth rational case supplies fixed weights and a storage matrix affine
+in the relaxation factor. Exact pivot bounds verify the descent and storage
+lower-bound matrices at `377/200 + 1/100000000`, giving a memory-eight
+certificate there.
+
+The certificate at `377/200` has the same weights and scalar parameters.
+Interpolating the storage matrices gives a certificate at every factor in
+the closed interval between these two endpoints.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 @[expose] public section
 

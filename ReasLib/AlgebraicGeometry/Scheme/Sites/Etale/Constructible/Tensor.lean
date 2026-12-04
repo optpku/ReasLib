@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Monoidal
 
+/-!
+# Tensor products and constructible étale sheaves
+
+This module re-exports constructibility and the monoidal framework for locally
+constant sheaves. For module coefficients, the local setting is a commutative
+Noetherian ring and a monoidal sheafification localization, so the tensor
+product on presheaves can descend to sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

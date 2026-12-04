@@ -10,6 +10,15 @@ public import Mathlib.SetTheory.Cardinal.ENat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.EtaleLocal
 
+/-!
+# Residue field transcendence degree for scheme germ representatives
+
+A representative of a scheme germ morphism induces an extension from the residue field at the
+target point to the residue field at the source point in the representative's neighborhood.
+`Hom.Representative.residueFieldTrdeg` records the transcendence degree of this extension as an
+extended natural number, sending every infinite cardinal value to `⊤`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

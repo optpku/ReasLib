@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,17 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+
+/-!
+# Pure-scale expansions of the first-leg factors
+
+Holding the shape and metric scale at `(p, h) = (2, 1)`, this module
+computes the expansions through degree four of both removable spectral
+factors and both removable gradient factors for the first DFP leg.
+The expansions start with cubic corrections to their constant terms and
+have remainders of order five near zero scale.
+-/
+
 public section
 
 noncomputable section

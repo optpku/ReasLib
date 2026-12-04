@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
+
+/-!
+# Derivative bounds from topological support
+
+An iterated Fréchet derivative vanishes outside the original function's
+topological support, so a nonnegative bound on that support is also a global
+bound. For a compactly supported `C^n` function, continuity gives a global
+norm bound for its derivative of order `n`. The first and second Fréchet
+derivatives have corresponding operator norm bounds.
+-/
 
 public section
 

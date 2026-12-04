@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Wasserstein.Basic
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.GCongr
+
+/-!
+# Wasserstein duality on finite metric subsets
+
+For probability laws on a finite metric subset, the transport cost given by
+distance attains its minimum over couplings. The module bounds the minimum
+by the dual supremum of differences of integrals against 1-Lipschitz functions
+that vanish at a fixed anchor. It constructs such a function attaining the
+Wasserstein distance, using the relation between feasible transport potentials
+and the support of an optimal coupling.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 open MeasureTheory
 open scoped ENNReal ProbabilityTheory

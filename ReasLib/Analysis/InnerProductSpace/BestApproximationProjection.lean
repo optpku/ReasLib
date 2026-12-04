@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Dynamics.FixedPoints.Defs
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.InnerProductSpace.Chebyshev
 public import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Firm nonexpansiveness of metric projection
+
+For two nearest points in a convex set, the squared norm of their difference
+is bounded by its inner product with the difference of the original points.
+Consequently, the metric projection `P` onto a nonempty closed convex set in a
+real Hilbert space is firmly nonexpansive. Its residual `Id - P` is firmly
+nonexpansive and its reflector `2P - Id` is nonexpansive. The fixed points of
+`P` are exactly the target set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 public section
 

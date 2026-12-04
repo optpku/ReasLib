@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ReducedTrajectory
@@ -9,6 +14,20 @@ import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.NormalizedOrbitStability
 import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.ResidualBound
 import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.MeritSummability
 import Mathlib.Tactic.NormNum
+
+/-!
+# Reduced ADMM convergence from unit-circle coercivity
+
+For relaxation in `(1, 2)`, balanced lag weights with a positive coercivity
+margin imply convergence of the reduced state from arbitrary initial values
+when the objectives are closed proper convex and a reduced KKT triple exists.
+Normalization around a KKT triple allows the discounted state bounds to yield
+square summability of the primal residual, which gives the full reduced
+convergence limits.
+
+The affine-tilted objective differences also tend to zero along the generated
+positions when the tilt is taken at any fixed reduced KKT triple.
+-/
 
 @[expose] public section
 

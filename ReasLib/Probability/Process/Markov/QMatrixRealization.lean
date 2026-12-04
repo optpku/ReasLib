@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.GeneratorMatrix
 public import ReasLib.Probability.Process.Markov.QMatrix
 public import ReasLib.Probability.Process.Markov.SemigroupPath
+
+/-!
+# Markov process realizations for bounded Q-matrices
+
+A given Markov semigroup on a standard Borel state space admits a
+process realization at nonnegative real times if its singleton generator
+is a Q-matrix with uniformly bounded diagonal. The result applies the
+ordered-time realization theorem to the given semigroup.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

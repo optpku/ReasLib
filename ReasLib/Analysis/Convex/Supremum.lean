@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Pointwise suprema of convex functions
+
+The pointwise supremum of a nonempty family of real-valued convex functions
+on a common domain is convex when the values at each point of the domain are
+bounded above. If the domain is the whole of a finite-dimensional real normed
+space, the supremum is also continuous.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 10.
+-/
 
 public section
 

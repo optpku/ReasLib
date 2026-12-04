@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.RealFamily
@@ -7,6 +13,21 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Topology.Sequences
 import Mathlib.Tactic
+
+/-!
+# Gradient convergence for real concave-convex bifunctions
+
+On a product of open convex sets in finite-dimensional coordinate spaces,
+a real concave-convex bifunction has a continuous split gradient on its
+differentiability locus. The gradient is expressed using the Fréchet derivative
+in concatenated coordinates.
+
+If differentiable concave-convex bifunctions converge pointwise to a
+differentiable concave-convex limit, their gradients converge along convergent
+sequences of points in the product. In particular, they converge pointwise
+and uniformly on each closed bounded subset of the product. Convergence of the
+bifunctions to the prescribed limit on a dense subproduct suffices.
+-/
 
 public section
 

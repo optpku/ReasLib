@@ -6,9 +6,23 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Measure.WithDensity
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
+-/
+
+/-!
+# The Box–Muller transform
+
+The Box–Muller map takes two independent uniform variables on `[0, 1]` to two
+independent standard Gaussian variables. The first input yields the Rayleigh
+radius `√(-2 log u)` and the second yields the angle `2πv`. The joint law is
+obtained by changing variables to Cartesian coordinates.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 2.
 -/
 
 open MeasureTheory

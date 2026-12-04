@@ -12,6 +12,16 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Data.Finsupp.Multiset
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 
+/-!
+# Biderivation formulas for multivariate polynomials
+
+For a target with left and right actions of the polynomial ring,
+`MvPolynomial.BiderivationCompatible` expresses that the two Leibniz expansions
+of a product of commuting variables agree on the prescribed generator values.
+`MvPolynomial.mkBiderivationₗ` applies the word Leibniz formula to a list
+representing each monomial and extends the result linearly to polynomials.
+-/
+
 @[expose] public section
 universe u
 open MulOpposite

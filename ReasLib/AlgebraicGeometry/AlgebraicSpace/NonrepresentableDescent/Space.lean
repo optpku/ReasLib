@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Quotient
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 
+/-!
+# Algebraic space imports for nonrepresentable descent
+
+This module re-exports the fppf sheaf quotient of the quadratic Galois cover by its étale
+equivalence relation, together with the quotient's structure map to the base. It also
+re-exports the functor-of-points framework for algebraic spaces over a scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits Opposite

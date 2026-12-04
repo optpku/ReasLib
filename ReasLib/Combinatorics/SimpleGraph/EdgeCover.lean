@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.EdgeLabeling
@@ -7,6 +13,27 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 import ReasLib.Combinatorics.SimpleGraph.VertexCover
 import Mathlib.Tactic.FinCases
+
+/-!
+# Edge covers and edge-disjoint packings
+
+An edge cover is a subgraph whose edges meet every vertex of the ambient graph.
+Among matchings, the edge covers are precisely the perfect matchings. A
+matching can be extended to an edge cover by choosing an incident edge for
+each unmatched vertex when the ambient graph has no isolated vertices.
+
+Every independent set has cardinality at most that of any edge cover. In a
+finite bipartite graph, a maximum independent set and a minimum edge cover
+have the same size. The triangle gives a strict inequality outside the
+bipartite case. A packing of pairwise edge-disjoint edge covers has size at
+most the minimum degree, and an edge labeling whose classes all cover the
+vertices yields such a packing.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

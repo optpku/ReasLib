@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Siyuan Shao, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
@@ -9,6 +15,24 @@ import ReasLib.Analysis.Normed.CoordinateDual
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Support inequalities for convex sets
+
+In real coordinate space, the closure of a convex set is the intersection of all
+its support halfspaces. Interior membership imposes strict support inequalities
+in nonzero directions, while intrinsic interior membership requires strictness
+in directions whose pairing varies on the set. Pointwise comparison of support
+functions characterizes inclusion of closures.
+
+The module also relates proper hyperplane separation to directional support
+inequalities and gives real-valued versions of the characterizations for sets
+with bounded directional pairings.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 13 and 20.
+-/
 
 open scoped Topology
 

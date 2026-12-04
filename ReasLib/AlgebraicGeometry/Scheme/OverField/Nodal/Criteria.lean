@@ -17,6 +17,15 @@ public import ReasLib.FieldTheory.Separable.Generated
 public import Mathlib.Data.List.TFAE
 public import Mathlib.LinearAlgebra.Basis.Defs
 
+/-!
+# Local algebra for nodal schemes over a field
+
+This module brings together the definitions of nodes and ordinary double points
+with tools for normalization and branches after field extension. It re-exports
+Fitting ideals of stalks, relative differentials, depth, and the map from the
+symmetric algebra of a conormal module to the associated graded ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Field.Rat
@@ -5,6 +10,16 @@ public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Rational column Hermite normal form
+
+A rational matrix in column Hermite normal form consists of a square lower
+triangular block followed by zero columns. The diagonal is positive, and each
+entry below the diagonal is nonnegative and strictly smaller than the diagonal
+entry in its row. The module gives an equivalent block presentation and proves
+that positive scalar multiplication preserves the form.
+-/
 
 @[expose] public section
 

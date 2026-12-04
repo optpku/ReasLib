@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 
+/-!
+# Cohomology and Tor dimension of perfect complexes
+
+This module gathers the definitions used to study cohomology and Tor amplitude
+on schemes. Its exports include bounded complexes of finite locally free
+sheaves, successive cochain truncations, and the cohomology and Tor-dimension
+interfaces for derived modules on ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

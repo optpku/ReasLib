@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -12,6 +13,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusTransport
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusTransport
+
+/-!
+# Independent-radius quadratic germs of the two low eigenframes
+
+The normalized metric expansions give entrywise quadratic germs for the
+canonical planar low eigenframes of the two DFP legs. Both frames start
+at the identity. Their lower-left entries have linear coefficients
+`-1` and `-2`, respectively, and the diagonal quadratic coefficients are
+`-1 / 2` and `-2`. The off-diagonal quadratic coefficients record the
+dependence on the signed control and the transverse parameters.
+-/
 
 public section
 

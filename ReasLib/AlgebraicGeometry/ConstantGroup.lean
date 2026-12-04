@@ -12,6 +12,16 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.Topology.LocallyConstant.Algebra
 public import ReasLib.AlgebraicGeometry.Scheme.Coproduct
 
+/-!
+# Constant schemes attached to groups
+
+The constant scheme of a group `G` is the coproduct of copies of
+`Spec ℤ` indexed by `G`, with the fold map as its structure morphism.
+For a test scheme over a base, locally constant functions into `G` form
+a group under pointwise multiplication. Precomposition pulls these
+functions back along morphisms, and each value has an open fiber.
+-/
+
 @[expose] public section
 
 noncomputable section

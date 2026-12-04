@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LineDeriv.FDeriv
@@ -8,6 +14,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Partial derivatives and Jacobians in Euclidean space
+
+A partial derivative within a set is a limit of difference quotients along a
+coordinate line at an interior point. The module relates these limits to line
+derivatives, identifies the entries of the Jacobian, and recovers partial
+derivatives by applying a Fréchet derivative to the coordinate vectors.
+
+Continuous partial derivatives on an open domain yield a Fréchet derivative.
+Its action on a direction is the sum of the partial derivatives weighted by
+the direction's coordinates, equivalently multiplication by the Jacobian.
+-/
 
 @[expose] public section
 

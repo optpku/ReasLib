@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -9,6 +10,22 @@ module
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
+
+/-!
+# Normalization onto the unit sphere
+
+Scaling a nonzero vector by the reciprocal of its norm places it on the unit
+sphere. Normalizing a continuous nonvanishing map gives a continuous map into
+that sphere. Normalization also carries convergence to a nonzero vector to
+convergence to its normalization.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 2, for
+  normalization into the sphere.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 7, for convergence under normalization.
+-/
 
 @[expose] public section
 

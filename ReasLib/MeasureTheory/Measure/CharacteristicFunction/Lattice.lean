@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Lattice
@@ -6,6 +11,18 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fourier inversion for lattice measures
+
+For a finite measure on `ℤ^d`, push the measure forward to Euclidean space
+and integrate its characteristic function against the conjugate lattice
+character at a point. Orthogonality of the characters on `[-π, π)^d`
+recovers the singleton mass after normalization by `(2π)^d`.
+
+Consequently, agreement of the characteristic functions on this single
+frequency cube determines the lattice measures.
+-/
 
 public section
 

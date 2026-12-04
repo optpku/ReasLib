@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCharacterRoots
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommArithmeticDualCoefficient
 
+/-!
+# The geometric model for arithmetic dual stalks
+
+`NoncommArithmeticDualStalk.geometricModel` equips the geometric base
+change of a scheme over `k` with its structure over the algebraic closure
+of `k`. It inherits connectedness from the geometric base change. A
+geometric point of this model supplies a map from the algebraic closure
+to the point's field for evaluating roots of unity in the arithmetic
+dual stalk construction.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

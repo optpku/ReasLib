@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Gap
@@ -8,6 +14,25 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Relaxed Polyak subgradient runs
+
+At a nonoptimal point the update moves in the normalized negative Riesz
+direction by the relaxation parameter times the objective gap divided by
+the dual subgradient norm. An iterate that attains the minimum stays fixed.
+
+The squared-distance estimate has a decrease coefficient `λ (2 - λ)`
+multiplying the squared gap divided by the squared subgradient norm.
+For `0 < λ < 2`, distance to the solution set is nonincreasing.
+For positive relaxation, each step length is bounded by `λ` times the
+current distance to that set.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

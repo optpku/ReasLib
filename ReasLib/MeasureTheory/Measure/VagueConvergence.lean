@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.LipschitzTests
@@ -8,6 +13,17 @@ public import Mathlib.Topology.MetricSpace.Polish
 
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.UrysohnsLemma
+
+/-!
+# Vague convergence of Radon measures
+
+Vague convergence means convergence of integrals against every compactly
+supported continuous real function. The same tests define the vague topology
+on Radon measures. On locally compact metric Borel spaces, they separate Radon
+measures, giving uniqueness of vague limits and a Hausdorff topology. In the
+locally compact Polish setting, the mass of the limit is bounded by the
+liminf of the masses along the sequence.
+-/
 
 @[expose] public section
 

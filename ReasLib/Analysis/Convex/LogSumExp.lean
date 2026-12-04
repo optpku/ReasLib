@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
@@ -11,6 +17,25 @@ public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Coordinatewis
 public import ReasLib.Data.Real.Positive
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.GeometricMean
+
+/-!
+# Convexity and smoothing by log-sum-exp
+
+The logarithm of the sum of exponentials of a nonempty finite family of
+convex functions is convex on their common domain. On finite coordinate
+vectors, log-sum-exp is twice continuously differentiable when the index
+type is nonempty. A weighted variance bound controls the variance by
+the square of the largest absolute coordinate.
+
+At scale `μ > 0`, adding a constant to every coordinate adds the same
+constant to scaled log-sum-exp and preserves its Fréchet derivative.
+Subtracting the largest coordinate leaves a residual value between
+zero and `μ log m` for a nonempty family of size `m`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapters 3 and 5–7.
+-/
 
 namespace ReasLib.Analysis.Convex
 

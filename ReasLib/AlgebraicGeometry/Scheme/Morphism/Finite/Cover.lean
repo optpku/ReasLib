@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 
+/-!
+# Finite morphisms and affine open covers
+
+This module re-exports the theory of finite morphisms of schemes. Finiteness can be checked on an
+affine open cover of the target by verifying that each inverse image is affine and its coordinate
+ring is a finite module over the coordinate ring of the target open. The import also provides
+stability under composition and base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.ImageClosed
@@ -6,6 +11,21 @@ public import ReasLib.Analysis.Convex.Bifunction.SaddleFunction
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure.Constant
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure.Realization
 import Mathlib.Tactic.Linarith
+
+/-!
+# Representation of mixed slice closures
+
+For a concave-convex kernel, the mixed closures apply concave closure in the
+first variable and convex closure in the second, in the two possible orders.
+Under ordering, concavity-convexity, slice closedness, and finiteness hypotheses,
+a graph-closed convex realization without `-∞` values and injectivity of the
+primal pairing give a unique image-closed convex bifunction. Its sectionwise
+Fenchel pairing gives the lower closure, and its iterated convex pairing gives
+the upper closure.
+
+The constant `+∞` kernel in dimension zero is improper and refutes the
+unrestricted representation statement.
+-/
 
 @[expose] public section
 

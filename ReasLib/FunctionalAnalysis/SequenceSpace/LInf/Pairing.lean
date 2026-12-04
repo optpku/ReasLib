@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+/-!
+# Pairing summable and bounded sequences
+
+`lp.l1ToLInfDual` sends an absolutely summable real sequence `b` to the continuous
+linear functional on bounded real sequences `x` given by `∑' n, x n * b n`.
+The map is continuous and linear in `b` and is constructed using the Hölder pairing
+for counting measure on `ℕ`. Evaluating the functional on the sequence that is `1`
+at `n` and `0` elsewhere recovers `b n`.
+-/
 
 public section
 

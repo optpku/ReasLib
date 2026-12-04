@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.InnerPolarCone
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Projection onto a cone and its polar
+
+A point of a pointed cone is a best approximation exactly when its residual is
+orthogonal to it and lies in the inner polar cone. For a closed cone in a real
+Hilbert space, this yields Moreau's decomposition into orthogonal projections
+onto the cone and its polar. The module also gives a squared distance identity
+and strict norm and inner product inequalities under nonzero residual hypotheses.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2nd ed., 2017), Chapter 6.
+-/
 
 public section
 

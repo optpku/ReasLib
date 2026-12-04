@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -12,6 +13,21 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Simple random walk on two hexagons
+
+The graph consists of two hexagons sharing an edge. Unit conductances give the simple
+random walk, whose kernel is irreducible because the graph is connected.
+
+For the distinguished start vertex, the probability of hitting `one` before `zero`
+is `8 / 17`. This is the value at the start of the electrical potential with
+boundary values one and zero at the respective vertices.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

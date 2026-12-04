@@ -11,6 +11,22 @@ public import ReasLib.Algebra.Module.Devissage.Complete
 public import ReasLib.FieldTheory.Transcendence.PurelyTranscendental
 public import ReasLib.RingTheory.KrullDimension.Relative
 
+/-!
+# Complete dévissage at a prime
+
+Given a prime `q` of a finitely generated `R`-algebra `S` lying over a prime `r` of `R`,
+`Module.Devissage.CompleteAt` enriches a complete dévissage of a finitely generated
+`S`-module over `r` with a distinguished prime of each stage algebra `Bᵢ` over `r`.
+Each of these primes has a unique lift to `Aᵢ`. The first lift contracts to `q` along
+the initial map, and subsequent lifts contract to the distinguished prime of the
+preceding stage along the transition maps.
+
+The distinguished prime of `Bᵢ` lies in the support of the stage module after base
+change from `R` to `κ(r)`. Its residue field is purely transcendental over `κ(r)`,
+and the local Krull dimension of that support at the prime equals the relative
+dimension of `R → Bᵢ`.
+-/
+
 @[expose] public section
 
 noncomputable section

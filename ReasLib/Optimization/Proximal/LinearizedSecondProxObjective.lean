@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.SecondProxObjective
@@ -15,6 +21,23 @@ import ReasLib.Analysis.Convex.Subdifferential.InnerProductAffine
 import ReasLib.Analysis.Convex.Subdifferential.Optimality
 import ReasLib.Analysis.Convex.SubdifferentialSum
 import ReasLib.Optimization.Problems.CompositeMinimizer
+
+/-!
+# Optimality for the linearized second-prox objective
+
+Expanding the Bregman distance in the second-prox objective gives the sum of
+the penalty, the real part of the potential, and the linear term from the
+gradient at the base point, up to an additive constant. When the intrinsic
+interiors of the two effective domains meet, a minimizer of the objective
+lies in the potential's subdifferential domain. Under the differentiability
+hypotheses, the base-point gradient minus the minimizer gradient represents
+a subgradient of the penalty, giving a variational inequality on its effective
+domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,23 @@ module
 public import ReasLib.Optimization.DFP.Polar.InterpolationSum
 public import ReasLib.Analysis.Calculus.Gradient.HessianHolder
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+
+/-!
+# Affine interpolation near a limiting circle
+
+Translate by the limiting center and divide distances by the limiting
+radius to reduce the interpolation geometry to unit radius. Multiplying
+the resulting scalar perturbation by the square of the radius on pullback
+rescales its gradient and leaves its Hessian equal to the normalized
+Hessian at the corresponding point.
+
+Affine corrections on disjoint balls prescribe gradients at their centers
+with zero value and Hessian there. For corrections whose radii are of
+quadratic order and whose coefficients are of cubic order in the orbit
+scale, the interpolation yields a twice continuously differentiable
+perturbation with a one-half Hölder Hessian. Eventual bounds suffice after
+splitting off a finite sum of smooth corrections.
+-/
 
 public section
 

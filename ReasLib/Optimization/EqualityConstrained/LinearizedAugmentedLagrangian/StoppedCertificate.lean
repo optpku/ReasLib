@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedResidual
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedPathConstruction
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Residual certificates for finite stopped attempts
+
+The stopped residual numerator averages the expected squared KKT residual
+energy over the uniform output range of size `K - 1`. Restricting the integral
+to the success event can only decrease this numerator. The scheduled SPIDER
+estimates bound it by the stochastic complexity constant divided by `K - 1`.
+
+A certificate records survival probability at least `1 - confidence` and a
+bound on the success-restricted numerator per unit of success probability.
+For the canonical scheduled attempt, the bound is the nonnegative part of
+the complexity constant divided by `(1 - confidence) * (K - 1)`.
+-/
 
 public section
 

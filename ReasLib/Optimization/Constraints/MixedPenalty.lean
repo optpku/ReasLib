@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.MixedConstraint
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Order.Filter.AtTopBot.Field
+
+/-!
+# Penalty functions for mixed constraints
+
+A mixed penalty adds to the objective a function of the signed violation
+vector that vanishes at zero and tends to infinity as the violation norm
+grows. The penalty objective agrees with the original objective on feasible
+points. A positive multiple of the squared violation norm gives the
+quadratic penalty.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 10.1.
+-/
 
 @[expose] public section
 

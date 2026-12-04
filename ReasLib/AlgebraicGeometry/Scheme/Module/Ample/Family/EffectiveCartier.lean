@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Family
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
 
+/-!
+# Effective Cartier divisors and ample families
+
+This module re-exports the setup for ample families of invertible sheaves,
+effective Cartier divisors viewed as closed immersions with invertible ideal
+sheaf, and pullback of invertible sheaves. It also exports the open complement
+of the support of ideal-sheaf data, which gives the open off a divisor.
+-/
+
 @[expose] public section
 
 universe u v

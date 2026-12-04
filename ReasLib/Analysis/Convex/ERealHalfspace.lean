@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Topology
@@ -5,6 +11,15 @@ public import Mathlib.Data.EReal.Operations
 public import Mathlib.LinearAlgebra.Matrix.Dual
 import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Tactic.FunProp
+
+/-!
+# Halfspaces with extended-real bounds
+
+Adding an extended-real offset to a real coordinate linear form gives closed convex
+sublevel and superlevel sets at every extended-real threshold. For a finite offset and
+threshold, the sets are the usual real halfspaces with the threshold shifted by the
+offset. When either is infinite, the sets are empty or the whole coordinate space.
+-/
 
 public section
 

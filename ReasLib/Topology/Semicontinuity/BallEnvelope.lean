@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import ReasLib.Topology.Semicontinuity.Envelope
+
+/-!
+# Ball envelopes of extended-real functions
+
+For an extended-real-valued function on a normed additive commutative group, the lower
+ball envelope takes the supremum over positive radii of the infima on open balls centered
+at the point. The upper ball envelope takes the infimum of the corresponding suprema.
+The lower and upper envelopes bound the original function from below and above,
+respectively. A lower semicontinuous function equals its lower ball envelope.
+-/
 
 @[expose] public section
 

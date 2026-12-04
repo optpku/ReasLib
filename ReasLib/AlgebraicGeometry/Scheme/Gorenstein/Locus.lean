@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
 
+/-!
+# The Gorenstein locus
+
+For a scheme `X`, `Scheme.gorensteinLocus X` is the set of points at which the stalk
+of the structure sheaf is a Gorenstein local ring. The definition applies to any scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

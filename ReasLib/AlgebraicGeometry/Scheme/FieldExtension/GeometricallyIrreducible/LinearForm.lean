@@ -10,6 +10,15 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.GeometricallyIrreducible
 
+/-!
+# Geometric irreducibility and field adjunction
+
+This module re-exports the setup for geometric irreducibility of spectra of
+field extensions. It also provides access to the algebra of adjoining elements
+to intermediate fields and to results relating algebraic independence to
+adjoining elements to an algebra.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

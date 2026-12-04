@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Exact two-block alternating-minimization steps
+
+`AlternatingMinimization.exactStep` relates a point to all successors
+obtained by minimizing the first coordinate slice and then minimizing the
+second slice with the updated first coordinate fixed. A completed sweep
+has objective value at most that of any first-block competitor at the
+original second coordinate.
+-/
 
 public section
 

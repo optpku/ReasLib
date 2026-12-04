@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Module
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Noetherian
 public import ReasLib.CategoryTheory.Abelian.Projective.Resolution.ExtClass
 
+/-!
+# Homological tools for module projective resolutions
+
+This module brings together Ext and Tor for modules, the extension classes associated
+to the images of differentials in projective resolutions, and the derived-category
+criteria for pseudo-coherence. Its local Ext instance selects the universe of the base
+ring for the category of modules over a commutative ring.
+-/
+
 @[expose] public section
 
 noncomputable section

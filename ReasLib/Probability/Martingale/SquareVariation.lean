@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Centering
@@ -5,6 +11,24 @@ public import ReasLib.Probability.Martingale.Basic
 import Mathlib.Tactic.Ring
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+
+/-!
+# Predictable square variation in discrete time
+
+The canonical square variation is the predictable part of the squared process.
+It starts at zero and is unique up to almost-sure equality at each time among
+predictable processes whose subtraction from the square gives a martingale.
+
+For a square-integrable martingale it equals the sum of the conditional second
+moments of the increments and is almost surely nonnegative and increasing. On a
+probability space its expectation at time `n` is both the increase in the second
+moment and the variance of the increment from time zero. With bounded increments,
+centering at time zero preserves the square variation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 10.
+-/
 
 public section
 

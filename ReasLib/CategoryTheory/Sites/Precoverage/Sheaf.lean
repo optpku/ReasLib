@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Sites.Precoverage
 public import ReasLib.CategoryTheory.Sites.EqualizerSheafCondition
 
+/-!
+# The equalizer sheaf condition for a precoverage
+
+`Precoverage.IsSheafOfTypes` expresses the sheaf condition for a set-valued presheaf
+on a precoverage with pullbacks. For each covering family with pairwise pullbacks,
+the canonical restriction fork must be an equalizer. Thus any family of sections
+whose restrictions agree on all pairwise pullbacks glues to a unique section over
+the covered object.
+-/
+
 @[expose] public section
 
 universe u v

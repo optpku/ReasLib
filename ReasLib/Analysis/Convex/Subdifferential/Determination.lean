@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.LineRestriction
@@ -6,6 +11,20 @@ import ReasLib.Analysis.Convex.Subdifferential.LinearPrecomp
 import ReasLib.Analysis.Convex.Subdifferential.DirectionalClosure
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+
+/-!
+# Determination of convex functions by their subdifferentials
+
+`ERealConvex.exists_addReal_of_subgradients_subset` shows that if the
+coordinate subdifferential of one closed proper convex function is contained
+in that of another at every point, the functions differ by a real additive
+constant. Consequently the subdifferentials are equal everywhere.
+
+The argument fixes the constant at a relative-interior point of the first
+effective domain, then uses restrictions to lines through that point to
+compare finite values and to show that both functions are infinite off the
+first effective domain.
+-/
 
 public section
 

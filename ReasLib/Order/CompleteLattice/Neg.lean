@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Order.CompleteLattice.Basic
+
+/-!
+# Reindexing a supremum by negation
+
+Negation is a surjection on an additive group because it is an involution. Thus
+indexing a family by the negatives of all group elements leaves its supremum unchanged
+in any complete lattice.
+-/
 
 public section
 

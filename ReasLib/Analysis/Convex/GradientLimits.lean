@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDifferentiability.Coordinate
@@ -5,6 +10,21 @@ public import ReasLib.Analysis.Convex.NormalCone
 public import ReasLib.Analysis.Convex.Subdifferential.Inequality
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Positivity
+
+/-!
+# Limits of gradients at differentiability points
+
+For an extended-real function on a finite-dimensional coordinate space,
+`gradientLimitVectorsAt` collects limits of coordinate gradients along sequences
+of differentiability points converging to a given base point. If base points
+and vectors from the closures of their respective gradient-limit sets converge
+together, the limiting vector belongs to the closure of the gradient-limit set
+at the limiting base point.
+
+If the effective domain is nonempty, the set of supporting slopes is empty
+outside it. There it agrees with the sum of the closed convex hull of the
+gradient limits and the domain normal cone, since the normal cone is empty.
+-/
 
 open scoped Pointwise
 

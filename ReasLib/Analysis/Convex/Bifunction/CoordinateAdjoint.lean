@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Closure
@@ -7,6 +13,21 @@ public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduc
 
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.Convex.Bifunction.IndicatorPairing
+
+/-!
+# Coordinate formulas for bifunction adjoints
+
+The signed permutation `(x, u) ↦ (-u, x)` expresses adjoints through Fenchel
+conjugation on concatenated coordinates. The convex adjoint has graph function
+given by the negative conjugate of the original graph at the permuted vector.
+The concave adjoint uses the conjugate of the negated graph at the negative of
+that vector. These formulas give closed concave and closed convex adjoints,
+respectively.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 30.
+-/
 
 @[expose] public section
 

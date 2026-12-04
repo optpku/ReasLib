@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.BestValue.Lipschitz
+
+/-!
+# Best-value bounds from ellipsoid query distances
+
+For samples in finite Euclidean space, the best objective value through a
+selected query is bounded above by the value at that query. If the query is
+in a closed ball centered at a minimizer and the objective is Lipschitz
+there, the best-value gap is at most the Lipschitz constant times the assumed
+geometric distance bound, including its dimension-dependent volume ratio.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

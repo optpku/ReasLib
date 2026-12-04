@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
@@ -8,6 +13,17 @@ import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.Interval.Set.Disjoint
 import Mathlib.Order.Interval.Set.Monotone
+
+/-!
+# Tail σ-algebras
+
+The tail σ-algebra of a family of σ-algebras is its lattice limsup along
+the cofinite filter. It is the intersection of the σ-algebras obtained by
+discarding finitely many indices. For a sequence, one can discard successive
+initial segments. The module also defines tails of event families and of
+random variables, and shows that the liminf and limsup of a sequence of
+events are measurable in its tail σ-algebra.
+-/
 
 @[expose] public section
 

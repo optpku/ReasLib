@@ -10,6 +10,17 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.CategoryTheory.GradedObject.Monoidal
 
+/-!
+# Coproducts in tensor products of graded modules
+
+For integer-graded objects in the category of modules over a commutative ring,
+the tensor product in a given degree uses a coproduct of tensor products over
+pairs of degrees with that sum. This module supplies the preservation instances
+needed for the comparisons involving three and four graded factors. Tensoring
+on the left preserves the required coproducts by the tensor–Hom adjunction,
+and symmetry gives the corresponding preservation for tensoring on the right.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 universe u

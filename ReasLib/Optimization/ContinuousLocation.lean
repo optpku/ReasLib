@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
@@ -20,6 +26,25 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+
+/-!
+# Continuous location and smoothing
+
+The continuous location objective sums weighted distances to fixed centers and
+is minimized over a ball. The dual representation uses a tuple of unit balls
+and a population-weighted quadratic prox function. The smoothed maximum separates
+into weighted one-sided Huber losses, evaluated at Euclidean distances in the
+inner-product setting and at ℓ¹ distances in the coordinate sup-norm setting.
+
+The prox suprema and the weighted coupling bound specialize a smoothing gap
+estimate to objective and population-normalized bounds proportional to `1 / (N + 1)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004),
+  Chapter 6.
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions*, Section 4.
+-/
 
 @[expose] public noncomputable section
 

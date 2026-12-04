@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf
 
+/-!
+# Constructibility of integral ℓ-adic sheaves
+
+On a Noetherian scheme, `ZEllSheaf.IsConstructible` requires each stage of an
+integral ℓ-adic sheaf to be constructible on the small étale site. The condition
+uses finite locally constant sheaves of abelian groups on the strata.
+`ZEllSheaf.constructible` obtains this property from the stagewise
+constructibility built into `ZEllSheaf`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf

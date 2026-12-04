@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.InfiniteRelaxation.FourPiece
@@ -10,6 +16,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# A perturbation of the four-piece group function
+
+At `t = 3 / 10` and `f = 9 / 10`, the central additivity projections leave
+a gap. A continuous period-one perturbation is supported in that gap.
+Adding and subtracting it gives two distinct functions with the original
+coefficient as their midpoint. Subadditivity checks on the affine cells
+establish minimal validity of both components, proving that the original
+coefficient at these parameters fails extremality.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 @[expose] public section
 

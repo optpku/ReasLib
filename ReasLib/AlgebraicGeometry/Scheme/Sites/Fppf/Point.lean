@@ -13,6 +13,14 @@ public import Mathlib.CategoryTheory.Sites.Point.Presheaf
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.FinitePresentation
 
+/-!
+# Represented fiber functors for the fppf site
+
+A ring map from (A) to (B) gives the affine object `Spec B ⟶ Spec A` over
+`Spec A`. The associated fiber functor sends an affine scheme over `Spec A`
+to the type of maps from this object to that scheme over `Spec A`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite

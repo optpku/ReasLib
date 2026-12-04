@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Optimization.LineSearch.Profile
+
+/-!
+# Armijo sufficient decrease for projected steps
+
+The line search evaluates the objective after applying the projection map
+to each trial point. For a positive step and an Armijo coefficient in
+`(0, 1)`, the acceptance test bounds the trial value by the value at
+the projected base point plus the coefficient times the gradient pairing
+with the displacement from the base point to the projected trial.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

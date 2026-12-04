@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.Rosenbrock
@@ -9,6 +15,22 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Unweighted Rosenbrock least squares
+
+The objective is half the squared Euclidean norm of the residual
+(x₁ − x₀², 1 − x₀). The module computes its residual Jacobian and
+verifies the normal equations for concrete steps from the origin.
+
+The first two Gauss–Newton iterates are (1, 0) and (1, 1). The second
+has zero residual and is a global minimizer. The first
+Levenberg–Marquardt iterate with positive damping μ is (1 / (1 + μ), 0).
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 7.
+-/
 
 @[expose] public section
 

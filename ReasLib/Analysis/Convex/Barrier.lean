@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Defs
@@ -6,6 +12,19 @@ public import Mathlib.Topology.ContinuousMap.Defs
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.Order.LeftRightNhds
+
+/-!
+# Barrier functions on closed sets
+
+`IsBarrierFunctionOn` describes a continuous real-valued function on the nonempty
+interior of a closed set that tends to positive infinity along interior sequences
+converging to the frontier. Adding two barriers on the interior of the intersection
+gives a barrier for the intersection when that interior is nonempty.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 1.
+-/
 
 public section
 

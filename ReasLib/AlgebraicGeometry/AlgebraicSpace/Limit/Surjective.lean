@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 
+/-!
+# Surjectivity and inverse limits of algebraic spaces
+
+This module sets up notation for studying surjectivity after base change
+along an inverse system of algebraic spaces with affine transition maps.
+The setup fixes a quasi-compact stage and two quasi-compact algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

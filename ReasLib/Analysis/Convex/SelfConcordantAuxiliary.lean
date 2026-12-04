@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
@@ -10,6 +16,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Scalar auxiliary functions for self-concordance
+
+The functions `ω(t) = t - log (1 + t)` on `(-1, ∞)` and
+`ω_*(τ) = -τ - log (1 - τ)` on `(-∞, 1)` are convex. The module gives
+their derivative formulas and the Fenchel equality at `τ = ω'(t)`.
+It also proves rational upper and lower estimates on the nonnegative
+parts of their domains and a quadratic-minus-cubic lower estimate for
+`ω`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.LocalizedTransition
@@ -5,6 +10,20 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Lyapunov descent for localized corrected transitions
+
+An active canonical transition uses the clipped gradient estimate from the fresh
+batch. At a fixed multiplier, the augmented Lagrangian decreases by a multiple
+of the squared base step up to a term proportional to the squared estimation
+error.
+
+For two compatible active transitions, the squared multiplier increment is
+controlled by their squared steps and squared estimation errors. Combining the
+estimates gives corrected Lyapunov descent at positive indices, with an error
+term from the two adjacent batches.
+-/
 
 public section
 

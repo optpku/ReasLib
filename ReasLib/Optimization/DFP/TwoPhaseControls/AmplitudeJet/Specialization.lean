@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,15 @@ module
 public import ReasLib.Analysis.Asymptotics.UniformRemainder.Scalar
 public import ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.SlowGraphRemainder
 public import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet.Transport
+
+/-!
+# Quartic amplitude drift on a slow graph
+
+For a `SlowGraph` with the prescribed jets, the normalized amplitude ratio differs
+from `1 - (13 / 2) * ε ^ 4` by a term of order five. For a curve specified by two
+coordinate functions with the same jets, the module packages those functions as a
+slow graph and deduces a remainder of little-o of `ε ^ 4` at zero.
+-/
 
 public section
 

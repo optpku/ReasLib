@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Internal
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
 
+/-!
+# Ideal sheaves and morphisms of ringed topoi
+
+This module re-exports the sectionwise ideals associated to subobjects of the unit module
+sheaf on a ringed site. It also makes available the comparison between sheaves of modules
+and internal module objects, together with the interface for morphisms of ringed topoi.
+-/
+
 @[expose] public section
 
 open CategoryTheory

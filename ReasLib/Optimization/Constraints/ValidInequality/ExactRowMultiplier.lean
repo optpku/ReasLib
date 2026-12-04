@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Exact row multipliers for valid inequalities
+
+When a polyhedron has greater affine dimension than its recession cone,
+a nonnegative row combination can have zero normal and strictly positive
+right-hand side. Adding a multiple of this combination to a certificate
+of validity makes the right-hand side exact. The result applies in
+particular to positive-dimensional polytopes. The zero matrix and zero
+right-hand side give a counterexample under nonemptiness alone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.18.
+-/
 
 public section
 

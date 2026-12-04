@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Geometry.Convex.Cone.HilbertBasis
@@ -9,6 +14,21 @@ import Mathlib.Data.Finsupp.BigOperators
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Sparse integral combinations from Hilbert bases
+
+If a finite integral Hilbert basis generates a salient real cone in `ℝⁿ`, every
+integral point of the cone is a nonnegative integer combination supported on at
+most `2 * n - 1` generator indices.
+
+For a nonzero point, the proof maximizes the sum of the nonnegative real
+coefficients on the nonzero generators, then minimizes the support among
+maximizers. The resulting support is linearly independent. Taking the integer
+parts of the coefficients leaves an integral remainder, which the Hilbert
+basis property represents using nonnegative integer coefficients. Maximality
+of the original coefficient sum bounds the support required for the remainder.
+-/
 
 public section
 

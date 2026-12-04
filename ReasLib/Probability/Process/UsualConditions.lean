@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.Filtration
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import Mathlib.MeasureTheory.Measure.Trim
+
+/-!
+# The usual conditions for filtrations
+
+A filtration indexed by nonnegative real time satisfies the usual conditions
+when it is right-continuous and its initial sigma algebra contains all ambient
+null sets. These conditions make the measure trimmed to the initial sigma
+algebra complete. A set that is null for that trimmed measure is measurable
+at every filtration time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -9,6 +15,22 @@ import ReasLib.Algebra.BigOperators.BoundedSum
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lifting functions for flow-cover inequalities
+
+The lifting function subtracts from the budget the supremum of the flow-cover
+objective at residual capacity `b - z`. For a fixed Boolean selection, the best
+attainable flow is the minimum of the selected capacity and the residual capacity.
+For nonnegative capacities whose sum exceeds `b`, the lifting function is
+nondecreasing on `[0, b]` and bounded above by the identity there. It equals the
+identity there when every capacity is at most the excess parameter.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 @[expose] public section
 

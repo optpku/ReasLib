@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -5,6 +10,21 @@ public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Geometry.Convex.Conic
 public import ReasLib.InformationTheory.EncodingSize
 import ReasLib.Analysis.Convex.MatrixPolyhedron.EncodingBounds
+
+/-!
+# Well-described rational polyhedra
+
+`WellDescribedPolyhedron` records a rational inequality presentation with
+ambient dimension bounded by the input length and a polynomial bound on the
+encoding size of each coefficient. Existence of such a certificate is
+equivalent to the same dimension bound together with a rational vertex and
+ray presentation whose vectors have polynomially bounded encoding size.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
 
 public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Family
 public import ReasLib.Analysis.Convex.Conjugate.Envelope
+
+/-!
+# Conjugates of convex hulls of conjugate families
+
+For an arbitrary family of proper convex functions on a finite real coordinate
+space, form the convex hull of the family of Fenchel conjugates. Its conjugate
+is the pointwise supremum of the convex-function closures of the original
+family. The identity applies biconjugation to each member of the family.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

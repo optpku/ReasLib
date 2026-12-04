@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 import Mathlib.Analysis.Real.Sqrt
@@ -5,6 +11,23 @@ import Mathlib.MeasureTheory.Integral.Indicator
 public import Mathlib.Probability.IdentDistrib
 public import ReasLib.Probability.RandomVariableArray
 public import ReasLib.Probability.Process.PartialSum
+
+/-!
+# Standardized triangular arrays
+
+The standardized array of a sequence puts its first `n + 1` entries in row `n` and
+divides each by `√(n + 1)`. Independence passes to each row. A common centered law
+gives a centered null array, and a common law of variance one gives row variances
+summing to one. For independent entries with a common square-integrable law, each row
+sum has the common variance.
+
+The module also forms an array from the termwise sum of two sequences and identifies
+its row sum with the corresponding normalized partial sum.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

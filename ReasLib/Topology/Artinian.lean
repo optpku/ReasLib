@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Topology.Sets.Closeds
 
+/-!
+# Artinian topological spaces
+
+A topological space is Artinian if every ascending chain of closed subsets
+eventually stabilizes. `TopologicalSpace.ArtinianSpace` expresses this as
+well-foundedness of strict reverse inclusion on `Closeds X`.
+-/
+
 @[expose] public section
 
 namespace TopologicalSpace

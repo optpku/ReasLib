@@ -13,6 +13,16 @@ public import ReasLib.CategoryTheory.Pretriangulated.CompactObject.Resolution
 public import ReasLib.CategoryTheory.Pretriangulated.CompactObject.Factorization
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Homological.SelectedCoproduct
 
+/-!
+# Tools for tensor annihilation and perfect complexes with closed support
+
+This module reexports finiteness tools for derived internal Hom and the
+perfectness and compactness interface for quasicoherent complexes with closed
+support. Its triangulated-category imports provide resolutions and factorization
+tools for compact objects, and homological functors on homotopy colimits built
+from selected coproducts.
+-/
+
 @[expose] public section
 
 open CategoryTheory

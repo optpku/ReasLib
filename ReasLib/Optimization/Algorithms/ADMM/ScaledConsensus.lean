@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
+
+/-!
+# Residuals and support values for scaled consensus ADMM
+
+For the consensus constraint `q = η`, the primal residual is `q - η`. The
+two graph normals at an update are expressed using the previous scaled
+multiplier and the old or new image vectors. In real coordinates, taking the
+dot product of each normal with its new block vector gives the corresponding
+support value.
+-/
 
 @[expose] public section
 

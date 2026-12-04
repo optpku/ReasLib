@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -7,6 +13,25 @@ public import Mathlib.Data.NNReal.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
+
+/-!
+# Histories and storage for finite-memory ADMM
+
+A newest-first history of state pairs determines a residual from adjacent
+states and graph positions and normals for the two convex blocks. The supply
+combines current graph pairings, a squared residual term and weighted pairings
+between the current and lagged graph points.
+
+The storage functional adds a quadratic form in the state history to signed
+tail sums of lag weights multiplied by stored function values. The module
+also defines graph data at the interpolation origin and gives coordinate
+formulas for the history operators.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 @[expose] public section
 

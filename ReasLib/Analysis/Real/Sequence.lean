@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
@@ -17,6 +22,26 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.SpecificLimits.Normed
 
 public import Mathlib.Tactic.FieldSimp
+
+/-!
+# Real sequences and their limits
+
+The epsilon definition of convergence agrees with filter convergence,
+and boundedness agrees with boundedness of the range. The module covers
+uniqueness and arithmetic of limits, the squeeze theorem, the Cauchy
+criterion, and invariance under removing finitely many initial terms.
+
+Bounded monotone sequences converge to the corresponding supremum or
+infimum, and every bounded real sequence has a convergent subsequence.
+For a sequence with nonzero terms, a limiting absolute successive ratio
+below one forces convergence to zero, while a ratio above one forces
+unboundedness.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 2,
+  Sections 2.1–2.3.
+-/
 
 @[expose] public section
 

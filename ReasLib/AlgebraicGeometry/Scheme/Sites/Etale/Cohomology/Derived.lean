@@ -12,6 +12,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import ReasLib.CategoryTheory.Functor.Derived.Model
 
+/-!
+# Derived categories of abelian étale sheaves
+
+This module names the derived category of abelian sheaves on the small étale site
+and the direct image functor for a morphism of schemes. It records that the
+inverse image preserves finite colimits by its adjunction with direct image.
+
+`RightDerivedModel` gives the data for a total right-derived functor of an additive
+functor between these sheaf categories. It uses the induced functor on homotopy
+categories of cochain complexes and localization at quasi-isomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

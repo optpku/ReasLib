@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Tactic.Ring
+
+/-!
+# Radial divided differences of complex-valued families
+
+A radial expansion expresses the difference between a family at the real
+parameter `α` and its value at `1` as `1 - α` times a remainder.
+The family and remainder are jointly continuous wherever the complex
+argument is nonzero. The module supplies expansions for
+parameter-independent functions and the parameter itself, and combines
+expansions under addition, multiplication, conjugation, natural powers,
+and finite sums.
+-/
 
 @[expose] public section
 

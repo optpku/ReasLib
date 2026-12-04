@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.RelativePurity
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 
+/-!
+# Relative purity and flat morphisms
+
+This module re-exports relative purity for scheme modules, including purity along a
+subscheme and universal purity. It also re-exports pointwise flatness of scheme
+morphisms and the morphism property of being both flat and surjective.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

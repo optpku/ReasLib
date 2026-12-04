@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -7,6 +12,17 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.GCongr
+
+/-!
+# Limits of exponentially weighted dilations
+
+If a continuous real function `F` has a finite limit `L` at
+positive infinity, then `exp (-x) * F (a * x)` is integrable on the
+positive half-line for every nonnegative scale `a`. As the scales
+`n + 1` tend to infinity, dominated convergence gives convergence
+of the weighted integrals to `L`, since the exponential weight
+has integral one.
+-/
 
 public section
 

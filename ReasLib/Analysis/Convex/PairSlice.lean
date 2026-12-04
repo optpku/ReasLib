@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.BigOperators.Binary
@@ -9,6 +14,24 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
+
+/-!
+# The rank-two unit-box slice
+
+The slice consists of vectors supported on a finite set, with coordinates
+in the unit interval and coordinate sum two. Its extreme points are
+indicators of two distinct coordinates. A vector with fractional
+coordinates can be perturbed in opposite directions by transferring
+mass between two such coordinates.
+
+Compactness and convexity then give membership in the convex hull of the
+pair indicators for every point of the slice.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.1.
+-/
 
 @[expose] public section
 

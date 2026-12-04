@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Contraction.Functor
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Conditions
 
+/-!
+# Directed affine limits in the contraction setting
+
+This module re-exports the contraction functor interface and conditions for
+extending presheaves from full subcategories of schemes over a base. These
+conditions include Zariski descent and the requirement that directed inverse
+limits of affine schemes give filtered colimits of presheaf values.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

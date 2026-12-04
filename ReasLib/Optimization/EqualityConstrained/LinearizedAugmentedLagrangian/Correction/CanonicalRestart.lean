@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Probability.Independence.InfinitePi
@@ -8,6 +13,19 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestart
 import all ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestart
 import ReasLib.Probability.Independence.MeasurePreserving
+
+/-!
+# Canonical stopped restarts of the corrected method
+
+The countable product of restart blocks supplies each stopped corrected
+attempt with its own oracle noise and an independent uniform output
+index. Pulling back a single stopped scheduled attempt gives mutually
+independent selector and finite attempt records with a common law.
+
+A measurable localization set containing the initial point and satisfying
+the local region condition yields a canonical safeguarded restart at the
+corrected SPIDER schedule.
+-/
 
 public section
 

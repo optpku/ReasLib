@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -6,6 +7,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateData
+
+/-!
+# Rational descent matrix entries at the lower endpoint
+
+This module gives exact entry formulas for the descent matrix and the
+factors in its rational decomposition for the lower endpoint of the
+memory-eight ADMM certificate. The formulas reduce finite matrix checks
+to arithmetic on explicit rational numbers.
+-/
 
 @[expose] public section
 

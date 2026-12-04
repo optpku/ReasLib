@@ -13,6 +13,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionCycle
 public import ReasLib.AlgebraicGeometry.CycleGroup
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product
 
+/-!
+# Proper intersections of algebraic cycles
+
+This module re-exports proper intersection for algebraic cycles, tested on the
+closures of pairs of points with nonzero coefficients. It also exports the
+expected intersection dimension of two integral closed subschemes of a
+variety, the sum of their dimensions minus the dimension of the ambient variety.
+The imports also cover point closures, cycles of fixed dimension, and products
+of schemes over a field.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

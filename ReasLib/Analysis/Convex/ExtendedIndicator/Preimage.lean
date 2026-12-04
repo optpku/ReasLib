@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
+
+/-!
+# Indicators under precomposition
+
+Precomposing an extended-real indicator with a map gives the indicator
+of the preimage. For a convex set in real coordinate space, a point in
+its Euclidean relative interior witnesses nonemptiness and thus
+properness of the convex indicator.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 16.
+-/
 
 public section
 

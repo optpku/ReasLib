@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Common scales for affine substitutions with denominator 64
+
+The degree-512 lower determinant Bernstein certificates with affine
+denominator 64 share a positive Bernstein denominator and an affine
+clearing factor of $64^{512}$. A verified lookup tree stores powers of 64
+through exponent 512, and its evaluator agrees with exponentiation at
+every natural exponent.
+-/
 
 @[expose] public section
 

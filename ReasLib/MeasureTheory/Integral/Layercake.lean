@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Layercake
@@ -5,6 +10,20 @@ public import ReasLib.MeasureTheory.Integral.Countable
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+
+/-!
+# Layer-cake bounds by sums of tail measures
+
+For an almost-everywhere nonnegative measurable real function, its
+lower integral lies between two sums of tail measures. The lower
+bound sums closed superlevel sets at positive integer thresholds.
+The upper bound sums strict superlevel sets at nonnegative integer
+thresholds. These estimates come from bounding the layer-cake
+integral on each unit interval.
+
+On a probability space, failure of integrability forces the sum of
+the strict tail probabilities at positive integers to be infinite.
+-/
 
 public section
 

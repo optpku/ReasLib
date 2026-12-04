@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedObservables
 public import Mathlib.Probability.HasLaw
 import ReasLib.Probability.Independence.MeasurePreserving
+
+/-!
+# Pullback of finite stopped attempts
+
+A measure-preserving map transports a finite stopped attempt by precomposition
+of its sample coordinates and states. The pullback preserves the oracle law,
+mutual independence of samples, and independence of the pre-batch state from
+the current batch. It also preserves the initial state and the stopped
+transition recursion, and the complete observable pulls back along the same map.
+-/
 
 public section
 

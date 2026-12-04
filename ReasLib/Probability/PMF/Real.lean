@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Real-valued probabilities from mass functions
+
+For a probability mass function on a space with measurable singletons, the
+real probability of an event is the sum of the real point masses over the
+event. On the natural numbers the masses sum to one, the series restricted to
+any event is summable, and finite events use the corresponding finite sum.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4, for
+  the lower-orthant application of the event-mass formula.
+-/
 
 public section
 

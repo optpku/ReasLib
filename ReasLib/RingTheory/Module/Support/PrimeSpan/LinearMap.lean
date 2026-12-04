@@ -11,6 +11,16 @@ public import ReasLib.RingTheory.Module.Support.LinearMap
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.OrderOfVanishing.Basic
 
+/-!
+# Local and residue-field behavior of linear maps
+
+This module re-exports the loci where a linear map is injective, surjective, or
+bijective after localization or after base change to a prime's residue field.
+It also re-exports residue fields at prime ideals and the order of vanishing,
+defined for a ring element as the module length of the quotient by its principal
+ideal.
+-/
+
 @[expose] public section
 
 noncomputable section

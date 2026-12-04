@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -8,6 +9,20 @@ module
 public import ReasLib.Probability.Distributions.BetaGamma
 public import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Tactic.FinCases
+
+/-!
+# The two-coordinate Dirichlet distribution
+
+The two-coordinate Dirichlet measure is the pushforward of a product of
+unit-rate gamma measures under normalization by the coordinate sum. For
+positive shapes, projecting to the first coordinate gives a beta law with
+the same pair of shapes. The projection result also applies to any random
+vector with this Dirichlet law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

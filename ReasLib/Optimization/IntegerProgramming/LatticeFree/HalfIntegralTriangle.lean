@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Fin.VecNotation
@@ -13,6 +19,21 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.Gauge
 import ReasLib.Analysis.Convex.Segment
+
+/-!
+# A half-integral lattice-free triangle
+
+The triangle with vertices `(-1 / 2, 0)`, `(3 / 2, 0)`, and `(1 / 2, 2)`
+has no interior lattice points. Its four boundary lattice points include
+a point in the relative interior of each edge. The module expresses the
+gauge about `(1 / 2, 1 / 2)` as the maximum of three normalized facet
+functionals and describes the regions where each functional attains the
+maximum.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 6.5.
+-/
 
 public section
 

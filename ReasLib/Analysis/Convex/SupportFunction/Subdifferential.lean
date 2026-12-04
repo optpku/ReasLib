@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 public import ReasLib.Analysis.Convex.Subdifferential.WithTopHomogeneity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Subgradients of real-valued support functions
+
+The real-valued support function of a nonempty bounded set is positively
+homogeneous. A subgradient at any point is also a subgradient at zero, and its
+pairing with the point equals the support value there. For a centrally symmetric
+set, evenness then gives a nonnegative lower bound for the sum of two support
+values plus the subgradient pairing with their displacement.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 7.
+-/
 
 public section
 

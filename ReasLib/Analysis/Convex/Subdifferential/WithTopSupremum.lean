@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ClosedWithTopFunction.Supremum
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 public import Mathlib.Analysis.Convex.Hull
+
+/-!
+# Subgradients of pointwise suprema
+
+At a finite feasible point, any subgradient of an active slice on the original
+constraint set is a subgradient of the pointwise supremum on its finite feasible
+domain. The same inclusion holds for the convex hull of the union of all active
+slices' constrained subdifferentials.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 public section
 

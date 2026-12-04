@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.Degree
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Trace.Defs
 
+/-!
+# Imports for classical Weil cohomology in dimension zero
+
+This module gathers the classical Weil cohomology imports for coproducts and
+nontriviality together with the degree of the global-sections algebra of a scheme
+over a field. It also re-exports the theory of separable field extensions and
+the definition of the algebra trace.
+-/
+
 @[expose] public section
 
 noncomputable section

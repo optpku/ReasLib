@@ -13,6 +13,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Seminormal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism.WeakNormalization.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
 
+/-!
+# Locally finite type schemes over a fixed base
+
+`LocallyOfFiniteTypeOver S` is the category of schemes locally of finite type
+over `S`. Its morphisms are themselves locally of finite type, and if `S` is
+locally Noetherian then so are the schemes in this category.
+
+`SeminormalOver S` is the full subcategory of seminormal schemes, with the
+inclusion functor `SeminormalOver.ι`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

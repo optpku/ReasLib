@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -5,6 +11,21 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Topology.MetricSpace.Defs
 public import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Tactic.Linarith
+
+/-!
+# Pointwise growth on metric balls
+
+The pointwise growth function takes the supremum of the increments of a real-valued
+function above its value at the center of a closed ball. It takes values in
+`WithTop ℝ` so it can represent unbounded growth. It vanishes at nonpositive radii
+and is monotone in the radius. A Lipschitz bound on a ball bounds the growth on
+every smaller ball by the Lipschitz constant times the radius.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 3.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.MFISTA
 import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
+
+/-!
+# Objective-gap rate for monotone FISTA
+
+Monotone FISTA chooses an iterate with objective no higher than the
+trial proximal point. The convergence proof combines that comparison
+with the accepted quadratic model to control an energy consisting
+of a squared residual norm and the objective gap weighted by
+`2 tₖ² / Lₖ`.
+
+Constant curvature and B3 backtracking both yield an inverse-square
+objective-gap bound, with the coefficient determined by the initial
+distance to a minimizer and the curvature bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

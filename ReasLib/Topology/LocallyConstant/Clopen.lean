@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Topology.LocallyConstant.Basic
 
+/-!
+# Clopen fibers of locally constant functions
+
+For a locally constant function from a topological space to the natural numbers,
+each point has a neighborhood on which the function is constant. The fiber over
+a given value and its complement are therefore open. `LocallyConstant.fiberClopen`
+packages the fiber as a clopen subset.
+-/
+
 @[expose] public section
 
 open TopologicalSpace

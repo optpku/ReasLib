@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
 
+/-!
+# Linearity imports for quasi-coherent modules
+
+This module brings together linear functors, the action of global functions
+on module sheaves on a ringed space, and the category of quasi-coherent
+modules on a scheme. A morphism `X ⟶ Spec R` supplies the ring map from
+`R` to the global functions on `X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

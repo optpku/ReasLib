@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Alteration
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Normalization.Absolute
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteComponents.Noetherian
 
+/-!
+# Regularity and alterations of algebraic spaces
+
+This module re-exports regularity, tested on étale scheme atlases, and the theory of
+alterations, which are proper dominant morphisms of integral spaces that are finite over
+a nonempty open of the target. It also re-exports absolute normalization and the theory
+of finite irreducible components on quasi-compact opens of algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

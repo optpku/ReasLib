@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedTransport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualCompletedTarget
 
+/-!
+# Source and target inputs for arithmetic comparison
+
+Re-exports the arithmetic Tate inputs for finite coefficient rings and transport
+along continuous isomorphisms on the completed group-ring side. The residual
+target imports supply compact completed modules, arithmetic dual sheaf
+comparison, and placement of compact modules in cohomological degrees.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

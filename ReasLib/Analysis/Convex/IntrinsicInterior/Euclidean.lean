@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Suwan Wu, Changyu Zou, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.IntrinsicInterior
@@ -14,6 +20,27 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Relative interior in Euclidean space
+
+A point is in the relative interior of a set if some ball about it,
+restricted to the affine span, lies in the set. This description agrees
+with intrinsic interior, both in Euclidean space and in real coordinates.
+For nonempty convex sets, relative interior and closure retain the affine
+span and determine one another.
+
+Relative interior commutes with direct sums, and for convex sets it
+commutes with linear images and finite Minkowski sums. Finite intersections
+and linear preimages have corresponding formulas under a common
+relative-interior point condition. The module also relates the relative
+interior of a convex set to its projection and sections, and tests
+disjointness of intrinsic interiors through Minkowski subtraction.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 6, 11, and 18.
+-/
 
 @[expose] public section
 

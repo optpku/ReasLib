@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.Sequence.Koszul.Regularity
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.Multiplicity
 
+/-!
+# Koszul regularity and Hilbert–Samuel multiplicity imports
+
+This module re-exports the Koszul homology and regularity API for finite sequences.
+It also re-exports Hilbert–Samuel multiplicity, defined using the leading
+coefficient of the Hilbert–Samuel polynomial multiplied by the factorial of its
+degree.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

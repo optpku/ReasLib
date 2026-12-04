@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolarSet
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Lp
 public import ReasLib.Data.ENNReal.Holder
 import ReasLib.Analysis.Normed.Lp.Dual
+
+/-!
+# Polars of coordinate ℓᵖ balls
+
+For a finite real coordinate space and `1 ≤ p`, the maximum of the inner
+product with `y` over the closed ℓᵖ unit ball is the ℓᵠ norm of `y`, where
+`q = p.conjExponent`. The height-one polar is therefore the closed ℓᵠ unit
+ball. The result includes the exponents one and infinity.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 7.
+-/
 
 open scoped ENNReal InnerProductSpace
 

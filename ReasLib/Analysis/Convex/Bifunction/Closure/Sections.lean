@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.Sections
@@ -8,6 +14,20 @@ public import ReasLib.Analysis.Convex.FunctionClosure.RelativeInterior
 import ReasLib.Analysis.Convex.AffinePrecomp
 import ReasLib.Analysis.Convex.FunctionClosure.LinearPreimage
 import ReasLib.Analysis.Convex.ImproperFunction
+
+/-!
+# Sections of the convex bifunction closure
+
+At a parameter in the relative interior of the primal domain, taking the
+closure of the joint graph and then fixing the parameter gives the convex
+closure of the corresponding section. The marginal infimum is unchanged at
+such parameters. If the bifunction is proper, its graph closure has primal
+domain between the original primal domain and the closure of that domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 29.
+-/
 
 @[expose] public section
 

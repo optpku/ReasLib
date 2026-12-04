@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
@@ -5,6 +10,20 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Data.EReal.Operations
 public import ReasLib.Analysis.Convex.EffectiveDomain
+
+/-!
+# Extended real integral functionals on L²
+
+An integrand with values in `]−∞, +∞]` defines a functional on
+`L²` by evaluation along each field. Its effective domain consists
+of fields on which the integrand is finite almost everywhere and
+its real projection is Bochner integrable. The functional is the
+real integral there and is `⊤` elsewhere.
+
+A measurable integrand satisfying the pointwise convexity inequality
+induces a convex functional when it has an integrable almost-everywhere
+lower bound along each field.
+-/
 
 public section
 

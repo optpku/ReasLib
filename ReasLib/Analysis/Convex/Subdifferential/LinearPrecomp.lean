@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.AdjointImage
 public import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import ReasLib.Analysis.Convex.ProperFunctionOn.LinearPrecomp
+
+/-!
+# Existence of supporting slopes under linear precomposition
+
+Let a linear map between real coordinate spaces have range meeting the relative
+interior of the effective domain of a proper convex function. If the pullback has a
+supporting slope at a point, the original function has a supporting slope at the image
+of that point. The proof uses the conjugate formula for linear precomposition to lift
+a supporting slope through the adjoint.
+
+Under the same hypothesis, the subdifferential of the pullback is exactly the image
+under the dual map of the subdifferential at the image point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 public section
 

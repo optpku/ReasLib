@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
+
+/-!
+# Squared-norm tests for subgradient line search
+
+The sufficient-descent test requires a drop proportional to the step
+length times the squared norm of the search direction. The conjugate
+subgradient acceptance test bounds the directional pairing at
+the trial point below by a negative multiple of that squared norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

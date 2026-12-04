@@ -18,6 +18,16 @@ public import ReasLib.CategoryTheory.Monoidal.Closed.Braided
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Pairing of forms for relative Poincaré duality
+
+This module collects the constructions used to pair differential forms for
+a smooth proper morphism of relative dimension `n`. Wedge multiplication
+pairs exterior degrees `p` and `n - p` into the top exterior power. The imports
+provide derived pushforward, Künneth, and projection formula interfaces for
+passing from the sheaf pairing to cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory

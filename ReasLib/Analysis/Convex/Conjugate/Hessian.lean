@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Inverse
 public import ReasLib.Analysis.Convex.Conjugate.Primal
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Tactic.NormNum
+
+/-!
+# Differentiating the Hessian of a Fenchel conjugate
+
+A continuous local branch that inverts the primal gradient has derivative
+given by the inverse primal Hessian when that Hessian is invertible. If the
+dual Hessian `H` equals this inverse along the branch, its derivative in
+direction `h` is the negative composition of `H`, the primal Hessian
+derivative in direction `H h`, and `H` again. The formula is given both on an
+open finite dual domain and for derivatives within that domain.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 5.
+-/
 
 public section
 

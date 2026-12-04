@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -11,6 +12,24 @@ public import ReasLib.Topology.LocalHomeomorph
 public import ReasLib.Topology.Algebra.Group.SubgroupAction
 public import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Separation.Connected
+
+/-!
+# Coverings from subgroup orbits of a universal cover
+
+Let `p : E → B` be a universal covering with locally path-connected total
+space. A choice of `e : E` gives a deck action of the fundamental group at
+`p e`. For any subgroup `H`, the orbit space `E / H` is path connected and
+the projection `p` descends to a covering onto `B`.
+
+An evenly covered path-connected neighborhood for `p` remains evenly covered
+for the descended projection. In a local product chart the subgroup acts on
+the discrete fiber coordinate, so the new fiber is the quotient of the
+original fiber by `H`.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 8.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.RelativeInterior.Regularity
+
+/-!
+# Strong relative interior of effective-domain differences
+
+For functions with nonempty convex effective domains in a real Hilbert space,
+five regularity conditions suffice to put the origin in the strong relative
+interior of the difference of the domains. They cover the Attouch–Brézis cone
+condition, membership of the origin in the core or interior, continuity of a
+real representative on the first domain at a point of the second with an
+ambient neighborhood in the first, and intersecting relative interiors in
+finite dimension.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 15.
+-/
 
 public section
 

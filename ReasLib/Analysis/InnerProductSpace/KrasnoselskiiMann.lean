@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Algebra.Module.RelaxedIteration
@@ -23,6 +28,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Krasnosel'skii–Mann iteration
+
+For a nonexpansive self-map, a Krasnosel'skii–Mann step takes a convex combination
+of the current iterate and its image. The exact iteration on a convex set is
+Fejér monotone with respect to the fixed-point set. When the relaxation weights
+have divergent sum of `λₙ (1 - λₙ)`, the residuals tend to zero, provided a fixed
+point exists. On a closed convex subset of a real Hilbert space the orbit then
+converges weakly to a fixed point.
+
+The inexact iteration on the whole space allows summable weighted errors and uses
+quasi-Fejér estimates. The file also treats Picard iteration of firmly nonexpansive
+maps and relaxed iterations of firmly nonexpansive and averaged maps.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 5.
+-/
 
 public section
 

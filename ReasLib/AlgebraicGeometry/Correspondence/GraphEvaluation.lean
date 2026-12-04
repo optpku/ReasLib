@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.QuasiProjective
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Separated.Product
 
+/-!
+# Degrees for graph and transpose evaluation
+
+This module checks the degrees of the two composites in the comparison
+between a graph correspondence and its transpose under evaluation. One
+composite adds degree `-e` to degree-zero terms. In the other, the transpose
+degree `d - e` combines with evaluation degree `-d` to give the same degree
+`-e`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

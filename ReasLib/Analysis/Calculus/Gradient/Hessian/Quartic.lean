@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Curvature
 public import ReasLib.Analysis.Calculus.IteratedDeriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Tactic
+
+/-!
+# Hessian quadratic form of a quartic at zero
+
+For a continuous real linear functional `l` on a real Hilbert space, the
+Hessian quadratic form of `x ↦ (l x)⁴` vanishes at the origin in every
+direction. Restricting to the line `t ↦ t • d` reduces the computation to
+the second derivative of `t⁴ * (l d)⁴` at zero.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,16 @@ public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Divided-power thickenings of schemes
+
+An ideal sheaf on a scheme can carry divided powers on its sections over affine opens.
+Compatibility requires restriction to an affine basic open to preserve the divided powers.
+The resulting closed subscheme is a divided-power thickening when its canonical closed
+immersion is a scheme-theoretic thickening. The module also gives a formulation with
+an explicit quasi-coherence hypothesis on the ideal sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory

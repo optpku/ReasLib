@@ -10,6 +10,16 @@ public import Mathlib.Computability.Reduce
 public import ReasLib.NumberTheory.Hilbert10.DifferenceSubstitutionPrimrec
 public import ReasLib.NumberTheory.Hilbert10.FourSquaresPrimrec
 
+/-!
+# Many-one equivalence of natural and integer polynomial solvability
+
+Replacing each integer variable by a difference of two natural variables gives a
+computable reduction to natural solvability. In the reverse direction, a sum-of-squares
+constraint for each original variable forces its value to be nonnegative in an
+integer solution. Together the two computable transformations give a many-one
+equivalence between the solvability predicates on polynomial codes.
+-/
+
 public section
 
 namespace Hilbert10

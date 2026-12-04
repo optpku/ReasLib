@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.RingTheory.Localization.Rat
 public import ReasLib.Optimization.Algorithms.CuttingPlane.Gomory
 import Mathlib.Tactic.MkIffOfInductiveProp
+
+/-!
+# Executions of Gomory's lexicographic cutting-plane method
+
+An execution records rational basic solutions through their chosen bases,
+including the objective coordinate, the original decision variables and the
+variables introduced by previous cuts. At a solved stage with nonintegral
+decision variables, the selected row is the first fractional coordinate in
+the objective-and-decision prefix, and its cut is adjoined to the relaxation.
+
+The refinement lemmas identify the selected row and express the next
+relaxation as an intersection with the Gomory fractional cut in the original
+decision coordinates.
+-/
 
 @[expose] public section
 

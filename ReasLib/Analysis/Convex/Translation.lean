@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+
+/-!
+# Translation of closure, interiors, and affine span
+
+Translating a set by the negative of a point reduces membership at that
+point to membership at zero. The equivalences cover closure, interior,
+relative interior, and affine span.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 6.
+-/
 
 public section
 

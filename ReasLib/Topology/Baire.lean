@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Baire.CompleteMetrizable
+
+/-!
+# Countable intersections and unions in Baire spaces
+
+In a complete metric space, a countable intersection of dense open sets is
+dense and is a `Gδ` set.
+
+In a Baire space, for a sequence of open sets, taking the interior of the
+closure of their intersection gives the same set as taking the interior of
+the intersection of their closures. By taking complements, for a sequence
+of closed sets the closure of the union of their interiors equals the
+closure of the interior of their union.
+-/
 
 public section
 

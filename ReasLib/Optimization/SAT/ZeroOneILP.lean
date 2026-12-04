@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.SAT.ClauseMatrix
 public import ReasLib.Optimization.IntegerProgramming.ZeroOneILP
+
+/-!
+# Translating SAT to binary integer linear feasibility
+
+Negating the linear clause inequalities puts them in the form
+`A x ≤ b` used by the binary integer program. The translation preserves
+satisfiability and sends each satisfying Boolean assignment to its
+feasible binary vector. A counterexample to an additional clause
+corresponds to a feasible vector that violates its clause bound,
+equivalently one attaining the lower bound given by the negated
+negative-literal count.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 2.5.
+-/
 
 public section
 

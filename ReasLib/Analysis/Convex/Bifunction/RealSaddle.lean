@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@2ae8a0b0a2013b5f0bdd6a482d1872d2aa1a5462:ReasBook/Books/ConvexAnalysis_Rockafellar_1970/README.md (Contributors).
@@ -10,6 +11,21 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Set.Prod
+
+/-!
+# Subdifferentials of real-valued saddle functions
+
+For a real-valued kernel on a product of finite-dimensional coordinate spaces,
+the first partial subdifferential consists of slopes of affine upper bounds on
+the first slice. The second consists of slopes of affine lower bounds on the
+second slice. `realSaddleSubdifferentialOn` pairs these slopes by taking the
+Cartesian product of the two sets. The module also defines their pairing
+with a direction and the closed Euclidean ball in split coordinates.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 35.
+-/
 
 @[expose] public section
 

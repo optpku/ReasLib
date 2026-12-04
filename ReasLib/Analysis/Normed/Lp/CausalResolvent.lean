@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -11,6 +12,18 @@ public import Mathlib.Data.Stream.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
+
+/-!
+# The causal resolvent of the one-sided delay
+
+The one-sided delay inserts a zero at the start of a sequence and
+does not increase its finite-prefix ℓ₂ norm. The causal resolvent
+starts at zero and obeys the recurrence `r (k + 1) = α • (v k + r k)`.
+For `0 ≤ α < 1` its prefix norms are bounded by `α / (1 - α)` times
+the corresponding input norms, so it preserves square summability.
+On discounted successive differences the recurrence telescopes to
+the discounted displacement from the initial state.
+-/
 
 @[expose] public section
 

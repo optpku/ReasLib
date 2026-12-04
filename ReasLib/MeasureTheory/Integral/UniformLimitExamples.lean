@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.OneVariable.Darboux
@@ -5,6 +10,15 @@ public import ReasLib.MeasureTheory.Integral.UniformConvergence
 public import ReasLib.Analysis.SpecificLimits.FunctionSequences
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Tactic.IntervalCases
+
+/-!
+# Limits and integration on the unit interval
+
+Shrinking triangular pulses converge pointwise to zero on `[0, 1]`, while
+each pulse has Riemann and Lebesgue integral `1 / 2` on that interval. The
+module also applies uniform convergence to sine perturbations of the identity,
+whose interval integrals converge to the integral of the identity, `1 / 2`.
+-/
 
 @[expose] public section
 

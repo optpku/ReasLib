@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.ObjectiveSections
@@ -10,6 +15,19 @@ import ReasLib.Analysis.Convex.ImproperFunction
 import ReasLib.Analysis.Convex.ProperFunctionOn.Jensen
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Data.EReal.Hypograph
+
+/-!
+# Normality of convex bifunctions
+
+For a closed proper convex bifunction, normality at zero means that the primal
+marginal and the concave marginal of its adjoint each agree with their respective
+closures at zero. The marginal conjugacy identities then give equality of the
+primal and dual values at zero.
+
+The sufficient conditions include interior and relative-interior domain conditions,
+Kuhn–Tucker vectors at finite values, polyhedrality with consistency, nonempty
+bounded objective level sets, and unique or nonempty bounded sets of optimizers.
+-/
 
 open scoped Matrix
 

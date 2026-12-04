@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# A nonconvex union of planar wedges
+
+Each wedge is the intersection of two closed half-spaces in the Euclidean
+plane and is convex. Their union contains `(0, 1)` and `(-2, -2)` but
+omits their midpoint `(-1, -1/2)`, so the union is nonconvex.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 open scoped RealInnerProductSpace
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
@@ -10,6 +16,22 @@ import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Measure.TightNormed
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Tightness of real probability laws
+
+A uniform bound on the first absolute moment gives a uniform tail estimate
+outside centered compact intervals and hence tightness. Markov's inequality
+gives the first-moment estimate, and Chebyshev's inequality gives a quadratic
+tail bound for the laws of centered variables of variance one.
+
+The module also proves failure of tightness for Dirac masses at the natural
+numbers and for uniform laws on centered intervals of growing radius.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 13 and 15.
+-/
 
 public section
 

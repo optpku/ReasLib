@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterResidual
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.QuotientBounds
+
+/-!
+# Certificates for the cubic center residual
+
+A `CenterResidualSourceCertificate` records zero-scale vanishing and a
+factorization of the residual by the control scale times the cubed radius away
+from the two zero branches. It also provides a continuous kernel on a closed
+parameter tube that agrees with the residual quotient on the strict-radius tube.
+These data yield a factorization on all branches and a uniform cubic bound via
+compactness.
+-/
 
 public section
 

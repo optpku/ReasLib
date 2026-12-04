@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.RingTheory.Henselian
 public import ReasLib.AlgebraicGeometry.Scheme.EtaleCohomology.GabberH0
 
+/-!
+# Étale global sections, proper morphisms, and henselian rings
+
+This module reexports scheme pullbacks, proper morphisms, and henselian
+rings. It also exports the construction that restricts global sections
+of a small étale sheaf of sets along a scheme morphism, giving global
+sections of the inverse image sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

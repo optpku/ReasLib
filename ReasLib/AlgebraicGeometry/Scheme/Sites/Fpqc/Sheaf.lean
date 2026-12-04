@@ -10,6 +10,16 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
 public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 
+
+/-!
+# Sheaves on the big fpqc site
+
+For a base scheme `S`, `isFpqcSheaf S F` says that the set-valued presheaf
+`F` on schemes over `S` satisfies the sheaf condition for the induced fpqc
+topology. Compatible sections over an fpqc covering family glue uniquely to a
+section over the covered scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection
 
+/-!
+# Scalar multiplication on de Rham terms
+
+`Connection.deRhamScalarComponent` gives the additive endomorphism induced by a
+scalar in each degree. In degree zero it multiplies the coefficient module by
+the scalar. In positive degrees it tensors this multiplication with the identity
+on exterior forms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

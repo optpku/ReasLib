@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -12,6 +17,21 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Linearized augmented Lagrangian step models
+
+The quadratic step model uses a linear objective term, an affine
+approximation to the constraint residual, a squared-residual penalty,
+and a proximal term. The module computes the gradient and proves the
+first-order equation and a model decrease identity at a minimizing step.
+For a nonnegative penalty and positive proximal weight, the zero-step
+gradient controls the norm of a minimizing step.
+
+The fixed-penalty augmented Lagrangian with a Euclidean vector multiplier
+agrees with the continuous-dual formulation. A positive penalty and a
+bound on the multiplier norm yield a lower bound on the regularity region.
+-/
 
 public section
 

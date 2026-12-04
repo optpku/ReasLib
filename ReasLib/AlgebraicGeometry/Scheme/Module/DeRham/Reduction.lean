@@ -9,6 +9,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Terms
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
 
+/-!
+# Coefficient maps for de Rham reduction
+
+For a scheme morphism `j : Z ⟶ Y`, `coefficientAdjoint` sends a map
+from the pullback of a module sheaf `M` to a module sheaf `N` on `Z`
+to the corresponding map from `M` to the pushforward of `N` along `j`.
+When `j` is a closed immersion and `N` is the pullback of `M`, the
+identity on the pullback gives the map that restricts coefficients to the
+closed subscheme, including extension of scalars along the structure-sheaf map.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

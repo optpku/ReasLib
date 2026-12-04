@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Topology.Instances.EReal.Function
@@ -13,6 +19,22 @@ public import Mathlib.Tactic.Abel
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Tactic.Ring
+
+/-!
+# The algebraic subdifferential
+
+The subdifferential of an extended-real function collects the linear
+functionals satisfying the subgradient inequality. Each value is convex
+and is empty outside the effective domain. For an indicator function it
+is the normal cone. The module gives subgradient inclusions for sums and
+for convex combinations of subgradients from branches attaining a pointwise
+supremum. It also derives strong monotonicity from quadratic subgradient
+lower bounds in normed spaces.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 3 and 5.
+-/
 
 @[expose] public section
 

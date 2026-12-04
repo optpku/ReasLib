@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.Computability.RegisterMachineComp
 public import Mathlib.Data.PFun
+
+/-!
+# Realisation of register transformations
+
+A register machine realises a total transformation if its run on each register file
+first exits at the program length and leaves the prescribed output. The partial
+analogue halts exactly on the domain of the transformation and satisfies the same
+exit condition there.
+
+Relocating jumps gives sequential composition, while injective renaming transports a
+computation to a block of registers. Unary computations use register zero for input
+and output and preserve all other registers. The module supplies machines for zero,
+successor and an everywhere undefined partial computation.
+-/
 
 @[expose] public section
 

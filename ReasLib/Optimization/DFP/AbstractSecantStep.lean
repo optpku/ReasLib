@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,18 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.InverseUpdate
+
+/-!
+# Abstract secant steps for inverse DFP
+
+A positive-definite inverse-Hessian approximation and secant matrix
+determine a step from a nonzero gradient and a positive line ratio.
+The step follows the negative preconditioned gradient, and the secant
+matrix maps its displacement to the gradient change. The step length
+makes the secant curvature equal the prescribed ratio times the
+predicted decrease. Both quantities are positive, and the inverse DFP
+update preserves positive definiteness.
+-/
 public section
 
 noncomputable section

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.Real.Basic
@@ -7,6 +12,27 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Real interval bounds and projections
+
+The distance from a point in a closed interval to a fixed center is
+bounded by the larger of the two endpoint distances. Inclusion of open
+intervals bounds the distance between their centers by the difference
+of their radii. A point sufficiently close to an interior point can be
+joined to it by a closed segment contained in the open interval.
+
+Clipping to a closed nonnegative interval or to the nonnegative ray
+uniquely minimizes squared distance. The module relates a finite
+extended-real upper bound to real interval membership and uses
+adjacent intervals of a finite chain to propagate positivity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 4, Section 4.3.
+* Terence Tao, *Analysis II*, Chapter 4, Sections 4.1 and 4.2.
+-/
 
 @[expose] public section
 

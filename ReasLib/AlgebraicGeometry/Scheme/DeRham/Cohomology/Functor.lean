@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Cohomology.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import Mathlib.CategoryTheory.GradedObject
 
+/-!
+# Imports for graded de Rham cohomology over a field
+
+This module re-exports the category of schemes over `Spec k` for a field `k`,
+graded objects, and the imports for pullback on de Rham cohomology. These provide
+the setting for viewing de Rham cohomology as a contravariant graded construction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

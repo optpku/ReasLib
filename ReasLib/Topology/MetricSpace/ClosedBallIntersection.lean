@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
+
+/-!
+# Intersections with closed balls
+
+`Set.interClosedBall` restricts a set to a closed ball in a pseudometric space.
+Membership amounts to membership in the original set and an upper bound on the
+distance to the center. In a seminormed additive commutative group, the
+distance bound is equivalently a bound on the norm of the difference.
+-/
 
 public section
 

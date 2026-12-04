@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+/-!
+# Woodbury identities for matrix updates
+
+For an invertible matrix `A` and rectangular factors `U` and `V`,
+the update `A + U * V` is invertible exactly when
+`1 + V * A⁻¹ * U` is invertible. The rank-one specialization gives
+the Sherman–Morrison inverse formula. Over a field, its denominator
+is the scalar `1 + v ⬝ᵥ (A⁻¹ *ᵥ u)` for the outer product of
+`u` and `v`.
+
+The module also uses the Woodbury identity to prove that the covariance
+and precision formulas for the gain of a real observation matrix agree
+under the stated invertibility assumptions.
+-/
 
 public section
 

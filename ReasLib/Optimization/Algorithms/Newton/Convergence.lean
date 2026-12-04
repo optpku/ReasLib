@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -10,6 +16,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Local linear convergence of inexact Newton iteration
+
+Near a regular zero of a continuously differentiable map on a real Banach
+space, an inexact Newton sequence converges if it starts sufficiently close
+and its forcing terms are uniformly bounded below one.
+
+For any target contraction factor strictly between the forcing bound and
+one, each successive error contracts by at most that factor in the norm
+induced by the derivative at the zero. Invertibility of the derivative
+then gives convergence in the ambient norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

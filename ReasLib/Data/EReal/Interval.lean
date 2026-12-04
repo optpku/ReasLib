@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
+
+/-!
+# Real traces of closed extended-real intervals
+
+The real trace of a closed interval in `EReal` is its preimage under the
+embedding of `ℝ`. For intervals with finite endpoints, equality of nonempty
+real traces forces equality of both endpoints. Inclusion of traces, with
+the inner trace nonempty, places both inner endpoints between the outer
+endpoints.
+-/
 
 public section
 

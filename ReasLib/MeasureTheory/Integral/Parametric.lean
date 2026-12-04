@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Topology.Order.IsLUB
+
+/-!
+# Differentiation under the integral sign
+
+For a real-valued integrand with integrable slices on an open real
+parameter set, the derivative can be passed through the integral
+if the parameter derivatives exist throughout the set almost
+everywhere and one integrable function bounds their norms.
+Difference quotients give almost-everywhere strong measurability
+of the derivative slices, and the common bound gives integrability.
+-/
 
 open Filter
 open scoped Topology

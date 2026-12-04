@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Data.NNReal.Basic
 import Mathlib.Data.Finset.Lattice.Fold
+
+/-!
+# Big-O bounds for nonnegative real functions
+
+On an unbounded subset of the nonnegative reals, an eventual predicate
+holds precisely when it holds above some threshold in that subset.
+For nonnegative real-valued functions, this identifies real-valued Big-O
+at infinity after coercion with the bound `f x ≤ M * g x` for a positive
+multiplier `M` above a threshold.
+
+On finite tuples the same equivalence uses one common threshold for all
+coordinates, and the threshold can be taken positive.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 1.3.1.
+-/
 
 public section
 

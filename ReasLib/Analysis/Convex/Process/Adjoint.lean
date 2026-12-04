@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Process
@@ -6,6 +12,26 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Topology.Instances.Matrix
+
+/-!
+# Adjoint convex processes
+
+An oriented adjoint compares two real pairings at every point of the original
+graph. The input orientation determines the direction of the inequality, and
+the adjoint has the opposite orientation. The constructions specialize to
+algebraic dual evaluation and to the coordinate dot product.
+
+Inverting the adjoint fibers agrees with taking the adjoint of the inverse map
+with exchanged pairings and reversed input orientation. For a singleton-valued
+linear process, the algebraic adjoint is the singleton-valued dual map.
+The coordinate adjoint is itself a convex process with a closed graph and
+closed convex fibers. The module also gives a fiber inclusion for Minkowski
+sums and a fiber identity for positive scaling.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 39.
+-/
 
 @[expose] public section
 

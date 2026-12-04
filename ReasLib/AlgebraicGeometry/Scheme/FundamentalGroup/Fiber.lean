@@ -13,6 +13,20 @@ public import Mathlib.CategoryTheory.Conj
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
+/-!
+# The finite étale fiber functor and fundamental group
+
+For a geometric point `s` with separably closed source field, the functor
+`finiteEtaleFiberAt s` sends each finite étale cover to the finite set of
+lifts of `s` to that cover. The étale fundamental group is the automorphism
+group of this functor with its canonical profinite topology.
+
+The slice-category adjunction between composition and pullback identifies
+the lifts on a pulled-back cover with the lifts of the composite point.
+This natural isomorphism gives the continuous homomorphism on fundamental
+groups induced by a scheme morphism.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open CategoryTheory.PreGaloisCategory

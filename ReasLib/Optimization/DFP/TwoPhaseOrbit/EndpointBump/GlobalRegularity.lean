@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointIsolation.Shrinking
 import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumWeightedBounds
 import ReasLib.Analysis.Calculus.Gradient.HessianNorm
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointBump.Interpolation
+
+/-!
+# Global regularity of the endpoint bump correction
+
+For a sufficiently small slow-curve orbit with convergent centers and a positive
+limiting amplitude, the sum of the disjoint endpoint bumps is globally `C²`.
+Its value, gradient, and Hessian vanish on the limiting circle. At every
+endpoint it has zero value and its gradient is the prescribed correction.
+The global Hessian norm is bounded by a constant times the initial scale.
+-/
 
 public section
 

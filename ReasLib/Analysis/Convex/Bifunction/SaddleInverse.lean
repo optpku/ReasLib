@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Bifunction
@@ -5,6 +10,19 @@ public import ReasLib.Analysis.Convex.Bifunction.Domain
 public import ReasLib.Analysis.Convex.Bifunction.SaddleEquivalence
 public import ReasLib.Analysis.Convex.Bifunction.SliceClosure.Negation
 public import ReasLib.Analysis.Convex.Jensen.BallExtrema
+
+/-!
+# Inversion of saddle bifunctions
+
+The inverse of an extended-real-valued kernel swaps its arguments and negates its
+value. Inversion exchanges the first and second saddle domains, preserving
+properness. It also interchanges the concave closure in the first variable and the
+convex closure in the second variable.
+
+For concave-convex kernels on finite-dimensional real coordinate spaces, inversion
+preserves the concave-convex orientation when the kernels avoid positive infinity.
+Under the same restriction it preserves saddle equivalence.
+-/
 
 @[expose] public section
 
