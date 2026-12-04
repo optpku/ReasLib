@@ -10,6 +10,17 @@ public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.CommSq
 
+/-!
+# Maps from open subschemes to polynomial affine space
+
+For a scheme `X` over `Spec R`, an `Object` consists of an open subscheme of `X`,
+a scheme isomorphic over `Spec R` to a polynomial affine space, and a morphism
+from the open subscheme to that scheme over `Spec R`. A family of global
+sections on the open subscheme defines such a morphism to affine space with
+coordinates indexed by the family. `Object.commSq` records compatibility with
+the inclusion of the open subscheme and the structure maps to `Spec R`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

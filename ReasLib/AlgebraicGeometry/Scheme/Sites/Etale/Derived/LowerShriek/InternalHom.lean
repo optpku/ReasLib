@@ -12,6 +12,17 @@ public import ReasLib.CategoryTheory.Monoidal.Closed.LaxMonoidal
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
+/-!
+# Internal Hom in the compactification setting
+
+For a separated morphism of finite type with a fixed compactification,
+this module records hypotheses for working with internal Homs in the
+derived categories of small étale module sheaves on the compactification
+and the base. It specifies right-derived direct images and tensor data
+for graded sheaves. A separate context assumes a lax monoidal structure
+on the proper derived direct image.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

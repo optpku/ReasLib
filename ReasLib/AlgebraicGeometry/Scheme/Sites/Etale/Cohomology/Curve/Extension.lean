@@ -16,6 +16,18 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Vanishing and finiteness predicates for étale cohomology of curves
+
+This module formulates vanishing of global étale cohomology above degree two
+and above degree one in the affine case or for locally `p`-power torsion
+coefficients in characteristic `p > 0`. It also formulates finiteness in
+every degree for constructible abelian sheaves with local torsion prime to
+the characteristic, and for constructible abelian sheaves on proper schemes.
+Constructibility uses étale inverse image to test finite local constancy on
+the strata.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import ReasLib.Analysis.Convex.ConstrainedFunction
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Basis pursuit
+
+The basis-pursuit problem minimizes the coordinate `ℓ¹` norm over the
+affine fiber `A x = b` of a linear map. The module represents the constraint
+by an extended-real objective and gives its evaluation on and off the fiber,
+with value `⊤` at infeasible points.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

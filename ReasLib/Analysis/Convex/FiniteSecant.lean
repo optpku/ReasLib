@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Secant
 public import ReasLib.Analysis.Convex.EffectiveDomain
 import ReasLib.Analysis.Convex.Function
+
+/-!
+# Secant inequalities on finite-value domains
+
+For an extended-real-valued function, the real part is convex on its
+finite-value domain exactly when the domain is convex and each secant
+extrapolated along its forward affine ray gives a lower bound at every
+point of the ray in the domain. On the real line, the module also gives
+the corresponding lower bound to the left of the two secant points.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapters 2 and 3.
+-/
 
 public section
 

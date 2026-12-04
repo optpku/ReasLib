@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Site
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import Mathlib.CategoryTheory.Sites.Abelian
 
+/-!
+# Site imports for completed crystalline pushforward
+
+This module brings together the site of completed crystalline thickenings and
+the theory of cocontinuous functors. The completed site uses the chaotic
+topology on the opposite category of completed thickenings. The site-theoretic
+imports provide sheaf functors and their adjunctions, together with the
+abelian category structure on sheaves of abelian groups.
+-/
+
 @[expose] public section
 
 noncomputable section

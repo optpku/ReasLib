@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Fiber
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
+/-!
+# The profinite étale fundamental group
+
+For a connected scheme with a geometric point valued in an algebraically
+closed field, `profiniteFundamentalGroup` packages the automorphism group of
+the finite étale fibre functor at that point, with its canonical topology, as
+an object of `ProfiniteGrp`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

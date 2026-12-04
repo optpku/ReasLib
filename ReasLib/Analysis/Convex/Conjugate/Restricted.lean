@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Analysis.Convex.EffectiveDomain
+
+/-!
+# Fenchel conjugates restricted to a set
+
+The restricted conjugate takes the supremum of the pairing minus the function
+over a specified primal set. On an inner product space, the conjugate set
+is its effective domain. In real coordinate space, restricting a real-valued
+function gives the same conjugate as adding the extended indicator of the
+set before conjugating. A continuous function on a nonempty compact set
+has a finite restricted conjugate at every dual point.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+* Charles R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

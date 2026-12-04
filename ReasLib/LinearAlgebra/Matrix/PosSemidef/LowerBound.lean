@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Order
@@ -5,6 +11,16 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic lower bounds from positive semidefinite shifts
+
+If `M - a • 1` is positive semidefinite for a complex matrix `M` and real
+`a`, the real part of `xᴴ M x` is at least `a` times the sum of the squared
+norms of the coordinates of `x`. Every smaller shift `b ≤ a` also leaves
+`M - b • 1` positive semidefinite, by adding the nonnegative scalar matrix
+`(a - b) • 1`.
+-/
 
 public section
 

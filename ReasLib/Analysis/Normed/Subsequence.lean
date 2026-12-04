@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+
+/-!
+# Sequences escaping to infinity in norm
+
+Every unbounded sequence in a normed additive group admits a subsequence
+with strictly increasing indices and norm at least `k + 1` at index `k`.
+An unbounded set contains a sequence with the same lower bound whose
+norms are also strictly increasing.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 8.
+-/
 
 @[expose] public section
 

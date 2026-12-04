@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Closed immersions and inverse limits of algebraic spaces
+
+This module sets up notation for studying closed immersions under base change
+along an inverse system of algebraic spaces with affine transition maps. The
+setup fixes a stage of the system and two quasi-compact algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

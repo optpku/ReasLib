@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.Taylor
 public import Mathlib.Analysis.Asymptotics.Lemmas
+
+/-!
+# Cubic growth from vanishing lower derivatives
+
+For a `C³` map from the real line into a real normed space, vanishing of the
+value and first two derivatives at `x` gives a cubic Big-O bound for
+`f (x + h)` as `h` tends to zero. The Taylor expansion consists of the
+cubic term and a remainder that is little-o of the cube.
+-/
 
 public section
 

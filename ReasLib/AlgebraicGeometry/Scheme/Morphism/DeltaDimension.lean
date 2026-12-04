@@ -12,6 +12,19 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.WithBotTop
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 
+/-!
+# Delta dimension of closed subsets and subschemes
+
+Let `X ⟶ S` be locally of finite type with `S` universally catenary and equipped
+with a dimension function `δ`. The delta dimension of an irreducible closed
+subset of `X` is the value of the relative dimension function at its generic
+point. This adds the residue field transcendence degree at that point to the
+value of `δ` at its image.
+
+For a closed subscheme of `X`, the delta dimension is the extended-integer
+supremum of these relative dimension values over its generic points.
+-/
+
 @[expose] public section
 
 noncomputable section

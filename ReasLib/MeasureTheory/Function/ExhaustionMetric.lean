@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -10,6 +16,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 public import ReasLib.MeasureTheory.Function.ConvergenceInMeasure
+
+/-!
+# A metric for local convergence in measure
+
+A countable cover by measurable sets of finite measure defines a
+metric on almost-everywhere classes of functions into a metric space.
+On each piece, integrate the pointwise distance truncated at one, then
+sum the terms with geometric weights normalized by one plus the measure
+of the piece.
+
+For an increasing cover, a sequence converges in this metric exactly
+when it converges in measure on every finite-measure restriction. The
+geometric weights bound the contribution from the tail uniformly.
+-/
 
 public section
 

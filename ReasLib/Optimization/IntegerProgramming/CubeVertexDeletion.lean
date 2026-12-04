@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ZeroOneCube
@@ -8,6 +14,16 @@ import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+
+/-!
+# Deleting nonadjacent vertices of the unit cube
+
+For each deleted binary vertex, a linear inequality requires points of the
+cube to have ℓ¹ distance at least one from that vertex. When the deleted
+vertices are pairwise nonadjacent, these inequalities and the box bounds
+describe the convex hull of the remaining vertices. The proof uses rounding
+and two-sided perturbations to rule out fractional extreme points.
+-/
 
 open scoped BigOperators
 open Topology

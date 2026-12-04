@@ -11,6 +11,17 @@ public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ClosedSubset.SectionsWithSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology
 
+/-!
+# Global sections with support on an affine scheme
+
+For an ideal `I` in a commutative ring `A`, `localCohomology.sectionsWithSupport`
+sends a sheaf of modules on `Spec A` to its global sections supported on the
+closed set `V(I)`. The construction takes the kernel of restriction to the open
+complement, restricts it to `V(I)`, and takes global sections after pushing
+forward to `Spec A`. The canonical identification of the global functions on
+`Spec A` with `A` gives the result its `A`-module structure.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.QuadraticScaling
 public import ReasLib.Optimization.LineSearch
+
+/-!
+# Quadratic scaling of exact line-search steps
+
+Dilating the base point and direction by the same nonzero scalar and
+scaling objective values by its square preserves the selected exact
+step length. Along the scaled ray, the profile is the original profile
+multiplied by that square, which preserves minimizers on the nonnegative ray.
+-/
 
 public section
 

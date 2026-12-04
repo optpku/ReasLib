@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Gene
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfect.FlatCoefficients
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Topology
 
+/-!
+# Coproduct tools for right adjoints to derived pushforward
+
+This module collects compact generation tools for complexes with quasi-coherent
+cohomology and perfect pushforward tools for coefficients flat over the base.
+It also exposes the transfer of quasi-compactness and quasi-separatedness from
+target to source along morphisms of finite presentation.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

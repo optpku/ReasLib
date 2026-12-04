@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.Algebra.Module.MinimalAxioms
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+/-!
+# Imports for right exactness of module-valued functors
+
+This module re-exports semilinear transition maps and the induced maps on
+tensor products for morphisms of algebra–module pairs. It also brings together
+finite presentation of modules, module constructions from minimal axioms,
+and additive functors.
+-/
+
 public section
 
 open CategoryTheory CategoryTheory.Limits

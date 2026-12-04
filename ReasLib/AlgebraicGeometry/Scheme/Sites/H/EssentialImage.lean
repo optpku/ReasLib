@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Spec.AlmostBlowup
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.TwoGenerator.AlmostBlowup
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 
+/-!
+# Underlying scheme squares for the h topology
+
+In the h-topology setting, this module turns a commutative square of schemes
+over a fixed base into a commutative square of schemes. It takes the
+underlying scheme at each vertex and the underlying scheme morphism on each
+edge. The commutativity relation descends under the forgetful functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory hiding Square

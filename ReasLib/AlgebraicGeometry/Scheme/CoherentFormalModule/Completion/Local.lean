@@ -16,6 +16,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Distance
 public import ReasLib.RingTheory.AdicCompletion.Noetherian
 public import ReasLib.RingTheory.AdicCompletion.CompleteModule
 
+/-!
+# Local rings in affine formal algebraization
+
+At a point of the open subscheme, this file extends the defining ideal of the
+affine algebraization setup to the local ring and forms the adic completion
+with respect to that ideal. It identifies the open and ambient stalk rings and
+defines the extensions of the defining ideal and the stalk maximal ideal to
+the completed ring.
+
+It also identifies points of the closed fibre that lie over the open subscheme
+and defines the closed subset of the fibre cut out by the image of the auxiliary
+ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ImageReduction
@@ -5,6 +11,19 @@ public import ReasLib.Analysis.Matrix.Convergence
 public import ReasLib.Optimization.Problems.ADMM.SubgradientGraph
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.Ring
+
+/-!
+# Transporting reduced ADMM limits
+
+Convergence of the constraint images and of the scaled multiplier to a reduced KKT
+triple, together with convergence of the reduced objective values, gives vanishing
+primal residual and second-image increments. The original objective divided by the
+penalty tends to the similarly scaled optimal value, and multiplying the reduced
+limit multiplier by the penalty gives an optimal multiplier for the original problem.
+
+When both constraint maps are injective, compatible primal preimages satisfy the
+original KKT conditions by closedness of the subgradient graphs.
+-/
 
 public section
 

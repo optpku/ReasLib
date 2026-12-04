@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle.Stability
@@ -12,6 +18,20 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Geometrically growing consensus ADMM trajectories
+
+A strict projection cycle with orthogonal cyclic symmetry and a nonzero residual
+can be perturbed to an expansion factor `κ > 1` while preserving the strict
+support inequalities. Supporting planes along the resulting rays give two
+finite closed convex piecewise-quadratic objectives and certify unique ADMM
+updates at every step.
+
+The resulting trajectory has residual norm proportional to `κ ^ k` and objective
+sum proportional to `κ ^ (2 * k)` at step `k + 1`. The origin is a KKT point
+with optimal objective value zero.
+-/
 
 @[expose] public section
 

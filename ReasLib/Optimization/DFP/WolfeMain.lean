@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HessianLowerBound
@@ -7,6 +13,22 @@ public import ReasLib.Optimization.DFP.WolfeCounterexample.ParameterizedTranspor
 public import ReasLib.Optimization.DFP.WolfeCounterexample.ParameterizedIdentityInitialization
 public import ReasLib.Optimization.DFP.WolfeCounterexample.AutomaticMatrixIdentityLiminf
 public import ReasLib.Optimization.DFP.PlanarConvergence
+
+/-!
+# Convergence and counterexamples for DFP with Wolfe line searches
+
+For `0 < c₁ < 2 / 3 ≤ c₂ < 1`, the counterexamples refute global
+weak-Wolfe convergence both with and without initial sublevel-set containment.
+In every dimension at least two, there is a strong-Wolfe matrix run with
+identity initialization, positive uniform Hessian bounds, and positive
+gradient-norm limit inferior.
+
+In the plane, a positive-definite initial inverse Hessian and a uniformly
+positive objective Hessian give convergence under either weak or strong Wolfe
+conditions provided the Hessian is locally Lipschitz on a neighborhood of the
+initial sublevel set. The iterates tend to the unique minimizer and the gradient
+norms tend to zero.
+-/
 
 public section
 

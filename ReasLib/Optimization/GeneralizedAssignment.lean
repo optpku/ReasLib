@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
+
+/-!
+# Generalized assignment
+
+A feasible binary matrix assigns every item to exactly one agent. Each agent has
+a capacity, and the resource use of assigning an item can depend on both the
+item and the agent. The objective is the sum of the coefficients of the chosen
+assignments. The file defines the set of attainable objective values as the
+image of the feasible set under this sum.
+-/
 
 public section
 

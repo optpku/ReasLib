@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurentNormalization
@@ -5,6 +11,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.SupplyLaurent
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LagData
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LagNormalization
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientCoefficients
+
+/-!
+# Factoring the delay from the first diagonal supply entry
+
+An exact Laurent normal-form check identifies the first diagonal expression as
+the product of the delay norm polynomial and the stored diagonal quotient.
+On the unit circle at discount one, evaluation gives the squared modulus of
+the delay times that quotient for every rational multiplier parameter.
+-/
 
 public section
 

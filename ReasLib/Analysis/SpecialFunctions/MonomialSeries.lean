@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Monomial
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+
+/-!
+# Factoring series of real monomials
+
+A common coordinatewise lower bound on the nonnegative exponents can be
+factored out of a weighted monomial series at nonnegative coordinates. At a
+strictly positive polyradius, subtracting this exponent vector preserves
+summability with absolute coefficients.
+
+On a coordinate face, the residual series keeps exactly the terms whose
+exponents agree with the common lower bound on every coordinate set to zero.
+-/
 
 public section
 

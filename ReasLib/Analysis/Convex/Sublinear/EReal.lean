@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunctionOn
@@ -9,6 +15,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Sublinear extended-real functions
+
+For a positively homogeneous function on a finite real coordinate space
+that avoids `⊥`, convexity is equivalent to subadditivity. Under
+properness, this gives finite sum bounds and a Jensen inequality with
+arbitrary positive weights.
+
+A positively homogeneous proper convex function is linear on a subspace
+exactly when it is odd there. It suffices to check oddness on a basis.
+Positive homogeneity itself is equivalent to stability of the real-height
+epigraph under positive rescaling.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4.
+-/
 
 public section
 

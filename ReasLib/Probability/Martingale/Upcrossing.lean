@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Upcrossing
 import ReasLib.Probability.Martingale.Basic
+
+/-!
+# Expected upcrossings of a submartingale
+
+For a real discrete-time submartingale on a finite measure space, the expected
+number of upcrossings of an interval is bounded by the increase in the expected
+positive part above its lower endpoint, divided by the interval width. Taking
+that positive part reduces the bound to upcrossings starting at level zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 11.
+-/
 
 open ProbabilityTheory
 open scoped ProbabilityTheory

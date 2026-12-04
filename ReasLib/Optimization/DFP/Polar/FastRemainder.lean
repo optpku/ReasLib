@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Optimization.DFP.Polar.FastContraction
 public import ReasLib.Optimization.DFP.Polar.RestoringDrift
+
+/-!
+# Cubic remainder for the fast polar dynamics
+
+The normalized two-step map has vanishing first and second derivatives
+with respect to the scale at zero. Its difference from the zero-scale
+map is bounded by a constant times the cube of the scale, uniformly
+on compact sets satisfying the positivity conditions on the stage coordinates.
+
+Near the reference two-cycle, this remainder combines with the zero-scale
+contraction to bound the next fast error by three quarters of the current
+error plus a cubic scale term. The next error is measured against the
+reference curve at the actual output normalization.
+-/
 
 public section
 

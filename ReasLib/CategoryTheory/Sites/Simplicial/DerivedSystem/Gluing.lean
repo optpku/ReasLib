@@ -8,6 +8,14 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedSystem.Restriction
 
+/-!
+# Derived systems on simplicial sites
+
+This module re-exports the restriction interface for derived systems on simplicial sites.
+Its exports include the derived-system framework, Cartesian objects over the simplicial
+diagram, and composition of morphisms of topoi.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor

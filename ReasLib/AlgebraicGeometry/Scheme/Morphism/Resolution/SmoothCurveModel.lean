@@ -15,6 +15,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Prerequisites for smooth curve models
+
+This module re-exports schemes over a field, curves as varieties of topological Krull
+dimension one, and regular schemes. It also collects flat, smooth, and finite-type morphisms,
+modifications as proper birational morphisms of integral schemes, and discrete valuation rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

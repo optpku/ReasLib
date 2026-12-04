@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Algebraizati
 public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.Algebra.Regular.Defs
 
+/-!
+# Local cohomology and finiteness in formal algebraization
+
+This module re-exports local cohomology of modules and regularity of elements.
+It also collects the machinery for finite locally free stages over quotient
+structure sheaves and for studying images in inverse systems of sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

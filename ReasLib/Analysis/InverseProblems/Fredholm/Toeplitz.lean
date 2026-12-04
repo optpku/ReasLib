@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Fredholm
 public import ReasLib.LinearAlgebra.Matrix.Toeplitz
+
+/-!
+# Toeplitz form of Gaussian midpoint quadrature
+
+On a uniform grid, the Gaussian Fredholm midpoint-quadrature matrix depends on the
+signed row-minus-column offset. The coefficient at offset `k` is the Gaussian
+evaluated at `k / n` and weighted by the grid spacing `1 / n`. These coefficients
+generate the midpoint matrix as a Toeplitz matrix.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 5.
+-/
 
 public section
 

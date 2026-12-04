@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -16,6 +22,16 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# A facet of the binary pyramid
+
+The convex hull of `(1,1,0)`, `(1,0,0)`, `(0,1,0)`, `(1,0,1)`, and
+`(0,1,1)` is three-dimensional. The inequality `x₁ + x₂ + x₃ ≤ 2` is
+valid on the hull and exposes the face spanned by the three tight
+vertices. Affine independence gives dimension two for this face and
+hence proves it is a facet.
+-/
 
 @[expose] public section
 

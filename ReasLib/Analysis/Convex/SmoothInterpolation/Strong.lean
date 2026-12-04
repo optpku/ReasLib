@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.QuadraticShift
 public import ReasLib.Analysis.Convex.SmoothInterpolation.Finite
+
+/-!
+# Smooth strongly convex interpolation
+
+Finite value-and-gradient data that satisfy strict pairwise affine support
+inequalities and include a zero datum admit a globally continuously
+differentiable, strongly convex interpolant with Lipschitz derivative.
+A small positive quadratic shift preserves the interpolation inequalities
+needed for the smooth convex construction. The resulting certificate records
+the prescribed values and gradients, global affine support, and a quadratic
+lower bound at the origin. It is preserved by reindexing.
+-/
 
 @[expose] public section
 

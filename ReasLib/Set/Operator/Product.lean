@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Set.Graph
+
+/-!
+# Products of set-valued operators
+
+`SetValuedOperator.prod` sends an input pair to the Cartesian product of the
+two value sets. An output pair belongs to this product exactly when each
+component belongs to the value set at the corresponding input component.
+The `SetValuedOperator` scope provides the infix notation `×` for this operation.
+-/
 
 @[expose] public section
 

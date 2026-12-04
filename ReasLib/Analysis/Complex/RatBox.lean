@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Real.RatInterval
 public import Mathlib.Basic.Complex.Basic
+
+/-!
+# Rational rectangles in the complex plane
+
+A `RatBox` represents a rectangle by rational intervals for the real and
+imaginary coordinates. Interval arithmetic applied to the coordinate formulas
+for complex multiplication encloses every product of points in two rectangles.
+Endpoint comparisons give a decidable enclosure relation that preserves
+containment when a rectangle is enlarged.
+-/
 
 @[expose] public section
 

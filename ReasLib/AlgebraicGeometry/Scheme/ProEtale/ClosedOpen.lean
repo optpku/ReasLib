@@ -13,6 +13,14 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Sites.LeftExact
 
+/-!
+# Closed immersions and open complements on the pro-étale site
+
+This module brings together the open complement of a closed immersion and direct image
+for abelian sheaves on the small and big pro-étale sites. It also reexports the
+extension-by-zero imports and the categorical infrastructure for short exact sequences.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

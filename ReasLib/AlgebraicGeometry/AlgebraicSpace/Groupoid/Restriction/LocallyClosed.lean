@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Restriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Smooth
 public import ReasLib.CategoryTheory.Subobject.Invariant
 
+/-!
+# Locally closed subspaces of an algebraic space groupoid's object space
+
+For an algebraic space groupoid over `B` with object space `U`, a locally closed
+subspace `Z ⊂ U` becomes an object of `Over B` by composing its inclusion with
+the structure map `U ⟶ B`. The inclusion then defines a morphism to the
+groupoid's object space in `Over B`. This module records the underlying spaces
+and maps of these constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Limits AlgebraicSpace

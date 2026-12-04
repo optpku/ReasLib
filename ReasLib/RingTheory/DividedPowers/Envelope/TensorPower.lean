@@ -10,6 +10,19 @@ public import ReasLib.RingTheory.MvPolynomial.TensorPower
 public import ReasLib.RingTheory.DividedPowers.Polynomial
 public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 
+/-!
+# Tensor powers for polynomial divided-power envelopes
+
+For an envelope of `MvPolynomial ι A`, this module maps the tensor product of
+`n + 1` copies of that polynomial algebra over `A` into the divided-power
+polynomial algebra over the envelope with variables indexed by `ι × Fin n`.
+
+The zeroth factor maps through the envelope into the coefficients. In each
+other factor, the image of a polynomial variable is its coefficient image
+minus the corresponding divided-power variable. The tensor product map
+combines these evaluations by the universal property of the tensor product.
+-/
+
 @[expose] public section
 
 open CategoryTheory

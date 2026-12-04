@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Presheaf.Fiber
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
 
+/-!
+# Presheaves over a base and the topology of algebraic-space points
+
+This module re-exports presheaf constructions on schemes over a base, including restriction of
+sections along morphisms of schemes. It also re-exports the canonical topology on algebraic-space
+points, where openness is tested by pullback along representable étale morphisms from schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.RingTheory.Int.Basic
+
+/-!
+# Greatest common divisors of finite integer families
+
+The gcd of an integer tuple is the natural-number gcd of the absolute values
+of its coordinates. It divides each coordinate and is divisible by every
+common natural divisor. It vanishes exactly on the zero tuple, and the
+coordinates are relatively prime exactly when the gcd is one.
+
+The module defines coordinatewise division by the gcd and relates the gcd of
+the absolute values in the natural numbers to the corresponding gcd in the integers.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.5.
+-/
 
 public section
 

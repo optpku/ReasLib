@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Basic
@@ -13,6 +19,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Conditional-gradient gaps on strongly convex sets
+
+For a feasible point and a minimizer of the linearized subproblem, the
+conditional-gradient gap equals the inner product of the gradient with the difference
+between those points. Strong convexity makes it possible to perturb their midpoint in
+the negative gradient direction while staying feasible. Comparing the linearized
+values then bounds the gap below by `σ δ / 4` times the squared distance, where `σ` is
+the set's strong convexity parameter and `δ` is a lower bound on the gradient norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 noncomputable section

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.LocalizedChern.Definedness
 public import ReasLib.AlgebraicGeometry.LocalizedChern.GlobalProducer
 public import ReasLib.AlgebraicGeometry.BivariantClass.PushforwardComp
 
+/-!
+# Graph deformation imports for localized Chern classes
+
+This module combines the graph deformation and infinity-class setup with
+the definedness interface for derived Chern classes. It also re-exports
+the cartesian-square results used to compose and push forward bivariant
+classes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

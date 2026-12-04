@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.Gorenstein.Local
 public import ReasLib.RingTheory.RingHom.Fiber.Quotient
 
+/-!
+# Gorenstein local rings and fibers of flat local maps
+
+This module re-exports the finite self-injective dimension definition of
+Gorenstein local rings and quotient presentations of residue-field fibers.
+For a flat local map from `A` to `B`, the closed fiber is the quotient of `B`
+by the extension of the maximal ideal of `A`.
+-/
+
 @[expose] public section
 
 universe u v

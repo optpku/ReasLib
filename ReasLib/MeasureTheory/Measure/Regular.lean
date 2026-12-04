@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 public import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
+
+/-!
+# Regular and Radon measures
+
+Regular and Radon measures are both defined to be σ-finite and inner regular.
+The regular predicate also requires outer regularity, and the Radon predicate
+requires local finiteness. Finite Borel measures on Polish spaces satisfy both
+predicates.
+
+The module relates Radon measures to finiteness on compact sets under local
+finiteness and shows that inner regular Borel measures are determined by their
+values on compact sets.
+-/
 
 @[expose] public section
 

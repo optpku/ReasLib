@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ConstructibleTorFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Constructible
 
+/-!
+# Restriction and extension setup for constructible Tor-finite objects
+
+This module re-exports constructible cohomology and the full subcategory cut
+out by a locally finite Tor dimension condition. For an étale morphism
+`j : U ⟶ X`, the setup uses the small étale sites of both schemes and the
+left Kan extension along the opposite of the functor sending étale objects
+over `U` to étale objects over `X` by composition with `j`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

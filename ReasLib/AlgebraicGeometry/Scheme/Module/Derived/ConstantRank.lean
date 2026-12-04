@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FiberEulerCharacteristic.Pullback
 
+/-!
+# Fiber Euler characteristics and constant rank
+
+This module re-exports the pullback module for fiber Euler characteristics,
+which brings together fiber Betti numbers and their alternating sums.
+These invariants express the rank of a perfect complex in terms of the
+cohomology of its derived fibers.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -28,6 +28,18 @@ public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Map
 public import ReasLib.CategoryTheory.Sites.Torsor.Cohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Kummer
 
+/-!
+# Étale cohomology of the multiplicative group
+
+We define the multiplicative group over a field by base change from the integers and give
+models for the punctured affine line using Laurent polynomials and for the twice-punctured
+projective line using the intersection of its two standard affine charts.
+
+On the small étale site of the multiplicative group, we set up degree-one cohomology with
+constant `ZMod n` coefficients. A character from the group of `n`th roots of unity to the
+additive group `ZMod n` induces a morphism between the corresponding constant sheaves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian

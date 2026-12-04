@@ -16,6 +16,20 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ExceptionalCurve.Contraction
 
+/-!
+# Coordinates for a split conic degeneration
+
+The homogeneous equation `T₁T₂ = πT₀²` defines a family of plane conics.
+Over a discrete valuation ring with uniformizer `π`, the special fiber is the union
+of the two coordinate lines `T₁ = 0` and `T₂ = 0`.
+
+This module records the coordinate pairs `(T₀, T₁)` and `(T₀, T₂)` for the two
+projections to the projective line, together with complementary pairs
+`(T₂, πT₀)` and `(T₁, πT₀)`. The conic equation ensures that each projection
+and its complementary pair agree wherever both define projective coordinates.
+The module also specifies the point `[1 : 0]` over the closed point of a local base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

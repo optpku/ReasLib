@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance.BarrierParameter
@@ -12,6 +18,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Exponential transforms of self-concordant barriers
+
+On an open convex domain, the Hessian of the negative exponential transform
+`-exp (-F / p)` relates concavity of `exp (-F / p)` to a bound on the squared
+directional derivative of `F` by `p` times its Hessian quadratic form.
+For a standard self-concordant function and a positive parameter, this concavity
+characterizes the barrier condition. The module also gives a logarithmic upper
+bound along segments and an equivalent logarithmic lower Taylor bound.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 5.
+-/
 
 public section
 

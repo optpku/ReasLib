@@ -19,6 +19,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSection
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 
+/-!
+# Étale-local tools for relative pseudo-coherence
+
+This module gathers commutative squares of schemes étale over a morphism of
+algebraic spaces, relative pseudo-coherence on algebraic spaces represented by
+schemes, and the derived predicate defined using restriction of scalars. It also
+exports the derived pullback and quasi-coherent cohomology modules together
+with sections and derived global sections on ringed spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

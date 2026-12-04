@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
@@ -5,6 +11,23 @@ public import Mathlib.Topology.MetricSpace.Polish
 public import ReasLib.Probability.RejectionSampling
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Probability.ProductMeasure
+
+/-!
+# Rejection sampling with a Radon–Nikodym derivative
+
+Let the target probability measure `Q` be absolutely continuous with respect to
+the proposal measure `P`, with density bounded almost everywhere by a positive
+constant `c`. On each trial, accept the proposal when an independent uniform
+draw on the unit interval is at most the density at that proposal divided by
+`c`. The first accepted proposal has law `Q`.
+
+The law is established for independent proposal–uniform pairs and also for
+two independent sequences of proposals and uniform draws.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.GramRealization
 public import ReasLib.LinearAlgebra.Matrix.CyclicBlocks
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
+
+/-!
+# Gram matrix feasibility for ADMM projection cycles
+
+Gram feasibility requires a positive semidefinite block-circulant matrix
+and two families of linear support inequalities against the origin and
+the other cyclic phases. Square-root realization turns Gram pairings
+into Euclidean inner products. For a positive step and at least two
+phases, feasibility of a positive semidefinite block-circulant matrix
+is equivalent to the projection-cycle conditions on its realized vectors.
+-/
 
 @[expose] public section
 

@@ -14,6 +14,20 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
+/-!
+# The category of compactifications over a scheme
+
+A compactification over `S` is a quasi-compact open immersion over `S` whose
+target is proper over `S`. This file realizes compactifications as a full
+subcategory of the arrow category of schemes over `S`, so morphisms are
+commutative squares over the base.
+
+The open-part and proper-part functors take the source and target of the
+immersion, respectively. The interior functor forgets the map to `S` on the
+open part and defines the class of morphisms that induce isomorphisms on
+interiors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

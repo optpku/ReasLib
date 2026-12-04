@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.PrincipalQuotient
 public import ReasLib.RingTheory.Depth
 public import Mathlib.RingTheory.Henselian
 
+/-!
+# Depth and finite étale covers of punctured spectra
+
+This module gathers the framework for studying restriction of finite étale
+covers to the punctured spectrum of a principal quotient. It re-exports module
+depth, measured by regular sequences, and the theory of Henselian rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.Additive
 public import Mathlib.Algebra.Category.Grp.Basic
 
+/-!
+# Bivariant additivity and the categories of groups
+
+This module re-exports the bivariant additivity module together with Mathlib's
+categories of groups and commutative groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

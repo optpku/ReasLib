@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Dimension.Constructions
+
+/-!
+# Finite-dimensional compression of strict projection cycles
+
+The two cyclic families with `N` phases span a subspace of dimension at
+most `2 * N`. A common orthogonal phase shift restricts to that span.
+Orthonormal coordinates then give a Euclidean realization that preserves
+strict support, a nonzero residual, and any common orthogonal phase shift.
+-/
 
 public section
 

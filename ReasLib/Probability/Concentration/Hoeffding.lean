@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Moments.Basic
@@ -6,6 +12,20 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Hoeffding bounds for exponential moments
+
+A mean-zero real random variable bounded in absolute value by one has
+moment generating function at most `cosh t`, which in turn is at most
+`exp (t² / 2)`. The conditional version bounds the conditional exponential
+moment by `cosh (t C)` for a variable in `[-C, C]` with zero conditional
+mean. The bounds come from the secant inequality for the exponential.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

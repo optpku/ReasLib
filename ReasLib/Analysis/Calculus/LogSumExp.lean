@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Softmax
@@ -10,6 +16,19 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Derivatives and smoothness of log-sum-exp
+
+In positive dimension, the Euclidean gradient of real log-sum-exp is the
+softmax vector. A logarithmic inequality on the softmax coordinates gives
+`1`-cocoercivity and hence a `1`-Lipschitz gradient. The resulting global
+`1`-smoothness theorem also covers the zero-dimensional case.
+
+The positive-temperature potential `η μ` is differentiable, and its gradient
+is unchanged by a common shift of the coordinates. In particular, the
+gradient can be evaluated after subtracting the largest coordinate.
+-/
 
 @[expose] public section
 

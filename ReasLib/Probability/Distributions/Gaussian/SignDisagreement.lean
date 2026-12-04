@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
@@ -6,6 +12,22 @@ import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Probability.Distributions.Gaussian.CharFun
 import Mathlib.Probability.Distributions.Gaussian.Fernique
+
+/-!
+# Sign disagreement of Gaussian projections
+
+The projections of a standard Gaussian vector onto two unit vectors form a
+pair of standard real Gaussians with correlation equal to the inner product
+of the unit vectors. The probability that exactly one projection is positive
+is the angle between the vectors divided by `π`. The proof reduces to two
+independent standard Gaussian coordinates and computes the angular measure
+of the sign event in polar coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 10.
+-/
 
 public section
 

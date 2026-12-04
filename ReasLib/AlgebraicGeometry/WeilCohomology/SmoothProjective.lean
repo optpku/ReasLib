@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
 public import ReasLib.AlgebraicGeometry.ChowCohomology.Restriction
 public import ReasLib.AlgebraicGeometry.ChowGroup.TotalFundamental
 
+/-!
+# Imports for Weil cohomology on smooth projective varieties
+
+This module gathers the scheme and variety infrastructure for smooth
+projective geometry, together with the imports for Chow motive duality,
+Chow cohomology, and total Chow groups. It also re-exports the construction
+of the finite set of relative dimension degrees at the generic points of a
+quasi-compact scheme locally of finite type over its base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

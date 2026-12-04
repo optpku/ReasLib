@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import ReasLib.Analysis.Calculus.DerivativeSign
 public import ReasLib.Analysis.Calculus.Gradient.LineDeriv
 public import ReasLib.Optimization.LineSearch.Profile
+
+/-!
+# Local descent directions and gradient tests
+
+A direction gives strict local descent when every sufficiently small positive
+step lowers the objective. Pairing the direction with the gradient gives the
+initial slope of the line-search profile. A negative slope gives local descent,
+so the negative gradient is a descent direction at every differentiable point
+with nonzero gradient.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 public section
 

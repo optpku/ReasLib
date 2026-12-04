@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Order.Interval.Set.Defs
 public import ReasLib.Data.Real.Positive
+
+/-!
+# Constant curvature rules for proximal gradient
+
+An admissible constant curvature for nonconvex proximal gradient is positive
+and strictly greater than half the smoothness bound `L_f`. The module also
+defines the exact constant schedule `L_k = L_f` for all iterations. Since the
+schedule has positive values, this identity supplies `L_f` as a positive
+parameter for the proximal-gradient operator and residual.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

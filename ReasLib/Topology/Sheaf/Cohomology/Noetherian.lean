@@ -12,6 +12,16 @@ public import Mathlib.Topology.KrullDimension
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Sheaves.Abelian
 
+/-!
+# Sheaf cohomology and Noetherian spaces
+
+This module reexports the Ext construction of abelian sheaf cohomology,
+including its cohomology presheaves, together with the theory of Noetherian
+topological spaces and their Krull dimension. Noetherianity expresses the
+ascending chain condition on opens and is equivalent to compactness of every
+open subset.
+-/
+
 @[expose] public section
 
 noncomputable section

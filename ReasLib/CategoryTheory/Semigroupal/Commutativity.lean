@@ -9,6 +9,16 @@ module
 public import ReasLib.CategoryTheory.Semigroupal.Basic
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+/-!
+# Commutativity constraints on semigroupal categories
+
+A commutativity constraint on a semigroupal category consists of natural
+isomorphisms interchanging the two tensor factors. Swapping the factors twice
+gives the identity. The predicate `CommutativityConstraint.IsCompatible`
+expresses compatibility with the associator by requiring the inverse-associator
+hexagon to commute.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory.SemigroupalCategory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Beta
@@ -5,6 +11,21 @@ public import ReasLib.Probability.Independence.ConditionalBernoulli
 
 import Mathlib.Data.Fin.Embedding
 import ReasLib.Probability.Moments.Determinacy
+
+/-!
+# The beta directing law for a Pólya urn
+
+For a conditionally i.i.d. Bernoulli sequence, the probability of an
+all-black prefix of length `n` is the `n`th moment of its directing
+parameter. The Pólya-urn prefix probabilities give the moments of a
+beta law, which determine the directing law because it is supported
+on the unit interval. For an urn with positive initial counts of both
+colors, the two shape parameters are those initial counts.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

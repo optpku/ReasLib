@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.BoundedBelow
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
 
+/-!
+# Bounded-below derived adjunctions for étale sheaves
+
+This module re-exports the bounded-below base-change framework for abelian étale
+sheaves and the construction of a derived adjunction from an exact left adjoint
+and the total right-derived functor of its additive right adjoint. The étale
+setting uses inverse image on the left and derived direct image on the right.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Inner products and squared distances of weighted sums
+
+For common real weights summing to one, the weighted sum of diagonal inner
+products equals the inner product of the two affine combinations plus a
+weighted sum of pairwise difference inner products. Specializing to a single
+family gives the squared-norm identity. Translating the family shows that
+the weighted sum of squared distances to any center equals the sum about
+the weighted barycenter plus the squared distance from that barycenter
+to the center.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 9.
+-/
 
 namespace InnerProductSpace
 

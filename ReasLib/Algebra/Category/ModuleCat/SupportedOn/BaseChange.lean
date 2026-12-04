@@ -12,6 +12,14 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import Mathlib.RingTheory.KrullDimension.Basic
 
+/-!
+# Inverse images of supports under base change
+
+For a ring homomorphism `f : A →+* B`, `inverseImageSupport f T` consists of the
+prime ideals of `B` whose contractions to `A` belong to `T`. This is the pullback
+of the prescribed support along the induced map of prime spectra.
+-/
+
 @[expose] public section
 
 open CategoryTheory

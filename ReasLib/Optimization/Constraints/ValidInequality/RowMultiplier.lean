@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen, Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.LinearProgramming
 import ReasLib.Optimization.Farkas
 import Mathlib.Data.Matrix.ColumnRowPartitioned
+
+/-!
+# Row multiplier certificates for valid inequalities
+
+On a nonempty finite polyhedron `A *ᵥ x ≤ b`, a valid linear inequality has a
+certificate consisting of nonnegative row weights that reproduce its normal and
+give a weighted right-hand side no larger than its bound. The mixed version allows
+unrestricted weights on equality rows by splitting each equality into two inequalities.
+The module also gives the homogeneous specialization and an infeasible system
+where validity holds vacuously and the certificate is absent.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Sections 3.8 and 3.18.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 22.
+-/
 
 open scoped Matrix
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.QuasiFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversallyOpen.Affine
 
+/-!
+# Universal openness and base change along inverse systems
+
+This module re-exports the theory of universally open morphisms, which
+induce open maps after arbitrary base change, and the theory of quasi-finite
+morphisms. The exports also include pullbacks of morphisms to stages of an
+inverse system with affine transition maps and to its limit.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

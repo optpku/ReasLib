@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -13,6 +14,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Sufficient decrease for generalized reduced-gradient runs
+
+The dyadic backtracking search checks the first correction that meets the
+residual tolerance at each trial step. It accepts the corrected point if
+the objective falls by at least `β α ‖g̃‖² / 2`, where `α` is the trial step
+size and `g̃` is the reduced gradient. A uniform bound on backtracking depth
+and a positive lower bound on initial step sizes give a quadratic
+objective-drop bound. A uniform acceptance threshold also yields a
+lower bound that is the minimum of a quadratic and a linear term in the
+reduced-gradient norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 11.
+-/
 
 @[expose] public section
 

@@ -15,6 +15,15 @@ public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Cohomology
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Injective
 public import ReasLib.RingTheory.Finiteness.Projective
 
+/-!
+# Dual tensor representations of discrete modules
+
+For two discrete continuous modules `M` and `N` over a commutative ring,
+`CategoryTheory.Action.ModuleCat.DiscreteModuleCat.dualTensorRep` forms
+the underlying representation on `Mᵛ ⊗ N`. The diagonal action uses the
+contragredient action on the linear dual of `M` and the given action on `N`.
+-/
+
 @[expose] public section
 
 universe u

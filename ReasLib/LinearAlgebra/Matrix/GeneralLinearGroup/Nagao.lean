@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular
 public import ReasLib.GroupTheory.AmalgamatedProduct
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import Mathlib.Algebra.Polynomial.FieldDivision
+
+/-!
+# Nagao's theorem for two-by-two matrices over a polynomial ring
+
+For a field `F`, the group `GL(2, F[t])` is the amalgamated free product
+of the constant copy of `GL(2, F)` and the upper triangular subgroup over
+`F[t]`. Their intersection is the constant copy of the upper triangular
+subgroup over `F`.
+
+Polynomial division and a row swap reduce the degree of the lower-left entry
+and show that the two subgroups generate the group. A ping-pong argument on
+polynomial column vectors, using the relative degrees of their coordinates,
+gives injectivity of the comparison map.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapters
+  III and IV.
+-/
 
 public section
 

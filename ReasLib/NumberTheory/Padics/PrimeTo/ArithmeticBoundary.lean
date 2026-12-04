@@ -9,6 +9,16 @@ module
 import Mathlib.Tactic
 import Lean
 
+/-!
+# Trace bounds from the first two point counts
+
+Let `q ≥ 1` and let `s₁` and `s₂` be natural counts satisfying the identities
+`q - a = s₁` and `q ^ 2 - a ^ 2 = s₁ + 2 * s₂` over the integers.
+These identities give the trace bound `-q < a ≤ q`. The upper endpoint occurs
+exactly when `s₁ = 0`, so the strict absolute-value bound holds exactly when
+the degree-one count is positive.
+-/
+
 @[expose] public section
 
 namespace PrimeToTraceArithmetic

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Topology.MetricSpace.Thickening
 public import ReasLib.Analysis.KurdykaLojasiewicz.Basic
+
+/-!
+# Uniform Kurdyka–Łojasiewicz inequalities on compact sets
+
+On a compact constant-value set of Kurdyka–Łojasiewicz points, a finite
+neighborhood cover gives a common positive level-band height and a common
+desingularizer obtained by summing local desingularizers. The resulting
+bound holds on a metric thickening of the set.
+
+The module treats real and extended-real objectives with an extended
+nonnegative slope. When the local inequalities use square-root
+desingularizers, the uniform bound retains that exponent and uses a
+single coefficient.
+-/
 
 @[expose] public section
 

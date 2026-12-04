@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Quasiconvex
@@ -9,6 +15,26 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.ProperFunction
 import ReasLib.Analysis.Convex.StrictQuasiconvex
 import Mathlib.Tactic.Linarith
+
+/-!
+# Quasiconvexity of extended-real functions
+
+Global quasiconvexity is equivalent to convexity of all real lower
+level sets. On the effective domain it can be expressed by bounding
+the value along each segment by the maximum of the endpoint values.
+The module also gives preservation results and proves that the
+minimizer set over a convex constraint set is convex.
+
+For proper functions, strict quasiconvexity gives a strict bound at
+interior points of segments with distinct endpoints. Uniform
+quasiconvexity strengthens the maximum inequality by a modulus
+evaluated at the endpoint distance.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 10.
+-/
 
 public section
 

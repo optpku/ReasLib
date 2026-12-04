@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Branching.FellerMoments
 public import Mathlib.Probability.Martingale.Basic
 import Mathlib.Probability.Kernel.CondDistrib
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+
+/-!
+# Martingale property of the Feller branching diffusion
+
+For a Markov realization with Feller branching transition rows, the real-valued
+coordinate process is a martingale under each initial law. The transition rows
+have mean equal to the current state. The Markov property extends the resulting
+conditional expectation identity from the present state to the natural filtration.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

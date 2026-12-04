@@ -12,6 +12,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Specialization.Derive
 public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 
+/-!
+# Global sections and germs on the small étale site
+
+For sheaves of abelian groups, the constructions here use canonical
+left-exact sheafification to form the global sections functor. They
+identify global sections of a direct image with global sections on
+the source. On the spectrum of an algebraically closed field, they
+also give the germ map from global sections to the stalk at the
+identity geometric point.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits AlgebraicGeometry Opposite

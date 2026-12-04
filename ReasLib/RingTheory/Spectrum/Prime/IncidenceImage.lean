@@ -13,6 +13,18 @@ public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# Projection of the incidence hypersurface
+
+For a commutative ring `k`, this module defines the coordinate ring of
+`ax - by = 1` and the algebra map from `k[x, y]` that sends `x`
+and `y` to their quotient classes. The induced map on prime spectra
+projects to the `x, y` coordinates. Its image is the union of the
+basic opens `D(x)` and `D(y)`: in the residue field of a point,
+the equation has a solution in `a, b` exactly when at least one
+of `x, y` is nonzero.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.List.OfFn
 import Mathlib.Tactic.Ring
+
+/-!
+# Homogeneous Horner evaluation
+
+For `n + 1` coefficients in ascending order, `Polynomial.homogeneousHorner`
+computes the sum of `p_k * u^k * s^(n-k)` over a commutative ring. The fold
+tracks the current power of `s` alongside the running value, so it uses a
+linear number of ring operations and requires no division.
+
+The evaluation lemmas give the update for a prepended coefficient and the
+finite-sum formula for a tabulated coefficient list, including the empty list.
+-/
 
 @[expose] public section
 

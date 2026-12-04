@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Swap
 public import ReasLib.Optimization.IntegerProgramming.EuclideanStepSequence
 public import ReasLib.LinearAlgebra.Matrix.IntegerUnimodular
+
+/-!
+# Elementary unimodular row operations
+
+Over a commutative ring, row swaps, row sign changes, and additions of
+multiples of one row to a distinct row are represented by matrices with
+unit determinant. Products of these matrices admit inverses that are
+again products of elementary row matrices.
+
+Over the integers, a square matrix has unit determinant exactly when
+it is obtainable from the identity by such row operations. The proof uses
+Euclidean steps to reduce the first column to its greatest common divisor
+and then proceeds by induction on the matrix size.
+-/
 
 @[expose] public section
 

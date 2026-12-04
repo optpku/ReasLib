@@ -10,6 +10,16 @@ public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 
+/-!
+# Square polynomial presentations
+
+Given `n` polynomials in `n` variables over a commutative ring,
+`Algebra.SquarePresentation.naive` presents the quotient by the ideal they
+generate, using the same index set for the variables and the relations. If the
+Jacobian determinant is a unit in the quotient,
+`Algebra.SquarePresentation.submersive` makes this a submersive presentation.
+-/
+
 @[expose] public section
 
 universe u v w

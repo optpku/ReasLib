@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Standard
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# Covering families for standard scheme topologies
+
+`Scheme.StandardCovering` expresses when an indexed family of morphisms to a
+scheme is a cover. Every point of the target must lie in the image of some member.
+The Zariski, étale, smooth and syntomic cases require each member to be an open
+immersion, étale, smooth or syntomic, respectively. The fppf case requires each
+member to be flat and of finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

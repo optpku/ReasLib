@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
@@ -11,6 +17,22 @@ public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# The continuous-dual subdifferential
+
+This module restricts the algebraic subdifferential to continuous linear
+functionals. Its values are closed and convex, and the subdifferential
+of the norm at zero is the closed unit ball of the dual norm. For a
+lower semicontinuous function, subgradient membership survives simultaneous
+norm convergence of the base points and functionals. In finite dimension,
+a lower-dimensional effective domain gives unbounded nonempty subdifferentials
+through directions that annihilate the domain's affine span.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 3 and 14.
+-/
 
 @[expose] public section
 

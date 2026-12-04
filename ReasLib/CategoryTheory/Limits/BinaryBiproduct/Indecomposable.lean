@@ -8,6 +8,14 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 
+/-!
+# Indecomposable objects and binary biproducts
+
+In a category with zero morphisms and binary biproducts, an object is indecomposable
+exactly when it is not a zero object and every isomorphism from it to a binary
+biproduct forces at least one of the two summands to be a zero object.
+-/
+
 open CategoryTheory.Limits
 
 namespace CategoryTheory

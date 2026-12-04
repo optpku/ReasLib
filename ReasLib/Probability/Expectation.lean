@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -13,6 +19,26 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import ReasLib.Analysis.Convex.GeometricMean
 import ReasLib.MeasureTheory.Function.Integrable
 import ReasLib.MeasureTheory.Integral.WithDensity
+
+/-!
+# Expectation of real and Euclidean random variables
+
+The expectation of a real random variable can be computed against its law,
+or by integrating against its density when one is available. Expectation
+is linear on integrable variables, factors over products of independent
+integrable real variables, and commutes with coordinate projection for
+integrable Euclidean-valued variables.
+
+A real variable is centered when it is integrable and has zero expectation.
+For nonnegative integrable variables, Jensen's inequality bounds the
+expectation of their weighted geometric mean by the weighted geometric
+mean of their expectations.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 5 and 7.
+-/
 
 public section
 

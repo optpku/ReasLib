@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.DerivativeTest
+
+/-!
+# Derivative signs and monotonicity
+
+On an order-connected subset of the reals, a differentiable function is
+constant if its ordinary derivative vanishes. For such a set with nonempty
+interior, nonnegative and nonpositive derivatives characterize monotone
+and antitone functions, respectively. A negative derivative at zero also
+implies that all sufficiently small positive arguments give values strictly
+below the value at zero.
+-/
 
 open Set Filter
 open scoped Topology

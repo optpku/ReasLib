@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import ReasLib.GroupTheory.Dihedral
 import Mathlib.GroupTheory.CoprodI
+
+/-!
+# Ping-pong for two subgroups
+
+Suppose two subgroups act on a set with two disjoint nonempty subsets,
+and every nonidentity element of either subgroup sends its own subset
+into the other. If the two subgroups are not both of order two, their
+canonical inclusions identify their join with their free product.
+When both have order two, their join is dihedral with rotation
+parameter given by the order of the product of the two involutions.
+-/
 
 public section
 

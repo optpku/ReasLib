@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -12,6 +18,22 @@ import ReasLib.Analysis.Matrix.PosSemidefPowerTrace
 import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 import ReasLib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
+
+/-!
+# Derivatives of matrix power traces
+
+On the real symmetric Frobenius space, `X ↦ trace (X^k)` is smooth.
+For positive degree its first derivative pairs `k X^(k-1)` with the
+direction in the Frobenius inner product. Its Hessian on two copies
+of a direction `H` is a sum of mixed traces with two insertions of `H`.
+An upper bound pairs the ordered `(k - 2)`nd powers of the absolute
+eigenvalues of `X` with the squared absolute eigenvalues of `H` and
+multiplies the pairing by `k(k - 1)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+-/
 
 open Matrix
 open scoped BigOperators Matrix.Norms.Frobenius RightActions

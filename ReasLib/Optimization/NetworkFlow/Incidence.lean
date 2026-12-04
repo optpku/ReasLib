@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow
@@ -5,6 +11,19 @@ public import ReasLib.LinearAlgebra.Matrix.DirectedIncidence
 public import Mathlib.Data.Matrix.Mul
 import all ReasLib.Optimization.NetworkFlow
 import all ReasLib.LinearAlgebra.Matrix.DirectedIncidence
+
+/-!
+# Incidence matrices and flow conservation
+
+Multiplying the directed incidence matrix by an arc vector gives the
+incoming sum minus the outgoing sum at each vertex. A loop cancels from
+this difference. For real arc vectors, membership in the circulation cone
+is therefore equivalent to nonnegativity and a zero matrix product.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 4.3.
+-/
 
 public section
 

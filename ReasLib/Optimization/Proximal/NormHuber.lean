@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Huber
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.Proximal.Norm
 public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Optimization.Proximal.MoreauEnvelope
 public import ReasLib.Optimization.Proximal.SmoothApproximation
+
+/-!
+# Huber smoothing of the norm
+
+The Moreau envelope of a norm is the Huber function of the norm. For
+parameter `μ > 0`, it is quadratic inside the ball of radius `μ` and equals
+`‖x‖ - μ / 2` outside. In a proper real inner product space, this gives a
+convex smooth lower approximation to the norm with error at most `μ / 2` and
+gradient Lipschitz constant `1 / μ`. The proximal point of the Huber function
+weighted by `λ ≥ 0` is `(1 - λ / max ‖x‖ (μ + λ)) • x`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 6 and 10.
+-/
 
 @[expose] public section
 

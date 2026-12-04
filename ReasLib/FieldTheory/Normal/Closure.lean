@@ -9,6 +9,14 @@ module
 public import Mathlib.FieldTheory.SeparableClosure
 public import Mathlib.FieldTheory.Galois.Basic
 
+/-!
+# Galois normal closures
+
+The normal closure of a separable extension of `F` in a normal ambient extension of `F`
+is Galois over `F`. The images of the separable extension under the `F`-algebra maps into
+the ambient field all lie in its separable closure, so their supremum is separable over `F`.
+-/
+
 @[expose] public section
 
 universe u v w

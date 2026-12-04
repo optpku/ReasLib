@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.LocalizedChern.CapPushforward
 public import ReasLib.AlgebraicGeometry.LocalizedChern.DisjointSupport
 public import ReasLib.AlgebraicGeometry.LocalizedChern.EnlargeCenter
 
+/-!
+# Comparing localized Chern classes on closed covers
+
+This module re-exports the bivariant constructions used to compare localized Chern
+classes on closed covers. Its imports gather localized extensions, intersection
+and restriction of bivariant classes, the disjoint-support setting, and proper
+pushforward along closed immersions for enlarging the support.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCode
@@ -6,6 +12,19 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.Algebra.MvPolynomial.Eval
+
+/-!
+# Sparse codes for finite-arity polynomials
+
+Every integer polynomial in `n` input variables and `m` witness variables has a
+sparse code of arity at most `n + m`. The code denotes the polynomial with the
+inputs indexed from zero and the witnesses indexed consecutively after them.
+
+The construction uses exponent vectors of length `n + m`, so multiplication
+by a variable increments the corresponding entry in each term. The denotation
+identity gives equality of evaluations when the input and witness assignments
+are concatenated in that order.
+-/
 
 @[expose] public section
 

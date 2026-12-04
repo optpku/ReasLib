@@ -21,6 +21,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 
+/-!
+# Adjunction tools for Fourier–Mukai transforms
+
+This module gathers the derived pullback–pushforward adjunction and
+tensor–internal-Hom adjunctions used to study right adjoints to integral
+transforms. It also re-exports the interfaces for perfect and pseudo-coherent
+derived modules, which provide conditions on kernels.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

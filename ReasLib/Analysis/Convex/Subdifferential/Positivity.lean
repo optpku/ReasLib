@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
+
+/-!
+# Strict positivity on a constraint set
+
+`StrictlyPositiveOn Q f` requires the sum of `f y` and the affine support value
+`f x + inner ℝ g (y - x)` to be nonnegative for every pair `x, y` in `Q` and every
+whole-space subgradient `g` of `f` at `x`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 @[expose] public section
 

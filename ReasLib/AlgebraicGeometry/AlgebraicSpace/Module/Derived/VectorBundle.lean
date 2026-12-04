@@ -12,6 +12,14 @@ public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Functor
 
+/-!
+# Imports for vector bundles on algebraic spaces
+
+This module reexports the derived-module and cohomology setup for algebraic spaces, fixed-rank
+finite locally free module sheaves, and the set-valued functor of points. It also reexports
+categorical isomorphism classes and object properties closed under isomorphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+/-!
+# Derived pullback and additive functors
+
+This module re-exports the derived inverse image of modules along morphisms
+of algebraic spaces and the framework for additive functors between
+preadditive categories. Additivity concerns preservation of addition on
+morphism groups.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

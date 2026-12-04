@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Reduced base change and curves over a field
+
+This module re-exports the reduction of a scheme after base change along a field
+extension. It also re-exports schemes over a field, curves as varieties of
+Krull dimension one, and geometric irreducibility.
+-/
+
 @[expose] public section
 
 open CategoryTheory

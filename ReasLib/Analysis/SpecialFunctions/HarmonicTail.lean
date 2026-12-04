@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -7,6 +13,22 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.NumberTheory.Harmonic.Bounds
 public import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+/-!
+# Harmonic and inverse-square-root sums
+
+This module defines finite sums of `1 / (n + 1)` and
+`1 / √(n + 1)` over a full prefix and over the interval from
+`⌊k / 2⌋` to `k`. Comparing the sums bounds the ratio of the
+harmonic sum plus a nonnegative constant to the inverse-square-root sum.
+The prefix bound has a logarithmic numerator, while the bound over the
+shorter interval uses a constant involving `log 3` and decays as
+`1 / √(k + 2)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+-/
 
 namespace ReasLib.Analysis.SpecialFunctions.HarmonicTail
 

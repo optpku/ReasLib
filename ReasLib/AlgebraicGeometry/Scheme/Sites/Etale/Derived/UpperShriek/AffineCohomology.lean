@@ -15,6 +15,17 @@ public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 public import Mathlib.CategoryTheory.Shift.Adjunction
 public import Mathlib.GroupTheory.Torsion
 
+/-!
+# Affine étale cohomology and upper shriek
+
+This module records the hypotheses for studying upper shriek on the
+affine étale site. It fixes a separated morphism of finite type and
+a compactification, with Kan extensions along étale maps and a
+right-derived direct image along the proper map. It also assumes
+sheafification for module presheaves on the affine étale site of the
+source.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

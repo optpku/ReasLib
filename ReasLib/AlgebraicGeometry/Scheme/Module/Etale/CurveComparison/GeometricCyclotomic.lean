@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactGeometricPairing
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactTwistedInput
 
+/-!
+# Geometric pairings and twisted compact coefficients
+
+This module re-exports the geometric pairing and twisted coefficient setup
+for compact representations. These imports supply the compact coefficient
+and derived comparison framework used for cyclotomic twists on the
+geometric base change of a curve.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Etale

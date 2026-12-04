@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy
@@ -7,6 +13,21 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Discrete cross-entropy
+
+Cross-entropy weights the negative logarithms of a comparison mass function
+by the probabilities of a discrete law. In a logarithm base greater than
+one it is infinite if the comparison mass vanishes on the support of the
+law. For comparison mass of total weight at most one, the entropy of the law
+is a lower bound. Equality holds exactly when the entropy is infinite or the
+two mass functions coincide.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

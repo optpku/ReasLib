@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
 public import Mathlib.Data.Matrix.Basic
+
+/-!
+# Matrices for killed kernels
+
+`killedKernelMatrix` represents a discrete matrix kernel by its real singleton
+masses, with rows on the killing set set to zero. `restrictedKernelMatrix` is indexed
+by states outside that set and retains the original transition weights between those
+states. The entry formulas identify both matrices directly in terms of the original
+weights.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

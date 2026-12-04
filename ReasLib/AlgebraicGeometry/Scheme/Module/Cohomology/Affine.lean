@@ -13,6 +13,16 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+/-!
+# Imports for affine scheme cohomology
+
+This module re-exports quasi-coherent sheaves and the category of
+modules on a scheme, together with the abelian and Grothendieck category
+infrastructure used in sheaf cohomology. The cohomology imports define
+the cohomology of an abelian sheaf via Ext from the constant integral
+sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

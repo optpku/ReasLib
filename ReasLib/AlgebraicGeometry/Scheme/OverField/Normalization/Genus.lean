@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.ProperBirational
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.RegularLocus
 
+/-!
+# Normalization and cohomology of curves
+
+This module re-exports normalization over the base field for schemes locally of
+finite type, including finiteness and the decomposition by irreducible
+components. It brings these tools together with curves, the regular locus,
+and cohomological descent for the study of proper birational morphisms.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

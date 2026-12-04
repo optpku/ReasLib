@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Gene
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.Coproduct
 public import ReasLib.CategoryTheory.Pretriangulated.BrownRepresentability
 
+/-!
+# Tools for right adjoints to derived pushforward
+
+This module brings together generation by compact objects, preservation of coproducts
+by derived pushforward on complexes with quasi-coherent cohomology, and the abstract
+Brown representability criterion used to obtain right adjoints.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

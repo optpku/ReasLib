@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.FiniteAlphabet
 public import ReasLib.Probability.EmpiricalLaw
 import Mathlib.Tactic.Ring
+
+/-!
+# Empirical means for finite alphabets
+
+A vector assigned to each letter of a finite alphabet turns the first `n + 1`
+observations into a vector-valued empirical mean. This mean is the first moment
+of the empirical distribution of the observed letters. Its law is therefore
+the pushforward of the empirical-measure law by the first-moment map, so the
+probability of a measurable set of means is the probability of its preimage.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

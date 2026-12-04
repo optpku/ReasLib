@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
+/-!
+# Symmetry of the second Fréchet derivative on an open neighborhood
+
+Suppose a map between real normed spaces has a specified Fréchet derivative
+throughout an open neighborhood of a point. If that derivative is itself Fréchet
+differentiable at the point, the resulting continuous bilinear map is symmetric
+in its two arguments.
+-/
 
 public section
 

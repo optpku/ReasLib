@@ -12,6 +12,14 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.Topology.Sober
 
+/-!
+# Constant sheaves and geometric points of the étale site
+
+This module re-exports the constant sheaf functor and the conservative family of
+points of the small étale site obtained from spectra of separably closed fields.
+It also makes abelian groups, module sheaves, and sober spaces available.
+-/
+
 @[expose] public section
 
 open CategoryTheory

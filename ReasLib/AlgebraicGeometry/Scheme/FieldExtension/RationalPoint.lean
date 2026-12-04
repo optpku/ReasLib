@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Point
 
+/-!
+# Rational points and field extension
+
+This module re-exports rational points of schemes over a field and the pullback
+functor on schemes over field spectra. The functor for a field extension `L/K`
+takes a scheme over `Spec K` to its base change over `Spec L`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 public import ReasLib.Optimization.LineSearch.ExactStep
+
+/-!
+# Exact gradient line search with positive steps
+
+The positive exact line-search predicate applies the exact schedule
+condition to the gradient descent trajectory from a given initial point.
+It is equivalent to requiring at each iterate that the chosen step is
+positive and minimizes the objective along the open negative-gradient ray.
+-/
 
 public section
 

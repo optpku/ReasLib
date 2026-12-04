@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.LocalExi
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Coherent
 
+/-!
+# Depth conditions for extension of scheme modules
+
+This module brings together stalkwise depth conditions for coherent modules
+on locally Noetherian schemes and the topology of specialization. It also
+imports local existence of dualizing complexes, Cohen–Macaulay morphisms,
+and pullback of coherent modules for use in studying extension across
+closed subsets.
+-/
+
 @[expose] public section
 
 open CategoryTheory

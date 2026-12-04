@@ -11,6 +11,14 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.Localization.FractionRing
 
+/-!
+# Flatness of the fraction field of the integers localized at two
+
+This module names the localization of `ℤ` at the prime ideal `(2)` as
+`Int.localizationAtTwo` and registers the flatness of its fraction field over it.
+The instance follows from flatness of localization at the nonzero divisors.
+-/
+
 @[expose] public section
 
 noncomputable section

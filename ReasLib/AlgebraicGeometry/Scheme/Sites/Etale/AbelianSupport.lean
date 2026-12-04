@@ -8,6 +8,18 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionSupport
 
+/-!
+# Supports of abelian sheaves on the small étale site
+
+The geometric stalk of an abelian sheaf is the additive group obtained by taking its fiber at a
+geometric point. The support of the sheaf consists of the underlying scheme points for which
+some geometric point above them has nonzero stalk.
+
+For a section over an étale scheme over the base, the supremum of the Zariski opens on which
+it vanishes gives its largest vanishing open. The support of the section is the closed
+complement of that open.
+-/
+
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry
 

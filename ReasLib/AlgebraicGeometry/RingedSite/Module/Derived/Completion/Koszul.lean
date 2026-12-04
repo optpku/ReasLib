@@ -11,6 +11,14 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import Mathlib.Algebra.Homology.Bifunctor
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.CompletionMap
 
+/-!
+# Koszul complexes and derived completion on a ringed site
+
+This module gathers the imports for Koszul complexes of powers of sections and the
+derived completion map setting. It also re-exports colimits of module sheaves and
+constructions of homological complexes from bifunctors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

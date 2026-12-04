@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointAngleGap
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Cycle counts for near returns of DFP endpoints
+
+For a decreasing two-phase angle lift, summing the phase gaps bounds the
+angular displacement over `N` cycles by ten times `N` times the square
+of the starting scale. The factor accounts for the possible phases of the
+two endpoints. Along sufficiently small invariant slow-curve orbits,
+this bounds the number of cycles needed for a near return with a given
+positive winding, up to the allowed angular remainder.
+-/
 
 public section
 

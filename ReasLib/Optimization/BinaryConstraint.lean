@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Linear encodings of binary constraints
+
+On zero-one assignments, sums of coordinates count selections and
+linear inequalities represent implications between selections. This
+module gives constraints for at-most-one and exact cardinality,
+implications involving conjunctions and disjunctions, equivalence, and
+an implication triggered by a cardinality threshold. The predicates
+are expressed on real vectors so they can be used as linear
+constraints in a binary optimization model.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 open scoped BigOperators
 

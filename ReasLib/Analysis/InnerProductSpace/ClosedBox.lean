@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Closed coordinate boxes
+
+`EuclideanSpace.closedBox` consists of the real Euclidean vectors whose coordinates
+lie between the corresponding lower and upper bounds. `EuclideanSpace.zeroOneBox`
+specializes this construction to `[0, 1]^n`. Membership is tested coordinatewise,
+and the origin lies in the unit box.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 1.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 11.
+-/
 
 @[expose] public section
 

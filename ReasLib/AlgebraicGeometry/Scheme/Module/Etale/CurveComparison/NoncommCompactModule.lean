@@ -10,6 +10,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Oppo
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+/-!
+# Compact modules over an arbitrary ring
+
+`NoncommCompactModule R` is the preadditive category of compact Hausdorff left
+`R`-modules with continuous addition, negation, and multiplication by each scalar.
+Its morphisms are continuous linear maps, and the forgetful functor to modules
+is additive.
+
+`NoncommCompactRepresentation.Cat R G` is the full subcategory of group actions
+for which the action map on the product of the group and the module is jointly continuous.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

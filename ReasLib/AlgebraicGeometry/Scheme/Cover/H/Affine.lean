@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Cover.V.Covering
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.V.Standard
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# h covers over affine bases
+
+This module re-exports h covering families, whose maps are locally of finite
+presentation and form a proper-hypercovering family. It also exports valuative
+covers described by standard refinements over affine opens, comparisons with
+standard fpqc and proper-surjective covers, and finite presentation for scheme
+morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

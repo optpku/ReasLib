@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.SingularValueConjugate
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.FunctionSymmetry.Conjugate
 public import ReasLib.Analysis.Convex.Conjugate.Primal
 import ReasLib.Analysis.Convex.Conjugate.Coordinate
 import ReasLib.Analysis.Convex.Conjugate.FenchelMoreau
+
+/-!
+# Convexity of singular-value functions
+
+For a proper extended-real profile invariant under permutations and sign changes, the
+lift through the ordered singular values of a real rectangular matrix is lower
+semicontinuous and convex exactly when the profile is. Fenchel conjugacy gives the
+forward implication. Restricting to rectangular diagonal matrices recovers the profile
+and gives the converse. The lift is also proper when the profile is proper.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 public section
 

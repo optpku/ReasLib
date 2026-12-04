@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
 public import ReasLib.AlgebraicGeometry.ChowMotive.Representability
 
+/-!
+# Imports for Manin's identity principle
+
+This module re-exports the Chow motive degree formulas for duality and
+representability. These identify the graded degrees of diagonal evaluation
+and coevaluation classes and express the Chow degree as the difference of
+Tate indices.
+-/
+
 @[expose] public section
 
 open CategoryTheory

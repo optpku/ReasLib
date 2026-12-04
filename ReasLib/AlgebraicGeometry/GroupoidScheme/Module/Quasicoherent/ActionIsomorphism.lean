@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Module.Quasicoherent
 
+/-!
+# Quasi-coherent modules and groupoid actions
+
+This module re-exports the groupoid scheme and quasi-coherent pullback API from
+`ReasLib.AlgebraicGeometry.GroupoidScheme.Module.Quasicoherent`. It also provides
+access to the two projections from the scheme of composable arrows and the
+composition map, which are the maps used to express compatibility with composition.
+-/
+
 @[expose] public section
 
 open CategoryTheory

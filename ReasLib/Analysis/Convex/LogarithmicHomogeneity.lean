@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Convex.Cone.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# Logarithmic homogeneity on convex cones
+
+`IsLogarithmicallyHomogeneousOnWith` describes a real-valued function on
+the interior of a closed convex cone with nonempty interior. The function
+is twice continuously differentiable there, and scaling the argument by
+a positive scalar `τ` subtracts `ν log τ` from its value, for a real
+parameter `ν`. The cone contains zero and is closed under nonnegative
+scalar multiplication.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 5.
+-/
 
 public section
 

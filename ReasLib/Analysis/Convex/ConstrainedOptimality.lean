@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
@@ -8,6 +14,24 @@ public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.NormalCone
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Subgradients and constrained convex minimizers
+
+Adding the extended indicator turns minimization over a convex set into
+unconstrained minimization. When the relative interiors of the feasible
+set and the effective domain intersect, a feasible point minimizes the
+proper convex objective exactly when some subgradient has its negative
+in the feasible set's normal cone. Equivalently, that subgradient is
+nonnegative on all feasible displacements. In finite coordinates the
+necessity also holds for a polyhedral constraint set meeting the relative
+interior of the effective domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 27.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import ReasLib.MeasureTheory.BorelSpace.Continuity
+
+/-!
+# Pushforward densities and the inverse Jacobian
+
+For a differentiable bijection from a measurable set onto its image, with
+nonvanishing within-derivative determinant, the pushforward of weighted
+restricted Haar measure has an explicit density. On the image it is the
+original density at the inverse point divided by the absolute Jacobian
+determinant there, and elsewhere it is zero. A Euclidean-volume version
+applies when the weighted measure is concentrated on the domain.
+-/
 
 public section
 

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.Algebra.Category.Grp.Abelian
 
+/-!
+# Abelian sheaves on the big affine fppf site
+
+For a commutative ring `A`, `AffineFppf.AbelianSheaf A` is the category of
+abelian-group-valued sheaves on the big affine fppf site over `Spec A`.
+The functor `AffineFppf.globalSections A` forgets to the underlying presheaf
+and evaluates it at the identity affine scheme over `Spec A`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor Opposite ComplexShape

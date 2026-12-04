@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.BigRinged
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Arbitrary
 
+/-!
+# Ringed crystalline and Zariski morphism imports
+
+This module collects imports for ringed crystalline morphisms, the ringed big
+Zariski site, and two-morphisms of ringed topoi. The two-morphism interface
+expresses compatibility with the structure sheaves in terms of direct images.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalHomotopy
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 
+/-!
+# Formal homotopies and minimal prime ideals
+
+This module re-exports the formal homotopy framework for complete local algebras
+and Mathlib's basic theory of minimal primes. A minimal prime over an ideal is a
+prime ideal minimal under inclusion among the prime ideals containing it.
+-/
+
 @[expose] public section
 
 open CategoryTheory

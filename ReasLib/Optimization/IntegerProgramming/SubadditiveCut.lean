@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Sublinear.IntegerScaling
 public import ReasLib.LinearAlgebra.Matrix.MulVec
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
+
+/-!
+# Subadditive cuts for integer covering systems
+
+Let `g` be a monotone subadditive function with `g 0 = 0`. Applying `g` to each
+column of a covering system `A x ≥ b` gives coefficients for a valid linear
+inequality with lower bound `g b`. The inequality holds on the nonnegative
+integer solutions and on their real convex hull.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 open scoped BigOperators Matrix
 

@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 
+/-!
+# Coherent completion over a complete base
+
+This module re-exports coherent completion by ideal-power quotients and the
+ideal sheaf on an affine spectrum associated to an ideal of the base ring.
+It also brings in the ambient machinery for proper morphisms, pullback of
+ideal sheaves, and adically complete base rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

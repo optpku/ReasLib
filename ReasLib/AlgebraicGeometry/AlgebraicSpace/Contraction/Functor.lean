@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Contraction.Triple
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.ComplementMap
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian.Objects
 
+/-!
+# Contraction triples and locally Noetherian test schemes
+
+This module reexports the contraction triple and open complement modules,
+together with the inclusion of locally Noetherian schemes over a base
+`S` into the full subcategory of such schemes. The inclusion also
+regards a morphism over `S` between two locally Noetherian schemes as
+a morphism in that subcategory.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace TypeCat

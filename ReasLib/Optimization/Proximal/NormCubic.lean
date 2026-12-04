@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Scalar.Cubic
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.Proximal.Radial
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.Analysis.Convex.Mul
+
+/-!
+# Proximal mapping of the cubic norm penalty
+
+For `lam > 0`, the proximal mapping of `x ↦ lam * ‖x‖ ^ 3` fixes the origin
+and sends each nonzero input to a unique point on its ray. The norm of that
+point is the proximal minimizer for the scalar nonnegative cubic penalty
+at the input norm. The module verifies the scalar profile's domain, lower
+semicontinuity and convexity for the radial reduction.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

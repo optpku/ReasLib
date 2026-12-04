@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -21,6 +22,24 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cyclic reduction of periodic consensus ADMM
+
+A periodic post-update trajectory of consensus ADMM with a nonzero primal
+residual yields a projection cycle at the same positive multiplier step.
+The new cycle has constant positive residual norm and Gram blocks invariant
+under simultaneous phase shifts.
+
+The construction centers cyclic translates in a product space and passes to
+orthonormal coordinates on their joint span. For a period of length `N ≥ 2`,
+the two zero-sum phase families give dimension at most `2 * N - 2`.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Binomial
@@ -6,6 +12,23 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.MeasureTheory.Measure.MutuallySingular
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.Ring
+
+/-!
+# Bernoulli laws
+
+A real random variable with the one-trial binomial law of parameter `q` is almost
+surely zero or one. Its probability of being one and its expectation both equal
+`q`, and its moment generating function at `t` is `1 + q * (exp t - 1)`.
+
+For Bernoulli measures on `Bool`, an interior parameter gives positive mass to both
+atoms and hence dominates every Bernoulli measure. At an endpoint, absolute
+continuity requires equal parameters, while mutual singularity requires opposite
+endpoints.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 5 and 7.
+-/
 
 public section
 

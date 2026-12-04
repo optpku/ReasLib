@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Smooth morphisms and inverse limits of algebraic spaces
+
+This module exports the setup for base change from a fixed stage of a directed inverse
+system with affine transition maps. It also makes available the theory of smooth and
+locally finitely presented morphisms of algebraic spaces and the connection between
+absolute and relative separation properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

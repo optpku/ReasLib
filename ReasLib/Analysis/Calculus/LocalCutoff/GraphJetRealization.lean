@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Ext
+
+/-!
+# Holonomic realizations of bounded graph jets
+
+The holonomic jet of a small Lipschitz graph is the family of finite
+Taylor jets whose coefficients are its factorial-normalized iterated
+Fréchet derivatives. Its constant coefficient is the graph value.
+Uniform bounds on these coefficients give a bounded graph jet with the
+original graph and its regularity. For any holonomic bounded graph jet,
+the top coefficient recovers the normalized derivative at that order.
+-/
 
 public section
 

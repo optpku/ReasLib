@@ -13,6 +13,16 @@ public import Mathlib.FieldTheory.IsSepClosed
 public import ReasLib.AlgebraicGeometry.Scheme.Coproduct
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Normal
 
+/-!
+# Finite open decompositions of affine étale objects
+
+`HasFiniteOpenDecomposition X` says that every affine scheme étale over
+`X` admits a presentation as a finite coproduct of schemes equipped with
+open immersions into `X`. The coproduct isomorphism intertwines the given
+étale structure map with the map induced by these open immersions, so the
+decomposition is over `X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

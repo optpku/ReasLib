@@ -11,6 +11,17 @@ public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.ShortExact
 public import ReasLib.Algebra.Category.ModuleCat.Determinant.TwoTerm.RestrictScalars
 public import ReasLib.Algebra.Category.ModuleCat.ShortComplex
 
+/-!
+# Change of scalars in exterior-power comparisons
+
+For the exterior-power comparison of short exact sequences, this module
+constructs tensor-product maps along a ring homomorphism `φ : R₁ →+* R₂`.
+Two maps into modules with scalars restricted along `φ` induce a
+`φ`-semilinear map from the tensor product over `R₁` to the tensor product over
+`R₂`. The same map is packaged as a morphism of `R₁`-modules by restricting
+scalars on the target tensor product.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

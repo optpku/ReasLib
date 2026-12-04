@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.SchemeTheoreticSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.Annihilator
 public import ReasLib.AlgebraicGeometry.Scheme.Module.SchemeTheoreticSupport.Annihilator
 
+/-!
+# Relative dualizing sheaves and the different
+
+This module collects the affine-section constructions for relative dualizing sheaves
+and the theory of annihilators of coherent modules. The scheme-theoretic support
+interface describes the associated closed subscheme by the annihilator ideals of
+the modules of sections on affine opens.
+-/
+
 @[expose] public section
 
 noncomputable section

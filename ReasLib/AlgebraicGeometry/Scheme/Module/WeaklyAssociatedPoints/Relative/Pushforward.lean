@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Rel
 import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.AffineBaseChange
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Weakly associated points, fibers, and pushforward
+
+This module re-exports the weakly associated point interface together with
+scheme-theoretic fibers, pushforward of quasi-coherent modules, and finite morphisms.
+These imports provide the setting for comparing modules on fibers with their
+pushforwards.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.MixedInteger
@@ -21,6 +27,21 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 import Mathlib.Algebra.EuclideanDomain.Int
+
+/-!
+# Integer solutions of rational linear systems
+
+The integer Farkas lemma characterizes when a rational system `Ax = b` has no
+integer solution. Infeasibility is equivalent to the existence of a real row
+multiplier `u` for which `uA` is integral and `u · b` is nonintegral. The proof
+clears denominators simultaneously in the matrix and right-hand side and uses
+Hermite normal form to study the resulting integer system.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.5.
+-/
 
 open scoped Matrix IntegerVectorNotation
 

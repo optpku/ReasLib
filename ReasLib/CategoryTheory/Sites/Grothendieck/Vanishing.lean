@@ -8,6 +8,18 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Grothendieck.UnboundedCohomology
 
+/-!
+# Derived fiber sections on a Grothendieck construction
+
+This module sets up hypotheses for studying vanishing on the Grothendieck
+construction of a simplicial diagram of sites. It assumes continuity and
+cocontinuity of the fiber inclusions, sheafification and Kan extensions, and
+the existence of the derived category of abelian sheaves on the total site.
+The total fiber-sections functor is assumed additive, and its composite with
+the target localization is assumed to admit a right derived functor with respect
+to quasi-isomorphisms of unbounded cochain complexes of sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Functor

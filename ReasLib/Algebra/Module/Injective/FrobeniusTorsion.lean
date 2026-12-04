@@ -13,6 +13,15 @@ public import ReasLib.Algebra.CharP.Frobenius
 public import ReasLib.Algebra.Module.IdealPower.Predicate
 public import ReasLib.Algebra.Module.Injective.Hull
 
+/-!
+# Frobenius, ideal-power torsion, and injective hulls
+
+This module re-exports the Frobenius API in prime characteristic and
+predicates for modules whose elements are killed by powers of an ideal.
+It also collects injective hulls, direct sums, change of rings for modules,
+and the definition of a regular local ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

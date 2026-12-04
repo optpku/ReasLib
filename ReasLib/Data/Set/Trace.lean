@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Set.Operations
+
+/-!
+# Traces of families of sets
+
+The trace of a family of sets on `A` consists of their restrictions to the
+subtype `A`. A set in the subtype belongs to the trace precisely when
+it is the preimage of a member of the original family under the inclusion.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 @[expose] public section
 

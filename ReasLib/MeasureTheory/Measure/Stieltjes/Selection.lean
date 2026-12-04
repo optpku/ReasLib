@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
@@ -6,6 +12,20 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Sequences
+
+/-!
+# Helly selection for Stieltjes functions
+
+A uniformly bounded sequence of real Stieltjes functions has a subsequence
+that converges to a Stieltjes function at every continuity point of the
+limit. The proof first extracts a subsequence convergent on the rationals,
+then takes the infimum of the rational limits strictly to the right of
+each real point to obtain a right-continuous limit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 open Filter Set
 open scoped Topology

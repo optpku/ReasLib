@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficients for degrees 96–111
+
+These integer lists store the monomial coefficients of the first-kind
+Chebyshev polynomials `T₉₆` through `T₁₁₁` for the ADMM unit-circle lower
+certificate. Position `j` in each zero-indexed list holds the coefficient of
+the power `x ^ j`, including zeros at powers of the opposite parity.
+-/
 
 @[expose] public section
 

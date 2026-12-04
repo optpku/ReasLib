@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.Intervals
@@ -5,6 +11,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.D
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantCoefficients
 import Mathlib.Tactic.FinCases
+
+/-!
+# Positivity from the certificate subintervals
+
+Each assembly theorem assumes strict positivity of a certificate polynomial on
+every subinterval of its subdivision and deduces strict positivity on all of
+`[-1, 1]`. The diagonal polynomial uses seven subintervals, the start determinant
+uses nine, and the lower determinant uses twenty-four.
+-/
 
 public section
 

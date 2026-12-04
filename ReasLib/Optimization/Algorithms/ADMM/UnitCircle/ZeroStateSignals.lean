@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.CoordinateEnergy
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.FourierOperators
 public import ReasLib.Analysis.Normed.Lp.TwoBlockFeedback
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
+
+/-!
+# Bilateral signals of the causal zero state
+
+With discount in `[0, 1)`, the causal zero state of a square-summable
+two-block output extends coordinatewise by zero to bilateral Fourier
+signals. The point rows recover the prescribed outputs, and the normal
+rows recover the feedback residual `Gα y − y`, in both cases as zero
+extensions to negative times.
+-/
 
 @[expose] public section
 

@@ -13,6 +13,17 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
+/-!
+# Finite separated open covers for relative duality
+
+For a scheme morphism `f : X ⟶ S`, a `FiniteSeparatedOpenCover f` is a
+chosen finite family of opens covering `X` such that each open subscheme is
+separated over `S`. The constructor `FiniteSeparatedOpenCover.ofFamily`
+packages an indexed family together with its covering and separatedness
+conditions. This is cover data for constructions with normalized dualizing
+complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

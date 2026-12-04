@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.LinearAlgebra.Matrix.Defs
+
+/-!
+# Zero padding on a doubled grid
+
+For a complex matrix indexed by a rectangular grid, this module defines an
+embedding into a grid with twice as many rows and columns. The original entries
+occupy the upper-left block and every other entry is zero. A companion operation
+extracts the upper-left block of the original dimensions from a doubled-grid
+matrix.
+-/
 
 public section
 

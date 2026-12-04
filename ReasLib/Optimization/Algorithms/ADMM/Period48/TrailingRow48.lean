@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,18 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingCoefficients
+
+/-!
+# Fraction-free elimination certificate for row 48
+
+The trailing half of row 48 is verified by integer list computations
+through stage 48. Midpoint symmetry and the leading-row certificate
+supply the first 48 columns.
+
+A separate literal list records all 96 midpoint entries of this row.
+The scalar recurrence gives that same list when each column is
+evaluated at its stopping stage `min 48 j`.
+-/
 
 @[expose] public section
 

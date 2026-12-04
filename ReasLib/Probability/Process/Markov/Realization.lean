@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MarkovSemigroup
@@ -5,6 +11,22 @@ public import ReasLib.Probability.Process.Filtration
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Notation
+
+/-!
+# Realizations of Markov kernel semigroups
+
+A realization consists of a coordinatewise measurable process and a
+probability law for each starting state. Under the law started at `x`,
+the time-zero marginal is the point mass at `x` and the time-`t`
+marginal is the semigroup row at `x`. The conditional law a time interval
+later is the row for that interval evaluated at the current state.
+The module also transfers realizations from the full additive submonoid
+of nonnegative reals to nonnegative real time itself.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 17 and 21.
+-/
 
 public section
 

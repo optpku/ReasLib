@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.Clutter
 public import ReasLib.Combinatorics.Blocker
+
+/-!
+# Blocking pairs of clutters
+
+A clutter is a family of sets in which no member properly contains another. On a
+finite ground set, `SetTransversal.IsBlockingPair` says that the first family is a
+clutter and that the second consists of its inclusion-minimal transversals. The
+module characterizes membership in the second family and shows that it is itself
+a clutter.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.3.
+-/
 
 public section
 

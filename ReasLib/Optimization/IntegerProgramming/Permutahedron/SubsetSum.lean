@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -8,6 +14,20 @@ public import ReasLib.Optimization.IntegerProgramming.Permutahedron
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.EquivFin
 import ReasLib.LinearAlgebra.Dual.Kernel
+
+/-!
+# Subset-sum facets of the permutahedron
+
+The sum over any set of `k` coordinates is at least `1 + ⋯ + k` on the
+permutahedron. At a permutation vertex equality holds when the selected
+coordinates contain the smallest `k` values. For a nonempty proper
+coordinate set, the equality face is a facet of affine dimension `n - 2`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.9.
+-/
 
 open scoped BigOperators Matrix
 

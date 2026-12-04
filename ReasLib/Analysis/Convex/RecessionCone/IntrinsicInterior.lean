@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Topology
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Recession directions and relative interiors
+
+In finite dimension, rays in a recession direction stay in the intrinsic
+interior when started there. A nonempty convex set in Euclidean space has the
+same recession cone for its relative interior and its closure. Membership in
+that cone can be tested by following a single ray from a relative-interior
+point and checking that all its positive points belong to the original set.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

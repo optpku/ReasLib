@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.Topology.Noetherian.Basic
 
+/-!
+# Noetherian schemes and their topological setting
+
+This module re-exports Noetherian and locally Noetherian schemes together with
+the corresponding topological notions. In a locally Noetherian topological
+space, each point has an open neighborhood that is Noetherian in the induced
+topology.
+-/
+
 @[expose] public section
 
 universe u

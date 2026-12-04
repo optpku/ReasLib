@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -10,6 +11,24 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import ReasLib.Probability.Process.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Renewal counts and arrival times
+
+Interarrival times give arrival times by partial summation. For strictly increasing
+arrival times tending to infinity, the count at time `t` is the sum of the indicators
+that successive arrivals have occurred by `t`. Integrating gives a sum of arrival
+probabilities.
+
+The renewal process agrees with the infimum count on paths with positive first
+arrival and divergent arrival times and is zero on the remaining paths. The module
+proves coordinate measurability and expresses count and increment events on finite
+time grids as inequalities involving arrival times.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

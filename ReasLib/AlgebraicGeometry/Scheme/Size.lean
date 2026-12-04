@@ -13,6 +13,14 @@ public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.SetTheory.Cardinal.Basic
 
+/-!
+# The cardinality of a scheme
+
+The size of a scheme is the least infinite cardinal bounding the number of its
+affine opens and the cardinality of the ring of sections on each affine open.
+The object property `Scheme.sizeLE κ` selects the schemes of size at most `κ`.
+-/
+
 @[expose] public section
 
 noncomputable section

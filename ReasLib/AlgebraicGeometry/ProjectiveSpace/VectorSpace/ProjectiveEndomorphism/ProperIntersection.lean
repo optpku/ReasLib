@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace.Line
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace.ProjectiveEndomorphism.Map
 public import ReasLib.Topology.KrullDimension.ProperIntersection
 
+/-!
+# Imports for proper intersection and projective endomorphisms
+
+This module re-exports algebraically closed fields, projective lines presented
+by two-dimensional quotients, and projective classes of nonzero linear
+endomorphisms. It also exports the Krull-dimension inequality that defines
+proper intersection of closed subsets.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry TopologicalSpace

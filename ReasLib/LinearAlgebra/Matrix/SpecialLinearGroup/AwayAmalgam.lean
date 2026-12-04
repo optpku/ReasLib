@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
@@ -8,6 +14,20 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.Localization.Integer
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Data.Int.GCD
+
+/-!
+# The amalgam decomposition of SL(2, ℤ[1/p])
+
+Inside `SL(2, ℤ[1/p])`, the integral copy of `SL(2, ℤ)` and its
+conjugate by `diag(1, p)` intersect in the image of the congruence
+subgroup `Γ₀(p)`. For prime `p`, the canonical map from their
+amalgamated free product over this intersection is bijective.
+
+Generation is proved using transvections over the localization. For
+injectivity, a ping-pong argument on the rational projective line uses
+the partition given by whether a line reduces to the horizontal point
+modulo `p`.
+-/
 
 public section
 

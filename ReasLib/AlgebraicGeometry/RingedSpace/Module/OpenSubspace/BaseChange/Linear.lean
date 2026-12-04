@@ -7,6 +7,18 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.BaseChange.Sections
 
+/-!
+# Inverse section maps for open-subspace base change
+
+For a morphism of ringed spaces and an open subspace of its target, pushing a
+module forward and then restricting it gives a section module on each open of
+the subspace. The other construction restricts the module to the inverse image
+of the subspace and then pushes it forward along the restricted morphism.
+The additive section maps transport along the equality of the two opens of the
+source used to compute these sections. This file proves that the maps are
+mutually inverse on every section.
+-/
+
 @[expose] public section
 open CategoryTheory TopologicalSpace Topology Opposite
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace

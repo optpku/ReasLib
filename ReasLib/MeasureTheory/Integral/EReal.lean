@@ -18,6 +18,22 @@ public import Mathlib.Topology.Metrizable.Urysohn
 import ReasLib.MeasureTheory.BorelSpace.EReal
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 
+/-!
+# Integration of extended real functions
+
+The signed integral of a measurable extended real function is formed
+by subtracting the lower integral of its negative part from that of
+its positive part. Absolute integrability makes both terms finite.
+The wider domain of definition requires at least one of them to be
+finite.
+
+The module proves dominated convergence for absolutely integrable
+functions, monotone convergence for increasing sequences, and Fatou's
+inequality under a common integrable lower bound. It also relates
+signed integrals to pushforward measures and to limits of real
+Bochner integrals.
+-/
+
 @[expose] public section
 
 namespace MeasureTheory.EReal

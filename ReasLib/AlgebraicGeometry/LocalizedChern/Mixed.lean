@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.LocalizedChern.Definedness
 public import ReasLib.AlgebraicGeometry.BivariantClass.Cutoff.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Over.ClosedImmersion
 
+/-!
+# Mixed bivariant imports for localized Chern classes
+
+This module re-exports the localized Chern class and definedness interfaces
+together with the bivariant cutoff setup, which uses ambient classes below
+the cutoff and relative classes from the cutoff onward. It also exports
+the closed immersion instance for the underlying maps of over-schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

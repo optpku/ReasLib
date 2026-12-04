@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
 import ReasLib.Analysis.Matrix.EuclideanAction
 import ReasLib.LinearAlgebra.Matrix.Woodbury
 import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# A dual-norm-normalized rank-one Hessian update
+
+The update adds a multiple of `g gᵀ` to a positive-definite matrix `G`, using
+the squared dual norm of `g` to normalize the correction. For `0 < δ < 1`
+the update preserves positive definiteness. The Sherman–Morrison formula
+expresses its inverse as `G⁻¹` minus a rank-one correction in the direction
+`G⁻¹ g`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 7.
+-/
 
 public section
 

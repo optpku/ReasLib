@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.CompactlySupported
@@ -7,6 +13,19 @@ public import Mathlib.Topology.Sequences
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.Compactness.CountablyCompact
 import ReasLib.MeasureTheory.Measure.WeakTopology
+
+/-!
+# Measures on a compact exhaustion
+
+A compact exhaustion partitions the ambient space into disjoint measurable layers.
+Pushing forward and summing finite measures on those layers gives a locally finite
+measure, since each exhaustion piece meets only finitely many layers.
+
+For a sequence of families of subprobability measures on the compact pieces of a
+metric space, diagonal extraction gives one subsequence that converges weakly on
+every piece. The module also relates pullback to a piece to integration of tests
+supported in that piece.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Geometry.Convex.Cone.Closed
@@ -9,6 +15,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Closed convex hulls of vertex–ray unions
+
+For a finite family of nonempty sets presented as finite vertex hulls plus
+finitely generated ray cones, the closed convex hull of their union is the
+Minkowski sum of the hull of all vertices and the cone of all rays.
+The proof groups the vertex and ray combinations by their component sets
+and takes a limit of convex combinations from the union.
+
+For a single such presentation with at least one vertex, the cone generated
+by the rays is the recession cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 4, Section 4.9.
+-/
 
 public section
 

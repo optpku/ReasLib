@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Pullb
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.Triangulated
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 
+/-!
+# Pullback and tensor product of perfect complexes
+
+This module gathers derived pullback and its triangulated structure, with
+the interface for pullback of perfect complexes. It re-exports derived tensor
+products and invertible sheaves for studying tensor twists on perfect derived
+categories over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

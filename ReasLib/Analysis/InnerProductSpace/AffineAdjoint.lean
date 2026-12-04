@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Normed.Affine.ContinuousAffineMap
 public import Mathlib.Tactic.FieldSimp
+
+/-!
+# Adjoint corrections for affine maps
+
+For a continuous affine map whose linear part `A` satisfies
+`AA† = α I` with `α > 0`, applying `α⁻¹ A†` to the target displacement
+gives a correction that reaches the desired fiber. Its squared norm is
+the squared norm of the target displacement divided by `α`.
+Every displacement splits orthogonally into this correction and a
+vector in the kernel of `A`, yielding a Pythagorean identity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

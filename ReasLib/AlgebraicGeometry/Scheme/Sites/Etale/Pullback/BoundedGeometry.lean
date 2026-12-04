@@ -15,6 +15,20 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import ReasLib.CategoryTheory.GlueData
 
+/-!
+# Affine chart bounds for small étale base change
+
+Relative affine charts are encoded by finite polynomial quotients over a
+fixed point-indexed affine atlas. A family indexed by the points of the
+source étale object, with open overlaps and compatible transition
+isomorphisms, glues to a scheme over the base in the same universe.
+
+Given a map from the source étale object to a base change, its projection
+factors through the union of affine opens chosen around its image. A
+comparison over the base between the glued scheme and this union then
+factors the original map through the base change of the glued scheme.
+-/
+
 @[expose] public section
 
 noncomputable section

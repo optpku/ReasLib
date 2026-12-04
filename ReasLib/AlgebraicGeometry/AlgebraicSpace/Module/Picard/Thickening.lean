@@ -23,6 +23,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Picard.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Picard.UniverseLift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FirstOrder.Presentation
 
+/-!
+# Picard groups and first-order thickenings of algebraic spaces
+
+This module brings together Picard pullback, topological invariance of the small étale
+site under thickenings, and the cohomology sequence of the sheaf of units for a
+square-zero extension. In that sequence, degree-one cohomology of the units sheaf
+is identified with the Picard group.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

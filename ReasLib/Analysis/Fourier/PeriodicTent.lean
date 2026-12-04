@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.ToIntervalMod
 public import Mathlib.NumberTheory.ZetaValues
+
+/-!
+# The periodic tent function and its cosine series
+
+`Real.periodicTent` extends the profile `1 - 2 * |t| / π` on `[-π, π)` with
+period `2π`. On this interval it equals the cosine series with coefficient
+`8 / (π² n²)` at positive odd frequencies and zero at even frequencies.
+The identity follows by subtracting a half-period translate of the cosine
+series for the quadratic Bernoulli polynomial, which cancels the even modes.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

@@ -14,6 +14,18 @@ public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.Limits
 
+/-!
+# Sheafification on the inherited fppf site
+
+For a category fibered in groupoids over a base scheme, this module constructs
+sheafification of presheaves of abelian groups for the inherited fppf topology,
+in any coefficient universe that bounds the site. The construction transports
+sheafification from an equivalent small model of the site.
+
+In particular, the inclusion of abelian sheaves into abelian presheaves has
+sheafification as a left adjoint.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.GroupoidsOver CategoryTheory

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Theory
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.RankDecomposition
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
+/-!
+# Imports for polynomials in Chern classes
+
+This module combines Chern class theory and the rank decomposition interface
+with weighted homogeneous multivariate polynomials. Weighted degree is the
+grading used for polynomials in Chern classes, with the variable for the
+`i`th class assigned weight `i`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

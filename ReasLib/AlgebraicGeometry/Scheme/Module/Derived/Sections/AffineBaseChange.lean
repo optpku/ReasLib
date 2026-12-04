@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinan
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Adjunction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
 
+/-!
+# Section maps for affine base change
+
+For a morphism `b : Y ⟶ X` and opens `U` of `X` and `V` of `Y` with
+`V ≤ preimage b U`, `ActualSchemeSections.ringMap` pulls back sections of the
+structure sheaf on `U` and restricts them to `V`. The module also provides the
+additive pushforward of module sheaves along `b`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace

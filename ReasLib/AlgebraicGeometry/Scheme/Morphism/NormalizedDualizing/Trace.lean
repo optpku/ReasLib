@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.Righ
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.SheafyTrace
 
+/-!
+# Trace imports for normalized dualizing complexes
+
+This module re-exports the imports for studying trace maps through right
+adjoints to derived quasicoherent pushforward. The exports bring together
+relative dualizing complexes, Brown representability, and the projection
+formula and monoidal structure used in sheaf-level trace constructions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

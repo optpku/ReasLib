@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Duality.Fenchel
@@ -5,6 +11,17 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.EffectiveDomainInterior
 public import ReasLib.Analysis.Convex.PartialInfimum
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
+
+/-!
+# Fenchel–Rockafellar duality
+
+For two proper convex extended-real functions on a finite-dimensional real
+normed space, intersecting relative interiors of the effective domains imply
+equality of the primal sum infimum and the Fenchel dual supremum, with dual
+attainment. The proof puts the origin in the relative interior of the
+perturbation domain and obtains a maximizing dual functional from a
+subgradient of the perturbation value at zero.
+-/
 
 @[expose] public section
 

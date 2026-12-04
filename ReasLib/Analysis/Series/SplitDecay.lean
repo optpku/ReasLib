@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Series.BlockRepeat
@@ -7,6 +13,25 @@ import Mathlib.Data.Nat.Nth
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Reciprocal series under split decay
+
+When the step bound on `Δ` uses one factor on exceptional indices and
+a second factor elsewhere, the bound after `k` steps is the product
+of the two factors raised to their respective step counts.
+
+Suppose `M` is positive and nondecreasing and `Δ k` dominates
+`τ / M k` for a positive constant `τ`. If the ordinary steps
+contract and the reciprocal subseries on exceptional indices is summable,
+then the full reciprocal series is summable. Prefixes with many exceptional
+indices are controlled by that subseries. The remaining prefixes have
+a geometric bound.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 13.
+-/
 
 public section
 

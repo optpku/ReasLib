@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.Normed.Operator.Basic
+
+/-!
+# The limit functional on convergent bounded sequences
+
+`lp.convergentSubmodule` consists of the real sequences in `ℓ^∞` that have an ordinary
+limit. The limit defines a continuous real-linear functional `lp.convergentLimitCLM`
+on this subspace because its absolute value is bounded by the supremum norm.
+`lp.convergentLimitCLM_apply_of_tendsto` computes the functional from any proof
+that the underlying sequence tends to a given real number.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Cyclic
@@ -10,6 +16,22 @@ import ReasLib.Optimization.Proximal.Optimality
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.Abel
+
+/-!
+# Objective rates for cyclic block proximal gradient
+
+For a convex block composite objective, the block optimality conditions bound the
+objective gap after a sweep by the norm of the residual at the final point times the
+distance to the optimal set. On a bounded initial sublevel, this estimate and sufficient
+decrease give a scalar recurrence controlled by the square of the next gap.
+
+The resulting bound is the maximum of a geometrically decaying term and a term of
+order `1 / k`. The module also gives an iteration bound for a prescribed accuracy.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 11.
+-/
 
 @[expose] public section
 

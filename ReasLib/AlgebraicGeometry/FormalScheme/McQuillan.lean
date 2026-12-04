@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.FormalScheme.Scheme
 public import ReasLib.AlgebraicGeometry.Scheme.SmallBoundClosed
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.WeaklyAdmissible
 
+/-!
+# Background for McQuillan formal schemes
+
+This module re-exports the comparison between schemes and formal schemes, the
+formal-spectrum setup for weakly admissible rings, and small full subcategories of
+schemes with cardinal bounds and countable limit and colimit comparisons. It also
+re-exports the fpqc and induced Grothendieck topologies, the Yoneda embedding,
+whiskering, and basic cardinal theory.
+-/
+
 @[expose] public section
 
 universe u

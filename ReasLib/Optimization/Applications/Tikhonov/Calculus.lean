@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
@@ -8,6 +14,21 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+/-!
+# Derivatives of the Tikhonov functional
+
+On real Hilbert spaces, this module studies the functional
+`‖Kf - g‖² / 2 + α ‖f‖² / 2` for a bounded linear operator `K`.
+Its restriction to an affine line is a quadratic in the line parameter.
+The Fréchet derivative is represented by the gradient
+`(K* K + α I)f - K* g`, where `K*` is the adjoint. The Hessian is
+the constant operator `K* K + α I`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+-/
 
 public section
 

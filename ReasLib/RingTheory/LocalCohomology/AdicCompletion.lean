@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.FormalFiber.PRing
 public import ReasLib.RingTheory.FormalFiber.Serre
 public import ReasLib.RingTheory.LocalCohomology.Cutoff
 
+/-!
+# Adic completion and local cohomology
+
+This module re-exports results on adic completion of local rings, tensor
+product descriptions of module completions, and Noetherianity of completions.
+It also exposes universal catenarity, properties of formal fibers including
+Serre's condition `(S_n)`, and the depth–dimension cutoff for local cohomology.
+-/
+
 @[expose] public section
 
 open IsLocalRing

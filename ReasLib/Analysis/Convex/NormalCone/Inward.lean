@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Cone.InnerDual
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+
+/-!
+# Inward normal cones
+
+The inward normal cone of a set at a base point is the inner dual of
+the set of displacements from that point. Its members pair nonnegatively
+with every forward displacement. Membership of a negated vector can
+equivalently be tested against the reverse displacements.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 @[expose] public section
 

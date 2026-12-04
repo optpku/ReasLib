@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Instances.NNReal.Lemmas
+
+/-!
+# Upper grid approximations of nonnegative time
+
+For a nonnegative time `t`, `MeasureTheory.upperStepIndex n t` is the ceiling of
+`t * (n + 1)`. Dividing that index by `n + 1` gives `MeasureTheory.upperStepTime n t`,
+the first point at or above `t` on the grid of mesh `1 / (n + 1)`.
+`MeasureTheory.upperStepTimeOn` caps this approximation at a specified horizon.
+
+The uncapped approximation lies between `t` and `t + 1 / (n + 1)`, so it converges
+to `t` from above as `n` tends to infinity.
+-/
 
 @[expose] public section
 

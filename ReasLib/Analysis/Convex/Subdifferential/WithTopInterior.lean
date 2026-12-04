@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
@@ -14,6 +20,23 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Interior subgradients for functions with positive infinity
+
+At an interior point of the effective domain of a closed convex function, a vector
+is a subgradient precisely when its inner pairing is dominated by the right
+directional slopes. In particular, the subdifferential of the slope function at
+zero equals the subdifferential of the original function at the base point.
+
+In a complete real inner product space, the function is locally bounded above
+and its directional slopes are uniformly bounded on the unit ball. The
+Hahn–Banach theorem and Riesz representation then give a subgradient.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 3.
+-/
 
 public section
 

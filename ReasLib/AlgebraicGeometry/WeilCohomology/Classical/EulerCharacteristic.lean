@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical.Diagonal
 
+/-!
+# The classical Weil cohomology setting for Euler characteristics
+
+This module re-exports the setting used by the classical diagonal module.
+Its standing data include the dimension of a variety, the integer grading on
+its cohomology, and Chow pullbacks and pushforwards for morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

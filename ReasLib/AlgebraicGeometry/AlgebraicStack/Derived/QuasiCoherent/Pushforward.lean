@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Derived.QuasiCoherent.Hom
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Naturality
 
+/-!
+# Derived pushforward with quasi-coherent cohomology
+
+This module sets up the context for restricting bounded-below derived pushforward
+on fppf modules to complexes with quasi-coherent cohomology. It brings together
+the bounded-below derived categories, results on quasi-coherence of higher direct
+images, and the machinery for comparing cohomology with that in the ambient
+derived category.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack CategoryTheory

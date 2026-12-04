@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Algebra.Order.WeightedPotential
@@ -12,6 +18,23 @@ import ReasLib.Optimization.Algorithms.ProximalGradient.Lipschitz
 import ReasLib.Optimization.Algorithms.ProximalGradient.CurvatureModel
 import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
 import ReasLib.Optimization.Optimality.CompositeObjective
+
+/-!
+# Rates for convex proximal gradient
+
+For a convex composite objective, the one-step objective comparison telescopes to an
+inverse-iteration gap bound. The module gives explicit fixed-step accuracy guarantees and
+extends the value analysis to extended-real penalties with constant curvature or the
+least admissible B2 backtracking curvature.
+
+Sufficient decrease also controls the best gradient-mapping norm over a finite prefix.
+Under a constant step rule the mapping norms are nonincreasing, giving a bound at the
+current iterate.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 noncomputable section

@@ -23,6 +23,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.FieldTheory.PrimeField.PowerCriterion
 public import ReasLib.RingTheory.Excellent.Dedekind
 
+/-!
+# Ring conditions for quasi-sections over Dedekind bases
+
+This module defines two ring-theoretic conditions for studying quasi-sections.
+`ResidueFieldsPrimeAlgebraic` requires each maximal residue field to be algebraic over
+its prime field. For a domain, `FiniteIntegralClosurePicTorsion` requires the Picard
+group of its integral closure in each finite extension of its fraction field to be torsion.
+-/
+
 @[expose] public section
 
 universe u

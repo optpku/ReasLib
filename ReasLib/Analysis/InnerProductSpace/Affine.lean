@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
+
+/-!
+# Affine maps from shifted inner products
+
+A real inner-product functional and a continuous linear map give a continuous
+affine product map `x ↦ (⟪x, u⟫ - ρ, L x - r)`. The module gives its evaluation
+formula, its linear part and its translation at zero. For a complete domain,
+the scalar component of the linear part can also be written using the Riesz
+dual map.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

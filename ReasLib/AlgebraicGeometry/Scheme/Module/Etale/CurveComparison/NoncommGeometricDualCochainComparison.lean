@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCharacterDegreeComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommSignedSourceTarget
 
+/-!
+# Inputs for geometric dual cochain comparison
+
+Collects the interfaces for finite geometric curve models and derived residual
+sections with finite coefficients. The dual inputs include compact character
+duality, reversal of cochain degrees, and the source and target setup for comparing
+these complexes with their residual counterparts.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+/-!
+# Products of submodules
+
+For submodules `P` and `Q` of vector spaces over a common field,
+`Submodule.prodSubtypeToProd` sends an element of `P.prod Q` to its two
+coordinates in `P × Q`. Pairing coordinates gives the inverse, so this
+linear map is bijective.
+
+When the ambient vector spaces are finite-dimensional,
+`Submodule.finrank_prod_subtype` shows that the dimension of `P.prod Q`
+is the sum of the dimensions of `P` and `Q`.
+-/
 
 @[expose] public section
 

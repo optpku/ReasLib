@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,15 @@ public import Mathlib.Order.CompleteLattice.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.EquivFin
+
+/-!
+# Bounds for finite families in linear orders
+
+A finite family of positive elements admits a common positive lower bound that is
+also below or equal to a prescribed positive element. In a complete linear order,
+the supremum of a nonempty finite family is strictly below a bound if every member
+is strictly below that bound.
+-/
 
 public section
 

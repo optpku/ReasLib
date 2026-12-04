@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.GCongr
+
+/-!
+# Convergence of alternating projections
+
+For two closed convex sets with nonempty intersection in a real Hilbert space, each
+full projection step decreases the squared distance to any point of the intersection
+by at least the squared distance from the current iterate to the first set. This gives
+a bound on the smallest such distance among the first `k + 1` iterates and shows that
+these distances tend to zero. In finite dimension, the iterates converge in norm to
+a point of the intersection.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+-/
 
 @[expose] public section
 

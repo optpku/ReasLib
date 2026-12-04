@@ -12,6 +12,23 @@ public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.SpecialFunctions.HarmonicTail
 public import ReasLib.Optimization.Algorithms.Stepsize.FixedIteration
 
+/-!
+# Stepsize schedules for mirror descent
+
+The predefined diminishing schedule is proportional to `1 / √(k + 1)`.
+The adaptive schedule uses the current subgradient norm, with a fallback to
+the prescribed bound when that norm vanishes.
+
+For a fixed horizon, the module specializes the uniform minimizer of the
+stepsize bound to mirror descent and Mirror-C. It gives the resulting
+constant stepsize, its positivity under positive parameters, and the
+minimized value of the fixed-horizon bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
+
 @[expose] public section
 
 noncomputable section

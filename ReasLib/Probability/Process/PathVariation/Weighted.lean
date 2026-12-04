@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathVariation.Stieltjes
@@ -8,6 +14,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Weighted quadratic variation sums
+
+The partition sums in this module weight each squared path increment
+by the value of a real function at the left endpoint and truncate the
+last increment at the time horizon. If a continuous path has continuous
+dyadic quadratic variation, its weighted dyadic sums for a continuous
+weight converge to the Lebesgue–Stieltjes integral against its bracket.
+The proof passes from step weights to continuous weights by uniform
+approximation on the time interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 21 and 25
+  (applications to composition and the Itô formula).
+-/
 
 @[expose] public section
 

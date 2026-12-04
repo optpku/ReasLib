@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Matrix-vector multiplication as a column sum
+
+For a rectangular real matrix, `Matrix.mulVec_eq_sum_smul_cols` expresses its product
+with a vector as the sum of its columns weighted by the corresponding vector coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 open scoped BigOperators Matrix
 

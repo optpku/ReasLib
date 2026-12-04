@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -7,6 +13,21 @@ import Mathlib.Data.EReal.Operations
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Convex epigraphs under pointwise limits
+
+A pointwise limit of extended-real functions on a real module has a
+convex real-height epigraph whenever all the approximating epigraphs are
+convex. Slightly raising two endpoint heights puts them eventually in
+the approximating epigraphs. Their convex combinations give upper bounds
+that pass to the limit in the order topology on `EReal`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 8.
+-/
 
 universe u
 

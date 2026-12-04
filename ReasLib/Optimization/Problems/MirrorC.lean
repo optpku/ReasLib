@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.CompositeMinimizer
 public import ReasLib.Analysis.Convex.ConstrainedFunction
+
+/-!
+# Mirror-C and mirror descent subproblems
+
+The Mirror-C subproblem minimizes a linear functional plus a convex penalty
+and a Bregman potential. Under the intrinsic-interior qualification and
+closedness assumptions, it has a unique minimizer in the effective domain
+of the penalty and the subdifferential domain of the potential.
+
+The mirror descent subproblem minimizes the linear functional plus the
+potential over a closed convex set. The same domain argument applies using
+the indicator of the feasible set, and the module relates constrained
+minimization to global minimization of the extended-real objective.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 universe u
 

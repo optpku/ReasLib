@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.ExactAdmissible
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai
 
+/-!
+# Exactness tools for quasi-coherent kernels
+
+This module re-exports relative flatness for module sheaves, the categorical
+interfaces for exact functors and right derived functors via injective
+resolutions, and the affine diagonal criterion. It brings these together
+with the scheme-module operations used for Fourier–Mukai transforms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.GroupTheory.PushoutI
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+
+/-!
+# Amalgamated free products of subgroups
+
+For two subgroups of a group, `Subgroup.amalgamatedProduct` is their free
+product amalgamated over their intersection. The canonical map into the
+ambient group has range the join of the two subgroups.
+
+A ping-pong criterion makes this map injective. The intersection must be
+proper in both factors and have relative index different from two in at
+least one. It preserves two disjoint nonempty sets, and elements of each
+factor outside the intersection send that factor's set into the other
+one. When the two subgroups generate the ambient group, the map is a
+multiplicative equivalence.
+-/
 
 public section
 

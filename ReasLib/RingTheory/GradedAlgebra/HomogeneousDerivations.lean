@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.FiniteType
 
+/-!
+# Homogeneous derivations of degree zero
+
+For an internally graded commutative algebra over a field `k`, a `k`-derivation
+has degree zero if it maps each homogeneous component into itself. These
+derivations form a `k`-submodule of the module of all `k`-derivations from the
+algebra to itself, since addition and scalar multiplication preserve this condition.
+-/
+
 @[expose] public section
 
 universe u

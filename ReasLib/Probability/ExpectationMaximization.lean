@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -5,6 +11,26 @@ public import Mathlib.Order.Filter.Extr
 public import ReasLib.Probability.JointPMF
 import ReasLib.Analysis.Convex.MulLog
 import Mathlib.Tactic.Ring
+
+/-!
+# Discrete expectation maximization
+
+A parameterized joint probability mass function determines the observed
+marginal and, for observations of positive mass, the posterior law of the
+hidden variable. On a finite hidden space, the observed log-likelihood
+decomposes into the posterior average of the complete-data log-likelihood
+(the Q-function) minus the posterior average of the conditional
+log-likelihood. Both averages use the posterior at the current parameter.
+
+An EM update globally maximizes the Q-function and a trajectory repeats
+these updates from a specified start. When the candidate has positive
+joint mass on the support of the current posterior, increasing the
+Q-function can only increase or preserve the observed log-likelihood.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

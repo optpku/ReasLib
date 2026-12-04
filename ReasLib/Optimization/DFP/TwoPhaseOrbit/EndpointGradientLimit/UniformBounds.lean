@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeBounds
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.GradientNormSlowGraph
 import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables.GradientNormSmoothness
 import Mathlib.LinearAlgebra.UnitaryGroup
+
+/-!
+# Bounds from normalized endpoint gradient norms
+
+In a valid cycle, each endpoint gradient norm is the cycle amplitude times
+the corresponding normalized observable norm. The two normalized norms lie
+in `[1/2, 3/2]` near scale zero along a slow graph with the prescribed jets.
+Given nonnegative bounds `[A, B]` for the amplitude and `[a, b]` for both
+normalized norms, every endpoint gradient norm lies in `[A * a, B * b]`.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Sphere.Connected
@@ -6,6 +12,17 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import ReasLib.AlgebraicTopology.FundamentalGroup
 import ReasLib.AlgebraicTopology.FundamentalGroup.VanKampen
+
+/-!
+# Simple connectedness of spheres
+
+The bundled sphere `TopCat.sphere n` is simply connected when `2 ≤ n`.
+The proof covers the Euclidean unit sphere by the complements of two antipodal
+points. Stereographic projection identifies each complement with Euclidean space
+and their intersection with Euclidean space minus the origin, which is path connected
+in dimension at least two. The van Kampen surjectivity theorem then gives triviality
+of the fundamental group.
+-/
 
 public section
 

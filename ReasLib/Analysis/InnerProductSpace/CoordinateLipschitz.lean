@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.ClosedBox
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import Mathlib.Topology.MetricSpace.Lipschitz
+
+/-!
+# Coordinate Lipschitz bounds in Euclidean space
+
+Transporting a real-valued function to its coordinate domain gives a
+Lipschitz condition measured by the coordinate `ℓ∞` norm. On the unit cube
+this condition defines the class `𝒫∞[n, L]`.
+
+For a Euclidean-valued map, the sum of finitely many coordinate Lipschitz
+constants gives a Lipschitz constant in the Euclidean norm. This estimate
+also yields local Lipschitz bounds for the assembled map and for its
+composition with a locally Lipschitz real-valued function.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 1.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 14.
+-/
 
 public section
 

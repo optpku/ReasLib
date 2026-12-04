@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -17,6 +18,21 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap.Linearization
 public import ReasLib.Optimization.DFP.TwoPhaseControls.TransverseJet
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Local invariant slow curve for the two-leg DFP map
+
+The state map is put in center and stable coordinates about the fixed point
+`(0, 2, 1)`. Its linearization is the identity on the scale coordinate and
+contracts the two transverse coordinates in a weighted norm. The local invariant
+graph theorem gives a `C⁷` forward-invariant graph tangent to the signed-scale axis.
+
+Solving the coefficient equations from invariance gives the transverse polynomials
+`2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4` and `1 + 8 * ε ^ 3`,
+each with an `O(ε ^ 5)` remainder. On this graph the next scale is
+`ε - (3 / 2) * ε ^ 4 + (5 / 4) * ε ^ 5 + O(ε ^ 6)`.
+-/
+
 public section
 
 open Filter

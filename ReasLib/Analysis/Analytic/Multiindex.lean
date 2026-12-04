@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InfiniteSum.WeightedFibers
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.Analytic.ChangeOrigin
 public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+/-!
+# Multiindex power series on real polydiscs
+
+Absolute summability at a positive polyradius makes a multiindex series
+analytic throughout the corresponding open polydisc. Conversely, a real
+analytic germ at the origin in finitely many coordinates admits an
+absolutely summable multiindex expansion on a small polydisc.
+
+When finitely many translated orthants cover the selected indices, the
+corresponding subseries splits into a finite sum of monomials times
+analytic functions, provided the shifted coefficient series are summable
+at the polyradius. Translating the indices gives the factorization even
+where some coordinates vanish.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.SheafyTrace
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Pushforward
 
+/-!
+# Derived trace and global sections
+
+This module brings together the sheaf-level trace interface for derived
+pushforward of complexes with quasicoherent cohomology and the
+change-of-space map on unbounded derived global sections induced by a
+morphism into a direct image.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -10,6 +10,14 @@ public import Mathlib.Topology.Inseparable
 public import Mathlib.RingTheory.Ideal.GoingDown
 public import Mathlib.Algebra.Polynomial.Bivariate
 
+/-!
+# Going down and bivariate polynomial imports
+
+This module re-exports going down for prime ideals and the topology of
+specialization and inseparability. It also re-exports bivariate polynomials
+as iterated polynomial rings, including evaluation in both variables.
+-/
+
 @[expose] public section
 
 noncomputable section

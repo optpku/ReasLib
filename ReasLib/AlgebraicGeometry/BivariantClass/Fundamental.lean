@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Group
 public import ReasLib.AlgebraicGeometry.ChowGroup.Intersection.Smooth
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper.Over
 
+/-!
+# Fundamental cycles in bivariant intersection theory
+
+This module collects the relative Chow group interface for fundamental and
+associated cycles, the additive framework for bivariant classes, and the
+intersection-theory interface for smooth schemes. It also re-exports
+properness results for morphisms in the category of schemes over a base.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

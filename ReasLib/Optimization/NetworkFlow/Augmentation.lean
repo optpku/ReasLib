@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.ResidualNetwork
@@ -9,6 +15,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Residual paths and flow augmentation
+
+A residual step traverses an arc forward when capacity is unused and
+backward when the arc carries positive flow. Augmentation along a residual
+source–sink path preserves feasibility and strictly increases the flow
+value, with the step size accounting for repeated arc uses. If the sink is
+unreachable, the vertices reachable from the source form a cut whose
+capacity equals the flow value. This gives the residual-path criterion for
+maximum flow.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 4.3.3.
+-/
 
 public section
 

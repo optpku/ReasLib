@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.ZeroExtension
 public import ReasLib.Analysis.Calculus.ShrinkingSupportFinsum
+
+/-!
+# Twice continuously differentiable extensions of disjoint sums
+
+This module extends a pointwise sum of `C²` functions by zero on a closed set
+containing all cluster points of the support centers. The summands are supported
+in pairwise disjoint closed balls with radii tending to zero. As the distance to
+the closed set tends to zero from outside, the norm of the sum divided by the
+squared distance, the first derivative norm divided by the distance, and the
+second derivative norm must all tend to zero.
+-/
 
 public section
 

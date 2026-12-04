@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Loca
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldHomCochainComparison
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 
+/-!
+# Acyclicity inputs for Hom targets over a field
+
+This module re-exports the stalk resolution for the trace target, local Hom
+target and cochain comparisons, and shifts in the homotopy category. The
+setup pairs sheaves of modules with coefficients in the roots-of-unity ring
+via a central map and singles out source sheaves with finite geometric stalk
+for the column comparison.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme

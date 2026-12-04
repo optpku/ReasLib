@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -5,6 +11,21 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Gram matrices of regular simplices
+
+For `n ≥ 2`, the regular-simplex Gram matrix has diagonal entries `1` and
+off-diagonal entries `-1 / (n - 1)`. It is `n / (n - 1)` times the orthogonal
+projection onto the subspace of vectors with coordinate sum zero. Its quadratic
+form is the scaled sum of squared deviations from the coordinate mean, and the
+matrix is positive semidefinite.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 10.6.
+-/
 
 public section
 

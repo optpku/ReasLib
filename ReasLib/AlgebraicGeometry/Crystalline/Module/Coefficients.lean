@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.UniverseLift
 
+/-!
+# Sheaf imports for crystalline coefficients
+
+This module brings together sections of crystalline module sheaves and
+families of sheaves on crystalline thickenings. It also imports structure
+sheaves of scheme sites and universe lifts of associated modules, so that
+scheme modules can be used as coefficients on sites with larger universes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

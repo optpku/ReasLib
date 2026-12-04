@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafCompositio
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.UniverseLift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Picard
 
+/-!
+# Universe lifts and Picard groups of algebraic spaces
+
+This module re-exports the Picard group theory of sheaves of modules, including
+the algebraic-space setting on the small étale ringed site. It also collects
+the imports for universe lifts of module sections and sheaf composition on that
+site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

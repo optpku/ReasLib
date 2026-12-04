@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Probability.ConditionalExpectation
 public import ReasLib.Probability.Process.PartialSum
+
+/-!
+# Conditional expectations of partial sums
+
+For independent, centered, integrable real random variables, the
+conditional expectation of the first `n` terms' sum given the
+history of the first `m` terms is the partial sum at `m` almost
+surely, when `m ≤ n`. Each remaining term has conditional
+expectation zero by independence and centering. The tower property
+gives the same identity when conditioning on the partial sum alone.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

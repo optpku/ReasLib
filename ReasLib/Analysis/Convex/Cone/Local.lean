@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -13,6 +14,20 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local determination of displacement cones
+
+If two convex sets agree on a ball of positive radius about a common point, their
+displacements from that point generate the same cone. Convexity lets each
+displacement be shortened along its ray until its endpoint lies in the common
+part of the ball.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2nd ed., 2017), Chapter 17.
+-/
 
 open scoped Pointwise
 

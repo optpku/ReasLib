@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+/-!
+# Local cohomology and sections on ideal complements
+
+This module brings together the ideal sheaves attached to ideals on affine spectra,
+sections of associated quasicoherent modules on their open complements, and the
+finite locally free setting for coherent completion. It also re-exports Mathlib's
+local cohomology and adic completion.
+-/
+
 @[expose] public section
 
 noncomputable section

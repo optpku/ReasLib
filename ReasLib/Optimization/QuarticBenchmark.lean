@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.QuarticObjective
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
+
+/-!
+# A four-dimensional quartic Newton benchmark
+
+The benchmark objective is half the squared Euclidean norm plus
+`σ / 4` times the square of the quadratic form of a fixed symmetric
+matrix. The module supplies two weights, `1` and `10 ^ 4`, and two
+starting points obtained by repeating the cosine-sine pair at `70°`
+or `50°`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 public section
 

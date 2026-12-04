@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,15 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Decrement bounds for parabolic recurrences
+
+For a step from `x` to `y` with leading decrement `a * x^(p+1)`, this
+module bounds the effect of the next coefficient and the higher-order
+residual. On `0 < x ≤ η`, a bound of `δ` on `|b| * η + C * η^2` gives
+two-sided decrement bounds with coefficients `a - δ` and `a + δ`.
+-/
 
 public section
 

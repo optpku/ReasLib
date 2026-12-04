@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+/-!
+# Dominated convergence for conditional expectation
+
+Suppose a sequence of almost everywhere strongly measurable real functions
+converges almost everywhere and is bounded in absolute value by a common
+integrable function. If the measure trimmed to the conditioning
+sub-σ-algebra is σ-finite, the conditional expectations converge to the
+conditional expectation of the limit both almost everywhere and in `L¹`.
+-/
 
 public section
 

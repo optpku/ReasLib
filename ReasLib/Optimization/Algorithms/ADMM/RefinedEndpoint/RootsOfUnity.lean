@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.FourierRealization
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Roots of unity for the period-1024 Fourier phases
+
+The circle character on the cyclic phase group gives a common sequence of
+complex roots. The sequence starts at one and advances by multiplication by
+the root with argument π/512, whose real and imaginary parts are the
+corresponding cosine and sine. The phase at a given mode and time is the
+root indexed by their product modulo 1024.
+-/
 
 @[expose] public section
 

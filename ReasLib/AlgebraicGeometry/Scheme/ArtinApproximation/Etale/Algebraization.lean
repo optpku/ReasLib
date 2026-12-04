@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.ArtinApproximation.Etale.CommonNe
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Point
 
+/-!
+# Imports for étale algebraization
+
+This module gathers imports for common étale neighborhoods, scheme fibers,
+adic completion of local rings, and finite-type morphisms. It also re-exports
+the criterion that two points over the same base point admit a common lift to
+the scheme pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits IsLocalRing

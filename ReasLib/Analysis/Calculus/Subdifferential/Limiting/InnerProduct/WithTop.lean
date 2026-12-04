@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.WithTop
@@ -9,6 +15,22 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import ReasLib.Analysis.Calculus.Gradient.ContDiff
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Tactic.Linarith
+
+/-!
+# Limiting subgradient calculus on the effective domain
+
+For a function with values in the reals extended by positive infinity,
+limiting subgradients on the effective domain are limits of Fréchet
+subgradients at points whose finite objective values converge in the reals
+to the base value.
+
+For two block functions that are lower semicontinuous at their respective
+base points, the limiting subdifferential of the separable sum on the
+Hilbert product has the two block subdifferentials as its Cartesian
+factors. On a complete real inner-product space, adding a continuously
+differentiable real term translates the limiting subdifferential by
+its gradient.
+-/
 
 public section
 

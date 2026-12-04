@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.TwoBlock
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.CompositeStep
 public import ReasLib.Analysis.Convex.CompositeObjective
 public import ReasLib.Optimization.Algorithms.ProximalGradient.BlockDescent
+
+/-!
+# Sufficient decrease in two-block alternating minimization
+
+Each exact block update can be compared with a feasible candidate for
+the same slice. The first update also preserves membership in the
+effective domain of the separable penalty. Comparing with block
+proximal-gradient candidates yields sufficient-decrease bounds for the
+half-step and the second update, and hence for a complete sweep.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 public section
 

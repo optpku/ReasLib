@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Circle.ClosedUnitDisk
@@ -6,6 +12,20 @@ import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# A disk retraction from a fixed-point-free map
+
+A continuous fixed-point-free self-map `f` of the closed complex unit disk would
+give a retraction onto the unit circle. The construction sends `x` to the point
+where the ray from `f x` through `x` reaches the circle. The larger root of the
+quadratic norm equation gives a continuous formula and returns `x` when `x`
+is already on the boundary.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 1, Section 6.
+-/
 
 public section
 

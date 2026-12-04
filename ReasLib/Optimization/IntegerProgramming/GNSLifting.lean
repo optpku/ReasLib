@@ -10,7 +10,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /- Authors: Ziyu Wang, Zaiwen Wen
-Released under Apache 2.0 license as described in the file LICENSE. -/
+Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
 
 /-!
 # GNS lifting for ordered covers

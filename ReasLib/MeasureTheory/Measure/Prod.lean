@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Prod
+
+/-!
+# Almost-everywhere measurability and graphs in products
+
+Over a countable first coordinate space with measurable singletons,
+almost-everywhere measurable sections assemble into an almost-everywhere
+measurable function for the product measure.
+
+For two s-finite measures, a measurable graph over the second coordinate
+has product measure zero if the first measure vanishes on singletons.
+Each fiber of the graph then has zero first-coordinate measure.
+-/
 
 public section
 

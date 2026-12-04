@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward
 public import ReasLib.AlgebraicGeometry.ChowGroup.LocallyFiniteSum
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenImmersion
 
+/-!
+# Relative Chow groups and clopen decompositions
+
+This module re-exports the tools for working with relative Chow groups along a
+pairwise disjoint cover by open-and-closed subschemes. These include the
+inclusions over the base, flat pullback, proper pushforward, and rational
+equivalence for locally finite sums.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

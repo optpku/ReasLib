@@ -12,6 +12,16 @@ import ReasLib.AlgebraicGeometry.Scheme.Limit.Constructible
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.GeometricallyIrreducible
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.IrreducibleComponents
 
+/-!
+# Geometric irreducibility and finite-type approximation
+
+This module re-exports the affine setting for finite-type approximation and
+Mathlib's theory of geometrically irreducible morphisms. A morphism is
+geometrically irreducible when every pullback along a field-valued point is
+irreducible. The theory includes the fibrewise criterion and stability under
+base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

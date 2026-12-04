@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Coordinate replacement in Euclidean space
+
+`coordinateReplace i y t` assigns the value `t` to coordinate `i` of `y`
+and preserves every other coordinate. For fixed `i` and `y`, the replacements
+form an affine line parametrized by the new coordinate. Replacement also
+commutes with simultaneous linear combinations of base vectors and new values.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 public section
 

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Functor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ClosedSubset
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.RingedSpace
 
+/-!
+# Closed zero loci for principal-open Čech complexes
+
+`ofSectionsZeroLocus` packages the common vanishing locus of a finite family
+of global functions on a scheme as a closed subset. Its complement is the
+union of the corresponding principal opens. The closed subset can be used
+as a support in the derived category of scheme modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory SheafOfModules.ClosedSubset

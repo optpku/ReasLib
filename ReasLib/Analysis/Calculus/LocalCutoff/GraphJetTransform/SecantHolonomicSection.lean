@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.FixedSectionDerivativeBridge
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.TopSectionOperator
+
+/-!
+# Order-one holonomic sections from secant limits
+
+For a real-parameter curve, a bounded-section secant certificate for the
+zeroth Taylor coefficient supplies a scaled limit. The scalar-source
+multilinear equivalences turn this limit into a continuous order-one section.
+Its left curry is the Fréchet derivative of the zeroth coefficient, giving
+the continuity and derivative relation required by order-one holonomic data.
+-/
 
 public section
 

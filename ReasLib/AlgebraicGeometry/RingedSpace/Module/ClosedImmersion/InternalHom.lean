@@ -12,6 +12,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Res
 public import ReasLib.Algebra.Category.Ring.Sheaf.LocallySurjective
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Pushforward
 
+/-!
+# Factoring pushforward of modules on ringed spaces
+
+For a morphism of ringed spaces `i : Z ⟶ X`, a sheaf of `𝒪_Z`-modules first pushes
+forward to a sheaf of modules over the direct image ring sheaf `i_*𝒪_Z` on `X`.
+Restriction of scalars along the structure map `𝒪_X ⟶ i_*𝒪_Z` then gives a sheaf
+of `𝒪_X`-modules. The natural isomorphism `pushforwardFactorIso` identifies this
+composite with the usual module pushforward along `i`. This factorization applies
+to arbitrary morphisms of ringed spaces, including closed immersions.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

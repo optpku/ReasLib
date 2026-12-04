@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Combination
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-!
+# Linear objectives on convex hulls
+
+Taking the convex hull of a set of real coordinate vectors preserves the
+upper bounds and least upper bounds of any fixed dot-product objective.
+When the objective is bounded above, the supremum is the same on the
+original set and its hull. If a convex combination attains a greatest
+value, one of its generating points also attains that value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 1.4.
+-/
 
 open scoped BigOperators Matrix
 

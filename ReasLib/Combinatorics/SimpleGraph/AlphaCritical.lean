@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+
+/-!
+# Alpha-critical edges
+
+An edge is alpha-critical if deleting it increases the independence number by
+exactly one. The alpha-critical graph retains the original vertex set and
+keeps precisely these edges. The module gives a membership criterion for its
+edge set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 7.
+-/
 
 @[expose] public section
 

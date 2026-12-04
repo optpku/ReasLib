@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -9,6 +15,21 @@ public import Mathlib.Probability.HasLaw
 
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Uniform laws on real intervals
+
+Lebesgue measure conditioned on a nondegenerate bounded interval has a
+piecewise linear cumulative distribution function. For a uniform angle on
+`[0, 2π]`, the corresponding density is constant almost everywhere on that
+interval. The module also gives the probability of a subinterval under the
+uniform law on `[-n, n]`, with the case `n = 0` represented by a Dirac mass.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

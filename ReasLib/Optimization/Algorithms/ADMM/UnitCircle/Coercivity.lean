@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
@@ -6,6 +12,17 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Interpolation of unit-circle coercivity bounds
+
+For fixed lag weights, the undiscounted supply symbol has a coercivity bound
+when subtracting the prescribed coefficient times the squared modulus of the
+delay symbol leaves a positive semidefinite matrix at every unit-circle point.
+The supply symbol is affine in the relaxation factor. A common bound at two
+factors therefore holds throughout the closed interval between them, including
+where the delay symbol vanishes.
+-/
 
 @[expose] public section
 

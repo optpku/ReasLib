@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -14,6 +20,20 @@ public import ReasLib.Optimization.Proximal.WithTop
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import ReasLib.Optimization.Algorithms.ProximalGradient.WithTopDescent
 import ReasLib.Optimization.Proximal.WithTop.Regularity
+
+/-!
+# Two-block proximal alternating linearized minimization
+
+A PALM step applies two proximal updates using partial gradients of
+the smooth coupling. The second update uses the new first block, and
+the proximal coefficients are formed from the respective slice
+moduli and multipliers. A run is an initialized sequence of such steps.
+
+The module gives sufficient conditions for successors and runs to
+exist, identifies the omega-limit set through convergent subsequences,
+and proves objective decrease for convex block penalties at the
+unscaled Lipschitz moduli.
+-/
 
 public section
 

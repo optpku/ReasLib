@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
@@ -5,6 +11,22 @@ import Mathlib.MeasureTheory.MeasurableSpace.Instances
 import Mathlib.MeasureTheory.Measure.Dirac.Def
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+
+/-!
+# Absolute summability for signed measures
+
+Total variation bounds the absolute values of a signed measure on a
+disjoint sequence of measurable sets. Those values are absolutely
+summable, and their absolute tail sums tend to zero.
+
+Countable subadditivity can fail for overlapping sets. For the negative
+Dirac measure, listing its singleton support twice gives a sum strictly
+below the signed mass of the union.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 7.
+-/
 
 public section
 

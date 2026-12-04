@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Tactic.Ring
+
+/-!
+# Shifted determinants of two-by-two Hermitian matrices
+
+For a complex Hermitian two-by-two matrix with diagonal entries `d * A`
+and `d * B` and upper off-diagonal entry `d * C`, the lower off-diagonal
+entry is the conjugate of `d * C`. When `d` is real, subtracting `d * κ`
+times the identity gives determinant `d² ((A - κ) (B - κ) - C * star C)`.
+-/
 
 public section
 

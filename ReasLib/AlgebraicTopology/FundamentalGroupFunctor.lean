@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
@@ -6,6 +12,23 @@ public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Algebra.Category.Grp.Basic
 import ReasLib.AlgebraicTopology.FundamentalGroup
+
+/-!
+# The fundamental group functor
+
+A map from the terminal space selects a basepoint, so `Under (⊤_ TopCat)`
+models based spaces and basepoint-preserving maps. `fundamentalGroupFunctor`
+sends a based space to its fundamental group and sends a based map to the
+homomorphism obtained by composing loops with that map.
+
+Maps homotopic relative to the basepoint induce the same homomorphism.
+`fundamentalGroupFunctorQuotient` therefore factors the functor through the
+categorical quotient by based homotopy.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology* (1999), Section 2.4.
+-/
 
 @[expose] public section
 

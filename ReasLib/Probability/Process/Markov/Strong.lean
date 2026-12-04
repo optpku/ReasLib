@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Filtration
@@ -7,6 +13,25 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Kernel.Defs
 public import ReasLib.Probability.Kernel.MapWithInput
+
+/-!
+# The strong Markov property at stopping times
+
+The strong Markov property describes the conditional expectation of
+a bounded measurable future-path functional given the history at an
+almost surely finite stopping time. The homogeneous formulation uses
+a path kernel evaluated at the stopped state and can be stated
+simultaneously for every starting law or separately under a fixed law.
+
+In the time-inhomogeneous formulation the kernel depends on both the
+stopped time and state. A jointly measurable restart map that realizes
+the conditional expectation through an s-finite noise kernel gives
+the required future-path kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17 and 26.
+-/
 
 public section
 

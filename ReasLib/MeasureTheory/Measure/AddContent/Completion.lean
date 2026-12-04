@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.AddContent.Restriction
@@ -7,6 +13,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Completion of a measure extended from a semiring
+
+A σ-subadditive content on a semiring induces an outer measure and a measure on
+the generated σ-algebra. When the extended measure has finite spanning sets in
+the semiring, every Carathéodory-measurable set lies between two sets in the
+generated σ-algebra whose difference is null. The measurable bounds are
+obtained by approximation on the finite spanning sets.
+-/
 
 public section
 

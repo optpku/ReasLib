@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.ParameterChoice
@@ -5,6 +11,24 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Order.LiminfLimsup
+
+/-!
+# Regularized output least squares
+
+The objective adds a weighted penalty to half the squared discrepancy between
+the predicted output and the datum. The minimizing-sequence formulation uses
+squared residuals for varying forward maps, assuming they agree in norm with the
+original residuals at the minimizers and at a common feasible reference point.
+
+Comparison at that reference point bounds the residuals and penalties. When the
+positive weights and squared data errors divided by those weights tend to zero,
+the penalties stay bounded above, and a uniform lower penalty bound forces the
+residuals to vanish.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 6.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurent
@@ -6,6 +12,19 @@ import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+/-!
+# Normalization of rational Laurent term lists
+
+This file defines insertion sorting by integer exponent and a bounded-depth
+merge sort that preserves the list up to permutation at every depth. Term
+collection adds coefficients of adjacent equal exponents and discards zero
+coefficients.
+
+`ADMM.UnitCircle.LowerCertificate.Division.normalForm` uses merge sort at
+depth 14 followed by term collection. This preserves the value at every complex
+input, so equality of the resulting lists certifies equality of evaluations.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.TangentCone
@@ -6,6 +12,16 @@ import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Gradients and tangent directions to level sets
+
+At a differentiability point of a real-valued function on a real Hilbert space,
+the gradient is orthogonal to every unit tangent direction to the level set
+through that point. Along a converging sequence in the level set, the gradient
+pairing with the normalized secant is the negative of the normalized Fréchet
+remainder. The remainder tends to zero, giving orthogonality in the limit.
+-/
 
 open Filter
 open scoped Gradient Topology

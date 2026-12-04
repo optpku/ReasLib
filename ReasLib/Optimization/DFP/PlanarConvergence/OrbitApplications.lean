@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Order.Filter.Defs
 public import ReasLib.Optimization.DFP.PlanarConvergence
 public import ReasLib.Optimization.DFP.StrongWolfeCounterexample
+
+/-!
+# Convergence of planar DFP orbits
+
+For a twice continuously differentiable planar objective with a uniformly
+positive Hessian, a locally Lipschitz Hessian near the initial sublevel set,
+and a positive-definite initial inverse Hessian, weak or strong Wolfe steps
+give convergence to the unique global minimizer and vanishing gradient norms.
+A stationary iterate already equals that minimizer and starts a constant tail.
+For weak Wolfe steps, three continuous derivatives supply the required local
+Lipschitz regularity.
+-/
 
 open Filter
 open scoped Topology

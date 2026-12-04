@@ -10,6 +10,16 @@ public import Mathlib.CategoryTheory.Galois.GaloisObjects
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Basic
 
+/-!
+# Split Galois covers and comparison under field extension
+
+A finite étale Galois cover is split over a rational point if the point
+lifts to a rational point of the cover over the same field. Given a
+finite étale cover `Z` of `X_{k'}` and compatible towers
+`k ⊂ k' ⊂ K'` and `k ⊂ K ⊂ K'`, the module constructs the comparison
+morphism `Z_{K'} ⟶ X_K` using the universal property of the pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory

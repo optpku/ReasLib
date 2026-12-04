@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Stream.Defs
@@ -5,6 +11,19 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 public import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Product sigma-algebras and coordinate maps
+
+The one-sided shift, finite coordinate projections, and extensions by default
+coordinates are measurable. The module also relates restrictions and extensions
+on subsystems to measurable reindexing of finite tuples.
+
+Preimages of coordinate generators under evaluation generate the product
+sigma-algebra. In a finite product, boxes of generators suffice if each family
+contains the whole coordinate space. A two-factor example shows that generation
+by boxes can fail without this condition.
+-/
 
 @[expose] public section
 

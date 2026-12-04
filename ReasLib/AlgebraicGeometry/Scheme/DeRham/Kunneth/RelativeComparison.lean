@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Kunneth.Derived
 
+/-!
+# Imports for the relative de Rham Künneth comparison
+
+This module re-exports the derived Künneth setting for two schemes over a
+common base. It brings in derived de Rham pushforwards, external cup products
+over an affine base, and comparison with the de Rham complex of the fiber
+product.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape

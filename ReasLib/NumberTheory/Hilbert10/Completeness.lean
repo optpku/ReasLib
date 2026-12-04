@@ -14,6 +14,28 @@ import ReasLib.NumberTheory.Hilbert10.NormalForm
 import ReasLib.NumberTheory.Hilbert10.RepresentationReduction
 import Mathlib.Computability.Halting
 
+/-!
+# Many-one completeness of polynomial solvability
+
+The Davis–Putnam–Robinson–Matiyasevich theorem gives a polynomial representation
+of each recursively enumerable predicate on the natural numbers. Specializing
+the code of the representing polynomial at the input yields a computable
+many-one reduction to `NatSolvable`, the predicate that a polynomial code has
+a natural-number root. Encoding inputs extends the reduction to any
+`Primcodable` type.
+
+Natural and integer polynomial solvability are recursively enumerable and
+many-one equivalent, with the reduction to integer solvability using the
+four-square theorem. Both problems are therefore many-one complete among
+recursively enumerable predicates, and reducing the halting problem to each
+gives their undecidability.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3, for the textbook context of Hilbert's tenth problem.
+-/
+
 public section
 
 namespace Hilbert10

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterDisplacement
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.PowerTail
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeBounds
 public import Mathlib.Analysis.Normed.Group.Completeness
+
+/-!
+# Uniform bounds on the center tails of two-phase DFP orbits
+
+Summing the full-cycle center drift uses the sixth-power tail of the
+scale sequence and the uniform amplitude bound. The half-cycle displacement
+then controls the intermediate center as well. If the cycle-boundary centers
+converge, the sum of the boundary and intermediate distances to their limit
+is bounded by a common constant times `εⱼ ^ 3` for all sufficiently small
+positive initial scales and all cycles `j`.
+-/
 
 public section
 

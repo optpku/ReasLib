@@ -14,6 +14,14 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 
+/-!
+# Constant sheaves and pushforward on small étale sites
+
+This module re-exports constant sheaves and base change on small étale sites for
+studying pushforward. It also provides the scheme-theoretic language of normality,
+function fields, restriction to opens, and stalks.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

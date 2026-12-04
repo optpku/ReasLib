@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.GeometricMean
@@ -8,6 +14,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Relative accuracy for the barrier subgradient method
+
+The explicit rate term `δ_k` multiplies a sum of square-root and reciprocal
+terms in `k + 1` by a logarithmic factor. It is positive for a positive barrier
+parameter and tends to zero for each fixed nonnegative barrier parameter.
+
+If the average logarithmic loss relative to a positive reference value `ψ⋆`
+is bounded by `δ_k`, the geometric mean of the iterate values is at least
+`ψ⋆ exp(-δ_k)` and hence at least `ψ⋆ (1 - δ_k)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 7.
+-/
 
 open scoped BigOperators
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 public import Mathlib.Analysis.Calculus.FDeriv.Norm
+
+/-!
+# Subdifferential of the Euclidean norm
+
+The Euclidean norm has the closed unit ball as its subdifferential at
+the origin. At a nonzero point it is differentiable, and its
+subdifferential is the singleton containing the normalized point.
+The same piecewise formula is available for the inner-product
+representation of the subdifferential.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

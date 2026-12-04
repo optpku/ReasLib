@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.UniformAt
+
+/-!
+# Uniform fifth-order bounds from vanishing fourth-order jets
+
+For a jointly `C⁵` family of real-parameter paths into a real normed space,
+vanishing Taylor coefficients through degree four at zero give a norm
+bound by `C * |ε| ^ 5`. The constant and the neighborhood of zero can be
+chosen uniformly over a compact set of family parameters by bounding
+the fifth coefficient and the Taylor remainder uniformly.
+-/
 
 public section
 

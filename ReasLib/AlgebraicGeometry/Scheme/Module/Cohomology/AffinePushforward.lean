@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.Affine
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Sheaf cohomology and affine pushforward
+
+This module re-exports the ingredients for higher direct images of
+quasi-coherent sheaves along affine morphisms. Higher direct images are the
+right derived functors of pushforward.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

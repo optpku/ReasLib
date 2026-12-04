@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle.Pullback
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+/-!
+# Rational Chow rings for Chern character comparisons
+
+Tensoring an integral Chow ring with `ℚ` gives its rationalization. This
+module constructs the scalar-extended pullback and the codimension pieces
+as images of the corresponding tensor products. It extends an integral
+cycle-class map to rational cohomology coefficients and transports the map
+along a chosen rational Chow ring isomorphism.
+-/
+
 @[expose] public section
 
 open Algebra.TensorProduct AlgebraicGeometry CategoryTheory

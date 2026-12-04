@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Differen
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ZeroScheme
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.RegularSection
 
+/-!
+# The different and zero schemes of sections of invertible sheaves
+
+This module collects the support theory for the different and the theory of zero schemes
+of sections of invertible module sheaves. These zero schemes are locally principal, and
+the regularity condition on a section is that its map from the structure sheaf be injective.
+The divisor interface relates this condition to being an effective Cartier divisor.
+-/
+
 @[expose] public section
 
 noncomputable section

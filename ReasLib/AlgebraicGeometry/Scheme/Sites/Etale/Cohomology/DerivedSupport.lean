@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Derived étale cohomology and sections with closed support
+
+This module re-exports the derived categories and direct image functors for
+abelian sheaves on small étale sites, together with extension by zero. For a
+closed immersion it provides access to the sheaf of sections that vanish on
+the open complement. It also exposes the induced functors of exact functors
+on derived categories and the functors taking cohomology in a fixed degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

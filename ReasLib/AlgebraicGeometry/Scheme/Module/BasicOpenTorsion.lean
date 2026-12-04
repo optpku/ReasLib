@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
+/-!
+# Scheme modules and principal opens
+
+This module reexports Mathlib's sheaves of modules on schemes and the tilde
+construction, which associates a sheaf on an affine spectrum to a module over
+its coordinate ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

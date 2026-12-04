@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.DiagonalFDeriv
@@ -13,6 +19,24 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Self-concordant functions and barriers
+
+For a convex `C³` function on an open domain, self-concordance bounds the
+absolute third directional derivative by `2M` times the cube of the local
+Hessian norm. Standard self-concordance uses `M = 1`. The module proves
+Hessian positivity and gives rules for positive scaling and weighted sums.
+
+A self-concordant barrier with parameter `ν` also bounds twice the gradient
+pairing minus the Hessian quadratic form by `ν` in every direction. Barrier
+parameters add when summing barriers on the intersection of their domains.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

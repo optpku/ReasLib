@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Aff
 import ReasLib.AlgebraicGeometry.Scheme.Limit.Constructible
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.GeometricallyReduced.Constructible
 
+/-!
+# Geometric reducedness and finite-type approximation
+
+This module re-exports geometric reducedness for schemes and the affine
+finite-type approximation interface. A fiber is geometrically reduced if it
+remains reduced after every extension of its residue field.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

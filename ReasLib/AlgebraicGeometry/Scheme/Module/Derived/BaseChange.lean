@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
 
+/-!
+# Derived base change for scheme modules
+
+This module re-exports the unbounded derived base-change comparison for
+commutative squares of ringed spaces, together with the closed-immersion API
+and the stalkwise notion of Tor independence for schemes over a common base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

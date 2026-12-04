@@ -10,6 +10,16 @@ public import ReasLib.CategoryTheory.Adjunction.LeftExact
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.LocallyCartesianClosed.Sections
 
+/-!
+# Sheaf localization at an object
+
+In a cartesian closed category with finite limits, taking the product with an object
+defines a functor to the slice over that object, using the projection as the structure
+map. Its right adjoint sends a slice object to its object of sections. The product
+functor preserves finite limits, so these functors give a left-exact adjunction with
+the slice as its source.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

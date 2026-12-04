@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleCompon
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
 
+/-!
+# Split rational curves
+
+A `RationalCurve` records a chosen isomorphism from a scheme over a field
+to the projective line over that field. `RationalCurve.ofIso` packages
+such an isomorphism. The module also exports irreducible component,
+normalization, and nodal scheme imports for studying rational components.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

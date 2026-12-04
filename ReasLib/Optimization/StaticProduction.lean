@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -12,6 +13,20 @@ public import Mathlib.Data.Set.Defs
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Tactic.Positivity
+
+/-!
+# Static production and geometric-mean efficiency
+
+A static strategy has a positive output in each period. Its cumulative
+output is the product of these outputs, and its average efficiency is
+their geometric mean. Maximizing the product therefore attains the
+supremum of average efficiency over feasible strategies.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 7.
+-/
 
 @[expose] public section
 

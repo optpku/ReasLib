@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommDualResolution
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 
+/-!
+# Fixed vectors over a noncommutative ring
+
+For a discrete representation on a left `R`-module, `NoncommInvariants.submodule`
+is the submodule of vectors fixed by every group element. Each action map is
+`R`-linear, so the fixed vectors are closed under addition and left scalar
+multiplication over any ring `R`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

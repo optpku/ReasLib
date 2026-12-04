@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Distribution.TestFunction
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Admissible test fields and their divergence
+
+An admissible test field on a Euclidean open set is a continuously
+differentiable vector field with compact support contained in the open set
+and pointwise norm at most one there. Its divergence is the sum of the
+diagonal entries of its Fréchet derivative. The zero field and the negative
+of any admissible field are admissible, and divergence respects zero and
+negation.
+-/
 
 public section
 

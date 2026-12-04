@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
@@ -11,6 +17,22 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Tauto
+
+/-!
+# The Hamiltonian path polytope
+
+The Hamiltonian path polytope of a complete graph is the convex hull of the edge
+incidence vectors obtained from permutations of its vertices. Each path on `n`
+vertices has `n - 1` edges. For `n ≥ 2`, differences of path incidence vectors
+span the zero-sum subspace, so the affine span is exactly the hyperplane with
+coordinate sum `n - 1`. The module computes its dimension and proves how incidence
+vectors behave under vertex relabeling and path reversal.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.7.
+-/
 
 open scoped BigOperators
 

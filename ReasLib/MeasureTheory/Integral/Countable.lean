@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# Countable decompositions of lower integrals
+
+The lower integral of a weight on the fibers of a measurable natural-valued map is
+the sum of the weights times the fiber measures. On the positive real half-line,
+the lower integral splits over consecutive half-open unit intervals.
+
+The module also interchanges the lower integral with a series of almost-everywhere
+nonnegative integrable real functions and bounds the lower integral of an
+extended-natural count by the sum of the outer measures of its strict tails.
+-/
 
 public section
 

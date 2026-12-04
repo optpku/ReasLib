@@ -10,6 +10,16 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.FormalObjectSystem
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Complexes.Category
 
+/-!
+# Formal effectiveness for relatively perfect complexes
+
+This module reexports Noetherian scheme theory, formal systems of compatible
+objects over successive affine stages, and the category of relatively perfect
+complexes with vanishing negative self-Ext on field-valued fibres. These are the
+ingredients for asking whether a compatible system of complexes comes from a
+complex over the spectrum of the inverse-limit ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

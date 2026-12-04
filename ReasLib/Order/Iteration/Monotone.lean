@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Order.Iterate
+
+/-!
+# Comparison with iterates of a monotone map
+
+Let `f` be a monotone endomap of a preorder. If a sequence starts with
+`s 1 ≤ f x` and satisfies `s (n + 1) ≤ f (s n)` for every positive index,
+then `s n ≤ (f^[n]) x` at each positive index.
+
+On a partial order, composing a monotone closure operator with a monotone
+interior operator, applying the closure first, gives an idempotent map.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 10.4.1.
+-/
 
 open Function
 

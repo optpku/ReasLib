@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
@@ -11,6 +17,24 @@ import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumSummable
 import ReasLib.Analysis.Calculus.Gradient.HessianNorm
 import ReasLib.Analysis.Convex.HessianPerturbation
 import ReasLib.Topology.MetricSpace.PairwiseSeparation
+
+/-!
+# Smooth interpolation of alternating planar gradients
+
+An alternating-scale planar sequence embedded isometrically in a Euclidean space
+can be interpolated by the gradient of a smooth perturbation of the standard quadratic.
+The correction is supported in the closed ball of radius `5 * ‖g 0‖ / 4` and is
+constructed from linear bumps with disjoint supports around the prescribed points.
+
+The interpolant has zero gradient and identity Hessian at the origin. Its Hessian
+deviates from the identity by at most a constant times the supremum of the relative
+tangential perturbation sizes.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen,
+  *The Minimum Q-Order of BFGS with Exact Line Search Is One* (2026).
+-/
 
 public section
 

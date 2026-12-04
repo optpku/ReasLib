@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
 public import ReasLib.Analysis.InnerProductSpace.Renormed
+
+/-!
+# Maximal monotonicity under a change of inner product
+
+For a self-adjoint, strongly monotone bounded operator `U`, the
+inverse-weighted inner product is `(x, y) ↦ ⟪U⁻¹ x, y⟫_ℝ`.
+Transporting a set-valued operator to this Hilbert space preserves its graph
+under the identification of underlying vectors. The module characterizes
+maximal monotonicity by testing graph membership with this weighted pairing.
+
+If `A` is maximally monotone in the original Hilbert space, applying `U`
+to the values of `A` gives a maximally monotone operator in the
+inverse-weighted space.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 @[expose] public section
 

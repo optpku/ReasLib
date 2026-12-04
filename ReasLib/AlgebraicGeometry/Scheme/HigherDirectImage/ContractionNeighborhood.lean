@@ -11,6 +11,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.StructureSheafSurjectivity
 
+/-!
+# Neighborhoods for contractions of schemes
+
+For maps `p : X ⟶ S`, `q : Y ⟶ S`, and `f : X ⟶ Y`, a `ContractionNeighborhood` at
+`s` is an open set `V` of `Y` containing the fiber of `q` over `s). Its inverse image
+under `f` is flat over `S`. On `V`, the fibers of `f` have Krull dimension at most one,
+`R¹ f_* 𝒪_X` vanishes, and the structure sheaf map to the pushforward is locally surjective.
+
+The structure also records these last three conditions for every base change of the
+restricted morphism to a scheme over `V`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

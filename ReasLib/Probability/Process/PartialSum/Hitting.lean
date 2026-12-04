@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum.Blocks
 import Mathlib.Tactic.Linarith
+
+/-!
+# First threshold crossings of partial sums
+
+A one-sided hit occurs when a partial sum at an index from `1`
+through `n` reaches a given threshold. The hit event is the disjoint
+union of the events specifying the first crossing index, and its
+indicator is the sum of their indicators.
+
+Each first-crossing event can be read from a measurable set of
+finite prefixes of the increments. This yields null measurability
+when the increments are almost everywhere measurable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension.GenericPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Koszul
 
+/-!
+# Inputs for the upper-shriek fundamental class
+
+This module re-exports the upper-shriek projection-formula interface together with
+locally shifted modules, the conormal sequence for immersions, and determinant maps
+for finite locally free presentations. It also gathers material on smooth and local
+complete-intersection morphisms, pointwise Koszul factorizations, Cohen–Macaulay
+schemes, and generic points of fibers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

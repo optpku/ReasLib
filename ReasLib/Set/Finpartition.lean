@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -6,6 +7,15 @@ module
 
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.Partition.Finpartition
+
+/-!
+# Parts of a sequence of finite partitions
+
+The parts of finite partitions of a sequence of sets can be indexed by pairs
+consisting of a carrier index and a part of its partition. Their union is the
+union of the carrier sets. If the carrier sets are pairwise disjoint, the
+combined family of parts is pairwise disjoint as well.
+-/
 
 public section
 

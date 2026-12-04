@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PredictableSimple
@@ -5,6 +11,21 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+
+/-!
+# The L² closure of predictable simple processes
+
+Square-integrable predictable simple processes are realized in `L²(μ ⊗ dt)`
+on the sample space and nonnegative time, and their classes form a submodule.
+Under a probability measure, the squared pseudonorm of a step representation
+sums the expected squared coefficients weighted by their interval lengths.
+The simple classes are dense in the closure, and deterministic time truncation
+acts on that closure as a continuous linear contraction.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 @[expose] public section
 

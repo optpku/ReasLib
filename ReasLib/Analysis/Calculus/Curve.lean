@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -6,6 +12,18 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.LinearAlgebra.Pi
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+
+/-!
+# Derivatives of curves and positive tangent directions
+
+The chain rule for a curve in a finite real coordinate space expresses the
+velocity of its image by applying the Fréchet derivative to the original
+velocity. In coordinates this is a sum of the coordinate velocities times
+the images of the basis vectors. In a real normed space, the initial
+velocity of a differentiable curve that stays in a set for sufficiently
+small positive times belongs to the positive tangent cone at its starting
+point.
+-/
 
 @[expose] public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Koszul.PrincipalOpen.Quasicoherent
 
+/-!
+# Principal-open Koszul and quasicoherent cohomology tools
+
+This module re-exports the principal-open Koszul tools and the full subcategory of
+quasicoherent module sheaves on a ringed space. It also re-exports the construction
+of full subcategories of derived objects defined by a degreewise cohomology condition.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.BoxIntegral.Riemann
@@ -8,6 +14,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Lebesgue's criterion for Riemann integrability
+
+A bounded real function on a nondegenerate closed interval is Riemann integrable
+in the one-dimensional box model exactly when it is continuous within the interval
+almost everywhere for Lebesgue measure. The necessity proof uses retagging estimates
+to show that each fixed positive oscillation threshold defines a null set.
+
+Riemann integrability also implies Lebesgue integrability and equality of the
+Riemann box integral with both the interval integral and the closed-interval set
+integral. In particular, a strictly positive Riemann integrable function on the
+unit interval has positive integral.
+-/
 
 public section
 

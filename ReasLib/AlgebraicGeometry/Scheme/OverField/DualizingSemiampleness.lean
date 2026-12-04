@@ -18,6 +18,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal.Properties
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.RationalTail
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.PlaneCurve
 
+/-!
+# Imports for semiampleness of dualizing sheaves on curves
+
+This module reexports generation of sheaves, relative very ampleness, and
+tensor powers of invertible sheaves, including the very-ampleness infrastructure
+for genus-zero curves. It also brings together dualizing sheaves and degree
+theory with the geometry of nodal curves, rational tails, and projective
+hypersurfaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

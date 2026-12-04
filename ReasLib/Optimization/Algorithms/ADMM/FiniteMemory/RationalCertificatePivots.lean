@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateLookups
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Positive pivots for the pilot ADMM certificate
+
+The diagonal and lower-column recurrences verify the rational LDL factors on
+the eighteen paired coordinates. The resulting positive-pivot certificate
+uses the uniform pivot bound `1 / 10000000`.
+-/
 
 public section
 

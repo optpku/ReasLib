@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -6,6 +12,16 @@ public import Mathlib.Tactic
 public import ReasLib.Analysis.Calculus.Gradient.Add
 public import ReasLib.Analysis.Calculus.Gradient.SMul
 public import ReasLib.Analysis.Convex.FarkasMixed
+
+/-!
+# Karush–Kuhn–Tucker multipliers
+
+At a differentiable local minimum, suppose every direction annihilating the equality
+gradients and giving nonnegative derivatives for the active inequalities belongs to
+the positive tangent cone of the feasible set. A mixed Farkas lemma then gives
+unrestricted equality multipliers and nonnegative inequality multipliers, with
+complementary slackness and zero gradient of the resulting Lagrangian.
+-/
 
 @[expose] public section
 

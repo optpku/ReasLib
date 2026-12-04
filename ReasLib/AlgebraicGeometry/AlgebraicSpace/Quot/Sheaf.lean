@@ -14,6 +14,16 @@ public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.SpacePoint
 
+/-!
+# Quot functors and the fpqc site
+
+This module reexports the functors of finitely presented quotients and of flat,
+finitely presented quotients with proper support, along with the imports for
+quotient points over algebraic spaces. It also brings together the fpqc topology
+on schemes over an algebraic space, the functors of points of algebraic spaces,
+and the general sheaf and Yoneda constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Opposite

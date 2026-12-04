@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Feasible multipliers for inequality constraints
+
+The feasible dual multipliers form the nonnegative orthant in a finite
+Euclidean space. The coordinate equivalence identifies this set with the
+product of the intervals `[0, ∞)`. A dual objective is maximized at a point
+of the orthant exactly when its value dominates every feasible comparison.
+-/
 
 @[expose] public section
 

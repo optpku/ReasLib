@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.Completion
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.PrincipalQuotient
 public import Mathlib.RingTheory.Henselian
 
+/-!
+# Completion and principal quotients of local rings
+
+This module collects the completion and principal-quotient modules for punctured spectra,
+along with henselian local ring theory. The completion module supplies the morphism of affine
+spectra induced by completion at the maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

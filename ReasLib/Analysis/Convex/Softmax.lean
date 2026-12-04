@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
@@ -7,6 +13,24 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Softmax and entropy on the standard simplex
+
+`softmax_point` normalizes the coordinate exponentials. In positive dimension
+it has strictly positive coordinates summing to one, and it is invariant under
+adding a common constant to the scores.
+
+The softmax point uniquely minimizes the sum of negative entropy and a linear
+term on the standard simplex. The objective gap is a weighted sum of
+logarithmic ratios. Equivalently, the maximum of the linear payoff plus entropy
+is the log-sum-exp of the scores, attained at the softmax point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 16.
+-/
 
 @[expose] public section
 

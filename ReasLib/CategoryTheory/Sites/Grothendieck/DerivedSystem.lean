@@ -9,6 +9,16 @@ module
 public import ReasLib.CategoryTheory.Sites.Grothendieck.Cartesian
 public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedSystem
 
+/-!
+# Cartesian objects and derived systems on simplicial sites
+
+This module re-exports the theory of Cartesian sheaves and derived objects on the
+total site of a fiberwise simplicial site, where the transition comparisons along
+simplex operators are isomorphisms. It also re-exports systems of derived abelian
+sheaves on the individual sites, with transitions along inverse-image functors
+compatible with identities and composition.
+-/
+
 public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor

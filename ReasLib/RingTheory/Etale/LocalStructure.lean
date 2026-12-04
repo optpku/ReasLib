@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Unramified.LocalStructure
 public import ReasLib.RingTheory.Etale.Essential
 
+/-!
+# Local structure of étale algebras
+
+This module re-exports standard étale presentations, local ring homomorphisms,
+and the local structure theory of unramified algebras. It also exposes the
+essentially étale predicates for algebras and ring homomorphisms, which combine
+formal étaleness with essential finite presentation.
+-/
+
 @[expose] public section
 
 universe u v

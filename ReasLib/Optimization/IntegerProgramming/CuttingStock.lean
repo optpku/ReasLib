@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -5,6 +11,17 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Order
+
+/-!
+# Roll-indexed and pattern-based cutting stock
+
+The roll-indexed model uses binary roll-use indicators and natural cut counts
+subject to width limits and demand coverage. The Gilmore–Gomory model counts
+the number of rolls cut to each feasible pattern, with total roll count as
+the objective. The module gives both finitely supported and finite-pattern
+versions and characterizes a single roll as either unused or cut to one
+feasible pattern when item widths are positive.
+-/
 
 public section
 

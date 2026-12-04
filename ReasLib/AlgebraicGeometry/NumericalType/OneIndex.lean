@@ -11,6 +11,19 @@ public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Tactic.Linarith
 
+/-!
+# Numerical types with one component
+
+For a single component the intersection matrix is zero, so the genus is
+`1 + multiplicity * weight * (componentGenus - 1)` over the integers.
+`NumericalType.oneIndex` constructs the type from those three component
+invariants, which also characterize equality with the constructed type.
+
+The genus formula determines the component genus in total genus zero or one.
+For fixed total genus below zero or above one, the resulting factorizations
+bound the data and give finitely many one-component numerical types.
+-/
+
 open scoped BigOperators
 
 namespace NumericalType

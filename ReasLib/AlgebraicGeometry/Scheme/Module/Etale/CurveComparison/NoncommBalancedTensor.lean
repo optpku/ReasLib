@@ -10,6 +10,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+/-!
+# Balanced tensor presentation for group actions
+
+For a left `R`-module `M` with an `R`-linear action of `G`, this file presents
+`R ⊗_{R[G]} M` using the right augmentation action on `R`. The presentation
+quotients the free left `R`-module on the vectors of `M` by the zero, additivity,
+scalar, and group action relations.
+
+The evaluation map sends each generator to its class in the usual coinvariant
+quotient. Equivariant maps act on the free generators, and the tensor quotient
+is finite when both `R` and `M` are finite.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

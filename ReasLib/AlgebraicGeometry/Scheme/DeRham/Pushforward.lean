@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Coefficients
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Pushforward of relative de Rham complexes
+
+This module re-exports relative de Rham complexes and the derived direct
+image of modules on ringed spaces. It also collects Čech coefficients,
+coherence of higher direct images, and the full subcategory of derived
+modules on a scheme whose cohomology sheaves are quasicoherent.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,19 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import Mathlib.Data.PNat.Notation
 public import ReasLib.Optimization.StochasticOracle
+
+/-!
+# The SPIDER gradient estimator
+
+At refresh indices, SPIDER averages a fresh batch of stochastic gradients.
+Between refreshes it adds an average of gradient differences, evaluating each
+difference at the two successive points with the same sample.
+
+The estimator is radially clipped to a Euclidean ball. Clipping is measurable
+and cannot increase the distance to a true gradient lying in the ball. The
+module also defines the estimation error and the sufficient inner batch-size
+threshold used to control accumulated error.
+-/
 
 public section
 

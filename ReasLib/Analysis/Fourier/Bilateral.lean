@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+
+/-!
+# Bilateral Fourier synthesis
+
+Fourier synthesis is a complex linear isometry from square-summable sequences on `ℤ`
+onto `L²` of the unit additive circle with Haar probability measure. The Fourier
+coefficients recover the input sequence, and Parseval's identities identify sequence
+norms and inner products with circle integrals.
+
+Delaying a sequence by `j` sends its `k`th coordinate to the old coordinate at `k - j`.
+Under synthesis this delay becomes multiplication by the `j`th Fourier character,
+which yields shifted inner-product formulas and preserves the norm.
+-/
 
 @[expose] public section
 

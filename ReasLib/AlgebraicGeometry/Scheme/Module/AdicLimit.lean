@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.InverseSystem.Cone
 public import ReasLib.CategoryTheory.NatTrans.Arrow
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Adic limits of scheme modules
+
+This file sets up an ideal sheaf on a scheme and a sequential inverse system
+of modules on that scheme. It brings together ideal actions on sheaves of
+modules, finite-type ideal sheaves, and cones over sequential inverse systems
+for the study of adic limits.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

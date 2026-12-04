@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.PrefixState
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.CoordinatewiseMinimum
+
+/-!
+# Recovering block minimizers at cluster points
+
+Strict competitor recovery transports a feasible, strictly improving
+block replacement at a limiting base point to feasible improvements at
+nearby bases. Subsequence refinements through the intermediate states
+of a sweep use this condition to recover block minimizers at the limit.
+
+For a lower semicontinuous objective continuous on its effective domain,
+bounded real sublevel sets, subsingleton block argmins, and strict
+competitor recovery yield a bounded trajectory whose cluster points are
+coordinatewise minima.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

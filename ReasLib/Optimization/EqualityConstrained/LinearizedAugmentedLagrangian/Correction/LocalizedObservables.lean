@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.LocalizedState
@@ -8,6 +14,21 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Localized observables for the corrected estimator
+
+The squared raw SPIDER error and squared corrected displacement are
+counted on the survival event and set to zero elsewhere. The raw-error
+observable is measurable in the localized pre-batch state and the fresh
+batch. On active states it gives a centered batch average at a refresh,
+or the previous error plus a centered difference-batch increment at an
+update, with the resulting norm squared.
+
+The module also bounds the statewise update moment and controls the
+expected squared active displacement by the corresponding stopped
+base-step moment.
+-/
 
 public section
 

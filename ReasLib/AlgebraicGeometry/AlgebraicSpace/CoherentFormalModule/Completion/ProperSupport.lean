@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.Noetherian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.IdealPower.Affine.QuasiCoherent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CoherentFormalModule.ProperSupport
 
+/-!
+# Proper support and adic completion of coherent modules
+
+The setting is an algebraic space over a Noetherian ring complete for an ideal `I`.
+The imports provide ideal-power and adic completion tools and the proper-support
+conditions for coherent modules and coherent formal modules. For a coherent
+formal module, proper support is tested on its first stage, over the reduction
+modulo `I`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

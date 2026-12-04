@@ -11,6 +11,15 @@ public import ReasLib.RingTheory.Kaehler.DeRham.Connection.QuotientBaseChange
 public import ReasLib.LinearAlgebra.UniversallyInjective
 public import Mathlib.Algebra.Homology.Homotopy
 
+/-!
+# Tools for split base change of connections
+
+This module re-exports termwise scalar multiplication on the de Rham terms of a
+connection and the compatibility of derivations into quotient differentials under
+base change. It also re-exports universally injective linear maps and homotopies
+of complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

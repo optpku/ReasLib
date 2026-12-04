@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
@@ -13,6 +19,19 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
+
+/-!
+# Partition-average densities and absolute continuity
+
+For finite measures `μ` and `ν`, a finite measurable partition defines a
+piecewise constant density. On each cell `C` the density is the ratio
+`ν(C) / μ(C)`, with value zero on cells of zero reference mass.
+
+Absolute continuity of `ν` with respect to `μ` is equivalent to uniform
+integrability of these densities in `L¹(μ)` together with the requirement
+that every density integrate to the total mass of `ν`. The module also
+relates this criterion to total continuity.
+-/
 
 @[expose] public section
 

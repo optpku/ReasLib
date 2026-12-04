@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -14,6 +20,20 @@ public import ReasLib.MergeRecovery.PrivateAccess
 public import ReasLib.Optimization.Algorithms.ADMM.EnergyConvergence
 public import ReasLib.Optimization.Algorithms.ADMM.PotentialDescent
 public import ReasLib.Optimization.Algorithms.ADMM.Scheme
+
+/-!
+# Internal context for convex ADMM convergence
+
+The private orbit structure packages two real-valued convex objectives,
+a linear equality constraint on the two blocks, and the ADMM iterates in
+real Hilbert spaces. It includes a positive penalty and a relaxation
+parameter between zero and the golden ratio.
+
+The module extracts the two augmented-Lagrangian minimization steps and
+the multiplier recurrence. It also identifies the Hilbert-space KKT
+conditions, written using adjoints and inner-product subgradients, with
+the dual-space formulation of `ADMM.IsKKT`.
+-/
 
 noncomputable section
 

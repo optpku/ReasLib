@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover.Small
 public import ReasLib.CategoryTheory.Sites.Derived.Sections.MayerVietoris
 
+/-!
+# Mayer–Vietoris squares on the affine Zariski site
+
+For an affine open `U` and sections `f` and `g` on it, `standardOpenSquare` forms
+the commutative square of inclusions of the basic opens `D(f)` and `D(g)` into
+`U`, with intersection `D(f * g)`. The predicate `IsStandardOpenSquare`
+characterizes squares of this form in which the two basic opens cover `U`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

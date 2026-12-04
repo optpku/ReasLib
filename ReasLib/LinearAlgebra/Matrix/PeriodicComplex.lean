@@ -12,6 +12,15 @@ public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Ring.Parity
 
+/-!
+# Period-two differentials over a principal quotient
+
+Given square matrices `A` and `B` over a commutative ring `R`,
+`Matrix.periodicDiff` defines a family of endomorphisms of the finite free module over
+`R ⧸ (f)`. In even integer degrees it acts by the reduction of `B` and in odd
+degrees it acts by the reduction of `A`.
+-/
+
 @[expose] public section
 
 noncomputable section

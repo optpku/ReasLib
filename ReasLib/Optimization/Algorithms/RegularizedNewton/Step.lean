@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
@@ -5,6 +11,23 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
 public import ReasLib.Topology.Maps.WellPosed
+
+/-!
+# The regularized Newton step
+
+The shifted Hessian adds a scalar multiple of the identity to the Hessian.
+When the shifted operator is invertible, the regularized Newton solve returns
+the vector it sends to the gradient. The Levenberg–Marquardt step subtracts
+this vector from the current point.
+
+In Euclidean coordinates the shifted operator is represented by the Hessian
+matrix plus the same scalar shift. Its inverse yields the matrix formula for
+the step, and positive definiteness suffices for invertibility.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 4.
+-/
 
 public section
 

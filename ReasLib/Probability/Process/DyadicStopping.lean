@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Filtration
@@ -5,6 +11,20 @@ public import ReasLib.Topology.NNReal
 public import Mathlib.Probability.Process.Stopping
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Data.Nat.Choose.Bounds
+
+/-!
+# Dyadic approximation of stopping times
+
+Rounding a finite stopping time up to the dyadic mesh gives a countably valued
+stopping time within one mesh width of the original. The approximations decrease
+pointwise to the original time. Their stopping-time σ-algebras form a decreasing
+family whose intersection is the original stopping-time σ-algebra when the
+filtration is right-continuous.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

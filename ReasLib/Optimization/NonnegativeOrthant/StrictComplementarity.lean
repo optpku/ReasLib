@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import ReasLib.Optimization.Constraints.StrictComplementarity
 public import ReasLib.Optimization.NonnegativeOrthant.CriticalPoint
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Strict complementarity on the nonnegative orthant
+
+`NonnegativeOrthant.StrictComplementarity` specializes active-set strict
+complementarity to coordinate constraints. It requires the objective gradient to
+have a strictly positive component at each zero coordinate. At an orthant
+critical point, failure of this condition is equivalent to the existence of a
+coordinate where both the point and its gradient vanish.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

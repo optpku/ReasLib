@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -11,6 +12,23 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The central path of a linear program
+
+A central-path point is a strictly feasible primal-dual triple `(x, λ, s)`
+whose coordinatewise products `x i * s i` all equal the same positive
+parameter. The residual map records the primal and dual equation residuals
+and these complementarity products.
+
+At a fixed parameter, the central-path point is unique if the transpose
+of the constraint matrix acts injectively on the dual multipliers.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 public section
 

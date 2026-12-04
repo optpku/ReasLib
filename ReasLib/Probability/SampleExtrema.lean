@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.CDF
 public import Mathlib.Probability.HasLaw
 import Mathlib.MeasureTheory.Order.Lattice
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Distributions of finite sample extrema
+
+This module defines the pointwise maximum and minimum of a finite nonempty family
+of real random variables. For independent variables, the CDF of the maximum is
+the product of the marginal CDFs. The probability that the minimum exceeds a
+threshold is the product of the marginal probabilities of exceeding it.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

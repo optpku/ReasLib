@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.ChebyshevTree512
 import Mathlib.Data.Fintype.Fin
+
+/-!
+# First-kind Chebyshev recurrence for starting degrees 415 through 430
+
+The coefficient rows in the degree-512 lookup tree satisfy
+`T_(n+2) = 2 * X * T_(n+1) - T_n` for `415 ≤ n ≤ 430`. The lists store
+coefficients in ascending order of powers, so prepending a zero shifts a row by
+one power of `X`. The coefficient addition pads the shorter list with zeros.
+-/
 
 public section
 

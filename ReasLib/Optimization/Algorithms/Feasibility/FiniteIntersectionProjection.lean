@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTA
+
+/-!
+# Dual methods for projection onto a finite intersection
+
+The primal point is reconstructed by adding the target point to the sum of the dual
+blocks. Each dual update uses the metric projection of a shifted primal point onto
+its own closed convex set. The basic method reconstructs from the current dual
+blocks, and the fast method uses extrapolated blocks with the FISTA recurrence.
+In a nontrivial space, the admissible parameter `L` is at least the number of sets.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

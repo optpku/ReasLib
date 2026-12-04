@@ -8,6 +8,17 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Hypercover.Zero
 
+/-!
+# Sites defined by indexed covering families
+
+`PreZeroHypercover.IsSite` gives axioms for a collection of indexed families of
+arrows with a common target. Each isomorphism gives a singleton covering family,
+and replacing each member of a covering family by a covering family of its domain
+gives a cover by the composite arrows. Pulling back a covering family along any
+arrow into its target gives a covering family with the same index type. The last
+axiom supplies the individual pullbacks and their projections.
+-/
+
 @[expose] public section
 
 universe w v u

@@ -24,6 +24,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Basic
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 
+/-!
+# Locally constant module coefficients on curves
+
+This module brings together the small étale site and cohomology of module
+sheaves, including the action of coefficient scalars on cohomology. It also
+exports étale morphisms and the connectedness, dimension, and finiteness
+conditions used in the curve setting over an algebraically closed field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory GrothendieckTopology

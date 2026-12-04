@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Complex.PolarPrincipalDistance
+
+/-!
+# Stability of polar distance bounds under perturbations
+
+For two complex polar points whose radii are bounded below by a positive
+number, their distance controls both the radial separation and the
+absolute principal angular separation scaled by twice the lower radius
+bound divided by `π`. The triangle inequality gives the same lower bound
+for perturbed points after subtracting the sum of the two perturbation
+bounds.
+-/
 
 public section
 

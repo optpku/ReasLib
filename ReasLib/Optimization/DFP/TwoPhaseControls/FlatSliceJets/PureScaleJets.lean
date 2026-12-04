@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,20 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.SecondLegS
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.ScaleStationaryAssembly
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.GermCongruence
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Pure-scale and weighted jets of the two-leg DFP map
+
+On the scale axis `(ε, 2, 1)`, the normalized radius, recovered shape,
+and high eigenvalue factor have explicit Taylor polynomials through
+degree four. The first two have cubic and quartic corrections, and the
+high factor has only a cubic correction through that order.
+
+Vanishing of the scale derivative on the zero-scale slice removes the
+mixed Hessian contribution. The scale-axis and flat transverse jets then
+give the full weighted jets for arbitrary cubic and quartic transverse
+coefficients.
+-/
 
 public section
 

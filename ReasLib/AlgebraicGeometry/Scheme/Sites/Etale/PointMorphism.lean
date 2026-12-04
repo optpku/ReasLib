@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.CategoryTheory.Sites.Point.Category
 
+/-!
+# Morphisms of geometric points on the small étale site
+
+A morphism of geometric points over a scheme induces a morphism of the
+corresponding site points. On étale neighborhoods, the induced functor
+takes a lift of the target point to a lift of the source point by
+precomposition.
+-/
+
 open CategoryTheory Opposite
 open AlgebraicGeometry
 

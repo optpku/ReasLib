@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.HasLawExists
+
+/-!
+# Realizing prescribed laws by independent random variables
+
+`IndependentRealLawFamily` records a finite family of measurable real-valued
+random variables on a common probability space, together with their prescribed
+laws and mutual independence. Every finite family of real probability measures
+admits such a realization.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

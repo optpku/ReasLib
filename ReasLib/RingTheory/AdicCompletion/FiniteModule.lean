@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 
+/-!
+# Adic completion of finite modules
+
+This module re-exports the comparison map from the tensor product of a module
+with the completed base ring to the completed module. The map is surjective
+for finite modules and is an isomorphism for finite modules over a Noetherian
+ring. The import also provides flatness of the completion of a Noetherian ring.
+-/
+
 @[expose] public section
 
 universe u v

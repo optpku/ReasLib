@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,18 @@ public import ReasLib.Analysis.Calculus.Deriv.GlobalInverse
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+
+/-!
+# Derivative bounds for global inverses on the real line
+
+A uniform positive lower bound on the derivative of a smooth real
+function gives a reciprocal bound for the first derivative of its inverse.
+Bounds on the second and third derivatives of the original function give
+explicit bounds at those orders for the inverse. For a family with a
+common positive lower bound and common higher derivative bounds, the
+Faà di Bruno formula yields bounds for the inverse derivatives that are
+uniform across the family through the available smoothness order.
+-/
 
 public section
 

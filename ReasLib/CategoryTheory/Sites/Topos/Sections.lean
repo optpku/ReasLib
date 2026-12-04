@@ -11,6 +11,16 @@ public import ReasLib.CategoryTheory.Sites.Topos.Morphism
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
+/-!
+# Imports for sections of sheaves on topoi
+
+This module re-exports the left-exact adjunctions that model morphisms of topoi
+and the inverse and direct images of sheaves of modules along such morphisms.
+It also exposes products in the category of types and the Mathlib API for
+functors that preserve terminal objects. Global sections of a sheaf of types
+are morphisms from the terminal sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

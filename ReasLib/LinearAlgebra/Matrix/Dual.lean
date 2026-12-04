@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yuhao Jiang, Zaiwen Wen, Zhiyan Wang, Yijie Wang, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -6,6 +12,25 @@ public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# Dot products and matrix dual maps
+
+Every real linear functional on a finite coordinate space is a dot product
+with its values on the standard basis. The module gives the corresponding
+coordinate formulas for affine functionals and for linear functionals on a
+coordinate space times an extra real coordinate. A dot product with a nonzero
+vector takes every real value.
+
+Under the dot-product equivalence with the algebraic dual, the dual map of
+matrix-vector multiplication is multiplication by the transpose. Its range
+corresponds to the range of the transpose.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 2 and 4.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 2, 12, and 15.
+-/
 
 @[expose] public section
 

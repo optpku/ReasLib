@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.DiscountedCorrelation
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagSupply
 import Mathlib.Tactic.Ring
+
+/-!
+# Discounted lag supply as a coordinate pairing
+
+The two-direction lag supply is the sum of its scalar coordinate terms.
+Discounted square summability of the point and subgradient histories gives
+summability of each weighted coordinate supply.
+
+After extending the histories by zero to integer time, each discounted
+coordinate total is a linear combination of the zero-lag correlation and two
+mixed-delay correlations. The two mixed terms delay the point and the
+subgradient respectively and carry the same power of the discount.
+-/
 
 @[expose] public section
 

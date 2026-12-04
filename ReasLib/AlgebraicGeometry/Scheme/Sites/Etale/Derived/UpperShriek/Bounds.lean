@@ -11,6 +11,17 @@ public import ReasLib.CategoryTheory.DerivedCategory.Bounded
 public import ReasLib.CategoryTheory.Triangulated.TStructure.Functor.Bounds
 public import Mathlib.GroupTheory.Torsion
 
+/-!
+# Cohomological bounds for upper shriek
+
+This module sets up the compactification context for studying the
+cohomological bounds of upper shriek with the standard t-structure on
+derived categories of small étale module sheaves. For a separated
+finite-type morphism between quasi-compact quasi-separated schemes,
+it fixes a compactification and assumes the Kan extension along the
+open immersion and right derivability of the proper direct image.
+-/
+
 @[expose] public section
 
 open CategoryTheory

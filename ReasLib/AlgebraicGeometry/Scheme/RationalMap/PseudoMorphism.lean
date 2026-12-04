@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure.Reduced
 
+/-!
+# Pseudo-partial maps of schemes
+
+A pseudo-partial map is a morphism defined on a scheme-theoretically dense open
+subscheme of its source. It can be restricted to a smaller scheme-theoretically
+dense open. Two pseudo-partial maps agree if their restrictions to a common
+scheme-theoretically dense open coincide.
+-/
+
 @[expose] public section
 
 noncomputable section

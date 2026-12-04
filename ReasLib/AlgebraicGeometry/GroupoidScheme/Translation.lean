@@ -9,6 +9,19 @@ module
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import ReasLib.AlgebraicGeometry.GroupoidScheme
 
+/-!
+# Left translation in a groupoid scheme
+
+A section of the source map chooses an arrow out of each object. Left translation
+composes each arrow with the chosen arrow out of its target, giving an endomorphism
+of the arrow scheme over the base.
+
+When the object scheme is the spectrum of a field, a point of the arrow scheme
+gives a source section if its residue-field spectrum maps isomorphically to the
+object scheme via the source. This section passes through the chosen point and
+defines left translation at that point.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -14,6 +14,16 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
+/-!
+# The diagonal of a group scheme
+
+For a group scheme `G` over `S`, the difference morphism sends a pair
+`(g₁, g₂)` to `g₁⁻¹g₂`. Pulling back the identity section along this morphism
+gives the diagonal `G ⟶ G ×ₛ G`. Consequently, a closed immersion or
+quasi-compactness of the identity section gives the corresponding property
+of the diagonal, and hence separatedness or quasi-separatedness over `S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

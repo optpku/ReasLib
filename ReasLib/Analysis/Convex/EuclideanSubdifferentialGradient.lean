@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.SubdifferentialGradient
+
+/-!
+# Euclidean subdifferentials and gradients
+
+A real-valued convex function on a finite-dimensional real inner product space is
+differentiable at a point exactly when its Euclidean subdifferential there is a singleton.
+The sole subgradient is the gradient. For a differentiable convex function transported to
+real coordinates, the coordinate gradient represents its unique supporting linear functional.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

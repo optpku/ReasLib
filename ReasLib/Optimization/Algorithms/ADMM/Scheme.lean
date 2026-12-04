@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MergeRecovery.PrivateAccess
 public import ReasLib.Optimization.Duality.AugmentedLagrangian
+
+/-!
+# The relaxed two-block ADMM scheme
+
+An ADMM orbit alternates exact minimization of the augmented Lagrangian in
+two blocks, using the newly computed first block in the second minimization.
+The multiplier then advances by the equality residual scaled by the penalty
+and relaxation parameters.
+
+The KKT predicate records equality feasibility and the two subgradient
+conditions obtained by pulling the multiplier back along the constraint maps.
+The quadratic potential measures the multiplier error, the second-block image
+error, and the combined constraint image error relative to a comparison triple.
+-/
 
 @[expose] public section
 

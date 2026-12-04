@@ -15,6 +15,23 @@ public import Mathlib.MeasureTheory.Measure.Module
 public import Mathlib.MeasureTheory.Measure.OuterMeasure
 public import Mathlib.MeasureTheory.Measure.Sum
 
+/-!
+# Null measurability and completion
+
+A set is null-measurable for a measure if it is almost everywhere equal to
+a measurable set. Equivalently, it is the union of a measurable set and
+a null set. Such sets are Carathéodory measurable for the induced outer
+measure.
+
+The completion is the unique complete measure on the null-measurable
+σ-algebra that agrees with the original measure on its measurable sets.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Chapter 7.
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 1.
+-/
+
 set_option backward.isDefEq.respectTransparency false
 
 namespace MeasureTheory.Measure

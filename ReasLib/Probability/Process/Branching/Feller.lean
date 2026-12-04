@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.TransitionLaw
@@ -9,6 +15,20 @@ import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Feller branching transition kernels
+
+A Feller branching kernel row started at `x` has Laplace transform
+`exp (-x * λ / (1 + t * λ))` at time `t`, the Cox–Ingersoll–Ross
+transform at coefficient two. This identity gives mass one, the Dirac row
+at time zero, and composition by addition of times. Such a family forms a
+Markov semigroup and admits a time-homogeneous Markov process realization.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

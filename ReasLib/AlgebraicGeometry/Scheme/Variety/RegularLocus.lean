@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Imports for the regular locus of a variety
+
+This module reexports regularity of schemes, varieties over a field,
+and the J-2 setup for schemes locally of finite type. The regular locus
+consists of the points with regular local rings, and the J-2 condition
+concerns openness of regular loci on schemes of finite type over the base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Algebra.Order.Archimedean.Defs
+
+/-!
+# Primal-dual smoothing parameters
+
+The two smoothing parameters scale the weighted coupling norm by the square
+roots of the reciprocal prox-budget ratios. For the case with zero smooth
+part, the module records formulas for the smoothing parameter and smoothness
+constant at a prescribed accuracy and bounds the resulting real iteration
+threshold by a natural index plus one.
+-/
 
 namespace ReasLib.Optimization.Duality
 

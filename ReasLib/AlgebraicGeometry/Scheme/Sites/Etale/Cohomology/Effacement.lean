@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Leray
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 
+/-!
+# Effacement setup for abelian étale cohomology
+
+This module re-exports étale Leray cohomology, inverse image of abelian
+étale sheaves, and the local torsion condition. It also re-exports affine
+schemes and closed immersions for the geometric setup.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ConcreteCategory

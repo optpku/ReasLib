@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvex.Seminorm
 public import Mathlib.Topology.MetricSpace.Lipschitz
 import ReasLib.Analysis.Normed.QuadraticBounds
+
+/-!
+# Distance to a minimizer of a Lipschitz strongly convex function
+
+For a function that is `μ`-strongly convex and `M`-Lipschitz on a set, with
+`μ > 0`, every point in the set lies within distance `2 * M / μ` of any
+minimizer in the set. Quadratic growth bounds the objective gap below and
+Lipschitz continuity bounds it above. The module also gives the whole-space
+version for a globally Lipschitz function.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 3.
+-/
 
 public section
 

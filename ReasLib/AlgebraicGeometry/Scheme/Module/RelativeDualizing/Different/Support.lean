@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.TraceSec
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Local
 
+/-!
+# Imports for the support of the different
+
+This module collects the scheme-theoretic support and annihilator constructions for the
+different, together with trace constructions for relative dualizing modules. It also
+exports étale morphisms and the pointwise unramified conditions defined using compatible
+affine neighborhoods in the source and target.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory SheafOfModules

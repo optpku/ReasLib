@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+/-!
+# Vertex deletion and induced subgraphs
+
+A simple graph `H` on the same vertex type as `G` with `H ≤ G` gives a
+full-vertex subgraph of `G`. Deleting a vertex set from this subgraph
+gives a graph isomorphic to the graph induced by `H` on the complementary
+vertex set. Consequently, either graph is a tree exactly when the other is.
+-/
 
 public section
 

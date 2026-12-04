@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+/-!
+# Adjoining two edges at a root
+
+A graph on vertices other than a chosen root extends to the ambient
+vertex type by making the root isolated. After adjoining two ambient
+edges, the resulting edge set consists of the lifted original edges
+and the two added edges. If both added edges are distinct and incident
+to the root, the root has degree two.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.1.1.
+-/
 
 public section
 

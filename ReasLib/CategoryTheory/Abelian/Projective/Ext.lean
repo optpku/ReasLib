@@ -10,6 +10,14 @@ public import ReasLib.CategoryTheory.Abelian.Projective.Characterizations
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import Mathlib.Data.List.TFAE
 
+/-!
+# Projective objects, projective dimension, and Ext
+
+This module re-exports categorical projectivity and Mathlib's projective dimension
+theory, including its connection with vanishing of higher `Ext` groups in abelian
+categories. It also re-exports list-based statements of equivalence via `List.TFAE`.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Abelian

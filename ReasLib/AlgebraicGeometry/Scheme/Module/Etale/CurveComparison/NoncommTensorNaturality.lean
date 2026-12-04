@@ -7,6 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommSourceTarget
 
+/-!
+# Curve comparison imports for tensor naturality
+
+This module re-exports the comparison source and target interfaces for
+finite coefficient rings, formulated over the completed group ring of the
+absolute Galois group. These are the inputs to the naturality comparison.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

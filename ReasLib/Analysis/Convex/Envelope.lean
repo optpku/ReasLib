@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Data.EReal.Function
+
+/-!
+# Lower semicontinuous convex envelopes
+
+The lower semicontinuous convex envelope is the greatest lower semicontinuous convex minorant
+of an extended-real-valued function. On a complete real inner product space, its real-height
+epigraph is the closed convex hull of the original epigraph. For a proper convex function
+with an open effective domain and continuous values there, the envelope agrees with the
+function on that domain and uses the liminf from within the domain on its boundary.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

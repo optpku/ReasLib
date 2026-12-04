@@ -9,6 +9,15 @@ module
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Finite generation of the rational function field
+
+The rational function field `RatFunc k` is generated as a field over `k` by
+the single element `X`. This gives an `Algebra.EssFiniteType` instance. The
+extension is infinite-dimensional over `k`: a finite-dimensional field
+extension would be algebraic, whereas `X` is transcendental over `k`.
+-/
+
 @[expose] public section
 
 namespace RatFunc

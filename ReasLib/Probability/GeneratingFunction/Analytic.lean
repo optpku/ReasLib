@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GeneratingFunction
@@ -10,6 +16,25 @@ public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Analytic properties of probability generating functions
+
+The real probability generating function of a mass function on the natural
+numbers has a power series on the open unit ball. Summability at a positive
+argument greater than one gives a larger ball of convergence. The module
+gives series for the iterated derivatives, whose left limits at one recover
+the factorial moments as extended nonnegative reals.
+
+The generating function determines the law, and the module gives uniqueness
+criteria using samples or, under the larger-radius hypothesis, derivatives at
+one. For offspring laws, it also relates the limiting first derivative to the
+mean and proves strict convexity when there is positive mass above one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 public section
 

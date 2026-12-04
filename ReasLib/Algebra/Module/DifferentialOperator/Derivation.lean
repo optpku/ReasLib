@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Derivation.Basic
 public import ReasLib.Algebra.Module.DifferentialOperator.Basic
 
+/-!
+# Module derivations
+
+For a commutative ring `A`, an `A`-module `M`, and a derivation `θ : Derivation ℤ A A`,
+`LinearMap.IsModuleDerivation D θ` expresses the Leibniz rule for a `ℤ`-linear
+endomorphism `D` of `M`: applying `D` to `a • x` gives `a • D x + θ a • x`.
+-/
+
 @[expose] public section
 
 universe u v

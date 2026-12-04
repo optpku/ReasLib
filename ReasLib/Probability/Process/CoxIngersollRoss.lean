@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Group.PosPart
@@ -11,6 +17,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cox–Ingersoll–Ross coefficients and the zero-drift transform
+
+The drift and diffusion coefficients are `a (b - x⁺)` and `sqrt (γ x⁺)`.
+For the zero-drift case the module defines the Laplace transform
+`exp (-λ x / (1 + (γ / 2) * λ * t))`, with the Feller branching normalization
+at `γ = 2`. If a nonnegative random variable has this transform, then for
+positive `γ` and `t` its mass at zero is `exp (-2 * x / (γ * t))`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 26.
+-/
 
 @[expose] public section
 

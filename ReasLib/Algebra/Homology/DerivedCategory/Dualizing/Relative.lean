@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.P
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.RingTheory.Algebra.TensorProduct.Multiplication
 
+/-!
+# Imports for relative dualizing complexes
+
+This module gathers finite presentation of algebras, relative perfect
+complexes, derived internal Hom, and derived extension of scalars. It also
+exports the algebra and module structures induced by multiplication from
+an algebra's tensor square to the algebra itself.
+-/
+
 @[expose] public section
 
 open CategoryTheory

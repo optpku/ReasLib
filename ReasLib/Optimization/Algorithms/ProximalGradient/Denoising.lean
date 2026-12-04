@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.Denoising
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 public import ReasLib.Optimization.Proximal.Quadratic
+
+/-!
+# Primal recovery for identity-map denoising
+
+For the denoising objective with quadratic data fidelity and identity
+forward map, completing the square converts the primal argmax at a
+dual point `w` into the proximal set of the regularizer at `d + w`,
+where `d` is the observed datum.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import ReasLib.GroupTheory.FoxDerivation
 public import Mathlib.GroupTheory.SemidirectProduct
+
+/-!
+# The Fox triangular representation
+
+The differential module is the free left module over the integral
+group ring of a free group, with one basis vector `dx` per generator
+`x`. The triangular representation sends `x` to `(dx, x)` in the
+semidirect product of the additive differential module by the free
+group, acting through left multiplication on the coefficients.
+
+For a word `w`, the first coordinate is its universal Fox
+differential and the second is `w` itself. Projection to the second
+coordinate makes the representation faithful.
+-/
 
 noncomputable section
 universe u

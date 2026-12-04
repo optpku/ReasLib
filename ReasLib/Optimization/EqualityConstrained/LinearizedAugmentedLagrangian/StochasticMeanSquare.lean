@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticLyapunov
@@ -8,6 +14,20 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Primal-step and gradient-error mean squares
+
+Summing the Lyapunov descent over an admissible prefix bounds the expected
+sum of squared primal steps by an initial allowance `D₀` plus `D₁` times the
+expected sum of squared projected-gradient errors. A sufficiently large SPIDER
+update batch makes the coupled error coefficient at most one half.
+
+On a prefix of length `K ≥ 2`, the average squared gradient error is at most
+`2σ²/B + D₀/(D₁ K)` and the average squared step is at most
+`2D₁σ²/B + 2D₀/K`, where `σ` is the oracle noise level and `B` the refresh
+batch size. These bounds also hold for almost-surely admissible prefixes.
+-/
 
 public section
 

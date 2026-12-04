@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.DesnanotJacobi
 public import ReasLib.LinearAlgebra.Matrix.DetModTwo
 public import ReasLib.Optimization.Algorithms.ADMM.Period48Matrix
 import Mathlib.Tactic.NormNum
+
+/-!
+# Fraction-free elimination for the period-48 matrix
+
+The Bareiss recurrence eliminates the integer matrix `2K - I₉₆`.
+The Desnanot–Jacobi identity identifies active entries with bordered minors
+and shows that each integer division is exact. The diagonal pivots are the
+leading principal determinants, which are odd by reduction modulo two.
+A scalar recurrence computes the same entries and ordered pivots as the matrix
+recurrence and supports continuing a run from a given offset.
+-/
 
 @[expose] public section
 

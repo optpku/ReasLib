@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.Denoising
 public import ReasLib.Algebra.BigOperators.FiniteSum
 public import ReasLib.Analysis.Matrix.TotalVariation.Diagonal
+
+/-!
+# Isotropic total-variation denoising on a grid
+
+The objective adds weighted isotropic total variation to half the squared
+Frobenius distance from the data. On a nonempty rectangular grid the
+variation pairs horizontal and vertical differences in the interior and
+uses absolute differences on the last row and column. A second formula
+splits the variation into three diagonal components for the dual block
+model.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

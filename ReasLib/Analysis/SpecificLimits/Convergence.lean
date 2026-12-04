@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Topology.MetricSpace.Basic
+
+/-!
+# Pointwise and uniform convergence
+
+This module defines pointwise and uniform convergence for sequences of
+functions taking values in a metric space, using the natural-number filter
+`atTop`. Uniform convergence implies pointwise convergence, and both
+notions are preserved under restriction to an arbitrary subset.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 3.2.
+-/
 
 @[expose] public section
 

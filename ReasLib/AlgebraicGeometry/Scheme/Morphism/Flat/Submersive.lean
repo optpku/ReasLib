@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Submersive
 
+/-!
+# Flat and submersive morphisms
+
+This module re-exports flatness and submersiveness for scheme morphisms. A submersive
+morphism induces a quotient map on the underlying spaces. Universal submersiveness
+requires this property after every base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

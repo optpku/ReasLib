@@ -13,6 +13,15 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Module Tor and ideal quotients
+
+This module re-exports notation for Tor of modules over a commutative ring,
+along with the abelian category structure and projective objects of the module
+category. It also re-exports the theory of mapping and pulling back ideals,
+quotient rings by ideals, and the definitions of Noetherian rings and modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+/-!
+# Quasi-splitting hypotheses for groupoid schemes
+
+`GroupoidScheme.IsQuasiSplittingSituation` packages the hypotheses at a point
+of the object scheme. The source and target maps are separated and locally
+of finite type, and the source map is quasi-finite at the identity arrow
+of that point.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

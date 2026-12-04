@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Smoothness of affine maps in finite dimension
+
+An affine map from a finite-dimensional real normed space to a real normed
+space is smooth. Finite dimensionality gives continuity of the affine map,
+so the smoothness theorem for continuous affine maps applies.
+-/
 
 public section
 

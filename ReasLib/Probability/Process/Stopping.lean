@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.Stopping
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Algebra.Order.Sub.WithTop
 import Mathlib.Tactic.NormNum
+
+/-!
+# Stopping times and stopped processes
+
+This module gives a discrete stopping-time criterion using level sets, proves
+measurability of adapted processes evaluated at discrete stopping times, and
+constructs the filtration of a stopped process. It relates bounded stopping
+times to deterministic truncations, proves convergence of truncated evaluations,
+and gives order and integrability bounds for stopped values of monotone processes.
+It also defines the future path after a stopping time and the integrand that is
+cut off after a stopping time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 9, 17, and 25.
+-/
 
 set_option backward.isDefEq.respectTransparency false
 

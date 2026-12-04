@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Convex.Join
@@ -14,6 +20,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Order.Filter.AtTopBot.Archimedean
+
+/-!
+# A closed set with a nonclosed convex hull
+
+The convex hull of the horizontal axis and the point `(0, 1)` contains the
+whole strip with second coordinate in `[0, 1)`. On the line at height one,
+it contains only `(0, 1)`, so the hull misses the limit point `(1, 1)`.
+An affine equivalence transfers this example to any affine line in the plane
+together with a point outside it.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.9.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
+-/
 
 namespace ReasLib.Analysis.Convex
 

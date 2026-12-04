@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -5,6 +11,16 @@ public import Mathlib.Data.EReal.Basic
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Data.EReal.Function
+
+/-!
+# Optimality for consensus ADMM
+
+For the constraint `x = y`, a KKT triple consists of a common primal point
+and a multiplier whose opposite signs give supporting planes for the two
+objectives. The module also defines uniqueness of the triple and proves that
+the origin is a zero-valued KKT point and primal minimizer for indicators of
+sets containing zero and for nonnegative real objectives vanishing at zero.
+-/
 
 @[expose] public section
 

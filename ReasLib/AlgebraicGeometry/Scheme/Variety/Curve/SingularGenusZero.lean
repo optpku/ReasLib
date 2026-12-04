@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Tools for studying singular curves of genus zero
+
+This module re-exports projective space over an affine base, gluing at rational
+points, and skyscraper modules on ringed spaces. It brings these constructions
+together with properness, regularity, field extension, and sheaf cohomology
+for the study of curves over a field.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

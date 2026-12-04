@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
@@ -11,6 +17,22 @@ public import ReasLib.Optimization.Proximal.Defs
 public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+
+/-!
+# Fenchel–Young equality and subdifferentials
+
+Fenchel–Young equality for a proper function holds precisely when the dual
+vector is a subgradient at the primal point, or equivalently when the primal
+point attains the supremum defining the conjugate. For lower semicontinuous
+convex functions, biconjugation gives the corresponding dual maximization
+criterion and the subgradient relation in the bidual. The module also gives
+minimizer identities at zero and obtains equality from a scaled proximal
+optimality condition.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 23.
+-/
 
 @[expose] public section
 

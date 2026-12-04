@@ -10,6 +10,17 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 
+/-!
+# Normalized dualizing complexes
+
+Let `A` be a Noetherian local ring with residue field `k`, viewed as a complex
+concentrated in degree zero. Relative to a chosen closed monoidal structure on
+the derived category of `A`-modules, `IsNormalizedDualizingComplex` requires
+that `K` be dualizing and that the derived internal Hom from `k` to `K`
+be isomorphic to `k`. The residue field thus fixes the cohomological
+normalization.
+-/
+
 @[expose] public section
 
 open CategoryTheory

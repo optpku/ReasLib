@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Convolution
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.MeasureTheory.Group.Arithmetic
+
+/-!
+# Infinite divisibility under convolution
+
+A probability law is infinitely divisible if it has an additive
+convolution root of every positive integer order. On the real line, the
+Dirac measure at `x / n` is an `n`th root of the Dirac measure at `x`.
+On an additive commutative monoid with measurable addition, convolution
+of two infinitely divisible laws is again infinitely divisible.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

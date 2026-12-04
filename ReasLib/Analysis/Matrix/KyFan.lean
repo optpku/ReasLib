@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.KyFan
 public import ReasLib.Analysis.Matrix.SingularValues
+
+/-!
+# Ky Fan norms of real matrices
+
+The Ky Fan `k`-norm is the sum of the first `k` singular values in decreasing
+order. It agrees with the Ky Fan vector functional evaluated on the singular-value
+vector. For `k = 1`, it is the Euclidean operator norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 @[expose] public section
 

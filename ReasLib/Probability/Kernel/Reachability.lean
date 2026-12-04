@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Period
 public import Mathlib.MeasureTheory.Measure.Count
 public import Mathlib.Probability.Kernel.Irreducible
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Reachability for discrete Markov kernels
+
+Counting-measure irreducibility gives a positive singleton transition in some
+number of steps between any two states. For a Markov kernel with measurable
+singletons, this also forces the state space to be countable. Positive
+multistep transitions can be split at an intermediate state, so inclusion
+of the positive one-step transitions of two kernels extends to all powers.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.NormNum
+
+/-!
+# Rosenbrock test functions
+
+The two-dimensional Rosenbrock objective is `100 (y - x²)² + (1 - x)²`, with
+benchmark starting point `(-6/5, 1)`. Its terms are nonnegative and both vanish
+at `(1, 1)`, giving a global minimizer. The extended objective sums the same
+expression over independent coordinate pairs.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapters 3 and 4.
+-/
 
 @[expose] public section
 

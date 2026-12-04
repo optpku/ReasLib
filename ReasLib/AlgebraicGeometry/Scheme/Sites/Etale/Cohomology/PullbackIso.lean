@@ -10,6 +10,16 @@ public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Sites.Continuous
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.ConstantPullback
 
+/-!
+# Abelian étale pullback along an endomorphism acting trivially on the site
+
+A specified natural isomorphism from the identity on the small étale site
+to pullback along a scheme endomorphism induces a natural isomorphism from
+abelian sheaf pullback to the identity. The construction uses uniqueness
+of left adjoints and provides the component map from the pullback of a
+coefficient sheaf to the original sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

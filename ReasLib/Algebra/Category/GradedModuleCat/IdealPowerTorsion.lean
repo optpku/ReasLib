@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.Pro.Presentation
 public import Mathlib.CategoryTheory.Localization.Construction
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+/-!
+# Ideal-power torsion and graded modules
+
+This module re-exports the category of integer-graded modules over a nonnegatively graded
+commutative ring and the predicate for modules in which each element is annihilated by some power
+of an ideal. It also re-exports sequential inverse systems and presentations of pro-objects,
+along with category localization and linear quotient constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

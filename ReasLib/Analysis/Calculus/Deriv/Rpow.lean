@@ -9,6 +9,16 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.Ring
 
+/-!
+# Second derivative of a real power of a function
+
+For a real function `P` that is differentiable and nonzero near zero,
+with derivative differentiable at zero, the second derivative of
+`t ↦ (P t) ^ a` at zero has two terms. One is proportional to the
+square of the first derivative of `P` and the other to its second
+derivative, with coefficients given by the real power rule.
+-/
+
 open scoped Topology
 
 namespace Real

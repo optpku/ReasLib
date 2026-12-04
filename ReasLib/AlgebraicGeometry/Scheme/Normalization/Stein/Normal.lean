@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.Integral
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 
+/-!
+# Stein factorization and normality
+
+This module collects prerequisites for Stein factorization and re-exports
+normalization via generic-point residue fields and the theory of integral
+birational morphisms. It also exposes the algebra of global sections of a
+scheme over an affine base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

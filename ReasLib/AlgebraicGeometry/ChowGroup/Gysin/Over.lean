@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.ChowGroup.Gysin
 
+/-!
+# Gysin constructions for zero schemes over a base
+
+This module reexports the Chow-group Gysin imports for the zero scheme of a
+section of an invertible module. These imports bring together fundamental
+cycles, proper pushforward, and effective Cartier divisors for expressing
+intersection with the zero scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

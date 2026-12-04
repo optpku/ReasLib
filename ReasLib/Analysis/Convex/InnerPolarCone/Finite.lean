@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.InnerPolarCone
@@ -6,6 +12,23 @@ import ReasLib.Geometry.Convex.Cone.Hull
 import ReasLib.Geometry.Convex.Cone.Closed
 import Mathlib.Analysis.InnerProductSpace.Subspace
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Polar tests for finitely generated cones
+
+A vector belongs to the cone of nonnegative linear combinations of a
+finite family exactly when every vector pairing nonpositively with all
+generators also pairs nonpositively with it. Equivalently, the intersection
+of the singleton polar cones of the generators lies in the singleton
+polar cone of the candidate vector. The argument uses the
+finite-dimensional span of the generators and the candidate, so the
+ambient real inner product space need not be complete.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapter 6.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ExtensionByZero
 
+/-!
+# Pro-etale direct image imports
+
+This module reexports the pro-etale extension-by-zero import interface. Its exports
+include restriction on the pro-etale site, pullback of sheaves, and the scheme
+morphism properties of being an open immersion, a closed immersion, or quasi-compact.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
@@ -5,6 +11,20 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Restricted dual functions
+
+At a finite feasible base point, the restricted dual function takes the supremum of an
+affine gap over the feasible points where the objective is finite. The base point gives
+a gap of zero. The scaled version moves the feasible set toward the base point along
+line segments. For a real objective concave on the feasible set and a scale in `[0, 1]`,
+the scaled value lies between zero and the scale times the unscaled value.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 6.
+-/
 
 @[expose] public section
 

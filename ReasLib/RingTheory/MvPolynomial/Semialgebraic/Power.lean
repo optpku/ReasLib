@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.Gauge
@@ -7,6 +13,21 @@ public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Topology.Algebra.MvPolynomial
+
+/-!
+# Semialgebraicity of power graphs and ℓᵖ gauges
+
+On positive inputs and outputs, the graph of the rational power `a / b`
+is given by the polynomial equation `t ^ b - s ^ a = 0`. Semialgebraicity
+of this graph yields semialgebraicity of the ℓᵖ gauge for positive rational
+`p` by summing powers of absolute coordinates and taking the reciprocal power.
+
+For positive irrational `p` in positive dimension, the `p`-th power of the
+gauge fails to be semialgebraic. Restriction to a coordinate axis gives the
+graph of `s ↦ |s| ^ p`, whose positive branch cannot lie in the zero locus
+of any nonzero polynomial because distinct monomials have distinct weighted
+exponents there.
+-/
 
 public section
 

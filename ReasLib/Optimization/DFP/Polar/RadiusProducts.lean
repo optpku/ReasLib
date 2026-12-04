@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,17 @@ public import ReasLib.Optimization.DFP.Polar.Continuation
 public import ReasLib.Optimization.DFP.Polar.RadiusExpansions
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+/-!
+# Tail products and radial estimates for the polar DFP orbit
+
+The even radii are tail products of the two-stage radial factors. Summing the
+logarithms of the factors proves convergence of these products and yields a
+linear-in-scale expansion for the radius above one. The radii decrease
+strictly to one, with each decrement comparable to the fourth power of the
+scale. Summing these decrements between cubic indices gives the radial
+drop over a complete turn.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldGeometricAdjunction
 
+/-!
+# Local Hom and direct image to a field
+
+This module reexports local Hom and étale pullback and direct image for module
+sheaves. For a scheme over a field, it exposes direct image along the structure
+morphism and the base change of étale objects from the field to the scheme.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

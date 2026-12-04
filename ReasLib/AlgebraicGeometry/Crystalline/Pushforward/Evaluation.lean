@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism
 public import ReasLib.AlgebraicGeometry.RingedSite.Localization
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module
 
+/-!
+# Relative data for evaluating crystalline pushforwards
+
+The evaluation setup includes a morphism between prime-local divided-power
+bases and a map of their source schemes that commutes with the induced map on
+closed fibres. A test divided-power scheme comes with a structure map to the
+source base. The module brings this data together with localization of ringed
+sites and module functors for ringed topoi.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

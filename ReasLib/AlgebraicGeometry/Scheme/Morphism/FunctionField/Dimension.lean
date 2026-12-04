@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 
+/-!
+# Function-field degrees and relative dimension functions
+
+This module re-exports the degree of a morphism of integral schemes, computed
+as the dimension of the source function field over the target function field
+when a finite field extension is supplied. It also re-exports the relative
+dimension function for a locally finite type morphism, which adds the
+residue-field transcendence degree at each source point to the value of the
+target dimension function at its image.
+-/
+
 @[expose] public section
 
 open CategoryTheory

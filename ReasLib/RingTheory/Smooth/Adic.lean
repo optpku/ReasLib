@@ -19,3 +19,13 @@ public import ReasLib.RingTheory.Smooth.Adic.Regularity
 public import ReasLib.RingTheory.Smooth.Adic.GeometricRegularity
 public import ReasLib.RingTheory.Smooth.Adic.PowerSeries
 public import ReasLib.RingTheory.Smooth.Adic.RatFuncPowerSeries
+
+/-!
+# Adic formal smoothness
+
+This module collects the theory of formal smoothness for ring maps from a discrete
+source to a target with an ideal-adic topology. It re-exports modules on lifting, base
+change, descent, and completion, as well as the connections with flatness and geometric
+regularity of the closed fiber. The examples use formal power series rings and maps
+from rational function fields in positive characteristic.
+-/

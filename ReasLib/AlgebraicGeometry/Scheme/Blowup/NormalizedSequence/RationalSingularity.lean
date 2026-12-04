@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.NormalizedSequence.Propert
 public import ReasLib.RingTheory.Normal.RationalSingularity
 public import ReasLib.RingTheory.Normal.ReductionPossible
 
+/-!
+# Normalized blowup sequences and rational singularities
+
+This module collects properties of normalized blowup sequences and the
+ring-theoretic modules on rational singularities and reduction for normal
+local rings. It provides the imports for studying rational singularities
+along successive normalized blowups.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

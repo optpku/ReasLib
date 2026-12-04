@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChan
 public import ReasLib.CategoryTheory.DerivedCategory.InjectiveAmplitude
 public import Mathlib.AlgebraicGeometry.Noetherian
 
+/-!
+# Injective dimension and cohomology base change
+
+This module re-exports injective amplitude in derived categories, measured by
+the degrees supporting a representative complex of injectives. It also gathers
+the scheme cohomology base-change comparisons, including their affine charts
+and stalk maps, and the theory of noetherian schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

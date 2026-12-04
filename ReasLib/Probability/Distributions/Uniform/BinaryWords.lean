@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.UniformOn
 public import ReasLib.Probability.Exchangeability
 
 import Mathlib.Logic.Equiv.Fintype
+
+/-!
+# Uniform laws on binary words of fixed weight
+
+The weight of a binary word is the number of true coordinates. Coordinate
+permutations preserve both the set of words of a given weight and its uniform
+measure. Consequently, the process that reads the coordinates under this
+measure is exchangeable, as in sampling black and white entries without
+replacement.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

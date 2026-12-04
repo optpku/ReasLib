@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 
+/-!
+# Base-change setup for isomorphisms in inverse systems
+
+This module re-exports `QcqsMorphismBaseChange`. It packages a morphism between
+quasi-compact, quasi-separated schemes over a fixed stage and gives names to
+its pullbacks along the transition morphisms to that stage and along the limit
+projection.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

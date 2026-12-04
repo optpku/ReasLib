@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.MirrorDescent.BregmanForm
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Stepsize
 public import ReasLib.Optimization.BestValue
 import ReasLib.Analysis.Convex.Subdifferential
+
+/-!
+# Objective gap bounds for Mirror-C
+
+A Mirror-C step bounds a stepsize-weighted composite objective gap by the
+decrease in Bregman distance to an optimizer and a correction involving the
+squared subgradient norm. Summing these estimates telescopes the Bregman
+distances. For a nonnegative penalty and nonincreasing stepsizes, the shifted
+penalty terms give a bound on the running-best objective gap.
+
+A prescribed constant stepsize gives an inverse-square-root bound in the
+horizon under the stated penalty assumptions. The predefined diminishing
+schedule gives a bound of order `log k / √k`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 public section
 

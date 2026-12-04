@@ -11,6 +11,14 @@ public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Pasting.Comparison
 
+/-!
+# Fibre comparison for iterated right factorization
+
+This module re-exports the comparison layer for pasting dotted-arrow right
+factorizations, together with the fibre categories of functors and isomorphisms
+of categories. The right-factorization data come from the public pasting imports.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

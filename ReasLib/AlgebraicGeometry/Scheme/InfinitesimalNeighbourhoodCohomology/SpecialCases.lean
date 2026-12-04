@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ZeroScheme
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 
+/-!
+# Scheme-theoretic inputs for infinitesimal neighbourhood cohomology
+
+This module re-exports infinitesimal neighbourhoods and sheaf cohomology together
+with the APIs for varieties, normal schemes, and Cohen–Macaulay schemes. It also
+exposes the relation between zero schemes of sections of invertible sheaves and
+effective Cartier divisors, as well as rank for finite locally free sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
@@ -10,6 +16,20 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Moments.Variance
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite-dimensional laws of centered Gaussian processes
+
+Two centered real Gaussian processes with the same covariance kernel have
+identical finite-dimensional distributions, even when defined on different
+probability spaces. The proof transports each finite coordinate vector to
+Euclidean space and identifies its characteristic function from the mean
+and covariance.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

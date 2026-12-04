@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.OpenImmersion
 
+/-!
+# Finite-type quasi-coherent subobjects
+
+For a module sheaf on a scheme, `finiteTypeQuasiCoherentSubobjects` collects
+the subobjects whose underlying module sheaves are quasi-coherent and locally
+finitely generated. The membership lemma tests these two conditions directly.
+-/
+
 @[expose] public section
 
 open CategoryTheory

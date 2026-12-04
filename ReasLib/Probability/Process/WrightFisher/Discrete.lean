@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.OneStep
@@ -13,6 +19,20 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The discrete Wright–Fisher chain
+
+For population size `N` and current allele count `i`, the next count has a
+binomial law with `N` trials and success probability `i / N`. The allele
+frequency is harmonic for this transition and gives a bounded martingale
+along the chain. One step multiplies the expected value of `x * (1 - x)` by
+`1 - 1 / N`, which forces the almost-sure frequency limit to lie in `{0, 1}`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

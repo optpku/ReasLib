@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.ConstMulAction
+
+/-!
+# Restricting a group action to a subgroup
+
+If a group acts on a topological space and each group element acts by a continuous
+map, the restricted action of any subgroup has the same property. The
+`Subgroup.continuousConstSMul` instance supplies this continuity for fixed
+subgroup elements.
+-/
 
 public section
 

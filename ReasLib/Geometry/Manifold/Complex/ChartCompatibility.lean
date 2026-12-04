@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
+
+/-!
+# Holomorphic compatibility of complex charts
+
+The analytic structure groupoid on `ℂ` defines when two complex charts are
+holomorphically compatible. Pairwise compatibility of the charts in an atlas
+characterizes the analytic manifold structure, and compatibility with the chosen
+atlas characterizes membership in its maximal atlas.
+
+Open restrictions of a chart are compatible with the original chart. Compatibility
+between all pairs of charts from two complex atlases defines an equivalence relation.
+
+## References
+
+* Otto Forster, *Lectures on Riemann Surfaces*, Chapter 1.
+-/
 
 @[expose] public section
 

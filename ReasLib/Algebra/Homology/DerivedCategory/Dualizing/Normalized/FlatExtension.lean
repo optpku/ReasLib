@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FlatExtension
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
 public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal
 
+/-!
+# Imports for flat extension of normalized dualizing complexes
+
+This module brings together normalized dualizing complexes and the
+flat-extension API for dualizing complexes. Its ring-theoretic imports cover
+flatness and the condition that the source maximal ideal extends to the
+target maximal ideal under a local ring map.
+-/
+
 @[expose] public section
 
 open CategoryTheory

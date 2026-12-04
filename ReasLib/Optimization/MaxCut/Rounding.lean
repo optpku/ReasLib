@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Sym2Weight
@@ -6,6 +12,25 @@ public import ReasLib.Probability.Distributions.Gaussian.SignDisagreement
 import ReasLib.Analysis.SpecialFunctions.ArccosBounds
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+
+/-!
+# Gaussian rounding for the Goemans–Williamson relaxation
+
+A feasible semidefinite matrix is the Gram matrix of unit vectors. The
+signs of their projections onto a Gaussian direction define a cut. The
+probability of cutting an edge is the angle between its vectors divided
+by π, so the expected cut weight is a weighted arccosine sum.
+
+For nonnegative weights on a complete graph, the integer optimum bounds
+this expectation from above. Comparing the expectation with the
+semidefinite objective shows that their respective optima have ratio
+greater than `0.87856` when the semidefinite optimum is positive.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 10.2.
+-/
 
 public section
 

@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Differentials.ExteriorPower.BaseC
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 
+/-!
+# Exceptional twists and relative forms on coordinate blowups
+
+This module re-exports the construction for blowing up the ideal generated
+by coordinate variables, the sheaf machinery for exceptional twists, and
+base change for exterior powers of relative differentials. These tools give
+the setting for expressing bounds on poles of relative forms by twisting
+along the exceptional divisor.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory

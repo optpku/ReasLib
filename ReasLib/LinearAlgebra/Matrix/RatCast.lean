@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Real matrices with rational entries
+
+If every entry of a finite real matrix is the cast of a rational number,
+choosing a rational witness for each entry produces a rational matrix of
+the same dimensions. Mapping that matrix along `Rat.castHom ℝ` recovers
+the original matrix.
+-/
 
 set_option backward.isDefEq.respectTransparency false
 

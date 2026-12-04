@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.PullbackIso
 
+/-!
+# Geometric étale cohomology
+
+For a scheme over a field `k`, this module defines restriction of an abelian
+étale sheaf to the base change to an algebraic closure of `k`. The restriction
+is inverse image along the projection to the original scheme. The geometric
+étale cohomology group in degree `j` is the cohomology of the restricted sheaf
+on that base change.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.RingTheory.Henselian.StrictHenselian
 
+/-!
+# Normal schemes and strictly henselian local rings
+
+This module brings together function fields of integral schemes, normality
+of scheme stalks, and strictly henselian local rings. A strictly henselian
+local ring is henselian and has separably closed residue field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

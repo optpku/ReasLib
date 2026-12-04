@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Gauge
 public import ReasLib.Analysis.Convex.RightScalarMultiple
+
+/-!
+# The gauge as a positively homogeneous hull
+
+Start with the extended indicator of a nonempty convex set plus one.
+Its right scalar multiple at a nonnegative scalar is the extended
+indicator of the dilated set plus that scalar. If these dilates cover
+the coordinate space, taking the pointwise infimum over the scalars
+recovers the real Minkowski gauge, viewed as an extended-real function.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 5.
+-/
 
 public section
 

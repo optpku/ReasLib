@@ -12,6 +12,18 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import ReasLib.CategoryTheory.InverseSystem.Preorder
 
+/-!
+# Smooth inverse limits of schemes
+
+A morphism `T ⟶ S` is a smooth inverse limit if `T` is the limit of a nonempty
+directed inverse system of schemes smooth over `S`, with affine transition maps.
+The structure morphisms to `S` must commute with the transition maps and recover
+`T ⟶ S` by composition with each projection.
+
+The file defines this predicate and gives a criterion for establishing it from
+a specified limiting cone.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

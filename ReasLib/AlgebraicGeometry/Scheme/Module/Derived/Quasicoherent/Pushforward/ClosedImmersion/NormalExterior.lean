@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.RankLocus
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
 
+/-!
+# Normal sheaves and exterior powers for closed immersions
+
+This module collects the normal sheaf, exterior powers of module sheaves, rank loci
+for finite locally free sheaves, and regularity conditions for immersions.
+It also exposes the derived internal-Hom interfaces for ideal quotients and for
+pushforward along closed immersions, together with derived restriction to open subspaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory

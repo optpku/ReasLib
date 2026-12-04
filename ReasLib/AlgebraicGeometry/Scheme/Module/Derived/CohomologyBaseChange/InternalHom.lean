@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChan
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.InternalHom.Finiteness
 public import ReasLib.CategoryTheory.Monoidal.Closed.PullbackComparison
 
+/-!
+# Internal Hom background for cohomology base change
+
+This module re-exports pullback for perfect and pseudocoherent complexes,
+finiteness for derived internal Hom, and the pullback comparison for internal
+Hom in closed monoidal categories. It also exports the affine chart and
+stalkwise constructions used in cohomology base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

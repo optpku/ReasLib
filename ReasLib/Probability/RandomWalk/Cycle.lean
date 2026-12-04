@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Parity
@@ -8,6 +14,22 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import ReasLib.Probability.Kernel.Matrix
 public import ReasLib.Probability.Kernel.Period
+
+/-!
+# Biased random walk on a finite cycle
+
+The walk moves one step forward with probability `r` and one step backward with
+probability `1 - r`, adding both masses when the destinations coincide. Its lazy
+variant stays put with probability `ε` and otherwise uses the original transition.
+
+The module defines the complex transition matrices, Fourier eigenvalue formulas, the
+odd-cycle convergence factor, and the piecewise second-modulus formula for the lazy
+walk on an even cycle. It also states the parity characterization of aperiodicity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

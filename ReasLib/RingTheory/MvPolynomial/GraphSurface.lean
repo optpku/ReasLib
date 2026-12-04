@@ -14,6 +14,20 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Nullstellensatz
 public import ReasLib.RingTheory.MvPolynomial.ZeroLocus
 
+/-!
+# A graph surface in five variables
+
+The relations `X 3 = X 0 ^ 2` and `X 4 = X 1 ^ 5` express the last two
+coordinates as powers of the first two. Together with the quadratic relation
+`X 2 ^ 2 + X 2 + X 3 + X 4 = 0`, they define the ideal whose prime-spectrum
+zero locus and coordinate ring are constructed here.
+
+Eliminating the last two variables gives the hypersurface
+`X 2 ^ 2 + X 2 + X 0 ^ 2 + X 1 ^ 5 = 0` in three variables.
+The map `reducedEval` sends the five generators to their corresponding
+classes in the hypersurface coordinate ring.
+-/
+
 @[expose] public section
 
 universe u

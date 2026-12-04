@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
@@ -7,6 +13,18 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import ReasLib.MeasureTheory.Measure.ExactMass
 public import ReasLib.MeasureTheory.Measure.RealCuts
+
+/-!
+# Equal-measure partitions
+
+For a measure on a standard Borel space that vanishes on singletons, a measurable
+set can be partitioned into any positive finite number of measurable pieces of
+equal mass. The pieces can be given as a disjoint family or as the fibers of a
+measurable classifier restricted to the original set.
+
+Finite positive mass is divided by successive exact cuts. For infinite mass each
+piece is chosen to have infinite mass, and for zero mass empty pieces are allowed.
+-/
 
 public section
 

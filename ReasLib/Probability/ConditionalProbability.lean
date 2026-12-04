@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+/-!
+# Conditioning on events
+
+The lemmas give conditional probabilities for subsets and complements, and
+describe the zero measure obtained by conditioning on a null event. A
+countable measurable partition of full probability gives the law of total
+probability and Bayes' formula. The real-valued conditional probability of an
+event is also the average of its indicator over the conditioning set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

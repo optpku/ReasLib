@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology
 public import Mathlib.Algebra.Algebra.Hom
 
+/-!
+# Restriction imports for operational Chow cohomology
+
+This module brings together operational Chow cohomology and Mathlib's
+algebra homomorphism interface. The geometric setting is restriction
+along a morphism over a fixed universally catenary base equipped with
+a dimension function.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
+/-!
+# Composition of inverse images on the small étale site
+
+For composable morphisms `X ⟶ Y ⟶ Z`, inverse image along the composite
+is naturally isomorphic to inverse image from `Z` to `Y` followed by
+inverse image from `Y` to `X`. Under the weak sheafification and left Kan
+extension assumptions, this isomorphism is obtained by passing from the
+composition isomorphism of direct images to their left adjoints.
+-/
+
 @[expose] public section
 
 open CategoryTheory

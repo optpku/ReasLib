@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.Predictable
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Tactic.FinCases
+
+/-!
+# Predictable simple processes
+
+A predictable step representation uses a finite deterministic time
+partition starting at zero. On each interval `(tᵢ, tᵢ₊₁]` the process
+has a bounded coefficient measurable with respect to the filtration
+at `tᵢ`. The represented real processes form a vector subspace and
+are strongly predictable. Truncation at a deterministic time preserves
+the subspace by refining the partition at the cutoff.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.ResidueFieldSkyscraper
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for Hilbert polynomials of projective curves
+
+This module re-exports the projective-space Hilbert polynomial imports, which
+bring together twists of coherent sheaves and their Euler characteristics. It
+also exposes structure sheaves of closed subschemes as modules on projective
+space, residue-field skyscraper modules, and global sections of scheme modules.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+
+/-!
+# Integrability of real-valued processes
+
+A real-valued process is integrable under `μ` when `X t` is integrable under
+`μ` at every time `t`. Square integrability requires `X t` to belong to `L²(μ)`
+at each time. The module provides the defining equivalences and lemmas to
+extract the corresponding condition for a fixed time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

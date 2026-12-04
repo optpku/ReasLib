@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.WeightedPolyaUrn
 public import ReasLib.Probability.Process.Renewal
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Clock paths for a weighted Pólya urn
+
+Two sequences of waiting times give one cumulative arrival clock per color.
+The draw sequence merges the two lists by taking the earlier next arrival,
+with ties assigned to red. For strictly positive waits, the draw sequence
+eventually uses only one color exactly when the two total clock times differ.
+The color with the smaller total time is then drawn forever after a finite prefix.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

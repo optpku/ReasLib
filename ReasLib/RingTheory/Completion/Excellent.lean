@@ -16,6 +16,14 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.FieldTheory.Frobenius.Subfield
 public import ReasLib.RingTheory.Excellent
 
+/-!
+# Adic completion and excellent rings
+
+This module re-exports adic completion as an algebra, along with regular local rings, their
+residue fields, and étale algebras. It also exposes the definitions of quasi-excellence and
+excellence and the Frobenius subfield of `p`-th powers in characteristic `p`.
+-/
+
 @[expose] public section
 
 universe u

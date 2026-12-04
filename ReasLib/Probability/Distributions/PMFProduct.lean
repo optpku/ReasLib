@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -8,6 +9,16 @@ module
 
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+/-!
+# Infinite products of a finite mass function
+
+A probability mass function on a finite alphabet with measurable singletons
+induces a law on infinite sequences of independent samples. An initial cylinder
+fixes a finite prefix, and its probability is the product of the masses of those
+entries. Prescribing these probabilities on all initial cylinders determines the
+measure uniquely.
+-/
 
 public section
 

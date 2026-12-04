@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvex.FirstOrder
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Seminorm.DualNorm
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Dual-norm bounds from strong convexity
+
+For a function on a finite-dimensional real inner-product space that is
+strongly convex with modulus `μ` relative to a norm `p`, the error above the
+tangent model at two differentiability points is at most the squared dual
+norm of the gradient difference divided by `2 μ`. That dual norm is at least
+`μ` times the primal distance. The pairing of the gradient difference
+with the displacement is at most the squared dual norm divided by `μ`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 2.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -10,6 +11,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.LineSearch.QuadraticInterpolant
 public import ReasLib.Optimization.LineSearch.Wolfe
+
+/-!
+# Quadratic interpolation for backtracking
+
+The backtracking candidate is the stationary point of the quadratic model
+that matches the line profile at zero and at the current trial, and matches
+its derivative at zero. For a negative initial slope and an Armijo parameter
+between zero and one half, rejection of a positive trial places the model
+minimum strictly between zero and that trial.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

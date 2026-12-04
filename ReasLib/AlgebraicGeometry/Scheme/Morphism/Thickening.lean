@@ -11,6 +11,19 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 
+/-!
+# Thickenings of schemes
+
+A thickening is a closed immersion that is surjective on points. A finite-order
+thickening has nilpotent defining ideal sheaf, and an `n`th-order thickening
+requires its `(n + 1)`st power to vanish. In particular, the defining ideal
+sheaf of a first-order thickening is square-zero.
+
+`Thickening` bundles these surjective closed immersions into a category with
+commutative squares as morphisms. `Thickening.Over S` is the corresponding
+category for schemes over a fixed base `S`.
+-/
+
 set_option backward.isDefEq.respectTransparency false
 
 @[expose] public section

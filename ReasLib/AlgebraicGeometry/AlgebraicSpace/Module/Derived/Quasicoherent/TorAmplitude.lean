@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.TorAmplitude
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Tensor
 
+/-!
+# Tor-amplitude and derived tensor on algebraic spaces
+
+This module re-exports the categorical theory of Tor-amplitude, which bounds
+the cohomological degrees of derived tensor products with objects in degree
+zero. It also re-exports tensor totalization for complexes of étale modules
+on algebraic spaces and absolute separation properties of algebraic spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory Limits

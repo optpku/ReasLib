@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.Nat.Nth
+
+/-!
+# Subsequences selected by feasibility
+
+`feasibleSubsequence Q y` enumerates the terms of a sequence `y` whose
+values lie in `Q`, in their original index order. The position of a feasible
+term is the number of feasible indices strictly before it. If the requested
+position is beyond the enumeration, the definition returns `y 0`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 3.
+-/
 
 @[expose] public section
 

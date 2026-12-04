@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.CentralLimit.VarianceWeightedRow
@@ -22,6 +28,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+
+/-!
+# The Lindeberg–Feller central limit theorem
+
+For a triangular array of rowwise independent centered real random variables
+with total variance one in each row, the Lindeberg condition is equivalent to
+asymptotic negligibility of the entries and weak convergence of the row-sum
+laws to the standard Gaussian. The proof analyzes characteristic functions
+using the variance-weighted row laws. Under the Lindeberg condition, the
+principal logarithm of the row-sum characteristic function is asymptotic,
+at each fixed frequency, to the sum of the entry characteristic functions
+minus one per entry, in the sense that the difference tends to zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

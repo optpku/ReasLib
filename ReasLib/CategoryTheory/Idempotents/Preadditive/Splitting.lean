@@ -8,6 +8,15 @@ module
 
 public import ReasLib.CategoryTheory.Idempotents.Preadditive
 
+/-!
+# Orthogonality of complementary idempotents
+
+In a preadditive category, an idempotent endomorphism `f` and its complement
+`𝟙 X - f` annihilate each other. The lemma `comp_complement` proves that their
+composites in both orders are zero, using bilinearity of composition and
+`f ≫ f = f`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

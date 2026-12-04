@@ -14,6 +14,20 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Pi
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CosimplicialHomotopy
 
+/-!
+# Vertex modules of a cosimplicial ring
+
+In degree `n`, the vertex module of a cosimplicial ring `A` is the free
+`A.obj n`-module on the vertices of `n`. A simplex operator sends each basis
+vector to the basis vector of the image vertex and applies the induced ring map
+to its coefficient. `presheafMap` expresses this semilinear map as a module map
+into the target with scalars restricted along the ring map.
+
+Each simplex of `Δ[1]` determines a linear projection onto the span of the
+vertices it sends to `0`. The map `hom` collects these projections into a single
+map to the product indexed by the interval simplices in degree `n`.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite SimplexCategory.Hom

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SupportCut
 public import ReasLib.Optimization.Algorithms.CuttingPlane.Gomory
+
+/-!
+# Lexicographic cutting-plane runs with support cuts
+
+A run for a bounded pure integer program selects the first fractional
+coordinate of the tableau solution and intersects the relaxation with the
+support cut given by the nonintegral coefficients of that row. The run
+records strict lexicographic progress at fractional steps and a bound on
+the selected coordinate once earlier coordinates stabilize at integers.
+
+If Gomory fractional-cut data realize the same relaxation updates, the
+associated Gomory run has the same stopping stages and yields finite
+termination of the support-cut run.
+-/
 
 @[expose] public section
 

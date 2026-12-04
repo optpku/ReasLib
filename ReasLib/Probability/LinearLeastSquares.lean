@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -7,6 +13,22 @@ public import Mathlib.Order.Filter.Extr
 public import ReasLib.Probability.LinearEstimation
 public import ReasLib.Probability.Moments.SecondMomentMatrix
 public import ReasLib.Probability.SquaredError
+
+/-!
+# Linear least-squares estimation
+
+For square-integrable random vectors `X` and `Z`, the mean squared error of predicting
+`X` by `B Z` is a trace quadratic in the coefficient matrix `B`. A solution of the
+normal equation minimizes this quadratic, since the excess error is the expected
+squared norm of the difference between the two predictions.
+
+When the second-moment matrix of `Z` is nonsingular, multiplying the cross-correlation
+matrix of `X` and `Z` by its inverse gives an optimal coefficient matrix.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4.
+-/
 
 public section
 

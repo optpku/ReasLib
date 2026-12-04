@@ -11,6 +11,13 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.Topology.Connected.Basic
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Basic
 
+/-!
+# Locally constant sheaves on connected schemes
+
+This module re-exports the small étale site, module-valued sheaves, connectedness, and
+the site-theoretic definition of local constancy by trivializations on covers of slice sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

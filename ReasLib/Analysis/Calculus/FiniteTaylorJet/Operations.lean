@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,22 @@ public import ReasLib.Analysis.Calculus.FiniteTaylorJet
 public import Mathlib.Analysis.Analytic.Composition
 public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
 public import Mathlib.Analysis.InnerProductSpace.Defs
+
+/-!
+# Operations on finite Taylor jets
+
+Finite Taylor jets admit coefficientwise sums and pairing into a product
+space. Evaluation at zero extracts the constant coefficient. Composition
+uses formal multilinear series and truncates the result to the common
+order of the two jets.
+
+Over the reals, postcomposition uses the outer function's derivative jet
+at the inner jet's constant coefficient. This defines multiplication,
+reciprocal, square-root, and norm operations. Continuous linear
+postcomposition acts directly on coefficients, evaluations, and
+remainders. The module also defines the jet at zero of the weighted path
+`ε ↦ (ε, ε²)`.
+-/
 
 public section
 

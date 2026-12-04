@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FieldValuedPoint
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# Separable closures at field-valued points
+
+A field-valued point makes its source field an algebra over the residue field at its
+image. For an algebraically closed source field, `separableClosureOfAlgClosed` gives
+the intermediate field of elements separable over that residue field. It realizes a
+separable closure of the residue field inside the source field.
+-/
+
 @[expose] public section
 
 universe u

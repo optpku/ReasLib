@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
+/-!
+# Universal openness and polynomial evaluation
+
+This module re-exports the theory of universally open scheme morphisms, whose
+underlying maps are open after arbitrary base change. It also re-exports evaluation
+of multivariate polynomials at assigned values, including evaluation along a map
+of coefficient semirings.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

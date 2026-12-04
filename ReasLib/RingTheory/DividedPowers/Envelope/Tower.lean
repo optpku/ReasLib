@@ -9,6 +9,16 @@ module
 public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
 public import Mathlib.CategoryTheory.EqToHom
 
+/-!
+# Imports for towers of divided-power envelope quotients
+
+This module re-exports the construction of the `p`-adic completion of a
+divided-power envelope with a specified divided-power structure. It also makes
+available the finite quotients of the envelope and its completion by powers of
+`p`, with induced divided powers under the corresponding stability hypotheses,
+and the categorical maps associated to equalities of objects.
+-/
+
 @[expose] public section
 
 noncomputable section

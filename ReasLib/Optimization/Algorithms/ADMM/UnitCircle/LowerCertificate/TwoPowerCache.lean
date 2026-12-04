@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Cached powers of two
+
+The lookup tree stores powers of two used in integer Bernstein calculations
+through exponent 512. The initial value of one and the doubling recurrence
+verify the table. The evaluator returns the exact integer power for every
+natural exponent, using direct exponentiation above 512.
+-/
 
 @[expose] public section
 

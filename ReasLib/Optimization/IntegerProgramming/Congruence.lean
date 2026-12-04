@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Fintype.BigOperators
@@ -10,6 +16,17 @@ import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite residue states for rational congruences
+
+A nonnegative integer assignment determines a vector of fractional row sums
+at each prefix of the variables. Reducing each variable modulo the product
+of the data denominators preserves these residues and gives a finite set of
+states at each stage. Choosing the next variable updates the state by adding
+one column contribution and taking fractional parts. Terminal feasibility
+requires the final residue to match the fractional part of the right-hand side.
+-/
 
 @[expose] public section
 

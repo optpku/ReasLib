@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.UniformConvexity
@@ -11,6 +17,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# First-order bounds for uniformly convex functions
+
+The derivative within the domain gives an affine lower bound with an additional
+term given by the modulus of uniform convexity. For a positive power modulus,
+the error above the affine tangent is also bounded by a dual power of the norm
+of the difference of the two within-set gradients. The module packages the
+uniform power lower bound for differentiable functions on closed convex domains.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 4.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.InformationTheory.Coding.Kraft
@@ -8,6 +14,23 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Entropy bounds for prefix source codes
+
+For a probability distribution on a finite source alphabet and a radix
+`b ≥ 2`, every `b`-ary prefix code has expected length at least the
+base-`b` entropy. Conversely, there is a prefix code on the entire source
+alphabet whose expected length is at most the entropy plus one.
+
+The construction uses the Kraft inequality and Shannon lengths, with
+separate treatment of symbols of probability zero. The file also
+specializes both bounds to binary codes.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

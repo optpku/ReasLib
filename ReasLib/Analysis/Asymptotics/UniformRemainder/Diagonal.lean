@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,15 @@ module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 public import Mathlib.Analysis.Normed.Module.Basic
+
+/-!
+# Uniform remainders on the parabolic diagonal
+
+A remainder bounded uniformly by a constant times `|r| ^ 2` is of order
+`|ε| ^ 4` along `r = ε ^ 2` if the varying parameter eventually lies in the
+set of uniformity. Dividing by `ε ^ 3` leaves a remainder that tends to zero
+in the punctured neighborhood of zero.
+-/
 
 public section
 

@@ -15,6 +15,16 @@ public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.Algebra.Homology.EulerCharacteristic
 
+/-!
+# Field-valued bases for étale charts
+
+Let `Y` be an algebraic space over `S` equipped with a map to the algebraic
+space represented by `Spec k` over `S`. The definition `FieldFiber.chartToField`
+gives a scheme morphism from each small étale chart of `Y` to `Spec k`.
+It is obtained by composing the chart map with the given map and interpreting
+that composite as a morphism of schemes over `S`.
+-/
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite

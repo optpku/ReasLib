@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ZeroOneCube
@@ -5,6 +11,20 @@ public import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Linear optimization over even-parity binary vectors
+
+For minimization, start with the coordinates of negative cost. If their number
+is odd, toggling any coordinate of minimum absolute cost restores parity with
+the smallest possible objective increase. Applying the construction to the
+negated cost vector gives a formula for the corresponding maximization value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.18 and 4.12.
+-/
 
 open scoped BigOperators
 

@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.Algebra.Category.Grp.Basic
 
+/-!
+# Pushforward along closed immersions on the big fppf site
+
+This module formulates the existence of a closed immersion whose direct image on
+abelian sheaves on the big fppf sites fails to be exact. The direct image is
+induced by the functor that pulls back schemes over the target to schemes over
+the source.
+-/
+
 @[expose] public section
 
 open CategoryTheory

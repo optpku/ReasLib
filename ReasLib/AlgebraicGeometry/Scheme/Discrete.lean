@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 
+/-!
+# Affineness of finite discrete schemes
+
+A scheme with finite discrete underlying space is affine. Each point gives an
+affine open singleton, obtained by shrinking an affine neighborhood to a basic
+open. The scheme is then a finite disjoint union of affine schemes, which is the
+spectrum of the product of their coordinate rings.
+-/
+
 @[expose] public section
 
 universe u

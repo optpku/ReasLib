@@ -13,6 +13,18 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.RingHom.Etale
 
+/-!
+# Laurent Kummer factors over complex power series
+
+For an exponent `n`, the Laurent Kummer factor is the quotient of the Laurent
+polynomial ring over `PowerSeries ℂ` by the relation `T ^ n = X`, where `X`
+is the power series variable and `T` is the invertible Laurent variable.
+
+The module defines the canonical map to each factor and the map to a product
+whose components are identity maps on `PowerSeries ℂ` or Kummer maps with
+independently chosen exponents.
+-/
+
 @[expose] public section
 
 universe u

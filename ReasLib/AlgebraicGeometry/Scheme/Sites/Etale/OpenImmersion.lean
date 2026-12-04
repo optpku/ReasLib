@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Étale objects over an open immersion
+
+An open immersion `X ⟶ Y` sends an étale object `U ⟶ X` to an étale
+object over `Y` by postcomposition. Pulling this object back to `X`
+recovers `U` over `X`. The first projection `U ×_Y X ⟶ U` gives the
+canonical isomorphism, with inverse induced by the identity and the
+structure map of `U`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

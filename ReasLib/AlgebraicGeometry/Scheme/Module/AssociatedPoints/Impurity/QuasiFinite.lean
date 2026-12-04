@@ -11,6 +11,14 @@ import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative.Generic
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.GenericFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.ClosedSubscheme
 
+/-!
+# Quasi-finite morphisms and impurity
+
+This module gathers imports for studying impurity using quasi-finite morphisms.
+It re-exports the finite presentation context for impurity and the closed
+subscheme module for quasi-finiteness at a point.
+-/
+
 @[expose] public section
 
 open CategoryTheory

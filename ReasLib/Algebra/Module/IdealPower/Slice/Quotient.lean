@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Module.IdealPower.Slice
 public import ReasLib.Algebra.Module.IdealPower.Quotient.Hom
 
+/-!
+# Ideal-power slices over quotient rings
+
+For an ideal `I` of a commutative ring `A`, the slice `I ^ q / I ^ (q + m)`
+is a module over `A ⧸ I ^ m`. When `m ≤ e`, it can also be viewed as a
+module over `A ⧸ I ^ e` by restriction of scalars. For diagonal slices,
+the inclusion `I ^ n ≤ I ^ r` with `r ≤ n` induces a transition map
+`I ^ n / I ^ (2 * n) ⟶ I ^ r / I ^ (2 * r)` over `A ⧸ I ^ n`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

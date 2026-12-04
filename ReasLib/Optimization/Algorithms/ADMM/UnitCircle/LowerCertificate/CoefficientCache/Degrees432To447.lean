@@ -4,7 +4,18 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.C
 public import ReasLib.Algebra.Polynomial.ChebyshevRows.Degrees417To432
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees433To448
 
+/-!
+# Chebyshev coefficient lookup trees for degrees 432–447
+
+These lookup trees store the integer monomial coefficients of the first-kind
+Chebyshev polynomials of degrees 432 through 447 in ascending power order.
+For each degree, a representation theorem verifies the tree's split sizes
+and total length and shows that flattening the tree recovers the
+corresponding coefficient list.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

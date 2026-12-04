@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Contraction.Separation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
 public import ReasLib.RingTheory.Regular.GRing
 
+/-!
+# Contraction data and existence hypotheses
+
+This module reexports the contraction solution and separation modules,
+the finite-type point predicate for schemes, and the G-ring condition.
+A finite-type point has a finite-type canonical map from the spectrum
+of its residue field. A G-ring is Noetherian and its prime-local
+completion maps are regular.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicSpace

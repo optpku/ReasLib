@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Order.Interval.Set.Defs
 public import ReasLib.Analysis.InverseProblems.ExpectedEstimationError
+
+/-!
+# Objective functions for truncated singular value decomposition
+
+For data size `n` and truncation index `m`, the estimation objective
+averages the squared reconstruction error. The prediction objective
+measures that error after applying the forward map and divides its
+expected squared norm by `n`. Expected generalized cross-validation
+instead uses the normalized squared residual against the noisy data and
+divides by `(1 - m/n)²`. The estimation index set includes `0 ≤ m ≤ n`,
+while the cross-validation index set requires `m < n`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

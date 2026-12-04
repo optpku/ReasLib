@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver.Base
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Different.Gorenstein
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Different.GenericEtale
 
+/-!
+# The different and exceptional inverse image
+
+This module re-exports the compactification factorization and exceptional inverse image
+framework for separated morphisms of finite type. It also exposes the relative dualizing
+sheaf modules on the different in the Gorenstein and generically étale settings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory SheafOfModules

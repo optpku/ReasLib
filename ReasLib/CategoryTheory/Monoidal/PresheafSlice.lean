@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 
+/-!
+# Cartesian monoidal structure on slices of presheaf categories
+
+For a Type-valued functor `F : J ⥤ Type w`, this module equips the slice `Over F` with
+its Cartesian monoidal structure and canonical braiding. The tensor product of two functors
+over `F` is their pullback over `F`, computed pointwise, and the tensor unit is the identity
+of `F`. The braiding exchanges the two pullback factors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

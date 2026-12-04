@@ -22,6 +22,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.TautologicalKern
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+/-!
+# From the relative self-product to the product over a field
+
+For a morphism `p : P ⟶ X` of schemes over a field `k`,
+`relativeProductMap p` sends the fiber product `P ×_X P` to the product
+`P ×_k P` by pairing the two pullback projections. This map places the
+relative diagonal of a projective bundle in the product over the ground
+field, the ambient space for Chow correspondences.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

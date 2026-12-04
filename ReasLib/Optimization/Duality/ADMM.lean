@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Optimization.Problems.ADMM
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Data.EReal.Supremum
+
+/-!
+# Lagrangian duality for two-block ADMM
+
+For extended-real block objectives coupled by `A x + B z = c`, the Lagrangian
+separates into two affine perturbations of the block objectives. Under properness
+of both objectives, its infimum over the two primal variables equals the dual
+objective expressed through Fenchel conjugates at the negatives of the pulled-back
+multipliers. Maximizing this objective is equivalent to minimizing its negative.
+The augmented Lagrangian adds a quadratic penalty for the affine residual.
+-/
 
 @[expose] public section
 

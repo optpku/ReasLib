@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
 
+/-!
+# Imports for extending perfect complexes with support
+
+This module re-exports perfect complexes, derived pullback, and support conditions
+on the cohomology sheaves of derived modules. It also brings together subspaces,
+open subspace constructions, closed subsets, retracts, quasi-compactness, and
+absolute separation properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace

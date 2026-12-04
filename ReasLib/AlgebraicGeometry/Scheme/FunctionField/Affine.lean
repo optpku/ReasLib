@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.FunctionField
 
+/-!
+# The function field of an affine integral scheme
+
+For a domain `A`, the function field of `Spec A` carries its canonical
+`A`-algebra structure. The `IsFractionRing` instance identifies this field
+as the localization of `A` at its nonzero elements.
+-/
+
 @[expose] public section
 
 universe u

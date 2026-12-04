@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Exchangeability
@@ -8,6 +14,20 @@ public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
+
+/-!
+# Exchangeable singleton indicators
+
+The indicators of individual points of `Fin n` form an exchangeable,
+square-integrable family under the uniform probability measure. When
+`n ≥ 2`, each indicator has positive variance, and any two distinct
+indicators attain the covariance lower bound for a finite exchangeable
+family.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

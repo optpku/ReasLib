@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -13,6 +14,16 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Rational LDL factorization on paired coordinates
+
+This module orders the paired history coordinates and computes an LDL
+factorization over the rationals. The pivot and lower-column recurrences
+let explicit tables certify the computed factors. For a symmetric matrix,
+positive pivots yield positive semidefiniteness by writing the quadratic
+form as a weighted sum of squares.
+-/
 
 @[expose] public section
 

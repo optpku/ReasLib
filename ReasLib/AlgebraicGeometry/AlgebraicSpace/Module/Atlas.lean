@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.CategoryTheory.Localization.Equivalence
 
+/-!
+# Atlas-site tools for modules on algebraic spaces
+
+This module re-exports the framework for derived modules on algebraic spaces,
+sheafification via a small dense étale atlas site, and the commutative structure
+sheaf on the small étale site. It also re-exports Mathlib's tools for exact
+functors on derived categories and equivalences of categorical localizations.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

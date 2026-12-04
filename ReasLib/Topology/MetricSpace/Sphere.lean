@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Distance to a metric sphere
+
+In a real normed affine space with a nontrivial model vector space, the
+infimum distance from a point to a sphere of nonnegative radius is the
+absolute difference between its distance to the center and the radius.
+In a real normed vector space, positive scaling followed by translation
+sends the unit sphere to the sphere of the specified radius and center,
+so the same distance formula applies to the affine image.
+-/
 
 public section
 

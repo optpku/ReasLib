@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.Topology.Sheaves.Stalks
 public import ReasLib.Topology.Sheaves.Pointwise.Product
 
+/-!
+# An abelian group family for pointwise products
+
+This module supplies a space and a family of coefficient groups for the
+pointwise product construction. `twoPointTrivial` is the indiscrete space on
+`Fin 2`, with only the empty set and the whole space open. The family
+`constantInt` assigns the additive group of integers to each point.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopCat

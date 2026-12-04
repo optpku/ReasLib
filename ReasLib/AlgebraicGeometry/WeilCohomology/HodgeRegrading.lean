@@ -12,6 +12,14 @@ public import Mathlib.Topology.KrullDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 public import ReasLib.AlgebraicGeometry.WeilCohomology.MotivicRealization
 
+/-!
+# Regrading Hodge bidegrees
+
+The weight function sends a Hodge bidegree `(p, q)` to the single integer
+degree `3p - q`. It is a linear combination of the two indices, so adding
+bidegrees adds their weights.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

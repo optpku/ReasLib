@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Duality.Lagrangian
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Constraints.StrictFeasibilityMargin
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Bounds on Lagrangian dual superlevel sets
+
+The superlevel set at `μ` consists of nonnegative multipliers whose Lagrangian
+dual value is at least `μ`. A strictly feasible primal point bounds both the
+sum of the multiplier coordinates and their Euclidean norm by the difference
+between the point's objective value and `μ`, divided by its strict-feasibility
+margin.
+-/
 
 noncomputable section
 

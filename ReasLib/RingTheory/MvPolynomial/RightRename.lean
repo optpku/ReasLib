@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.MvPolynomial.Rename
+
+/-!
+# Finite renaming of the right-hand variables
+
+A polynomial with variables indexed by `σ ⊕ β` uses only finitely many variables
+from `β`. The right-hand variables can be indexed by a finite subset of `β` or
+by an injection `Fin m → β`, while the left-hand variables keep their indices.
+Evaluating the reindexed polynomial restricts the right-hand assignment along
+that injection and uses the original left-hand assignment.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.ChowGroup.Rational.Pushforward
 public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Intersection
 
+/-!
+# Projection formula preliminaries for Gysin maps
+
+This module collects the rational Chow group pushforward interface and the
+Gysin intersection interface. The latter brings together regular intersection
+theory, Chern classes, and normal sheaves, which provide the setting for
+projection formulas involving Gysin operations.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

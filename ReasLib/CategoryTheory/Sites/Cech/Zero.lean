@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Coverage
 
+/-!
+# Zeroth Čech cohomology of a covering family
+
+For a type-valued presheaf and a chosen covering family in a coverage, `cechH0` is the type
+of matching families of sections. A section over each member of the cover belongs to such a
+family when the two sections for every pair agree after restriction along the projections
+from their pullback over the covered object.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

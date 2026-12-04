@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Cohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 
+/-!
+# Cohomological inputs for descent loci
+
+This module re-exports the representability criterion for descent of finite
+locally free modules, together with invertible modules, cohomology for scheme
+morphisms, and base change for fibers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Positive
 public import ReasLib.Analysis.Normed.Operator.MinimalSingularValue
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
 import ReasLib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Operator norm and preimage bounds from singular values
+
+For a linear map between finite-dimensional real inner product spaces, the
+operator norm is its largest singular value. This follows by comparing the
+squared norm with the top eigenvalue of the adjoint composed with the map.
+
+For a continuous linear map between finite-dimensional real or complex inner
+product spaces, positivity of the adjoint’s least singular value gives a
+preimage of every right-hand side. Its norm is bounded by the norm of the
+right-hand side divided by that least singular value.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 1.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 4.
+-/
 
 @[expose] public section
 

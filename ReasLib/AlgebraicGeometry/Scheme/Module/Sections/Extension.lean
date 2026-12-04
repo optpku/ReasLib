@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import ReasLib.Topology.Sheaves.Glue
 
+/-!
+# Local data for extending a section by zero
+
+Given two opens `V` and `W` of a scheme and a section of a sheaf of modules on `V`,
+this module defines the family on the two-open cover of `V ∪ W` whose component on
+`V` is the given section and whose component on `W` is zero. The family can be glued
+over the union when the given section restricts to zero on `V ∩ W`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
@@ -25,6 +31,26 @@ import Mathlib.Topology.Baire.CompleteMetrizable
 public import ReasLib.Topology.Semicontinuity.EReal
 import ReasLib.Data.Real.Positive
 import Mathlib.Analysis.Normed.Operator.Basic
+
+/-!
+# Affine minorants of convex functions
+
+The affine minorants on a set are restrictions of ambient affine maps that lie below
+the function. Contact at every point recovers the function as their pointwise
+supremum, and a countable subfamily suffices when the family has the function as its
+least upper bound. For real-valued convex functions in finite dimension, supporting
+affine maps exist at intrinsic interior points.
+
+A proper lower semicontinuous convex function on a real normed space has a continuous
+affine minorant and hence a real lower bound on each bounded set. In Hilbert spaces
+the module also treats prescribed slopes and supporting minorants at interior points
+of the effective domain.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, second edition (2017), Chapters 9 and 12.
+-/
 
 @[expose] public section
 

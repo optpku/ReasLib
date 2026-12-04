@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Picard.Relative.Representability
 
+/-!
+# Local finite presentation and the relative Picard functor
+
+This module re-exports the relative Picard functor and the algebraic-space
+infrastructure for studying its representability, including base change,
+properness, flatness, and finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

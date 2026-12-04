@@ -14,6 +14,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.C
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 
+/-!
+# Geometric fibre projections for étale cospecialization
+
+Let `f : X ⟶ S` be a scheme morphism and choose a strict henselization of
+`S` at a geometric point. Base change of `X` to the strict henselization
+gives the henselized fibre. For a geometric point of the strict henselization,
+`cospecializationH` is the projection from the corresponding geometric
+fibre to the henselized fibre, given by the first projection of the pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming.CappedSimplex
@@ -7,6 +13,23 @@ import Mathlib.Tactic.Choose
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Linear programming relaxation of facility location
+
+For a fixed fractional opening vector, each customer solves a capped simplex assignment
+problem. The fixed-opening value is the supremum of total assignment profit minus
+opening costs. An optimal assignment dual solution gives an affine upper bound that
+is tight at the chosen opening vector, so its slope is a supergradient.
+
+With at least one customer and one facility, maximizing the fixed-opening value over
+opening vectors gives the same value as the full LP relaxation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 8.5.
+-/
 
 @[expose] public section
 

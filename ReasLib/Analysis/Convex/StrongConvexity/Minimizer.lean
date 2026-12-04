@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvexity
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Analysis.Convex.Subdifferential.Optimality
 public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Minimizers of extended-real strongly convex functions
+
+A lower semicontinuous strongly convex extended-real function on a
+finite-dimensional real inner-product space has a unique global minimizer
+when its effective domain is nonempty. A subgradient at a finite point
+gives a quadratic lower bound used for attainment. At a global minimizer,
+the objective exceeds its minimum by at least half the modulus times
+the squared distance, for every point in the effective domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+-/
 
 @[expose] public section
 

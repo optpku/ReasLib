@@ -13,6 +13,16 @@ public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 
+/-!
+# Base change of finite separable extensions
+
+For extensions `K/F` and `L/F`, `Algebra.TensorProduct.separableToPiAlgHom` maps
+`K ⊗[F] L` to the product of copies of `L` indexed by the `F`-embeddings `σ : K →ₐ[F] L`.
+The `σ`-coordinate of a pure tensor `α ⊗ₜ[F] β` is `σ α * β`.
+When `K/F` is finite separable and `L` is algebraically closed, this map is an
+`L`-algebra isomorphism, `Algebra.TensorProduct.separableToPiAlgEquiv`.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct Algebra.TensorProduct.Right

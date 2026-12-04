@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -15,6 +16,21 @@ public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Pivoted modified Cholesky factorization
+
+The Gill–Murray recursion starts from a real symmetric matrix and a positive safeguard.
+At each stage it pivots on a largest absolute diagonal entry in the active tail and uses
+the updated column to choose a positive diagonal factor and a nonnegative correction.
+The terminal factorization identifies the corrected matrix in pivot order with
+`L * Matrix.diagonal d * Lᵀ`, where `L` is unit lower triangular.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 3.
+-/
 
 @[expose] public section
 

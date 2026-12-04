@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.LFunction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupportEulerFactor
 
+/-!
+# Imports for cohomological Euler factors of L-functions
+
+This module re-exports L-functions of schemes over finite fields and Euler
+factors from compactly supported étale cohomology. The local context uses
+finite coefficient rings and records the sheafification, derived sections,
+and inverse image hypotheses for the small étale sites.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

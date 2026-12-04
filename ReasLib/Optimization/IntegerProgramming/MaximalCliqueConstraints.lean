@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SetPackingStableSet
 public import ReasLib.Combinatorics.SimpleGraph.CliqueMatrix
+
+/-!
+# Maximal-clique constraints for stable sets
+
+A binary vertex vector represents a stable set exactly when its coordinates
+sum to at most one on each maximal clique. The sum counts the selected
+vertices in a clique, and any adjacent pair of vertices extends to a maximal
+clique in a finite graph.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.
+-/
 
 open scoped BigOperators
 

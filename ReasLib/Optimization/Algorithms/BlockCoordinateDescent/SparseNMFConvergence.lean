@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Sum
@@ -17,6 +23,20 @@ import ReasLib.Optimization.Problems.MatrixFactorization.Polynomial
 import ReasLib.Optimization.Problems.TwoBlockObjective.Semialgebraic
 import ReasLib.Set.Indicator
 import ReasLib.Topology.Hamming
+
+/-!
+# Convergence of sparse nonnegative matrix factorization
+
+The proximal alternating linearized minimization (PALM) steps for sparse
+nonnegative matrix factorization are transferred to finite Euclidean coordinates
+using the Frobenius isometries. The squared reconstruction loss and the indicators
+of the nonnegative, support-constrained factor sets give a semialgebraic objective,
+so the Kurdyka–Łojasiewicz convergence argument applies.
+
+When the trajectory is bounded and both factor norms are uniformly bounded away
+from zero, the Frobenius step lengths are summable from the second update onward
+and the factors converge to a critical point of the constrained objective.
+-/
 
 public section
 

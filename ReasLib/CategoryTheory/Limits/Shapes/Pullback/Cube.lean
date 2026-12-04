@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+/-!
+# The pullback cube comparison
+
+For maps from `Y`, `X`, and `Z'` to `Z`, first pull back `Y` and `X` along
+`Z' ⟶ Z` and then take the pullback of the resulting objects over `Z'`.
+The morphism `CategoryTheory.Limits.pullback.cubeMap` compares this iterated
+pullback to the pullback of `Y` and `X` over `Z`. It is induced by the
+composite projections to `Y` and `X`, which agree after composition to `Z`.
+-/
+
 @[expose] public section
 
 noncomputable section

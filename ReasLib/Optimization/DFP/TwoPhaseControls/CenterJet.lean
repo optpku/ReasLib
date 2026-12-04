@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,19 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterSmooth
 public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.Closure
 public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.HalfRemainder
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
+
+/-!
+# Center displacement along the DFP slow graph
+
+For paths whose transverse coordinates differ from the polynomial slow
+graph by `O(ε ^ 5)`, the normalized first-leg displacement is
+`O(ε ^ 3)`. The low coordinate of the full-cycle displacement is
+`-(116 / 5) * ε ^ 6 + (38 / 5) * ε ^ 7` up to order eight, and the high
+coordinate is `-(508 / 5) * ε ^ 8` up to order nine.
+
+On the polynomial graph these estimates identify the degree-seven
+and degree-eight Taylor jets of the respective coordinates.
+-/
 
 public section
 

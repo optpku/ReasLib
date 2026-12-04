@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ActiveRows
 public import Mathlib.Analysis.Convex.Exposed
 import ReasLib.LinearAlgebra.Matrix.Kernel
 import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
+
+/-!
+# Extreme rays of pointed polyhedral cones are exposed
+
+In a pointed polyhedral cone in real coordinates, each extreme ray is
+an exposed face. The proof uses independent rows active along the ray.
+Their common kernel is the line through the ray generator, and
+pointedness restricts that line to the nonnegative ray inside the cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.12.
+-/
 
 public section
 

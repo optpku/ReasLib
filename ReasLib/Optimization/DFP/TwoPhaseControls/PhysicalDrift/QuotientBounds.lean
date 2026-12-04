@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,18 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusJet
 import Mathlib.Analysis.Normed.Group.Bounded
+
+/-!
+# Uniform bounds for mixed cubic quotients
+
+A jointly continuous scalar quotient has a uniform norm bound on the compact product
+of the mixed-step parameter set and a closed interval of radii. The same bound applies
+when the quotient agrees with a continuous kernel on the interior of that product.
+
+For the mixed cubic denominator `θ.1 * r^3`, agreement with the kernel is needed only
+where the denominator is nonzero. A quotient defined to be zero on the remaining
+branches is still uniformly bounded.
+-/
 
 public section
 

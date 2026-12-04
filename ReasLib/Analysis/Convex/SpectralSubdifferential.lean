@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+
+/-!
+# A subgradient of the largest eigenvalue
+
+For a real symmetric matrix, the outer product of a unit eigenvector for its
+largest eigenvalue belongs to the Euclidean subdifferential of the
+largest-eigenvalue function. The Frobenius pairing identifies this rank-one
+matrix with a supporting linear functional. The supporting inequality follows
+by evaluating the Rayleigh quotient of a comparison matrix at the same vector.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

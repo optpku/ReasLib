@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.LocalizedChern.EnvelopeClasses
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Triangulated.Connecting
 public import ReasLib.AlgebraicGeometry.BivariantClass.Cutoff.MixedProduct
 
+/-!
+# Mixed localized Chern series and distinguished triangles
+
+This module brings together the envelope-descent setting for mixed localized
+Chern series and the derived Chern class interface for distinguished triangles
+and their connecting morphisms. It also re-exports the bivariant cutoff
+interface for products with ambient and relative terms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

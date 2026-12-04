@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
@@ -6,6 +12,23 @@ public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Semicontinuity.Defs
 import Mathlib.Data.EReal.Inv
 import Mathlib.Topology.Order.DenselyOrdered
+
+/-!
+# The large deviations principle along a filter
+
+The large deviations principle for a probability family compares the scaled log
+mass of an event with the negative infimum of a lower semicontinuous rate function
+on that event. It imposes a lower limit bound on open sets and an upper limit bound
+on closed sets.
+
+The general definition allows an arbitrary index filter and positive scales. The
+specialization to a positive real parameter `ε` tending to zero uses
+`ε log (μ ε s)` as the scaled log mass.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 @[expose] public section
 

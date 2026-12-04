@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
@@ -5,6 +11,15 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import ReasLib.Analysis.Order.BoxBisection
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lebesgue volume of a bisected box
+
+For a closed box in a finite product of real lines with ordered endpoints,
+taking either half along one coordinate at its midpoint halves the real-valued
+Lebesgue volume. The volume is the product of the side lengths, and the
+bisection divides one factor by two.
+-/
 
 open MeasureTheory
 

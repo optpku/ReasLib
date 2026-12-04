@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -9,6 +15,24 @@ import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The reciprocal epigraph and a nonclosed Minkowski sum
+
+The first-quadrant region `x₁ x₂ ≥ 1` is the closed convex epigraph of the
+reciprocal on the positive real ray. Its pointed conic hull is the open
+positive quadrant together with the origin. The epigraph is invariant under
+addition of the nonnegative horizontal ray, while subtracting that ray
+gives the open upper half-plane. Adding the whole horizontal axis also
+gives the open upper half-plane, so two closed convex sets can have a
+nonclosed Minkowski sum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 2.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapter 3.
+-/
 
 public section
 

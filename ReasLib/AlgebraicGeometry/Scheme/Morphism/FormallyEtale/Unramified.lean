@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallyEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 
+/-!
+# Formal étaleness, flatness, and unramified morphisms
+
+This module re-exports formal étaleness, flatness, and the two unramifiedness
+classes for scheme morphisms. Unramified morphisms are formally unramified and
+locally of finite type. The G-unramified class requires formal unramifiedness
+and local finite presentation.
+-/
+
 public section
 
 open CategoryTheory

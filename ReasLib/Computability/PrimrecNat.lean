@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
+/-
 The factorial and bounded-search proofs are adapted from the OpenAI Navier–Stokes
 formalization, openai/math at adc7f1241b42e322a6451854ab7e4b4c146bf78a
 (lean/OAI/Analysis/PeriodicLattice/{Arithmetic,RationalArithmetic}.lean, Apache 2.0).
@@ -8,6 +14,14 @@ module
 public import Mathlib.Computability.Primrec.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Data.Nat.GCD.Basic
+
+/-!
+# Primitive recursive exponentiation
+
+Natural-number exponentiation is primitive recursive as a function of the base and
+exponent. `Primrec.nat_pow` obtains the two-argument formulation by unpairing
+Mathlib's `Nat.Primrec.pow`.
+-/
 
 @[expose] public section
 

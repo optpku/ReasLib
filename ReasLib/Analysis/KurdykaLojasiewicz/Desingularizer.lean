@@ -14,6 +14,22 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Kurdyka–Łojasiewicz desingularizing functions
+
+A desingularizer is concave, vanishes at zero, and is continuously
+differentiable with positive derivative on the positive part of its window.
+This module treats finite windows and windows with an extended-real upper
+endpoint. It constructs linear and power desingularizers, including the
+power associated with a lower growth bound.
+
+Admissible functions can be restricted to smaller windows or added over a
+nonempty finite family on a common real window. Strict monotonicity gives
+a limit transfer from desingularized gaps to gaps, and concavity bounds
+the drop between two gaps by the tangent at the larger gap.
+-/
+
 public section
 open Set
 /-- A KL desingularizing function on a real interval. Positivity of the radius is

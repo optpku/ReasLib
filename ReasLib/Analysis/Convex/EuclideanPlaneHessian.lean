@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.EuclideanPlaneHessian
 public import ReasLib.Analysis.Convex.HessianLowerBound
+
+/-!
+# Strong convexity from a Hessian bound in the Euclidean plane
+
+A twice continuously differentiable function on the Euclidean plane is
+strongly convex with modulus `m` if its Hessian quadratic form is bounded
+below by `m ‖v‖²` at every point and in every direction, for `m > 0`.
+This specializes the Hilbert-space Hessian criterion to the plane.
+-/
 
 public section
 

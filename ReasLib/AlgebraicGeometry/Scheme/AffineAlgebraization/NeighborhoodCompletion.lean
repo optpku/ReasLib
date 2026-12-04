@@ -15,6 +15,15 @@ public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.Order.WithBotTop
 
+/-!
+# Neighborhood completion in affine algebraization
+
+This module re-exports the diagram of sections over open neighborhoods of the restricted
+closed fiber in an affine algebraization setup. It also exports the comparison from
+neighborhood sections to sections on the infinitesimal thickenings of a closed subscheme,
+along with Serre's regularity and depth conditions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

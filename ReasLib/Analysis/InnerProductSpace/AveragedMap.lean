@@ -14,11 +14,25 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
 
+/-!
+# Averaged maps in real inner product spaces
+
+A map on a subset is averaged with parameter `α ∈ (0, 1)` exactly when it satisfies
+a pairwise squared-norm inequality with a penalty on differences of the residual
+`Id - T`. An equivalent formulation bounds the inner product of the input and
+output differences. For `α ≤ 1 / 2`, averaged maps are firmly nonexpansive and monotone.
+
+The composition of two averaged self-maps of the subset is averaged with parameter
+`(α₁ + α₂ - 2 * α₁ * α₂) / (1 - α₁ * α₂)`. An averaged map also strictly
+decreases the distance from each nonfixed point to any fixed point in its domain.
+-/
+
 public section
 
 universe u
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).

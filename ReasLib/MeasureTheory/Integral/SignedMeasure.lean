@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
+
+/-!
+# Signed Lebesgue–Stieltjes integration on a closed interval
+
+The signed integral of a real function over [0, t] is the integral against
+the positive Jordan part minus the integral against the negative Jordan part.
+Each term is a Bochner set integral and uses its convention of returning zero
+for a nonintegrable integrand.
+-/
 
 public section
 

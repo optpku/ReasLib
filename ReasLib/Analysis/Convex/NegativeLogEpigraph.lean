@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import ReasLib.Topology.Order.Epigraph
+
+/-!
+# The epigraph of the negative logarithm
+
+On the positive real half-line, the epigraph of `x ↦ -Real.log x` consists
+of pairs with `0 < x` and `-Real.log x ≤ t`. Its interior is obtained by
+making the height inequality strict.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 /-- A point `(x, t)` lies in the epigraph of the negative logarithm restricted to the
 positive ray exactly when `x > 0` and `t ≥ -Real.log x`. -/

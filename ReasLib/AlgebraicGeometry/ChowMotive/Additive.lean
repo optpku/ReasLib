@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Correspondence.Graph.Flat
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 
+/-!
+# Imports for additive constructions on Chow motives
+
+This module re-exports the Karoubi-envelope model of Chow motives and the
+modules for Tate degree shifts, duality, and projective-line correspondences.
+It also exposes flat graph pullback imports and the categorical machinery
+for biproducts and finite products.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

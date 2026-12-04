@@ -8,6 +8,15 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGraded.Module
 
+/-!
+# Graded objects of differential graded module sheaves
+
+This module re-exports differential graded right module sheaves over a differential graded
+algebra sheaf on a ringed site, their category, and the forgetful functor to cochain complexes
+of module sheaves. The resulting cochain complex retains the integer-graded components and
+their degree-one differential.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

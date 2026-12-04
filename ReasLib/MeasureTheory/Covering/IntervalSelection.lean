@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Covering.Vitali
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import ReasLib.Analysis.Real.NondegenerateInterval
 public import ReasLib.MeasureTheory.Measure.Exhaustion
+
+/-!
+# Vitali selection for real intervals
+
+Every nondegenerate interval covered by the definitions here is
+Lebesgue measurable with measure equal to its length. Enlarging a
+selected interval lets it cover intersecting intervals with controlled
+lengths.
+
+If a family of such intervals has a union of finite positive measure,
+then for every `ε > 0` a finite pairwise disjoint subfamily has total
+length greater than `(1 - ε) / 3` times the measure of the union.
+-/
 
 public section
 

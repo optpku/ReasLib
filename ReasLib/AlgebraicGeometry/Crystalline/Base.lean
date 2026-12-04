@@ -12,6 +12,17 @@ public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 
+/-!
+# Prime-local crystalline bases
+
+A crystalline base over the `p`-local integers consists of a scheme with a
+quasi-coherent ideal sheaf and divided powers on its affine sections that
+commute with restriction to basic opens. It also includes a source scheme
+mapping to the closed subscheme cut out by the ideal, with `p` nilpotent on
+each affine section of the source. The source can be replaced while keeping
+the same divided-power base.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

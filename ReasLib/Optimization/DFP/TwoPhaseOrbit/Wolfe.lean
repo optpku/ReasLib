@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,19 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.RealizedObjective.DecreaseRatio
 public import ReasLib.Optimization.DFP.TwoPhaseControls.LineRatio
 import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport
+
+/-!
+# Wolfe conditions along a two-phase DFP orbit
+
+Orthogonal transport takes the two phasewise curvature certificates to each successive
+pair of physical endpoints. The endpoint steps have positive secant curvature and
+satisfy the weak Wolfe curvature condition with constant `3 / 4`.
+
+For sufficiently small initial parameters on an invariant slow curve, convergence of
+the orbit centers and disjoint interpolation balls of positive radius give a positive
+predicted decrease. The realized objective decreases by at least half that prediction
+on both phases, which gives the Armijo condition with coefficient `1 / 4`.
+-/
 
 public section
 

@@ -21,6 +21,27 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Best-value convergence for mirror descent
+
+For constrained mirror descent, telescoping Bregman divergences
+bounds the weighted sum of objective gaps by the initial divergence
+to a minimizer plus a squared-step correction involving subgradient
+norms. The ratio of the squared-step sum to the step sum controls
+convergence of the running-best value. The predefined and adaptive
+schedules give explicit bounds of order `log k / √k`.
+
+For finite-valued composite objectives, the Mirror-C update gives
+a one-step Bregman inequality. The best objective values converge
+to the minimum when step sizes tend to zero and their sum diverges,
+including for the predefined inverse-square-root schedule.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
+
 public section
 noncomputable section
 open Set Filter Topology Finset

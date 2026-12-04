@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.IteratedDeriv
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.TopSectionOperator
+
+/-!
+# Holonomic top sections from scalar derivatives
+
+For a real curve, a continuous value field specifying the derivative of
+the order-$(r-1)$ iterated scalar derivative determines an order-$r$
+multilinear section. Its left currying gives the Fréchet derivative of
+the predecessor Taylor section. This packages scalar derivative data as
+holonomic top-section data.
+-/
 
 @[expose] public section
 

@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Order.Directed
 
+/-!
+# Directed preorders
+
+On a nonempty type, a reflexive and transitive relation in which every pair has a
+common upper bound is a directed preorder. The characterization packages reflexivity
+and transitivity into `IsPreorder` while keeping directedness as a separate hypothesis.
+-/
+
 @[expose] public section
 
 universe u

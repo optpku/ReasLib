@@ -13,6 +13,21 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
 public import ReasLib.AlgebraicGeometry.Scheme.Henselization
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
 
+/-!
+# Specialization of étale fundamental groups
+
+For a morphism `X ⟶ S` and a specialization of geometric points of `S`,
+`IsSpecializationMap` characterizes a continuous homomorphism from the
+fundamental group of the more general fiber to that of the special fiber.
+The comparison uses pullback of finite étale covers through a strict
+henselization at the special point. On finite sets with group action,
+the comparison agrees with restriction of the action along the homomorphism.
+
+The module also defines comparison through a valuation ring realizing the
+specialization and states the conditions for that comparison to recover the
+given homomorphism up to automorphisms of the two groups.
+-/
+
 @[expose] public section
 
 noncomputable section

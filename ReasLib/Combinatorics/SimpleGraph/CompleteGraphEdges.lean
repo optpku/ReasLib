@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.BigOperators.OffDiag
@@ -8,6 +14,20 @@ public import Mathlib.Data.Sym.Card
 import Mathlib.Tactic.Ring
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Group.Pi.Basic
+
+/-!
+# Edge coordinates of complete graphs
+
+The edge coordinates of the complete graph on `Fin n` are unordered pairs
+of distinct vertices. They are equivalent to the graph’s edge type, so there
+are `n.choose 2` coordinates. Vertex permutations relabel them, and the edges
+on `Fin (n + 1)` split into edges incident to the last vertex and edges among
+the first `n` vertices.
+
+Each vertex of the complete graph on `Fin n` has `n - 1` incident edges.
+A real-valued sum over all edges is half the corresponding sum over ordered
+pairs of distinct vertices.
+-/
 
 @[expose] public section
 

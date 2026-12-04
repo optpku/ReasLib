@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Xuanzhi Ren, Wanli Ma, Guangxuan Pan, Siyuan Shao, Chenyi Li
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -6,6 +12,29 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.ThickenedIndicator
 public import Mathlib.Topology.UnitInterval
+
+/-!
+# Lipschitz continuity on metric spaces
+
+This module characterizes local Lipschitz continuity using positive-radius balls and
+neighborhoods, both at a point and relative to a set. It proves closure properties
+under composition and real scalar operations, and relates common Lipschitz bounds
+for families to uniform equicontinuity.
+
+It also proves that convex combinations of nonexpansive maps are nonexpansive and
+constructs a Lipschitz cutoff that equals one on a set and vanishes at a prescribed
+positive distance from it.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapters 1 and 4.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 10.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 14.
+-/
 
 universe u v
 

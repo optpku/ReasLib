@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactRepresentationDuality
 public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 
+/-!
+# Preadditivity of compact representations
+
+For a finite commutative coefficient ring `Λ` and a topological group `G`,
+the category `CompactRepresentation.Cat Λ G` inherits its preadditive
+structure from the full subcategory of continuous actions. In particular,
+equivariant morphisms form additive groups and composition is additive in
+both variables.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat

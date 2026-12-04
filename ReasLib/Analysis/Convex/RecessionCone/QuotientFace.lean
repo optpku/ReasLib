@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Quotient
@@ -8,6 +14,20 @@ import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Tactic.Abel
+
+/-!
+# Faces from the quotient by lineality
+
+An extreme point of the image of a set under its lineality quotient map lifts
+to a minimal face, namely its fiber in the original set. When the quotient
+image of the recession cone is polyhedral and pointed, the preimage of an
+extreme ray within the recession cone is an exposed face. Its affine dimension
+is one more than the dimension of the lineality submodule.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 3.12.
+-/
 
 public section
 

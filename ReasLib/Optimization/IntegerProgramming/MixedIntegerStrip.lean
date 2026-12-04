@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Operations
+
+/-!
+# The scalar mixed-integer rounding inequality
+
+The mixed-integer strip consists of pairs with an integer first coordinate
+and a nonnegative real second coordinate, subject to an upper bound on
+their difference. Every point in the strip satisfies the scalar
+mixed-integer rounding cut. When the integer coordinate exceeds the floor
+of the bound, the gap is at least one, which supplies the strengthened
+lower bound on the continuous coordinate.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.4.
+-/
 
 public section
 

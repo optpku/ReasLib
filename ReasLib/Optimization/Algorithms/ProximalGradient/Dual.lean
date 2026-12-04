@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Smooth
@@ -19,6 +25,24 @@ public import Mathlib.Order.Filter.Extr
 public import ReasLib.Data.Real.Positive
 public import Mathlib.Tactic.Linarith
 import Batteries.Tactic.Alias
+
+/-!
+# Dual proximal gradient for linear composite objectives
+
+The Lagrange dual for a linear composite splits, after negating its
+objective, into a smooth conjugate term and a possibly nonsmooth
+conjugate term. Strong convexity of the primal term gives the curvature
+bound for the smooth dual term. The dual iteration therefore takes a
+forward step on that term and a proximal step on the other.
+
+The primal representation computes an argmax using the adjoint of the
+linear map. The conjugate gradient and the scaled Moreau identity
+connect the primal representation to the same dual trajectory.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

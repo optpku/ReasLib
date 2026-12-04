@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 import Mathlib.Algebra.CharP.Invertible
@@ -13,6 +19,29 @@ public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
 import Mathlib.Tactic.FieldSimp
 import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
+
+/-!
+# Exposed faces of matrix polyhedra
+
+A polyhedron has finitely many exposed faces, and any two lie in a
+unique smallest exposed face. Their affine spans distinguish them,
+with a dimension drop under strict inclusion of nonempty faces. A face
+of an exposed face is an ambient exposed face contained in it, and
+every nonempty exposed face inherits the ambient lineality space.
+
+An equality face is polyhedral. Its recession cone consists of ambient
+recession directions annihilated by the defining functional when the
+slice is nonempty. For an attained valid inequality, positive dual
+multipliers identify rows whose tightness defines the face. An exposed
+recession face contains the ray of each of its vectors, and a
+one-dimensional such face is the ray of any of its vectors outside
+lineality.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Sections 3.8, 3.12, and 3.14.
+-/
 
 open scoped Matrix
 

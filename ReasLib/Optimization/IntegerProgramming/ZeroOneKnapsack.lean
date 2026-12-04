@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Order.Bounds.Defs
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
+
+/-!
+# Objectives and optimality for binary knapsack
+
+A binary knapsack vector earns the dot product of its entries with the item
+profits. This module defines the set of profits attained by feasible vectors
+and characterizes optimality by feasibility and domination of every other
+feasible profit. An optimal solution therefore attains the greatest element
+of the profit set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.1.
+-/
 
 open scoped Matrix
 

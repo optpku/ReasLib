@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Localization
 public import ReasLib.Optimization.BestValue
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+
+/-!
+# Objective bounds from subgradient localization
+
+For a function that is Lipschitz on a ball about a global minimizer, a bound on
+the smallest signed subgradient localization among the samples gives a bound
+on the best sampled objective gap after multiplication by the Lipschitz
+constant. The module specializes this estimate to a localization bound given
+by a ratio of sums of step sizes and their squares.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 3.
+-/
 
 public section
 

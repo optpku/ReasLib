@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Combinatorics.SteinerTripleSystem.Counting
@@ -6,6 +12,18 @@ import ReasLib.Combinatorics.SteinerTripleSystem.Bose
 import ReasLib.Combinatorics.SteinerTripleSystem.Skolem
 import ReasLib.Combinatorics.SteinerTripleSystem.Transport
 import Mathlib.Tactic.IntervalCases
+
+/-!
+# Existence of Steiner triple systems
+
+For positive `n`, the ground set `Fin n` admits a Steiner triple system exactly
+when `n` is congruent to one or three modulo six. Counting pairs and the blocks
+through a point gives the necessary divisibility conditions.
+
+The construction for order one uses the empty block family. The other orders
+congruent to one are obtained from the Skolem construction, and those congruent
+to three from the Bose construction, by relabeling their points onto `Fin n`.
+-/
 
 public section
 

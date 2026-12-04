@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+/-!
+# Tail criteria for stable domains of attraction
+
+The absolute tail of a real probability law measures the event `|X| ≥ x`,
+while the right tail measures `X ≥ x`. Regular variation is expressed by the
+ratio of absolute tails at `c * x` and `x` tending to `c^(-α)` for every
+positive `c`. A separate tail-balance condition asks for the right tail to
+approach a limiting share of the absolute tail.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 @[expose] public section
 

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteType.Descent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
 
+/-!
+# Imports for coherent submodules along fpqc morphisms
+
+This module reexports fpqc criteria, descent of finite type, and
+quasi-coherence for pullbacks and pushforwards. The setting is a coherent
+submodule of the pullback of a quasi-coherent module along a quasi-separated
+fpqc morphism of locally Noetherian schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

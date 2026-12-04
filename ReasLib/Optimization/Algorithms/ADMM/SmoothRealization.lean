@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
 public import ReasLib.Analysis.Convex.SmoothInterpolation.Strong
+
+/-!
+# Smooth realization of strictly supported cycle data
+
+A finite family of cycle points and prescribed normals with strict support
+inequalities can be interpolated by a strongly convex, continuously
+differentiable function with a Lipschitz derivative. The function has value
+and derivative zero at the origin and takes a common positive value at the
+cycle points, where the prescribed normals give supporting affine functions.
+Half the minimum pairing of a normal with its own point provides the common value.
+-/
 
 @[expose] public section
 

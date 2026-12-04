@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GeneratingFunction.Analytic
@@ -7,6 +13,22 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Galton–Watson extinction and generating functions
+
+The offspring probability generating function iterated from zero gives an
+increasing sequence with limit equal to its least fixed point on `[0, 1]`.
+This limit defines the extinction probability. If the offspring law is
+not concentrated at one child, the fixed points on that interval are the
+extinction probability and one. The extinction probability is below one
+exactly when the left limit of the derivative at one exceeds one, or
+equivalently when the possibly infinite offspring mean exceeds one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 3.
+-/
 
 public section
 

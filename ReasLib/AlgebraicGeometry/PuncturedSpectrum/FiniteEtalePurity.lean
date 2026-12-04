@@ -19,6 +19,20 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
+/-!
+# Depth and dimension conditions for finite étale purity
+
+For a Noetherian local ring `A` and an element `f` of its maximal ideal,
+`dualizingCompleteNeighborhoodAlternative` packages two conditions. The first
+requires Serre's condition `(S₂)` on `A[1/f]` and dimension at least four for
+each minimal component meeting `D(f)`. The second requires the sum of the local
+depth and the dimension of the prime quotient to exceed three at every prime in
+`D(f)` whose closure meets `V(f)` away from the closed point.
+
+`hasPurityAtMaximalsAway` requires finite étale covers of the punctured
+spectrum to extend over the spectrum at each maximal localization of `A[1/f]`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

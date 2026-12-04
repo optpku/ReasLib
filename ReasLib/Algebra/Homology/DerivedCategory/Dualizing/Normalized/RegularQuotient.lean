@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Linear
 public import ReasLib.RingTheory.Ideal.Principal
 public import ReasLib.RingTheory.LocalRing.Quotient
 
+/-!
+# Normalized dualizing complexes and quotients by regular elements
+
+This module re-exports finite local coextension for normalized dualizing
+complexes together with the APIs for principal ideals and local quotients.
+These imports provide the setting for passing to the quotient by a regular
+element in the maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

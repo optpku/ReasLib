@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Fiber
 public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# The separable-closure point of a field spectrum
+
+The structure map from a field `K` to its separable closure induces the point
+`separableClosurePoint` of `Spec K` used to take geometric fibres. The module also
+provides `finiteEtaleAsEtale`, which views a finite étale scheme over a base as
+an étale scheme over the same base with the same structure morphism.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite
 noncomputable section

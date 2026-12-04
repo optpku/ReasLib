@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.NumericalType
 
+/-!
+# Relabeling and equivalence of numerical types
+
+A relabeling is a bijection of the finite index sets that preserves
+multiplicities, weights, and component genera, as well as the intersection
+matrix under simultaneous relabeling of rows and columns.
+`NumericalType.Equivalent` asserts that such a relabeling exists.
+-/
+
 namespace NumericalType
 
 /-- The componentwise preservation conditions for a relabeling of numerical types. -/

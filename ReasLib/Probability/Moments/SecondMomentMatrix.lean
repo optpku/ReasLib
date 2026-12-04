@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -6,6 +12,24 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import ReasLib.Probability.LinearEstimation
+
+/-!
+# Second-moment and cross-correlation matrices
+
+The second-moment matrix of a real random vector contains the uncentered
+products of its coordinates averaged under the measure. For a square-integrable
+vector, its quadratic forms give the expected squares of scalar projections,
+and the matrix is positive semidefinite. Its trace gives the expected squared
+Euclidean norm under a finite measure.
+
+The cross-correlation matrix records the uncentered coordinate products for
+two vectors. The module gives matrix identities for differences and linear
+estimates, including the second-moment matrix of a linear estimate.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

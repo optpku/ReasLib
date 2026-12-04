@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Exac
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualGaloisTransport
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
 
+/-!
+# Inputs for derived residual section comparison
+
+Collects the residual sections and Galois transport interfaces for étale module
+sheaves. The homological imports expose right-derived functors, comparison via
+injective resolutions and bounded-below cochains, and the setup for composition
+with an exact functor. The module also re-exports projective space.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

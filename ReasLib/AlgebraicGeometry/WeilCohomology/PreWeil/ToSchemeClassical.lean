@@ -16,6 +16,14 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.GradedPullback
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.IsWeil
 
+/-!
+# Imports for comparing scheme pre-Weil and classical Weil cohomology
+
+This module brings together the scheme pre-Weil and classical cohomology
+interfaces. The imports cover cohomology of a point, Poincaré duality,
+graded pullback, and pushforward and its compatibility with cycle classes.
+-/
+
 @[expose] public section
 
 noncomputable section

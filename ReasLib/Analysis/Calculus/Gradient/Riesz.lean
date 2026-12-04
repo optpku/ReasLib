@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Riesz representation of gradients
+
+Within a set on which the derivative is unique at the point in question,
+`gradientWithin` is the unique vector representing the Fréchet derivative by
+the real inner product. The predicate `HasGradientVectorAt` records an
+explicit representing vector on any real inner product space and agrees
+with `HasGradientAt` on complete spaces.
+-/
 
 public section
 

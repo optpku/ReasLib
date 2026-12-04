@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.HittingTime
@@ -5,6 +11,21 @@ public import Mathlib.MeasureTheory.Measure.Count
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Tactic
+
+/-!
+# Green function of a chain killed at first entrance
+
+The killed Green function is the expected number of visits to a state before
+first entrance into `A`, counting the entrance visit for targets in `A`.
+Starting inside `A` gives a Kronecker delta at the initial state. For an exterior
+start and a target in `A`, the Green function equals the mass at that target in
+the first-entrance distribution. The module also defines almost-sure entrance
+from every exterior state.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 set_option backward.isDefEq.respectTransparency false
 

@@ -9,6 +9,14 @@ module
 public import ReasLib.RingTheory.DividedPowers.TrivSqZeroExt
 public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
 
+/-!
+# Divided-power subideals and trivial square-zero extensions
+
+This module re-exports the pullback of an ideal along the first projection from a trivial
+square-zero extension and the predecessor divided-power operation. It also makes available
+Mathlib's theory of subideals equipped with compatible divided powers.
+-/
+
 @[expose] public section
 
 universe u v

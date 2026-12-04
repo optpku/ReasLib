@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 
+/-!
+# Abelian extension by zero on the étale site
+
+For an étale morphism `j : U ⟶ X`, the extension-by-zero construction uses left Kan
+extension of presheaves of abelian groups from the affine étale site of `U` to the étale
+site of `X`. This module supplies the pointwise colimits for that Kan extension by
+showing that the indexing comma categories are essentially small.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

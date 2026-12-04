@@ -12,6 +12,16 @@ public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
 public import Mathlib.CategoryTheory.Sites.Sheafification
 
+/-!
+# Sheafification of abelian-group-valued presheaves
+
+For a site whose objects lie in universe `u` and morphisms lie in universe `v`,
+the inclusion of sheaves valued in `AddCommGrpCat.{max u v}` into presheaves has
+a left adjoint. The instance `hasWeakSheafify_addCommGrp` applies the plus
+construction twice, using that the forgetful functor to types preserves filtered
+colimits indexed by the opposite of the poset of covering sieves.
+-/
+
 @[expose] public section
 
 universe u v

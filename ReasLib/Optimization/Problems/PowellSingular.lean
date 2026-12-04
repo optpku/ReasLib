@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# The Powell singular function
+
+The Powell singular objective on four real coordinates is the sum of two
+squared linear forms and two fourth powers of linear forms, with weights
+five and ten on the second and fourth terms, respectively.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 5.
+-/
 
 @[expose] public section
 

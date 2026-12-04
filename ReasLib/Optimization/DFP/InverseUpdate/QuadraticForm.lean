@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,22 @@ module
 
 public import ReasLib.Optimization.DFP.InverseUpdate
 public import ReasLib.LinearAlgebra.Matrix.PosDef.CauchySchwarz
+
+/-!
+# Quadratic forms of inverse DFP updates
+
+The inverse DFP update satisfies the secant equation when its two scalar
+denominators are nonzero. For a real symmetric base matrix, its quadratic form
+splits into the original form evaluated on a metric residual and a square
+divided by the secant pairing. Starting from a positive-definite matrix with a
+nonzero secant pairing, the updated matrix is positive definite exactly when
+that pairing is positive.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5, for the symmetric update formula and the curvature criterion.
+-/
 
 public section
 

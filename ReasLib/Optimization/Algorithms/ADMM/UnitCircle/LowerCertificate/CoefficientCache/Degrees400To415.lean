@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientTree
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees385To400
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees401To416
+
+/-!
+# Chebyshev coefficient lookup trees for degrees 400–415
+
+These lookup trees store the integer monomial coefficients of the first-kind
+Chebyshev polynomials of degrees 400 through 415 in ascending power order.
+For each degree, a representation theorem verifies the tree's split sizes
+and total length and shows that flattening the tree recovers the
+corresponding coefficient list.
+-/
 
 @[expose] public section
 

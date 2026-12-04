@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Homotopy.Lifting
+
+/-!
+# Lifting homotopies of paths
+
+Two paths in the base of a covering map that are homotopic relative to their
+endpoints have lifts homotopic relative to their endpoints, provided both
+lifts start at the same point. In particular, the lifted terminal point
+depends only on the endpoint-fixed homotopy class and the chosen initial
+lift.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 2.
+-/
 
 open scoped unitInterval
 

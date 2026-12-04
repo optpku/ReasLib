@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Cech
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.DerivedTorsion.Comparison
 
+/-!
+# Čech complexes and derived ideal-power torsion
+
+This module collects the imports for comparing two descriptions of local cohomology over a
+Noetherian ring. It brings together the extended Čech complex for a finite generating family
+and the derived ideal-power torsion framework.
+-/
+
 @[expose] public section
 
 open CategoryTheory

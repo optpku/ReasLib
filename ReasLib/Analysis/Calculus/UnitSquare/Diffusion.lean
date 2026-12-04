@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -8,6 +9,21 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import ReasLib.Analysis.Calculus.UnitSquare.Gradient
+
+/-!
+# Weighted diffusion on the unit square
+
+The homogeneous Neumann condition is expressed by vanishing coordinate
+within-derivatives on the corresponding edges of the square. The weighted
+diffusion operator applies the negative within-divergence to the gradient of
+the input multiplied by a scalar weight. At each point the weight is the
+derivative of the penalty response evaluated at the squared within-gradient
+magnitude of the current state.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

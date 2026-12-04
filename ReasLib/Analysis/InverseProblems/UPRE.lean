@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.PredictiveRisk
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Unbiased predictive risk estimation
+
+The UPRE value for an influence matrix adds a trace correction to the
+normalized squared residual. The correction is the influence trace multiplied
+by twice the noise variance divided by the data dimension, with the noise
+variance then subtracted.
+
+A parameterized family of influence matrices defines a UPRE objective, and
+a UPRE-selected parameter minimizes this objective over the parameter type.
+The module also defines the objective for a supplied residual family and
+trace estimates.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 @[expose] public section
 

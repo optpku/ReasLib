@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.GroupTheory.PushoutI.Relators
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Small cancellation over a free product with amalgamation
+
+A piece is a nonempty common syllable prefix of two distinct symmetrized
+relator words. The condition `SatisfiesCPrime R lambda` requires that any
+piece at the start of a symmetrized relator have length strictly less than
+`lambda` times that relator's length. It also requires every symmetrized
+relator to have length strictly greater than `1 / lambda`.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 5.
+-/
 
 universe u
 

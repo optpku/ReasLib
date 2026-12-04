@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Analysis.Complex.Norm
 
+/-!
+# Norm bound for nonzero integers in the complex numbers
+
+A nonzero integer has complex norm at least one after casting to `ℂ`.
+The complex norm of the cast is the real cast of the integer absolute value,
+so the bound follows from the corresponding inequality in `ℤ`.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

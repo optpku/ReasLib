@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Cycle
 public import ReasLib.AlgebraicGeometry.ChowGroup.FieldFundamental
 public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward
 
+/-!
+# De Rham cohomology and Weil cohomology
+
+This module collects the graded de Rham cohomology and degree-two action
+interfaces over a field of characteristic zero. It brings them together
+with the correspondence interface for classical Weil theories and with
+Chow groups, including relative cycles, fundamental classes over a field,
+and pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory

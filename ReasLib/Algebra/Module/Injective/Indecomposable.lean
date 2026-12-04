@@ -13,6 +13,16 @@ public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
 public import Mathlib.RingTheory.LocalRing.Basic
 
+/-!
+# Endomorphisms of indecomposable injective modules
+
+An endomorphism of an indecomposable injective module over a commutative ring
+is a nonunit exactly when its kernel is nonzero. An injective endomorphism
+has a left inverse by injectivity of the module. The resulting direct-sum
+decomposition and indecomposability force the left inverse to have zero kernel,
+so the endomorphism is invertible.
+-/
+
 @[expose] public section
 
 universe u v

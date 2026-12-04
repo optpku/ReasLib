@@ -9,6 +9,14 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.BaseSections
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 
+/-!
+# Crystalline coefficients over an affine base
+
+For `Spec A`, the global sections isomorphism gives a map from `A` to the
+universe-lifted base ring used for crystalline coefficients. Restriction along
+this map gives a functor to the derived category of `A`-modules.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory
 universe u

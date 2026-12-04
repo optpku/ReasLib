@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.CoordinateExtrema
 public import ReasLib.Analysis.Convex.Gauge
+
+/-!
+# Gauge of the coordinate cube
+
+The cube cut out by the coordinate bounds `-1 ≤ x j ≤ 1` is the closed unit
+ball for the supremum norm on a finite real product. Its gauge, the infimum of
+the nonnegative dilation factors needed to contain a vector, is the supremum
+of the absolute values of its coordinates.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
@@ -13,6 +19,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 import all ReasLib.Analysis.Complex.ExpTaylor
+
+/-!
+# Characteristic-function kernels for central limit theorems
+
+The module develops two bounded continuous kernels at each real frequency
+`t`. The weighted characteristic-function remainder uses a correction
+adapted to the weight `x² / (1 + x²)`. The centered quadratic kernel
+subtracts the constant and linear terms of the complex exponential and
+divides by `x²` away from zero. Both extend continuously to the value
+`-t² / 2` at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

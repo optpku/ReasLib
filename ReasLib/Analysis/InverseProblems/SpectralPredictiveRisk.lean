@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.PredictiveRisk
 public import ReasLib.Analysis.InverseProblems.SingularValueDecay
+
+/-!
+# Predictive risk and singular-value decay
+
+Scaling a data vector by a singular value multiplies its predictive risk by the
+square of that value. Under exact algebraic square decay for an infinite singular
+system, the multiplier at positive index `i` is `c * (i : ℝ) ^ (-p)`. For a
+reference vector normalized to unit predictive risk, the scaled risk is exactly
+this power law.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

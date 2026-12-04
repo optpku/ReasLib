@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCaseLookups
@@ -8,6 +14,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperEnd
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import ReasLib.Data.Fin.Numerals
+
+/-!
+# Nonnegativity of rational interpolation weights
+
+For the memory-two, memory-six, and two memory-eight certificates, the reconstructed
+weights agree with exact rational tables. In both function blocks the resulting
+weights are nonnegative for every ordered pair of interpolation sites, including
+diagonal pairs and pairs involving the origin.
+-/
 
 public section
 

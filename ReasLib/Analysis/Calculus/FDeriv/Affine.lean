@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Affine
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
+
+/-!
+# Fréchet derivatives after affine precomposition
+
+If `f` is differentiable at `φ x` and `φ` is a continuous affine map, the
+Fréchet derivative of `f ∘ φ` at `x` is the derivative of `f` at `φ x`
+composed with the continuous linear part of `φ`.
+-/
 
 @[expose] public section
 

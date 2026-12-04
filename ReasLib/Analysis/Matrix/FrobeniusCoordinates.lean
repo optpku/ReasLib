@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Matrix.Normed
+
+/-!
+# Euclidean coordinates for the Frobenius norm
+
+Flattening a finite real matrix into its row-column coordinates gives a real
+linear isometric equivalence with Euclidean space. The coordinate inner
+product with itself computes the squared Frobenius norm. If two distinct
+matrices have the same Frobenius distance from a third matrix, their midpoint
+is strictly closer to it.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 5 (least-change midpoint argument).
+-/
 
 public section
 

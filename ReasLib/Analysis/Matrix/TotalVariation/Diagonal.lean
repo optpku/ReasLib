@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Int.Interval
@@ -5,6 +11,19 @@ public import Mathlib.Data.Int.ModEq
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum.Basic
 public import ReasLib.Analysis.Matrix.TotalVariation
+
+/-!
+# Diagonal decomposition of isotropic total variation
+
+The isotropic total variation of a real rectangular array sums a local variation term
+over its sites. Grouping sites by the integer offset `j - i` gives a sum over diagonals.
+Grouping those offsets by their residue modulo three gives three diagonal components
+whose sum is the original total variation.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 12.
+-/
 
 @[expose] public section
 

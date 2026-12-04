@@ -8,6 +8,21 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Category
 
+/-!
+# Morphisms of points of a site
+
+This module provides `Point.Morphism` as an abbreviation for the hom type in the category of
+points of a Grothendieck site. A morphism from one point to another is given by a natural
+transformation from the target point's fiber functor on the site to the source point's fiber
+functor. Composition of point morphisms therefore reverses the order of composition of the
+underlying natural transformations.
+
+## References
+
+* Alexander Grothendieck and Jean-Louis Verdier, *Théorie des topos et cohomologie étale des
+  schémas* (SGA 4), Exposé IV.
+-/
+
 @[expose] public section
 
 universe w v u

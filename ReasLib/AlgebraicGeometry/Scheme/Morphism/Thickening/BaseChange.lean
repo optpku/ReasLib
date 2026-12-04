@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Imports for base change of thickenings
+
+This module brings together scheme pullbacks and the definitions of thickenings,
+including finite-order and first-order thickenings. These imports provide the
+language for pulling back a surjective closed immersion along a map to its
+ambient scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

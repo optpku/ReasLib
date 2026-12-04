@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Conj
+
+/-!
+# Conjugacy to one's own inverse
+
+`Set.NoConjToOwnInv` is the condition that each element of a subset of a
+group lies in a different conjugacy class from its inverse. The accompanying
+lemma specializes this condition to a member of the subset.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 5.
+-/
 
 @[expose] public section
 

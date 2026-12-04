@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProEtaleComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ExtensionByZero
 
+/-!
+# Étale and pro-étale sites for extension by zero
+
+This module re-exports the inclusion of the small étale site into the small
+pro-étale site, along with the restriction and sheaf constructions used
+for extension by zero on both sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Homogenization
 public import ReasLib.Optimization.LinearProgramming
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Homogenization of linear inequalities
+
+A point in the homogenized cone of `A x ≤ b) has nonnegative height `t`
+and a tail `y` satisfying `A y ≤ t b`. At positive height the scaled
+inequalities also imply cone membership, since dividing the tail by `t`
+recovers a point in the original feasible region.
+-/
 
 open scoped Matrix
 

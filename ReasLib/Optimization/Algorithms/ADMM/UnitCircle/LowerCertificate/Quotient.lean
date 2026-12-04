@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.PosDef.Continuation
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Coercivity
 import Mathlib.Topology.MetricSpace.ProperSpace
+
+/-!
+# Coercivity from Hermitian quotient matrices
+
+Factoring the supply symbol by the squared delay norm reduces coercivity to a
+bound on a two-by-two Hermitian quotient. A positive first diagonal entry and
+positive determinant certify positive definiteness after subtracting the desired
+margin. Multiplying back by the nonnegative factor gives the supply bound even
+where the factor vanishes.
+
+The affine interpolant of two endpoint quotients factors the symbol for the
+whole parameter family. Compactness of the unit circle makes the strict bound
+at the right endpoint persist uniformly a short distance beyond it.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.FlatPullback
 public import ReasLib.AlgebraicGeometry.ChowGroup.FlatPullback.VectorBundle
 public import ReasLib.AlgebraicGeometry.Scheme.VectorBundle.FiniteLocallyFree
 
+/-!
+# Vector bundle pullback in bivariant intersection theory
+
+This module re-exports bivariant composition and flat pullback together
+with the construction of vector bundles as relative spectra of symmetric
+algebras. It also brings in Chow group homotopy invariance, in which flat
+pullback along the bundle projection shifts degree by the rank.
+-/
+
 @[expose] public section
 
 open CategoryTheory

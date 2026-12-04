@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Min Cui, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Real
+
+/-!
+# A counterexample to interchanging limits and infinite sums
+
+A bounded nonnegative array has one entry equal to `1` in each row, at the
+column whose index is one more than the row index. Each row is summable with
+sum `1`, and each fixed column tends to `0` as the row index grows. The limit
+of the row sums is `1` while the sum of the pointwise limits is `0`.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 8.2.
+-/
 
 open scoped Topology
 

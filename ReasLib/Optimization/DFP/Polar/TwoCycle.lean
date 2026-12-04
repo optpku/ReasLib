@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,20 @@ public import Mathlib.Data.Set.Function
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import ReasLib.Optimization.DFP.Polar.CycleFamily
 public import ReasLib.Optimization.DFP.Polar.Normalized.Dynamics
+
+/-!
+# Limiting two-cycles of the normalized polar recurrence
+
+The rational normalization `cycleK` is a strictly increasing bijection from
+a parameter interval around `baseAngle` onto its image, a neighborhood of
+the reference normalization. Its inverse parametrizes the even and odd
+states by their common normalization.
+
+At zero scale, the first stage sends the even state to the odd state and the
+second returns it to the even state. The explicit slope and determinant
+formulas give positivity throughout the family and identify the two reference
+states.
+-/
 
 public section
 

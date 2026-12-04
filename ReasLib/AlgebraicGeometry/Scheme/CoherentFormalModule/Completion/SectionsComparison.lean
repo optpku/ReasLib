@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.MixedComponents
 public import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization.AssociatedPoints
 
+/-!
+# Section comparisons in coherent completion
+
+This module reexports comparisons between sections on open neighborhoods and
+sections on infinitesimal neighborhoods, including the map from global
+sections to the inverse limit. It also gathers the theory of associated
+points, irreducible components, and local cohomological dimension used in the
+setting of coherent completion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

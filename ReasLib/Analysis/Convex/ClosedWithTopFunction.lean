@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
@@ -8,6 +14,22 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import ReasLib.Analysis.Convex.WithTopFunction.WeightedAdd
 import Mathlib.Tactic.Continuity
 import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Closed convex functions with values in WithTop ℝ
+
+Closed convexity on a constraint set requires the function to be
+finite there and its real-height epigraph over that set to be closed
+and convex. This gives lower semicontinuity relative to the constraint
+set. The module proves preservation under closed convex restrictions,
+nonnegative scaling, sums, and pairwise maxima. It also treats finite
+weighted sums and the weighted addition restricted to the common
+effective domain.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 3.
+-/
 
 @[expose] public section
 

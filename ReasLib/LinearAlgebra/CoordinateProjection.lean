@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Basic.Real.Basic
 
+/-!
+# Coordinate projections on real vectors
+
+The prefix projection restricts a vector indexed by `Fin n` to its first
+`m` coordinates when `m ≤ n`. For vectors with two consecutive blocks,
+the prefix and suffix projections recover the respective blocks of a
+vector built with `Fin.append`.
+-/
+
 @[expose] public section
 
 /-- The coordinate projection onto the first `m` components as a real linear map. -/

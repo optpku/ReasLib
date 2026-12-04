@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.ExpectedEstimationError
@@ -10,6 +16,23 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Spectral formulas for expected estimation error
+
+Under semidiscrete white noise and matching spectral factorizations of the
+forward and reconstruction matrices, the expected squared error splits into
+three terms. The squared bias on the kernel-orthogonal component uses the
+squared filter complement, the squared norm of the nullspace component
+accounts for the undetectable part of the truth, and the noise variance
+multiplies the sum of squared filter weights divided by squared singular
+values. The filter vanishes at zero, so the formulas include zero singular
+values using total division.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

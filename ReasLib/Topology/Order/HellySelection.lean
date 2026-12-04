@@ -10,7 +10,23 @@ import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Sequences
 
+/-!
+# Multivariate Helly selection
+
+A uniformly bounded sequence of coordinatewise monotone functions on `ℝ^d` that are right
+continuous from each upper orthant has a subsequence converging at every continuity point
+of a limit in the same class. The proof first extracts a subsequence on the rational grid.
+It defines the limit at each real vector by taking the infimum of the grid limits over
+rational vectors strictly above it in every coordinate.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed. (2020), Chapter 13,
+  for the one-dimensional selection theorem.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathSpace
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.Normed.Group.Continuity
 import Mathlib.Topology.UniformSpace.HeineCantor
+
+/-!
+# Oscillation of continuous paths on compact intervals
+
+At mesh `δ`, the oscillation of a path on `[0, N]` is the
+supremum of the norms of its increments between times at distance
+at most `δ`. The supremum is finite and bounds each such increment.
+For a compact family of paths, every positive oscillation tolerance
+admits a common positive mesh.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

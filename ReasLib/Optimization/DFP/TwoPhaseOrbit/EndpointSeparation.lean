@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -21,6 +22,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Uniform separation of DFP orbit endpoints
+
+For sufficiently small positive initial scales on an invariant slow curve,
+and given a limiting center and positive limiting amplitude, each endpoint
+is at distance at least a fixed positive multiple of its squared cycle
+scale from every other endpoint. The proof combines bounds for separated
+scales, angular gaps, adjacent endpoints, and near returns.
+
+The pairwise bound gives injectivity. Together with the distance bound to the
+limiting circle, it also bounds the infimum distance from each endpoint to
+the rest of the union of the circle and the endpoint range.
+-/
+
 public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -7,6 +13,20 @@ public import Mathlib.Topology.ClusterPt
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.ExactStep
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import ReasLib.Analysis.Convex.Optimality
+
+/-!
+# Cluster points of exact two-block minimization
+
+For a continuous real-valued objective, any cluster point of exact
+alternating minimization minimizes both coordinate slices through that
+point. The proof uses objective descent and continuity to pass the
+comparisons with slice competitors to the limit.
+
+The global optimality theorem treats a jointly convex, continuously
+differentiable objective on a product of finite-dimensional real normed
+spaces, with strict convexity on every slice in one fixed block. The two
+slice minima force the Fréchet derivative to vanish.
+-/
 
 public section
 

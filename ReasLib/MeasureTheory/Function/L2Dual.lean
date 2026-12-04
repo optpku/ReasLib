@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.L2
 import ReasLib.Analysis.InnerProductSpace.StrongDual
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
+
+/-!
+# The continuous dual of real `L²`
+
+The Fréchet–Riesz theorem represents every continuous real-linear functional
+on `L²(μ)` by integration against a unique element of `L²(μ)`. Conversely,
+integration against any fixed element defines a continuous linear functional.
+The pairing is the integral of the pointwise product.
+-/
 
 public section
 

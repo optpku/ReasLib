@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Order.Minimizer
 public import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.NormNum
+
+/-!
+# Affine transformations of extended-real minimizers
+
+Multiplying an extended-real objective by a positive real number and adding a
+finite real constant preserves its global minimizers. The module also treats
+translation of a real-valued objective followed by coercion to the extended reals.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 10 and 14.
+-/
 
 @[expose] public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedCycle.Intersection.FlatPullback
 
+/-!
+# Cycle intersections and flat pullback
+
+This module reexports the associated-cycle interface for intersections and
+flat pullback. The imported interface brings together intersections defined
+using associated cycles and flat pullback of associated cycles on varieties.
+-/
+
 @[expose] public section
 
 open CategoryTheory

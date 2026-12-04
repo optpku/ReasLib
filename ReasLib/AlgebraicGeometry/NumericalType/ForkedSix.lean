@@ -10,6 +10,18 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Forked configurations on six indices
+
+The configuration has a five-vertex path and a sixth vertex attached to the
+middle of the path. All six selected indices have a common weight. In their
+intersection matrix, diagonal entries are minus twice that weight, adjacent
+vertices intersect with the common weight, and the other off-diagonal entries
+are zero. The characterization `conditions_iff` combines these requirements
+with the inequality at each vertex that the sum of its neighbors'
+multiplicities is at most twice its own.
+-/
+
 @[expose] public section
 
 namespace NumericalType

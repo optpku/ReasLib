@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Hypercube
@@ -10,6 +16,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Mixing of the lazy hypercube walk
+
+The Walsh basis diagonalizes the transition operator on the hypercube. In positive
+dimension and with holding probability strictly between zero and one, the largest
+nonconstant eigenvalue modulus is strictly less than one. Its `n`-th power bounds
+the deviation of each `n`-step singleton probability from its uniform value.
+
+Summing the singleton bounds gives exponential convergence in total variation from
+any initial law. The same bound implies uniqueness of the invariant distribution.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

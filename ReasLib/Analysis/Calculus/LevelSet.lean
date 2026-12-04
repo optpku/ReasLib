@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Zero level sets
+
+`hypersurfaceDefinedBy` takes a real-valued function on real tuples and
+returns the set of tuples where it vanishes. The definition applies to
+arbitrary functions.
+-/
 
 @[expose] public section
 namespace ReasLib

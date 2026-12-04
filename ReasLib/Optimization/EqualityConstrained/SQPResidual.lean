@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -11,6 +17,16 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A lower bound for the projected SQP residual
+
+The residual stacks the quadratic-model action projected onto the kernel
+of the adjoint constraint Jacobian with the adjoint Jacobian applied to the
+step itself. Along convergent iterates, injectivity of the limiting Jacobian
+and uniform model bounds give a common positive multiple of the step norm
+as a lower bound for this residual norm, for all sufficiently late iterates.
+-/
 
 public section
 

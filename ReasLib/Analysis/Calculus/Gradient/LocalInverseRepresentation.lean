@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Tactic.Ring
+
+/-!
+# Gradients of local inverse representations
+
+For a function `φ` on a real Hilbert space, consider the expression
+`z ↦ inner ℝ (G z) z - φ (G z)`. At a point `y` where the gradient of
+`φ` at `G y` equals `y`, this expression has gradient `G y` provided
+`G` is continuous at `y` and its displacement is bounded by a constant
+times `‖z - y‖` locally. The first-order terms involving the displacement
+of `G` cancel. The module also gives a neighborhood version for a function
+locally equal to this expression when `G` is a right inverse to the
+gradient field of `φ` there.
+-/
 
 public section
 

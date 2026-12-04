@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.GroupTheory.PushoutI.TwoFactor
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Data.List.Rotate
+
+/-!
+# Conjugacy in free products with amalgamation
+
+A cyclically reduced word with at least two syllables starts and ends in
+different factors. Weak cyclic reducedness allows the same factor at both
+ends of a longer word when the product of the last and first syllables lies
+outside the amalgamated subgroup.
+
+If two cyclically reduced words represent conjugate elements in a two-factor
+amalgamated product and the first has at least two syllables, the second
+represents a cyclic rotation of the first conjugated by an element of the
+amalgamated subgroup.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 4.
+-/
 
 universe u
 

@@ -14,6 +14,14 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 public import Mathlib.SetTheory.Cardinal.Basic
 
+/-!
+# Product of residue fields over the prime spectrum
+
+For a commutative ring `R`, `PrimeSpectrum.residueFieldPi R` is the product
+of the residue fields at all prime ideals of `R`. The factor at a prime
+`p` is the residue field of the localization of `R` at `p`.
+-/
+
 @[expose] public section
 
 noncomputable section

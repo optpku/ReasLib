@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
+/-!
+# Central generalized points of a group object
+
+For a group object `G` in a cartesian monoidal category, a generalized point
+`g : T ⟶ G` is central if its commutator with the universal second point is
+the constant unit map. The predicate `CategoryTheory.GrpObj.IsCentral`
+expresses this condition on the product `T ⊗ G` by pairing `g` composed with
+the first projection with the second projection to `G`.
+-/
+
 @[expose] public section
 
 universe v u

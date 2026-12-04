@@ -8,6 +8,16 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
 public import Mathlib.CategoryTheory.Elements
+
+/-!
+# Lifts of geometric points on the small étale site
+
+For a geometric point of an algebraic space over a base scheme, `OverLift` describes
+the fiber of an object of the small étale site at that point. Its elements are maps
+over the base from the spectrum of the geometric point's field to the étale scheme,
+whose composite with the map to the algebraic space is the given geometric point.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry
 noncomputable section

@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 public import Mathlib.GroupTheory.PushoutI
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Algebra.Group.Defs
+
+/-!
+# Syllable length in an amalgamated product
+
+A choice of transversal gives each element a normal word. Its syllable
+length is the length of the syllable list, and is zero exactly on the image
+of the amalgamated subgroup.
+
+This file defines the set of elements conjugate to a word of length at most
+one, together with a predicate comparing a given conjugator's length to all
+conjugators into that length range.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 1.
+-/
 
 public section
 

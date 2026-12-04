@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CohomologicalDimensio
 public import ReasLib.CategoryTheory.InverseSystem.Preorder
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
+/-!
+# Étale cohomological dimension and inverse systems
+
+This module brings together étale cohomological dimension, affine morphisms,
+and inverse systems indexed by the order dual of a preorder. The transition
+maps run from later stages to earlier ones, giving the setting for diagrams
+of quasi-compact, quasi-separated schemes with affine transition maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

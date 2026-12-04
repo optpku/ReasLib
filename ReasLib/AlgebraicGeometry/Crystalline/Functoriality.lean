@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 
+/-!
+# Base morphisms for crystalline functoriality
+
+`DividedPowerSchemeHom` records a map of schemes over the spectrum of the
+integers localized at a prime, a compatible map of closed fibres, and inclusion
+of the pulled-back target ideal in the source ideal. The module also sets out
+the conditions used for crystalline functoriality, including preservation of
+divided powers on the relevant affine sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

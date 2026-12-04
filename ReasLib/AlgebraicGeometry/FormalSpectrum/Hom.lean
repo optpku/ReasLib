@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.GlobalSections
 
+/-!
+# Source ideals for maps of formal spectra
+
+To compare quotient stages along a ring homomorphism `φ : A →+* B` between
+admissible rings, a target ideal `J` requires a source ideal contained in
+`φ⁻¹(J)`. This file defines that source ideal as the intersection of a chosen
+ideal of definition of `A` with `φ⁻¹(J)` and proves the required containment.
+-/
+
 @[expose] public section
 
 universe u

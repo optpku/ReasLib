@@ -8,6 +8,16 @@ module
 
 public import Mathlib.Topology.Sheaves.Functors
 
+/-!
+# Inverse and direct images of sheaves of sets
+
+For a continuous map `f : X ⟶ Y`, the inverse image of a sheaf of sets on `Y`
+is a sheaf on `X`. A morphism from the inverse image of `F` to a sheaf `G` on
+`X` corresponds naturally to a morphism from `F` to the direct image of `G`.
+`TopCat.Sheaf.typesPullbackPushforwardAdjunction` specializes the general
+sheaf pullback–pushforward adjunction to sheaves of sets.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopCat

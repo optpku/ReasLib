@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Geome
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 
+/-!
+# Geometric fiber properties, étale neighborhoods, and base change
+
+This module re-exports the geometric connectedness and reducedness APIs alongside finite
+presentation and finite local freeness. It also re-exports the APIs for étale neighborhoods
+of scheme points and for base change of scheme fibers.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

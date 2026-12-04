@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
+
+/-!
+# Positive homogeneity and scaling of sublevels
+
+A function is positively homogeneous of degree `p` on a set when the set
+is invariant under nonnegative scaling and the function scales by the
+`p`-th power of the scalar. The module also treats extended-real functions
+on finite real coordinate spaces using strictly positive scalars. For
+`p > 0`, the sublevel at a positive height `α` is the dilation of the
+sublevel at `β > 0` by `(α / β)^(1 / p)`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 @[expose] public section
 

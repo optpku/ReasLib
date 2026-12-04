@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.Dual
 public import ReasLib.CategoryTheory.DerivedCategory.Concentrated.Basic
 public import ReasLib.RingTheory.CohenMacaulay.Maximal
 
+/-!
+# Imports for normalized dualizing complexes over Cohen–Macaulay rings
+
+This module gathers the dualizing-module API, the derived subcategory of
+objects with cohomology concentrated in one degree, and the maximal
+Cohen–Macaulay condition on modules over local Noetherian rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

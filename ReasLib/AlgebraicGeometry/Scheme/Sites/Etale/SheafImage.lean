@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
+/-!
+# Images of sheaves on the small étale site
+
+A morphism of schemes induces adjoint inverse-image and direct-image
+functors on sheaves of sets on their small étale sites. This module gives
+the objectwise image constructions, the inverse image of a sheaf morphism,
+and the counit `f⁻¹ f_* F ⟶ F`. The composition isomorphism for base change
+of étale objects induces the direct-image comparison. Passing to left
+adjoints gives the corresponding inverse-image comparison.
+-/
+
 @[expose] public section
 
 open CategoryTheory

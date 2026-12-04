@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +11,16 @@ public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.Compactness.Compact
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Topology.MetricSpace.Bounded
+
+/-!
+# Uniform bounds for PALM slice moduli
+
+The two partial-gradient moduli are sampled along opposite
+coordinates of a sequence of Euclidean pairs. For a bounded
+sequence, the closure of each coordinate range is compact. Relative
+local upper bounds on these closures therefore give uniform upper
+bounds on the sampled moduli.
+-/
 
 public section
 

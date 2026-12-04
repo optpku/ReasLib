@@ -3,7 +3,20 @@ module
 public import ReasLib.Data.Nat.ZeroDelay
 public import ReasLib.Optimization.Problems.ADMM.SubgradientGraph
 
+/-!
+# Directed lag supply on subgradient graphs
+
+This module compares a point and its subgradient with their zero-extended
+values at an earlier time. If the subgradient graph contains the origin,
+delaying both histories preserves graph membership even before the first sample.
+
+The lag supply weights the two directions of the comparison. For nonnegative
+weights, the two subgradient inequalities bound this supply below by the
+difference of the weights times the difference of the normalized graph heights.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

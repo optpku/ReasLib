@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.RelativeRestriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension
 
+/-!
+# Relative Tor-amplitude on ringed spaces
+
+For a morphism of ringed spaces `f : X ⟶ S`, this module re-exports restriction of scalars
+from `𝒪_X` to the inverse-image structure sheaf `f⁻¹𝒪_S` on `X`. It also re-exports the
+Tor-amplitude API for ringed spaces, which expresses cohomological bounds on derived
+tensor products with module sheaves placed in degree zero.
+-/
+
 @[expose] public section
 
 open CategoryTheory

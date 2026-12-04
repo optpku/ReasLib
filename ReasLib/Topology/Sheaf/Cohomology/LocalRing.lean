@@ -15,6 +15,15 @@ public import Mathlib.Topology.Sheaves.Abelian
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
+/-!
+# Imports for sheaf cohomology and local rings
+
+This module re-exports the structure sheaf on the prime spectrum of a commutative ring and the
+definitions for local rings. It also re-exports site sheaf cohomology, Ext in Grothendieck
+abelian categories, and the infrastructure for abelian sheaves and sheafification on
+topological spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat

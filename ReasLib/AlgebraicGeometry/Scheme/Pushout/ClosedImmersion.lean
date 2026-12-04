@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.AdmissibleSpan.Existence
 
+/-!
+# Pushout imports for closed immersions
+
+This module re-exports the admissible-span existence module, bringing together
+the admissibility conditions on scheme spans and the structure sheaf API for
+pushouts. For a span with two closed immersions, the integrality and affine-open
+fiber conditions follow from the properties of the second closed immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -10,6 +10,14 @@ public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import ReasLib.Algebra.Category.ModuleCat.PureProjective.Resolution
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
 
+/-!
+# Pure projective resolutions as cochain complexes
+
+To use a pure projective resolution in a Hom complex, place its term in chain degree
+`n` in cochain degree `-n` and put zero in positive degrees. The chain differential
+then raises cochain degree by one.
+-/
+
 @[expose] public section
 
 noncomputable section

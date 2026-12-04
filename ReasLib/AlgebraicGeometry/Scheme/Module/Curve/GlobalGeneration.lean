@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Generated
 
+/-!
+# Global generation of sheaves on curves
+
+This module re-exports the predicates for generation by global sections, including
+generation by a finite family, and the global-sections API for scheme modules.
+It also exposes the curve degree and arithmetic genus modules and pullback of
+invertible sheaves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

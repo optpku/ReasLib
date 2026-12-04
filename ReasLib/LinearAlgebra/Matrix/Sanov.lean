@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
@@ -6,6 +12,16 @@ import Mathlib.Algebra.Group.Int.TypeTags
 import Mathlib.GroupTheory.CoprodI
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Sanov's theorem for integral shears
+
+The upper and lower unitriangular matrices with off-diagonal entry
+`2` freely generate their subgroup of `SL(2, ℤ)`. The proof applies the
+ping-pong lemma to the two sets of integer vectors on which one coordinate
+has strictly larger absolute value than the other. A nonzero power of
+either shear sends the other shear's set into its own.
+-/
 
 @[expose] public section
 

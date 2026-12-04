@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -11,6 +17,20 @@ import ReasLib.Analysis.Convex.WeakClosed
 import ReasLib.Analysis.InnerProductSpace.Demiclosed
 import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
 import ReasLib.Analysis.InnerProductSpace.WeakTopology
+
+/-!
+# The Browder–Göhde–Kirk fixed-point theorem
+
+A nonexpansive self-map of a nonempty bounded closed convex subset of a
+real Hilbert space has a fixed point in that subset. Affine regularization
+toward a point of the set produces contractions whose fixed points have
+residuals tending to zero in norm. Weak sequential compactness and
+demiclosedness then give a fixed point of the original map.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 universe u
 

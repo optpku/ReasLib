@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficients in degrees 257 to 272
+
+This module tabulates the integer coefficients of the first-kind Chebyshev
+polynomials `T_257` through `T_272`. Each row lists coefficients in
+ascending powers, including zeros at powers of parity opposite to the degree.
+-/
 
 @[expose] public section
 

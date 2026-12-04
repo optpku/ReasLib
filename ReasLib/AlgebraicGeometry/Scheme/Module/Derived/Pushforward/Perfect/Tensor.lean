@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# Derived tensor and pushforward of perfect complexes
+
+This module collects derived tensor products on schemes, perfect pushforward, and
+the framework for determinant lines of perfect complexes. It reexports the
+tensor-pushforward base-change comparison for bounded-above, termwise
+quasi-coherent complexes flat over the base, together with finite-presentation
+conditions for modules and morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

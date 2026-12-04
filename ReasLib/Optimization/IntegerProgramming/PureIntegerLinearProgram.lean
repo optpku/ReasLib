@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Optimization.MixedInteger
+
+/-!
+# Pure integer linear programs
+
+A pure integer linear program packages a linear objective `c · x` to maximize
+and a system of real linear inequalities `Ax ≤ b`. Feasible points are the
+nonnegative integer vectors satisfying the system. The membership lemmas express
+integrality both as membership in the integer lattice and coordinatewise.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.1.
+-/
 
 open scoped IntegerVectorNotation Matrix
 

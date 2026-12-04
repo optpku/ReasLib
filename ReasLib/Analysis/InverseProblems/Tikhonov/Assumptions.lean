@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.DataModel
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.InverseProblems.NullspaceConvergence
 public import ReasLib.Analysis.InverseProblems.SingularValueDecay
 public import ReasLib.Analysis.InverseProblems.SingularFourierDecay
 public import ReasLib.Analysis.InverseProblems.FilterSeries
+
+/-!
+# Standing assumptions for spectral Tikhonov regularization
+
+For a sequence of inverse problems with infinite singular systems, the
+assumptions combine an additive semistochastic data model, exact algebraic square
+decay for singular values and target Fourier coefficients, and vanishing kernel
+projections of the target. Each reconstruction is represented by the Tikhonov
+filter series at its chosen parameter. The representation supplies a convergent
+series for the reconstruction of each observed datum.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

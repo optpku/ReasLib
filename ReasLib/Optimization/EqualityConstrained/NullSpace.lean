@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Null-space gradient coordinates
+
+For a matrix `Z` of tangent directions and an ambient gradient `g`, the
+reduced gradient is `Zᵀ g`. The search direction maps the negative reduced
+gradient back to the ambient space by multiplying by `Z`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 11.4.
+-/
 
 @[expose] public section
 

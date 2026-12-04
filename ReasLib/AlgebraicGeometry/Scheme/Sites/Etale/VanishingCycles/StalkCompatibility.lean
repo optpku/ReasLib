@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.VanishingCycles.Cospe
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Specialization.DirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Sections
 
+/-!
+# Étale cospecialization and stalks
+
+This module re-exports the geometric fibre projection used in cospecialization,
+the abelian étale sheaf context for direct image and specialization, and global
+sections on the small étale site. The sections API includes the germ map from
+sections on a geometric point's spectrum to the stalk at its identity point.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

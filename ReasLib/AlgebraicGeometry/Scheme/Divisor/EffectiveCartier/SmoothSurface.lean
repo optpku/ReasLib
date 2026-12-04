@@ -11,6 +11,15 @@ public import Mathlib.Topology.KrullDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Effective Cartier divisors on smooth surfaces
+
+This module brings together effective Cartier divisors, presented as closed
+immersions with invertible ideal sheaf, and the category of schemes over a
+field. It also re-exports the tools for smooth morphisms and topological Krull
+dimension used to describe smooth surfaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.Curves
@@ -7,6 +13,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Pi
 public import Mathlib.Analysis.Calculus.Monotone
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Power desingularizers from subgradient bounds
+
+A local lower bound of the form `A * s ^ θ` on Fréchet subgradient norms
+at positive value gap `s` passes to limiting subgradients. For
+`0 < θ < 1`, it gives a Kurdyka–Łojasiewicz desingularizer proportional
+to `s ^ (1 - θ)`.
+
+A level-wise criterion obtains the lower bound from a differentiable
+selection with bounded monotone coordinates and nearly minimal Fréchet
+subgradient norms. A power upper bound on the gap divided by the
+selected norm controls the slopes on the whole level.
+-/
 
 public section
 

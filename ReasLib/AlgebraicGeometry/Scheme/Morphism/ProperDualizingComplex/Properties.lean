@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.St
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.DifferentialExterior
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
 
+/-!
+# Local and differential tools for proper dualizing complexes
+
+This module collects the inputs for studying dualizing complexes locally, including
+coherence, stalkwise depth, support, and stalks of cohomology sheaves. It also
+reexports the smooth differential and exterior-power APIs used to form exterior
+powers of relative differentials.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

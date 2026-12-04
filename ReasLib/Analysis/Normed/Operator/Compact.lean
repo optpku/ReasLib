@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.RCLike.Basic
 import ReasLib.Analysis.InnerProductSpace.Pseudoinverse
+
+/-!
+# Compact linear operators and their ranges
+
+A continuous linear operator is compact exactly when images of bounded
+sets have compact closure. Over a complete locally compact normed field,
+a finite-dimensional range suffices for compactness. For a compact operator
+between Hilbert spaces, a closed range is finite-dimensional. An
+infinite-dimensional range is therefore nonclosed and proper.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 public section
 

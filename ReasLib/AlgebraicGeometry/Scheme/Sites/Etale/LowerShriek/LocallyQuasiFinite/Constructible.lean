@@ -10,6 +10,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Module
 
+/-!
+# Constructible coefficients for locally quasi-finite étale direct image
+
+This module reexports constructibility on the small étale site and the
+module-sheaf setup for direct image with compact support. Constructibility
+for modules over a Noetherian ring is expressed using finite partitions
+of affine opens into locally closed constructible strata on which the
+restrictions are locally constant of finite type. The local setup assumes
+a locally quasi-finite morphism of finite presentation and a commutative
+Noetherian coefficient ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Sequences
+
+/-!
+# Local finiteness of shrinking closed balls
+
+For a sequence of closed balls in a metric space whose radii tend to zero,
+every point outside the cluster set of the centers has a neighborhood
+meeting only finitely many balls. The centers eventually avoid a larger
+neighborhood, and the small radii keep the corresponding balls away from
+the smaller one.
+-/
 
 public section
 

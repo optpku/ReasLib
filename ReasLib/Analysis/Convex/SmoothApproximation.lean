@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LSmooth
@@ -10,6 +16,24 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Smooth approximations of convex functions
+
+A smooth approximation at scale `μ > 0` is a convex lower approximation with
+uniform error at most `β μ` and derivative Lipschitz constant `α / μ`.
+Smoothability requires such an approximation at every positive scale and implies
+convexity. The calculus covers nonnegative weighted sums and precomposition by
+continuous affine maps.
+
+On a proper real inner-product space, the radial function
+`x ↦ √(‖x‖² + μ²) - μ` smooths the norm with error at most `μ` and derivative
+Lipschitz constant `1 / μ`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

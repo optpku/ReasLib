@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.Gauge
@@ -15,6 +21,21 @@ public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Kurdyka–Łojasiewicz inequalities for ℓᵖ penalties and constraints
+
+For positive irrational `p`, objectives built from lower semicontinuous
+semialgebraic terms and a nonnegative weighted ℓᵖ gauge penalty admit
+power desingularizers wherever the limiting subdifferential is nonempty.
+The same result holds for a closed ℓᵖ ball constraint on one block, or for
+ball constraints on both blocks with coordinatewise nonnegativity on the
+second block.
+
+The proof uses local sign descriptions of the finite objective graph in
+coordinate magnitudes and their powers. Monomial charts on the positive
+gap region yield the level-wise subgradient bounds.
+-/
 
 public section
 

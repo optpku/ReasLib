@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Conjugate-gradient iteration for quadratics
+
+For a quadratic with symmetric positive-definite matrix `A`, the state stores the
+approximate minimizer, its gradient, and the search direction. The iteration starts
+in the negative gradient direction. Each step divides the squared gradient norm by
+the curvature along the search direction, updates the gradient using the matrix
+image of that direction, and forms the next direction by the Fletcher–Reeves recurrence.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

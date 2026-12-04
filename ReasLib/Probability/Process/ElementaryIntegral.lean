@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PredictableSimple
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
+
+/-!
+# Elementary Itô integrals for predictable simple processes
+
+The stopped elementary integral sums the increments of a real integrator
+over a finite predictable-step partition, weighted by the step
+coefficients. Both endpoints of each increment are truncated at the
+evaluation time. At the final partition point the sum stabilizes at its
+terminal value.
+
+Passing to a common refinement preserves the stopped sum. Consequently,
+both the stopped and terminal integrals depend only on the predictable
+simple process and the integrator.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 @[expose] public section
 

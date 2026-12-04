@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Adjunction
 
+/-!
+# Derived functor comparisons on ringed sites
+
+This module re-exports the setting for the adjunction between derived pullback and derived
+pushforward of module sheaves. The adjunction uses the total left-derived pullback and total
+right-derived pushforward, with universal properties for their composites as hypotheses.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

@@ -1,7 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Hessian updates for quasi-Newton methods
+
+This module defines the Hessian-form BFGS and Davidon–Fletcher–Powell
+updates. It proves their secant equations and preservation of positive
+definiteness under positive secant curvature. The Broyden update
+interpolates between these matrices and preserves positive definiteness
+for interpolation parameters in `[0, 1]`.
+
+The BFGS results also characterize the search direction by the linear
+system `B d = -g` when `B` is positive definite. The damped BFGS
+construction forms a modified secant vector from a weighted sum of the
+original secant vector and a comparison vector.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapters 5 and 12.
+-/
 
 public section
 

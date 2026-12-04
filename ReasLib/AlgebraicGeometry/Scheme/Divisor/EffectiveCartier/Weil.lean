@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Prime.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.MeromorphicSection.OfGlobal
 public import Mathlib.AlgebraicGeometry.Noetherian
 
+/-!
+# Effective Cartier divisors and Weil divisors
+
+This module re-exports ideal-sheaf presentations of effective Cartier divisors and the
+description of prime divisors by point closures. It also exports orders of vanishing along
+prime divisors and the construction of Weil divisors from nonzero meromorphic sections,
+including the passage from global sections to meromorphic sections.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

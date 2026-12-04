@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.QuadraticIntegerFeasibility
 import Mathlib.Data.List.GetD
+
+/-!
+# Straight-line compilation to quadratic integer constraints
+
+Constant, copy, addition, multiplication, and nonnegativity gates impose
+relations on named integer slots. Each gate compiles to inequalities of
+degree at most two, with equations encoded by pairs of opposite inequalities.
+For a nonempty block with all slot references in range, the compiled instance
+is feasible exactly when an integer assignment of the declared length satisfies
+every gate.
+-/
 
 @[expose] public section
 

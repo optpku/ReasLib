@@ -8,6 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 
+/-!
+# Base change of scheme morphisms along inverse systems
+
+`QcqsMorphismBaseChange` bundles a morphism between quasi-compact,
+quasi-separated schemes over a distinguished stage of a directed inverse
+system with affine transition maps, together with a chosen limiting cone.
+The module constructs the pullback morphism along any transition to the
+distinguished stage and along the projection from the limit to that stage.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

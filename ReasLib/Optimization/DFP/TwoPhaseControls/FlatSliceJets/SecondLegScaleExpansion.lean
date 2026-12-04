@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,18 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+
+/-!
+# Pure-scale expansion of the second DFP leg
+
+With the transverse coordinates fixed at `(2, 1)`, the module propagates the
+first-leg spectral and gradient expansions through the second-leg formulas.
+Modulo a remainder of order five in the signed scale `ε`, the normalized radius
+is `1 - (50 / 3) * ε^3 + 3 * ε^4`, the recovered shape is
+`2 + (116 / 3) * ε^3 - 2 * ε^4`, and the recovered high coordinate is
+`1 + 8 * ε^3`.
+-/
+
 public section
 
 noncomputable section

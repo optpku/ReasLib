@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Lipschitz
 public import ReasLib.Optimization.BestValue
 public import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Residual decay and stationarity for extended-real proximal gradient
+
+For a composite objective with a finite lower bound, sufficient decrease controls the
+best squared gradient-mapping residual over a finite prefix. The constant-curvature and
+B1 backtracking analyses also show that the residuals and successive displacements tend
+to zero.
+
+The cluster-point proofs compare an iterate subsequence with its one-step shift, place
+the common limit in the effective domain of the penalty and the interior of the smooth
+domain, and establish stationarity at that limit.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 noncomputable section
 

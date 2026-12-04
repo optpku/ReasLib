@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.SetRing
 public import ReasLib.MeasureTheory.SetAlgebra
 public import ReasLib.MeasureTheory.DynkinSystem
+
+/-!
+# Extremal families of sets
+
+The family consisting of the empty set and the whole space, and the
+power set of the space, realize the smallest and largest σ-algebras.
+On a nonempty space both are set algebras and λ-systems. The family
+containing just the empty set is a σ-ring, a ring, and a semiring of
+sets. The power set is also a ring and a semiring of sets.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 1.
+-/
 
 @[expose] public section
 

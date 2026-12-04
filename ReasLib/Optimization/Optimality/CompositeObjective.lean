@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDifferentiability
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Optimization.Optimality.StationaryPoint
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Stationarity
+
+/-!
+# Optimality for convex composite objectives
+
+For the sum of two extended-real-valued functions, minimization can be restricted
+to the effective domain of the second summand when the first never takes `-∞`.
+
+In a finite-dimensional real inner product space, let the first summand be
+convex with a smooth real representative on the interior of its effective
+domain. If the second is proper, lower semicontinuous and convex, with effective
+domain contained in that interior, the proximal gradient mapping vanishes at a
+point of the second summand's domain exactly when it globally minimizes the sum.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

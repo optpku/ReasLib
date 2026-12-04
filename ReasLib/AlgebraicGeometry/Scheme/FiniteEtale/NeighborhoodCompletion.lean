@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Neighborhood
 
+/-!
+# Open neighborhoods and restriction of coherent formal modules
+
+This module re-exports stagewise restriction of coherent formal modules and
+its exactness properties. It also exposes finite étale covers and the
+indexing order of open neighborhoods of a closed subscheme, with the
+closed subscheme as an extra bottom index.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

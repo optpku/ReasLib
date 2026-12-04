@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent.StepNorm
 import ReasLib.Analysis.Normed.QuadraticBounds
 import ReasLib.Optimization.DFP.AbstractSecantStep.PhaseBounds
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.ExactCycle.Transport
+
+/-!
+# Predicted decrease in the two-phase DFP orbit
+
+For each phase, the linear model predicts a decrease given by the negative inner
+product of the endpoint gradient with the step. Along sufficiently small invariant
+slow-curve orbits, this quantity is bounded above and below by positive multiples
+of the squared endpoint interpolation radius. The same constants apply to both
+phases, all cycles, and all sufficiently small initial scales.
+-/
 
 public section
 

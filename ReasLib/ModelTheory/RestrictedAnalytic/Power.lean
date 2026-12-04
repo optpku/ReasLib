@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.ModelTheory.RestrictedAnalytic
@@ -6,6 +12,16 @@ public import Mathlib.Analysis.Analytic.Binomial
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Real powers as restricted analytic functions
+
+For every real exponent `r`, a unary symbol in the restricted analytic language
+evaluates to `x ^ r` on `[1, 2]` when fed the affine coordinate `2 * x - 3`.
+This coordinate ranges over `[-1, 1]`. In that coordinate, the binomial series
+for `(1 + t / 3) ^ r`, multiplied by `(3 / 2) ^ r`, has radius of convergence
+greater than one.
+-/
 
 @[expose] public section
 

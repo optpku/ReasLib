@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Order.Interval.Finset.Nat
@@ -7,6 +13,20 @@ import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Interval equidistribution for irrational rotations
+
+For irrational `α` and a nonempty proper half-open subinterval `[a, b)` of
+`[0, 1)`, the proportion of indices `1 ≤ i ≤ n` with fractional part of
+`i * α` in the interval tends to `b - a`. The proof bounds the interval
+indicator above and below by continuous functions on the unit additive circle
+and applies convergence of their orbit averages.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

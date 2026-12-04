@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
 
+/-!
+# Algebraic cycles and principal Weil divisors
+
+This module reexports algebraic cycles, represented by locally finitely
+supported coefficient functions on scheme points, and the principal Weil
+divisor interface for locally Noetherian integral schemes. The latter
+expresses the coefficient of a nonzero rational function at each prime
+divisor by its order of vanishing at the generic point.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry Order

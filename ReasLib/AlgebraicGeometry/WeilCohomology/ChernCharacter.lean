@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChernClass.ChernCharacter
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SmoothProjective
 
+/-!
+# Chern character imports for Weil cohomology
+
+This module re-exports the Chern character construction and the smooth projective
+Weil cohomology context, which brings together Chow theory and duality for Chow
+motives.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

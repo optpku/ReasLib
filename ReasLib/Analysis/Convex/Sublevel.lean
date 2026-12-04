@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -11,6 +17,26 @@ import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Baire.CompleteMetrizable
+
+/-!
+# Sublevel sets of convex functions
+
+Strict and weak sublevel sets of convex extended-real functions are convex.
+The weak sublevel at an extended-real threshold is an intersection of strict
+sublevels at larger real thresholds, and a real sublevel is empty below the
+infimum of the function.
+
+For a Jensen-convex function taking values above bottom, a nonempty strict
+sublevel equals the interior of the corresponding weak sublevel when the
+function is upper semicontinuous at every point of the strict sublevel. The
+module also gives conditions for that semicontinuity on an open effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 4 and Section 7.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 8.
+-/
 
 public section
 

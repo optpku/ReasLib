@@ -13,6 +13,25 @@ public import ReasLib.Analysis.Normed.Projection
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 
+/-!
+# Metric projection onto convex sets
+
+A point `p ∈ C` is nearest to `x` in a convex set `C` exactly when
+`⟪x - p, y - p⟫_ℝ ≤ 0` for every `y ∈ C`. Nearest points are unique when
+they exist. A nonempty complete convex set admits a nearest point for every
+input, including the case of a closed convex set in a real Hilbert space.
+
+The projection is firmly nonexpansive, and both the projection and its
+residual are nonexpansive. The projection stays constant on the ray from a
+nearest point through the input. The file also defines the alternating
+projection sequence for two nonempty closed convex sets and bounds the
+decrease in squared distance from a single projection step.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 3, 5, 6, and 8.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.Affine
@@ -7,6 +13,24 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Cast.Order.Field
 import Mathlib.Tactic
 import ReasLib.Probability.Convolution
+
+/-!
+# Convolution powers and symmetrization of real laws
+
+An affine change of variables commutes with a positive convolution power
+when the translation is multiplied by the exponent. This gives an explicit
+convolution root when a power is a positive-scale affine image of the
+original law. Fixed positive convolution powers preserve weak convergence,
+and a law with a Dirac convolution power is itself Dirac.
+
+Convolving with the reflected law gives a symmetrization whose characteristic
+function is the squared modulus of the original characteristic function.
+A Dirac symmetrization also forces the original law to be Dirac.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 16.
+-/
 
 public section
 

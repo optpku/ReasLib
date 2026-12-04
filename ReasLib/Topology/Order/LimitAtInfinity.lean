@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Order.Cofinal
@@ -6,6 +12,18 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Choose
+
+/-!
+# Limits at infinity on subsets of the real line
+
+On cofinal and coinitial subsets of the real line, the usual epsilon criterion with a
+real threshold characterizes convergence to a finite limit at positive and negative
+infinity, respectively. These limits are unique. At positive infinity there is also a
+sequential characterization, and eventual strict lower bounds characterize divergence
+to positive infinity.
+
+Taking reciprocals relates a right-hand limit at zero to a limit at positive infinity.
+-/
 
 @[expose] public section
 

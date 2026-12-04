@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Connection
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Reduction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 
+/-!
+# Coefficient imports for completed smooth lifts
+
+These imports bring together the de Rham theory of smooth lifts, reduction of
+connections, and coherent sheaves on ringed sites. They also supply affine
+charts and the affine descriptions of sections and differentials used to
+express coefficients on a smooth lift over a `p`-adically complete base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

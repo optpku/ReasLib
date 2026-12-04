@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.CompleteField
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+# Suprema and infima in the extended reals
+
+The extended supremum and infimum of a set of reals are taken after embedding
+the set in `EReal`. The empty set has supremum `⊥` and infimum `⊤`.
+Unboundedness above gives supremum `⊤`, and unboundedness below gives
+infimum `⊥`. The module also shows that the embedding preserves finite sums
+of real terms.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 1.2.
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 4.
+-/
 
 @[expose] public section ExtendedReals
 

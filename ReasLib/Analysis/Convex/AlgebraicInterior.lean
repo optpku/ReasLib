@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Topology
@@ -10,6 +16,21 @@ import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.Baire.Lemmas
+
+/-!
+# Algebraic interiors of convex sets
+
+The algebraic interior, or core, consists of points from which a short
+segment in each direction stays in the set. Equivalently, translating
+the set by the negative of such a point gives an absorbent set.
+
+For convex sets in a real Banach space the core agrees with the topological
+interior if the set has nonempty interior, the set is closed, or the space
+is finite-dimensional. The module also proves this equality for images of
+closed convex sets under surjective continuous linear maps from Banach
+spaces to Hilbert spaces, and for differences of closed convex sets in a
+real Hilbert space.
+-/
 
 open Set Topology
 open scoped Pointwise

@@ -12,6 +12,18 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Algebra.Homology.Single
 
+/-!
+# Free module terms from iterated kernels
+
+For a module over a ring, the free module on its underlying set maps to it by
+evaluating formal linear combinations. Iterating the kernel of this evaluation
+defines the successive syzygies. The differentials between free terms are evaluation
+into a syzygy followed by its inclusion into the preceding free term.
+
+If the ring and the original module are finite, every syzygy and every free term
+is finite.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

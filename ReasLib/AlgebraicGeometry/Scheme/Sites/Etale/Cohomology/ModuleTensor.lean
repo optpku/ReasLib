@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
 
+/-!
+# Tensor products and étale cohomology with module coefficients
+
+This module re-exports the monoidal structure on sheaves of modules over a
+commutative ring and the fixed-factor derived tensor constructions for cochain
+complexes. It also collects the right-derived sections construction and étale
+cohomological dimension for quasi-compact, quasi-separated schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

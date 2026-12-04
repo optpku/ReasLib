@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pull
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
 
+/-!
+# Compactification and derived functors for upper shriek
+
+This module gathers the compactification interface and the category of separated
+finite-type schemes over a Noetherian base. It re-exports derived quasicoherent
+pullback, the imports for the right adjoint to derived pushforward, and the
+inclusions from boundedness subcategories into the unbounded derived category
+with the same cohomology condition.
+-/
+
 @[expose] public section
 
 open CategoryTheory

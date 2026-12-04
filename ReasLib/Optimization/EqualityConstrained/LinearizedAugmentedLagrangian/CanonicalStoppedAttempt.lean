@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CanonicalRun
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedAttempt
+
+/-!
+# Canonical finite stopped LALM attempts
+
+On the iid oracle product space, the state before each batch is obtained by applying
+the absorbing stopped recursion to the earlier sample rows. A measurable localization
+set makes these states measurable, and the dependence on past rows gives independence
+from the fresh batch.
+
+A measurable localization set containing the initial point and satisfying the local
+region condition yields a finite stopped attempt for arbitrary positive batch
+parameters, including the prescribed SPIDER schedule.
+-/
 
 public section
 

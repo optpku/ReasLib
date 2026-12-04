@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.WeakTopology
 public import ReasLib.Topology.MetricSpace.Projection
 import ReasLib.Analysis.InnerProductSpace.WeakSemicontinuity
+
+/-!
+# Best approximation from weakly closed sets
+
+Every nonempty weakly closed subset of a real Hilbert space is proximinal.
+For a given point, intersecting the set with a sufficiently large closed ball
+centered at that point gives a nonempty weakly compact set. The distance is
+weakly lower semicontinuous, so it attains a minimum on the intersection,
+which is also a minimum on the original set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 public section
 

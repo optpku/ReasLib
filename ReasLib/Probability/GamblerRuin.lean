@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -6,6 +12,20 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 
 import Mathlib.Tactic.Ring
+
+/-!
+# The gambler's ruin transition kernel
+
+The gambler's ruin walk on `{0, …, N}` has absorbing endpoints. From an
+interior state it moves up with probability `r` and down with probability
+`1 - r`. For `0 ≤ r ≤ 1`, the extended nonnegative transition matrix is
+stochastic, the associated kernel is Markov, and taking the real value of
+each entry recovers the real transition matrix.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

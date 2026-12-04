@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.Divisible
+
+/-!
+# Roots of positive integral degree
+
+In a monoid with `RootableBy G ℕ`, every positive natural power map is
+surjective. The module exposes this in the form that each element has an
+`n`th root for every positive natural number `n`.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 4.
+-/
 
 universe u
 

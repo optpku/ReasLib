@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.RingHomProperties
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Over
 public import ReasLib.RingTheory.RingHom.Local.Properties
 
+/-!
+# Prime spectra over a fixed base
+
+For a commutative ring `A`, taking prime spectra sends an `A`-algebra to its
+spectrum as a topological space over `Spec A`. This construction is
+contravariant in the algebra and restricts to algebras whose structure map
+induces isomorphisms on local rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry

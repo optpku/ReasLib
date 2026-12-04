@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.DynkinSystem
 public import ReasLib.MeasureTheory.SetAlgebra
 public import ReasLib.Data.Set.Trace
 public import Mathlib.Tactic.FinCases
+
+/-!
+# A Dynkin system on four points
+
+The empty set, the whole space, and four specified two-element subsets
+of `Fin 4` form a Dynkin system. The family is closed under complements
+and countable disjoint unions, but fails closure under arbitrary binary
+unions, so it fails to be a set algebra.
+
+Restricting the family to the three-point subset `{0, 1, 2}` gives a
+trace that fails to be a Dynkin system. The example can be transported
+to any universe.
+-/
 
 @[expose] public section
 

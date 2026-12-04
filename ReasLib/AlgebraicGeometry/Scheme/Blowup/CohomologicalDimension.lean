@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension.Target
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
+/-!
+# Blowups, fibre dimensions, and local cohomology
+
+This module re-exports the universal property of blowups and the ideal-sheaf
+description on affine schemes. It also brings together the Krull dimension of
+scheme-theoretic fibres and the local-cohomological dimension of a finitely
+generated ideal, defined via upper bounds on the local cohomology of the ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

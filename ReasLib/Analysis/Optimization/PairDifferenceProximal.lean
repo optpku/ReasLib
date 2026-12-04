@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Optimization.RankOneProximal
@@ -8,6 +14,20 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring.RingNF
+
+/-!
+# Proximal mapping of a coordinate difference
+
+The penalty `λ |u - v|` on the Euclidean plane depends only on the coordinate
+difference. For positive `λ`, its proximal mapping is a singleton obtained
+by a rank-one soft-thresholding correction along `(λ, -λ)`. The equivalent
+coordinate formula uses the sign and positive part of the difference and
+also covers `λ = 0`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 12.
+-/
 
 @[expose] public section
 

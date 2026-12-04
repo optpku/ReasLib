@@ -17,6 +17,18 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
+/-!
+# Krull dimension of principal quotients in two variables
+
+Over a field, the quotient of the polynomial ring in two variables by a
+nonzero nonunit polynomial has Krull dimension one. The upper bound comes
+from quotienting by a non-zero-divisor in a ring of dimension two. The lower
+bound uses a maximal ideal containing the polynomial and computes its height
+by viewing the ring as an iterated polynomial ring.
+
+The same dimension formula applies to every polynomial of positive total degree.
+-/
+
 @[expose] public section
 
 universe u

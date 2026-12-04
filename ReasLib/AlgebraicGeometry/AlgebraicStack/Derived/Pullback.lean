@@ -12,6 +12,14 @@ public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 
+/-!
+# Derived pullback for algebraic stacks
+
+This module sets up the derived-category context for pullback of modules on algebraic
+stacks over a base scheme. It fixes the local instances to use the abelian structure
+of the fppf module category and the standard localization used by `ModuleDerived`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Infimum distances to punctured unions
+
+These lemmas bound the infimum distance from an indexed point to the union
+of a background set and the indexed family, with the point itself removed.
+A common lower bound on the distances to the remaining points in each part
+bounds the infimum distance to the union. When the background set is nonempty
+and contains none of the indexed points, positive bounds at each index give
+positive infimum distances.
+-/
 
 public section
 

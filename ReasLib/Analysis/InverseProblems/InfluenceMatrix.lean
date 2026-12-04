@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Influence matrices and regularized residuals
+
+A regularization matrix `R` maps data `d` to the reconstructed parameters
+`R d`. Composing with the forward matrix `K` gives the influence matrix
+`A = K R`, which maps data to fitted data. The signed residual is
+`(A - I) d`, the fitted data minus the observations. An additive data
+perturbation contributes its image under `A - I` to this residual.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 @[expose] public section
 

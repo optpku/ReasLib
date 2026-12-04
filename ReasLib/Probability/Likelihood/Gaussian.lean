@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
@@ -9,6 +15,22 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Gaussian sample likelihood
+
+For a finite sample with a common Gaussian mean and variance, the likelihood is a product
+of densities. At positive variance its logarithm is expressed in terms of the sample size,
+the variance, and the sum of squared deviations from the mean.
+
+With fixed variance the sample mean maximizes the likelihood. With fixed mean, the average
+squared deviation from that mean maximizes the likelihood over positive variances whenever
+the average is positive.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4.
+-/
 
 public section
 

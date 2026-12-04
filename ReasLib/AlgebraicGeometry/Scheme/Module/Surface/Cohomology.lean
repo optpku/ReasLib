@@ -14,6 +14,15 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Imports for cohomology on projective surfaces
+
+This module re-exports material on scheme cohomology over the ring of global sections,
+coherent sheaves, projective morphisms, and schemes over a field. It also makes
+available the Mathlib API for subschemes defined by ideal sheaves, algebraically
+closed fields, and topological Krull dimension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

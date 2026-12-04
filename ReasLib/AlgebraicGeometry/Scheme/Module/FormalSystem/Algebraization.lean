@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FormalSystem
 import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion.ProperSupport
 import ReasLib.AlgebraicGeometry.Scheme.Limit.Infinitesimal
 
+/-!
+# Formal systems and algebraization of scheme modules
+
+This module re-exports the setting of proper flat formal systems, in which
+finitely presented module sheaves with proper support are compatible across
+cartesian scheme stages. Algebraization asks for a single module on a scheme
+over the limit ring whose restrictions give the prescribed system.
+-/
+
 @[expose] public section
 
 open CategoryTheory

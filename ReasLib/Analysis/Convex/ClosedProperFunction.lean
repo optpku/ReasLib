@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Basic
+
+/-!
+# Closed proper convex functions for ADMM
+
+`ADMM.IsClosedProperConvex` bundles the conditions that an extended-real
+function has a closed convex real-height epigraph, avoids negative infinity,
+and is finite somewhere. The module provides a constructor and an equivalence
+with these epigraph and value conditions.
+-/
 
 @[expose] public section
 

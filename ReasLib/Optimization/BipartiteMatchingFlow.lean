@@ -1,5 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib
+
+/-!
+# Integral flows and bipartite matchings
+
+The layered network of a finite bipartite graph has unit capacities out of the source
+and into the sink, with unbounded capacities along the original graph edges.
+Conservation at the two vertex layers forces every integral feasible flow to take
+only the values zero and one.
+
+The original edges carrying one unit form a matching. Its cardinality is the total
+flow leaving the source.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.4.2.
+-/
 
 open scoped BigOperators
 

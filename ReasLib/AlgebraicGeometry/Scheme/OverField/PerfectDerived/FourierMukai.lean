@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.FourierMukai
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.PerfectDerived
 
+/-!
+# Fourier–Mukai transforms over a field
+
+This module re-exports scheme-level Fourier–Mukai material alongside perfect
+derived categories over a field and the API for proper morphisms. The
+geometric setup is a kernel on the product, with pullback from one factor,
+derived tensor with the kernel, and derived pushforward to the other factor.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -18,6 +24,19 @@ import all ReasLib.Optimization.Algorithms.ADMM.Internal.Context
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Estimates
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Energy
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Summability
+
+/-!
+# Potential descent for convex Hilbert-space ADMM
+
+For an ADMM orbit with convex objectives, positive penalty and relaxation
+strictly between zero and the golden ratio, the potential centered at a KKT
+triple decreases at each positive index. Its decrease bounds positive multiples
+of the squared feasibility residual and squared second-block image step.
+
+When a KKT triple exists, the squared residual norms and squared second-block
+image steps are summable. These estimates hold for arbitrary continuous linear
+constraint maps.
+-/
 
 noncomputable section
 

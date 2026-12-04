@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
@@ -12,6 +18,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Probability.CentralLimit.LindebergFeller
+
+/-!
+# A Gaussian limit for symmetric inverse-cube tails
+
+The sum of the first `n` independent real random variables with common
+density `|x|⁻³` on `|x| ≥ 1` and zero density elsewhere converges in
+distribution to the standard Gaussian after division by
+`√((n + 2) log (n + 2))`. Truncating at that scale produces an array to
+which the Lindeberg–Feller theorem applies. The omitted jumps vanish in
+probability and the truncation scale for the standard deviation is
+asymptotically equivalent to the chosen normalizer.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

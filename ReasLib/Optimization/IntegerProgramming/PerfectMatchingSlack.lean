@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Matching
@@ -5,6 +11,22 @@ public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import ReasLib.Combinatorics.SimpleGraph.SubgraphIncidence
 public import ReasLib.Optimization.IntegerProgramming.RectangleCover
 public import ReasLib.Optimization.LinearProgramming
+
+/-!
+# Perfect matching slack matrix
+
+The columns are perfect matchings of the complete graph on `n` vertices. The
+rows record edge nonnegativity and odd-cut inequalities. An edge row records
+whether the edge belongs to the matching, and an odd-cut row records the number
+of matching edges crossing the cut minus one. Rectangles indexed by vertex
+quadruples cover the nonzero entries, giving a rectangle covering number of
+at most `n^4`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

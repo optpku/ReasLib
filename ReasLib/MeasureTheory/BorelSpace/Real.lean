@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.EvenFunction
@@ -14,6 +20,16 @@ public import Mathlib.MeasureTheory.Measure.Sum
 import Mathlib.MeasureTheory.Function.FactorsThrough
 import Mathlib.Topology.Algebra.Order.Archimedean
 import ReasLib.MeasureTheory.MeasurableSpace.Cardinality
+
+/-!
+# Borel measurability on the real line
+
+The sign function is Borel measurable, and a Borel real-valued function is measurable
+for the σ-algebra pulled back along absolute value exactly when it is even. The module
+also gives counterexamples involving the powerset σ-algebra and preservation of
+measurability under almost-everywhere equality. Half-open intervals with rational
+endpoints generate the real Borel σ-algebra in either endpoint convention.
+-/
 
 public section
 

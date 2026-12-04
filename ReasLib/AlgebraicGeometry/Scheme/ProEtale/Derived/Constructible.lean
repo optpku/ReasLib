@@ -13,6 +13,19 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.TorDimension.L
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Setup for constructible complexes on the pro-étale site
+
+For a scheme `X`, a Noetherian commutative coefficient ring `Λ`, and an ideal `I`,
+this module sets up the derived categories of module sheaves on the small pro-étale
+site with coefficients in `Λ` and `Λ ⧸ I`. The local assumptions cover derived
+extension of scalars along the quotient map and restriction to slice sites.
+
+The public imports bring together the étale–pro-étale comparison for constructible
+module sheaves, degreewise cohomology conditions, and the framework for local finite
+Tor dimension on ringed sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

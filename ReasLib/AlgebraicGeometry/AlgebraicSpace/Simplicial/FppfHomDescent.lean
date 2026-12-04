@@ -14,6 +14,14 @@ public import Mathlib.CategoryTheory.ComposableArrows.Three
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for fppf Hom descent on algebraic spaces
+
+This module brings together the fppf hypercovering condition for augmented simplicial
+algebraic spaces and the Čech maps on Hom groups from derived pullback. It also re-exports
+the shifted Hom groups in the derived category and exact-sequence machinery.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

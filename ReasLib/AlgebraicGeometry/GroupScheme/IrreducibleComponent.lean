@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleCriteria
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 
+/-!
+# An irreducible component through the identity
+
+For a group scheme over a field `k`, the identity section sends the unique point
+of `Spec k` to the identity point of the underlying scheme. This module chooses
+an irreducible component through that point and proves that it contains the
+identity.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

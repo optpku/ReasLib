@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 
+/-!
+# Open immersions and inverse limits of schemes
+
+This module re-exports the construction of stagewise and limit pullbacks of a
+morphism over a fixed stage, together with the theory of open immersions.
+The latter includes the criterion using an open embedding of the underlying
+spaces and isomorphisms on stalks.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

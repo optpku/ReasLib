@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Order.LocalExtr
+
+/-!
+# Strict local minima
+
+A function into a preorder has a strict local minimum at a point if its
+value there is strictly smaller than its values throughout some punctured
+neighborhood. The file relates this filter condition to ordinary local
+minimality and shows that every strict local minimum is a local minimum.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 public section
 

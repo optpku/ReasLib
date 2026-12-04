@@ -14,6 +14,22 @@ public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.RingTheory.Localization.Away.PolynomialPresentation
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 
+/-!
+# Cyclotomic coordinate presentations for group schemes
+
+Over the cyclotomic integer ring with root `ζ`, put `π = ζ - 1`. This module
+presents affine schemes `G` and `H` by inverting `1 + πs` and `1 + π^ℓ t` in
+their respective polynomial coordinate rings. It gives the polynomial
+comultiplication formulas. For parameter `a`, the coordinate is sent to
+`x₁ + x₂ + a x₁x₂`, so `1 + ax` maps to the product of the two copies of
+the inverted element.
+
+The module also defines the monic polynomial whose roots are the partial
+geometric sums of `ζ`, the coordinate quotient defining its zero locus in
+`G`, and the product coordinate ring, counit, and inversion of the constant
+cyclic group scheme.
+-/
+
 @[expose] public section
 
 open Polynomial TensorProduct CategoryTheory CategoryTheory.Limits

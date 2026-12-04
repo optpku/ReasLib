@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.RingTheory.DividedPowers.SecondOrder
 public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
 
+/-!
+# Relative setting for the crystalline diagonal
+
+This module fixes a scheme over the closed subscheme defined by a
+divided-power ideal sheaf. Compatibility of the divided powers with restriction
+to basic affine opens supplies the base data for studying the diagonal of
+crystalline thickenings and its second-order divided-power ideal.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry.Scheme.Crystalline
 open DividedPowers

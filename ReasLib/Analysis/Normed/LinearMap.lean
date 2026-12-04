@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
@@ -5,6 +11,28 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic.Ring
+
+/-!
+# Operator norms and continuity of linear maps
+
+A linear map with finite-dimensional real domain inherits the operator norm of
+its corresponding continuous linear map. The module proves norm attainment on
+the closed unit ball and on the unit sphere when the domain is nontrivial. For
+linear maps between normed spaces, continuity at a single point is equivalent
+to a global Lipschitz bound. It also bounds the norm of a map applied to a
+vector, normalized by the product of their norms, between zero and one.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 1.
+* Terence Tao, *Analysis II*, Section 6.1.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 2.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 6.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 5.
+-/
 
 @[expose] public section
 

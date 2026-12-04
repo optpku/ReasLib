@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Compactness.Image
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+/-!
+# Critical points along projection fibers
+
+On a subset of a compact set, suppose a continuous barrier is positive on
+the subset and zero on its complement in the compact set. Each nonempty
+projection fiber has a barrier maximizer in the subset. When every vector in
+the kernel of the projection derivative is realized by a differentiable curve
+in the fiber, Fermat's rule forces the derivative of the barrier to vanish on
+that kernel. The locus of such critical points has the same projection image
+as the subset.
+
+On an open subset, an invertible strict derivative of the product coordinate
+map provides the required fiber curves by the inverse function theorem.
+-/
 
 public section
 

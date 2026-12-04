@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Optimization.Proximal.Basic
 public import ReasLib.Optimization.Proximal.Defs
 public import ReasLib.MergeRecovery.PrivateAccess
+
+/-!
+# Proximal mappings of separable sums
+
+On a finite dependent `L²` product, the proximal objective of a separable
+sum decomposes into the sum of the coordinate proximal objectives.
+Coordinate minimizers can be assembled into a product minimizer. For
+proper coordinate functions, the converse identifies the entire proximal
+set coordinatewise and gives the corresponding criterion for a singleton.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Hessian.Coordinate
@@ -16,6 +22,24 @@ public import ReasLib.Analysis.Convex.GradientMonotonicity
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Second-order convexity tests
+
+A twice continuously differentiable function on an open convex set is convex
+exactly when its Hessian is positive semidefinite throughout the set. The module
+gives operator and coordinate-matrix versions of this test, and proves positive
+semidefiniteness of the bilinear Hessian for globally convex functions. Positive
+curvature in every nonzero direction gives strict gradient monotonicity and
+strict convexity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 4.
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 2.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Section 1.3.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
+/-!
+# Localization and exit times for stochastic correction runs
+
+The localization set uses objective and feasibility thresholds, with an objective
+allowance inversely proportional to the confidence parameter. A region condition
+places a closed neighborhood of the localization set inside the regularity region
+so that bounded base steps have admissible base and correction segments.
+
+The exit time is the first positive index outside the set. Survival through a
+horizon gives admissibility and a radius bound for the next transition, as well
+as a multiplier bound at its successor. The multiplier update also gives a
+feasibility bound at that successor.
+-/
+
 public section
 
 open MeasureTheory
@@ -162,6 +176,7 @@ theorem exitTime_le_iff
         ⟨j, hj, hpoint⟩
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).

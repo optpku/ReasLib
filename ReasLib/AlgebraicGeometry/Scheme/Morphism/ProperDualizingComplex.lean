@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Ba
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.StructureSheaf
 
+/-!
+# Dimension index for proper duality over a field
+
+For a morphism from a scheme to the spectrum of a field, `dimensionIndex` uses
+the natural-number value of the source's topological Krull dimension. The construction
+uses zero for the empty-space dimension. This index selects the cohomology degree used
+for the dualizing module.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

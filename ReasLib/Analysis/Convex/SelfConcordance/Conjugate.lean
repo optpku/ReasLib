@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
@@ -10,6 +16,23 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Fenchel conjugates of self-concordant functions
+
+A unique interior maximizer in the Fenchel support problem gives an
+invertible primal Hessian and identifies the gradient of the conjugate
+with that maximizer. With a unique interior maximizer at each finite
+dual slope, the dual Hessian is the inverse of the primal Hessian at the
+corresponding maximizer. The module also gives a barrier criterion for
+a standard self-concordant conjugate whose gradient equals its Hessian
+applied to the dual point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 5.
+-/
 
 public section
 

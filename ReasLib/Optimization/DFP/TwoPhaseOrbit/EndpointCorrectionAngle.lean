@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointCorrection
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
 import ReasLib.Geometry.Euclidean.Angle.Oriented.Perturbation
+
+/-!
+# Angular error from DFP endpoint gradient corrections
+
+The endpoint correction measures the difference between the encoded gradient
+and the radial displacement from a reference center. If both vectors have
+norm at least `ρ > 0` and the correction has norm at most `K`, the absolute
+principal angle from gradient to displacement is at most `π * K / ρ`. A
+correction bounded by `K * ρ ^ 4` thus gives a cubic angular bound in `ρ`.
+-/
 
 public section
 

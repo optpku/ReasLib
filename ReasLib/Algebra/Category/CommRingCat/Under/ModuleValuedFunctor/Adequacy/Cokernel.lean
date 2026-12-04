@@ -10,6 +10,14 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Cok
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Generators
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy.FiniteFreeExtension
 
+/-!
+# Imports for cokernels and adequacy of module-valued functors
+
+This module re-exports the cokernel, generator, and finite-free extension modules.
+Together these imports make available change-of-rings exactness, products, and
+the definitions of adequacy and linear adequacy.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.Ope
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.ChosenRealization
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 
+/-!
+# Restriction and dualizing complexes for compact supports
+
+This module gathers the interfaces for extending a bounded coherent complex
+from an open subscheme and for restricting the dualizing object of a proper
+compactification to that open. It also exports the monoidal and internal-Hom
+interfaces for derived pullback, together with compact-support realization
+and the functoriality of closed monoidal comparisons.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalClosed
 open RingedSpace.ModuleDerived.KFlat

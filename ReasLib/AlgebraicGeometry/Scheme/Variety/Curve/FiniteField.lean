@@ -14,6 +14,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Skeletal
 
+/-!
+# Imports for curves over finite fields
+
+This module collects the theory of curves over a field, smooth and proper
+morphisms, and sheaf cohomology with its global-sections module structure.
+It also re-exports full subcategories specified by a property of objects and
+the theory of skeletal categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Scheme
 
+/-!
+# Presheaves on schemes
+
+`AlgebraicGeometry.Scheme.Presheaf` is the type of set-valued contravariant functors
+on schemes. A morphism of schemes induces a restriction map from the sections on its
+target to the sections on its source.
+-/
+
 @[expose] public section
 
 universe u

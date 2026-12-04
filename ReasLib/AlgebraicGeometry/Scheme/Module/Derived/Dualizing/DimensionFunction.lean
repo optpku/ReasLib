@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NormalizationDegree
 public import ReasLib.Topology.Specialization.Dimension
 
+/-!
+# Dualizing normalization and dimension functions
+
+This module gathers the normalization-degree interface for dualizing
+complexes with the topological interface for dimension functions. The
+latter expresses how integer values change under immediate specialization.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

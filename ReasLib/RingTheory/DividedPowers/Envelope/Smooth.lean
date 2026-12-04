@@ -11,6 +11,16 @@ public import ReasLib.RingTheory.AdicCompletion.Quotient.Ideal
 public import Mathlib.RingTheory.Smooth.Basic
 public import Mathlib.Algebra.MvPolynomial.CommRing
 
+/-!
+# Coefficient maps into completed divided-power envelopes
+
+For a relative envelope with ring `D` over an `A)-algebra `P'`,
+`DividedPowerEnvelope.completedBaseMap` takes coefficients into the `p`-adic
+completion by composing `A → P' → D` with the completion map.
+`DividedPowerEnvelope.polynomialIndex` lifts the finite variable set `Fin n` into the
+coefficient universe for polynomial presentations.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

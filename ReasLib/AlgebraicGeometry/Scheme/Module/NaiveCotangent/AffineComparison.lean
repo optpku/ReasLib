@@ -13,6 +13,16 @@ public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Reindex
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
+/-!
+# Polynomial presentations for the affine cotangent comparison
+
+Given opens `U ⊆ X` and `V ⊆ Y` with `U ⊆ f⁻¹(V)`, the polynomial presentation of
+the section-ring map has one variable for every section on `U). Its evaluation sends each
+variable to the section indexing it. This file maps that polynomial algebra into the sections
+on `U` of the canonical sheaf polynomial presentation of `f`, using the restriction from
+`V` on coefficients and the canonical sheaf generators on variables.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Sheaf ComplexShape HomologicalComplex

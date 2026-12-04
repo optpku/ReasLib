@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy
@@ -8,6 +14,20 @@ import Mathlib.InformationTheory.KullbackLeibler.KLFun
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Subadditivity of Shannon entropy
+
+For a probability mass function on a product of two finite spaces, its
+Shannon entropy is bounded above by the sum of the entropies of the two
+marginals. The proof compares the joint law with the product of its
+marginals by nonnegativity of relative entropy, then splits the logarithm
+of the product into its marginal contributions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 open InformationTheory ProbabilityTheory
 open scoped BigOperators

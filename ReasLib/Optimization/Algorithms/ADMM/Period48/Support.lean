@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.GramCycle
@@ -9,6 +15,18 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
+
+/-!
+# Support inequalities for the period-48 cycle
+
+The Gram pairing tests each proposed normal against its vertex and against
+differences from competing vertices. Cyclic symmetry reduces all the tests
+to phase zero, where each test is affine in the multiplier factor. Exact
+integer bounds give positive slopes and positive values at the critical
+factor except for the first-block displacement `-10`, which vanishes
+there. Hence every support test is nonnegative throughout the critical
+half-line.
+-/
 
 @[expose] public section
 

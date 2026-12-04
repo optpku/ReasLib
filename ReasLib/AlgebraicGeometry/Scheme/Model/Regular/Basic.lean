@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Setup for regular models of curves
+
+The `RegularModel` namespace sets up a smooth curve over the fraction field
+of a discrete valuation ring. The public imports provide fibers, regularity of
+schemes, and flat, proper, smooth, finite-type, and projective morphisms for
+studying models over the valuation ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

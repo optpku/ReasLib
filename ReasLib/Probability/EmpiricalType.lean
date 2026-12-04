@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.EmpiricalDistribution
@@ -10,6 +16,23 @@ import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Probabilities of empirical types
+
+For independent letters of law `μ` on a finite alphabet `S`, a realized
+empirical law `ν` has a multinomial probability. When `ν` is absolutely
+continuous with respect to `μ`, this probability equals the probability of
+the same type under sampling from `ν` itself, multiplied by
+`exp (-n * klDiv ν μ)`. It vanishes when absolute continuity fails.
+
+The resulting upper bound is the exponential factor, and the lower bound
+is that factor times `(n + 1)⁻¹` raised to the cardinality of the alphabet.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

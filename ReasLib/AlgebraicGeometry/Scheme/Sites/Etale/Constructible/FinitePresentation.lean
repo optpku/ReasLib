@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import Mathlib.CategoryTheory.Presentable.Finite
 
+/-!
+# Finite presentability and constructible étale sheaves
+
+This module re-exports constructibility on small étale sites and the categorical
+notion of finite presentability, in which the hom functor out of an object preserves
+filtered colimits.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint.Composition
 
+/-!
+# Inputs for the upper-shriek projection formula
+
+This module re-exports composition of compactifications and the interfaces for
+composing derived pullbacks and right adjoints to derived pushforward on
+quasicoherent complexes. The compactification imports include the properness of
+the composite ambient morphism.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

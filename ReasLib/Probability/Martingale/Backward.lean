@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.MeasurableSpace.Tail
 public import ReasLib.MeasureTheory.Function.ConditionalExpectation.ReverseConvergence
+
+/-!
+# Convergence of backward martingales
+
+For a real-valued martingale indexed by the order dual of the natural numbers,
+the filtration decreases in ordinary time. Reverse Lévy convergence gives
+almost sure and `L¹` convergence on a finite measure space to the conditional
+expectation of the time-zero value given the intersection of the filtration.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

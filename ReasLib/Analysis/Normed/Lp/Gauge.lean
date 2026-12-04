@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+/-!
+# Finite-coordinate ℓᵖ gauges
+
+For positive real `p`, the finite-coordinate ℓᵖ gauge is the `1 / p` power of
+the sum of the `p` powers of the absolute coordinates. It is continuous in
+the Euclidean topology, including for `0 < p < 1`. The same formula defines
+a nonnegative gauge on any finite family of selected coordinates, again
+continuous for positive `p`.
+-/
 
 public section
 

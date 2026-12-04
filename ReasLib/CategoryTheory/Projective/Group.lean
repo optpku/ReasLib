@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.Algebra.Category.Grp.EpiMono
+
+/-!
+# Projective groups
+
+A group `P` is projective in `GrpCat` if and only if every homomorphism from `P` to
+the codomain of a surjective group homomorphism lifts through that surjection.
+This is the categorical lifting property specialized using the fact that
+epimorphisms in `GrpCat` are precisely the surjective homomorphisms.
+-/
 
 @[expose] public section
 

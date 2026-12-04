@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -7,6 +13,21 @@ public import ReasLib.Optimization.IntegerProgramming.BinaryLiteral
 public import ReasLib.Optimization.IntegerProgramming.ConflictGraph
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 public import Mathlib.Tactic
+
+/-!
+# Clique inequalities for binary conflict graphs
+
+Pairwise conflict means that at most one literal in a clique can be active at
+a feasible binary point. The resulting inequality bounds the sum of literal
+values by one. Expanding complemented literals moves their constant terms to
+the right-hand side. If a clique contains both a variable and its complement,
+every other literal in the clique has value zero at each feasible point.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 9.
+-/
 
 open scoped BigOperators
 

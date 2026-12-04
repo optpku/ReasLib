@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Field
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.Topology.Sober
 
+/-!
+# The geometric generic point and its fundamental-group map
+
+For an irreducible scheme `X`, the separable closure of the residue field at
+the generic point gives a geometric point above it and hence a point of the
+small étale site. The canonical morphism from the spectrum of the generic
+residue field to `X` induces a continuous homomorphism on the étale fundamental
+groups based at these points.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory
 noncomputable section

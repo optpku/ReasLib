@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
+
+/-!
+# Extending a formal Taylor series by one order
+
+An order-n formal Taylor witness extends through order n + 1 if a continuous
+multilinear coefficient of degree n + 1, curried in its first argument, is the
+Fréchet derivative of the degree-n coefficient everywhere. Updating that one
+coefficient preserves all lower coefficients and gives Cⁿ⁺¹ regularity of the
+original function.
+-/
+
 public section
 
 open scoped ContDiff

@@ -13,6 +13,18 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSection
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Coefficients
 public import ReasLib.RingTheory.Kaehler.DeRham.Map
 
+/-!
+# Coefficients for affine de Rham theory
+
+For a ring homomorphism `R ⟶ A`, this module equips the underlying space of
+`Spec A` with the inverse image of the structure sheaf of `Spec R`. This
+coefficient sheaf gives a base over which the relative de Rham differential
+is linear. The induced map on global sections, composed with the canonical
+identification of `R` with the global sections of `Spec R`, supplies the
+canonical ring homomorphism from `R` to the global sections of the coefficient
+sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

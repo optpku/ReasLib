@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,21 @@ public import ReasLib.Topology.Sequences.Interleave
 public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+/-!
+# Asymptotics of the polar DFP sequence
+
+For the prescribed two-phase polar trajectory, this module bounds each step norm above
+and below by positive multiples of the squared scale. The squared scales form a divergent
+p-series, so the partial sums of step lengths tend to infinity. The ratios of successive
+gradient norms have opposite cubic corrections in the two phases, with fourth-order errors,
+giving a strict decrease followed by a strict increase in each pair of steps.
+
+The normalized states converge along the two phases to the corresponding two-cycle states.
+The secant curvature tends to one, and the inverse Hessian determinant and free coefficient
+are asymptotic to the same multiple of the fourth power of the scale. The free coefficient
+is also comparable to the product of consecutive step norms.
+-/
 
 public section
 

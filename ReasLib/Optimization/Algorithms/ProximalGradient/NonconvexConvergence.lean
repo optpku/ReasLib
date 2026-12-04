@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Tactic
@@ -8,6 +14,19 @@ public import ReasLib.MergeRecovery.Analysis.Series.SummationByParts
 public import ReasLib.MergeRecovery.PrivateAccess
 public import ReasLib.Optimization.Proximal.NonconvexEReal
 public import ReasLib.Optimization.Algorithms.ProximalGradient.NonconvexDescent
+
+/-!
+# Objective limits for nonconvex proximal gradient
+
+For an extended-real penalty and a smooth real-valued term, a forward–backward orbit
+with finite initial objective, objective values bounded below, and admissible step
+sizes has a finite objective limit. Lower semicontinuity and proximal minimality
+identify the penalty value at a common limit of the input and output sequences.
+
+When the step sizes are uniformly bounded away from zero and below the smoothness
+threshold, this comparison identifies the full objective limit with the value at
+any cluster point where the penalty is finite and lower semicontinuous.
+-/
 
 @[expose] public section
 

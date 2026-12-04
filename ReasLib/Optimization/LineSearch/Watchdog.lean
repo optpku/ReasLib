@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Watchdog line search
+
+A watchdog run uses a criterion to choose between standard and relaxed
+line search for the next stage. After a trial, the penalty comparison
+determines whether to advance the reference index. The watchdog window
+allows the trial to become the next iterate while the window test holds.
+When the window expires, the run returns to the candidate reference
+iterate and resets the stored index.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 12.
+-/
 
 public section
 

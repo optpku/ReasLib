@@ -16,6 +16,16 @@ public import Mathlib.RingTheory.FiniteLength
 public import Mathlib.RingTheory.LocalRing.Defs
 import Mathlib.Tactic.FinCases
 
+/-!
+# Homology and finite length for two-periodic complexes
+
+A two-periodic cochain complex with zero differentials has homology canonically
+isomorphic to its term in each degree. For a morphism of two-periodic
+endomorphisms of modules over a commutative local ring, the underlying map has
+finite-length kernel if its source has finite length and finite-length cokernel
+if its target has finite length.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -5,6 +11,26 @@ public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Data.Fintype.Order
+
+/-!
+# Best objective value along a sequence
+
+The running best value is the minimum objective value on the inclusive prefix
+from iteration zero through the current iteration. It is attained and decreases
+weakly as the prefix grows. If the objective values along the sequence are
+antitone, the running minimum equals the current value.
+
+For real-valued objectives, a monotone bound on each sampled objective gap in
+terms of a radius also bounds the best gap in terms of the smallest sampled radius.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.1.2.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 8 and 10.
+-/
 
 @[expose] public section
 

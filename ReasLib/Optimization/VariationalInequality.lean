@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -9,6 +15,24 @@ public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Affine variational inequalities and gap functions
+
+For a feasible set `Q` and an affine operator `B` into the algebraic dual, a solution
+`w₀` satisfies `B w₀ (v - w₀) ≥ 0` for all `v ∈ Q`. The gap at `w` is the
+supremum of `B v (w - v)` over `v ∈ Q`.
+
+For a monotone affine operator on a convex set with bounded payoff slices, the gap
+vanishes exactly at solutions. If a solution exists, the solutions are precisely the
+feasible gap minimizers. A solution also gives a saddle point of the payoff and hence
+equality of the minimax and maximin values under the stated slice bounds.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 6.
+-/
 
 @[expose] public section
 

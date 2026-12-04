@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
@@ -7,6 +13,17 @@ import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Stochastic residual complexity constants
+
+The average squared gradient-error and primal-step bounds have constants
+`2 * σ ^ 2 + D₀ / D₁` and `2 * D₁ * σ ^ 2 + 2 * D₀`, respectively. Twice
+their sum times the residual comparison coefficient gives the complexity
+constant `C`. The iteration budget rounds `C * ε⁻²` up and adds two to ensure
+a nonempty output range. For fixed `C`, this budget is `O(ε⁻²)` as the
+tolerance approaches zero from above.
+-/
 
 public section
 

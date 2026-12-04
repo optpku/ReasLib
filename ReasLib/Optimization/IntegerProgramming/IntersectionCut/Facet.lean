@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace.Facet
@@ -7,6 +13,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Corner polyhedron facets as intersection cuts
+
+If every ray of a mixed-integer corner polyhedron has a positive lattice period,
+every nontrivial facet-defining lower inequality is an intersection cut. After
+normalizing the right-hand side to one, the proof constructs a closed convex set
+containing the apex in its interior and with no point of the mixed-integer lattice
+in its interior. Its ray-intersection coefficients are the normalized facet
+coefficients.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 open scoped BigOperators Matrix
 

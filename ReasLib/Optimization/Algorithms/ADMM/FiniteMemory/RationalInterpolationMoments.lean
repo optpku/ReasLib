@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalComputation
+
+/-!
+# Rational interpolation moments at the third upper endpoint
+
+This module tabulates the interpolation moments for blocks F and J at the
+upper endpoint of the interval `[187/100, 47/25]`. Each table has a row for
+the undelayed term and eight rows for the delays, with eighteen columns
+indexed by paired coordinates. Simplification lemmas give each entry exactly.
+-/
 
 @[expose] public section
 

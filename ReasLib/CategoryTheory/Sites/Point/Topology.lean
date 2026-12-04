@@ -10,6 +10,19 @@ public import ReasLib.CategoryTheory.Sites.Point.Definition
 public import Mathlib.CategoryTheory.Limits.FinallySmall
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Points of a Grothendieck topology
+
+A `PointOfTopology` consists of a set-valued fiber functor whose category of elements
+is initially small and for which the arrows in each covering sieve are jointly
+surjective on fibers. Initial smallness lets `topologyStalk` form the stalk of a
+set-valued sheaf by taking a colimit over the opposite of the category of elements.
+
+The point also carries an exactness condition on this stalk functor.
+`PointOfTopology.sheafFiber` is the resulting functor on sheaves, with instances
+for preservation of finite limits and finite colimits.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

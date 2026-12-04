@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -5,6 +11,16 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Positive integrable functions and geometric means
+
+Every σ-finite measure admits a real integrable function that is
+strictly positive almost everywhere. The weighted geometric mean of
+two almost everywhere nonnegative integrable real functions is also
+integrable for weights in `[0, 1]`, by the weighted arithmetic–geometric
+mean inequality.
+-/
 
 public section
 

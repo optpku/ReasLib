@@ -16,6 +16,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 
+/-!
+# The structure module for relative de Rham duality
+
+For a scheme `S`, `structureModule S` is the structure sheaf on the
+coefficient site associated to the identity of `S`, viewed as a module
+over itself. It is the tensor unit for modules on that site.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ComplexShape RingedSite.Hom TopologicalSpace

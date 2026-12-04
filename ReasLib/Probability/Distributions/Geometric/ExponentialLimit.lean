@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
@@ -8,6 +14,20 @@ public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecificLimits.Basic
 import ReasLib.Probability.CDF.Convergence
+
+/-!
+# Exponential limits of scaled geometric laws
+
+Let `Xₙ` have the geometric law on the nonnegative integers with success
+probability `pₙ ∈ (0, 1)`. The laws of `Xₙ / n` converge weakly to the
+exponential law of rate `α > 0` exactly when `n pₙ → α`. The forward
+implication uses the distribution function at zero and one. The reverse
+implication follows by convergence of the geometric tails.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

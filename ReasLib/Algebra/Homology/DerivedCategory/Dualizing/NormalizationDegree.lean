@@ -12,6 +12,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 
+/-!
+# Imports for the normalization degree of a dualizing complex
+
+This module brings together dualizing complexes, residue fields of local
+rings, and maps of prime spectra. It also exports the degree-zero embedding
+of modules into the derived category and derived coextension of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -20,6 +20,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Bounded coherent Fourier–Mukai transforms
+
+This module gathers the Fourier–Mukai imports with boundedness for cochain complexes
+and derived cohomology, perfect complexes, and relative flatness and Tor-amplitude.
+It also re-exports proper support for scheme modules, meaning that the support is
+closed and its reduced closed subscheme is proper over the base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

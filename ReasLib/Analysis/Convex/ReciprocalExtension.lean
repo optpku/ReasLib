@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HyperbolicRegion
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# The extended reciprocal on the positive real line
+
+The extension has value `1 / x` for positive `x` and positive infinity
+elsewhere, so its effective domain is the open positive ray. Its effective
+epigraph is the region with `x > 0` and `y ≥ 1 / x`. For a positive
+threshold `r`, the strict superlevel set is the open ray to the left of
+`1 / r`, while nonpositive thresholds give the whole line. These open sets
+establish lower semicontinuity.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 3.
+-/
 
 public section
 

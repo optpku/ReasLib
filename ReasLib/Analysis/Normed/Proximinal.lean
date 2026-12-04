@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import ReasLib.Topology.MetricSpace.Projection
 import Mathlib.Order.Interval.Set.ProjIcc
 import Mathlib.Tactic.NormNum
+
+/-!
+# Best approximations in the sup-norm plane
+
+The horizontal segment `[-1, 1] × {0}` is proximinal in the sup-norm plane.
+Clamping the first coordinate to `[-1, 1]` gives a nearest point on the
+segment for every point in the plane. Every point on the segment is a
+nearest point to `(0, 1)`, so this proximinal set fails the uniqueness
+condition for a Chebyshev set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory
+  in Hilbert Spaces*, Chapter 3.
+-/
 
 universe u
 

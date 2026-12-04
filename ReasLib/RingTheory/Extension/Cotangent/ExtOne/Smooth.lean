@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.Extension.Cotangent.ExtOne
 public import Mathlib.RingTheory.Smooth.Basic
 
+/-!
+# Square-zero extensions and smooth algebras
+
+This module reexports the Ext-one theory of square-zero extensions together with
+the theory of smooth and formally smooth algebras. Formal smoothness gives
+lifts of algebra maps along surjections with square-zero kernel, and smoothness
+adds the condition of finite presentation.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -14,6 +15,22 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.NormNum
+
+/-!
+# Gibbs relocation in an urn model
+
+A state records the occupancy counts of a fixed number of balls among finitely
+many urns. A step chooses a ball uniformly and resamples its destination with
+probability proportional to the urn's Boltzmann weight.
+
+For a positive number of balls the transition matrix is stochastic. On a
+nonempty urn space the multinomial law with the Gibbs relocation probabilities
+satisfies detailed balance for the chain and is invariant.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTA
+
+/-!
+# Accelerated dual proximal-gradient trajectories
+
+The fast dual method takes a proximal step from an extrapolated dual point
+and updates the extrapolation using the FISTA momentum sequence. The
+primal representation includes an argmax at each extrapolated point.
+The trajectory lemmas identify its dual coordinates with the accelerated
+iteration for the smooth and nonsmooth dual terms in primal-space coordinates.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

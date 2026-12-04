@@ -10,6 +10,16 @@ public import ReasLib.NumberTheory.Hilbert10.FourSquares
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCodeAlgebraPrimrec
 public import Mathlib.Computability.Partrec
 
+/-!
+# Primitive recursion for the four-square transformation
+
+The transformation introduces four fresh variables per original variable. It adds a
+squared constraint for each original variable, requiring it to equal the sum of the
+four corresponding squares. This module proves that the sum-of-squares codes, the
+constraint codes, and the full transformation are primitive recursive. In particular,
+the transformation gives a computable map on polynomial codes.
+-/
+
 public section
 
 namespace Hilbert10

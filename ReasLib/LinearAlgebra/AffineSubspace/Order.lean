@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.Tactic.NormNum
+
+/-!
+# Upper bounds on affine subspaces
+
+A linear functional bounded above on an affine subspace over an ordered ring
+either attains the bound everywhere or is strictly below it everywhere. If the
+bound is attained at a point, reflecting any other point through that point
+forces its value to equal the bound.
+-/
 
 open AffineMap
 

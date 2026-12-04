@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,17 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Decay of endpoint bump jets near the limiting circle
+
+On a bump's support, let `d` be the distance to the limiting circle and `ε`
+the cycle scale. The bump value divided by `d²`, the first derivative norm
+divided by `d`, and the second derivative norm are bounded in norm by
+constant multiples of `ε³`, `ε²`, and `ε`, respectively. These quantities
+vanish uniformly as the supports approach the circle. The module also gives
+separate decay estimates from asymptotic hypotheses on the slow curve.
+-/
 
 public section
 

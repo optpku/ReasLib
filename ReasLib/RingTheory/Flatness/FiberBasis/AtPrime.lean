@@ -9,6 +9,16 @@ module
 public import ReasLib.LinearAlgebra.UniversallyInjective.Localization.Relative
 public import ReasLib.RingTheory.Flatness.FiberBasis
 
+/-!
+# Fiber bases and localization at a base prime
+
+This module re-exports the fiber-basis imports, which cover universal injectivity for
+quotients, projectivity in the geometrically integral setting, and support for linear maps.
+It also re-exports relative localization for universally injective maps. At a prime of the
+base ring, a localized map is universally injective over the localized base ring if it
+remains injective after tensoring with every module over that ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CommRingCat

@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import ReasLib.RingTheory.Topology.WeaklyAdmissible
 
+/-!
+# Restricting the valuation of a fraction field
+
+For a valuation domain `A`, `ValuationRing.Adic.valuationRingComap` restricts the
+canonical valuation on `FractionRing A` along the algebra map from `A`. The
+restricted valuation takes values in the same value group with zero as the
+fraction-field valuation.
+-/
+
 @[expose] public section
 
 noncomputable section

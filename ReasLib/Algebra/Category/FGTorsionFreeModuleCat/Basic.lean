@@ -14,6 +14,15 @@ public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+/-!
+# Finitely generated torsion-free modules
+
+For a commutative ring `R`, `FGTorsionFreeModuleCat R` is the full subcategory of
+`ModuleCat R` on modules that are both finitely generated and torsion-free. Its
+morphisms are `R`-linear maps. The constructors `FGTorsionFreeModuleCat.of` and
+`FGTorsionFreeModuleCat.ofHom` bundle such modules and linear maps between them.
+-/
+
 @[expose] public section
 
 universe v u

@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunc
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.Derived.RelativeCupProduct
 
+/-!
+# Derived tensor and global sections for cup products
+
+This module re-exports the two-variable derived tensor product for modules on
+ringed spaces, the global-sections ring of a scheme and its algebra structure
+over an affine base, and the relative cup product interfaces. Together these
+imports provide the coefficient categories and tensor constructions used to
+formulate cup products on global sections.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape

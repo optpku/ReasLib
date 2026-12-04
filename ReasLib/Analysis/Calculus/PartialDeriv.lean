@@ -19,6 +19,22 @@ public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
+/-!
+# Coordinate partial derivatives and implicit differentiation
+
+For a real-valued function on Euclidean space, coordinate partials are
+derivatives along coordinate lines. Ordered second partials are obtained by
+repeating this operation. The module relates these derivatives to Fréchet
+derivative evaluations and gives first and second derivatives along an affine
+line as sums involving the coordinate partials and the line direction.
+
+For differentiation within sets, the partials are evaluations of the within
+Fréchet derivative on coordinate vectors. Differentiating a scalar constraint
+along a differentiable graph gives a coordinate identity and, where the last
+partial of the constraint is nonzero, the usual negative-ratio formula for a
+graph partial.
+-/
+
 @[expose] public section
 
 namespace ReasLib

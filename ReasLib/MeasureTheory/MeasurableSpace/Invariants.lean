@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
+
+/-!
+# Measurability for the invariant sigma-algebra
+
+For a self-map, its invariant sigma-algebra consists of measurable sets fixed by
+taking preimages. An ambient-measurable real-valued function is measurable for
+this sigma-algebra exactly when composing it with the self-map leaves it
+pointwise unchanged.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 open scoped MeasureTheory
 

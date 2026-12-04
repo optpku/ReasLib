@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Least-squares loss and residual norms
+
+For a matrix system `A x = b`, the module relates the Euclidean residual
+`A x - b` to its coordinate expression. It defines data-fitting objectives
+using a general additive group norm and the Euclidean norm, and identifies
+the squared Euclidean version with the nonlinear least-squares objective
+of the residual map. It also gives the two coordinate `ℓ¹` penalties
+`‖D x‖₁` and `λ ‖x‖₁` used with the least-squares loss.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 14.
+-/
 
 @[expose] public section
 

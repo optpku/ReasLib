@@ -11,6 +11,16 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+/-!
+# Exactness of étale extension by zero
+
+For an étale morphism `j : U ⟶ X`, exactness of extension by zero concerns
+preservation of short exact sequences of sheaves of modules. This module
+sets up the abelian categories on the two small étale sites, the left Kan
+extension of presheaves along the opposite of étale restriction, and weak
+sheafification on the target site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

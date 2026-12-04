@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
+
+/-!
+# Independence and conditional probability of events
+
+Two measurable events are independent exactly when conditioning on one of positive
+probability leaves the probability of the other unchanged. If both have positive
+probability, this gives equivalent conditional probability identities in both
+directions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

@@ -12,6 +12,18 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt.Splitting
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening
 
+/-!
+# Split module extensions over first-order thickenings
+
+For a first-order thickening `π : 𝒪' ⟶ 𝒪` with a section `σ`,
+`restrictEndpointIso` identifies an `𝒪`-module with the result of restricting
+scalars along `π` and then along `σ`.
+
+The split extension of `F` by `K` uses the biproduct of their restrictions along
+`π`. The module provides this biproduct, the inclusion of the restricted `K`,
+and the projection to the restricted `F`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

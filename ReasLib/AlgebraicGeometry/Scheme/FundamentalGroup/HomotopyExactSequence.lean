@@ -14,6 +14,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# Imports for the étale homotopy exact sequence
+
+This module brings together exactness and the functorial maps on étale
+fundamental groups from geometric fibers and scheme morphisms. It also
+exports the conditions on the morphisms and fibers used in this setting:
+properness, flatness, finite presentation, geometric connectedness, and
+geometric reducedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import ReasLib.Analysis.Normed.Operator.Bilinear
+
+/-!
+# Bilinear forms on finite ℓ¹ spaces
+
+For a real bilinear form on two finite ℓ¹ coordinate spaces, the supremum of
+its signed values over pairs of unit vectors equals the largest absolute
+matrix entry in the coordinate bases. If either coordinate space has dimension
+zero, both suprema are zero.
+-/
 
 public section
 

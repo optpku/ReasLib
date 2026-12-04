@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Lebesgue.NNReal
@@ -10,6 +16,24 @@ import Mathlib.MeasureTheory.Constructions.Cylinders
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.Tactic.Choose
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Time strips of a Poisson point process
+
+For a Poisson point process with intensity `ν` times Lebesgue measure, restricting to
+times in `(s, t]` and projecting onto the first coordinate gives a Poisson point process
+with intensity `(t - s) • ν`. Equal-length strips give identically distributed random
+measures, and successive strips along a monotone sequence of times give independent
+random measures.
+
+Integrating the first coordinate over a strip gives the sum of its jump sizes. The
+module gives its Laplace transform and relates its almost sure finiteness to the
+integrability of the jump size truncated at one against the scaled intensity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

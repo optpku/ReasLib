@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.LinearAlgebra.Matrix.Stochastic
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Rectangular column-stochastic matrices
+
+A rectangular real matrix with nonnegative entries and columns summing
+to one maps the standard simplex on its column indices into the standard
+simplex on its row indices. On square matrices, this condition agrees
+with Mathlib's column-stochastic predicate.
+
+Dividing each column by its sum gives a matrix that preserves the sum
+of the coordinates of any vector, provided the column sums are nonzero.
+For a nonnegative matrix with positive column sums, this normalization
+produces a column-stochastic matrix.
+-/
 
 public section
 

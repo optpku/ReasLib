@@ -9,6 +9,19 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.Logic.Equiv.Defs
 
+/-!
+# Comma morphisms as maps in over categories
+
+For a functor `G : B ⥤ C`, an object of `Comma (𝟭 C) G` is an arrow in `C`
+with codomain `G.obj b` for some object `b` of `B`. A comma morphism determines a
+base map in `B` and a morphism in the over category of the target base's image under
+`G`. The source arrow is viewed in that over category by postcomposing with the
+image of the base map.
+
+`toSigmaOverMap` constructs this pair, and `fromSigmaOverMap` reconstructs the
+comma morphism from it.
+-/
+
 @[expose] public section
 
 noncomputable section

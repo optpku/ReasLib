@@ -12,6 +12,20 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 public import ReasLib.NumberTheory.Transcendental.LindemannWeierstrass.SubsetSums
 public import ReasLib.NumberTheory.Transcendental.LindemannWeierstrass.SymmetricPolynomial
 
+/-!
+# Clearing denominators in polynomial sums over subsets of roots
+
+For a nonzero integer polynomial `P`, scaling its complex roots by its
+leading coefficient gives the roots of its monic integral normalization.
+Symmetry then shows that summing an integer polynomial `g` over all
+subset sums of the original roots yields an integer after multiplication
+by the leading coefficient of `P` raised to the degree of `g`.
+
+The contributions from subsets whose roots sum to zero are integer
+multiples of `g(0)`. Subtracting them gives a uniform bound on the exponent
+needed to clear denominators in the sum over the remaining subsets.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

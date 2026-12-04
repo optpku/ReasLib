@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Topology
 
+/-!
+# Derived coherator tools for morphisms of finite presentation
+
+This module reexports the derived coherator interface alongside the results
+that a morphism of finite presentation transfers quasi-compactness and
+quasi-separatedness from its target scheme to its source.
+-/
+
 @[expose] public section
 
 open CategoryTheory

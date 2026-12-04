@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical.Product
 
+/-!
+# Classical Weil cohomology imports for diagonal classes
+
+This module re-exports the classical product interface, which makes degree
+maps and cohomological traces available for work with diagonal classes on
+smooth projective varieties.
+-/
+
 @[expose] public section
 
 open CategoryTheory

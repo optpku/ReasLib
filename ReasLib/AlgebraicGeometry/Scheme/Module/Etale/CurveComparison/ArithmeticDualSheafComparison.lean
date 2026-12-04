@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteDualSheafComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualCharacterPairing
 
+/-!
+# Étale dual-sheaf comparisons and residual character pairings
+
+This module re-exports the finite dual-sheaf comparison interfaces on the
+geometric base change of a scheme over a field. It also exposes the residual
+character-pairing interfaces for compact homology and relative étale cohomology.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

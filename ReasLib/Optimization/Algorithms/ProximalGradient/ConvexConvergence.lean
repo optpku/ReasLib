@@ -13,6 +13,21 @@ import all ReasLib.Optimization.Algorithms.Internal.ObjectiveGap
 import ReasLib.Optimization.Algorithms.ProximalGradient.Fejer
 import ReasLib.Topology.Semicontinuity.EReal
 
+/-!
+# Norm convergence of convex proximal gradient
+
+In a proper real inner product space, the entire proximal-gradient
+trajectory for a convex composite problem converges in norm to a
+minimizer under constant curvature or least-accepted B2 backtracking.
+The proofs relate these schedules to the objective-gap bound, identify
+cluster points as minimizers, and handle the zero smoothness constant
+through the positive backtracking seed.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
+
 @[expose] public section
 noncomputable section
 section

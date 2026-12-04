@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 import ReasLib.MeasureTheory.Measure.AddContent
+
+/-!
+# Restricting a measure to its generating semiring
+
+Restricting a measure to a semiring that generates its σ-algebra gives a
+σ-subadditive additive content. If the semiring contains a countable cover by
+sets of finite mass, extending this content recovers the original measure.
+For a σ-subadditive content, its induced outer measure and its extension agree
+on sets in the generated σ-algebra.
+-/
 
 public section
 

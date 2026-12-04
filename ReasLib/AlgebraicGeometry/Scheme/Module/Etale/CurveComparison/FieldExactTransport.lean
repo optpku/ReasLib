@@ -8,6 +8,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldModuleDescent
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
+/-!
+# Exact derived transport on the étale site of a field
+
+This module re-exports descent for sheaves of modules on the small étale site
+of a field, together with the construction that lifts exact additive functors
+to derived categories. The coefficient ring may be noncommutative.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

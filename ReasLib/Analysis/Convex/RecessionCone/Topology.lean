@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
@@ -7,6 +13,21 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FunProp
+
+/-!
+# Topology of recession cones
+
+The recession cone of a closed set in a real normed space is closed.
+For a nonempty closed convex set, recession directions are exactly the
+asymptotic directions obtained as limits of points scaled by nonnegative
+coefficients tending to zero. A ray contained in such a set supplies a
+recession direction from every base point. A ray in a convex set also
+supplies a recession direction of its closure.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.ExtendedFormulation
 public import ReasLib.Optimization.NonnegativeRank.SlackMatrix
 public import ReasLib.Optimization.NonnegativeRank.RectangleCover
 import ReasLib.Optimization.ExtendedFormulation.Compression
+
+/-!
+# Nonnegative rank and extended formulations
+
+`IsNonnegativeRankOfPolytope` witnesses the nonnegative rank of a polytope
+using a facet slack matrix and assigns rank zero to a singleton. The
+nonnegative rank and rectangle covering number of a facet slack matrix give
+lower bounds on the number of rows in a mixed linear extended formulation.
+
+Conversely, a nonnegative factorization with left factor `F` gives a lift
+`A x + F z = b` with `z ≥ 0`. After compression, both the total number of
+rows and the total number of variables are bounded by the nonnegative rank
+plus the ambient dimension.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 4.10 and 4.10.1.
+-/
 
 public section
 

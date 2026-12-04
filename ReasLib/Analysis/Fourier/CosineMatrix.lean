@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import ReasLib.Analysis.SpecialFunctions.ChebyshevGauss
+
+/-!
+# The normalized discrete cosine matrix
+
+The columns of `Matrix.normalizedCosine` sample cosine modes at the
+Chebyshev–Gauss angles. The constant column has normalization `1 / √n`,
+and the positive-frequency columns have normalization `√(2 / n)`.
+Discrete cosine orthogonality gives an identity Gram matrix and hence
+membership in the real orthogonal group.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

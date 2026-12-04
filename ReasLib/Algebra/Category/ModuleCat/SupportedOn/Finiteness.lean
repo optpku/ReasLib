@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.ClosedSupport
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import ReasLib.RingTheory.Flatness.LocallyFree
 
+/-!
+# Finiteness and closed support of modules
+
+This module collects finiteness conditions for modules, including finite local
+freeness on standard-open covers, alongside localization at primes and
+closed-support constructions. It also re-exports the degree-zero embedding of
+modules into the derived category.
+-/
+
 @[expose] public section
 
 open CategoryTheory

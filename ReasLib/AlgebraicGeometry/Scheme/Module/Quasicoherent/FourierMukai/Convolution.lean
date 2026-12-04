@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.UniversalVanishing
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.ExactAdmissible
 
+/-!
+# The middle projection of a triple fiber product
+
+For three schemes over an affine base, `pr12_comp_snd` identifies the
+projection to the middle scheme with the composite through the fiber
+product of the first two schemes. The equality records the projection
+convention used in kernel convolution on triple fiber products.
+-/
+
 @[expose] public section
 
 open CategoryTheory

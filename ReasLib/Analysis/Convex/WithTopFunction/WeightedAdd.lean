@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 import Mathlib.Tactic.NormNum
+
+/-!
+# Weighted sums on a common effective domain
+
+The restricted weighted sum of two functions with values in `WithTop ℝ`
+takes the ordinary real weighted sum where both functions are finite and
+positive infinity elsewhere. Its effective domain remains the intersection
+even when a weight is zero. With positive weights it agrees with pointwise
+addition of the scaled functions. With both weights zero it is the
+extended-real indicator of the common domain.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

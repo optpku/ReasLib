@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.SignedMeasure.Convergence
@@ -13,6 +19,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Nonmetrizability of the weak topology on signed measures
+
+The weak topology on signed measures on the closed unit interval is
+nonmetrizable. Every fixed multiple of the difference of the Dirac masses
+at `1 / (n + 2)` and `2 / (n + 2)` converges weakly to zero. A metric
+would allow a diagonal choice of positive multipliers tending to infinity
+while preserving convergence. For any such multipliers, interpolation on a
+closed set of dyadic and shifted dyadic points gives a bounded continuous
+test whose integrals fail to converge to zero.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Xinyi Guo, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -17,6 +23,34 @@ import ReasLib.Analysis.Convex.Topology
 public import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Topology.Order.OrderClosed
 import ReasLib.Topology.Instances.EReal.Function
+
+/-!
+# Continuity of convex functions
+
+Real-valued convex functions in finite dimension are continuous on the
+relative interior of their convex domain. On the real line, proper lower
+semicontinuous convex functions are continuous relative to their entire
+effective domain, including any endpoints in it. For convex functions on
+Baire normed spaces, a local upper bound, lower semicontinuity, or finite
+dimensionality ensures continuity on the interior of the effective domain.
+
+The module also studies limits along segments between finite points.
+These limits preserve the infimum on passing to the closure of a convex
+set whose interior meets the effective domain, and give uniqueness from
+the restriction to the open upper half-space under suitable domain
+conditions. Convexity itself extends to a closure when the function is
+continuous there.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2nd ed., 2017), Chapters 8, 9, and 11.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 4 and 7.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 1.
+-/
 
 @[expose] public section
 

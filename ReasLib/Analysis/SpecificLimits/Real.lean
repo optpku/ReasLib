@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -17,6 +23,23 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Order.Monotone.Basic
+
+/-!
+# Specific limits of real functions and sequences
+
+At positive infinity, `1 / (|x| + 1)` tends to zero, `(1 + x ^ 2) / (1 + x)`
+diverges to positive infinity, and `-x ^ 2 + x` tends to negative infinity.
+The last limit makes the exponential of that quadratic tend to zero.
+
+The sequence results include reciprocal square-root bounds, convergence of
+`(n ^ 2 + 1) / (n ^ 2 + n)` to one, and convergence of `2 ^ n / n!` to zero
+with vanishing successive-term ratio. The positive `n`th roots of `n` also
+converge to one.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Sections 2.1, 2.2, and 3.5.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,14 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Affine schemes and prime spectra
+
+This module collects affine schemes and the topology of prime spectra for the
+study of dimension. It also exports the setting of schemes over a field and the
+finite-type and locally finite-type conditions on their structure morphisms.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.GroupTheory.PushoutI.TwoFactor
 public import ReasLib.GroupTheory.PushoutI.SyllableLength
+
+/-!
+# Normal forms in a two-factor amalgamated free product
+
+A normal form of a nonidentity element is a reduced alternating word
+representing it. For any choice of transversal, the word length is the
+maximum of one and the transversal syllable length. The lower bound of
+one accounts for nonidentity elements of the amalgamated subgroup, which
+have transversal syllable length zero but are represented by singleton
+words. In particular, all normal forms of an element have the same length.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 5.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,14 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
+/-!
+# Module-valued sheaves and étale base change
+
+This module re-exports the étale base-change setup along with categories of
+modules, injective objects in preadditive categories, and change of
+coefficients for sheaves by composition with a functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

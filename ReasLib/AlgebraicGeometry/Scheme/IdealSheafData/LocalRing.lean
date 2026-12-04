@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 
+/-!
+# Local rings of closed subschemes
+
+Given ideal sheaf data defining a closed subscheme and a point of its support,
+`subschemeLocalRingAt` takes the stalk of the subscheme's structure sheaf at
+the point determined by that support membership.
+-/
+
 @[expose] public section
 
 open TopCat.Presheaf

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Weiran Shi, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
@@ -5,6 +11,22 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.InfimalConvolution
 public import ReasLib.Analysis.Convex.Function
+
+/-!
+# Distance to a convex set
+
+For a nonempty set, distance is the infimal convolution of the norm and
+the set's extended indicator, in either order. The distance to a convex
+set is convex in a real seminormed space. On a finite real coordinate
+space its extended-real lift is also closed and proper. In particular, a
+translated coordinate sup norm remains proper and convex and is finite
+everywhere.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 2.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 5 and 16.
+-/
 
 @[expose] public section
 

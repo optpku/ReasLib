@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -14,6 +15,19 @@ import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# First-order optimality for Poisson likelihood maximizers
+
+A maximizer of the Poisson log-likelihood over nonnegative vectors with
+positive predictions and prescribed total prediction mass is a critical
+point of the negative log-likelihood on the nonnegative orthant.
+The proof rescales single-coordinate perturbations to keep the total mass fixed.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 9.
+-/
 
 public section
 

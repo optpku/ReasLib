@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.StrongLaw
+
+/-!
+# Almost sure convergence of Monte Carlo averages
+
+For pairwise independent samples with a common law, the strong law gives
+almost sure convergence of the sample average of any integrable real
+observable to its integral under that law. For independent uniform samples
+on `[0, 1]`, this specializes to almost sure convergence of the Monte Carlo
+average to the Lebesgue integral over the unit interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

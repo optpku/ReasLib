@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Order.Filter.AtTopBot.Basic
+
+/-!
+# Equality-constrained SQP subproblems
+
+A sequential quadratic programming subproblem minimizes a quadratic model in
+the step direction subject to the linearized equality constraints. The model
+uses a gradient vector and a continuous linear operator for the quadratic
+term, and feasibility is expressed by the adjoint of the constraint-gradient
+operator.
+
+The module also expresses the assumption that steps along a sequence
+eventually solve the subproblems built from the active constraint data.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import Mathlib.Algebra.Homology.Single
 
+/-!
+# Resolution inputs for character duality
+
+Collects the compact duality and discrete representation cohomology interfaces
+exported by the representation duality module. It also re-exports projective and
+injective resolutions in abelian categories and complexes concentrated in a
+single degree.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

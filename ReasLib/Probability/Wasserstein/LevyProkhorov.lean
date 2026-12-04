@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.LevyProkhorov.Integral
@@ -7,6 +13,23 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Comparing the Wasserstein and Lévy–Prokhorov distances
+
+On a second-countable Borel metric space, the square of the Lévy–Prokhorov
+distance between two probability measures is bounded above by their extended
+1-Wasserstein distance. The proof uses Markov's inequality to bound the mass
+that a coupling moves by at least a given distance.
+
+On a bounded complete second-countable Borel metric space, Kantorovich–Rubinstein
+duality gives the reverse estimate. The 1-Wasserstein distance is at most the
+Lévy–Prokhorov distance multiplied by one plus the diameter of the space.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 open MeasureTheory
 open scoped ENNReal BoundedContinuousFunction

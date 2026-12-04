@@ -11,6 +11,14 @@ public import ReasLib.RingTheory.Ideal.Localization
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Connectedness and adic completion
+
+This module reexports connectedness in topology, associated-point material for affine
+algebraization, and constructions for extending ideals to prime localizations and
+forming the corresponding quotients.
+-/
+
 @[expose] public section
 
 universe u

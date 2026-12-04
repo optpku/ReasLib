@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommFiniteCoefficient
 
+/-!
+# Finite coefficient imports for intrinsic duality
+
+This module re-exports the finite coefficient interface used for intrinsic
+duality on the small étale site. It provides positivity of the cardinality
+of a finite coefficient ring, including the zero ring.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

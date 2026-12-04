@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.PiLp
@@ -13,6 +19,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Objective convergence of randomized block proximal gradient
+
+For a convex composite objective with a block-separable penalty, the
+analysis freezes the past block choices and averages the next update
+over an independently and uniformly sampled block. The resulting
+recursion links the expected objective gap to a Lyapunov quantity that
+combines weighted squared distance to a minimizer and the gap.
+
+If there are `m` blocks, the expected gap at step `k + 1` is bounded
+by the initial Lyapunov quantity times `m / (m + k + 1)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 11.
+-/
 
 @[expose] public section
 

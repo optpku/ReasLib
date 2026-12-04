@@ -8,6 +8,19 @@ module
 
 public import Mathlib.AlgebraicGeometry.Restrict
 
+/-!
+# Scheme germs and representatives of their morphisms
+
+A scheme germ is a scheme together with a distinguished point. A morphism
+representative is defined on an open neighborhood of the source point and sends
+that point to the distinguished point of the target. Two representatives are
+equivalent if they agree on a common smaller open neighborhood of the source
+point.
+
+To compose representatives, restrict the first map to the inverse image of the
+second representative's domain and then compose the restricted maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

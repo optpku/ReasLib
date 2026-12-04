@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion
 
+/-!
+# Finite quotients for topological profinite completion
+
+For a group `G` with a topology, this file defines the category of open normal subgroups
+of finite index. Each such subgroup `H` gives a finite group `G ⧸ H`, and an inclusion
+`H ≤ K` induces the canonical quotient homomorphism `G ⧸ H → G ⧸ K`. These are the
+objects and transition maps for the finite quotients used in topological profinite completion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

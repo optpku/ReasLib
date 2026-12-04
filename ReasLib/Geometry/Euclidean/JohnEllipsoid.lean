@@ -1,5 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Contact systems for John's ellipsoid theorem
+
+A John contact system consists of unit vectors with nonnegative weights. The
+weighted vectors sum to zero, the weights sum to `n`, and the weighted contact
+projections reconstruct every vector.
+
+The balance identity makes every weighted sum of contact inner products vanish.
+Together with reconstruction, this bounds the intersection of the contact
+half-spaces `⟪x, contact i⟫_ℝ ≤ 1` by the closed ball of radius `n`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 9.1.
+-/
 
 open scoped BigOperators InnerProductSpace
 

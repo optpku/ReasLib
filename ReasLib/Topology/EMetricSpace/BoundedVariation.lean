@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+
+/-!
+# Bounded variation of products and variation of step functions
+
+Pairing two functions of bounded variation on the same ordered set gives a
+function of bounded variation for the product extended metric. Its variation
+is bounded by the sum of the component variations. For a continuous function
+of locally bounded variation, signed variation from a fixed point is
+continuous on the set.
+
+For a real step function that changes value just after a cut `c`, the
+extended variation on `[a, b]` with `a ≤ c < b` is the absolute size of the
+jump. The signed variation from `a` to `b` has the same value.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

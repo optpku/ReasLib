@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.StrongDual
@@ -9,6 +15,26 @@ public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.Tactic.Ring
 import Mathlib.Analysis.InnerProductSpace.Completion
 import Mathlib.Topology.Algebra.SeparationQuotient.Section
+
+/-!
+# Inner-product functionals and Riesz representation
+
+The functional induced by a nonzero vector in a real inner product space
+attains its norm at exactly one point of the closed unit ball, the
+normalized vector. In a real Hilbert space every continuous linear
+functional has a unique representing vector of the same norm. For a
+complete positive semidefinite pairing, a representative exists by
+passing through the separation quotient.
+
+The module also identifies the Riesz map on the real line, evaluates
+bidual functionals after pullback along the Riesz map, and computes the
+pairing of a gradient with its normalized direction.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 4, 9, 10, and 13.
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 7.
+-/
 
 @[expose] public section
 

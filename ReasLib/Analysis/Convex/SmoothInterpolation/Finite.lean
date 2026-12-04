@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FiniteAffineMax
 public import ReasLib.Analysis.Convex.Conjugate.Attained
 public import Mathlib.Topology.Order.Lattice
+
+/-!
+# Finite smooth convex interpolation
+
+`SmoothInterpolation.quadraticEnvelope` takes the maximum of finitely many
+shifted quadratic functions with a common quadratic coefficient. Writing it
+as a quadratic plus a finite affine maximum gives continuity and strong
+convexity with the given modulus.
+
+The interpolation inequalities make the corresponding piece active at each
+prescribed gradient. The envelope then has the prescribed dual value there,
+and for a nonnegative modulus the prescribed primal vector is a subgradient.
+A normalized datum at the origin packages the envelope as a quadratic core
+when the modulus is positive.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SheafImage
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SheafSystem
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+/-!
+# Stagewise direct images of an étale sheaf
+
+Given a cone over an inverse system of schemes, a sheaf of sets on the
+small étale site of its vertex can be pushed forward to each stage. The
+transition maps for these sheaves are adjoint to the direct-image
+composition comparisons. Pulling the stage sheaves back to the vertex
+gives maps between the resulting sheaves, and the counits to the original
+sheaf are compatible with these maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

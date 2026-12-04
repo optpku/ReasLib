@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Group.Arithmetic
+
+/-!
+# Prefix and future blocks of partial sums
+
+A cutoff sum on a finite tuple recovers the corresponding prefix of a
+partial-sum process. Summing the coordinates from time `k` up to time
+`n` exclusive recovers the difference of the partial sums at `n` and
+`k`. Both tuple maps are measurable. If the first `n` increments are
+independent and almost everywhere measurable, the prefix and remaining
+tuples are independent.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17
+  (supporting lemmas for the random-walk reflection argument).
+-/
 
 public section
 

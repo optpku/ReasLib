@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FlatLift.Algeb
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FlatLift.Ext
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Solution.Presented
 
+/-!
+# Translation of flat lifts across first-order thickenings
+
+This module collects the algebra and Ext interfaces for flat lifts of
+algebraic spaces. The public imports also bring in translation and
+difference for ringed-site lifts with presentations, and the homology
+sequence for distinguished triangles.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf

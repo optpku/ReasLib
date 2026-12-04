@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.Determinacy
 import ReasLib.Probability.Moments.AbsoluteMoment
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+/-!
+# Independence from factorization of mixed moments
+
+Nonnegative real random variables with finite moments and bounded normalized
+absolute-moment roots are independent if all mixed powers are integrable and all
+mixed moments factor into the corresponding marginal moments. The proof uses
+moment determinacy to compare the marginal laws with laws obtained by weighting
+the measure by a power or conditioning on an event.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

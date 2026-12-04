@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Core
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
 
+/-!
+# Invertible scheme modules and sections
+
+This module re-exports the tensor-invertibility property for modules on a scheme and the
+category-theoretic API for isomorphisms. It also re-exports evaluation of module sheaves
+on opens of a ringed space, including the module structure over the ring of sections
+and restriction of scalars along maps of section rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.ObjectProperty

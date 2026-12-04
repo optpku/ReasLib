@@ -1,8 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 import Mathlib.Analysis.Normed.Module.Convex
+
+/-!
+# Proper convex functions on a set
+
+An extended-real function is proper convex on a set if its real-height epigraph
+over that set is convex and nonempty and the function never takes negative
+infinity there. Equivalently, a convex function is proper if its effective domain
+is nonempty and all values on that domain are finite. Taking real values on the
+effective domain then gives an ordinary convex function.
+
+Examples include norms, finite constants, and indicators of nonempty convex sets.
+The module also relates proper convexity defined by the epigraph to the
+convex-combination inequality and treats restriction to the nonempty interior of
+the effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 4 and 5.
+-/
 
 @[expose] public section
 

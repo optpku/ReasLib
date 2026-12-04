@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Normed.Group.Constructions
+
+/-!
+# Restricted analytic symbols
+
+A restricted analytic symbol is a function on the closed cube
+`[-1, 1]^n` represented there by a real multilinear power series centered
+at zero with sup-norm radius of convergence greater than one. Any function
+with such an expansion on a ball of radius greater than one restricts to
+a symbol. In arity zero this gives a symbol for each real constant.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Diag
@@ -8,6 +14,24 @@ public import ReasLib.Data.Fin.Rearrangement
 import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Tactic.Linarith
+
+/-!
+# Singular value decompositions of real rectangular matrices
+
+Every real rectangular matrix has a singular value decomposition with
+orthogonal left and right factors and its ordered singular values on the
+rectangular diagonal. The singular values of a general rectangular diagonal
+matrix are the decreasing rearrangement of the absolute diagonal entries.
+
+The module describes how orthogonal factors act on these decompositions and
+how to permute and change signs on the rectangular diagonal. It also
+characterizes rectangular diagonal matrices by invariance under paired row and
+column sign flips.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 @[expose] public section
 

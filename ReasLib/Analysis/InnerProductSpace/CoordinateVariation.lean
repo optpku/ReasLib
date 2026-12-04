@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +11,18 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Topology.Order.Monotone
+
+/-!
+# Variation of curves with monotone coordinates
+
+For a differentiable Euclidean curve whose coordinates are nondecreasing after
+fixed sign changes, the derivative of the signed coordinate sum bounds its
+Euclidean speed.
+
+For a bounded `C¹` curve on `(0, η)` with this monotonicity, the signed sum can be
+normalized by subtracting its right limit at zero. The result extends continuously
+to zero with value zero and retains the same derivative bound on the open interval.
+-/
 
 public section
 

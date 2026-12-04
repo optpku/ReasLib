@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.PseudoCoheren
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension.Stalk
 
+/-!
+# Derived fibers and Betti numbers
+
+This module re-exports minimal free models over local rings, where the
+cohomology of the derived tensor product with the residue field records the
+ranks of the free terms. It also exposes pseudo-coherence, derived pullback,
+and stalkwise Tor amplitude, together with constructibility and
+semicontinuity for studying how these ranks vary across a scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

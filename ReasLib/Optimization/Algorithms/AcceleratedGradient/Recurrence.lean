@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -6,6 +12,24 @@ public import Mathlib.Data.Finset.Range
 public import ReasLib.Optimization.EstimatingWeight
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Accelerated gradient recurrence
+
+The recurrence on a real Hilbert space relates the main iterates to the interpolation
+points, estimating-sequence centers and curvature parameters. The interpolation
+coefficient solves a quadratic relation involving the next curvature. The scheme
+also requires objective decrease from the interpolation point by at least the
+squared gradient norm divided by twice the smoothness parameter.
+
+The estimating-sequence weights are positive and express the curvature gap to
+the strong-convexity parameter as a multiple of its initial value.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 @[expose] public section
 

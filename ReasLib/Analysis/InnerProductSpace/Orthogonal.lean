@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
@@ -5,6 +11,28 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+/-!
+# Orthogonal complements and decompositions
+
+Orthogonality to a span can be tested on its generators. In a real
+submodule, a fixed sign for all the inner products already forces them
+to vanish, since the submodule contains each vector and its negative.
+For a finite basis, the orthogonal complement is the intersection of
+the kernels of the inner-product functionals of the basis vectors.
+
+The complement of a join is the intersection of the complements. In a
+real Hilbert space, a subspace is closed exactly when it equals its double
+orthogonal complement, and each vector splits uniquely into a component
+in a closed submodule and a component in its complement. The module also
+gives the squared-norm identity for finite orthogonal basis sums.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 6 and 7.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+-/
 
 public section
 

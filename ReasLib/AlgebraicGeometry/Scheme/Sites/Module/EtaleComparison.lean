@@ -16,6 +16,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.UniverseLift
 
+/-!
+# Pullback of sections over an étale object
+
+Given a morphism `f : T ⟶ S`, a scheme module `F` on `S`, and an étale object
+`U` over `S`, `GeometricSections.sectionUnit` pulls sections of `F` over `U`
+back to sections over the fiber product `U ×ₛ T` of the module pulled back from
+`T`. The construction pulls sections along the projection to `U`, then uses
+commutativity of the fiber-product square and compatibility of module pullback
+with composition to express the result using the projection to `T`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

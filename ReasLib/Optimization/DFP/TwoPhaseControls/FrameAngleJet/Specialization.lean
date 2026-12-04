@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,17 @@ import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.Smoothness
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.Geometry.Euclidean.Plane.SignedAngle
+
+/-!
+# Frame-angle expansion for paths with the slow-graph jets
+
+Near the base state the relative-frame slope factors as `ε ^ 2` times an
+analytic function of the state. Consequently, errors of order `ε ^ 5`
+in the shape and high coordinates change the slope, and hence its
+arctangent, by only `O(ε ^ 7)`. This transfers the sixth-order frame-angle
+polynomial to every path with the prescribed graph jets, including
+invariant graphs with those jets.
+-/
 
 public section
 

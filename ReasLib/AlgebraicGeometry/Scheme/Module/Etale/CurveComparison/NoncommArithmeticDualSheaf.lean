@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommArithmeticDualStalk
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommIntrinsicDualTransport
 
+/-!
+# Arithmetic étale dual stalks and transport of coefficients
+
+This module re-exports the arithmetic dual stalk construction and transport
+for intrinsic étale duals with finite ring coefficients. A point over the
+geometric base change supplies the algebraic-closure embedding for the stalk
+on the arithmetic small étale site. The transport setup includes a
+scalar-restriction isomorphism built from a compatible additive equivalence.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

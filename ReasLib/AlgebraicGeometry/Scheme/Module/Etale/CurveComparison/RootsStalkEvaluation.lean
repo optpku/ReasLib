@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Root
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearHomStalk
 public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Map
 
+/-!
+# Inputs for evaluating roots of unity at geometric stalks
+
+This module reexports the roots-of-unity coefficient setup, maps on
+sheaves of units, and constant module charts on pointed étale
+neighborhoods. The charts give maps from the model modules to a
+geometric stalk by taking germs of constant sections.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.GeometricPoint

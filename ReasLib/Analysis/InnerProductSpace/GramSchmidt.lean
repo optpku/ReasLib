@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Gram–Schmidt orthogonalization
+
+Adding to each vector of a finite real basis a combination of its predecessors
+preserves the spans of all initial segments and the Gram–Schmidt vectors.
+Restriction to an initial segment also commutes with Gram–Schmidt.
+
+The diagonal coordinates of the input basis in the resulting orthonormal basis
+are the norms of the unnormalized Gram–Schmidt vectors. Their product gives
+the absolute determinant of the input basis in any orthonormal reference basis.
+-/
 
 @[expose] public section
 

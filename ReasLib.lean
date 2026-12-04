@@ -6912,3 +6912,12 @@ public import ReasLib.Topology.UniformSpace.UniformConvergence
 public import ReasLib.Analysis.Complex.PolarChord
 public import ReasLib.Analysis.Convex.HessianLowerBound
 public import ReasLib.Analysis.FluidMechanics.NavierStokes.Energy.Domain
+
+/-!
+# ReasLib
+
+Importing `ReasLib` makes the modules in this public index available through a single import.
+They cover algebra, linear algebra, ring and field theory, algebraic geometry, category theory,
+topology, analysis, and optimization, along with measure theory, number theory, logic, and other
+supporting topics. The index also re-exports selected Mathlib modules.
+-/

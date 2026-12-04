@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Tactic
@@ -6,6 +12,20 @@ public import ReasLib.MergeRecovery.PrivateAccess
 public import ReasLib.Optimization.Algorithms.ProximalGradient.NonconvexDescent
 public import ReasLib.Optimization.Algorithms.ProximalGradient.NonconvexConvergence
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Stationarity
+
+/-!
+# Kurdyka–Łojasiewicz convergence of proximal gradient
+
+For a smooth term and an extended-real penalty, the proximal step bounds the distance
+from zero to the strong limiting subdifferential by a constant times the step length.
+With uniformly bounded positive step sizes below the smoothness threshold, this estimate
+and sufficient decrease give finite total length under the Kurdyka–Łojasiewicz condition
+at the cluster points of a relatively compact orbit. The orbit converges to a limiting
+critical point.
+
+A separate uniform square-root inequality along the orbit gives geometric rates for
+the energy and for convergence in norm.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Rectangle covers of matrix supports
+
+A rectangle matrix has entries in `{0, 1}` and support equal to the
+product of a nonempty row set and a nonempty column set. Over a field,
+this is equivalent to being a rank-one matrix with entries in `{0, 1}`.
+
+A rectangle cover expresses a matrix support as the union of finitely
+many such rectangles. For finite index sets, singleton rectangles give
+a cover, and the rectangle covering number is the minimum cover size.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.10.1.
+-/
 
 public section
 

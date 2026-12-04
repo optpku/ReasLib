@@ -1,8 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Independence.Conditional
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
+
+/-!
+# Conditional independence
+
+A family of sub-sigma-algebras is conditionally independent when conditional
+probabilities of finite intersections factor almost surely. For random variables,
+this condition is applied to the sigma-algebras they generate. Conditional
+identical distribution requires equality of the conditional probabilities of
+measurable preimages, and combining the two conditions gives conditional i.i.d.
+
+The module relates these definitions to Mathlib's conditional independence
+predicates and shows that conditional i.i.d. is preserved by injective
+reindexing. Ordinary independence gives conditional independence over the
+trivial sigma-algebra. Sub-sigma-algebras of the conditioning sigma-algebra
+are also conditionally independent.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

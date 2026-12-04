@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import ReasLib.Analysis.InnerProductSpace.SingularSystem
+
+/-!
+# Truncated singular value reconstruction
+
+At cutoff `m`, the reconstruction sums the first `m` singular modes of the
+forward operator. Each term divides the left singular coefficient of the datum
+by the singular value and multiplies the corresponding right singular vector.
+Increasing a positive cutoff from `m - 1` to `m` adds one mode, whose right
+singular vector is orthogonal to the previous reconstruction.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

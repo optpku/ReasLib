@@ -10,6 +10,17 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.Thickening
 
+/-!
+# Overlaps for gluing across a thickening
+
+Let `X ⟶ X'` be a thickening and `X ⟶ Y` an affine morphism. A compatible
+pair consists of schemes over `Y` and `X'` with an isomorphism between
+their pullbacks to `X`. The chosen overlap is the pullback from the
+`Y` side. This module defines its two projections, using the compatibility
+isomorphism for the projection to the `X'` side, and the map on overlaps
+induced by a morphism of compatible pairs.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

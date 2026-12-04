@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.Ring
+
+/-!
+# Geometrically decaying sequences in ℓ²
+
+For a vector `x` in a real normed space, `geometricTail α x` has entries
+`α ^ (k + 1) • x`. If `0 ≤ α < 1`, the squared norms form a summable geometric
+series of ratio `α ^ 2`, so the sequence belongs to ℓ².
+-/
 
 @[expose] public section
 

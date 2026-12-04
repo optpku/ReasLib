@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedSchedule
 import Mathlib.Tactic.Positivity
+
+/-!
+# First-exit control for finite stochastic attempts
+
+The multiplier bound controls the constraint norm at the first exit by twice
+the multiplier bound divided by the penalty. Since the localization set
+contains the objective-feasibility sublevel, an endpoint that exits must exceed
+the objective threshold. A pathwise upper bound on that endpoint's objective
+then forces the accumulated squared gradient error above the scheduled
+allowance divided by the positive confidence parameter.
+
+With the prescribed step and error budgets and the stopped SPIDER moment
+recursion, this implication gives survival through the horizon with
+probability at least `1 - confidence`.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,18 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.UniformZer
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.WeightedDefectJets
 public import ReasLib.Optimization.DFP.TwoPhaseControls.RadiusJet
 import all ReasLib.Analysis.Asymptotics.UniformRemainder
+
+/-!
+# Transverse Taylor jets of the two-leg DFP state map
+
+For polynomial graphs with arbitrary cubic and quartic coefficients, the
+updated shape and high eigenvalue have explicit fourth-order Taylor jets.
+Evaluating the graph at the updated signed scale and subtracting its
+coordinates from the updated state gives the cubic and quartic
+graph-invariance defects. The two defects admit a joint fifth-order
+remainder uniform on each closed ball of graph coefficients.
+-/
+
 public section
 
 noncomputable section

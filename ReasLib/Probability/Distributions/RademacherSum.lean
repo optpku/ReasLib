@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -14,6 +15,16 @@ import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Exact upper tails of Rademacher sums
+
+For `n` independent symmetric signs, the sum is twice the number of
+positive signs minus `n`. For `x ≥ 0`, the probability that the sum is
+at least `n * x` is therefore `2⁻ⁿ` times the sum of the binomial
+coefficients from `⌈n * (1 + x) / 2⌉` through `n`. The proof counts
+sign patterns on the uniform Boolean cube.
+-/
 
 public section
 

@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Bounds for real quadratic expressions
+
+Completing the square bounds `r * a - r² / (2 * L)` above by
+`L * a² / 2` when `L > 0`. If `t * A + t² * B` is nonnegative for
+all sufficiently small positive `t` and `B ≥ 0`, then the linear
+coefficient `A` is nonnegative.
+-/
 
 public section
 

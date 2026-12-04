@@ -9,6 +9,18 @@ module
 public import ReasLib.Algebra.Homology.LocalCohomology.MittagLeffler
 public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.Diagram
 
+/-!
+# Comparing local cohomology with a sequential inverse limit
+
+Let `A` be a commutative local ring and `N` a sequential inverse system of
+finitely generated `A`-modules. A map from an `A`-module `M` to the inverse limit of
+`N` gives a cone over `N` with vertex `M`. Applying local cohomology in degree `i`
+with support in the maximal ideal gives `localCohomology.inverseSystemCone`.
+By the universal property of the limit, this cone induces
+`localCohomology.limitComparison` from the local cohomology of `M` to the inverse
+limit of the local cohomology modules of the terms of `N`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

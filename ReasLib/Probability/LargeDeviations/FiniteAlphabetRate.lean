@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.FiniteAlphabet
@@ -10,6 +16,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Rate functions on a finite alphabet
+
+For a probability law on a finite alphabet realized by real vectors, this
+module identifies two rates for a prescribed mean. The infimum of relative
+entropy over laws with that mean equals the Legendre transform of the log
+moment generating function. On the convex hull of the realized support the
+entropy infimum is attained. Outside this hull the rate is infinite.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

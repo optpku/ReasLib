@@ -11,6 +11,20 @@ public import ReasLib.CategoryTheory.Adjunction.LeftExact
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.CategoryTheory.Sites.Sheafification
 
+/-!
+# Morphisms of topoi presented by sites
+
+For Grothendieck topologies `J` and `K`, a morphism from `Sh(K)` to `Sh(J)` is
+an adjunction between the categories of type-valued sheaves. Its inverse image
+functor goes from `Sh(J)` to `Sh(K)`, preserves finite limits, and is left
+adjoint to the direct image functor.
+
+This file defines identity and composition of these morphisms and the embedding
+condition that the direct image is fully faithful. It also gives the canonical
+isomorphism from the inverse image of the chosen terminal sheaf to the chosen
+terminal sheaf in `Sh(K)`.
+-/
+
 @[expose] public section
 
 universe u₁ u₂ u₃ v₁ v₂ v₃ w

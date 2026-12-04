@@ -14,6 +14,16 @@ public import ReasLib.CategoryTheory.Sites.Topos.ContinuousLeftAdjoint
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+/-!
+# Geometric stalks of étale extension by zero
+
+For an étale map `j : U ⟶ X` and a geometric point `x̄` of `X`, the stalk
+formula for extension by zero involves the direct sum of the source stalks
+over all lifts of `x̄` to `U`. The definition
+`abelianExtensionByZero_stalkCoproduct` constructs this direct sum for
+sheaves of abelian groups.
+-/
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open CategoryTheory.GrothendieckTopology.Point
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.TSVD.Objective
 public import ReasLib.Optimization.Optimality.OptimalFamily
+
+/-!
+# Eventually optimal TSVD indices for expected GCV
+
+A truncation-index family is eventually optimal when, for all sufficiently large
+sample sizes, its index belongs to the set where the GCV denominator is valid
+and minimizes the expected GCV objective on that set. A family that is admissible
+and minimizes at every sample size satisfies this eventual condition.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

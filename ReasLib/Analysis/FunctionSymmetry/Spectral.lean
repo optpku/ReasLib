@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
+
+/-!
+# Spectral functions of real symmetric matrices
+
+A symmetric spectral function factors through the eigenvalue vector by
+a proper, permutation-symmetric extended-real profile. Permutation
+symmetry makes the value independent of the ordering of the eigenvalues.
+Realizing eigenvalue lists with diagonal matrices shows that a finite
+value of the profile gives a finite value of the matrix function, so the
+factorization preserves properness.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

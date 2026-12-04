@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
@@ -7,6 +13,16 @@ public import ReasLib.Analysis.Asymptotics.UniformRemainder
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring.Basic
+
+/-!
+# Uniform bounds from a cubic residual factorization
+
+A residual of the form `(θ.1 * r ^ 3) • Q θ r` in a real normed space is bounded
+by `C * |θ.1| * |r| ^ 3` wherever the quotient norm is bounded by `C`. The same
+estimate gives a joint big-O bound on the parameter set as the radius tends to
+zero and transfers by eventual equality. A uniform bound on `|θ.1|` also gives
+an unweighted cubic remainder estimate.
+-/
 
 public section
 

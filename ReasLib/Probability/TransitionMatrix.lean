@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Stochastic and translation-invariant transition matrices
+
+A matrix with extended nonnegative real entries is stochastic when each row sums
+to one, which makes every entry finite. On an additive commutative group,
+translation invariance means that the entry from `x` to `y` depends only on `y - x`.
+The entry for a given displacement is therefore read from the origin row.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

@@ -9,6 +9,19 @@ module
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import Mathlib.Algebra.Field.Defs
 
+/-!
+# Local primary torsion for abelian sheaves
+
+An abelian sheaf is locally `p`-power torsion if every section restricts on some
+cover to sections killed by powers of `p`. The exponent may depend on the arrow
+of the cover.
+
+Over a field `k`, local prime-to-characteristic torsion requires the analogous
+cover by restrictions killed by nonzero natural numbers whose images in `k`
+are units. In positive characteristic this means that each annihilator is
+coprime to the characteristic.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

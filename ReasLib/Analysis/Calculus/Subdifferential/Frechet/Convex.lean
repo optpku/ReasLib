@@ -11,6 +11,18 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.Calculus
 public import Mathlib.Analysis.Convex.Extrema
 public import Mathlib.Analysis.Normed.Module.Convex
 
+/-!
+# Fréchet subgradients of convex functions
+
+For a real-valued convex function on the whole normed space, the Fréchet
+subdifferential equals the convex subdifferential. A global affine support
+gives the local Fréchet inequality. In the other direction, adding a small
+multiple of the distance to the base point turns the local inequality into
+a local minimum of a convex function. This minimum is global, and letting
+the distance coefficient tend to zero recovers the global supporting
+inequality.
+-/
+
 @[expose] public section
 
 open Set Filter Topology

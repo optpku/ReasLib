@@ -9,6 +9,14 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
+/-!
+# Isolated zeros of real functions
+
+If a real function is differentiable at a zero and its derivative there is
+nonzero, the zero is isolated. The theorem gives a positive radius on which
+every point other than the center has nonzero function value.
+-/
+
 @[expose] public section
 
 namespace Real

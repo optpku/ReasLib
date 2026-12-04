@@ -6,7 +6,28 @@ public import ReasLib.CategoryTheory.Groupoid.Covering.Morphisms
 import ReasLib.AlgebraicTopology.FundamentalGroupoid
 public import ReasLib.CategoryTheory.Functor.VertexGroup
 
+/-!
+# Morphisms of covering spaces and their fibers
+
+A map of covering spaces over a common base induces a morphism of the
+associated fundamental groupoid coverings over the base groupoid. For
+path-connected covering maps with a path-connected and locally path-connected
+source total space, this construction gives a bijection on morphisms. The
+lifting criterion on the groupoid side yields the corresponding inclusion of
+images of fundamental groups on the topological side.
+
+When both total spaces are path connected and locally path connected,
+restriction to a fiber gives a second bijection. Maps of coverings correspond
+to maps of the fibers that commute with the monodromy action of the
+fundamental group of the base at the chosen point.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology* (1999), Section 3.7.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).

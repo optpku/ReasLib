@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import ReasLib.Analysis.Calculus.Gradient.LocalExtr
 public import ReasLib.Optimization.Duality.FeasibleSet
 import Mathlib.Geometry.Manifold.Instances.Real
+
+/-!
+# First-order conditions on the nonnegative orthant
+
+At a feasible local minimizer of a continuously differentiable objective, every
+coordinate of the gradient is nonnegative. Each gradient coordinate also has
+zero product with the corresponding coordinate of the minimizer. Thus the
+gradient vanishes in coordinates where the minimizer is strictly positive.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

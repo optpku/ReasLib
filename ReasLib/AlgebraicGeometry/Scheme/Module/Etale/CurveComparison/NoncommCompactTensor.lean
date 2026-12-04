@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommBalancedTensor
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 
+/-!
+# Open invariant quotients of compact representations
+
+The finite stages of a compact left `R`-module with a continuous `G`-action
+are indexed by its open invariant submodules, ordered by inclusion.
+`Index.quotient` gives the coefficient quotient at each stage.
+
+The relation submodule for compact coinvariants is the closure of the left
+`R`-span of all differences `g • m - m`.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

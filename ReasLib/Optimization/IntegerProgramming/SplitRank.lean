@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
 public import ReasLib.Optimization.Constraints.ValidInequality
+
+/-!
+# Split rank of sets and inequalities
+
+The split rank of a set is the first iterate of a given split-closure operator
+that reaches the convex hull of the reference set. An inequality valid on that
+reference hull has split rank `k` when it is valid on the `k`th iterate and
+fails on every earlier iterate.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.3.
+-/
 
 public section
 

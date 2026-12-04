@@ -10,6 +10,14 @@ public import ReasLib.RingTheory.CohenMacaulay.Module.Subcategory
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.Ext
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Duality
 
+/-!
+# Normalized duality and Cohen–Macaulay modules
+
+This module re-exports the full subcategories of finite Cohen–Macaulay modules
+of fixed depth. It also exposes the Ext, derived Hom, and biduality setup used
+to study these modules with a dualizing complex.
+-/
+
 @[expose] public section
 
 open CategoryTheory

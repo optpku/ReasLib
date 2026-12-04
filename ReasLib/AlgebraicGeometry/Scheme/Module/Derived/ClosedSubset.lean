@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ClosedSubset.Derived.Supported
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
 
+/-!
+# Derived categories of modules on closed subsets of schemes
+
+For a closed subset of a scheme, the inverse image of the structure sheaf
+makes the subset a ringed space. This module equips its category of module
+sheaves with the standard unbounded derived category.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

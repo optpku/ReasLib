@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Nullspace
+
+/-!
+# Vanishing nullspace components
+
+For a sequence of forward operators, the nullspace component of a fixed target at
+each index is its orthogonal projection onto the corresponding kernel. The
+vanishing-nullspace condition requires these projections to converge in norm to
+zero as the index tends to infinity.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

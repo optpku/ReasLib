@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.InternalHom.Coexte
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint.BoundedBelow
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
 
+/-!
+# Bounded-below categories for affine pushforward
+
+`PushforwardQCohPlus` is the bounded-below derived category of modules with
+quasicoherent cohomology over the pushed-forward structure sheaf
+`f_*𝒪_Y`. The functor `rightAdjointAmbient` restricts the input of a chosen
+right adjoint to bounded-below complexes and regards its output as a
+complex in the ambient derived category of modules on `Y`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.ObjectProperty

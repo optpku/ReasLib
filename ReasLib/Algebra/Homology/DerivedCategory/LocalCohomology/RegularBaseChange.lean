@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.BaseChange
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.DerivedTorsion.Comparison
 
+/-!
+# Base change and derived torsion for local cohomology
+
+This module reexports the Čech framework for local cohomology and the derived
+scalar-extension and adjunction tools for base change. It also reexports derived
+ideal-power torsion and the comparison tools for taking cohomology in a
+subcategory.
+-/
+
 @[expose] public section
 
 open CategoryTheory

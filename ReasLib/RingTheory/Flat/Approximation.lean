@@ -17,6 +17,16 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Flatness, finite presentation, and filtered colimits
+
+This module re-exports the category of commutative algebras over a fixed ring, finite
+type and finite presentation for algebras, and flatness for modules. It also re-exports
+the construction of object properties defined by filtered colimits, together with basic
+results and definitions on Noetherian rings and modules, Krull dimension, residue fields,
+characteristic zero, and integers modulo an integer.
+-/
+
 @[expose] public section
 
 universe u

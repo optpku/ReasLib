@@ -15,6 +15,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import ReasLib.CategoryTheory.DerivedCategory.Ext.TStructure
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.Equiv
 
+/-!
+# Derived-category tools for proper duality
+
+This module reexports the dimension index for proper duality together with affine
+derived quasicoherent modules, cohomology, and derived Ext. The shift and
+t-structure APIs identify maps at the boundary of cohomological bounds with maps
+between extremal cohomology objects and let shifts move between source and target.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

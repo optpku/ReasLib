@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
+
+/-!
+# Lifting monotone operators to Bochner L²
+
+The lift of a set-valued operator sends an input function to the square-integrable
+functions that belong to its pointwise image almost everywhere. Correspondingly,
+graph membership is almost-everywhere pointwise graph membership. Monotonicity
+passes to the lift by integrating the pointwise inner-product inequality.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 @[expose] public section
 

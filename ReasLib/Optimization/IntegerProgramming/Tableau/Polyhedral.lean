@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
@@ -6,6 +12,21 @@ public import ReasLib.LinearAlgebra.FiniteCoordinate
 public import ReasLib.Optimization.IntegerProgramming.Tableau
 public import Mathlib.Data.Fintype.Sum
 import ReasLib.Geometry.Convex.Cone.Hull
+
+/-!
+# Polyhedrality of tableau relaxations
+
+The real tableau relaxation imposes the tableau equations and nonnegativity of
+the nonbasic variables. In finite coordinates it is the sum of a singleton and
+the cone of nonnegative combinations of the tableau rays, so Minkowski–Weyl gives
+polyhedrality. Each tableau ray is a recession direction of the original
+relaxation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.1.
+-/
 
 public section
 

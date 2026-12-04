@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Modification.Dualizing
 public import ReasLib.RingTheory.Normal.ReductionPossible
 
+/-!
+# Duality and normal rings in the study of modifications
+
+This module re-exports ordinary and derived sections of module sheaves,
+dualizing complexes on schemes, and the imports for duality of modifications.
+It also re-exports the ring-theoretic reduction imports used in the study of
+rational singularities.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

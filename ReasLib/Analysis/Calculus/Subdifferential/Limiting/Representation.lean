@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Basic
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.Basic
+
+/-!
+# Dual representation of limiting vector subgradients
+
+The inner product map sends each sequential limiting vector subgradient
+to a strong limiting subgradient in the continuous dual. In a complete
+real inner product space, the inverse Riesz isometry lifts the entire
+sequence of dual witnesses back to vectors, so the vector subdifferential
+is exactly the preimage of the strong limiting subdifferential.
+-/
 
 @[expose] public section
 

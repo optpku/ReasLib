@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Search intervals on the nonnegative ray
+
+A search interval, also called an interval of uncertainty, is a closed real
+interval contained in the nonnegative ray and containing a designated minimizer
+of the line profile over that ray. The accompanying lemmas recover the
+optimality, membership, and containment conditions individually.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

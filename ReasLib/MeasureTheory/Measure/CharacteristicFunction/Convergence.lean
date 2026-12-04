@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
@@ -10,6 +16,23 @@ import Mathlib.Tactic.FunProp
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction
 import ReasLib.Topology.UniformSpace.Ascoli
 import ReasLib.Analysis.InnerProductSpace.ScalarCoordinate
+
+/-!
+# Characteristic functions and weak convergence
+
+Weak convergence of probability measures on Euclidean space gives uniform
+convergence of their characteristic functions on compact sets. Conversely, a
+pointwise limit that is continuous at zero along each coordinate axis is the
+characteristic function of a probability measure, and the original measures
+converge weakly to it. Tightness follows by controlling the coordinate marginals.
+
+The Cramér–Wold criterion gives existence of a weak limit exactly when every
+one-dimensional projection has a weak limit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -9,6 +10,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Exact LDL pivots for the fourth certificate's lower endpoint
+
+The tabulated diagonal pivots and strict lower columns satisfy the unpivoted
+LDL recurrences in scalar coordinate order. Each step subtracts contributions
+from earlier columns weighted by their pivots. The verified recurrence gives
+the candidate lower matrix a uniform pivot bound of `1 / 10000000`.
+-/
 
 public section
 

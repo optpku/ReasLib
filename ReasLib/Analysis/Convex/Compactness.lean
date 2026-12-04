@@ -1,8 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Compactness of convex hulls
+
+The convex join of two compact sets is compact by parametrizing the
+segments between their points. Iterating this construction gives
+compactness of the convex hull of a finite union of compact convex sets.
+
+In a finite-dimensional real normed space, Carathéodory's theorem bounds
+the length of the convex combinations needed to form a convex hull.
+Compactness of those combinations then gives compactness of the convex
+hull of any compact set. Consequently, closure and convex hull commute
+on bounded sets, and the convex hull of a closed bounded set is closed
+and bounded.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 9.
+-/
 
 public section
 

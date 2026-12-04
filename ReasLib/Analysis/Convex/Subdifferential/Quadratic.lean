@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
@@ -7,6 +13,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Subdifferential of a linear term plus a centered quadratic
+
+The function `y ↦ ⟪c, y⟫ + ‖y - yₖ‖² / (2ρ)` is finite everywhere for
+`ρ > 0`. Its increment is the linearization plus `‖z - y‖² / (2ρ)` for
+a step from `y` to `z`. Its Euclidean subdifferential at `y` is the
+singleton containing `c + (1 / ρ) • (y - yₖ)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 public section
 

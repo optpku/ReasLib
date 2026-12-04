@@ -12,6 +12,23 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Matrix.MulVecSpectrum
 public import ReasLib.Analysis.RCLike.Metric
 
+/-!
+# Gershgorin bounds for Hermitian spectra
+
+Each row of a square matrix over an `RCLike` field gives an interval centered
+at the real part of its diagonal entry, with radius the sum of the norms of
+its off-diagonal entries. The smallest lower endpoint and largest upper endpoint
+bound every eigenvalue of a Hermitian matrix.
+
+The same endpoints bound the infimum and supremum of the real spectrum, both
+for the matrix and for its matrix-vector multiplication endomorphism.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 1.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

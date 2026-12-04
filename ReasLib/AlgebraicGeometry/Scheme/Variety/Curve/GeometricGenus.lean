@@ -10,6 +10,15 @@ public import Mathlib.Order.Lattice.Nat
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Genus
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.SmoothModels
 
+/-!
+# Genus and smooth models of curves
+
+This module collects the cohomological setting for genus, measured by the
+dimension of the first cohomology of the structure sheaf of a smooth projective
+curve. It also re-exports the material on nonsingular projective models,
+normalization, and base change used in the study of geometric genus.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

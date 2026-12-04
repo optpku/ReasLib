@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.List.GetD
 import Mathlib.Data.List.OfFn
+
+/-!
+# Defaulted lookup in finite lists
+
+Looking up a valid index in a list tabulated by `List.ofFn` returns the
+corresponding function value for any fallback. Equal-length lists are determined
+by their defaulted lookups at valid indices. This also characterizes when a
+list is the tabulation of a given function.
+-/
 
 public section
 

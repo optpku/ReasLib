@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.StepsizeRule
@@ -7,6 +13,21 @@ import ReasLib.Optimization.Problems.MirrorC
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Objective rate for non-Euclidean proximal gradient
+
+For convex composite minimization with a differentiable unit Bregman
+potential, the constant-curvature and backtracking rules give a
+nonincreasing objective sequence. A three-point inequality controls each
+normalized successor gap by the drop in Bregman distance from an optimizer.
+Telescoping those drops and using monotonicity bounds the gap at positive
+index `k` by `α L_f / k` times the initial Bregman distance.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10
+-/
 
 @[expose] public section
 

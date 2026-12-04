@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
@@ -11,6 +17,22 @@ public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.FunctionScaling
 import Mathlib.Data.EReal.Operations
 import Mathlib.Tactic
+
+/-!
+# Projection onto convex sublevel sets
+
+Projection onto a sublevel set can be recovered from the proximal set of
+a scaled convex function. The residual is the infimum of the function
+values on that proximal set minus the prescribed level. For a proper
+lower semicontinuous convex function, a positive root gives equality of
+the projection and proximal sets, and the residual is nonincreasing in
+the nonnegative scaling parameter. The module also handles the case
+where projection onto the effective domain already lies in the sublevel set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

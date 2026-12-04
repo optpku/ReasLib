@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,15 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.GermCongruence
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.PeanoComparison
 public import Mathlib.Analysis.Analytic.IteratedFDeriv
+
+/-!
+# Analytic Taylor jets and power remainders
+
+Two real functions analytic at zero with equal finite Taylor jets through
+degree `m` differ by `O(ε ^ (m + 1))` near zero. The proof compares the
+power series of their difference with its vanishing Taylor coefficients
+and expresses the result using `EqModPow`.
+-/
 
 public section
 

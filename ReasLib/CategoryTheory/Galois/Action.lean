@@ -8,6 +8,14 @@ module
 
 public import Mathlib.CategoryTheory.Galois.Action
 
+/-!
+# The automorphism action of a finite-set-valued functor
+
+A functor `F` to finite sets lifts to a functor to finite sets with an action of
+`Aut F`. Each automorphism acts on `F.obj X` through its component at `X`, and
+naturality makes each map `F.map f` equivariant.
+-/
+
 @[expose] public section
 
 universe u v w

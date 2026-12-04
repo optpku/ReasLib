@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import ReasLib.Analysis.Asymptotics.PartialSumDivergence.PowerTwo
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleSummability
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.FrameAngleDrift
+
+/-!
+# Divergence of the unwrapped frame angle
+
+For a sufficiently small invariant slow-curve orbit, the frame angle
+increment in a cycle of scale `ε` is `-3 * ε ^ 2` up to a fourth-order
+error. As the scales tend to zero, the quadratic term dominates the error.
+The squared scales have a divergent sum, so the accumulated real frame
+angle tends to negative infinity.
+-/
 
 public section
 

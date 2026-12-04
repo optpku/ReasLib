@@ -12,6 +12,15 @@ public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
 public import ReasLib.RingTheory.Ideal.MinimalPrime.Localization
 public import ReasLib.RingTheory.LocalRing.ResidueField.Transcendence
 
+/-!
+# Dimension and depth imports for relative dualizing complexes
+
+This module re-exports the upper shriek fiber dimension setup together with
+Cohen–Macaulay modules and Serre's conditions on rings and modules. Its imports
+also cover localization at minimal primes and the transcendence degree of the
+residue-field extension attached to a prime lying over another prime.
+-/
+
 @[expose] public section
 
 open CategoryTheory

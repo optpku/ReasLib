@@ -8,7 +8,24 @@ public import ReasLib.Probability.Kernel.Translation
 
 import Mathlib.Probability.ProductMeasure
 
+/-!
+# Finite random walk trajectories
+
+This module constructs the transition kernels of a walk with prescribed increment laws.
+At each step the kernel translates the next increment law by the current position.
+
+For a walk started at zero, `convolutionTrajectory_eq_map_pi` identifies the joint law
+at times 1 through `n` with the pushforward of the product increment law by the ordered
+partial-sum map. The same identity gives the joint law of the partial sums of any
+independent increments with the prescribed laws.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 14.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).

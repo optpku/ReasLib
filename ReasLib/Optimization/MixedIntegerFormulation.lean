@@ -1,8 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
 public import ReasLib.Optimization.FeasibleRegion
+
+/-!
+# Mixed-integer linear formulations
+
+An extended formulation replaces a feasible set and its objective by a
+linear objective on a system of inequalities with selected integer
+coordinates. Feasible points lift to the extended system and project
+back with their objective values preserved.
+
+For systems representing the same mixed-integer set, containment and
+equality of their LP relaxations describe which formulations are
+stronger, equivalent, or incomparable. A perfect formulation has the
+prescribed mixed-integer points and agrees with them on the attained
+maximum of every linear objective.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Sections 1.4, 2.2, and 2.14.
+-/
 
 open scoped BigOperators
 

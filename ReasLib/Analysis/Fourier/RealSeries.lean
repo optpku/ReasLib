@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.RealBasis
 public import Mathlib.Data.PNat.Equiv
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
+
+/-!
+# Real Fourier series on the unit interval
+
+Square-summable sine and cosine coefficients synthesize a function in real
+`L²([0, 1])`, with the zeroth cosine coefficient giving the constant
+mode. The synthesis map agrees with the inverse of the Hilbert basis
+coordinate map. Every function in this space has a unique expansion,
+and Parseval's identity expresses its squared norm as the sum of the
+squared coefficients.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+-/
 
 @[expose] public section
 

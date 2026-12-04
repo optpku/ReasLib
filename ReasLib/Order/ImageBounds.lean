@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Upper bounds for images
+
+A greatest element of a function's image bounds every value of the function on the
+domain set. In a nonempty directed preorder, boundedness above of the image is
+preserved by changing the function at finitely many points.
+-/
 
 /-- If `b` is the greatest value in the image of `s` under `f`, then `f x ≤ b`
 for every `x ∈ s`. -/

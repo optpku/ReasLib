@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Continuity
@@ -9,6 +15,25 @@ public import Mathlib.Topology.UniformSpace.CompactConvergence
 public import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Oscillation of continuous paths on compact intervals
+
+The oscillation of a real-valued path on `[0, N]` at mesh `δ` is the supremum
+of its absolute increments between times at distance at most `δ`. The
+supremum of these oscillations over a family gives a common modulus: if it
+tends to zero as the positive mesh shrinks, the family is uniformly
+equicontinuous on the interval.
+
+A family contained in a compact set of paths has a vanishing modulus on
+each such interval. The module also proves uniform equicontinuity of compact
+families of continuous maps on compact subsets of the domain, using joint
+continuity of evaluation in the compact-open topology.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 @[expose] public section
 

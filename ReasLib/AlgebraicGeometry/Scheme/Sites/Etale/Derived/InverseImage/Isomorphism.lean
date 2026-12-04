@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ModuleSheaf
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
 
+/-!
+# Small étale pullback along scheme isomorphisms
+
+Pullback along the identity is naturally isomorphic to the identity functor
+on the small étale category. Pullback along a scheme isomorphism gives an
+equivalence of small étale categories, with inverse given by pullback along
+the inverse isomorphism. An isomorphism over a common base transports the
+existence of a presheaf left Kan extension from one source scheme to the other.
+-/
+
 @[expose] public section
 
 section

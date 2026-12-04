@@ -11,6 +11,19 @@ public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
+/-!
+# The unit-periodic square wave
+
+The complex-valued function `Complex.squareWave` is one on the first half
+of each unit interval and zero on the second half. The midpoint belongs to
+the zero part. The definition uses the fractional part of the argument,
+which is invariant under translation by one.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 5.1.
+-/
+
 @[expose] public section
 
 namespace Complex

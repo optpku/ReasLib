@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +11,30 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Ring
 import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
+
+/-!
+# Matrix actions on Euclidean space
+
+The `Matrix.toEuclideanLin` formulas relate matrix multiplication to
+composition and transpose to the adjoint identity over the reals.
+Orthogonal and unitary matrices act isometrically. For diagonal matrices,
+the squared output norm is a weighted sum of squared coordinates,
+which gives norm bounds and supports the Gram matrix identities.
+
+The module also gives formulas for quadratic forms and scalar shifts,
+shows that injectivity makes the real Gram matrix positive definite,
+and bounds the Euclidean operator norm of a rank-one projector
+complement by one.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002),
+  Chapters 1 and 2.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapters 1 and 7.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapters 1, 3, 5, and 7.
+-/
 
 public section
 

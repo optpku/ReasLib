@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Intervals
@@ -7,6 +13,22 @@ public import ReasLib.Probability.Process.Stationary
 
 import ReasLib.Probability.Independence.Blocks
 import ReasLib.Probability.Independence.BlockSums
+
+/-!
+# Partial sums of integer increments
+
+At time `n` the walk is the sum of the first `n` increments. The walk starts
+at zero, and differences between two times are sums over the intervening
+block of increments.
+
+Measurable increments give measurable positions. Independent increments give
+independent block sums, and identically distributed independent increments
+make the law of each block sum depend only on its length.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

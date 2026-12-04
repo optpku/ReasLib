@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -19,6 +20,18 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ParameterizedWolfe
 public import ReasLib.Optimization.DFP.StrongWolfeCounterexample
 import Mathlib.Tactic.Abel
+
+/-!
+# Planar DFP counterexamples with parameterized strong Wolfe conditions
+
+For `0 < c₁ < 2 / 3 ≤ c₂ < 1`, a small invariant slow-curve orbit is realized
+by a planar objective with Hessian bounds `1 / 2` and `3 / 2`. Its exact
+inverse-form DFP steps satisfy the strong Wolfe conditions while the gradient
+norms converge to a positive limit. The construction also transfers properties
+of the objective and endpoint sequence that hold on all sufficiently small
+realizations of each invariant slow curve.
+-/
+
 public section
 
 noncomputable section

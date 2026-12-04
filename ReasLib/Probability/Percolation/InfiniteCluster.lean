@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Data.Int.LatticePoint
+
+/-!
+# Infinite clusters and the percolation probability
+
+The probability that the origin belongs to an infinite open cluster is
+bounded by the probability that an infinite open cluster exists anywhere.
+When the infinite-cluster marginals are translation invariant, a zero
+probability at the origin gives zero probability at each site and hence
+zero probability for their countable union. If the global probability
+satisfies a zero–one law, positive probability at the origin forces the
+global probability to be one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 2.
+-/
 
 @[expose] public section
 

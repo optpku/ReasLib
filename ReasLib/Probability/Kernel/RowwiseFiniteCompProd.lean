@@ -1,8 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MeasurableLIntegral
 public import ReasLib.Probability.Kernel.SubMarkov
 public import Mathlib.Probability.Kernel.Composition.CompProd
+
+/-!
+# Products with rowwise finite kernels
+
+The product of two rowwise finite kernels first samples the first coordinate,
+then uses the base point and that coordinate to choose the second row. Its mass
+on a measurable set is the integral of the section masses. The resulting rows
+are σ-finite, and the construction preserves the sub-Markov and Markov properties.
+For s-finite factors it agrees with the usual kernel composition product.
+
+A finite base measure and a rowwise finite kernel likewise determine a unique
+σ-finite joint measure with the prescribed rectangle formula. This measure can be
+written as a bind of the base measure and the family of section measures, and its
+nonnegative integral is the iterated row integral.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 public section
 

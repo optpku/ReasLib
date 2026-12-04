@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
@@ -9,6 +15,20 @@ public import ReasLib.Data.EReal.Function
 public import ReasLib.Data.EReal.SMul
 import Mathlib.Data.EReal.Inv
 import all ReasLib.Analysis.Convex.PositiveHomogeneous
+
+/-!
+# Positive homogeneity and conic epigraphs
+
+An extended-real-valued function is positively homogeneous exactly when its
+real-height epigraph is closed under positive scaling. This scaling property
+also passes to the effective domain. For a positively homogeneous function,
+subadditivity, sublinearity, and convexity of the epigraph are equivalent.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, second edition (2017), Chapter 10.
+-/
 
 public section
 

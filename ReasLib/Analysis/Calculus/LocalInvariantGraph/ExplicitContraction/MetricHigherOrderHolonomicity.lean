@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,21 @@ public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.
 import all ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricReservedTopOperator
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricRawDefectEnvelope
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.AffineCocycle
+
+/-!
+# Higher-order derivative sections for metric fixed graphs
+
+For a metric graph-transform fixed point of class $C^m$ with $m ≥ 2$,
+the differentiated affine equation for its order-$m$ derivative defines
+an operator on bounded continuous sections. Bunching at order $m + 1$
+makes this operator a contraction and gives a candidate derivative.
+
+Uniform first-order remainder estimates yield an inverse-coordinate
+recurrence for the defect of this candidate. The radius-envelope bound
+makes the defect little-o of the increment and identifies the fixed
+section as the continuous derivative of the order-$m$ iterated derivative.
+-/
+
 public section
 
 noncomputable section

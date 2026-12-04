@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Bornology.Basic
 import Mathlib.Topology.Bornology.BoundedOperation
+
+/-!
+# Boundedness from a contained translate
+
+If a translate of a set lies in a bounded set, the original set is bounded.
+The lemma applies to normed additive commutative groups and expresses
+translation by `q` as pointwise addition of the singleton `{q}`.
+-/
 
 public section
 

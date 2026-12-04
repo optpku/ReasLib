@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Modification.RightContinuity
@@ -9,6 +15,24 @@ import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Compatibility of Hölder modifications
+
+Two versions with pathwise Hölder bounds of positive exponent agree
+at every time on their common interval outside a single null set. For
+a countable family of such versions, one measurable null set works
+for all pairs on their respective overlaps.
+
+Agreement of paths off a null set also preserves the event that a
+fixed Hölder bound holds. On a bounded time set, pathwise Hölder
+regularity gives a deterministic constant at any smaller or equal
+exponent with probability arbitrarily close to one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

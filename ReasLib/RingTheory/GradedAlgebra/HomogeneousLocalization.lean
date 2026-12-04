@@ -16,3 +16,13 @@ public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Module
 public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Finite
 public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Transport
 public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Model
+
+/-!
+# Homogeneous localization of graded algebras and modules
+
+This module brings together algebra structures on homogeneous localizations and
+the degree-zero part of localized graded modules, including localization at
+powers of a homogeneous element. It also re-exports the interfaces for algebra
+charts, finite generation, and transport between localizations, together with
+the models that package graded module data and comparison equivalences.
+-/

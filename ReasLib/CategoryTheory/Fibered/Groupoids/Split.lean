@@ -10,6 +10,20 @@ public import ReasLib.CategoryTheory.Fibered.Split
 public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Split categories fibred in groupoids
+
+A split category fibred in groupoids admits an isomorphism over its base to the
+Grothendieck construction of a presheaf of groupoids. This module defines
+`Functor.IsFibered.Split.InGroupoids` by combining split fibredness with fibredness
+in groupoids and provides an instance that assembles the combined property from
+its two components.
+
+## References
+
+* The Stacks Project, [Presheaves of groupoids](https://stacks.math.columbia.edu/tag/04TL).
+-/
+
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂

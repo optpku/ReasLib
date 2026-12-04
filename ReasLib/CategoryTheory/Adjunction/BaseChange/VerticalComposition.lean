@@ -8,6 +8,15 @@ module
 
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Base change for vertically composable squares
+
+This module re-exports the adjunction base-change maps and the characterization
+of their components by adjunction transposition. The local setup gives two
+stacked squares with functors down each column and three pairs of oppositely
+directed functors across the rows, the setting for vertical pasting.
+-/
+
 open scoped CategoryTheory.TwoSquare
 
 namespace CategoryTheory.DerivedBaseChange

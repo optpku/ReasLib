@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 
+/-!
+# Quasi-affineness in inverse systems with affine transitions
+
+This module re-exports Mathlib's theory of inverse limits of schemes with
+affine transition morphisms. The exported results include descent of
+quasi-affineness from the limit to a stage in a cofiltered system of
+quasi-compact, quasi-separated schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

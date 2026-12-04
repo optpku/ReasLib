@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Real.Interval
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Subdivisions for the lower certificate
+
+The diagonal, start determinant, and lower determinant certificates use separate
+rational subdivisions of `[-1, 1]` into seven, nine, and twenty-four closed
+subintervals respectively. For each subdivision, every real point of `[-1, 1]`
+lies between a pair of consecutive cuts.
+-/
 
 @[expose] public section
 

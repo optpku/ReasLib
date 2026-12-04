@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Crystal
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 
+/-!
+# Crystalline cohomology and iterated αₚ-covers
+
+This module brings together crystalline cohomology pullback, crystalline coefficients
+and iterated `α_p`-covers in characteristic `p`. Locally on the target, these covers
+are finite composites of maps that adjoin a `p`-th root of a function. The imports
+also supply derived-category homology sequences.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated

@@ -16,6 +16,15 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.RingHom.Flat
 
+/-!
+# Koszul complexes and localization
+
+This module re-exports Koszul complexes for families in the derived category
+alongside exact change of rings and the passage of exact functors to derived
+categories. Its public imports also provide localization at a prime and away
+from an element, regular sequences, ideal quotients, and flat ring maps.
+-/
+
 @[expose] public section
 
 noncomputable section

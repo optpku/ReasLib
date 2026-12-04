@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Nat.Find
@@ -9,6 +15,21 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
+
+/-!
+# Admissible time partitions
+
+An admissible sequence of partitions of nonnegative time has nested point sets,
+strictly increasing unbounded rows starting at zero, and mesh tending to zero.
+The dyadic rows with spacing `2⁻ⁿ` give an example. The module locates the
+points adjacent to a time horizon, bounds the lengths of clipped cells by the
+mesh, and shows that the sum of path increments over a truncated row telescopes
+to the endpoint increment.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 @[expose] public section
 

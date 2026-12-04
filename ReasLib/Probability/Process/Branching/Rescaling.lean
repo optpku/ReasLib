@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+
+/-!
+# Time and population rescaling for Galton–Watson processes
+
+At positive scale `n`, `rescaledGaltonWatsonProcess` takes the population at
+generation `⌊n * t⌋₊` and divides it by `n`. At scale zero, it keeps the initial
+population constant in time. The rescaled process is measurable at each fixed
+time when all discrete generation coordinates are measurable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

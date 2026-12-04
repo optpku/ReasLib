@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal.BaseChange
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
+/-!
+# Étale morphisms and nodal curves
+
+This module re-exports field base change material for nodal curves together
+with Mathlib's étale morphism API. The imports provide the setting for
+comparing nodal singularities in étale neighborhoods.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

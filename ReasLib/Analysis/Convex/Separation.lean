@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 public import Mathlib.Analysis.Convex.Intrinsic
 import ReasLib.LinearAlgebra.AffineMap
@@ -15,6 +21,30 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 import ReasLib.Analysis.Convex.MinkowskiSum
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
+
+/-!
+# Separation and support of convex sets
+
+A closed convex set and an exterior point can be strictly separated by a
+continuous linear functional. In real Hilbert spaces the module expresses
+separation through inner products, gives conditions for a positive gap
+between two convex sets, and proves weak separation of disjoint nonempty
+closed convex sets in finite dimension.
+
+Further results construct affine separators at points of the intrinsic
+frontier and supporting inequalities at graph points of convex epigraphs.
+The closed convex hull is represented as the intersection of the
+halfspaces determined by its support function.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapters 3 and 7.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 1.
+-/
 
 @[expose] public section
 

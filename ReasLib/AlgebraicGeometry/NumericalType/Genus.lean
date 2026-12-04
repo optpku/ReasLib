@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.NumericalType.Equivalence
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Algebra.Ring.Int.Parity
 
+/-!
+# Genus of a numerical type
+
+The integer-valued genus starts with one plus the sum of the component genera
+minus one, each weighted by the product of its component's multiplicity and weight.
+The formula subtracts half the sum of the diagonal intersection entries weighted
+by their multiplicities.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Ideal.UFD
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Embedded
 
+/-!
+# Principal ideals and associated primes
+
+This module re-exports results on principal ideals in unique factorization domains
+and the definitions of embedded associated primes of modules and rings. An
+embedded associated prime is an associated prime that is not minimal among the
+associated primes.
+-/
+
 @[expose] public section
 
 universe u

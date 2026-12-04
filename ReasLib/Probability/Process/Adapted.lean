@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Basic
 public import Mathlib.Probability.Process.Adapted
+
+/-!
+# Adaptedness to the top filtration
+
+The top filtration gives every time index the full measurable space on the
+sample space. A process is adapted to this filtration exactly when each of
+its time coordinates is measurable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SmoothApproximation
+
+/-!
+# Smooth approximation of an affine norm
+
+The radial smoothing of `x ↦ ‖A x + b‖` replaces the norm by
+`√(‖A x + b‖² + μ²) - μ`. When the target is a proper real inner-product space and
+`μ > 0`, this gives a smooth convex approximation from below with uniform error at
+most `μ` and derivative Lipschitz constant `‖A‖² / μ` in operator norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentEntries
@@ -6,6 +12,16 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntr
 import Mathlib.Data.Fin.Tuple.Reflection
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Positive LDL pivots for upper-endpoint descent blocks
+
+For each of the four upper endpoints, exact rational tables satisfy the
+unpivoted LDL recurrences for the descent candidate. The diagonal recurrence
+subtracts contributions from earlier columns, and the strict lower recurrence
+divides the corrected entry by the corresponding diagonal pivot. Every pivot
+exceeds `1 / 10000000`.
+-/
 
 public section
 

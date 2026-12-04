@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,18 @@ public import ReasLib.Analysis.PSeries
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Positivity
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleAsymptotics
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Power tails along a DFP slow curve
+
+For sufficiently small positive initial scale, the fourth and sixth powers
+of the orbit scales are summable. The tails starting at step `j` are bounded
+uniformly by constant multiples of `εⱼ` and `εⱼ ^ 3`, respectively.
+
+The fourth-power tail is asymptotic to `(2 / 3) * εⱼ`. Its error is bounded
+by `εⱼ` times a monotone modulus tending to zero with the upper bound on the
+initial scale, uniformly in the tail index.
+-/
 
 public section
 

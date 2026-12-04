@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Function
 public import Mathlib.ModelTheory.Algebra.Ring.Definability
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+/-!
+# Definability with fixed real powers
+
+This module expands the ring language on the reals by a unary symbol for each
+real exponent. Each symbol acts by the corresponding power on positive inputs
+and takes the value zero on nonpositive inputs.
+
+Real semialgebraic sets are definable with real parameters already in the ring
+language. In the expanded language, the closure lemmas give definability of
+arithmetic operations, comparisons, and finite sums of definable functions,
+including Euclidean norms and inner products of definable coordinate maps.
+-/
 
 public section
 

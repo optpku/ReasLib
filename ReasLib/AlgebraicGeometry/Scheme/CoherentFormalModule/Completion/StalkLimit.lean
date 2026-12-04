@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.IdealStalk
 public import ReasLib.RingTheory.AdicCompletion.CompleteModule
 
+/-!
+# Stalks and adic completion of coherent formal modules
+
+This module reexports the category of coherent formal modules and the theory
+of ideal subobjects and their stalks. It also makes available the theory of
+adic completeness for modules, which supplies the algebraic setting for
+inverse limits at stalks.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

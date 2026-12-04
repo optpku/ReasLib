@@ -8,7 +8,22 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
+/-!
+# A counterexample to the continuous-time Doob tail bound
+
+A random spike on the unit interval has value one when time equals the sampled point
+and zero elsewhere. Each fixed-time value is almost surely zero, so the process is a
+martingale. Its running absolute supremum up to time one is almost surely one.
+The terminal moment is zero, and the Doob tail bound fails for these paths, which
+lack right continuity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).

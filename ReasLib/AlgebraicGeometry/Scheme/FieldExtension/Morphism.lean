@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 
+/-!
+# Base change of scheme morphisms along field extensions
+
+For a field extension `L/K` and a morphism `g : T ⟶ S` of schemes over `Spec K`,
+`baseChangeHom` gives the induced morphism between their pullbacks to `Spec L`.
+`baseChangeHom_eq` identifies it with the underlying scheme morphism obtained by
+applying the base-change functor on the over categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

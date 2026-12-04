@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Local
 
+/-!
+# Local rings for coherent formal completion
+
+This module re-exports the local construction used in affine algebraization.
+It identifies the stalk on the open subscheme with the ambient stalk and
+provides the adic completion of that local ring together with the extensions
+of the defining ideal and the stalk maximal ideal.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

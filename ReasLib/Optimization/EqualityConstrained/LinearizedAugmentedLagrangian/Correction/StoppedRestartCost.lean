@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -10,6 +11,22 @@ public import Mathlib.Algebra.Order.Floor.Div
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import ReasLib.Data.ENat.PrefixSum
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestartBounds
+
+/-!
+# Expected work of finite stopped corrected restarts
+
+The accumulated cost sums per-attempt charges through the first
+accepted attempt and is infinite on nontermination. Each attempt is
+charged for its active transitions. The gradient budget counts SPIDER
+refreshes by ceiling division and allows one difference batch for
+each transition.
+
+The deterministic charges are two constraint evaluations, two Jacobian
+evaluations, two linear solves, and one membership test per transition.
+A uniform positive per-attempt budget divided by `1 - confidence`
+bounds the expected total cost when each attempt succeeds with
+probability at least `1 - confidence` and `0 < confidence < 1`.
+-/
 
 public section
 

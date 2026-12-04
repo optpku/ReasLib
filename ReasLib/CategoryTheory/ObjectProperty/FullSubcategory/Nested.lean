@@ -8,6 +8,19 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 
+/-!
+# Nested full subcategories
+
+If object properties `P` and `Q` on a category `C` satisfy `P ≤ Q`, every object
+satisfying `P` also satisfies `Q`. The full subcategory of `C` on `P` can thus be
+viewed as the full subcategory of `Q.FullSubcategory` on the inverse image of `P`
+along the inclusion into `C`.
+
+`flattenFunctor` forgets the intermediate membership in `Q`, and `nestedFunctor`
+uses `P ≤ Q` to restore it. The components of the unit and counit are induced by
+identity isomorphisms on the underlying objects of `C`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

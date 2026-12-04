@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import ReasLib.Probability.ConvolutionSemigroup
+
+/-!
+# The Poisson convolution semigroup
+
+For a fixed nonnegative rate `θ`, the family at time `t ≥ 0` is the
+Poisson law on `ℕ` with parameter `θ * t`. Convolving the time-`s` and
+time-`t` laws adds their parameters, giving the time-`s + t` law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

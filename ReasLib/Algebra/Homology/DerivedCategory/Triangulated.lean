@@ -8,6 +8,15 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 
+/-!
+# Triangulated structure on the derived category
+
+For an abelian category with a chosen localization of its cochain complexes at
+quasi-isomorphisms, `DerivedCategory.isTriangulated` exposes the triangulated
+structure on its derived category. The distinguished triangles come from
+mapping-cone triangles, and the suspension is the cochain shift by one.
+-/
+
 @[expose] public section
 
 open CategoryTheory

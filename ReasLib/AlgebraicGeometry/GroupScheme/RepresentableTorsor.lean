@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.GroupScheme.Torsor
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Subcanonical
 public import ReasLib.CategoryTheory.Sites.Presheaf.Terminal
 
+/-!
+# Representable torsors over a scheme
+
+For a scheme with a group scheme action, `IsSheafTorsor` requires a simply transitive
+action and local existence of sections in the chosen standard topology. The latter
+condition is expressed by local surjectivity of the map from the represented presheaf
+to the terminal presheaf on the slice site.
+-/
+
 @[expose] public section
 
 noncomputable section

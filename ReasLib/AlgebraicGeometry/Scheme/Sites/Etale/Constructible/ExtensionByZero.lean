@@ -13,6 +13,14 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 
+/-!
+# Extension-by-zero tools for constructible étale sheaves
+
+This module re-exports constructible étale sheaves and the site restriction and
+sheafification setup used for extension by zero along étale morphisms. It also
+makes constant sheaves, sheafified representables, and module finiteness available.
+-/
+
 @[expose] public section
 
 open CategoryTheory

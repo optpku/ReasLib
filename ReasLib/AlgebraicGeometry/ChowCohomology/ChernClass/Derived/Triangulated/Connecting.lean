@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Triangulated
 
+/-!
+# Triangles and derived Chow Chern classes
+
+This module re-exports the triangulated setting for derived Chow Chern classes,
+including envelope descent for Chern classes of perfect complexes, distinguished
+triangles of derived modules, and completed integral Chow cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Pretriangulated

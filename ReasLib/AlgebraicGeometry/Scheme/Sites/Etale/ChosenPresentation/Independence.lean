@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ChosenPresentation
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 
+/-!
+# Chosen presentations of the étale site and cover lifting
+
+This module re-exports the big and small étale sites associated to a chosen
+presentation, including the representation of standard étale and Zariski covers
+in the chosen big site. It also exposes the categorical cover-lifting
+framework for comparing sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

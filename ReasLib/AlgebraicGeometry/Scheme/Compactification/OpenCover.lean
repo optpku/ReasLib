@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.ProperExtension
 
+/-!
+# Compactifications and Noetherian schemes
+
+This module re-exports Mathlib's Noetherian scheme theory and the
+`Compactification.ProperExtension` interface, which brings together
+compactifications with a fixed interior, blowups, and finite-type morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

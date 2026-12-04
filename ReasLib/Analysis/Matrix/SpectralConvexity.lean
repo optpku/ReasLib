@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Symmetric
@@ -7,6 +13,23 @@ public import ReasLib.Analysis.Matrix.DoublyStochastic
 public import ReasLib.Analysis.Matrix.SpectralProximal
 public import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
 public import ReasLib.Analysis.Convex.Function
+
+/-!
+# Convexity of spectral functions on symmetric matrices
+
+The sum of the largest `k` eigenvalues is Lipschitz with constant
+`√k` in the Frobenius norm. Taking differences of successive partial sums
+gives continuity of each ordered eigenvalue.
+
+Composing a permutation-symmetric extended-real-valued function with the
+ordered eigenvalue map preserves and reflects convexity and lower
+semicontinuity. The convexity argument uses doubly stochastic averaging
+of eigenvalues, and the diagonal embedding recovers the vector function.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 @[expose] public section
 

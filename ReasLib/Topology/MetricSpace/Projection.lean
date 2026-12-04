@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.ExistsUnique
 public import ReasLib.Topology.MetricSpace.BestApproximation
+
+/-!
+# Proximinal and Chebyshev sets
+
+A set is proximinal if each ambient point has a best approximation in it,
+and Chebyshev if each such approximation is unique. Proximinal sets in
+metric spaces are closed, and every nonempty closed subset of a proper
+metric space is proximinal.
+
+For a Chebyshev set, the metric projection fixes points of the set. Each
+value of the set-valued projector is the singleton containing the unique
+nearest point.
+-/
 
 @[expose] public section
 

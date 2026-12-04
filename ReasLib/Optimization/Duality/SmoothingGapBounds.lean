@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.Normed.Lp.Bilinear
 public import ReasLib.Analysis.Matrix.OperatorNorm.Dual
+
+/-!
+# Explicit bounds for smoothing gaps
+
+For the entropy prox estimates on finite real ℓ¹ spaces, a bilinear
+pairing supremum or an induced ℓ¹-to-ℓ∞ norm can be evaluated using the
+largest absolute entry in the canonical bases. Substituting this identity
+gives entrywise bounds on the primal-dual gap. When the prox-value bounds
+are at most one, the square root of their product drops out of the
+corresponding bound involving the largest eigenvalue.
+
+## References
+
+* Yurii Nesterov, *Smooth minimization of non-smooth functions*, Section 4.
+-/
 
 public section
 

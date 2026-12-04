@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Derived coextension and finite cohomology
+
+This module re-exports the derived coextension of scalars infrastructure and
+the definitions of finite modules and Noetherian rings. These provide the
+language for studying finite generation of cohomology under the right adjoint
+to derived restriction of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory

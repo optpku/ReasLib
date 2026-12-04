@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ZMod
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor
 public import Mathlib.CategoryTheory.Localization.Prod
 
+/-!
+# Tensor comparison for étale direct image
+
+For sheaves of modules over `ZMod n`, `zmodSheafPushforwardTensorHom`
+maps the tensor product of two direct images to the direct image of
+their tensor product. It is induced by restriction of presheaves and
+the sheafification adjunction. The module also records the tensor
+hypotheses on graded sheaves, homotopy categories and derived
+categories of the source and target.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import Mathlib.Data.List.GetD
+
+/-!
+# Lookup in a tree of list chunks
+
+The leaves of a lookup tree can store lists that flatten from left to right. The
+validity predicate checks that each chunk has at most 32 entries and that each
+split agrees with the flattened length of the left subtree in blocks of 32.
+
+Chunk lookup uses the quotient and remainder of an index modulo 32 to select the
+leaf and the entry within it. For a valid tree, lookup at an in-bounds index agrees
+with lookup in the flattened list.
+-/
 
 @[expose] public section
 

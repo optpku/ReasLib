@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -11,6 +12,17 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
+
+/-!
+# Uniform integrability of conditional expectations
+
+On a finite measure space, conditional expectations of a uniformly integrable
+family of real functions are uniformly integrable in `L¹`, jointly over the
+functions and the conditioning sub-σ-algebras. For two finite measures with
+`ν ≪ μ`, the real-valued Radon–Nikodym derivatives of their trims form a
+uniformly integrable family over all sub-σ-algebras. Each trimmed density is
+a conditional expectation of the ambient density.
+-/
 
 public section
 

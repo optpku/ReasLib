@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
+
+/-!
+# Real spectrum of matrix-vector multiplication
+
+A finite square matrix over an `RCLike` field and its matrix-vector
+multiplication endomorphism have the same real spectrum. The proof
+compares both real spectra with the preimages of their spectra over the
+coefficient field.
+-/
 
 public section
 

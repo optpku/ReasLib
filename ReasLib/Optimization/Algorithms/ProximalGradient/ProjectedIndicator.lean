@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Convex.Basic
 public import ReasLib.Optimization.Proximal.WithTopIndicator
+
+/-!
+# Projected gradient as an indicator proximal step
+
+For a nonempty closed nonconvex set in Euclidean space, the proximal
+map of its indicator at the gradient-shifted point is the set of nearest
+feasible points. Applying this identity at every positive inverse
+stepsize gives an equivalence between forward–backward trajectories
+with the indicator penalty and projected-gradient trajectories.
+-/
 
 public section
 

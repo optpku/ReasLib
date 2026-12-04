@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Linearity
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
 
+/-!
+# Scheme-module operations for Fourier–Mukai transforms
+
+This module gathers the ingredients for the pullback–tensor–pushforward
+construction of integral transforms. It re-exports scheme fiber products,
+the tensor product of module sheaves, and the quasi-coherent module API for
+pullback, pushforward, and linear functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

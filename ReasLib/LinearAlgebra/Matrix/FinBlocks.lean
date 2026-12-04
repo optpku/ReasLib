@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Head and tail block extensions of integer matrices
+
+`Matrix.liftTailMatrix` adjoins an identity entry in the first coordinate,
+so right multiplication fixes the first coordinate of a row and acts on
+the tail by the original matrix. `Matrix.liftHeadMatrix` adjoins an identity
+tail to a two-by-two matrix, acting on the first two coordinates of a row
+whose tail is zero. Both extensions preserve pairs of matrices whose
+product is the identity.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Section 1.5.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.Congruence
 public import ReasLib.Optimization.LinearProgramming.ShortestPath
+
+/-!
+# Shortest paths for rational congruence systems
+
+In the staged residue graph, a vertex records the residue contributed by the
+variables chosen so far. A step chooses a bounded representative for the next
+variable and adds its contribution to the residue and to the objective.
+A zero-length arc connects each final state with the required residue to a
+common sink. Every bounded feasible assignment gives a source-to-sink path of
+the same cost, and every such path decodes to a bounded feasible assignment
+whose objective equals the path length.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 6.
+-/
 
 @[expose] public section
 

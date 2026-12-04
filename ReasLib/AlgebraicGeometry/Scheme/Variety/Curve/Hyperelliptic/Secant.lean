@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Genus
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Hyperelliptic
 
+/-!
+# Imports for secants of curves in projective space
+
+This module re-exports the description of lines in projective three-space by
+two independent linear equations, together with projective twisting sheaves and
+operations on closed subschemes via ideal sheaves. It also collects line-bundle
+pullback, degree, genus, and the imports for hyperelliptic curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

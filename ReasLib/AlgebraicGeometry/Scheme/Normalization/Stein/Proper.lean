@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Stein
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Connected.EtaleNeighborhood
 
+/-!
+# Imports for Stein factorization of proper morphisms
+
+This module re-exports the relative normalization and relative spectrum
+material used for Stein factorization. Its other public import brings in
+geometric connectedness over finite separable field extensions and the use of
+étale neighborhoods to realize such extensions of residue fields.
+-/
+
 @[expose] public section
 
 open CategoryTheory

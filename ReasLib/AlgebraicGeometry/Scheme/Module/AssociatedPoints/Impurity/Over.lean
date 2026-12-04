@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Impurity
 
+/-!
+# Imports for impurity over a base scheme
+
+This module re-exports the impurity imports for work over a base scheme.
+They provide associated-point and fiber tools, and pointed étale
+neighbourhoods for studying the base locally.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

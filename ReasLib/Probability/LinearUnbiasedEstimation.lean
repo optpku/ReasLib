@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Probability.Notation
 public import ReasLib.Probability.LinearEstimation
+
+/-!
+# Best linear unbiased estimators
+
+The admissible estimators are linear functions of the observed random vector,
+have expectation equal to the target, and have finite second moment.
+A best linear unbiased estimator minimizes the expected squared Euclidean
+error over this class.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

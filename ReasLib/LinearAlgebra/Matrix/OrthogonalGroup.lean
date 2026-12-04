@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -10,6 +16,22 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import ReasLib.LinearAlgebra.Matrix.Trace
+
+/-!
+# Real orthogonal matrices
+
+Diagonal sign matrices provide elements of the orthogonal group. The
+transpose-inverse identities yield cancellation in matrix-vector products and
+preservation of dot products. The module also gives formulas for the trace,
+characteristic polynomial and diagonal entries of orthogonal conjugates.
+
+Given a real singular value factorization, the two Gram products are orthogonal
+conjugates of the squared singular values. Adding a scalar multiple of the
+identity shifts these diagonal entries by that scalar. Further lemmas give
+entrywise formulas for conjugated coordinate projectors and expand a trace of
+two diagonal factors in terms of squared entries of the intervening orthogonal
+matrix.
+-/
 
 @[expose] public section
 

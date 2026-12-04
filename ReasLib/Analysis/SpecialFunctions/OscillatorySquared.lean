@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -8,6 +14,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Calculus.Deriv.Pow
+
+/-!
+# A squared oscillatory function
+
+The function `Real.oscillatorySquared` is `(x * sin (1 / x)) ^ 2`. It has a
+global minimum and derivative zero at the origin. Along two positive sequences
+approaching zero, its derivative tends to `-1` and `1`, respectively. Thus the
+derivative is discontinuous at zero and takes both signs in every neighborhood
+of zero.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 4.2.
+-/
 
 open Set Filter
 open scoped Topology

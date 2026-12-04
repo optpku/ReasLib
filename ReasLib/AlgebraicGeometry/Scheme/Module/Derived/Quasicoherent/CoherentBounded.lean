@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Proper
 
+/-!
+# Boundedness interfaces for coherent complexes and proper pushforward
+
+This module re-exports the proper pushforward interface for exceptional
+inverse image. Its exports include the inclusion from bounded-below coherent
+complexes into complexes with quasi-coherent cohomology, bounded-below models
+of the right adjoint to derived pushforward, and sheaf-valued traces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

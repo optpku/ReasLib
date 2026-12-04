@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 public import Mathlib.Analysis.Complex.Angle
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Chord bounds in complex polar coordinates
+
+For two points whose radii are at least `rMin ≥ 0`, the distance is bounded
+below by `2 * rMin / π` times their principal circular angular distance.
+For points in a positive annulus with absolute angle difference at most `π`,
+the bound uses that absolute difference directly and can be combined with the
+radial separation by taking the maximum.
+-/
 
 public section
 

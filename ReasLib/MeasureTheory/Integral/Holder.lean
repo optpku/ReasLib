@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -11,6 +17,20 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Order.Group.Lattice
 import Mathlib.Probability.Moments.Variance
+
+/-!
+# Hölder's inequality and bounded test functions
+
+For real functions in conjugate `Lᵖ` and `Lᑫ` spaces, the absolute
+product is integrable, and its integral is bounded by the product of
+the two norms. On a probability space, integrability of products
+against bounded measurable tests and a uniform pairing bound in
+their `Lᑫ` norm characterize membership in `Lᵖ`. The converse
+uses signed truncations of the corresponding power of the function.
+
+The module also gives second-moment bounds for the integral and
+the expected norm of bounded continuous complex functions.
+-/
 
 public section
 

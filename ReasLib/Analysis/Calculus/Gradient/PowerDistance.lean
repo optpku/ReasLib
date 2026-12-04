@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.NormPow
+
+/-!
+# Gradients of powers of the distance
+
+The centered power-distance is the `p`-th power of the distance from a fixed
+center `x₀`, scaled by `1 / p`. On a real Hilbert space, for `p > 1` it has
+gradient `‖x - x₀‖ ^ (p - 2) • (x - x₀)` at every point, including the center.
+The module also provides differentiability lemmas for `p ≥ 2`.
+-/
 
 open scoped Gradient
 

@@ -12,6 +12,14 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.RingHom.Smooth
 
+/-!
+# Augmentation of the rational additive monoid algebra
+
+For a commutative ring `k`, this file defines the augmentation ring homomorphism
+from `AddMonoidAlgebra k ℚ` to `k`. It sends every basis monomial to `1`,
+so it maps a finite formal sum to the sum of its coefficients.
+-/
+
 @[expose] public section
 
 universe u

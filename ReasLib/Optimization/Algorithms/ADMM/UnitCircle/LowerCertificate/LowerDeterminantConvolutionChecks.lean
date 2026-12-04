@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantConvolution
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentLookup
+
+/-!
+# Laurent coefficient checks for the lower determinant
+
+The checked blocks compare the stored integer Laurent numerators of the lower
+endpoint determinant with the direct convolution of the two diagonal entries
+minus the convolution of the cross entry with its reflection. The block
+equalities provide exact coefficient checks for the stored determinant.
+-/
 
 namespace ADMM.UnitCircle.LowerCertificate.Determinant
 

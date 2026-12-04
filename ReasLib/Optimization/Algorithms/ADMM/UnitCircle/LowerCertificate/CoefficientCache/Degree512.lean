@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.CoefficientTree
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees497To512
+
+/-!
+# Cached coefficients for the degree-512 Chebyshev polynomial
+
+This module stores the 513 integer coefficients of the first-kind Chebyshev
+polynomial of degree 512 as a lookup tree ordered by ascending powers.
+The tree combines subtrees for consecutive blocks of 16 coefficients and a
+singleton for the leading coefficient. The representation theorem verifies
+the split sizes, the total length, and agreement with the coefficient list.
+-/
 
 @[expose] public section
 

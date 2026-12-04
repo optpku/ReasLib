@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Exchangeability.Extension
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 import ReasLib.Probability.Exchangeability.Covariance
 import ReasLib.Probability.Exchangeability.SingletonIndicators
+
+/-!
+# Finite exchangeable families without infinite extensions
+
+For every `n > 1`, uniformly choosing a point of `Fin n` and recording its
+singleton indicators gives an exchangeable Boolean family of length `n`.
+Any infinite exchangeable extension would retain the negative covariance
+of two distinct indicators viewed as real variables, contradicting
+nonnegativity of covariance for an infinite exchangeable sequence.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

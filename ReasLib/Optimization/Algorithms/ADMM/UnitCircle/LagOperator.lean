@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.Fourier.Bilateral
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
+
+/-!
+# Discounted two-sided lag operators
+
+On bilateral square-summable sequences, the block lag operator adds a positive
+multiple of the input to a weighted sum of discounted delayed and advanced
+differences. Fourier synthesis turns the operator into multiplication by its
+lag symbol almost everywhere on the unit circle.
+
+The shift isometries give explicit bounds for the norms of the lag differences.
+Taking the maximum of the two block bounds gives one constant controlling the
+sum of real pairings with a disturbance by the product of the two coordinate
+energy norms.
+-/
 
 @[expose] public section
 

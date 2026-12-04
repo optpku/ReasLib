@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
+/-!
+# Quasi-coherence for scheme modules
+
+`SheafOfModules.isQuasicoherentModule` expresses quasi-coherence for an object of
+`X.Modules` using the Mathlib quasi-coherence predicate on its underlying sheaf
+of modules.
+-/
+
 universe u
 
 @[expose] public section

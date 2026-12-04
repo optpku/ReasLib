@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADPMM.SoftThreshold
 public import ReasLib.Optimization.Proximal.Indicator
+
+/-!
+# AD-LPMM for basis pursuit
+
+For the problem of minimizing the unit-weight ℓ¹ norm subject to
+`A x = b`, the auxiliary block stays at `b` through the proximal update
+of the singleton indicator. The primal iterator applies coordinatewise
+soft thresholding after an adjoint residual step, and the multiplier
+adds the new feasibility residual scaled by the penalty. These iterates
+satisfy the AD-LPMM trajectory laws.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

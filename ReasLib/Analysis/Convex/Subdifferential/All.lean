@@ -31,3 +31,14 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProductExisten
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
+
+/-!
+# Subdifferential calculus
+
+This module gathers algebraic, continuous-dual, and inner-product
+subdifferentials, including versions for supporting inequalities relative
+to a set. It exports existence and boundedness results, links with gradients,
+directional derivatives and Lipschitz continuity, and calculus for sums
+and affine maps. It also exports subgradient formulas for absolute value
+and spectral functions, plus closed-graph results for support on a fixed set.
+-/

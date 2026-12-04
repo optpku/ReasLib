@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Topology.DiscreteSubset
+
+/-!
+# Fibers of local homeomorphisms
+
+Every fiber of a local homeomorphism is discrete in the subspace topology. If the source is
+compact and the target is `T1`, each fiber is closed in the source and hence compact. Compact
+discrete fibers are finite.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3.
+-/
 
 public section
 

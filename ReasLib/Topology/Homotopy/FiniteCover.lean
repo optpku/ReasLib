@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Topology.OpenCover.CompactImage
 public import Mathlib.Topology.Homotopy.Path
+
+/-!
+# Finite subfamilies covering loops and homotopies
+
+Suppose an open cover is closed under nonempty finite intersections. The image of any
+based loop, or of any homotopy between loops at the same basepoint, lies in the union of
+a nonempty finite subfamily that is itself closed under nonempty finite intersections.
+Compactness of the unit interval and its square gives finite image covers, which can then
+be enlarged to intersection-closed subfamilies.
+
+## References
+
+* J. P. May, *A Concise Course in Algebraic Topology* (1999), Chapter 2.
+-/
 
 @[expose] public section
 

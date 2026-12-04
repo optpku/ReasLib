@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# A bounded distance on the real line
+
+The function `realNonstandardDist` transforms the usual distance `|x - y|` by
+`t ↦ t / (1 + t)`. The transformed distance is nonnegative, symmetric, zero on
+the diagonal, and strictly below one. It satisfies the triangle inequality.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 7.1.
+-/
 
 @[expose] public section
 

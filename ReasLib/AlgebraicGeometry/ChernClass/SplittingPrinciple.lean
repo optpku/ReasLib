@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ChernClass.Theory
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Filtration.Invertible
 
+/-!
+# Imports for the Chern class splitting principle
+
+This module re-exports the general Chern class theory module, rank
+conditions on finite locally free scheme modules, and filtrations whose
+successive quotients are invertible sheaves. Such quotients play the
+role of line bundles in splitting-principle arguments.
+-/
+
 @[expose] public section
 
 open CategoryTheory

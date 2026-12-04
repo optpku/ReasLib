@@ -10,6 +10,14 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtalePoint
 
+/-!
+# Imports for stalks on the small étale site
+
+This module re-exports the small étale site point and stalk infrastructure for geometric
+points of algebraic spaces. It also re-exports sheafification on Grothendieck sites and
+the abelian category structure on abelian groups.
+-/
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 @[expose] public section

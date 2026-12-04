@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MeasureComp
 public import ReasLib.Probability.Kernel.SubMarkov
 public import Mathlib.Probability.Kernel.Invariance
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Kernels from discrete matrices
+
+`discreteMatrixKernel` turns a matrix of extended nonnegative weights into a
+kernel on a discrete measurable input space by making each row a weighted sum of
+Dirac measures. Its values on measurable sets are sums of the corresponding entries.
+For countable output with measurable singletons, a kernel is recovered from its
+singleton masses.
+
+Row sums characterize the total masses and give conditions for rowwise finiteness,
+the Markov property and the sub-Markov property. For square matrices, the module
+also defines the law after `n` steps and expresses invariance on countable discrete
+spaces by a balance equation at each singleton.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 8, 17 and 18.
+-/
 
 public section
 

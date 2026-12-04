@@ -18,6 +18,16 @@ public import ReasLib.Topology.Sheaf.Cohomology.ClosedEmbedding
 public import ReasLib.Topology.Sheaf.GlobalSections.ConstantInteger
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
+/-!
+# Constant integer sheaves on a closed union
+
+This module constructs the maps of the closed-union sequence for the constant
+integer sheaf. The first map restricts to the two pushed-forward constant
+integer sheaves on the pieces. The second map takes the difference of their
+restrictions to the intersection. The constructions are defined for arbitrary
+subsets of the ambient space.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace Opposite

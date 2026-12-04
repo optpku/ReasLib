@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Fibe
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 
+/-!
+# Upper shriek and relative Tor amplitude
+
+This module re-exports the module-category inputs for upper-shriek Tor amplitude
+and relative Tor dimension for derived modules on ringed spaces. It also gathers
+local fiber dimensions and the relative dimension conditions for locally
+finite-type morphisms of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

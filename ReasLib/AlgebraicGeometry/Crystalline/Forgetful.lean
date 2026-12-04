@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Site
 
+/-!
+# Site interface for crystalline forgetful constructions
+
+This module reexports the relative crystalline site interface. The small site
+uses the crystalline thickenings whose closed-fibre scheme maps to the given
+scheme by an open immersion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MorphismProperty

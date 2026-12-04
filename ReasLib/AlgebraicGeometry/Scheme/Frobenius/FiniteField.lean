@@ -10,6 +10,14 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Characteristic
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.Geometric
 
+/-!
+# The rank of a finite field over its prime field
+
+For a finite field `k` of characteristic `p`, `finiteFieldRank k p` is its
+dimension over `ZMod p`. This dimension is the exponent of `p` in the
+cardinality of `k`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

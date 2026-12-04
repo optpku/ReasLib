@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -14,6 +15,20 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 public import Mathlib.Topology.Bornology.Basic
 public import Mathlib.Topology.Bases
+
+/-!
+# Vitali selection for homothetic copies
+
+Consider a family of translates of positive dilates of a fixed open,
+bounded, convex, origin-symmetric set in dimension `d`. When the union
+has finite positive Lebesgue measure, for every `ε > 0` there is a finite
+pairwise disjoint subfamily with total volume greater than `(1 - ε) / 3^d`
+times the volume of the union.
+
+The selection uses containment of intersecting copies with comparable
+scales in an enlarged copy. The volume of a translated dilate scales
+by the dilation factor to the power `d`.
+-/
 
 public section
 

@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Correspondence.Graded.GraphFunctor
 public import ReasLib.AlgebraicGeometry.Correspondence.GradedCategory.Linear
 public import ReasLib.CategoryTheory.Idempotents.Karoubi.Linear
 
+/-!
+# Imports for functors to Chow motives
+
+This module brings together the degree-zero graph and graded correspondence
+imports with the Karoubi-envelope model of Chow motives. It also re-exports
+the categorical imports for linearity and idempotent completion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Idempotents

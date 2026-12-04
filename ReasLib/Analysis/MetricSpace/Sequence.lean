@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Ziyu Wang, Zaiwen Wen, Yifan Bai, Qiming Dai
+-/
+
 module
 public import Mathlib.Topology.UrysohnsLemma
 import Lean.Elab.Tactic.Omega
@@ -20,6 +26,27 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Tactic.Positivity
 public import ReasLib.Algebra.Order.Ring.Abs
+
+/-!
+# Sequences in metric spaces
+
+This module relates epsilon–index definitions of convergence, Cauchy sequences,
+and subsequential limits to the filter and completeness formulations. It also
+characterizes convergence in Euclidean space and in the complex numbers
+coordinatewise, identifies uniform convergence on a compact interval with
+convergence in the sup metric, and characterizes closure by convergent sequences.
+
+If successive distances tend to zero, the set of cluster points of a sequence
+in a compact metric space is connected. In a finite-dimensional real normed
+space, a bounded sequence with successive differences tending to zero has a
+compact, connected cluster set.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 1, Section 1.1.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 @[expose] public section
 

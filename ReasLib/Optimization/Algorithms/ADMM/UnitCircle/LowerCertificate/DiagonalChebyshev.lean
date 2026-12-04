@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.ChebyshevTree
@@ -6,6 +12,16 @@ public import ReasLib.Algebra.Polynomial.RatLaurentChebyshevCache
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.RationalData
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.PolynomialData
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientCoefficients
+
+/-!
+# Chebyshev expansion of the shifted diagonal quotient
+
+The diagonal Laurent quotient is reordered so that terms with opposite
+exponents can be paired. Their numerator sums give the nonconstant Chebyshev
+weights, and the degree-zero weight incorporates the shift by the margin
+\(\kappa\). The checked transform identifies evaluation of the resulting
+real polynomial with evaluation of the rational diagonal test polynomial.
+-/
 
 @[expose] public section
 

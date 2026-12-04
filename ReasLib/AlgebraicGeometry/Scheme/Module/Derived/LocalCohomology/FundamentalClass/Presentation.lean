@@ -10,6 +10,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Basis.Morphisms
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.LocalCohomology.FundamentalClass.EquationPresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# Geometric charts for the local cohomology fundamental class
+
+A `Presentation` for a closed immersion is either an affine equation chart with a
+fixed number of generators or an open disjoint from the closed support. Its carrier
+is the ambient open in either case.
+
+The `PresentationCategory` has inclusions of carriers as morphisms, and
+`presentationFunctor` sends each chart to its carrier in the category of opens.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace

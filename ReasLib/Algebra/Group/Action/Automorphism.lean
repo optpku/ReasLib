@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Action.Concrete
 public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+/-!
+# Automorphisms of group actions
+
+For a group `G` acting on a set `S`, `gSetAut G S` is the subgroup of
+permutations of `S` that commute with every action permutation. Membership in
+this centralizer is equivalent to `G`-equivariance, and
+`autMulEquivGSetAut` identifies it with the automorphism group of the action
+as an object in the category of `G`-sets.
+
+An equivariant bijection between two `G`-sets induces a group isomorphism
+between their permutation centralizers by conjugation.
+-/
 
 @[expose] public section
 

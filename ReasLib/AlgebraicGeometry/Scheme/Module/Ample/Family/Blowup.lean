@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Family.EffectiveCartier
 
+/-!
+# Blowups and ample families
+
+This module reexports the blowup material and the setup relating ample
+families on schemes to effective Cartier divisors. Its imports cover the
+universal property of blowups in ideal sheaves, admissible blowup centers
+disjoint from a chosen open, and the open complements of effective Cartier divisors.
+-/
+
 @[expose] public section
 
 open CategoryTheory

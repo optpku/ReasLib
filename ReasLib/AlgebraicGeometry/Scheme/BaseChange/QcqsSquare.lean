@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Quasi-compact and quasi-separated pullback squares
+
+The predicate `IsQcqsPullbackSquare` packages a Cartesian square of schemes
+together with quasi-compactness and quasi-separatedness of all four vertices.
+`IsQcqsPullbackSquare.ofIsPullback` builds this witness from a pullback proof when
+the vertex properties are available as typeclass instances.
+-/
+
 @[expose] public section
 
 namespace AlgebraicGeometry

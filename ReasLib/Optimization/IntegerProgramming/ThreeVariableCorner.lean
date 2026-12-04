@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CornerPolyhedron
@@ -11,6 +17,26 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# A corner polyhedron for a three-variable integer program
+
+This module enumerates the integer feasible points of a three-variable system
+and defines its Gomory corner polyhedron from an eight-variable tableau. It
+shows that five inequalities describe the projection onto the three nonbasic
+coordinates by identifying that region with the convex hull of projected
+lattice points.
+
+An affine change of variables expresses the original-coordinate inequality
+system as the inverse image of the region of nonnegative modular coordinates
+whose sum is at least two. This region is the convex hull of the simplices with
+positive even coordinate sum.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 6.1 and 6.5.
+-/
 
 open scoped BigOperators
 

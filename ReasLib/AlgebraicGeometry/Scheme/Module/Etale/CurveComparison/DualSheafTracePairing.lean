@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Root
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NormalizedYonedaTrace
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 
+/-!
+# Roots-of-unity coefficients and trace
+
+This module reexports infrastructure for Hom with roots-of-unity coefficients
+on the small étale site, including finite locally constant sheaves and
+comparisons of augmented resolutions. It also exposes normalized trace
+infrastructure and maps on Ext for use in pairings.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open AlgebraicGeometry AlgebraicGeometry.Scheme

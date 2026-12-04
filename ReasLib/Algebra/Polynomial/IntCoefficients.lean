@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.HomogeneousHorner
@@ -16,6 +22,21 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
+
+/-!
+# Dense integer polynomial coefficients
+
+`Polynomial.Int` represents coefficients as integer lists in ascending degree order.
+It provides zero-padded arithmetic, convolution, and Horner evaluation, together with
+lemmas relating these operations to coefficient lookup and rational casting.
+
+For a polynomial of degree at most `n`, `affine` computes the integer coefficients
+obtained by substituting `A / S + (B / S) * X` and clearing the denominator `S^n`
+when `S ≠ 0`. The module proves bounds on the resulting coefficients and gives a
+homogeneous Horner formula for evaluating the transformed list at an integer base.
+For two lists of the same length whose coefficients have absolute value at most `M`,
+equal Horner encodings at a base greater than `2 * M` imply equality of the lists.
+-/
 
 @[expose] public section
 

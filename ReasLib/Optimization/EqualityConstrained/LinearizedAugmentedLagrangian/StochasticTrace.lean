@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Evaluation counts for a stochastic linearized augmented Lagrangian run
+
+Each SPIDER refresh uses `B` stochastic-gradient evaluations. A recursive
+update uses the same `b` samples at two consecutive primal points and costs
+`2 * b` evaluations. Each transition evaluates the constraint Jacobian at the
+current point, solves one linear system, and evaluates the constraint at the new
+point. A prefix of length `K` therefore uses `K + 1` constraint evaluations
+when the initial residual is included.
+-/
 
 public section
 

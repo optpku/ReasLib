@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.ErgodicWeights
@@ -15,6 +21,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Projected subgradient rates for strongly convex objectives
+
+For strong convexity modulus `σ > 0` and step size `2 / (σ (n + 1))`,
+the best iterate and the average weighted linearly by iterate index both
+have objective gaps bounded by `2 L_f² / (σ (k + 1))`, where `L_f` bounds
+the subgradient norms. Quadratic growth gives corresponding bounds on the
+distance to a minimizer. The module also gives iteration counts sufficient
+for a prescribed objective accuracy.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

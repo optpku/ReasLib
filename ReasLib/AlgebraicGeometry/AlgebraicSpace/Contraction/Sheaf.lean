@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Contraction.Functor
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+/-!
+# Sheaf theory for contraction functors
+
+This module reexports the contraction functor setup on locally Noetherian
+test schemes together with sheaves on Grothendieck sites. The sheaf
+condition asks that compatible local sections glue uniquely along covers.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

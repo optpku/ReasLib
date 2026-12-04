@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import ReasLib.LinearAlgebra.Matrix.ConjugateFamily
+
+/-!
+# Matrix-weighted Gram–Schmidt
+
+The unnormalized Gram–Schmidt recurrence subtracts the projections onto the
+earlier directions using the bilinear form `(x, y) ↦ xᵀ G y`. Each prefix
+spans the same subspace as the corresponding input prefix, for any real weight
+matrix and input family.
+
+When the weight is positive definite and the inputs are linearly independent,
+the resulting directions are nonzero and pairwise orthogonal for the weighted
+form, hence conjugate with respect to the weight matrix.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 4.
+-/
 
 public section
 

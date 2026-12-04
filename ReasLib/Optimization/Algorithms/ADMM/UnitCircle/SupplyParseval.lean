@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.FourierOperators
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagOperator
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.SupplyAlgebra
+
+/-!
+# Parseval identity for the discounted ADMM supply
+
+Each bilateral lag pairing is the Haar integral of the real part of its
+Fourier integrand, with both directions of every lag retained in the
+multiplier. Summing the block pairings expresses the time-domain supply as
+the negative integral of the supply symbol's quadratic form minus the
+weighted squared norm of the discounted difference of the second state
+component.
+-/
 
 @[expose] public section
 

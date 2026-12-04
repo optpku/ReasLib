@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Prod
+
+/-!
+# Integral bounds for functions of independent pairs
+
+For independent random variables, consider a nonnegative function of the pair.
+Suppose its sections are almost everywhere integrable under the second marginal
+law, and their integrals are bounded almost everywhere by a function integrable
+under the first marginal law. The function of the pair is then integrable, and
+its expectation is bounded by the integral of that upper bound.
+-/
 
 public section
 

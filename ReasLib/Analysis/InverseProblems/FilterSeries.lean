@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 import Mathlib.Analysis.Normed.Lp.lpHolder
@@ -6,6 +12,23 @@ import ReasLib.Analysis.Normed.Operator.BoundedLinearMap
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import ReasLib.Analysis.InnerProductSpace.SingularSystem
 public import ReasLib.Analysis.InverseProblems.SpectralFilter
+
+/-!
+# Singular-system filter series
+
+A spectral filter weights each left singular coefficient of the datum by
+`w (σ ^ 2) / σ` and uses it as a coefficient of the corresponding right singular vector.
+A pointwise `HasSum` condition specifies when an operator realizes this series,
+including the specialization to the Tikhonov filter.
+
+A uniform bound on the scalar weights gives a bounded diagonal map on square-summable
+coefficients and hence a continuous linear reconstruction operator. Applying this
+construction at each parameter yields a reconstruction family.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapters 2 and 7.
+-/
 
 public section
 

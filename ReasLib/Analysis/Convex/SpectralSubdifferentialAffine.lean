@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Spectrum
@@ -12,6 +18,19 @@ public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.Analysis.Normed.Group.Submodule
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Subgradients of the largest eigenvalue of an affine matrix family
+
+For the symmetric matrix family `x ↦ A₀ + ∑ i, x i • A i`, a unit eigenvector
+`y` for the largest eigenvalue at `x` gives a subgradient of the largest-eigenvalue
+function at `x`. Its `i`th coordinate is the quadratic form of `A i` at `y`.
+The result pulls the rank-one spectral subgradient back along the affine map.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

@@ -16,6 +16,15 @@ public import Mathlib.RingTheory.Ideal.Prod
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import ReasLib.RingTheory.KrullDimension.Fiber.MinimalPrime
 
+/-!
+# Imports for decompositions over Henselian local rings
+
+This module re-exports the theory of Henselian rings, including the lifting of
+simple roots from the residue field of a Henselian local ring, and the basic
+theory of étale algebras. It also brings together the algebra structures on
+products, ideals lying over a given ideal, and the topology of prime spectra.
+-/
+
 @[expose] public section
 
 universe u

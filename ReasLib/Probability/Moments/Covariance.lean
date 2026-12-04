@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Monovary
@@ -10,6 +16,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Covariance of real random variables
+
+Independent random variables are uncorrelated under the relevant integrability
+hypotheses. Covariance expands bilinearly for finite affine combinations, and
+its square is bounded by the product of the variances for square-integrable
+variables. Equality holds exactly when the variables satisfy a nontrivial
+affine relation almost surely.
+
+The module also expresses covariance as half the integral of a product of
+pairwise differences under the product law. This gives nonnegative covariance
+for functions that vary in the same direction, including two nondecreasing
+functions of a common real random variable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 5 and 17.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

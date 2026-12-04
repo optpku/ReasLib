@@ -1,4 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
+
+/-!
+# Locality of optimization oracles
+
+`OptimizationOracle.IsLocal` requires identical answers at a query
+whenever the data of two problem instances agree near that query.
+The relation supplied to the predicate specifies what counts as local
+agreement for the problem and query types.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*
+  (2018), Chapter 1.
+-/
 
 universe u v w
 

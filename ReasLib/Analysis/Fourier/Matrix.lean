@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -8,6 +14,25 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import ReasLib.LinearAlgebra.Matrix.Vec
+
+/-!
+# Discrete Fourier matrices
+
+For positive length `n`, the normalized Fourier matrix has entries given by
+powers of `exp(-2πi/n)` scaled by `1 / √n`. It is unitary, so its conjugate
+transpose gives the normalized inverse and its action preserves Euclidean inner
+products and norms. The unnormalized transform moves the normalization to the
+inverse, which has the positive phase and a factor of `1 / n`.
+
+`fourierDiagonalProjection` retains the diagonal in Fourier coordinates and
+transforms back. The two-dimensional transforms act on rectangular arrays by
+Fourier matrices on the two axes. On vectorized arrays the forward transform is
+the Kronecker product of those matrices.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

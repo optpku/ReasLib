@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -11,6 +12,35 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticSchedule
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.UniformOutput
 public import ReasLib.Probability.PMF.Uniform
+
+/-!
+# Safeguarded restarts of finite stopped corrected attempts
+
+A safeguarded restart consists of scheduled corrected attempts with
+independent selector and finite-record pairs. Each selector is uniform
+and independent of its own attempt record. An attempt succeeds if
+its primal path stays in the localization set through the terminal
+endpoint, so an exit on the final transition counts as failure.
+
+The first accepted attempt is a hitting index, with value infinity if no
+attempt succeeds. The one-based attempt count includes the accepted
+attempt, and the returned primal point and multiplier use that attempt's
+selector index plus one.
+-/
+
+/-!
+# Safeguarded restart of finite stopped attempts
+
+`StoppedSafeguardedRestart` packages a countable family of independent
+attempt-selector records. Each selector is uniform on `1, …, K - 1`
+and is independent of its attempt. An attempt succeeds when it remains
+active through the horizon.
+
+The first accepted index is the first success, with an infinite value
+if all attempts fail. The returned primal-dual pair comes from the successor
+of the selector of the accepted attempt. The work charged to an attempt
+counts the transitions it actually executes and is bounded by the horizon.
+-/
 
 public section
 

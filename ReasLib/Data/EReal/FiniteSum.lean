@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Xuran Sun, Qiming Dai, Yunfei Zhang, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.EReal.Operations
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.EReal.Inv
+
+/-!
+# Finite sums of extended reals
+
+These lemmas track when a finite sum avoids either infinity and when a summand of
+positive infinity forces the whole sum to be positive infinity. If all summands are
+finite, the sum is the coercion of the sum of their real values.
+
+The module also treats negation and nonnegative scaling under finiteness hypotheses,
+and splits a real upper bound on a nonempty sum into real upper bounds for the
+individual summands whose sum equals the original bound.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapters 8 and 9.
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 4, 5, 9, and 17.
+-/
 
 @[expose] public section
 

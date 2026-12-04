@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.TotalVariation.Coupling
@@ -10,6 +16,22 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.TFAE
+
+/-!
+# Total variation convergence of irreducible Markov kernels
+
+For a discrete Markov kernel irreducible with respect to counting
+measure and admitting an invariant probability distribution, aperiodicity
+is equivalent to convergence to that distribution in total variation.
+The module proves equivalent formulations for convergence from some
+state, from every state, and from every initial probability law.
+The forward implication uses a coupling that keeps the two coordinates
+together after they meet.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

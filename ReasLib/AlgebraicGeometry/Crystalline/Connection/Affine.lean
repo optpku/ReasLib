@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Coefficients
 
+/-!
+# Square-zero geometry for affine crystalline connections
+
+For an affine thickening with divided powers, the module describes the base and
+closed-fibre maps of the square-zero extension by relative divided-power
+differentials. The base map comes from the inclusion of the original ring into
+the extension, and the closed-fibre map uses the identification of the extended
+quotient with the original quotient.
+-/
+
 @[expose] public section
 open KaehlerDifferential.DeRham
 open AlgebraicGeometry CategoryTheory

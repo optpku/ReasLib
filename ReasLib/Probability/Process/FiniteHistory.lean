@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Filtration
@@ -5,6 +11,23 @@ public import ReasLib.Probability.Process.Filtration
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import Mathlib.Probability.Process.Predictable
 public import ReasLib.MeasureTheory.MeasurableSpace.FactorsThrough
+
+/-!
+# Finite process histories and predictability
+
+The σ-algebra of the first `n` coin tosses is the pullback along their history
+tuple. A natural-valued process is strongly predictable for this filtration
+exactly when its initial value is constant across samples and its value at
+`n + 1` depends only on the first `n` tosses.
+
+For general processes, finite-history events are fibers of tuples of evaluations.
+The module relates their measurability to the generated filtration and gives
+identities for appending or slicing a history at a present value.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

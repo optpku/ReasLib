@@ -10,6 +10,13 @@ public import ReasLib.RingTheory.DividedPowers.Envelope
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.Nilpotent.Defs
 
+/-!
+# Adic completion and divided-power envelopes
+
+This module re-exports relative divided-power envelope diagrams ( `B ⟶ D ⟶ B ⧸ J` ),
+together with the algebra of adic completions and definitions for nilpotent elements.
+-/
+
 @[expose] public section
 
 universe u

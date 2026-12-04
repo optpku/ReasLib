@@ -9,7 +9,26 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Discounted bilateral sequences for ADMM
+
+A real coordinate sequence is multiplied by `α ^ k` at time `k`, cast to
+the complex numbers and extended by zero at negative indices. Summability of
+the weighted squared coordinate norms gives a bilateral complex `ℓ²` sequence
+for Fourier analysis.
+
+The embedding respects addition, subtraction and real scalar multiplication.
+Its squared norm is the sum of the weighted squares of that coordinate, and
+summing over coordinates recovers the total weighted energy.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

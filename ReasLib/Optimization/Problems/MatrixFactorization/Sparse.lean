@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.InformationTheory.Hamming
 public import ReasLib.Optimization.Problems.MatrixFactorization
 public import ReasLib.Set.Indicator
+
+/-!
+# Sparse nonnegative matrix factorization
+
+The hard-constrained objective is the Frobenius loss on nonnegative factors
+whose counts of nonzero entries meet separate budgets. In the penalized
+objective, the loss is augmented by a weighted count for each factor.
+Both objectives use extended-real indicators to enforce nonnegativity.
+-/
 
 public section
 

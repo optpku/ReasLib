@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polytope
@@ -15,6 +21,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Mixed-integer formulations of separable piecewise-linear objectives
+
+A separable objective sums functions of the individual coordinates. For
+a polytope contained in a box, suppose each coordinate function is affine
+on a finite cover of its coordinate interval. An extended mixed-integer
+linear formulation uses binary interval selectors and convex combination
+weights for the polytope. Lifting a feasible point and projecting a feasible
+extended point both preserve the objective value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 open scoped BigOperators
 

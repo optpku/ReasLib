@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommArithmeticTate
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.OppositeFiniteCharacterSheaf
 
+/-!
+# Arithmetic Tate coefficients and opposite character modules
+
+This module re-exports the arithmetic Tate coefficient setup for finite
+rings and the opposite character construction. The additive characters of
+a left module carry an action of the opposite ring by precomposition with
+left scalar multiplication. This action gives the coefficient handedness
+used for arithmetic dual sheaves.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -12,6 +13,22 @@ public import ReasLib.Optimization.IntegerProgramming.MixedGomoryCut
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Quotient.Basic
+
+/-!
+# A Farkas certificate for mixed-integer equations
+
+A rational equality system with an integer block and a continuous block is
+infeasible exactly when a row multiplier makes the integer-block coefficients
+integral, annihilates the continuous block, and gives a nonintegral
+right-hand side. The proof eliminates the continuous variables by quotienting
+out the range of their coefficient matrix and applies the integer
+infeasibility certificate to the resulting system.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.6.
+-/
 
 public section
 

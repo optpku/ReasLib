@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.RingTheory.Length
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 
+/-!
+# A plane intersection in a formal power series ring
+
+In `ℂ[[x, y, z, w]]`, the ideal `(xz, xw, yz, yw)` defines the union of the
+coordinate planes `x = y = 0` and `z = w = 0`. The ideal `(x - z, y - w)`
+defines the diagonal plane. The two ideals provide the quotient rings for studying
+the higher Tor groups of this intersection.
+-/
+
 @[expose] public section
 
 open CategoryTheory

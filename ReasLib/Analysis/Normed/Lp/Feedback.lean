@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.Truncation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
+
+/-!
+# Causal feedback stability on ℓ²
+
+`CausalFeedback.StableAt` says that every square-summable forcing produces
+a square-summable solution of the feedback equation at a given parameter.
+Uniqueness on finite prefixes, a prefix bound on the feedback map, and a
+uniform a priori gain bound let stability pass to a nearby parameter.
+Starting from the unperturbed equation, finitely many such steps give
+stability at full feedback.
+-/
 
 @[expose] public section
 

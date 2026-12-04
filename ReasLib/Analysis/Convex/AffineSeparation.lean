@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Separation
@@ -7,6 +13,15 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Failure of weak separation for closed affine subspaces
+
+Every infinite-dimensional real Hilbert space contains two disjoint
+closed affine subspaces that admit no weak separation. The construction
+uses closed linear subspaces whose sum is nonclosed, a point in the
+closure outside the sum, and the orthogonal complement of that closure.
+-/
 
 open scoped Pointwise InnerProductSpace
 

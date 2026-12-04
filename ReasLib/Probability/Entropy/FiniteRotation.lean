@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy.Dynamical
 public import ReasLib.Probability.UniformOn
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 import Mathlib.Data.ZMod.Basic
+
+/-!
+# Entropy of finite cyclic rotations
+
+Right translation on `ZMod n` by a natural-number residue has `n`-fold
+iterate equal to the identity. When `n` is nonzero, the translation has zero
+Kolmogorov–Sinai entropy for the uniform probability measure, by the
+vanishing result for finite measurable spaces.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
@@ -6,6 +12,25 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Set.Basic
+
+/-!
+# Subgradient and supergradient inequalities
+
+`is_subgradient_at` expresses affine lower support by an algebraic dual
+functional at a point in the effective domain of an extended-real function.
+The support inequality can be checked on the effective domain and specializes
+to the real supporting inequality for real-valued functions.
+
+For real coordinate vectors, the module defines lower and upper affine supports
+on a comparison set. A whole-space subgradient also gives a lower bound along
+the ray in its own direction.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapter 8.
+-/
 
 @[expose] public section
 

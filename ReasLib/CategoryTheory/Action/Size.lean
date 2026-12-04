@@ -11,6 +11,17 @@ public import ReasLib.CategoryTheory.Action.StableSubset
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.SetTheory.Cardinal.Basic
 
+/-!
+# Cardinal bounds for group actions
+
+The size of a `G`-set is the supremum of `ℵ₀`, the cardinality of `G`,
+and the cardinality of its underlying set. Size is invariant under equivariant
+isomorphism and can only decrease on passing to a stable subset.
+
+`Action.sizeLE κ` defines the isomorphism-closed object property of having
+size at most `κ`. The module also defines the cardinal bound `κ ^ ℵ₀`.
+-/
+
 @[expose] public section
 
 noncomputable section

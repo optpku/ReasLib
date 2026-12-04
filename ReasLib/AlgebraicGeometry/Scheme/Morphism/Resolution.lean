@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Modification
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
+/-!
+# Resolutions of singularities
+
+For a Noetherian integral scheme, a resolution of singularities is a proper
+birational morphism from a regular integral scheme. The class `IsResolution`
+packages this as a modification together with regularity of the source and
+provides that regularity as an instance.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

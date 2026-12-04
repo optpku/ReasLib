@@ -8,6 +8,16 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Limits
 
+/-!
+# Ring limits of diagrams of commutative rings
+
+For a diagram of commutative rings, the limit of its underlying diagram in
+`RingCat` has commutative multiplication. The module transfers commutativity
+from the pointwise limit along the canonical limit isomorphism, giving both
+a `CommRing` instance on the chosen ring limit and a `Fact` expressing its
+multiplicative commutativity.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib
 public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+/-!
+# Differentiation rules for real functions
+
+This module gives pointwise derivative formulas for squares, affine maps,
+and the square root at positive points. It also records both differentiability
+and derivative formulas for constant multiples, sums, products, quotients, and
+compositions. The quotient rule uses nonvanishing of the denominator on a
+set containing the point, and the chain rule also has a `HasDerivAt` formulation.
+-/
 
 @[expose] public section
 namespace Real

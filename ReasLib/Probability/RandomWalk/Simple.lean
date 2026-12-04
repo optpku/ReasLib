@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Rademacher
@@ -7,6 +13,23 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Tactic.NormNum
+
+/-!
+# Absolute displacement and local time of the simple random walk
+
+The walk starts at zero and takes independent steps with the symmetric
+Rademacher law. Its position at time `n` has the law of a sum of `n`
+independent signs.
+
+The expected absolute position at time `n` equals the expected local
+time at zero before `n`, hence the sum of the return probabilities over
+those times. Odd times contribute zero and the even times give normalized
+central binomial coefficients.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 10.
+-/
 
 public section
 

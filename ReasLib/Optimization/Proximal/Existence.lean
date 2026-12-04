@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Optimality
@@ -12,6 +18,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# Proximal minimizers and finite Moreau envelopes
+
+Lower semicontinuity and coercivity give attainment of the proximal
+objective on a proper metric space. On a proper real inner product space,
+proper convex functions yield coercive proximal objectives, and the
+quadratic term forces uniqueness. Thus a proper lower semicontinuous
+convex function has a singleton proximal set at every base point.
+
+For a positive parameter the Moreau envelope of a proper lower semicontinuous
+convex function on a real normed space is finite and convex. An affine
+minorant gives a finite lower bound, and evaluation at a point in the effective
+domain gives a finite upper bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

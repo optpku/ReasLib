@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.AdequateCategory
 
+/-!
+# Adequate module sheaves
+
+This module re-exports the categorical framework for adequate module sheaves
+on standard scheme sites, organized around the full subcategory specified by
+adequacy.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

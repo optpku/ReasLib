@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
@@ -9,6 +15,22 @@ import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Likelihood for a vector of Poisson counts
+
+The likelihood is the product of the Poisson masses at the observed counts.
+At positive rates, its negative logarithm is the sum of the terms
+`λ i - d i * log (λ i)` plus a constant given by the log-factorials of the counts.
+For positive counts the objective is strictly convex on the positive orthant
+and has the observed count vector as its unique minimizer. That vector also
+maximizes the likelihood over all nonnegative rate vectors, including when
+some counts vanish.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 4.
+-/
 
 public section
 

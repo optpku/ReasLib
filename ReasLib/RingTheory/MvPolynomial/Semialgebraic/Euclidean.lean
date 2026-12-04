@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fin.Tuple.Basic
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Function
 import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Semialgebraicity in Euclidean coordinates
+
+For subsets of real Euclidean space, semialgebraicity of the coordinate pullback
+is equivalent to a finite presentation by polynomial equalities and strict
+inequalities evaluated on the underlying tuples.
+
+For a function with values in `WithTop ℝ`, semialgebraicity is expressed through
+its finite-valued graph, with the input in the first coordinates and the real
+output in the last coordinate.
+-/
 
 public section
 

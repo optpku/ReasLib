@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+
+/-!
+# Frequency assignment as graph coloring
+
+A graph models conflicts between transmitters, with adjacent vertices required
+to receive distinct frequencies. A feasible assignment drawn from `k`
+frequencies is equivalent to a proper `k`-coloring. For a finite graph, the
+least feasible frequency count is its chromatic number, expressed as a natural
+number.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 2.
+-/
 
 public section
 

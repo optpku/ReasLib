@@ -8,6 +8,17 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
+/-!
+# Lower integrals as suprema of simple minorants
+
+Integrating a finite sum of weighted indicators of measurable subsets
+gives the sum of the coefficients times the corresponding set measures.
+For an extended nonnegative function on a null-measurable set, its
+restricted lower integral is the supremum over such simple functions
+bounded by it pointwise on the set, provided the function is
+almost everywhere measurable for the restricted measure.
+-/
+
 @[expose] public section
 
 namespace MeasureTheory

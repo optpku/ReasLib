@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme.Pullback
 
+/-!
+# Imports for iterated zero schemes
+
+This module re-exports `ZeroScheme.Pullback`. Its imports provide the theory of
+zero schemes of sections, functoriality of ideal sheaves, and pullback of
+invertible modules for studying successive vanishing conditions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

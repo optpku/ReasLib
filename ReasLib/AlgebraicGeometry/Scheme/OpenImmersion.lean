@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Restrict
 
+/-!
+# Closed complements of open immersions
+
+For an open immersion `f : X ⟶ Y`, `Scheme.Hom.closedComplement f` is the
+subset of points of `Y` outside the open image of `f`. It is closed in the
+underlying topological space of `Y` because that image is open.
+-/
+
 @[expose] public section
 
 open CategoryTheory

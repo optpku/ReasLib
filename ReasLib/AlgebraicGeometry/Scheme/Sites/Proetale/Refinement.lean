@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale
 public import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 
+/-!
+# Foundations for refinements of pro-étale coverings
+
+This module re-exports bounded presentations of the big pro-étale site,
+whose selected coverings represent ambient pro-étale coverings up to
+combinatorial equivalence. It also exposes the Mathlib machinery for scheme
+coverings defined by a property of their morphisms.
+-/
+
 @[expose] public section
 
 universe u w

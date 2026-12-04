@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming.Duality
@@ -7,6 +13,20 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Linear programming over a capped simplex
+
+The feasible vectors have total mass one and satisfy `0 ≤ y j ≤ x j` for
+each coordinate. This module represents these constraints as matrix
+inequalities by splitting the mass equality into two inequalities.
+
+The dual has a free multiplier for the mass equality and nonnegative
+multipliers for the coordinate caps. The module transfers feasibility and
+objective values between this dual and the matrix dual. For a nonempty
+capped simplex, a minimizing dual pair has a feasible primal vector
+attaining the same objective value.
+-/
 
 public section
 

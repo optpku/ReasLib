@@ -14,3 +14,13 @@ public import ReasLib.RingTheory.Catenary.Quotient
 public import ReasLib.RingTheory.Catenary.Local
 public import ReasLib.RingTheory.Catenary.MinimalPrime
 public import ReasLib.RingTheory.Catenary.DimensionFunction
+
+/-!
+# Catenary and universally catenary rings
+
+This module re-exports catenarity of prime spectra and universal catenarity,
+which requires all finite-type algebras over a Noetherian ring to be catenary.
+It gathers results on localization, quotients, and finite-type algebras, criteria
+using localizations and minimal-prime quotients, and the connection with
+dimension functions on prime spectra.
+-/

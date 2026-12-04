@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
 public import Mathlib.Analysis.Convex.Strong
+
+/-!
+# Strongly convex objectives with Lipschitz Hessians
+
+`ConvexAnalysis.IsStrongConvexC3Objective` packages three-times continuous
+differentiability, whole-space strong convexity with positive modulus
+`σ₂`, and a global Hessian Lipschitz constant `L₃`. The module relates this
+class to the objective-class notation and gives the corresponding bound
+on the operator norm of the difference of two Hessians.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 5.
+-/
 
 public section
 

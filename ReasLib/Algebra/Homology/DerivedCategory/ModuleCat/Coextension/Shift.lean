@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Shift.Adjunction
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 
+/-!
+# Shifts and derived change of scalars
+
+This module re-exports the derived extension–restriction adjunction and
+the infrastructure for derived coextension, the right adjoint to derived
+restriction. It also exposes the categorical construction that transfers
+compatibility with shifts across an adjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

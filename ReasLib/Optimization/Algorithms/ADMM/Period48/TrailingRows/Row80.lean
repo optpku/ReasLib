@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointCertificate
+
+/-!
+# Midpoint certificate for elimination row 80
+
+The integer lists give columns 48 through 95 of row 80 from the initial
+matrix `j0` through 48 steps of fraction-free elimination. Each update scales
+the preceding row by the current pivot, subtracts a multiple of the pivot row,
+and divides by the preceding divisor. The final list verifies the right half
+of the recorded midpoint row. The symmetry check for its left half gives the
+full row equality `row_checked` with `stageMid`.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,20 @@ public import Mathlib.AlgebraicGeometry.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 
+/-!
+# Presheaves of sections of pullback modules
+
+For a module sheaf `ℱ` on a scheme `S`, `PullbackSections.over` is the
+presheaf of abelian groups on schemes over `S` that sends `f : T ⟶ S` to
+`Γ(T, f^*ℱ)`. Its restriction maps come from pullback of sections and the
+compatibility of module pullback with composition.
+
+Given a functor into the category of schemes over `S`,
+`PullbackSections.modulePresheaf` equips these groups with their module
+structures over the presheaf of global functions. Restriction of sections is
+semilinear for the corresponding pullback of global functions.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

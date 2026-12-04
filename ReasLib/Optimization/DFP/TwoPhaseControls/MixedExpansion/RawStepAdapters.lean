@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import all ReasLib.Optimization.DFP.AbstractSecantStep
 import all ReasLib.Optimization.DFP.TwoPhaseControls
+
+/-!
+# Raw DFP steps in independent-radius coordinates
+
+For each phase, the raw two-dimensional DFP step agrees with the normalized
+metric and gradient formulas on the corresponding diagonal input state.
+The identities assume positive-definite metric and secant matrices, a
+positive step parameter, a nonzero gradient, and a nonzero radius. The
+second-phase identity also carries the incoming gradient scale through to
+the outgoing gradient.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Sites.Whiskering
 public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 
+/-!
+# Sheaf composition on the small étale site
+
+This module re-exports sheaf whiskering and universe lifts for groups and
+commutative rings. It also exports the commutative-ring-valued structure
+presheaf, which assigns to each étale chart the global sections of its
+structure sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

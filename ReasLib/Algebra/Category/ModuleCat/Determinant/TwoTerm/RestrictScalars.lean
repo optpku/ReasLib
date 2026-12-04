@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Determinant.RestrictScalars
 public import ReasLib.Algebra.Category.ModuleCat.Determinant.TwoTerm
 
+/-!
+# Two-term determinants and restriction of scalars
+
+This module brings together the determinant and canonical-element constructions
+for cochain complexes, the construction of two-term complexes from module
+morphisms, and the projection from a module determinant to an exterior power.
+It also re-exports the maps on exterior algebras and exterior powers associated
+to restriction of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

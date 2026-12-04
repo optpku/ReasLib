@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -12,6 +13,18 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite-prefix Lyapunov bounds for corrected LALM
+
+The finite-prefix data record a Lyapunov sequence and squared step and estimation
+errors, with endpoint bounds and descent inequalities at positive indices.
+The data restrict to a shorter prefix given a lower bound at its new endpoint.
+
+Summing the descent inequalities controls the positive-index step energy by the
+initial Lyapunov gap and the weighted error sum, with each error counted at most
+twice. The radius bound on step zero then gives a bound on total step energy.
+-/
 
 public section
 

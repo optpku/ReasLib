@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.Conjugate.FenchelYoung
 public import ReasLib.Order.Minimizer
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Dual optimality for the two-block ADMM problem
+
+The two block subproblems add affine terms obtained by applying the constraint
+adjoints to the multiplier. By Fenchel–Young equality, minimizing one of these
+subproblems is equivalent to the canonical double-dual image of the minimizer
+belonging to the corresponding conjugate subdifferential. The dual optimality
+condition is thus equivalent to finding both block minimizers at the next
+multiplier with the prescribed residual update.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

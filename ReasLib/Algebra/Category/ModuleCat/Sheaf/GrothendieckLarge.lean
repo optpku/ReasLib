@@ -16,6 +16,22 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 
+/-!
+# Grothendieck abelian categories of modules on large sites
+
+For a category with objects in universe `u` and morphisms in universe `v`, this file
+works with rings and modules in universe `max u v`. For a presheaf of rings, the
+coproduct of the free module presheaves on the universe-lifted representables is a
+generator. Maps from each free module presheaf correspond to sections at the
+representing object, so these maps detect equality of morphisms. Exactness of
+filtered colimits is transferred from presheaves of abelian groups.
+
+For a sheaf of rings on a Grothendieck site, module sheafification gives a
+generator and transfers exactness of filtered colimits. Both module categories
+are therefore Grothendieck abelian and have enough injectives. The file also
+provides an instance giving injective resolutions of sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

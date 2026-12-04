@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Coordinate inclusion of relative affine spaces
+
+`AlgebraicGeometry.AffineSpace.standardInclusion` gives the morphism from relative
+affine `m`-space to relative affine `(m + n)`-space over a scheme `S`. Its
+coordinate functions are the source coordinates in the first `m` positions and zero
+in the final `n` positions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

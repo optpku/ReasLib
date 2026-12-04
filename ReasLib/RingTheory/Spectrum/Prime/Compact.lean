@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import ReasLib.Topology.Compactness.Basic
 
+/-!
+# Quasi-compactness of the prime spectrum
+
+`PrimeSpectrum.isQuasiCompact` shows that every Zariski-open cover of the prime
+spectrum of a commutative semiring has a finite subcover. It uses the compactness
+of the whole spectrum supplied by Mathlib's Zariski topology.
+-/
+
 @[expose] public section
 
 universe u

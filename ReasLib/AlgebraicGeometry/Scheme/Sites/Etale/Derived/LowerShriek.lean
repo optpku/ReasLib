@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.Module
 
+/-!
+# Derived étale pushforward with proper support
+
+This module sets up the passage from pushforward with proper support for
+étale module sheaves to derived categories. The source morphism is separated,
+locally quasi-finite, and locally of finite type. The imports supply the
+sheaf-level functor and the construction that sends an exact functor to a
+functor between derived categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

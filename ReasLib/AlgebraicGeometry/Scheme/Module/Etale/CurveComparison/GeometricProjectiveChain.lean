@@ -7,6 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricFiniteModel
 
+/-!
+# Finite coefficient models for geometric projective chains
+
+This module re-exports the finite geometric model setup for curves over a
+field with coefficients in a possibly noncommutative finite ring. The exports
+bring together arithmetic dual sheaves, finite and projective curve complex
+models, and the adjunction and direct image constructions for geometric
+base change.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

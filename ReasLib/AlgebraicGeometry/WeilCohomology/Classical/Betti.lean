@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical
 
+/-!
+# Classical Weil cohomology imports for Betti theory
+
+This module re-exports the classical Weil cohomology context for smooth
+projective varieties, including the coefficient field, product and point data,
+and graded Chow and cohomology algebras used to state the axioms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

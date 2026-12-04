@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.FractionClass
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 
+/-!
+# Principal-open Čech imports for local cohomology
+
+This module collects the principal-open Čech interfaces associated with a
+finite family of global sections, including restriction to their common zero
+locus. It also re-exports the natural isomorphism expressing that an exact
+additive functor commutes with homology in each degree on derived categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace

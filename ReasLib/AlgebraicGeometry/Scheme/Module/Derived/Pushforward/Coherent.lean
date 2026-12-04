@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward.B
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.Proper
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
+/-!
+# Coherent cohomology and derived pushforward
+
+This module reexports coherent sheaves of modules, cohomology sheaves and bounded
+cohomology subcategories, together with bounded-below and unbounded derived
+pushforward on ringed spaces. It also makes available Noetherian schemes and
+proper support for scheme modules, defined using the closure of their support.
+-/
+
 @[expose] public section
 
 open CategoryTheory

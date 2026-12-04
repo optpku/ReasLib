@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Data.EReal.Abs
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Borel measurability of extended-real operations
+
+Absolute value on the extended reals is Borel measurable with values in `ℝ≥0∞`.
+The sign, viewed as an extended-real-valued function, is Borel measurable by splitting
+the domain into the positive, negative, and zero regions. For a measurable
+extended-real-valued function, its absolute value, sign, positive part, and negative
+part are all measurable.
+-/
 
 public section
 

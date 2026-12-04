@@ -13,6 +13,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtensio
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.FlatMorphismShortExact
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension.ExistenceObstruction
 
+/-!
+# Module extensions and differences of flat lifts
+
+This module brings together the public imports for studying differences of flat
+lifts in short exact diagrams of first-order thickenings. These imports cover
+isomorphism classes of lifts, trivializations and pushouts of module
+extensions, and the `Ext²` obstruction associated with a prescribed
+infinitesimal map.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

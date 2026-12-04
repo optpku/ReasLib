@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.GeometricallyConne
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Reduction
 
+/-!
+# Imports for descent along Frobenius colimits
+
+This module brings together iteration of absolute Frobenius and the pullback
+imports for vector bundles and finite locally free modules over
+Frobenius-colimit structure sheaves. It also re-exports scheme reduction and
+the theory of proper morphisms, finite presentation, and geometrically
+connected fibers used in descent questions.
+-/
+
 @[expose] public section
 
 noncomputable section

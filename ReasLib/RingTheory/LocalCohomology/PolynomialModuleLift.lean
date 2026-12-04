@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Module.Rees
 public import ReasLib.RingTheory.MvPolynomial.GradedModule
 public import ReasLib.RingTheory.ReesAlgebra.Grading.PowerInclusion
 
+/-!
+# Graded polynomial modules and Rees modules
+
+This module re-exports Rees modules, whose degree-`n` pieces are the
+submodules `I^n M`, and graded multivariate polynomial modules, whose
+degree-`n` pieces tensor homogeneous polynomials of degree `n` with the
+coefficient module. It also exposes the inclusion of positive powers of
+an ideal into the ideal for use in Rees algebra grading arguments.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+/-!
+# Undirected support of directed arcs
+
+The support graph of a finite set of arcs is the simple graph obtained by
+forgetting their orientations. An undirected cycle in the arc set is a simple
+cycle in this graph, and erasing arcs preserves acyclicity.
+
+In an asymmetric digraph, each support edge comes from a unique arc. If a
+nonempty arc set has acyclic support, some arc is the only chosen arc incident
+to one of its endpoints.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 public section
 

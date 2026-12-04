@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
@@ -8,6 +14,20 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.ProperFunction
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Analysis.Normed.Group.Real
+
+/-!
+# Proximal mappings of constrained scalar linear penalties
+
+For the linear penalty `u ↦ μ * u` restricted to the nonnegative ray,
+the unique proximal point at `x` is `max (x - μ) 0`. With a finite upper
+bound, the proximal point is the projection of `x - μ` onto the interval
+between zero and that bound. An infinite upper bound recovers the ray
+formula. Both results allow any real slope.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,17 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+/-!
+# Analyticity and differentiation of recovery factors
+
+The map `AnalyticRecovery.recoveryFactors` forms a radius quotient, a shape
+quotient, and a third component copied from the spectral factor pair. If both
+input pairs are analytic at a point and both denominators are nonzero there,
+the resulting triple is analytic at that point. For a real input variable,
+the derivatives of the four factor components give an explicit derivative
+of the triple by the product and quotient rules.
+-/
 
 public section
 

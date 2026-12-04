@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -7,6 +13,22 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import ReasLib.Data.Nat.ZeroDelay
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Discounted series and removal of discounts
+
+Finite real sums with weights `α ^ (2 * k)` inherit uniform upper bounds
+as the discount `α` tends to one. For nonnegative terms, such bounds
+give summability and an upper bound on the undiscounted sum. This also
+applies to each term of a positive linear combination of nonnegative
+sequences.
+
+A delay padded with zeros multiplies the weighted sum by the weight at the
+lag. For discounts in `[0, 1]`, changing a finite prefix changes the
+weighted sum by at most the sum of the absolute prefix errors. These
+estimates also control a discounted residual from bounds on auxiliary
+supply and residual sequences.
+-/
 
 @[expose] public section
 

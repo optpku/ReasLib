@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
 
+/-!
+# Module categories and universe lifts
+
+This module re-exports the basic theory of sheaves of modules on a ringed site, including the
+abelian structure on their category, together with Mathlib's universe-lift functors for categories
+of modules over a ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

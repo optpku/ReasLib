@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Order.LocalMinOn
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Local minimizers in pseudometric spaces
+
+A feasible point is a constrained local minimizer when its value is minimal
+among feasible points in some positive-radius closed ball about it. Strict
+local minimality requires a strict inequality at every other feasible point
+in such a ball. The module also defines an isolated local minimizer by
+requiring uniqueness among the feasible local minimizers in some open ball.
+-/
 
 public section
 

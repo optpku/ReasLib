@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
 public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Étale cohomology inputs for curve realization
+
+This module re-exports small étale global sections and the section-to-stalk
+map together with sheaf cohomology and geometric base change. It gathers the
+geometric inputs for studying acyclicity on the geometric base change of a
+smooth geometrically connected curve.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.GaugePolar
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Subdifferential of the Minkowski functional
+
+At a finite point of the Minkowski functional, its vector subdifferential consists
+of the vectors in the polar set whose pairing with the point equals the functional
+value. For a closed convex set containing the origin in finite dimension, this
+gives the whole polar set at the origin and the active polar indices in the
+supremum representation at each finite point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

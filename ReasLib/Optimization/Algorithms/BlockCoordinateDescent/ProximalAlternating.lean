@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -5,6 +11,18 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.Proximal.LinearizedModel
 public import ReasLib.Optimization.Proximal.WithTop.GradientStep
+
+/-!
+# Proximal alternating linearized sweeps
+
+A sweep minimizes each block cost plus the linearized coupling and a
+positive quadratic penalty on displacement. The first subproblem fixes the
+old second block, and the second subproblem uses the updated first block.
+
+The two model minimizations are equivalent to successive forward–backward
+proximal steps. A zero-dimensional second block with zero penalty reduces
+the sweep to the first block's linearized proximal model.
+-/
 
 public section
 

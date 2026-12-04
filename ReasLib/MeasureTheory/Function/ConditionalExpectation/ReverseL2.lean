@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.ConditionalExpectation.L2
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+
+/-!
+# Reverse conditional expectation in L²
+
+On a finite measure space, the conditional expectations of a
+square-integrable real function along a decreasing sequence of
+sub-σ-algebras converge in `L²` to the conditional expectation onto
+their infimum.
+
+The squared `L²` distance between two stages equals the increase in
+mean-square error from the earlier to the later stage. The proof uses
+orthogonal projections and the measurability of a subsequential limit
+with respect to the infimum σ-algebra.
+-/
 
 public section
 

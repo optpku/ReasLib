@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.Presheaf.Basic
 public import ReasLib.CategoryTheory.Sites.Presheaf.Terminal
 public import Mathlib.CategoryTheory.Types.Basic
 
+/-!
+# Global sections of a presheaf
+
+A global section of a set-valued presheaf is a morphism from the terminal presheaf.
+`globalSectionsEval` obtains the section over an object by applying the corresponding
+component to the unique element of the singleton. Naturality makes these sections
+compatible with every restriction map.
+-/
+
 @[expose] public section
 
 universe u v w

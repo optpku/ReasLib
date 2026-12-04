@@ -12,6 +12,16 @@ public import ReasLib.NumberTheory.Automorphic.CuspForm
 public import ReasLib.NumberTheory.Automorphic.Eigenform
 public import ReasLib.NumberTheory.Automorphic.Hecke
 
+/-!
+# Unramified Hecke theory
+
+This module re-exports the adelic setup for unramified `GL₂` cusp forms,
+including finite quotient representatives for the unipotent sums, and the
+setup for Hecke operators on cusp forms of fixed character. The eigenvalue
+systems record, at each closed point of the curve, a `T` eigenvalue in the
+coefficient ring and a `U` eigenvalue in its group of units.
+-/
+
 @[expose] public section
 open AlgebraicGeometry AlgebraicGeometry.Scheme Matrix
 open Finset

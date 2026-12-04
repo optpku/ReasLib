@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Pi.Wallis
@@ -5,6 +11,19 @@ import Mathlib.Analysis.SpecialFunctions.Stirling
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The asymptotic size of the central binomial coefficient
+
+The square of `choose (2 * n) n / 4^n` equals the reciprocal of
+`(2 * n + 1) * W n`, where `W n` is the finite Wallis product.
+The Wallis limit then gives convergence of the normalized coefficient
+multiplied by `√n` to `1 / √π`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Positive homogeneity
+
+A map between types with real scalar actions is positively homogeneous if it commutes
+with multiplication by every strictly positive real scalar. The predicate
+`PositivelyHomogeneous` and its evaluation lemma require only the scalar actions.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 1.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4.
+-/
 
 public section
 

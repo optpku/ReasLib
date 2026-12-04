@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.AffineSubspace.Direction
@@ -10,6 +16,24 @@ import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Minimal representations of polyhedra
+
+In a minimal representation, independent equality rows describe the affine
+hull and inequality rows correspond bijectively to the facets. For a nonempty
+polyhedron, the number of equalities is its affine codimension.
+
+Two minimal representations of the same nonempty polyhedron have equivalent
+equality systems. After matching inequality rows by their facets, the
+corresponding inequalities differ by positive scaling and the addition of
+linear combinations of the equalities.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.9.
+-/
 
 open scoped BigOperators Matrix
 

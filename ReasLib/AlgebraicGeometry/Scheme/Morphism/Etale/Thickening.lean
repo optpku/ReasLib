@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Étale morphisms and thickenings
+
+This module re-exports étale morphisms, pullback in over categories, and
+thickenings of schemes. It includes surjective closed immersions, their
+finite-order variants defined by nilpotence of the defining ideal sheaf, and
+the categories of thickenings of schemes, including over a fixed base.
+-/
+
 @[expose] public section
 
 open CategoryTheory

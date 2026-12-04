@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Fiber
 
+/-!
+# Geometric fibre constructions
+
+This module re-exports geometric fibres of scheme morphisms, including
+the fibre product and its two projections. It also exports lifts of a
+geometric point along a morphism with its source field fixed.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

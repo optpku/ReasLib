@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -8,6 +14,18 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Topology.Algebra.ConstMulAction
 public import ReasLib.Topology.Covering.PathLifting
 public import ReasLib.Topology.Covering.PathConnected
+
+/-!
+# Covering maps of the unit circle
+
+The normalized Fourier character `x ↦ exp(2πix)` is a covering map from the real
+line to the unit circle. A path starting at `1` lifts uniquely to a real path
+starting at `0`. For a based loop the lifted endpoint is an integer, and this
+integer determines the based homotopy class.
+
+The module also proves that the Fourier character and each nonzero natural power
+map on the circle are path-connected covering maps.
+-/
 
 public section
 

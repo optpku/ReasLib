@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Operations
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Ext
 public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+
+/-!
+# Faà di Bruno composition for finite Taylor jets
+
+For an inner map that is Cᵐ at the base point and an outer map that is Cᵐ at its
+image, Mathlib's Faà di Bruno formula computes the iterated Fréchet derivatives
+of the composite through order m. Dividing the degree-n formula by n factorial
+gives the corresponding coefficient of its finite Taylor jet.
+
+The difference between coefficients of two composites splits into an inner-map
+variation and an outer-map variation. The intermediate composition uses the
+first outer map's derivative series at the image under the second inner map.
+-/
+
 public section
 
 namespace FiniteTaylorJet

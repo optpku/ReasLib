@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.Algebra.Category.Grp.Ulift
 
+/-!
+# Universe lifts of coefficient rings
+
+The functor `ringFunctor` sends a ring to its `ULift` in the next universe.
+It sends each ring homomorphism to the map obtained by lowering its input,
+applying the original homomorphism, and lifting the output. This gives a
+universe change for the coefficient rings used in sheaves of modules.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

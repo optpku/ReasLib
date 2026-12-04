@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Computability.RE
 import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.GroupTheory.PresentedGroup
+
+/-!
+# The word and conjugacy problems for group presentations
+
+For a primcodable generator type, this file formulates solvability of the
+word problem as computable triviality of finite signed words in the presented
+group. Equivalently, membership of those words in the normal closure of the
+relators is computable.
+
+Solvability of the conjugacy problem means that conjugacy of pairs of signed
+words is computable. The file also obtains a decidable conjugacy relation on
+the presented group from this hypothesis.
+-/
 
 public section
 

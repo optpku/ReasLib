@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Affine
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.RingTheory.Extension.Cotangent.Surjective
 
+/-!
+# Imports for the naive cotangent complex of an immersion
+
+This module brings together affine comparison maps, conormal sheaves for
+closed immersions, and derived categories of module sheaves. The algebraic
+input identifies the first cotangent homology of a surjective algebra map
+with the conormal module of its kernel.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

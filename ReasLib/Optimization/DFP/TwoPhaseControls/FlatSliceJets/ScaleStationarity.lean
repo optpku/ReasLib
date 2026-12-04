@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,20 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+
+/-!
+# Signed-scale stationarity of the two-leg DFP map
+
+The normalized spectral and gradient factors of the first leg have zero derivative
+in the signed scale at zero. For positive transverse parameters, the second leg's
+spectral, gradient, radius, and shape factors are stationary there as well.
+
+For an analytic scalar function, stationarity along the positive zero-scale slice
+forces its mixed Hessian at `(0, 2, 1)` to vanish on the scale direction paired
+with any direction tangent to that slice. The module applies this to the normalized
+radius, recovered shape, and recovered high coordinate.
+-/
+
 public section
 
 noncomputable section

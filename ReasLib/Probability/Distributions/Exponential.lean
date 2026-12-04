@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Exponential
@@ -11,6 +17,25 @@ import Mathlib.Tactic.FieldSimp
 
 public import Mathlib.Probability.Moments.Variance
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Exponential distributions
+
+For a positive rate `θ`, the exponential law has survival function
+`exp (-θ * t)` for `t ≥ 0`, mean `1 / θ`, and variance `1 / θ^2`.
+Scaling the variable by a positive factor divides its rate by that factor.
+Among almost surely strictly positive random variables, the multiplicative
+survival identity characterizes exponential laws.
+
+For two independent exponential variables, the probability that the first is
+smaller is its rate divided by the sum of the rates. For a finite nonempty
+independent family, the minimum has exponential law with the summed rate,
+and the CDF of the maximum is the product of the marginal CDFs.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 1, 2, 5, and 8.
+-/
 
 public section
 

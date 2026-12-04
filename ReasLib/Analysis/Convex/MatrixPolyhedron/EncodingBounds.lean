@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ActiveRows
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.IntegerProgramming.SmallRationalSolution
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Encoding bounds for rational polyhedra
+
+For a rational matrix polyhedron, the ambient dimension and the maximum input
+coefficient size give a uniform polynomial bound on the encoding size of each
+vertex and of a positively rescaled rational generator of each extreme ray.
+The module also gives input-dependent polynomial bounds for finite rational
+vertex–ray and inequality presentations.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 3.13 and 7.5.
+-/
 
 public section
 

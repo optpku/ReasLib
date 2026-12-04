@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Tactic.Positivity
 import ReasLib.Data.ENNReal.Infimum
+
+/-!
+# Approximation in measure by a generating algebra
+
+Suppose a set algebra generates the ambient σ-algebra and contains a sequence
+of finite-measure sets spanning the space. For any measurable set `A` of finite
+measure, the infimum of the measures of `A ∆ B` over algebra members `B` is zero.
+This follows from approximation in symmetric difference at every positive tolerance.
+-/
 
 open Set
 open scoped ENNReal symmDiff

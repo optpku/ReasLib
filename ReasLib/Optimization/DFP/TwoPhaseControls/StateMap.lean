@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Analytic.Sqrt
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+
+/-!
+# Signed two-leg DFP state map
+
+The state map uses the canceled second-leg factors to update signed scale,
+shape, and high eigenvalue. The new scale is `ε` times the square root of
+the normalized radius factor, which equals one at `(0, 2, 1)` and stays
+positive nearby. This gives a real-analytic map fixing that base point.
+On the nearby positive-scale branch the map agrees with the state recovered
+from the actual second-leg spectral coordinates.
+-/
 
 public section
 

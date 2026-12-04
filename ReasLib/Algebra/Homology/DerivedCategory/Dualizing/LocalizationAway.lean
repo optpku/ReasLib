@@ -8,6 +8,15 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Localization
 
+/-!
+# Dualizing complexes and localization away from an element
+
+This module re-exports the localization setup for dualizing complexes, which
+brings together the dualizing complex predicate, derived extension of scalars,
+and localization of submodules. Localization away from an element uses the
+multiplicative set of its powers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,20 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Tactic
+
+/-!
+# Gradients on Hilbert space products
+
+The two components of the gradient on an ℓ² product are the gradients of
+the slices obtained by fixing the other coordinate. Each component field
+inherits a Lipschitz bound for the full gradient, and both slice gradients
+are jointly continuous for a continuously differentiable function.
+
+On the ordinary product, the Fréchet derivative applied to a pair of
+directions is the sum of their inner products with the corresponding slice
+gradients. This sum also gives the gradient pairing on the ℓ² product.
+-/
+
 public section
 noncomputable section
 open Set

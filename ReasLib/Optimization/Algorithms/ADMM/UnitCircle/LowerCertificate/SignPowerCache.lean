@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Cached powers of −1
+
+The lookup tree stores the alternating signs used in integer Bernstein
+expansions through exponent 512. The verified recurrence starts at one and
+multiplies each entry by −1. The evaluator agrees with integer exponentiation
+for every natural exponent, using direct powers above the cache bound.
+-/
 
 @[expose] public section
 

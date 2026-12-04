@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import ReasLib.Analysis.Normed.Lp.Diagonal
 public import ReasLib.Analysis.Normed.Operator.Compact
 import Mathlib.Analysis.PSeries
+
+/-!
+# The harmonic diagonal operator on real ℓ²
+
+The harmonic diagonal multiplies coordinate `n` by `1 / (n + 1)`. A datum
+has a unique preimage exactly when multiplying its coordinates by `n + 1`
+gives a square-summable sequence. The operator has dense range, but the datum
+of harmonic weights lies outside that range.
+
+Finite-rank coordinate truncations converge to the operator in norm, giving
+compactness. Images of unit coordinate vectors tend to zero, and the Rayleigh
+quotient has infimum zero on the unit sphere without attaining it.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -8,6 +14,24 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.Probability.Process.Predictable
 import Mathlib.Tactic.Ring
+
+/-!
+# Discrete stochastic integrals
+
+The integral of `H` against `X` up to time `n` is the sum of the stakes
+`H (k + 1)` times the increments `X (k + 1) - X k` for `k < n`.
+The integral of the constant stake one telescopes to the change in `X` from
+its initial value.
+
+Strong predictability of the integrand and adaptedness of the integrator imply
+adaptedness of the integral. On a finite measure space, timewise integrability
+of the integrator and a uniform bound in the sample point at each time for the
+strongly predictable integrand imply integrability of each finite sum.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 9.
+-/
 
 public section
 

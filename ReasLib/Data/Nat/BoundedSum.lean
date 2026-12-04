@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Sums of bounded natural numbers
+
+Every natural number `a ≤ k * b` is a sum of exactly `b` terms from
+`{0, …, k}`. The terms are represented by a function
+`Fin b → Fin (k + 1)`. The construction takes a first term of `k`
+when the remaining total exceeds `k`, and otherwise fills the tail
+with zeros.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.12.
+-/
 
 public section
 

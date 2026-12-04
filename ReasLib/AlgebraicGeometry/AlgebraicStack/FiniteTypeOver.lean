@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Base
 
+/-!
+# Algebraic stacks locally of finite type over a base
+
+This module re-exports the base and locally-of-finite-type morphism modules
+for algebraic stacks. The latter tests the property on the morphism of
+algebraic spaces in a smooth presentation square with a surjective source
+atlas.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Functor IsLocalRing

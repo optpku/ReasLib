@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowGroup.ProjectiveBundle.ChernClassCap.Intrinsic
 public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward
 
+/-!
+# Chern-class cap products and proper pushforward
+
+This module re-exports the intrinsic Chern-class cap-product and
+projective-bundle formula imports together with proper pushforward for
+relative Chow groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity.Pushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Module.SchemeTheoreticSupport.Proper
 
+/-!
+# Imports for purity and proper support
+
+This module re-exports the imports for studying purity under pushforward and
+properness of the support of a module sheaf. The support imports cover both
+the underlying support and the closed subscheme defined by the annihilator.
+-/
+
 @[expose] public section
 
 open CategoryTheory

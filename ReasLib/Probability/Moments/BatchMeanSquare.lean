@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
@@ -7,6 +13,18 @@ public import Mathlib.Probability.Independence.Integration
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Mean-square bounds for independent sample averages
+
+For a batch of independent samples with a common law, the mean square of the
+average of a centered vector observable is bounded by the common second-moment
+bound divided by the batch size. Independence and centering make the expected
+cross inner products vanish. Adding a deterministic vector increases the mean
+square by its squared norm. The module also shows that centering a random
+vector at its expectation preserves square integrability and can only decrease
+its second moment.
+-/
 
 public section
 

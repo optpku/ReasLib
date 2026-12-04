@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SeparableSum
@@ -9,6 +15,21 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Semicontinuity.Basic
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Block-separable composite minimization
+
+The objective is a smooth term plus a finite sum of convex block penalties.
+Domain compatibility makes the total objective lower semicontinuous and
+continuous on its effective domain, and permits a block replacement anywhere
+in the effective domain of that block's penalty. The convex model used in
+rate estimates also supplies a uniform distance bound from each positive
+sublevel to every minimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -6,6 +12,17 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Scheffé's theorem for nonnegative functions
+
+Suppose a sequence of almost-everywhere nonnegative integrable real functions
+converges almost everywhere and its integrals tend to a finite number. The
+limit function is integrable, and the integrals of the absolute errors tend
+to the difference between that number and the integral of the limit.
+The proof uses Fatou's lemma for integrability and dominated convergence for
+the pointwise minima with the limiting function.
+-/
 
 open Filter
 open scoped Topology

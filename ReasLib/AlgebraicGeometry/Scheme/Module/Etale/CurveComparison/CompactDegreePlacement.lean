@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Comp
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import Mathlib.Tactic
 
+/-!
+# Placing compact chains in cohomological degrees
+
+`CompactRepresentation.curveDegreeEmbedding` sends chain degree `i` to cochain
+degree `2 - i`, reversing the indexing and shifting by two. The embedding
+preserves and reflects the differential relation, and sends the first three
+chain degrees to cochain degrees `2`, `1`, and `0`, respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory

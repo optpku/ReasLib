@@ -13,6 +13,19 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Polynomial.SeparableDegree
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Frobenius on polynomials
+
+The image of coefficientwise Frobenius is a subsemiring of the polynomial ring.
+Membership in this image can be transported back along an equivalence of
+coefficient rings.
+
+An irreducible polynomial with zero derivative over a field forces the field to
+have positive characteristic `p`. The polynomial is obtained by substituting
+`X ^ (p ^ n)` into an irreducible separable polynomial for some natural number
+`n`.
+-/
+
 @[expose] public section
 
 namespace Polynomial.Frobenius

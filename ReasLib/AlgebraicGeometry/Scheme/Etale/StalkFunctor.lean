@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.GaloisModule
 
+/-!
+# Additive étale stalks over a field
+
+This module re-exports the geometric stalk construction for sheaves of abelian
+groups on the small étale site of a field. A chosen separable closure defines
+the site point, and its Galois automorphisms act on the resulting stalk by
+additive automorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

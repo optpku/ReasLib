@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance.EpigraphBarrier
 public import ReasLib.Analysis.Convex.SelfConcordance.SublevelBarrier
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Logarithmic barrier for a power epigraph
+
+The planar barrier at `(x, t)` adds the logarithmic barriers for the
+strict constraints `t > 0` and `x² < t^(2 / p)`. The second inequality
+is strict epigraph membership for the square function at height
+`t^(2 / p)`. The evaluation formula is stated for the total real-valued
+barrier.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Section 5.4.
+-/
 
 public section
 

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Data.Set.Card
 public import Mathlib.InformationTheory.Hamming
+
+/-!
+# Sparse vectors and Hamming norm
+
+A vector is `s`-sparse if it has at most `s` nonzero coordinates. The
+definition uses extended support cardinality, so it also applies to
+arbitrary index types and excludes infinite support at every finite bound.
+For a finite index type, support cardinality equals the Hamming norm,
+which can be computed by subtracting the number of zero coordinates from
+the total number of coordinates.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

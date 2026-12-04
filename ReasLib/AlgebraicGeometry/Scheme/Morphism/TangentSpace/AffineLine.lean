@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.EmbeddingDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.AffinePresentation
 
+/-!
+# Residue fields of the affine line
+
+For a point of the affine line over a field, the structure morphism to the spectrum of the
+base field induces an algebra structure on the point's residue field. The instance in this
+file supplies that scalar action for constructions involving the affine line.
+-/
+
 @[expose] public section
 
 universe u

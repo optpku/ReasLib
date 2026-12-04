@@ -8,6 +8,16 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Different
 
+/-!
+# Trace duals and the Dedekind different
+
+This module re-exports Mathlib's trace duals of submodules and fractional ideals
+and its different ideal for extensions of integral domains. The trace dual
+consists of elements whose products with every element of the given submodule
+have trace in the image of the base ring. The exported results include the
+relation between divisibility of the different and ramification.
+-/
+
 @[expose] public section
 
 universe u v w x

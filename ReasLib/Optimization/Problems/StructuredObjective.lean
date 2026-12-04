@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+
+/-!
+# Structured convex objectives and their adjoints
+
+A structured objective is the supremum over a dual set of a saddle payoff
+formed from a convex primal term, a continuous linear coupling, and the
+negative of a convex dual penalty. The adjoint objective is the infimum
+of the same payoff over the primal set.
+
+The module defines the extended-real optimal values and proves weak
+duality. It also provides a finite-dimensional predicate for admitting
+an explicit maximum representation and real-valued adjoint formulas.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 6.
+-/
 
 @[expose] public section
 

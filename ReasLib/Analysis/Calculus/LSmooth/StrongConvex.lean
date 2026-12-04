@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Add
 public import ReasLib.Analysis.Calculus.Gradient.Quadratic
 public import ReasLib.Analysis.Calculus.LSmooth.Cocoercive
 public import ReasLib.Analysis.Convex.StrongConvex
+
+/-!
+# Gradient pairings for smooth strongly convex functions
+
+For an `m`-strongly convex, `L`-smooth function on a real Hilbert space
+with positive moduli, the inner product of the gradient difference and the
+point difference controls both squared norms. The coefficients are
+`m * L / (m + L)` for the squared point distance and `1 / (m + L)` for
+the squared gradient distance.
+-/
 
 @[expose] public section
 

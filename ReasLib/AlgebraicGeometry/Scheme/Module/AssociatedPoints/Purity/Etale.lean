@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative.
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.LocalGeneration
 
+/-!
+# Purity and étale morphisms
+
+This module gathers the purity and fibre specialization imports for studying
+purity in the étale setting. It also re-exports the pullback machinery for
+quasi-coherent modules and local generation.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits TopologicalSpace

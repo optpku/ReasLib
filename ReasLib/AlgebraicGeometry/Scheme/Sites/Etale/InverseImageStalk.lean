@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Sites.Point.MorphismOfSites
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.CategoryTheory.Sites.Point.Category
 
+/-!
+# Image of a geometric point for étale inverse image
+
+Given a morphism `f : X ⟶ Y` and a geometric point of `X` with source
+the spectrum of an algebraically closed field, composing its structure
+morphism with `f` gives a geometric point of `Y` over the same field.
+This is the point at which to take the stalk on `Y` when comparing it
+with the stalk of the inverse-image sheaf on `X`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

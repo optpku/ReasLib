@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
+/-!
+# The naive cotangent complex and finite presentation
+
+This module collects the affine comparison tools for the naive cotangent complex and the
+theory of morphisms locally of finite presentation. It also re-exports the quasi-coherence
+predicate for sheaves of modules and the machinery for extending cochain complexes along
+embeddings of their index shapes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ComplexShape HomologicalComplex

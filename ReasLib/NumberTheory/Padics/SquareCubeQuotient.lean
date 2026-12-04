@@ -10,6 +10,17 @@ public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import ReasLib.Algebra.Module.End.FiniteLength
 
+/-!
+# A block endomorphism of two quotients of the p-adic integers
+
+The module forms the product of the quotients of the `p`-adic integers by
+the square and cube of their maximal ideal. A block matrix acts by units on
+the diagonal, by multiplication by `b` from the cubic quotient to the
+square quotient, and by multiplication by `p * c` in the opposite direction.
+The factor `p) sends the square of the maximal ideal into its cube, so the
+latter map descends to the quotients.
+-/
+
 @[expose] public section
 
 noncomputable section

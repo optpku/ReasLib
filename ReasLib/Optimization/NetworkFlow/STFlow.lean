@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
+
+/-!
+# Source–sink flows and cuts
+
+A source–sink flow is a nonnegative arc vector that conserves flow away
+from the two terminals. Its net outflow at the source equals the net flow
+across each cut separating the terminals. For a feasible flow this is
+bounded by the outgoing capacity of the cut. Equality holds exactly when
+every outgoing cut arc is saturated and every incoming cut arc has zero
+flow, certifying a maximum flow and a minimum cut.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 4.3.3.
+-/
 
 public section
 

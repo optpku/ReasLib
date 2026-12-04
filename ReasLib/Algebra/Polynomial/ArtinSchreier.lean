@@ -13,6 +13,18 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+/-!
+# The Artin–Schreier operator on polynomials
+
+In prime characteristic `p`, the Artin–Schreier operator on a polynomial
+ring is the additive map `f ↦ f ^ p - f`. Its cokernel is the additive
+quotient by its range. Mapping coefficients along an algebra map commutes
+with the operator, so it induces a map on cokernels.
+
+`Polynomial.pCoprimeDegree` is the additive subgroup of polynomials whose
+coefficients in degrees divisible by `p` vanish, including degree zero.
+-/
+
 @[expose] public section
 
 noncomputable section

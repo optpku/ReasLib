@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Torsion
 
+/-!
+# Cohomology on the ph and étale sites
+
+This module re-exports the abelian direct image and bounded-below derived adjunction
+for the comparison with the small étale site. It also re-exports global sections on
+the small étale site, right derived sections of abelian sheaves, and the APIs for
+constant sheaves and torsion abelian sheaves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

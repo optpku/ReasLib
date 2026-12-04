@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.BirkhoffSum.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Measurability of Birkhoff sums
+
+For a measurable self-map and a measurable real-valued observable, every
+finite orbit sum is measurable as a function of the starting point. The
+successor recursion preserves measurability by composition and addition.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

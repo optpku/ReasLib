@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -6,6 +12,17 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Coordinate Hessians and second derivatives along lines
+
+The Hessian matrix of a real function on `Fin n → ℝ` is defined by
+iterating the coordinate derivatives. For a function that is twice
+continuously differentiable on an open set, its entries are evaluations
+of the second Fréchet derivative on pairs of coordinate vectors, and the
+matrix is symmetric. The second derivative along a line through a point
+of the set is the Hessian quadratic form evaluated on the line direction.
+-/
 
 @[expose] public section
 

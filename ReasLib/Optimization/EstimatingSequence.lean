@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
@@ -8,6 +14,23 @@ public import ReasLib.Analysis.Convex.QuadraticRegularization
 public import ReasLib.Optimization.EstimatingWeight
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Estimating sequences and objective gaps
+
+An estimating sequence bounds each model by the affine interpolation of the
+objective and the initial model, with a nonnegative weight tending to zero.
+If the iterate value is at most the attained model minimum, the objective gap
+is bounded by that weight times the initial model gap at a minimizer. This
+gives convergence of the objective values and an explicit bound for a
+quadratic initial model. The affine update lemma derives the model bound by
+interpolating the previous model with a lower bound for the objective.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 public section
 

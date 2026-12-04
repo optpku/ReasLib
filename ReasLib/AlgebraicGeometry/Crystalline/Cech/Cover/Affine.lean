@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Cover
 
+/-!
+# Affine covers for crystalline Čech constructions
+
+This module re-exports affine open covers of separated schemes over a closed
+subscheme of an affine base, with a polynomial presentation of the section ring
+on every cover member. The cover API gives the affine intersections indexed by
+finite tuples of cover members.
+-/
+
 @[expose] public section
 
 noncomputable section

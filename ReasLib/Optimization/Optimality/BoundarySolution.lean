@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Order.Minimizer
 public import Mathlib.Topology.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Convex.Extreme
+
+/-!
+# Non-extreme minimizers on the boundary
+
+This module records a feasible minimizer on the frontier of a set with
+nonempty interior, together with its exclusion from the real extreme points
+of that set. The class exposes membership in the constrained solution set
+and is equivalent to the conjunction of these conditions.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 universe u v
 

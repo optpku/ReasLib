@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints.Over
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
 
+/-!
+# Smooth morphisms and schemes over algebraic spaces
+
+This module reexports the category of schemes over an algebraic space and the
+theory of smooth morphisms of algebraic spaces. Smoothness is defined by testing
+the induced maps of schemes in commutative squares with étale vertical maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

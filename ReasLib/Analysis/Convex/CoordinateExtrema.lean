@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -6,6 +12,20 @@ public import ReasLib.Data.EReal.SMul
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Module.Convex
 import ReasLib.Data.EReal.Supremum
+
+/-!
+# Convexity of coordinate extrema
+
+Coordinate projections and their extended-real supremum are convex on a
+finite real product. The coordinate supremum is positively homogeneous,
+with value −∞ for an empty index type. The real supremum of the absolute
+coordinate values equals the sup norm on a finite product and is therefore
+convex, with value zero for the empty product.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 5.
+-/
 
 public section
 

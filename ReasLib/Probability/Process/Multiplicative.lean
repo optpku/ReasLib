@@ -4,9 +4,24 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
+/-!
+# Multiplicative processes
+
+The multiplicative process of a sequence of real factors starts at one and
+multiplies by the next factor at each step. Its value at time `n` is the
+product of the first `n` positive-index factors. The module proves
+measurability and strong measurability when the factors are measurable,
+and defines the factor process obtained by prefixing a constant one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 9 and 10.
+-/
+
 public section
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).

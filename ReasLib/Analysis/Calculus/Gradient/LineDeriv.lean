@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -10,6 +16,17 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.InnerProductSpace.StrongDual
 import ReasLib.Analysis.Normed.Normalize
+
+/-!
+# Line derivatives and steepest descent
+
+At a point of Fréchet differentiability in a real Hilbert space, a line
+derivative is the inner product of the gradient with the line direction.
+For an affine line from `x` to `y`, the direction is `y - x` and the
+gradient is evaluated at the given line parameter. Among unit directions
+the line derivative is bounded below by the negative gradient norm. A
+nonzero gradient attains this bound in its negative normalized direction.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent.PredictedDecrease
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointCorrection
 public import ReasLib.Analysis.InnerProductSpace.QuotientBounds
+
+/-!
+# Endpoint correction relative to predicted DFP decrease
+
+On a sufficiently small invariant slow curve with convergent centers, the
+gradient correction is cubic in the cycle scale and the step norm is at
+most quadratic. The predicted decrease has a positive fourth-order lower
+bound. Consequently the inner product of the correction with the step,
+divided by the predicted decrease, is bounded in absolute value by a
+constant times the cycle scale, uniformly over both phases.
+-/
 
 public section
 

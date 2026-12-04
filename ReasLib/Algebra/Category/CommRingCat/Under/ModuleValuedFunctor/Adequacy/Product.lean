@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Bas
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import Mathlib.CategoryTheory.Pi.Basic
 
+/-!
+# Imports for adequacy over products of rings
+
+This module re-exports base change for module-valued functors and categorical
+tools for product categories and transport of object properties across
+equivalences. Its setup compares a functor from modules over a product ring
+with a family of functors from modules over the factor rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.CompactOpen
 public import ReasLib.Algebra.Group.Action.QuotientHom
+
+/-!
+# Equivariant orbit maps from a coset space
+
+For a subgroup `H` of a discrete group `G` acting on `X`, evaluation at the
+identity coset identifies continuous equivariant maps from `G ⧸ H` to `X`
+with the `H`-fixed points of `X`. Its inverse sends a fixed point `x` to
+the orbit map `gH ↦ g • x`.
+
+If each element of `G` acts continuously, this equivalence is a homeomorphism
+for the compact-open topology on the mapping space and the subspace topology
+on the fixed points.
+-/
 
 @[expose] public section
 

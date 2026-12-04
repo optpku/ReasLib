@@ -10,6 +10,18 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
 
+/-!
+# Postcomposition of left-derived functors
+
+If an additive functor `G` preserves homology, the degree-`n` left-derived
+functor of `F ⋙ G` at an object is isomorphic to `G` applied to the degree-`n`
+left-derived functor of `F` at that object. The comparison computes both sides
+using the same projective resolution and moves `G` through homology.
+
+The module also names the chain complex obtained by applying an exact
+coefficient functor termwise to a projective resolution.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

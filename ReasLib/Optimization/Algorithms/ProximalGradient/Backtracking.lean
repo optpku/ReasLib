@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
+
+/-!
+# Backtracking rules for proximal gradient
+
+Each rule selects the first accepted curvature from a geometric sequence
+of trials. B1 starts from a fixed seed and tests sufficient decrease of
+the composite objective in terms of the gradient mapping. B2 starts
+from the previous curvature estimate and tests a quadratic upper model
+of the smooth summand at the trial proximal point. B3 applies that
+upper-model test along the base-point sequence used by FISTA.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

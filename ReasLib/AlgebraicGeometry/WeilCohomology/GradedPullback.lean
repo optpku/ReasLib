@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil
 
+/-!
+# Pullback on a homogeneous part of pre-Weil cohomology
+
+Pullback along `f : X ⟶ Y` preserves each homogeneous part of a pre-Weil
+theory. The map `pullbackGrade` restricts the domain and codomain of the
+cohomology pullback to the part indexed by `p`, giving an `F`-linear map
+from the homogeneous cohomology of `Y` to that of `X`.
+-/
+
 @[expose] public section
 
 noncomputable section

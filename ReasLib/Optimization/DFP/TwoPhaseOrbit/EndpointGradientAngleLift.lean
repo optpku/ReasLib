@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradient
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
+
+/-!
+# Real lifts of DFP endpoint gradient angles
+
+The oriented direction of each endpoint gradient is measured from the first
+standard basis vector and takes values modulo `2 * π`. Its real lift starts
+at the principal representative of the initial angle and adds the principal
+representative of each successive angle difference. Reducing the lift modulo
+`2 * π` recovers the original direction at every endpoint.
+-/
 
 public section
 

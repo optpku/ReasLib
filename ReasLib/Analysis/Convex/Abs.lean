@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
@@ -5,6 +11,18 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Topology.Algebra.Order.Group
 import Mathlib.Topology.Order.OrderClosed
+
+/-!
+# Convexity and epigraph of absolute value
+
+Absolute value is convex on the real line, as is `x ↦ |x| ^ p` for each real exponent
+`p ≥ 1`. The epigraph of absolute value is closed and is the intersection of the two
+half-spaces given by `t ≥ x` and `t ≥ -x`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 3.
+-/
 
 public section
 

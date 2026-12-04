@@ -8,6 +8,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompactificationTransport
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 
+/-!
+# Inputs for identity compactifications
+
+Re-exports change of compactification for étale cochains with ring coefficients,
+including the Cartesian condition on the open subscheme. It also exposes
+properness for locally projective morphisms and descent of projectivity through
+separated postcomposition, supplying the properness input when a projective
+curve serves as its own compactification.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

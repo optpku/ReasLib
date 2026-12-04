@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Compactness.Compact
@@ -5,6 +11,22 @@ public import Mathlib.Topology.Instances.Complex
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Order
 import ReasLib.Topology.Continuity
+
+/-!
+# Continuity in pseudometric spaces
+
+The epsilon-delta definitions of continuity at a point, continuity everywhere, and
+uniform continuity agree with the corresponding Mathlib predicates. Continuity can
+also be characterized by openness of preimages of open sets.
+
+A complex-valued function is continuous at a point exactly when its real and
+imaginary parts are. A continuous real-valued function on a nonempty compact
+pseudometric space attains its minimum and maximum.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 5.
+-/
 
 universe u v
 

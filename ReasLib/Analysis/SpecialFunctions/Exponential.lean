@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+/-!
+# The real exponential power series
+
+For every real `x`, the series with terms `x^n / n!` converges absolutely
+and sums to `exp x`. Its value at zero is one, and differentiating the sum
+recovers the sum itself. Evaluating at one gives Euler's number as the sum
+of the reciprocal factorials.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.5.
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis*, Sections 2.6 and 6.2.
+-/
 
 @[expose] public section
 

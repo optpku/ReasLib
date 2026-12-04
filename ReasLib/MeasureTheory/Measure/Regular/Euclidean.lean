@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.Regular
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Count
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+
+/-!
+# Regular measures on Euclidean space
+
+Lebesgue volume on every finite-dimensional real Euclidean space is regular
+and Radon. In positive dimension, the pushforward of counting measure along the
+sequence with coordinate `1 / (n + 1)` on a fixed axis gives a σ-finite measure
+that fails outer regularity. The origin has measure zero, but every open
+neighborhood of it has infinite measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 open MeasureTheory
 

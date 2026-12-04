@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
 import ReasLib.Analysis.Convex.WeakClosed
+
+/-!
+# Scaled approximations of recession directions
+
+For a nonempty norm-closed convex set in a real inner product space, a
+vector is a translation recession direction exactly when it is the strong
+limit of points of the set scaled by positive coefficients tending to zero.
+A weak limit of such scaled points suffices as well. The strong
+approximation uses points along a ray from a fixed point of the set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 public section
 

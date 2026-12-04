@@ -10,6 +10,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Specialization
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 
+/-!
+# Specialization via a discrete valuation ring
+
+`EtaleFundamentalGroup.IsSpecializationMap.dvrInduced` describes when a homomorphism
+from a geometric generic fiber's fundamental group to a geometric special fiber's
+fundamental group is induced by a strictly Henselian discrete valuation ring over
+the base. It requires compatible geometric points over the generic and closed
+points of the spectrum and finite étale equivalences for the two field comparisons.
+The exact functor on covers transports a special-fiber cover across the special
+comparison, lifts it by the inverse of special-fiber restriction, and takes its
+generic fiber. The compatibility square identifies this functor with restriction
+of finite group actions along the homomorphism.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Duality.DualBlockReduction
@@ -6,6 +12,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Primal error bound for accelerated two-block dual proximal gradient
+
+Absorb the first nonsmooth term into the strongly convex primal term and apply accelerated
+dual proximal gradient to the remaining block. The lemmas identify the reduced dual
+maximization gap with the gap for a composite minimization problem whose smooth term is
+real-valued. The dual gap estimate gives an inverse-square bound on the squared distance
+from the recovered primal points to the primal optimum, with constant determined by the
+strong convexity modulus and the initial distance to the optimal second dual block.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 universe u
 

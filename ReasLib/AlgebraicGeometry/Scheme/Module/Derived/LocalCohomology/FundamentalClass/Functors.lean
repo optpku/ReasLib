@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 
+/-!
+# Sheaf functors for local cohomology fundamental classes
+
+This module re-exports the comparison of determinants with top exterior powers
+of finite locally free module sheaves, the quasi-coherent conormal interfaces,
+and the principal-open Čech construction for local cohomology. It also exports
+the monoidal structure on scheme modules and the quasi-coherent module category.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape

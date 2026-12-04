@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Substack.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Topology
 public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
 
+/-!
+# Ingredients for open substacks
+
+This module gathers the public imports for working with open substacks: open sets
+in topological spaces, the topology of algebraic-stack points, and substack
+factorization through a property of objects. It also reexports the Yoneda
+evaluation interface for categories fibered in groupoids.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

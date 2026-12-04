@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.InfiniteDivisibility
 public import Mathlib.Probability.Distributions.Gaussian.Real
+
+/-!
+# Infinite divisibility of real Gaussian laws
+
+For each positive integer `n`, the Gaussian law with mean `m / n` and variance
+`σ² / n` has `n`-fold convolution equal to the Gaussian with mean `m` and
+variance `σ²`. The proof uses additivity of both parameters under convolution
+and applies also to variance zero.
+-/
 
 public section
 

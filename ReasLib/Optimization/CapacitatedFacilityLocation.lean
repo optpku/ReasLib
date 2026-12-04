@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
+
+/-!
+# Capacitated facility location
+
+The model uses binary facility-opening decisions and nonnegative fractions of
+customer demand assigned to facilities. The fractions for each customer sum to
+one, and the total demand assigned to each facility is bounded by its capacity
+times its opening decision.
+
+The objective adds the fixed opening costs to the transportation costs of the
+assigned demand. The module also describes the set of objective values attained
+by feasible plans.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.10.1.
+-/
 
 open scoped BigOperators
 

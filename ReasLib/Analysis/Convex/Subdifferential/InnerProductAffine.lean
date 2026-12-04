@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.Subdifferential.Optimality
 public import Mathlib.Analysis.InnerProductSpace.Dual
+
+/-!
+# Linear perturbations of subdifferentials
+
+Adding the finite linear function `y ↦ ⟪a, y⟫` to an extended-real function
+preserves its effective domain and translates each algebraic subdifferential
+by the functional represented by `a`. In particular, the perturbed
+subdifferential contains zero exactly when the original vector subdifferential
+contains `-a`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 noncomputable section
 universe u v w

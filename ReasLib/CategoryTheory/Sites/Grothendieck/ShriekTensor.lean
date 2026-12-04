@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Sites.AbelianTensor
 public import ReasLib.CategoryTheory.Sites.Monoidal.Continuous
 public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
 
+/-!
+# Tensor products and adjunctions on simplicial sites
+
+This module re-exports cartesian sheaf constructions for the Grothendieck construction
+of a simplicial site and tensor products of abelian sheaves. It also exposes the strong
+monoidal structure on continuous inverse image for monoidal structures induced by
+sheafification, together with adjunctions for derived categories.
+-/
+
 set_option backward.privateInPublic true
 
 @[expose] public section

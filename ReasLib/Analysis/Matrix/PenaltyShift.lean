@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -7,6 +13,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Positive definite penalty shifts
+
+If a real symmetric matrix `H` has a strictly positive quadratic form on the
+nonzero vectors in the kernel of `Aᵀ`, there is a nonnegative scalar `σ` for
+which `H + σ • (A * Aᵀ)` is positive definite. The added quadratic form
+is `σ` times the squared Euclidean norm of the constraint residual `Aᵀ *ᵥ d`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 10.
+-/
 
 namespace Matrix
 

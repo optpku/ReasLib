@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 import Mathlib.Data.Finset.Piecewise
@@ -6,6 +12,19 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.MidpointZero
 public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Ring
+
+/-!
+# Midpoint bisection of coordinate boxes
+
+Bisecting one coordinate of a real box at its midpoint halves that side length and
+preserves every other side length. If each block of `n` steps in dimension `n`
+visits every coordinate, it visits each exactly once. The side-length vector
+is therefore halved after each block.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 /-- A midpoint coordinate bisection step replaces one endpoint at coordinate `i` by the corresponding
 coordinate of `midpoint ℝ a b` and leaves the other endpoint and coordinates unchanged. For

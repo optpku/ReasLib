@@ -9,6 +9,19 @@ module
 public import Mathlib.RingTheory.PiTensorProduct
 public import Mathlib.Algebra.MvPolynomial.CommRing
 
+/-!
+# Tensor powers of multivariate polynomial algebras
+
+The tensor power in degree `n` has one copy of the polynomial algebra in
+each of the `n + 1` slots. A family of algebra maps from these copies to
+a common commutative algebra induces a map that multiplies their values
+on pure tensors.
+
+The module uses this construction to reindex the slots and to apply a
+single polynomial presentation to all factors. It also defines the
+difference between a variable in slot zero and its copy in a later slot.
+-/
+
 @[expose] public section
 
 universe u

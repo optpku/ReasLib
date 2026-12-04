@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Order.LiminfLimsup
@@ -8,6 +14,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 import Mathlib.Tactic.Ring
+
+/-!
+# Cesàro averages of real sequences
+
+Pointwise Cesàro averages are defined for both zero-based and positive-index
+prefixes. Deleting a fixed number of initial summands while keeping the
+original denominator changes the average by a quantity tending to zero,
+so its limit inferior and limit superior are preserved.
+
+The normalized term `u (n + 1) / (n + 1)` is the difference between two
+successive positive-index averages after scaling the earlier one by
+`n / (n + 1)`. It tends to zero whenever the averages converge.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 2, 5, and 12.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.MixedInteger
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.LinearProgramming
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Branching on integer coordinates
+
+The two children of a parent set impose a floor upper bound and a ceiling
+lower bound on the selected integer coordinate. When the branching value is
+fractional, the children are disjoint and together cover every mixed-integer
+point in the parent. The file also describes children defined by finite systems
+of added linear inequalities and formalizes inheritance of bounds for nodes
+with one integer variable.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.2.
+-/
 
 public section
 

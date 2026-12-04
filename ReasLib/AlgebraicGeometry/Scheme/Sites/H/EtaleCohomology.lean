@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.EtaleCohomology
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Situation
 
+/-!
+# Imports for h and étale cohomology comparisons
+
+This module gathers proper morphisms, presentations of the big h site, and the
+imports for comparing fppf and étale cohomology. It also re-exports locally
+torsion abelian sheaves and the categorical conditions for comparing sheaf
+cohomology across Grothendieck topologies.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

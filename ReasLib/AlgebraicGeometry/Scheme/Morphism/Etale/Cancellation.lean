@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 
+/-!
+# Cancellation of étaleness along an unramified morphism
+
+For composable scheme morphisms `f : X ⟶ Y` and `g : Y ⟶ S`, if the composite
+`g ∘ f` is étale and `g` is unramified, then `f` is étale.
+`Etale.of_comp_of_unramified` gives this criterion as a wrapper around
+Mathlib's `Etale.of_comp`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

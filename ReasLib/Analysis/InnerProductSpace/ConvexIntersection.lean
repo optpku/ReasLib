@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Analysis.Normed.Group.Bounded
@@ -6,6 +12,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Topology.Order.MonotoneConvergence
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
+
+/-!
+# Intersections of nested closed convex sets
+
+A decreasing sequence of nonempty, bounded, closed convex subsets of a real
+Hilbert space has nonempty intersection. The squared norms of the projections of
+the origin onto the sets form a bounded increasing sequence. Differences of
+these squared norms bound the squared distances between projection points,
+so the projections converge to a point belonging to every set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 namespace Set
 

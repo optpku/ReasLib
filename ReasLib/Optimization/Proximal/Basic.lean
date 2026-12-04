@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
 import Mathlib.Tactic.Ext
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Basic identities for proximal mappings
+
+Multiplying a proximal objective by a positive scalar and adding a
+finite constant preserves its minimizers. In particular, translating an
+extended-real function by a finite constant preserves its proximal
+mapping. For a finite constant function, the proximal mapping at any
+base point is the singleton containing that point.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

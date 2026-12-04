@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.SchattenOne
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 import Mathlib.Order.Bounds.Image
+
+/-!
+# Support function of the symmetric Schatten one unit ball
+
+The Frobenius support function of the symmetric Schatten one unit ball,
+evaluated at a real symmetric matrix `X`, is the supremum of
+`trace (X * U)` over matrices `U` in the ball. Its real value equals
+the spectral radius of `X`, the largest absolute eigenvalue.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 public section
 

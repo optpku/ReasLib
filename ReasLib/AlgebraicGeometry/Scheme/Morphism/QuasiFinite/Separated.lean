@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+/-!
+# Separatedness over a locally Artinian base
+
+A locally quasi-finite morphism to a locally Artinian scheme is separated. Both the
+source and its fibre product with itself over the target are locally Artinian.
+The fibre product has discrete underlying space, so the diagonal is a preimmersion
+with closed image and hence a closed immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

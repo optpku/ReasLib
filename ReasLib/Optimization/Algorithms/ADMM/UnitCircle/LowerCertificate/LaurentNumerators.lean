@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.IntLaurent
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.RationalData
+
+/-!
+# Integer Laurent numerators for the endpoint determinants
+
+The common diagonal, second diagonal, and cross quotients are represented by
+integer numerator lists on exponents $-256$ through $256$, with a shared
+positive denominator. Reversing a list represents the Laurent involution,
+and the diagonal lists are symmetric. The module also stores the shifted
+determinant numerator lists on exponents $-512$ through $512$, with
+denominator equal to the square of the quotient denominator.
+-/
 
 @[expose] public section
 

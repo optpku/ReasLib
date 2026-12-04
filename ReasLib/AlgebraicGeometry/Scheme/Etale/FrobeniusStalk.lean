@@ -14,6 +14,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint
 public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.FiniteField
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.FinitePoints
 
+/-!
+# Geometric stalks above rational points
+
+A `k`-rational point lifts to a geometric point by extending scalars to the
+algebraic closure of `k`. The module also defines the automorphism of the spectrum
+of that closure induced by an element of its Galois group over `k`.
+
+For a small étale sheaf of modules over `ZMod (ℓ ^ n)`, the geometric stalk is
+taken in the category of modules. When the forgetful functor preserves filtered
+colimits, the underlying type of that stalk is canonically isomorphic to the
+fibre of the underlying type-valued presheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

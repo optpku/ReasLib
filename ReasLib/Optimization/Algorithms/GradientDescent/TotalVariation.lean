@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Profile
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Steepest descent for discrete total variation
+
+For data `d`, forward matrix `K`, and a regularization matrix depending on the
+iterate `x`, the gradient formula is `Kᵀ (K x - d) + α L(x) x`. A run starts
+at a prescribed initial guess and subtracts the step size times this gradient.
+The exact line-search condition compares the objective at the supplied step
+along the negative gradient with its value at every positive trial step.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

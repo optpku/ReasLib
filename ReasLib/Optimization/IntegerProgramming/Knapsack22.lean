@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.KnapsackCoverFacets
@@ -16,6 +22,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lifted cover facets for a capacity-22 knapsack
+
+For the binary knapsack with weights `(8, 7, 6, 4, 6, 6, 6)` and capacity `22`,
+the first four items form a minimal cover. Its cover inequality has right-hand
+side `3`. Sequential lifting gives three distinct facet inequalities, each
+assigning coefficient one to a different item outside the cover. A further
+facet assigns coefficient `1/2` to all three outside items. The module also
+gives conditions on the lifting profile that make this fractional lifting the
+unique pointwise maximal one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 7.2 and 7.7.
+-/
 
 open scoped BigOperators Matrix
 

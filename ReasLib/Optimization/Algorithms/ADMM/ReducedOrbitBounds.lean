@@ -6,7 +6,22 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 
+/-!
+# Boundedness and residual summability for the reduced ADMM orbit
+
+Subgradient monotonicity against the origin makes the sum of the two block
+pairings nonnegative. For any positive relaxation, this sign condition
+and square summability of the multiplier differences give a uniform
+coordinate bound for both reduced states.
+
+For relaxation in `(0, 3/2)`, monotonicity between successive second-block
+graph points also gives descent of the energy augmented by a residual term.
+This yields square-summable residuals and bounded states from the
+subgradient graph conditions.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

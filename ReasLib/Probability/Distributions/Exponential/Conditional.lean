@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Exponential
@@ -11,6 +17,21 @@ import Mathlib.MeasureTheory.Group.Prod
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Conditioning independent exponential variables
+
+For two independent exponential variables with a common rate `θ`,
+conditioning on the first leaves the second's law exponential. The
+conditional mean of their minimum, given the first value `x`, is
+`(1 - exp (-θ * x)) / θ`. Conditional on their sum `s`, the first
+variable is uniform on `[0, s]`, giving conditional mean `s / 2` and the
+corresponding uniform cumulative distribution function.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

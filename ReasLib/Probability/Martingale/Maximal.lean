@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.OptionalStopping
@@ -14,6 +20,23 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Probability.Martingale.Basic
 import ReasLib.Probability.Martingale.DoobDecomposition
+
+/-!
+# Maximal inequalities for discrete-time martingales
+
+The module bounds the measure of a threshold crossing by the running maximum
+of a real submartingale. It also bounds the tails of the running maximum of
+the absolute values for real submartingales and supermartingales using the
+initial and terminal absolute moments.
+
+For a martingale or a nonnegative submartingale, Doob's inequality bounds the
+`p`-th moment of the absolute running maximum by the terminal absolute moment
+times `(p / (p - 1))^p` for `p > 1`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal MeasureTheory ProbabilityTheory

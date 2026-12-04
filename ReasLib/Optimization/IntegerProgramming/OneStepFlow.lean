@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.FlowCover
@@ -6,6 +12,23 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# One-step lifting for a single flow variable
+
+The one-step flow set pairs a binary selector with a nonnegative flow bounded
+by the capacity times the selector. If the lifting profile is nonnegative
+at zero, validity of a lifted affine expression reduces to the minorant
+condition on the interval from zero to the capacity. The module also
+characterizes two distinct contacts, including for the positive-part profile,
+and handles a residual flow cap by taking the smaller of the capacity and the
+cap.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 public section
 

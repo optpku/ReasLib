@@ -10,6 +10,17 @@ public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.RingTheory.DividedPowers.Category
 
+/-!
+# Relative divided-power envelope diagrams
+
+For a ring map `f : A →+* B`, a divided-power ideal `I` of `A`, and an ideal
+`J` of `B` containing the image of `I`, `DividedPowerEnvelope` packages a
+factorization `B ⟶ D ⟶ B ⧸ J` of the quotient map. The image of `J` lies in
+the distinguished divided-power ideal of `D`, and the composite from `A`
+preserves divided powers. The diagram can also be viewed as a pair of composable
+arrows in the category of commutative rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

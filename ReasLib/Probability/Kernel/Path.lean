@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.MeasurableSpace.Pi
@@ -8,6 +14,22 @@ import Mathlib.MeasureTheory.Measure.GiryMonad
 import ReasLib.MeasureTheory.Measure.ProjectiveLimit
 import ReasLib.Order.Interval.Finset.Nat
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Markov kernels on path space
+
+On a standard Borel state space, consistent transition kernels over linearly
+ordered times with a least time determine a unique Markov kernel from initial
+states to paths. The path law at a state has the iterated transition laws
+as its finite-dimensional marginals along chains starting at the least time.
+Projective extension constructs the path laws, and mixing the path kernel
+against an initial probability measure gives the unique law with the
+corresponding mixed marginals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 public section
 

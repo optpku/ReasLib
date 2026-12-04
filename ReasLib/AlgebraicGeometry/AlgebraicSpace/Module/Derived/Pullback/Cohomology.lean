@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback.S
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Cohomology.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Unbounded.LeftDerived.Bounds
 
+/-!
+# Cohomology of derived pullback
+
+This module gathers the cohomology framework for derived modules on algebraic
+spaces, the module on derived pullback of a single sheaf and its cohomology
+edge map, and the bounded-above estimates for unbounded left derived functors.
+The estimates supply the general setting for studying cohomological bounds
+under derived inverse image.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.MinimalFace
@@ -9,6 +15,28 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Polyhedron decomposition from face representatives
+
+A nonempty polyhedron is the sum of a convex hull, a conic hull, and
+its lineality space. The convex generators can be chosen from the
+minimal faces. The conic generators are chosen outside lineality from
+exposed recession faces of dimension one greater than the lineality
+dimension. Projecting along lineality reduces the construction to
+vertices and extreme rays of a pointed polyhedron.
+
+Conversely, a representation of this form forces the convex generators
+to meet every minimal face. When the recession cone has the corresponding
+conic representation with a pointed generating cone, each of the
+specified recession faces contains a generator's full ray outside
+lineality.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.12.
+-/
 
 public section
 

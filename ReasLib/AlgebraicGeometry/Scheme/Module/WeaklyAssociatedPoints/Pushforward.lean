@@ -12,6 +12,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Affine
 import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.Restriction
 
+/-!
+# Pushforwards and weakly associated points
+
+This module re-exports the stalkwise theory of weakly associated points of scheme
+modules and the quasi-coherent pushforward along quasi-compact, quasi-separated
+morphisms. It also exposes the theory of finite morphisms of schemes.
+-/
+
 @[expose] public section
 
 universe u

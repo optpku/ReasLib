@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -6,6 +12,24 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Tactic.Linarith
+
+/-!
+# The exponential differential equation
+
+For a positive differentiable solution of `f′ = f`, the derivative of
+`log ∘ f` is one, so `log (f x) - x` is constant. In particular,
+a positive real-analytic solution is a positive constant times `Real.exp`.
+
+`ExpAxioms` packages the normalization at zero, the derivative equation,
+monotonicity, range and limits, and the addition and rational scaling
+laws. The real exponential is the unique function satisfying these laws
+and the unique global solution of `f′ = f` with `f 0 = 1`.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 4, Section 4.5.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 5, Section 5.4.
+-/
 
 public section
 

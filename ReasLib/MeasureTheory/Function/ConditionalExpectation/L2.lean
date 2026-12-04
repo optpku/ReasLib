@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.L2
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+
+/-!
+# Conditional expectation as a least-squares approximation
+
+On a finite measure space, orthogonal projection in real `L²` gives a
+Pythagorean decomposition of squared error against a competitor measurable
+for the conditioning σ-algebra. The two terms are the squared error of the
+conditional expectation and its squared distance from the competitor. This
+proves minimality, with equality exactly when the competitor agrees almost
+everywhere with the conditional expectation.
+-/
 
 public section
 

@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.AlgebraicGeometry.Crystalline.Limits
 public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Preserves
 
+/-!
+# Site and limit imports for crystalline inclusion
+
+This module brings together the relative crystalline category, the site
+imports for its small part, and preservation of finite nonempty limits.
+The small crystalline site uses thickenings whose source maps to the
+underlying scheme by an open immersion. The limit imports supply the
+preservation classes used when comparing categories of thickenings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Topology.Spectral
 public import ReasLib.Topology.CompactOpen.Intersection
 public import ReasLib.Topology.Spectral.CompactOpenIntersection
 
+/-!
+# Compact-open stages of ind-quasi-affine schemes
+
+For a directed intersection of compact opens describing the image of a morphism
+into an ind-quasi-affine scheme, each compact open can be regarded as an open
+subscheme. The private lemmas and definitions here make this passage and show
+that each resulting open subscheme is quasi-affine.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Topology

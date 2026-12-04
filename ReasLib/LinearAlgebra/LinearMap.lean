@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
+
+/-!
+# Linearity and affine equality constraints
+
+The composition of linear functions is linear, and a function between semimodules
+is linear exactly when it preserves every binary linear combination.
+
+An affine map `x ↦ A x + b` preserves binary combinations whose coefficients sum
+to one. Given its values at two points, `affineConstraint_combo_eq` computes its
+value at their affine combination.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 1 and 3.
+* Terence Tao, *Analysis II*, Section 6.1.
+-/
 
 @[expose] public section
 

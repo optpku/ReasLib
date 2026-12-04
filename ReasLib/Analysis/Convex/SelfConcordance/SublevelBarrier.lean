@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -19,6 +20,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Logarithmic barriers for strict sublevel sets
+
+On the strict sublevel `f x < β`, the negative logarithm of the slack
+`β - f x` has a Hessian quadratic form that dominates the square of its
+directional derivative. If `f` is self-concordant with constant `M` and
+`M^2 * (β - f x) ≤ B` throughout the sublevel, this logarithmic objective
+is self-concordant with constant `√(1 + B)`. A lower bound on `f` supplies
+a uniform slack bound and yields a scaled self-concordant barrier.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 5.
+-/
 
 public section
 

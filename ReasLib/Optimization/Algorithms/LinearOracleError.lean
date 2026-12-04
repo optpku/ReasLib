@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Interval.Finset.Nat
 public import ReasLib.Optimization.Algorithms.WeightSequence
+
+/-!
+# Weighted error terms for linear optimization oracles
+
+Both error terms add the initial weighted gap to a sum of ratios of
+powers of the current weight and its cumulative sum. In the Hölder
+case the ratio is `aₖ^(1 + ν) / Aₖ^ν`, scaled by `Gν D^(1 + ν)`.
+For the strongly convex composite case the exponents use `2 v`
+in place of `ν`, and the scale includes the inverse strong convexity
+parameter.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 6.
+-/
 
 @[expose] public section
 

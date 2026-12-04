@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.GCV
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+/-!
+# Expected generalized cross-validation
+
+At each discretization and regularization parameter, the expected generalized
+cross-validation objective integrates the GCV value over noise realizations.
+The forward matrix and the reconstruction family give the influence matrices,
+and the GCV value is evaluated at the forward image of the true signal plus
+the noise.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

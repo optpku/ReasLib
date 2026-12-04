@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LocallyQuasiF
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Trace.Weighting.Derived
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 
+/-!
+# Imports for composition of weighted étale traces
+
+This module re-exports composition comparisons for compactly supported direct images
+along locally quasi-finite morphisms and the comparison between composing exact functors
+before and after passage to derived categories. It also collects the étale module
+pullback, forgetful functors, and imports for derived weighted traces.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

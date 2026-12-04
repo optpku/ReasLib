@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.SubdifferentialAffine
+
+/-!
+# Affine precomposition of Euclidean subdifferentials
+
+For a globally convex real-valued function `g` on Euclidean space, the
+subdifferential of `y ↦ g (A y + b)` at `x` is the image under `Aᵀ` of the
+subdifferential of `g` at `A x + b`. The Riesz map identifies dual pullback
+along `A` with multiplication by its transpose.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 public section
 

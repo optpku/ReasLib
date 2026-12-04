@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -6,6 +12,20 @@ import Mathlib.Analysis.Convex.Slope
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Midpoint bounds for integrals of convex functions
+
+A real convex function on a closed unit interval is interval integrable.
+Continuity in the interior provides measurability, and endpoint and
+midpoint values give uniform bounds. Averaging the convexity inequality
+for pairs symmetric about the midpoint shows that the midpoint value
+is at most the integral over the unit interval.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 6.
+-/
 
 public section
 

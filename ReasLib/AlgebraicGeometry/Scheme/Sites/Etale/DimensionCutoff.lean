@@ -13,6 +13,15 @@ public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.Topology.KrullDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Imports for dimension cutoffs on the étale site
+
+This module reexports the étale site and sheaf APIs alongside
+topological Krull dimension and scheme thickenings, including
+thickenings defined by nilpotent ideal sheaves. It also reexports
+the category of groups and the general API for zero objects.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

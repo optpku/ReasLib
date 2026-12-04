@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.BaseChang
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.FlatBaseChange
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.Functor
 
+/-!
+# Shifted Hom and flat base change for ideal-power torsion
+
+This module re-exports the base-change frameworks for local cohomology and for
+derived categories with ideal-power-torsion cohomology. It also exposes the
+module-valued shifted Hom bifunctor and the maps on shifted morphisms induced
+by functors that commute with shifts.
+-/
+
 @[expose] public section
 
 open CategoryTheory

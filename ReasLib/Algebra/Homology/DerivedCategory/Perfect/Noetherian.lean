@@ -12,6 +12,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude
 public import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Perfect complexes over Noetherian rings
+
+This module collects imports for studying perfect complexes over commutative
+Noetherian rings. They cover the characterization of perfectness by pseudo-coherence
+and finite Tor dimension, the description of pseudo-coherence over Noetherian rings
+by bounded-above cohomology with finitely generated cohomology modules, and
+Tor-amplitude for derived categories of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

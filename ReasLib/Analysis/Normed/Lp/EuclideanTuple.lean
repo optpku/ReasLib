@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Euclidean geometry on dependent tuples
+
+A finite dependent tuple of real inner product spaces inherits the norm and inner
+product of `PiLp 2`. The Riesz functional of a tuple evaluates as the sum of the
+block inner products. When the tuple space is finite-dimensional, it is complete
+in the transported norm, and each block is finite-dimensional, proper, and complete.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 11.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Dynamics.BirkhoffSum.Measurable
@@ -6,6 +12,19 @@ public import ReasLib.Dynamics.Ergodic.InvariantEvent
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 import Mathlib.Order.Filter.AtTopBot.Group
+
+/-!
+# Divergence of Birkhoff sums
+
+For a measurable self-map and a measurable real observable, the set of
+starting points whose Birkhoff sums tend to positive infinity is a measurable
+invariant event. For an ergodic probability measure, this divergence occurs
+almost surely exactly when the event has positive probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

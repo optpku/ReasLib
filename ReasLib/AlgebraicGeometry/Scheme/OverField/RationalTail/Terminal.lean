@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.RationalTail.Chain
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.DualizingSemiampleness
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 
+/-!
+# Tools for terminal stages of rational tail contraction
+
+This module re-exports the rational tail and quiver path tools used in the
+contraction-chain setup. It also exposes the tools for studying semiampleness
+of dualizing sheaves on curves and for pulling schemes back along field
+extensions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

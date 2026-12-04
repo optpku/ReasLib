@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionDescent
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticPrefixBounds
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Lyapunov
+
+/-!
+# One-step energy for stochastic correction runs
+
+The stochastic Lyapunov value is the augmented Lagrangian plus the squared norm of
+the preceding base step, weighted by the multiplier-primal constant divided by the
+penalty. An admissible correction step with bounded base step and multipliers gives
+pointwise fixed-multiplier descent by half the proximal coefficient times the
+squared base-step norm. An admissible prefix supplies these bounds at every interior
+transition.
+-/
 
 public section
 

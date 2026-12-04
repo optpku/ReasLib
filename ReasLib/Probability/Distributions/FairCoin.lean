@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.CDF
@@ -9,6 +15,22 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import ReasLib.Probability.DiscreteLaw
 public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Tactic.NormNum
+
+/-!
+# Fair coins and their indicator laws
+
+The fair-coin mass function gives each Boolean outcome probability one half.
+The real-valued heads and tails indicators are distinct functions with the
+same law. The module computes the indicator mass function, its cumulative
+distribution function, and its expectation of one half.
+
+The countable product of fair Boolean outcome measures defines the probability
+law of a sequence of independent fair coins.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

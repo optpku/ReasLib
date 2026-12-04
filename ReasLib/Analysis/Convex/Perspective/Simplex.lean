@@ -16,6 +16,23 @@ import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.Order.FiniteFamily
 public import ReasLib.Analysis.Convex.StandardSimplex
 
+/-!
+# Infima of perspectives over simplex weights
+
+For a finite family of proper extended-real convex functions, taking the
+infimum over standard-simplex scales of the sum of the corresponding
+perspectives preserves convexity. The same holds when the sum is replaced
+by a supremum.
+
+A further construction minimizes the supremum over both simplex scales and
+component points constrained to sum to the input. The resulting function is
+again convex.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 5.
+-/
+
 public section
 
 open scoped BigOperators

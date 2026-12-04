@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.ShrinkingSupportFinsum
+
+/-!
+# Derivative bounds for sums with disjoint shrinking supports
+
+Consider a sequence of smooth summands supported in pairwise disjoint closed
+balls whose radii tend to zero. Away from a closed set containing all cluster
+points of the centers, an iterated derivative of the pointwise finite sum
+equals the derivative of the sole supported summand, or vanishes if no support
+contains the point. A uniform derivative bound on the individual supports
+therefore bounds the same derivative of the sum there.
+-/
 
 public section
 

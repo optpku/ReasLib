@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Derived.TorDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Constructible étale complexes with a Tor-dimension condition
+
+The full subcategory `EtaleConstructibleTorFinite` requires constructible
+cohomology in every degree and imposes a supplied property on the underlying
+derived object, intended to express locally finite Tor dimension. The module
+also defines `constructibleModule` using finite-type local constancy on finite
+constructible stratifications of affine opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

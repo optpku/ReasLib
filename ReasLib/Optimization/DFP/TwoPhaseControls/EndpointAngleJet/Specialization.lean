@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.EndpointAngleJet
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.EndpointAngleSmoothness
+
+/-!
+# Leading endpoint angles on perturbed slow graphs
+
+Local smoothness of the real angle observables makes fifth-order perturbations
+of the slow-graph coordinates produce fifth-order errors in the angle increments.
+The two increments therefore retain their respective quadratic terms,
+`-2 * ε ^ 2` and `-ε ^ 2`, with remainders of little-o of `ε ^ 2`.
+The module also states these expansions for graphs invariant under the two-leg
+state map and having the prescribed coordinate jets.
+-/
 
 public section
 

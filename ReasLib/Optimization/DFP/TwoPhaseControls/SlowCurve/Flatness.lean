@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,15 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap.CenterJet
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+
+/-!
+# Second-order flatness of invariant slow graphs
+
+A local `C²` graph through `(0, 2, 1)` tangent to the signed-scale axis has
+zero first derivatives in both transverse coordinates. Differentiating the
+invariance equation twice and using the center jet of the two-leg state map
+shows that both second derivatives vanish as well.
+-/
 
 public section
 

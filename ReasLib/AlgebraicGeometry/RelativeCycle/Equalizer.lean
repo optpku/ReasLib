@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RelativeCycle
 
+/-!
+# Relative cycle families
+
+This module re-exports the basic relative cycle theory. It provides families of
+fibre cycles and the specialization compatibility condition tested after base
+change to the spectrum of a discrete valuation ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

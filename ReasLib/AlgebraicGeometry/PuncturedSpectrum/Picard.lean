@@ -12,6 +12,14 @@ public import Mathlib.Algebra.Homology.LocalCohomology
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.Algebra.Regular.Defs
 
+/-!
+# Picard groups and punctured spectra
+
+This module brings together the punctured open subscheme of a local spectrum and pullback
+on Picard groups of schemes. The algebraic imports provide local cohomology, adic
+completion, and regular elements and sequences.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory CategoryTheory.Limits

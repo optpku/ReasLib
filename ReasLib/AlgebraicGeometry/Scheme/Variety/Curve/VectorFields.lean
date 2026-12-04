@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Vanishing of vector fields over a field
+
+A vector field on a scheme over a field can be viewed as a relative
+derivation of its structure sheaf into itself.
+`AlgebraicGeometry.Curve.derivationIsZero` expresses vanishing by requiring
+the derivation to send every section on every open set to zero.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry TopologicalSpace

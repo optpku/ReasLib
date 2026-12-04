@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalAtTarget.QuasiFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Locality
 
+/-!
+# Étale locality and quasi-finite morphisms
+
+This module re-exports the étale-locality framework for properties of scheme
+morphisms, including its application to open immersions. It also gathers the
+locality results for quasi-finite morphisms, including locality on the target,
+where the property can be checked over an open cover of the target.
+-/
+
 @[expose] public section
 
 open CategoryTheory

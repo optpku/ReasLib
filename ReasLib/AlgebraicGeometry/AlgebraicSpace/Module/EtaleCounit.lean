@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.DirectImage
 
+/-!
+# Imports for the module adjunction counit along étale morphisms
+
+This module reexports the setup for module pullback and direct image on small étale ringed
+topoi, where the adjunction counit has the form `f^* f_* M ⟶ M`. It also reexports étale
+morphisms, quasi-compactness and separation conditions for algebraic spaces, and the
+categorical theory of epimorphisms and monomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

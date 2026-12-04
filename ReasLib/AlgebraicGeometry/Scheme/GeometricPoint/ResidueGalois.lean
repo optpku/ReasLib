@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint
 public import ReasLib.AlgebraicGeometry.Scheme.FieldValuedPoint.SeparableClosure
 public import Mathlib.FieldTheory.Galois.Notation
 
+/-!
+# Residue fields and absolute Galois groups of geometric points
+
+The residue field at the image of a geometric point embeds into its
+algebraically closed source field. This module takes the separable closure
+inside that field and defines the absolute Galois group as the automorphisms
+of the separable closure over the residue field. The predicate `IsAlgebraic`
+says that the source field itself is an algebraic closure of the residue field.
+-/
+
 @[expose] public section
 
 universe u

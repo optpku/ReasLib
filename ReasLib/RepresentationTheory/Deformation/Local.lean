@@ -17,6 +17,20 @@ public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Instances.ZMod
 public import ReasLib.RepresentationTheory.Matrix
 
+/-!
+# Deformations over local algebras
+
+For a prime `ℓ`, the coefficient algebras are local algebras over the
+`ℓ`-adic integers whose structure map is local and induces an isomorphism
+on residue fields. The resulting identification with `ZMod ℓ` defines
+reduction on general linear groups, compatibly with local algebra maps.
+
+A continuous lift is a deformation if its reduction is conjugate to the
+specified residual representation. A deformation over an adically complete
+coefficient algebra is universal if each deformation over another such
+algebra is obtained up to conjugacy along a unique local algebra map.
+-/
+
 @[expose] public section
 
 noncomputable section

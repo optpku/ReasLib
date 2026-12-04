@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,20 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedTransition
 public import ReasLib.Optimization.Algorithms.SPIDER.Schedule
+
+/-!
+# Finite stopped attempts for stochastic linearized augmented Lagrangian runs
+
+A finite attempt stores the pre-batch states through a fixed horizon and has
+an independent sample array with the oracle law. Each active transition
+computes a model step and a multiplier update. The next state remains active
+exactly when that transition starts active and its endpoint lies in the
+localization set. After exit the state freezes and each further displacement
+is zero.
+
+Success is the measurable event that the terminal state is active. The module
+also specializes the attempt to the SPIDER batch schedule for the horizon.
+-/
 
 public section
 

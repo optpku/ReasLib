@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.RigEtale
 
+/-!
+# Rig-étale morphisms of formal algebraic spaces
+
+This module re-exports the theory of rig-étale morphisms for locally Noetherian formal
+algebraic spaces. The exports include affine rig-étale morphisms and étale morphisms
+of formal algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.FormalAlgebraicSpace

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 
+/-!
+# Powers of ample invertible sheaves
+
+This module reexports the scheme-level ampleness material for the study of
+tensor powers of invertible sheaves. The imported material concerns
+nonvanishing opens of sections and affine open neighborhoods on schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

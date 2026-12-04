@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 
+/-!
+# Principal ideals for adic completion
+
+`AdicCompletion.principalIdeal R p` is the ideal of a commutative ring `R` generated
+by the image of a natural number `p` in `R`. The powers of this ideal define the
+`p`-adic filtration on an `R`-module. This module also re-exports the functoriality
+of adic completion.
+-/
+
 @[expose] public section
 
 universe u

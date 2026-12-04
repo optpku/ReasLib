@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.OpenImmersion
 public import ReasLib.CategoryTheory.Sites.DenseSubsite.Reflection
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 
+/-!
+# Property (C) for morphisms of schemes
+
+A morphism `X ⟶ Y` has Property (C) if every small étale object `U ⟶ X`
+admits a surjective morphism over `X` from `X ×_Y V` for some small
+étale object `V ⟶ Y`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

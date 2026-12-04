@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -13,6 +19,23 @@ import ReasLib.Probability.Kernel.Matrix.Integral
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The lazy walk on the Boolean hypercube
+
+Vertices are Boolean strings of a fixed length, with an edge for each single
+coordinate flip. Flipping precisely the coordinates where two vertices differ
+gives a path between them.
+
+In positive dimension, the lazy walk holds with the prescribed probability and
+otherwise flips a uniformly chosen coordinate. The transition matrix is
+symmetric and stochastic, the kernel is irreducible and aperiodic, and the
+uniform distribution is invariant.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.Property
 
+/-!
+# Morphism properties related to separated locally quasi-finite maps
+
+This module re-exports separation, surjectivity, finite-type conditions, local quasi-finiteness,
+flatness, and local finite presentation for morphisms of algebraic spaces. It also re-exports
+`RepresentableBy`, which imposes a morphism property on the projections obtained by pulling a map
+of sheaves back to schemes, with the pullbacks represented by algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Limits MorphismProperty

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.FreeGroup.Reduce
@@ -9,6 +15,21 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Basic
 import all ReasLib.GroupTheory.FreeGroup.Nielsen
+
+/-!
+# Cancellation and surviving segments in Nielsen reduction
+
+Each word in a Nielsen-reduced set or its inverse has a nonempty middle
+segment that survives in the reduced product whenever consecutive factors
+are never mutual inverses. The module also shows how a failure of the
+Nielsen triple inequality forces cancellation of both halves of the middle
+word under the pair inequalities. In finite rank, every finite list can
+be transformed by Nielsen moves into a list with Nielsen-reduced range.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 public section
 

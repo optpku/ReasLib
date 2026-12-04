@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.ChangeOfRings
 public import ReasLib.RingTheory.RingHom.Perfect.Basic
 
+/-!
+# Upper shriek for perfect ring maps
+
+This module re-exports finite polynomial presentations for upper shriek and
+the derived tensor product under change of rings, which combines derived scalar
+extension with tensoring over the target. It also exports the definition of a
+perfect ring map as a pseudo-coherent map whose target has finite Tor dimension
+over the source.
+-/
+
 @[expose] public section
 
 noncomputable section

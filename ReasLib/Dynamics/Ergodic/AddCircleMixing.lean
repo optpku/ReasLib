@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.AddCircle
@@ -10,6 +16,20 @@ import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import ReasLib.Dynamics.Ergodic.Translation
+
+/-!
+# Strong mixing and irrational circle rotations
+
+An irrational rotation of the unit additive circle is ergodic and fails
+strong mixing for normalized Haar measure. A quarter-arc around zero has
+positive measure, but its intersection with its pullback under the iterated
+rotation is empty at arbitrarily large times. The measures of these
+intersections therefore cannot converge to the square of the arc's measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

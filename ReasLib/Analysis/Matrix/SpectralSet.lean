@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.FunctionSymmetry.Spectral
 public import ReasLib.Analysis.Convex.ExtendedIndicator
+
+/-!
+# Symmetric spectral sets
+
+A set of real symmetric matrices is symmetric spectral if its extended indicator
+factors through the eigenvalue map as the extended indicator of an associated set of
+vectors. The associated indicator is proper and permutation symmetric, so membership
+is independent of the eigenvalue ordering. This factorization makes the matrix
+indicator a symmetric spectral function.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Nat.Fib.Basic
+
+/-!
+# The shifted Fibonacci sequence
+
+`Nat.fibSucc k` is the Fibonacci number at index `k + 1`, so its
+first two values are both one. For `k ≥ 1`, the recurrence expresses
+the value at `k + 1` as the sum of the values at `k` and `k - 1`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 2.
+-/
 
 @[expose] public section
 

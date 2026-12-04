@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagLaurent
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Rational Laurent representation of the ADMM supply
+
+At discount one, the delay, multiplier and point and normal rows have
+explicit rational Laurent expressions. Their products and reflected
+exponents give the Hermitian supply entries, with conjugation realized by
+exponent reversal on the unit circle.
+
+Short formulas for the two diagonal entries and the cross entry give their
+coefficients from neighboring lag indices and retain the same unit-circle
+evaluations.
+-/
 
 @[expose] public section
 

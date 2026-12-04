@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -8,6 +14,21 @@ public import ReasLib.Optimization.Algorithms.MirrorDescent.RealIteration
 public import ReasLib.Optimization.Proximal.Indicator
 public import ReasLib.Analysis.Calculus.Gradient.Quadratic
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
+
+/-!
+# Euclidean mirror descent
+
+For the mirror potential `ω(x) = ‖x‖² / 2`, completing the square identifies the
+Mirror-C minimizers with the proximal set of the scaled nonsmooth term at the
+forward subgradient point `x - t • g`. For a real-valued mirror objective on a
+nonempty closed convex set, the step is the metric projection of this point.
+Consequently, admissible projected subgradient iterates form a mirror-descent
+trajectory with the same subgradients and step sizes.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9
+-/
 
 @[expose] public section
 

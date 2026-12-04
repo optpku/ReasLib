@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Order.Minimizer
+
+/-!
+# Randomized block conditional-gradient trajectories
+
+For each realized sequence of blocks, the trajectory starts in the effective
+domain of the separable penalty. Each step minimizes the block gradient's
+linear form plus the corresponding block penalty, then moves only the sampled
+coordinate toward that minimizer by a fraction in `[0, 1]`.
+
+A generated process satisfies these laws on every sample path and uses a single
+deterministic minimizer rule depending on the current iterate and sampled block.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

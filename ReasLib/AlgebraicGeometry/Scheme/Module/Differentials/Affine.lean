@@ -8,6 +8,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Terms
 public import Mathlib.RingTheory.Kaehler.Basic
 
+/-!
+# Relative derivation on affine opens
+
+For a scheme `Y` over `Spec A` and an affine open `U` of `Y`,
+`sectionDerivation` sends a section of the structure sheaf on `U` to its
+relative differential. This additive map is the component on `U` of the
+universal sheaf derivation and takes values in sections of the sheaf of
+relative one-forms.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite
 universe u

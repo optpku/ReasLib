@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Analysis.Convex.ExtremeRay.FiniteGeneration
 import ReasLib.Analysis.Convex.MinkowskiWeyl
+
+/-!
+# Extreme rays of polyhedral cones and polyhedra
+
+For a cone given by finitely many homogeneous inequalities, an extreme ray
+is a generated half-line that is an edge. The cone predicate allows carriers
+with lineality. For a nonempty pointed polyhedron, the extreme rays are
+those of its recession cone. In both cases a nonzero replacement generator
+on the same ray preserves the predicate.
+
+A polyhedral cone with trivial lineality has a finite generating family of
+extreme rays.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.11 and 3.12.
+-/
 
 public section
 

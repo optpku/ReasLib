@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Exact
 public import Mathlib.Algebra.Homology.DerivedCategory.ShortExact
 
+/-!
+# Imports for the log pole boundary map
+
+This module collects the logarithmic residue sequence and direct image along a
+closed immersion. It also reexports first Chern class and Picard pullback
+interfaces, together with exact sequence constructions in the derived category.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

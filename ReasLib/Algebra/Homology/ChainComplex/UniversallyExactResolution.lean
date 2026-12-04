@@ -9,6 +9,19 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact
 
+/-!
+# Universally exact resolutions
+
+A universally exact resolution of a module over a commutative ring is a nonnegative
+chain complex augmented to that module. After tensoring with any module over the ring,
+the augmentation remains surjective and the image of each differential equals the
+kernel of the following map, including the augmentation in degree zero.
+
+`ModuleCat.UniversallyExactResolution` bundles the complex, its augmentation, and these
+exactness conditions. `ModuleCat.UniversallyExactResolution.of` constructs a resolution
+from this data.
+-/
+
 @[expose] public section
 
 open CategoryTheory

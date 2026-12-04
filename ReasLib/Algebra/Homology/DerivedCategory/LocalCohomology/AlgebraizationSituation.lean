@@ -14,6 +14,21 @@ public import ReasLib.RingTheory.Ideal.Localization
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
+/-!
+# Depth conditions for algebraization
+
+For a finite module over a Noetherian ring, `PrimeChainDepthCondition` imposes a depth
+alternative on chains `p ≤ r ≤ q` with `p` outside `V(I)`, `r` in `V(I)` outside
+`T`, and `q` in `T`. It asks for a lower bound on the depth at `p` or a
+strict lower bound on that depth plus the Krull dimension of the localization at
+`q` of the quotient by `p`.
+
+`CompletedPuncturedDepthCondition` localizes at each prime in `T` and completes
+the ring and module along the localized ideal. It requires a strict lower bound
+on depth at primes outside the completed vanishing locus whose closures meet that
+locus exactly at the prime given by the extended maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

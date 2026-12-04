@@ -11,6 +11,19 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Dedekind.ExteriorProduct
 public import ReasLib.AlgebraicGeometry.ChowGroup.Reindex
 public import ReasLib.AlgebraicGeometry.CycleGroup.Fundamental
 
+/-!
+# Fiber products and exterior product grading over a Dedekind base
+
+The product of two schemes in `Over S` is a fiber product over `S`. This
+module constructs the canonical isomorphism from a scheme given by a
+pullback square over `S` to that product and identifies its composites with
+the two projections.
+
+For the exterior product used in the Dedekind cap construction, the
+grading identity `(1 - p) + n - 1 = n - p` gives the output degree for
+a degree-`p` cap on a class of degree `n`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Set

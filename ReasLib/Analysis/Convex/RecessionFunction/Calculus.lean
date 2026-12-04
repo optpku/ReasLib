@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -14,6 +20,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Calculus of recession functions
+
+For a proper lower semicontinuous convex function, the recession value is
+the supremum and the limit of directional difference quotients along a ray
+starting at any point of the effective domain. The scaled function values
+along the ray have the same limit. The recession function belongs to
+`Γ₀(H)` under the module's inner-product-space hypotheses.
+
+Recession commutes with addition when the effective domains intersect and with
+continuous linear precomposition when the range meets the effective domain.
+A positively homogeneous member of `Γ₀(H)` vanishing at zero equals its
+recession function.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 9.
+-/
 
 public section
 

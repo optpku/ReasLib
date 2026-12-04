@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticSchedule
@@ -15,6 +21,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of the stochastic linearized augmented Lagrangian method
+
+For a SPIDER-scheduled run with an almost surely admissible prefix of length `K ≥ 2`,
+an independent uniform choice among iterates `1, …, K - 1` has expected squared KKT
+residual bounded by an explicit constant divided by `K - 1`. The proof combines a
+fixed-index residual estimate with prefix bounds on primal steps and gradient
+estimation errors. This yields a stochastic approximate KKT pair once `K - 1`
+exceeds the corresponding constant times the inverse squared tolerance.
+-/
 
 public section
 

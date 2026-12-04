@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -17,6 +18,22 @@ import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Finite-dimensional Tikhonov regularization
+
+For a real matrix `K`, the Tikhonov objective adds `α ‖f‖²` to the
+squared residual `‖K f - d‖²`. At positive `α`, the reconstruction from
+the shifted Gramian solves the normal equations and minimizes the
+objective. For a square matrix with an orthogonal singular value
+decomposition, the reconstruction scales the singular coordinates by
+`s / (s² + α)`. The module also defines discrepancy-based parameter
+choice when the target residual has a unique nonnegative solution.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 1.
+-/
 
 @[expose] public section
 

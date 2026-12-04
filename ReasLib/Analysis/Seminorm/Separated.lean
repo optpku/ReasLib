@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Separated real seminorms
+
+`Seminorm.IsNorm` expresses that a seminorm vanishes only at zero.
+This property is preserved under pullback along an injective linear map.
+A centered closed ball of nonnegative radius is the dilation of the
+closed unit ball by that radius, including at radius zero.
+
+On a finite-dimensional real normed space, every seminorm is bounded
+above by a positive multiple of the ambient norm and is continuous.
+If the seminorm is separated, it also bounds the ambient norm up to
+a positive constant.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapters 2 and 7.
+-/
 
 public section
 

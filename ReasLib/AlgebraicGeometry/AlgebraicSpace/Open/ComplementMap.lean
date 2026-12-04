@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.Complement
 
+/-!
+# Open complement maps for algebraic spaces
+
+This module re-exports the inverse-image and open-subspace constructions used
+for open complements. In the pullback describing the inverse image of an open
+complement, the second projection maps that inverse image to the complement.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace TypeCat

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace
@@ -12,6 +18,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exposed faces defined by active rows
+
+Making a set of rows of a finite matrix inequality system tight defines an
+exposed face. Conversely, every nonempty exposed face is obtained this way:
+the positive entries of a nonnegative multiplier for an attained valid
+inequality identify the rows that must be tight.
+
+Appending the negatives of the active rows presents the face as a new
+inequality system. On a nonempty face there is a point that satisfies every
+row that is not identically tight there with strict slack.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.8 and 3.10.
+-/
 
 open scoped BigOperators Matrix
 

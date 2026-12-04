@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import ReasLib.Analysis.Complex.LogSeries
+
+/-!
+# The Fourier sine series of a sawtooth
+
+For `0 < y < 2`, the ordered partial sums of `sin(nπy) / (nπ)` over positive
+integers `n` converge to `(1 - y) / 2`. The proof takes the imaginary part of
+the complex logarithm series at `exp(iπy)` and evaluates the principal argument
+of `1 - exp(iπy)`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 open scoped Topology
 

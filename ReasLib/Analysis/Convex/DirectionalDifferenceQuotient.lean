@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Jensen
 public import Mathlib.Data.EReal.Inv
 import Mathlib.Analysis.Convex.Slope
+
+/-!
+# Directional difference quotients of convex functions
+
+For functions with values in `(-∞, +∞]`, the directional difference
+quotient compares the value at the end of a positive step along a ray
+with the base value. When both endpoints lie in the effective domain,
+it agrees with the ordinary real difference quotient. For a Jensen-convex
+function and a base point in its effective domain, the quotient is
+nondecreasing in the step size.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

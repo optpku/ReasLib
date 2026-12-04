@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -15,6 +16,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.EndpointAngleJet.SlowFir
 public import ReasLib.Optimization.DFP.TwoPhaseControls.EndpointAngleJet.SlowSecondSlopes.Closure
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables
+
+/-!
+# Endpoint-gradient angle expansions along the slow graph
+
+This module gives the expansions of the canonical real representatives of the
+two endpoint-gradient angle increments along the polynomial slow graph. The
+first and second increments begin with `-2 * ε ^ 2` and `-ε ^ 2`, respectively.
+Both expansions give the fifth- and sixth-order corrections with a remainder
+of order seven.
+-/
 
 public section
 

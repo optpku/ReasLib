@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.Twist
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Commutative
 
+/-!
+# Relative Proj twists and commutativity of graded algebra sheaves
+
+This module re-exports twisting sheaves on relative Proj for algebraic spaces. It also
+re-exports the predicates for ordinary commutativity and for commutativity with the Koszul
+sign rule for graded algebra sheaves on ringed sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry

@@ -11,6 +11,19 @@ public import ReasLib.RingTheory.GradedAlgebra.GeneratedBy
 public import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Positive homogeneous generators of a graded algebra
+
+`GradedAlgebra.PositiveGenerators` records a finite set of elements that generate
+a naturally graded commutative ring as an algebra over its degree-zero part.
+Each generator is homogeneous of a specified positive degree. The period of the
+chosen generating set is the least common multiple of these degrees.
+
+## References
+
+* The Stacks Project, [Coherent sheaves on Proj, II](https://stacks.math.columbia.edu/tag/0BXE).
+-/
+
 @[expose] public section
 
 universe u

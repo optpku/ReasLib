@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Group.Submonoid.Finsupp
 public import Mathlib.NumberTheory.FrobeniusNumber
+
+/-!
+# Nonnegative combinations of natural numbers
+
+For a finite family of natural numbers, membership in the additive submonoid
+it generates gives a linear combination with natural-number coefficients.
+When the family is nonempty, its entries are positive, and their gcd is one,
+the Frobenius number theorem gives such a representation for every
+sufficiently large natural number.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.6.
+-/
 
 open scoped BigOperators
 

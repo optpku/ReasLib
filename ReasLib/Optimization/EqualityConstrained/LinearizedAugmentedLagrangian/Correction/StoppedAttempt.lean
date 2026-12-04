@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,19 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.LocalizedState
 import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+
+/-!
+# Finite stopped attempts of the corrected method
+
+A finite corrected SPIDER run is driven by an independent oracle sample
+array. The measurable pre-batch state is independent of its fresh batch.
+The path starts active, executes through the prescribed horizon or the
+first failed localization test, and then stays inactive after an exit.
+
+The padded point and multiplier paths retain the successor at the first
+exit. The terminal success event is measurable, and the executed
+iterations are counted by the active transitions within the horizon.
+-/
 
 public section
 

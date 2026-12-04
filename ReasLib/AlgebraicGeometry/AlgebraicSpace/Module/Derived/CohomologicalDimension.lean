@@ -16,6 +16,14 @@ public import Mathlib.Order.WithBotTop
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
 
+/-! # Cohomological dimension for derived modules on algebraic spaces
+
+This module re-exports the foundations for derived modules on algebraic spaces and the
+Grothendieck category machinery for their module categories. It also re-exports the general
+notions of cohomological dimension and coproduct preservation for right-derived functors,
+along with truncations and cohomological bounds for unbounded right-derived functors.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

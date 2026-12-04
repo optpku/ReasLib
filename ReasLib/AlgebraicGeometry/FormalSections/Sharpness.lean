@@ -19,6 +19,18 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 
+/-!
+# A punctured spectrum for formal sections
+
+Let `k` be a field and set `A = k[x, y][[s, t]]/(xs - yt)`. This file sets up the
+formal-sections example on the complement of `V(x, y, s, t)` in `Spec A`, with
+ideal of definition `I = (s, t)` for the completion.
+
+On `D(x)` and `D(y)` the local fractions are `t / x` and `s / y`, respectively.
+The equation `xs = yt` identifies these fractions on their overlap. The union
+`D(x) ∪ D(y)` contains the vanishing locus of `I` on the punctured spectrum.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

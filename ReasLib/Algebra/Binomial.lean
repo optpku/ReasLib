@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -10,6 +16,25 @@ public import Mathlib.RingTheory.Binomial
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+
+/-!
+# Binomial identities
+
+A power of `x - a` expands in powers of `x - b` with binomial coefficients
+expressed as factorial ratios. Over the complex numbers, the generalized
+binomial coefficient at exponent `-1/2`, multiplied by `(-1)^n`, equals the
+central binomial coefficient divided by `4^n`.
+
+The module also computes the first and second moments of the finite binomial
+weights with any real parameter `x`. They are `n * x` and
+`(n * x)^2 + n * x * (1 - x)`, respectively.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Section 4.2, for the shifted-power expansion.
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 3
+  for the generalized binomial series and Chapter 5 for binomial moments.
+-/
 
 @[expose] public section
 

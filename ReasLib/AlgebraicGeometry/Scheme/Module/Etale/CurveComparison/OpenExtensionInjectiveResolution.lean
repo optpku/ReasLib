@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricSource
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RootsModuleSheaf
 
+/-!
+# Injective resolution hypotheses for étale extension by zero
+
+This module sets up the hypotheses for studying extension by zero along an open
+immersion on the small étale sites. It fixes a sheaf of modules over a ring on
+the source, assumes weak sheafification on both sites and left Kan extensions
+along the opposite étale restriction functor, and assumes enough injectives in
+both sheaf categories.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

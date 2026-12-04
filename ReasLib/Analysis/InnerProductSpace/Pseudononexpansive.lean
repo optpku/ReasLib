@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
 public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Pseudononexpansive maps and monotone residuals
+
+A map on a subset of a real inner product space is pseudononexpansive if
+the squared output distance is bounded by the squared input distance plus
+the squared difference of the residuals `x - T x`. Expanding the square gives
+an equivalent inner-product inequality, which is monotonicity of the
+singleton-valued operator associated to the residual map.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 @[expose] public section
 

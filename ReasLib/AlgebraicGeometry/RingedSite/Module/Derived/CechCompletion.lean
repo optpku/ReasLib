@@ -16,6 +16,15 @@ public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 
+/-!
+# Čech complexes and derived completion on a ringed site
+
+This module re-exports extended alternating Čech complexes for finite families of global
+sections and their comparison under change of the structure sheaf. It also gathers internal Hom
+and tensor exactness for sheaves of modules, together with closed monoidal structures on cochain
+complexes and derived completion maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

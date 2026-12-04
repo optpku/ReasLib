@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -6,6 +12,19 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Exponential
+
+/-!
+# Real analyticity of absolute value
+
+The absolute value is real analytic exactly away from zero. Near a positive
+point it agrees with the identity, and near a negative point it agrees with
+the negative identity. Its failure to be differentiable at zero rules out
+analyticity there.
+
+For every real exponent `p`, the absolute-value power `t ↦ |t| ^ p` is
+real analytic at each nonzero point, where it locally agrees with
+`t ↦ Real.exp (Real.log |t| * p)`.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.ConvolutionSemigroup
@@ -6,6 +12,20 @@ import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import Mathlib.Topology.Order.LeftRight
+
+/-!
+# Weak continuity at positive times for convolution semigroups
+
+Weak convergence of the time-zero increments to the Dirac law at zero gives
+right-continuity at positive times on second-countable pseudometrizable
+Borel additive monoids with continuous addition. In finite-dimensional real
+coordinate space, characteristic functions also give left-continuity. The two
+one-sided limits give weak continuity at every positive time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 public section
 

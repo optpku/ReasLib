@@ -4,7 +4,18 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.C
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees401To416
 public import ReasLib.Algebra.Polynomial.ChebyshevRows.Degrees417To432
 
+/-!
+# Cached Chebyshev coefficient rows for degrees 416 through 431
+
+This module stores the monomial coefficients of the first-kind Chebyshev
+polynomials `T_416` through `T_431` in integer lookup trees. The leaves
+are ordered by ascending exponent. For each row, a representation theorem
+checks the tree splits, identifies its flattened leaves with the corresponding
+coefficient list, and verifies that the declared size is the list length.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Util.Notation3
+
+/-!
+# Additive updates of a single coordinate
+
+For a point `x` in a dependent product, `block_coordinate_update x i d` adds
+`d` to the `i`-th coordinate and retains all other coordinates. Successive
+updates at the same coordinate add their displacements. In an additive
+commutative group, the displacement `y - x i` replaces that coordinate by `y`.
+
+At a fixed point and coordinate, taking a real affine combination of updated
+points combines their displacements with the same coefficients. For a finite
+product of copies of an additive commutative monoid, the coordinate sum changes
+by the inserted displacement.
+-/
 
 @[expose] public section
 

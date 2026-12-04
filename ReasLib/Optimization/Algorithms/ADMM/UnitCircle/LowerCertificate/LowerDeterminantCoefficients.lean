@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatCoefficients
 public import ReasLib.Data.Tree.Lookup
+
+/-!
+# Power coefficients of the lower determinant polynomial
+
+The lower endpoint's determinant test polynomial is stored in ascending degree
+order over the rationals. An integer lookup tree holds its 513 numerators.
+Dividing the tree entries by the positive common denominator recovers the
+rational coefficients exactly, so subsequent coefficient checks can use integers.
+-/
 
 @[expose] public section
 

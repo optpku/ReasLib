@@ -9,6 +9,25 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Bases
 
+/-!
+# Coordinate open boxes in finite real products
+
+Every point of an open set in a finite product of real lines belongs to a
+product of open intervals contained in that set. Second countability gives
+a countable subcover by such boxes. The homeomorphism between the finite
+product and real Euclidean space transports the countable-union description
+to Euclidean space.
+
+Boxes defined by absolute coordinate bounds are closed and bounded.
+They retain limits of sequences that eventually lie in them, and any
+sequence with uniform absolute bounds in each coordinate has a convergent
+subsequence.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 7, Section 4.
+-/
+
 namespace CoordinateBox
 
 /-- Every point of an open set in a finite real product lies in a coordinate open box contained in

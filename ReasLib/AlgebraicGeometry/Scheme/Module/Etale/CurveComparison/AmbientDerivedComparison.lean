@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Geom
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.DerivedResolutionComparison
 
+/-!
+# Inputs for derived comparison on the small étale site
+
+This module collects the étale sheaf realization and acyclicity inputs for
+smooth geometrically connected curves, together with geometric sections.
+It also re-exports composition of bounded-below derived functors and the
+comparison of derived resolutions.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

@@ -13,6 +13,17 @@ public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# A subalgebra of the localization at a coordinate
+
+Over a commutative ring `k`, this module defines the subalgebra
+`k[x, y/x]` of `k[x, y, x⁻¹]` and the inclusion of `k[x, y]` into it.
+Writing `z = y/x`, the inclusion factors through the polynomial
+substitution `x ↦ x`, `y ↦ xz`. On prime spectra, it gives the map
+`(x, z) ↦ (x, xz)`, which is an isomorphism over `D(x)` and sends
+the locus `x = 0` into `V(x, y)`.
+-/
+
 @[expose] public section
 
 noncomputable section

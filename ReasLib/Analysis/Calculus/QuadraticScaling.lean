@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Quadratic
@@ -11,6 +17,22 @@ public import Mathlib.Topology.Algebra.Support
 
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
+
+/-!
+# Quadratic scaling of objectives
+
+For a spatial scale `c`, the scaled objective takes the value
+`c ^ 2 * F (c⁻¹ • z)` at `z`. Scaling preserves differentiability and
+continuous differentiability. For nonzero `c` it preserves the strong
+convexity modulus on the whole space. In a real Hilbert space, the gradient
+acquires a factor of `c`, and the derivative of the gradient of a twice
+continuously differentiable objective is evaluated at the inverse-dilated
+point with no additional factor.
+
+The standard quadratic has the same homogeneity. Subtracting it commutes
+with this scaling, and the topological support of the resulting difference
+is dilated by `c`.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Sites.ConstantSheaf.ZMod
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
+/-!
+# Étale cohomology with constant residue class coefficients
+
+`Etale.Small.constantZModCohomology` gives the degree-`q` cohomology group of
+the constant abelian sheaf associated with `ZMod n` on a scheme's small étale
+site. The module also shows that the base-change functor between small étale
+sites preserves finite limits.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

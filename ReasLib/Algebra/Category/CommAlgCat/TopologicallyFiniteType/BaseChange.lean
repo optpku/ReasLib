@@ -11,6 +11,17 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import ReasLib.Algebra.Category.CommAlgCat.TopologicallyFiniteType
 
+/-!
+# Completed base change for commutative algebras
+
+Given commutative `A1`-algebras `B` and `A2` and an ideal `I2` of `A2`,
+`Algebra.TopologicallyFiniteType.tensorExtensionIdeal` extends `I2` to
+`B ⊗[A1] A2` along the inclusion of the right factor.
+`Algebra.TopologicallyFiniteType.completedBaseChange` takes the adic completion
+of this tensor product at the extended ideal. The completion inherits an
+`A2`-algebra structure through the right factor.
+-/
+
 @[expose] public section
 
 noncomputable section

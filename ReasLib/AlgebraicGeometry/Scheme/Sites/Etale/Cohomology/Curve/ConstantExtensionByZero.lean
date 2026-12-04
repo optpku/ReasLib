@@ -23,6 +23,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 
+/-!
+# Constant étale coefficients and extension by zero on curves
+
+This module re-exports constant sheaves, the restriction and sheafification
+interfaces used for étale extension by zero, and the cohomology of sheaves
+of modules computed on their underlying additive sheaves. It also exposes
+torsion and finiteness conditions on modules and the scheme-theoretic
+interfaces for curves over algebraically closed fields.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory GrothendieckTopology

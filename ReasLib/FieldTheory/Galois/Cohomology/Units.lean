@@ -12,6 +12,16 @@ public import Mathlib.Algebra.Group.TypeTags.Hom
 public import Mathlib.FieldTheory.AbsoluteGaloisGroup
 public import Mathlib.Topology.LocallyConstant.Basic
 
+/-!
+# Separable-closure units as a discrete Galois module
+
+For a separable closure of a field, the absolute Galois group acts on the multiplicative
+group of units by field automorphisms. The definition `GaloisCohomology.unitsModule`
+views these units additively as a module over the integers. Each unit has an open
+stabilizer in the Krull topology, so the discrete coefficient module has a continuous
+Galois action.
+-/
+
 @[expose] public section
 
 universe u v

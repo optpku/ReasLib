@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Inclusion
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 
+/-!
+# Site and sheaf functor imports for crystalline topoi
+
+This module collects the crystalline inclusion and limit imports with
+constructions of topos morphisms from continuous and cocontinuous functors
+of sites. The imported constructions provide the associated sheaf functors
+and the conditions under which the inverse image preserves finite limits.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

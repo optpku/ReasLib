@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.DedekindDifferent.Comparison
 public import ReasLib.RingTheory.DedekindDifferent.Ideal
 
+/-!
+# Imports for trace and the Dedekind different
+
+This module re-exports the trace-dual description of the Dedekind different and
+the relative dualizing module with its trace element setup. It also exports the
+integrality and tensor product setup used when the algebra becomes étale over
+the total ring of fractions.
+-/
+
 @[expose] public section
 
 noncomputable section

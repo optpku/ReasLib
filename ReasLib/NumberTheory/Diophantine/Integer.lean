@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
+
+/-!
+# Diophantine subsets of integer lattices
+
+`Set.IsDiophantine` means that a subset of an integer lattice is the projection
+of the zero set of one multivariate polynomial with integer coefficients.
+An input tuple belongs to the set exactly when some tuple of auxiliary
+integers makes that polynomial vanish at the combined tuple.
+-/
 
 @[expose] public section
 

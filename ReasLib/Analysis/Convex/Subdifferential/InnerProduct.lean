@@ -12,6 +12,21 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
 
+/-!
+# Vector subdifferentials in real inner product spaces
+
+The Riesz map represents continuous-dual subgradients by vectors. For a
+real-valued function, these vectors define global affine supports through the
+inner product. The finite-value version for extended-real functions also
+requires the base point to lie in the finite domain.
+
+At a finite global minimizer the zero vector is a subgradient. When a global
+minimum is attained above negative infinity, the value gap at a point with a
+finite-value subgradient is bounded by its norm times the distance to the set
+of minimizers. The module also identifies the norms of affine supporting vectors
+at zero with the norm image of the vector subdifferential.
+-/
+
 @[expose] public section
 
 universe u

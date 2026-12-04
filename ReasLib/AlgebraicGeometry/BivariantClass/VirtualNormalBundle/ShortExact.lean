@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.ChowGroup.VectorBundle.ShortExact
 
+/-!
+# Imports for virtual normal bundles and short exact sequences
+
+This module re-exports the closed-immersion module for virtual normal
+bundles and the Chow group module on classes of subbundles appearing
+in short exact sequences of vector bundles.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.MixedZeroOne
+
+/-!
+# Operating-room scheduling as a binary linear program
+
+A binary matrix assigns each surgery to at most one room. Each room has a
+common time limit, and its occupied time is the sum of the corresponding
+room-specific surgery durations. The objective value is the total occupied
+time across rooms.
+
+Flattening the assignment matrix gives a mixed-integer linear program with
+no continuous variables. The module verifies its binary feasibility
+constraints and proves that it has exactly the same attainable objective
+values as the scheduling problem.
+-/
 
 open scoped BigOperators Matrix MixedIntegerNotation
 

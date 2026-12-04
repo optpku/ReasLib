@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension.IsoClass
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.FlatLift
 
+/-!
+# Isomorphism classes in the study of flat lifts
+
+This module brings together the public imports for flat lifts across first-order
+thickenings and for isomorphism classes of module extensions. The extension
+imports cover the classification of short exact sequences with fixed end terms,
+their Baer sum, and the relationship with `Ext¹`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

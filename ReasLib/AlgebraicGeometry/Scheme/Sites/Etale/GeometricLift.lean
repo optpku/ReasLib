@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 
+/-!
+# Geometric lifts along étale morphisms
+
+This module re-exports the construction of points of the small étale site from
+spectra of separably closed fields. The lifting lemma lifts a geometric point of
+the base through an étale morphism at a chosen point above its image. These site
+points form a conservative family.
+-/
+
 open CategoryTheory
 
 universe u v

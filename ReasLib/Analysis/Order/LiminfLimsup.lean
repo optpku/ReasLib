@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma, Yi Yuan, Zichen Wang, Ziyu Wang, Zaiwen Wen, Yifan Bai, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Order.LiminfLimsup
@@ -15,6 +21,29 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Topology.Order.MonotoneConvergence
 import ReasLib.Topology.Filter.NetConvergence
+
+/-!
+# Limit inferior and limit superior
+
+Tail infima and tail suprema compute the limit inferior and limit superior
+of a net in a complete lattice. For extended-real nets the tail quantities
+converge to these values, and subnets attain them as limits. The corresponding
+subsequence results apply to sequences. The net converges to a given point
+exactly when both limiting values equal that point.
+
+Joint continuity gives convergence of the iterated upper and lower limits
+in either variable order. Adding an error tending to zero preserves both
+limiting values for real sequences and preserves the extended-real limit
+superior along a nontrivial filter.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 2, Sections 2.2 and 2.5.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 2, Section 2.6.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 1.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 2 and 23.
+-/
 
 /-- If every value of a real sequence is nonnegative, then its limsup along
 `Filter.atTop` is nonnegative. -/

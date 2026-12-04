@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ERealDifferentiability
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.Convex.DirectionalDerivative
 public import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+
+/-!
+# Gradients and singleton subdifferentials
+
+At an interior point of the finite domain of a convex extended-real function
+on a finite-dimensional real inner product space, differentiability is
+equivalent to the continuous-dual subdifferential having at most one element.
+In that case the subdifferential is the singleton containing the functional
+represented by the gradient of the real-valued representative.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

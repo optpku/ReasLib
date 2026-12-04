@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Radius bounds for optimization methods
+
+If a method's objective error after `N` steps is bounded by
+`2 γ₁ / √(N (N + 1))` times the initial distance to a reference
+point, a known radius `R` gives a uniform bound over all starts
+within that radius. The module also defines the a priori radius
+estimate `f(x₀) / γ₀`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

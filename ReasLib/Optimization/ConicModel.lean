@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.AffineMap
 public import ReasLib.Analysis.Matrix.QuadraticAffine
+
+/-!
+# Conic models
+
+A conic model on a finite-dimensional Euclidean space divides a quadratic polynomial by the
+square of an affine function. Its natural domain consists of the points where the affine
+function is nonzero. `IsConicOn` expresses agreement with such a ratio on a specified set,
+and the module proves that every function represented this way is smooth on that set.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 @[expose] public section
 

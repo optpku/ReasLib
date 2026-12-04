@@ -11,6 +11,14 @@ public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Affine
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Affine morphisms and sheaf cohomology
+
+This module re-exports affine morphisms and right-derived functors, together with the
+scheme module API for quasi-coherent sheaves and sheaf cohomology. These are the ingredients
+for studying higher direct images along affine morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

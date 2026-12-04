@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatCoefficients
@@ -8,6 +14,20 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Rat.Cast.Lemmas
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Ring
+
+/-!
+# Rational Bernstein certificates for polynomial positivity
+
+This module computes exact rational power coefficients of Bernstein basis
+polynomials and their linear combinations. The ordinary and fast
+coefficient formulas agree with Bernstein evaluation on the unit interval.
+
+For a rational polynomial on `[a, b]`, equality of the affine pullback's
+coefficients with a Bernstein expansion certifies positivity when all
+Bernstein weights have a common positive lower bound. This uses the
+nonnegative Bernstein basis and its partition of unity. The certificate
+also supports direct computation of the affine pullback coefficients.
+-/
 
 @[expose] public section
 

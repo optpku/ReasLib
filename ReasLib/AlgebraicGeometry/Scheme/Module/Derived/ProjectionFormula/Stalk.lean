@@ -16,6 +16,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 
+/-!
+# Stalks and the projection formula for schemes
+
+This module collects derived Tor for modules on ringed spaces and stalks of pushforwards of
+scheme modules. It also reexports scheme-theoretic tools concerning ideal sheaves, flat and proper
+morphisms, quasi-finiteness over generic points, and regular schemes and varieties over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

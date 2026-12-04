@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Insert
+
+/-!
+# Infima over fibers
+
+For a map `u` and a complete-lattice-valued function `φ`, `fiberInfimum u φ q`
+takes the infimum of the values of `φ` on the fiber over `q`. An empty fiber
+gives the top element, and every value attained on a fiber is an upper bound
+on its infimum.
+
+The ADMM image reduction specializes this construction to extended-real
+objectives on the fibers of a real matrix and its affine translates.
+-/
 
 @[expose] public section
 

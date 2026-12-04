@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Edges of a forked chain
+
+The predicate `IsForkEdge` records an edge by its endpoints in increasing order.
+On the vertices indexed by `Fin (t + 1)`, consecutive vertices below `t` form a
+chain. When `t ≥ 2`, the last vertex `t` is joined to `t - 2`, giving the final
+branch.
+-/
+
 @[expose] public section
 
 namespace NumericalType

@@ -12,6 +12,16 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Characteristic polynomial of multiplication in a field extension
+
+For a finite field extension `L/K` and an element `α : L`, the characteristic polynomial of
+multiplication by `α` on `L` is its minimal polynomial over `K` raised to the power
+`[L : K(α)]`. A basis of `L` over `K(α)` and the power basis of `K(α)` over `K` give a
+block diagonal matrix with one copy of the simple-extension multiplication matrix per basis
+element of `L` over `K(α)`.
+-/
+
 @[expose] public section
 
 open IntermediateField

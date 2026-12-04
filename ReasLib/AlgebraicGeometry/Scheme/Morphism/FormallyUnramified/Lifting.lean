@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 public import Mathlib.CategoryTheory.CommSq
 
+/-!
+# Formal unramifiedness and uniqueness of lifts
+
+This module re-exports formal unramifiedness for scheme morphisms, scheme thickenings,
+and commutative squares. These provide the framework for expressing uniqueness of
+lifts against thickenings.
+-/
+
 open CategoryTheory
 
 universe u

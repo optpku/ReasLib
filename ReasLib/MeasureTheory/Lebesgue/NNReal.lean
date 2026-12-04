@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.Topology.MetricSpace.ProperSpace.Real
+
+/-!
+# Lebesgue measure on the nonnegative half-line
+
+The measure on the nonnegative reals is obtained by transporting Lebesgue measure
+restricted to the nonnegative half-line. It is s-finite and assigns a half-open interval
+its length.
+
+Local finiteness of a product measure with this time marginal implies local finiteness
+of the other marginal, using neighborhoods of positive finite time measure.
+-/
 
 public section
 

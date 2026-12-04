@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.SpecificLimits.TransportedIncrement
+
+/-!
+# Recurrence for predecessor secant defects
+
+The recurrence transports a pair $(u,t)$ to the center obtained by applying
+the forward and inverse coordinate maps in sequence and the increment
+obtained by taking the inverse-coordinate difference at $u+t$ and $u$.
+The error is the norm of the predecessor secant defect at the pair.
+
+A finite transported-increment budget bounds this error by iterating the
+contractive recurrence and summing the contributions of the transported
+increments.
+-/
 
 public section
 

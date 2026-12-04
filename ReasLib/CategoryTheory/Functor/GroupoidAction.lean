@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Endomorphism
@@ -6,6 +12,17 @@ public import Mathlib.CategoryTheory.Groupoid.Basic
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.Algebra.Group.Action.End
+
+/-!
+# Vertex group actions on functor fibers
+
+A functor `T : B ⥤ Type w` from a groupoid sends each loop at `b` to a
+bijection of the fiber `T.obj b`. With the vertex group multiplication given
+by categorical composition, `vertexGroupAction` gives a left action by applying
+`T` to inverse loops. The endomorphism group `End b` uses the reverse
+multiplication convention, so `vertexGroupMulAction` applies `T` directly.
+Simp lemmas give the scalar-action formula for each convention.
+-/
 
 @[expose] public section
 

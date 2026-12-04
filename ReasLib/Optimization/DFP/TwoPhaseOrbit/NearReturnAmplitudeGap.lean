@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.NearReturnCycleCount
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ComparableScaleAmplitudeLoss
+
+/-!
+# Amplitude loss between near-return endpoints
+
+Consider endpoints in two cycles whose scales remain comparable. If the
+lifted polar angle changes by `m` full turns in the decreasing direction
+up to an error smaller than one quarter of the squared incoming scale, with
+`m ≥ 1`, then the amplitude drops by at least a positive constant times
+`m` times that squared scale. The estimate combines a lower bound on the
+number of intervening cycles with a fourth-order amplitude loss per cycle.
+-/
 
 public section
 

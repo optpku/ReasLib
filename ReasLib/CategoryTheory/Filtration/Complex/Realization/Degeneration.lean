@@ -11,6 +11,15 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import ReasLib.CategoryTheory.Filtration.Complex.Realization
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.PageFiltration
 
+/-!
+# Imports for spectral sequence degeneration
+
+This module re-exports realizations of bounded convergent cohomological spectral sequences
+associated to filtered complexes, together with filtrations on spectral sequence pages.
+It also re-exports the abelian category structure on modules and results on finite-dimensional
+linear algebra.
+-/
+
 @[expose] public section
 
 open CategoryTheory

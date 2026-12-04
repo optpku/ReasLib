@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,18 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingCoefficients
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointCertificate
+
+/-!
+# Midpoint certificate for row 52
+
+For row 52, literal integer lists record columns 48 through 95 at each
+stage of the first 48 fraction-free elimination steps. The update from
+one list to the next uses the certified pivot row and exact division.
+
+At stage 48 the trailing entries agree with the recorded midpoint.
+Symmetry and the certified leading rows give agreement in the first
+48 columns as well.
+-/
 
 @[expose] public section
 

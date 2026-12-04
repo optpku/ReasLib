@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import ReasLib.Probability.Process.PathwiseIntegral
+
+/-!
+# Convergence of left-point partition sums
+
+Two predicates describe convergence of the left-point Itô
+approximations along an admissible partition sequence. One requires
+convergence in measure at each fixed horizon. The other asks for a
+single strictly increasing subsequence along which the sums converge
+almost surely simultaneously at every horizon.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 @[expose] public section
 

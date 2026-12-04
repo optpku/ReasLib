@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -7,6 +13,25 @@ public import ReasLib.Analysis.Convex.StrongConvex.Seminorm
 public import ReasLib.Analysis.Seminorm.Separated
 import Mathlib.Tactic.Linarith
 import ReasLib.Topology.Order.Interval
+
+/-!
+# Prox-functions and prox-centers
+
+A prox-function is continuous and strongly convex on its feasible set.
+Its prox-center is a feasible minimizer, normalized to have value zero
+in the unit-modulus formulation with a chosen norm. The module also
+defines an upper bound on the values of a prox-function on the feasible
+set.
+
+Strong convexity gives a lower bound at every feasible point equal to
+half the strong convexity modulus times the squared distance to the
+normalized center.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+-/
 
 @[expose] public section
 

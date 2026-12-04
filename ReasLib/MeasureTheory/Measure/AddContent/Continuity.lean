@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.List.TFAE
@@ -7,6 +13,23 @@ public import ReasLib.MeasureTheory.Measure.AddContent
 public import ReasLib.MeasureTheory.Measure.AddContent.SigmaAdditivity
 import Mathlib.Tactic.TFAE
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+/-!
+# Continuity of additive contents
+
+Continuity from below concerns increasing sequences with union in the defining
+family. Continuity from above concerns decreasing sequences with intersection in
+that family and with at least one term of finite content. The empty intersection
+gives continuity at the empty set.
+
+On a ring of sets, continuity from below, countable additivity, and countable
+subadditivity are equivalent. Continuity from above is equivalent to continuity
+at the empty set, which also implies continuity from below for finite contents.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

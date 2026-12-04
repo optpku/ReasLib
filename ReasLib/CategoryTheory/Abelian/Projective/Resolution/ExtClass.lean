@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 
+/-!
+# Extension classes from projective resolutions
+
+For a projective resolution `P` of `X`, the differential from degree `e + 1` to
+degree `e` factors through its image. The map from `P` in degree `e + 1` to that
+image is a cocycle because its composite with the incoming differential vanishes.
+`ProjectiveResolution.resolutionImageExtClass` uses this cocycle to define a
+class in `Ext` of degree `e + 1` from `X` to the image object.
+-/
+
 @[expose] public section
 
 noncomputable section

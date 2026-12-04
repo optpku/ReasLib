@@ -13,6 +13,14 @@ public import Mathlib.Algebra.Homology.TotalComplex
 public import ReasLib.Algebra.Homology.ComplexShapeSigns.Nat
 public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Cosimplicial
 
+/-!
+# Ordered Čech indices
+
+An ordered Čech index of degree `n` is a strictly increasing tuple of `n + 1`
+members of the cover. Reindexing arbitrary tuples by simplex maps preserves
+identities and composes contravariantly.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CrystallineModuleSheaf CechCrisCover CechCrisEnvelope

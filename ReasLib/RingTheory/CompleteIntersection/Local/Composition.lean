@@ -8,6 +8,14 @@ module
 
 public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
 
+/-!
+# Polynomial presentations for local complete intersection maps
+
+This module reexports polynomial presentations and their kernel ideals for commutative ring
+homomorphisms in the local complete intersection theory. It also makes available the empty
+polynomial presentation of the identity homomorphism.
+-/
+
 @[expose] public section
 
 namespace RingHom.IsLocalCompleteIntersection

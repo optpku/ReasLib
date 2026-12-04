@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
@@ -8,6 +14,21 @@ import all ReasLib.GroupTheory.Nielsen
 import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.Nat.Find
+
+/-!
+# Nielsen reduction in free groups
+
+The Nielsen conditions on a symmetrized set of free-group elements
+exclude the identity and bound cancellation in products of two
+and three terms. The pair condition says that a nonidentity
+product is at least as long as either factor. The triple condition
+requires the middle term to retain some letters when neither
+adjacent pair multiplies to the identity.
+
+For any finite list, Nielsen moves can remove identity entries and
+enforce the pair condition. The proof minimizes total reduced word
+length and then the number of entries among reachable lists.
+-/
 
 public section
 

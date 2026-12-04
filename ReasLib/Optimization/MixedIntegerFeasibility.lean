@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.InformationTheory.EncodingSize
 public import ReasLib.Optimization.FeasibleRegion
 public import ReasLib.Optimization.Problems.Decision
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Mixed-integer linear feasibility as a decision problem
+
+An instance asks whether a rational system `A x + G y ≤ b` admits a
+nonnegative integer vector `x` and a nonnegative real vector `y`. The
+encoding size sums the sizes of the rows of both matrices and the right-hand
+side. The decision problem answers yes exactly when the mixed-integer
+feasible set is nonempty.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 1.3.
+-/
 
 open scoped BigOperators Matrix
 

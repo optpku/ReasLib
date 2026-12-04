@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Tactic.Ring
+
+/-!
+# Bernstein expansions and uniform approximation
+
+This module gives monomial coefficient formulas for the Bernstein basis. On `[0, 1]`,
+a common lower bound for the coefficients in a Bernstein expansion also bounds the
+polynomial from below. A positive bound thus certifies positivity on the unit interval
+or, by an affine change of variable, on any nondegenerate closed interval. The Bernstein
+approximations of a continuous function on `[0, 1]` converge in the supremum norm.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

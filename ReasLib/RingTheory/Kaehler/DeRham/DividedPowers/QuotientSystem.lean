@@ -13,6 +13,15 @@ public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+/-!
+# Shifted principal-power quotient stages for crystalline differentials
+
+For a principal ideal `(p)` in a ring `D`, the index map
+`CrystallineOmega.stageOffset` sends the positive index `e` to `e + 2 * n`,
+discarding the first `2 * n` stages. The file defines the ideal `(p)^(e + 2 * n)`
+at that shifted stage and the corresponding quotient map from `D`.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

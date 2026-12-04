@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Cutoff.Basic
 public import ReasLib.AlgebraicGeometry.BivariantClass.FiniteSum
 public import ReasLib.AlgebraicGeometry.BivariantClass.Nonnegative.Rational
 
+/-!
+# Derived tensor products and localized Chern classes
+
+This module re-exports the setting for derived tensor products of perfect
+complexes and the virtual-rank interface for localized Chern classes. For
+intersecting closed supports, it gathers bivariant intersection, finite sums,
+and degree cutoffs along with the nonnegative-degree rational setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

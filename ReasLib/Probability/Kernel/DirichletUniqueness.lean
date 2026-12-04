@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Harmonic
 public import ReasLib.Probability.Kernel.Reachability
 import Mathlib.Tactic.Linarith
+
+/-!
+# Uniqueness for the Dirichlet problem of a Markov kernel
+
+For an irreducible Markov kernel on a countable space with measurable singletons,
+a real-valued function that is harmonic off a nonempty boundary with finite
+complement is determined by its boundary values. A positive interior maximum of
+a harmonic function propagates along transitions of positive mass, and
+irreducibility forces it to reach the boundary.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

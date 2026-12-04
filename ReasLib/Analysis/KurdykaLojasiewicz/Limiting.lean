@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
@@ -10,6 +16,22 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Data.EReal.Operations
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Topology.MetricSpace.Thickening
+
+/-!
+# The Kurdyka–Łojasiewicz inequality for limiting subgradients
+
+At a finite base value, the inequality bounds the product of the
+desingularizer derivative and the extended distance from zero to the
+limiting subdifferential below by one on a strict positive value window.
+The extended distance is infinite for an empty subdifferential. For
+`WithTop ℝ` objectives, the global property quantifies over points where
+the limiting subdifferential on the effective domain is nonempty.
+
+On a compact set at a common finite level, pointwise witnesses yield a
+single desingularizer, window and neighborhood radius. A Euclidean
+formulation also handles a common infinite level via the strict value
+window.
+-/
 
 public section
 

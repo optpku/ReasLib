@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Tactic.Ring
+
+/-!
+# Dot products in finite coordinates
+
+These lemmas compute how a real dot product changes under a coordinate swap and
+how it simplifies for coefficients that are constant on two blocks or supported
+at a single coordinate. A vanishing sum of nonnegative weighted slacks forces
+each slack with positive weight to vanish.
+
+The module also gives continuity with one factor fixed, nonnegativity of the
+self-dot product over an ordered ring, and an upper bound in terms of the sup norm
+and the sum of absolute coordinates. A real dot-product equation can be written
+as a pair of weak inequalities, pointwise or for a whole family of equations.
+-/
 
 open scoped BigOperators Matrix
 

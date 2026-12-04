@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.BaseChange.TorInde
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.InternalHom.Finiteness
 public import ReasLib.RingTheory.RingHom.TorDimension
 
+/-!
+# Background for Tor-independent base change of derived internal Hom
+
+This module collects the internal Hom comparison for base change, derived
+base change under Tor independence, and finiteness for derived internal Hom.
+It also re-exports Tor dimension for ring maps, expressed by uniform
+vanishing of higher Tor against modules over the source ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

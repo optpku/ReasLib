@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -5,6 +11,22 @@ public import Mathlib.Data.PNat.Defs
 public import ReasLib.MeasureTheory.Function.Affine
 public import ReasLib.Probability.Convolution
 public import ReasLib.Probability.Convolution.Real
+
+/-!
+# Stable probability laws on the real line
+
+A non-Dirac law is broadly stable if each positive convolution power is an
+affine image of the law. Strict stability uses scaling alone. The indexed
+definitions specify the scaling factor `n ^ (1 / α)`, with variants that
+record the bound `α ≤ 2` and variants that require only positivity of the index.
+
+The module proves that the scale factors of a broadly stable law are positive
+and that every broadly stable law is infinitely divisible.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 @[expose] public section
 

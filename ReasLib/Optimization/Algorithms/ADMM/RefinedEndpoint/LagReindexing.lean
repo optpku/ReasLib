@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.LagMoments
 import Mathlib.Tactic.Ring
+
+/-!
+# Reindexing finite sums over signed lags
+
+Every nonzero signed lag of absolute value at most `n` occurs exactly once
+among the positive and negative lags indexed by `Fin n`. As a result, pairing
+the rational coefficient lookup for a block with any complex-valued test
+function gives the same sum as evaluating each entry of that block in the
+original list. Repeated entries contribute additively.
+-/
 
 public section
 

@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion
 public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+
+/-!
+# Uniform bounds for the cubic center-bracket quotient
+
+A bracket germ with zero constant term and linear term `κ θ * r` has
+a uniform quadratic remainder on a compact parameter set. If the center
+residual is the bracket remainder multiplied by the control scale and
+radius, this bounds the residual divided by the control scale times the
+cube of the radius. The quotient is defined to be zero where that weight
+vanishes.
+-/
 
 public section
 

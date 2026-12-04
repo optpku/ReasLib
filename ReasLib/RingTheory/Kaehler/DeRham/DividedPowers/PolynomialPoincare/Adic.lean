@@ -10,6 +10,16 @@ public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.PolynomialPoincare
 public import Mathlib.Algebra.Homology.QuasiIso
 
+/-!
+# Tools for adic divided power polynomial de Rham comparisons
+
+This module re-exports the principal-adic completions of divided power polynomial
+algebras and the degreewise completed terms for connections. The algebraic
+comparison imports provide divided power forms and extension of scalars for
+connection coefficients. The homological algebra imports provide quasi-isomorphisms
+and short complexes in abelian categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory

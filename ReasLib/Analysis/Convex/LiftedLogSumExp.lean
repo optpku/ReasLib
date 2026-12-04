@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Barrier
@@ -10,6 +16,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The lifted log-sum-exp barrier
+
+The lifted domain consists of coordinatewise exponential-cone constraints on
+`(x i - t, y i, τ)` with the normalization `∑ i, y i = τ`. The interior of its
+closure in the normalization hyperplane is characterized by strict coordinate
+inequalities. Summing the scalar logarithmic barriers gives a continuous barrier
+on that interior which tends to infinity along sequences approaching the frontier.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Section 5.4.7.
+-/
 
 public section
 

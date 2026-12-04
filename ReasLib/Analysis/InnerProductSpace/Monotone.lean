@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+
+/-!
+# Monotonicity of linear operators
+
+For a linear operator `T` on a real inner product space, monotonicity means
+that `⟪T x, x⟫_ℝ` is nonnegative for every `x`. Strict monotonicity
+requires positivity for every nonzero `x`. Strong monotonicity requires
+a uniform lower bound `α * ‖x‖ ^ 2` with `α > 0`, and implies strict
+monotonicity, which in turn implies monotonicity.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 @[expose] public section
 

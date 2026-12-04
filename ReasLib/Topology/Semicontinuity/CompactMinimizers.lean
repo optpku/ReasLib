@@ -6,6 +6,16 @@ Authors: Chenyi Li
 
 module
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Compact sets of global minimizers
+
+A lower semicontinuous function with values in a linear order has a nonempty
+compact set of global minimizers whenever one of its sublevel sets is nonempty
+and compact. A minimum on that sublevel set is global, and the set of all
+minimizers is the closed sublevel set at the attained minimum value.
+-/
+
 public section
 open Set
 

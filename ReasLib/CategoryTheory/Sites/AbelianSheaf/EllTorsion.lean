@@ -8,6 +8,14 @@ module
 
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion.Primary
 
+/-!
+# Local torsion annihilated by a fixed integer
+
+For a natural number `ℓ`, `Sheaf.IsLocallyEllTorsion ℓ F` requires that each
+section of an abelian sheaf `F` admit a cover on which every restriction of
+that section is killed by multiplication by `ℓ`.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

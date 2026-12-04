@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Ba
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension.Stalk
 public import ReasLib.CategoryTheory.DerivedCategory.Concentrated.Basic
 
+/-!
+# Local concentration for derived modules
+
+This module collects the cohomology of derived sheaves of modules on a ringed space,
+stalkwise Tor-amplitude, and cohomological concentration in derived categories.
+Cohomological concentration specifies a range of degrees outside which cohomology vanishes.
+Stalkwise Tor-amplitude concerns the cohomological degrees of derived tensor products over
+the local rings of the ringed space.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

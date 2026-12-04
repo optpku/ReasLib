@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Epigraphs on the finite-value domain
+
+The effective epigraph of an extended-real-valued function consists of pairs
+with a finite function value and a real height at least that value. On the
+finite-value domain, comparison with a real height agrees with comparison
+in the extended reals. This also identifies the finite sublevel sets with
+those of the real part on that domain.
+
+The effective epigraph is closed when the finite-value domain is closed
+and the real part is lower semicontinuous there. Continuity gives a
+sufficient condition as well.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 3.
+-/
 
 @[expose] public section
 

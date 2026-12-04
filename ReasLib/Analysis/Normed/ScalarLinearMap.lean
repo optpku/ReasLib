@@ -10,6 +10,18 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Tactic.FieldSimp
 
+/-!
+# Continuous linear endomorphisms of the scalar field
+
+A continuous linear endomorphism `L` of a nontrivially normed field acts
+by multiplication by `L 1`. If `L 1` is nonzero, the map is bijective with
+inverse given by division by `L 1`.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 6.8.
+-/
+
 @[expose] public section
 
 /-- A continuous linear endomorphism of the scalar field is bijective if its value at one

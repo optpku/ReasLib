@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.Integer
@@ -21,6 +27,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Recurrence of integer random walks
+
+The symmetric nearest-neighbor walk returns to its starting state at a strictly
+positive time with probability one. More generally, a translation walk on the
+integers with an integrable step law is recurrent exactly when the step mean is
+zero.
+
+The diagonal Green function at the origin is the sum of the probabilities of being
+at the origin after each number of steps. Translation invariance extends the
+origin recurrence criterion to every state.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 17 and 19.
+-/
 
 public section
 

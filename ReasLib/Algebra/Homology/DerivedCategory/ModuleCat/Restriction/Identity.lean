@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
 public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.Algebra.Homology.Functor
 
+/-!
+# Derived restriction of scalars along the identity
+
+For a commutative ring, `DerivedRestriction.idIsoOfEq` identifies derived
+restriction of scalars along an endomorphism equal to the identity with the
+identity functor. The natural isomorphism on cochain complexes descends through
+localization at quasi-isomorphisms. `DerivedRestriction.idIso` specializes this
+comparison to the identity ring homomorphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

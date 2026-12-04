@@ -9,6 +9,19 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 
+/-!
+# Factorization through a monomorphic field-valued point
+
+If two field-valued points of an algebraic space admit a common extension and
+the second point is a monomorphism, the first factors through the second. The
+common extension makes the fibre product of the two field spectra nonempty,
+and the projection to the first field spectrum is then an isomorphism.
+
+Monomorphy of the second point gives uniqueness. In particular, two field-valued
+points representing the same point of the algebraic space have this unique
+factorization whenever the second point is a monomorphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

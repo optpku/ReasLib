@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Action.Concrete
@@ -5,6 +11,19 @@ public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.CategoryTheory.Action.OrbitCategory
 import ReasLib.Algebra.Group.Action.QuotientStabilizer
+
+/-!
+# The orbit category and transitive group actions
+
+The functor `toTransitiveGSet` sends a subgroup `H` to the left coset
+action on `G ⧸ H` and sends each orbit morphism to its underlying
+equivariant map. It is fully faithful because morphisms on both sides
+are equivariant maps of the same coset spaces.
+
+For a point `a` in a transitive `G`-set, sending the coset of `g`
+modulo the stabilizer of `a` to `g • a` gives an equivariant isomorphism.
+This gives essential surjectivity and establishes the equivalence.
+-/
 
 @[expose] public section
 

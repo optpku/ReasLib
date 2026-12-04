@@ -12,6 +12,14 @@ public import ReasLib.Topology.Category.ProfiniteGrp.Completion
 public import Mathlib.CategoryTheory.Action.Concrete
 public import Mathlib.Topology.Category.FinTopCat
 
+/-!
+# Kernels of finite continuous actions
+
+A continuous action of a topological group on a finite discrete set gives a permutation
+representation. This module defines its kernel, the subgroup of elements acting trivially on every
+point, and supplies the instance that this subgroup is normal.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

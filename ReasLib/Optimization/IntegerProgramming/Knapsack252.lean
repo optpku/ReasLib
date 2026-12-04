@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 import ReasLib.Optimization.IntegerProgramming.Knapsack
@@ -5,6 +11,19 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.Basic
+
+/-!
+# A four-item binary knapsack
+
+This module defines the binary knapsack with weights `(90, 35, 26, 25)` and
+capacity `138`. It gives an explicit membership criterion requiring every
+coordinate to be zero or one and the weighted sum to be at most `138`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 public section
 

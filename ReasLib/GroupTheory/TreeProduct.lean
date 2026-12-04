@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Algebra.Group.Subgroup.Lattice
+
+/-!
+# Tree products of groups
+
+A tree-product diagram assigns groups to the vertices and edges of a tree,
+with an injective homomorphism from each edge group to each incident vertex
+group. A tree-product cocone embeds the vertex groups into a common group so
+that their images generate it and the maps agree on each edge group.
+The universal property says that every compatible family of vertex-group
+homomorphisms factors uniquely through this group.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 universe u v w x
 

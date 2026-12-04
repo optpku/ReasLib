@@ -10,6 +10,15 @@ public import Mathlib.FieldTheory.IsPerfectClosure
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
+/-!
+# Adjoining finitely many pth roots
+
+For a field `k` of prime characteristic `p`, every finite subset of `k` has
+`p`th roots in a single finite purely inseparable extension. The construction
+adjoins the roots of the chosen elements inside the perfect closure of `k`,
+where Frobenius is surjective.
+-/
+
 @[expose] public section
 
 universe u

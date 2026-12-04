@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.PosDef.Sylvester
 public import ReasLib.Topology.Compactness.Positivity
 public import Mathlib.Topology.Instances.Matrix
+
+/-!
+# Uniform continuation of positive definiteness
+
+For a jointly continuous family of complex Hermitian two-by-two matrices,
+consider the first diagonal entry and determinant after subtracting a fixed
+real scalar multiple of the identity. If their real parts are positive at
+`L` for every point of a compact parameter set, compactness gives a common
+closed interval to the right of `L` on which both inequalities persist. By
+Sylvester's criterion, the shifted matrices are positive definite throughout
+that interval.
+-/
 
 public section
 

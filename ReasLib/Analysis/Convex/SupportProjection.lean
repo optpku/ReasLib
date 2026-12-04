@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportingHyperplane
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
+
+/-!
+# Support points and metric projection
+
+For a nonempty closed convex set in a real Hilbert space, the support points are
+exactly the metric projections of points outside the set. Moving along a nonzero
+supporting normal produces an exterior point with the prescribed projection.
+Conversely, the residual of an exterior point gives a nonzero supporting normal
+at its projection. The closure of the support points is the frontier of the set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 7.
+-/
 
 public section
 

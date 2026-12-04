@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Limits
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.OpenImmersion
 
+/-!
+# Étale locality in surjective squares
+
+For a property of scheme morphisms, `IsEtaleLocalInSurjectiveSquares` says that
+the property holds for the top horizontal map of a commutative square if and
+only if it holds for the bottom horizontal map, provided both vertical maps
+are surjective and étale. The square need only commute.
+-/
+
 @[expose] public section
 
 open CategoryTheory

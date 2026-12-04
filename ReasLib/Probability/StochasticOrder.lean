@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+
+/-!
+# Stochastic order and lower orthant order
+
+This module defines two comparisons of probability measures on finite-dimensional
+real coordinate spaces. Stochastic order compares integrals against every bounded
+measurable coordinatewise increasing real function. Lower orthant order compares
+the masses of closed lower orthants in the reverse direction. Both relations
+are reflexive.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

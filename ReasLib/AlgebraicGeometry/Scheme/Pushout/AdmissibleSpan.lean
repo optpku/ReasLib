@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Over
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 
+/-!
+# Admissible spans of schemes over a base
+
+For a span `X ← Z → Y` over a fixed scheme, `IsAdmissibleSpan` requires the
+map to `X` to be a closed immersion and the map to `Y` to be integral.
+It also requires that, for each point of `Y`, the image in `X` of the entire
+fiber over that point lie in a single affine open. These are the admissibility
+conditions used in the scheme pushout construction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

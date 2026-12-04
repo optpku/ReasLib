@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Wasserstein.Basic
@@ -10,6 +16,24 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.GCongr
+
+/-!
+# Finite approximation for Wasserstein distance
+
+For two probability laws with finite first moments on a complete second-countable
+metric space, one measurable map to a finite subset can approximate both laws
+with arbitrarily small mean displacement. The construction uses finitely many
+representatives on a compact set and sends the complement to a fixed anchor.
+
+Lifting a coupling of the finite pushforwards bounds the original Wasserstein
+distance by the finite distance plus the two mean displacements. Extending
+anchored 1-Lipschitz functions bounds the finite dual supremum by the ambient
+dual supremum plus the same error.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 open MeasureTheory
 open scoped ENNReal ProbabilityTheory

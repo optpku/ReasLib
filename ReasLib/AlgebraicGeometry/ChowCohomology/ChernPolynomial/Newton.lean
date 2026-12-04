@@ -12,6 +12,21 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import Mathlib.RingTheory.PowerSeries.Log
 
+/-!
+# Newton polynomials in Chern variables
+
+The integral Newton polynomial in positive degree `p` expresses the sum of
+the `p`th powers of `p` root variables in their elementary symmetric
+polynomials. The construction uses the fundamental theorem of symmetric
+polynomials. The elementary-symmetric specialization sends the variable at
+index `i` to the elementary symmetric polynomial of degree `i + 1`.
+
+The augmented family places rank in degree zero and shifts the Chern
+variables to make room for it. The module also defines the universal
+Chern power series with constant coefficient one over the rational
+polynomial ring in the Chern variables.
+-/
+
 @[expose] public section
 
 noncomputable section

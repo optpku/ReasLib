@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
@@ -6,6 +12,21 @@ public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import ReasLib.Probability.Independence.Measurable
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Rejection sampling for discrete laws
+
+For a proposal mass function `p` and a target mass function `q` with `q ≤ c * p`
+for `c > 0`, accept a proposal `e` when an independent uniform draw on `[0, 1]`
+is at most `q(e) / (c * p(e))`. The acceptance threshold is defined as zero
+where `p(e) = 0`. With independent trials, an accepted proposal occurs almost
+surely, and the first accepted value has law `q`. The result is stated for
+independent proposal-uniform pairs and for two independent i.i.d. sequences.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

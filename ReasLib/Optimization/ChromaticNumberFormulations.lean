@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Order.Bounds.Defs
 public import ReasLib.Optimization.NodeColoring
 public import ReasLib.Optimization.StableSetCovering
+
+/-!
+# Integer programming formulations of the chromatic number
+
+For a finite graph, both a cover by maximal stable sets and a node-color
+assignment with a vertex-sized palette attain the chromatic number as their
+least objective value. A feasible solution in either formulation gives a cover
+by independent sets, which bounds the chromatic number by the number selected.
+
+Conversely, a proper coloring gives a stable-set cover by enlarging its color
+classes to maximal stable sets, or a node-color assignment by embedding its
+colors into the available palette.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 public section
 

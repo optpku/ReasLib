@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist.Invertible
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Variety
 public import Mathlib.CategoryTheory.Retract
 
+/-!
+# Imports for graded correspondences on the projective line
+
+This module brings together the imports for linear graded correspondences
+and flat pullback of graph correspondences. Its other exports cover first
+Chern classes, invertible twisting sheaves on standard projective space,
+the variety structure of projective space, and categorical retracts.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

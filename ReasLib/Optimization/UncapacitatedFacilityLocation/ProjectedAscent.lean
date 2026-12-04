@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.UncapacitatedFacilityLocation.Relaxation
 public import ReasLib.Optimization.Algorithms.Subgradient.ProjectedRetraction
+
+/-!
+# Projected ascent for the facility opening relaxation
+
+An ascent trajectory uses optimal assignment dual multipliers at each opening
+vector to obtain a supergradient of the concave opening value. The next
+iterate is a Euclidean projection of the current point plus the scaled
+supergradient onto the opening domain. With a projection operator that
+agrees with these updates, the trajectory is a projected subgradient
+trajectory for the negated opening value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 8.5.
+-/
 
 @[expose] public section
 

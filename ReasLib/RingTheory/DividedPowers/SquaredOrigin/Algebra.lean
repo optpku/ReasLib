@@ -15,6 +15,20 @@ public import ReasLib.RingTheory.DividedPowers.Padic
 public import ReasLib.RingTheory.DividedPowers.Prime.Characterization
 public import ReasLib.RingTheory.DividedPowers.Thickening
 
+/-!
+# Coordinate and witness rings for the squared origin
+
+The coordinate ring `𝔽_p[x, y] / (x², xy, y²)` is presented by reducing
+`ℤ_[p][x, y]` modulo `(p, x², xy, y²)`. The witness ring adds variables `u` and
+`v` with square zero that are annihilated by `x` and `y`. Its relations also kill
+the cubic monomials in `x` and `y`.
+
+The formula for the prime divided power on polynomial representatives uses the
+coefficients of `x²` and `y²` and, at `p = 2`, includes a term in `uv`.
+The module also defines the endomorphism of the presenting polynomial ring
+that raises the variables to their `p`th powers and fixes the coefficients.
+-/
+
 @[expose] public section
 
 noncomputable section

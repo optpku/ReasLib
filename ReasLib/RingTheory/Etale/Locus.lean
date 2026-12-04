@@ -10,6 +10,14 @@ public import Mathlib.RingTheory.Smooth.Fiber
 public import ReasLib.RingTheory.Etale.LocalRing
 public import ReasLib.RingTheory.Unramified.Locus
 
+/-!
+# Tools for studying the étale locus
+
+This module brings together the theory of essentially étale maps and the
+unramified locus, which consists of the primes where the localized algebra is
+unramified. It also re-exports Mathlib's results on smoothness and fibers.
+-/
+
 @[expose] public section
 
 universe u v

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Torsion
@@ -6,6 +12,17 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.Index
 import Mathlib.Data.Fintype.Perm
 import Mathlib.GroupTheory.OrderOfElement
+
+/-!
+# Finite-index subgroups
+
+In a torsion-free group, a finite-index subgroup meets every
+nontrivial subgroup nontrivially. In a finitely generated group,
+the action on left cosets shows that there are only finitely many
+subgroups of each fixed positive index. Intersecting all subgroups
+of a given index produces a characteristic finite-index subgroup
+contained in each of them.
+-/
 
 public section
 

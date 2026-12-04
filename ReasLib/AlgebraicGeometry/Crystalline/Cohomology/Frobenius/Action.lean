@@ -18,6 +18,16 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Frobenius and derived scalar functors for crystalline cohomology
+
+This module reexports the crystalline Frobenius interface and restriction of
+crystalline coefficients to the affine base ring. It also exports the derived
+extension–restriction adjunction for modules and the categorical notion of a
+Frobenius crystal, whose structure map goes from the image under an endofunctor
+to the underlying object.
+-/
+
 @[expose] public section
 
 -- The explicit public sections map uses a private scalar comparison, as in the

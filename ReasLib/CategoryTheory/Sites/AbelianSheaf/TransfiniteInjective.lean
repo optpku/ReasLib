@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.MorphismProperty.OrdinalSmall
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.FunctorialInjectives
 public import ReasLib.CategoryTheory.SmallObject.BoundedIteration
 
+/-!
+# Ordinal indices for transfinite injective towers of abelian sheaves
+
+The index category of a tower ending at an ordinal `β` is the closed interval of ordinals up to
+`β`. For a stage `α < β`, `nextIndex` takes its successor in that same interval. The file also
+checks the existence of colimits in abelian sheaves of the size needed for these diagrams under
+the weak sheafification and universe assumptions.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

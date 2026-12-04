@@ -17,6 +17,17 @@ public import ReasLib.CategoryTheory.MorphismProperty.Localization.LeftFractionC
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.ObjectProperty.Orthogonal.Localization
 
+/-!
+# Derived adjunctions for quasi-coherent cohomology
+
+This module gathers the imports for relating derived pullback and pushforward
+on algebraic stacks to the full subcategories of complexes with quasi-coherent
+cohomology. It re-exports the restriction of adjunctions to full subcategories
+preserved by both adjoints, as well as the flat–fppf colocalization comparison
+and the Hom equivalences associated to orthogonal objects in a triangulated
+localization.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack CategoryTheory

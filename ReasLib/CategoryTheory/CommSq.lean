@@ -8,6 +8,14 @@ module
 
 public import Mathlib.CategoryTheory.CommSq
 
+/-!
+# Commutative squares
+
+This module re-exports Mathlib's predicate `CommSq`, which asserts that the two composites
+around a square agree. The exported API composes squares horizontally and vertically, maps
+them along functors, and describes diagonal lifts that make both triangles commute.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory

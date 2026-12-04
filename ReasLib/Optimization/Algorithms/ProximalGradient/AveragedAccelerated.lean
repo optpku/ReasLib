@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Order.WeightedPotential
@@ -7,6 +13,18 @@ public import ReasLib.MergeRecovery.PrivateAccess
 public import ReasLib.Optimization.Proximal.RealValued.Optimality
 public import ReasLib.Optimization.Algorithms.Acceleration
 import all ReasLib.Optimization.Algorithms.Internal.ObjectiveGap
+
+/-!
+# Accelerated proximal gradient with averaged iterates
+
+For a convex composite objective, the method evaluates the smooth gradient at an
+affine average of the current iterate and an auxiliary point. It takes a proximal step
+from the auxiliary point and averages the result with the current iterate.
+
+A one-step potential inequality telescopes under a recurrence on the averaging weights
+and step sizes. Standard acceleration weights and an admissible constant step size give
+an inverse-square objective gap and convergence of the objective values to the minimum.
+-/
 
 @[expose] public section
 

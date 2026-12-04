@@ -7,6 +7,17 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Continuous
+
+/-!
+# Interior and frontier of an epigraph
+
+For a real-valued function on a topological space, every graph point over the
+chosen domain lies on the frontier of its epigraph. Consequently every interior
+point of the epigraph lies strictly above the graph. Conversely, at an interior
+point of the domain where the function is continuous, every strictly greater
+height gives an interior point of the epigraph.
+-/
+
 public section
 open Set Filter
 open scoped Topology

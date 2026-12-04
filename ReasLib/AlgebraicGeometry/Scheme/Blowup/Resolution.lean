@@ -11,6 +11,14 @@ public import ReasLib.RingTheory.Normal.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Resolution
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.NormalizedSequence
 
+/-!
+# Resolutions by normalized blowups
+
+This module collects resolution morphisms and sequences of normalized
+blowups. It also re-exports normal local rings and the topology of prime
+spectra for studying resolutions over the spectrum of a normal local ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
@@ -7,6 +13,23 @@ public import ReasLib.Probability.PMF.Uniform
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Function.Floor
 import ReasLib.Probability.Distributions.PMFProduct
+
+/-!
+# Binary expansions and fair-coin sequences
+
+The canonical binary digit map on the closed unit interval is measurable and
+uses the all-ones sequence at `1`. Binary decoding restricts to a bijection
+between the measurable set of canonical sequences and the unit interval, with
+a measurable inverse.
+
+The digits of a uniformly distributed point have the law of an independent
+sequence of fair coins. Decoding this law recovers uniform measure on the
+interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

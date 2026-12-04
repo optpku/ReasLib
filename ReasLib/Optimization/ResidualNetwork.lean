@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.Digraph.Basic
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Residual networks
+
+A residual arc records an original arc and a traversal direction, so parallel
+arcs remain distinguishable. Forward traversals have capacity equal to unused
+capacity, and backward traversals have capacity equal to the current flow.
+The residual digraph has an edge between two vertices exactly when some
+residual arc of positive capacity connects them in that direction.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 4.3.3.
+-/
 
 @[expose] public section
 

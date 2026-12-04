@@ -18,6 +18,15 @@ public import ReasLib.CategoryTheory.Idempotents.Karoubi.Linear
 public import ReasLib.AlgebraicGeometry.Correspondence.ProjectiveLine.Object
 public import ReasLib.AlgebraicGeometry.ChowMotive
 
+/-!
+# Imports for factorization through Chow motives
+
+This module re-exports Chow motives and the ordinary and graded correspondence
+imports, including those for the projective line. Its categorical imports cover
+linear functors, retracts, tensor-invertible objects, and linear and monoidal
+structures on Karoubi envelopes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Idempotents

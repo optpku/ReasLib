@@ -13,6 +13,18 @@ public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
+/-!
+# The Eilenberg–Watts comparison for modules
+
+Let `R` be a commutative ring and `F` an additive, `R`-linear endofunctor on
+`R`-modules. For each module `M`, the comparison map from `M ⊗[R] F(R)` to
+`F(M)` sends `m ⊗ x` to `F(fₘ)(x)`, where `fₘ : R → M` sends `1` to `m`.
+
+The file also records that tensoring on the right by a fixed module is
+`R`-linear and preserves finite colimits and coproducts indexed in the module
+universe.
+-/
+
 @[expose] public section
 
 universe u

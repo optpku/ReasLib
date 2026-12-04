@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficient rows for degrees 0–15
+
+The lists `chebyshevRow0` through `chebyshevRow15` record the exact
+integer coefficients of the first-kind Chebyshev polynomials of those degrees
+in ascending order of powers. The first two rows encode `1` and `X`. The remaining rows encode the
+polynomials given by `Tₙ₊₂ = 2 * X * Tₙ₊₁ - Tₙ`.
+-/
 
 @[expose] public section
 

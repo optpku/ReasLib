@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Circle.StandardLoopClass
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.Tactic.Ring
+
+/-!
+# Degree of circle maps
+
+`circleDegree` is the integer winding number of the image of the positive generator
+of the circle's fundamental group. It is independent of the path used to change
+basepoints and is invariant under homotopy. The map `z ↦ z ^ n` has degree `n`,
+and constant maps have degree zero.
+
+For a real lift of a circle self-map along the normalized exponential covering,
+the degree is the displacement of the lift from parameter zero to parameter one.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 1, Section 7.
+-/
 
 public section
 

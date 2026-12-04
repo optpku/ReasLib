@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Perfectness, Tor dimension, and coherent cohomology
+
+This module re-exports perfectness and Tor amplitude for derived modules on
+ringed spaces. It also exports the Noetherian scheme and coherent module
+interfaces, together with the full subcategory construction for complexes
+whose cohomology sheaves satisfy a given property in every degree.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

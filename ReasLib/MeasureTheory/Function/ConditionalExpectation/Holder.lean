@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -8,6 +14,17 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import ReasLib.Analysis.Convex.GeometricMean
 import ReasLib.MeasureTheory.Function.Integrable
+
+/-!
+# Conditional Hölder inequality
+
+The conditional expectation of a weighted geometric mean of nonnegative
+integrable functions is bounded almost everywhere by the weighted
+geometric mean of their conditional expectations. Applying this to
+absolute powers with Hölder-conjugate exponents bounds the conditional
+expectation of the absolute product by the product of the corresponding
+conditional moment roots.
+-/
 
 public section
 

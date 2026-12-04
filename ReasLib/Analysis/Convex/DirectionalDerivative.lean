@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FiniteDomain
@@ -6,6 +12,24 @@ public import Mathlib.Analysis.Calculus.Rademacher
 public import ReasLib.Analysis.Calculus.DirectionalDerivative
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Data.EReal.Operations
+
+/-!
+# Directional derivatives of extended-real convex functions
+
+At a point in the interior of the finite domain, every right directional
+derivative is finite and the resulting function of the direction is
+sublinear. The directional derivative also bounds the change in the
+objective from below along a feasible displacement.
+
+If the derivatives are evaluations of a continuous linear functional,
+the real representative of the objective has the associated two-sided
+line derivatives. In finite dimensions it has that functional as its
+Fréchet derivative.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

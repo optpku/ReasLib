@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Subobject.Lattice
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
 
+/-!
+# Local sections of additive sheaf subobjects
+
+For a sheaf of abelian groups on a small site, `ContainsSections` expresses that a
+subobject contains a family of sections, each over its own object of the site.
+Each section must lie in the image of the subobject inclusion evaluated over
+that object.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf Opposite

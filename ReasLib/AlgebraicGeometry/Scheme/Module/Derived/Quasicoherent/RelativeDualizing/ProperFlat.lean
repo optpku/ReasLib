@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Rela
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ClosedImmersion.InternalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.ClosedImmersion.InternalHom
 
+/-!
+# The diagonal and duality for proper flat morphisms
+
+This module collects the diagonal into the top open of the fiber
+product with the relative dualizing and rigidity interfaces. It also
+reexports the derived internal-Hom comparison for closed immersions
+and its bounded-below formulation in terms of derived coextension
+on affine schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

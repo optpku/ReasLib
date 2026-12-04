@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib
 public import ReasLib.Analysis.Series.Basic
+
+/-!
+# Convergence tests and examples for real series
+
+This module evaluates geometric series for ratios of absolute value less
+than one, including a finite-sum formula for ratio one half. It gives the
+divergence of the harmonic series and characterizes convergence of
+`p`-series by `p > 1`.
+
+The ratio test gives convergence when the limit of the absolute
+successive-term ratios is less than one and divergence when it exceeds
+one. The examples include reciprocal-square comparison and absolute
+convergence of the series with terms `2^n / n!`.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 2, Section 2.5.
+-/
 
 namespace ReasLib
 

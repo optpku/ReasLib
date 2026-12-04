@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 
+/-!
+# Affine algebraization setup
+
+Given a commutative Noetherian ring `A` and ideals `I ≤ a`,
+`AlgebraicGeometry.AffineAlgebraizationSetup` packages the ambient affine
+scheme `Spec A` and the closed subschemes `Spec (A / I)` and `Spec (A / a)`.
+The quotient maps induce their canonical morphisms to `Spec A`. The module
+also defines the open complement of the vanishing locus of `a` in `Spec A`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

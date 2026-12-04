@@ -16,6 +16,16 @@ public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 
+/-!
+# Sheafification in a larger coefficient universe
+
+When the universe of the coefficient abelian groups bounds the object and morphism universes of
+the site, sheafification inverts exactly the locally bijective morphisms of abelian presheaves.
+The universe bound gives a small model of the site in the coefficient universe, where abelian
+groups have the limits indexed by the structured arrow categories used in the sheafification
+criterion.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

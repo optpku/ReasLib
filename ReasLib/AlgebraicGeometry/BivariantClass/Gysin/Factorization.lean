@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.RegularImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.RelativeDimensionLocus
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersection
 
+/-!
+# Imports for Gysin factorizations
+
+This module re-exports the Gysin regular-immersion module and the scheme modules
+for smooth relative dimension loci and local complete intersections. The
+regular-immersion module includes the open factor of an immersion over a base.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

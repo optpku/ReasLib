@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,20 @@ public import ReasLib.Optimization.DFP.Polar.Normalized.Recurrence
 public import ReasLib.Optimization.DFP.Polar.ScaleTails
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Feasibility of both stages of the polar DFP recurrence
+
+The normalized coordinates encode a symmetric matrix with determinant
+`A * V - C ^ 2`. Diagonal scaling relates positive definiteness and the sign
+of the off-diagonal entry in these coordinates to the corresponding properties
+of the physical matrix.
+
+Continuity near the zero-scale two-cycle gives a uniform neighborhood in which
+both updates preserve positive definiteness and positive off-diagonal entries.
+In that neighborhood the secant scalars and radius ratios stay positive, and
+the recurrence denominators stay bounded away from zero.
+-/
 
 public section
 

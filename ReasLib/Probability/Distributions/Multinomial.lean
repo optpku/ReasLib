@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Antidiag.Pi
@@ -6,6 +12,19 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import ReasLib.Combinatorics.Multinomial
+
+/-!
+# Multinomial counts
+
+Counting the outcomes in a finite family of independent categorical trials with
+a common mass function gives the multinomial law. The probability of a count
+vector with total equal to the number of trials is its multinomial coefficient
+times the product of the category masses raised to their respective counts.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Henselization.Map
 public import Mathlib.CategoryTheory.Sites.Point.Category
 
+/-!
+# Pointed étale neighborhoods and normalized lifts
+
+Fix a geometric point of a scheme `S`. A `StrictHenselianNeighborhood` records a scheme
+over `S` with a specified geometric closed point above the given point. For every object
+of the small étale site equipped with a lift of the given point, the structure supplies
+a unique morphism over `S` carrying the specified closed point to that lift.
+-/
+
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
 

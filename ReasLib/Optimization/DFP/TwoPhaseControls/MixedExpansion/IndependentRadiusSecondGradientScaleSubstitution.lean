@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -12,6 +13,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet.Converse
 import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondJetConcrete
 import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondJets
+
+/-!
+# Second-leg low gradient under the signed-scale substitution
+
+For fixed transverse parameters `p` and `h`, the low coordinate of the
+normalized second-leg gradient has constant quadratic germ `1` along
+`θ = (ε, p, h)` and `r = ε ^ 2`. The gradient is constant on the
+zero-radius path, and its first radius derivative in the low coordinate
+vanishes at the base point. The second-order chain rule then gives zero
+linear and quadratic coefficients in `ε`.
+-/
 
 public section
 

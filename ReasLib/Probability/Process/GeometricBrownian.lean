@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 public import ReasLib.Probability.Process.PathSpace
 public import ReasLib.Probability.Process.StrongSolution
+
+/-!
+# Path formula for geometric Brownian motion
+
+The diffusion and drift coefficients are linear in the state, with slopes `α`
+and `β` respectively. The solution operator sends a continuous driver `w` and
+initial state `x` to the continuous path `x * exp (α * w t + (β - α² / 2) * t)`.
+At each horizon the output history is measurable in the initial state and driver
+history. A driver starting at zero gives the initial value `x`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 26.
+-/
 
 @[expose] public section
 

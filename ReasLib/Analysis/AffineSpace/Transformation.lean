@@ -13,6 +13,18 @@ import ReasLib.LinearAlgebra.AffineIndependent
 import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
+/-!
+# Affine transformations of real coordinate spaces
+
+A bijective affine transformation of `ℝ^n` can match any two equally sized
+affinely independent indexed families point by point. When each family has
+`n + 1` points, the transformation is unique.
+
+Affine transformations preserve affine sets under images and preimages, and taking
+an image commutes with taking the affine hull. Any two affine sets of equal signed
+dimension in the same coordinate space are related by an ambient affine bijection.
+-/
+
 public section
 
 namespace ReasLib

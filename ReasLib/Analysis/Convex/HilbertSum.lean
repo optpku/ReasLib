@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Convex functions on Hilbert direct sums
+
+An extended-real function on a Hilbert direct sum is formed from
+coordinate functions by summing their values for a finite index
+type and taking the supremum of finite partial sums for an
+infinite index type. The resulting function has a convex real
+epigraph if the coordinate functions have convex real epigraphs
+and avoid negative infinity. For an infinite index type the
+convexity result assumes nonnegative coordinate functions.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 8.
+-/
 
 set_option backward.isDefEq.respectTransparency false
 

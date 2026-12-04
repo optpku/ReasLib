@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.MultiplicativeGroup
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Basic
 public import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
 
+/-!
+# The presheaf of units on the small étale site
+
+The presheaf `unitsAddPresheaf` sends an étale scheme over `X` to the units in its
+ring of global sections, with pullback of units as restriction. It regards these
+multiplicative groups as additive commutative groups.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

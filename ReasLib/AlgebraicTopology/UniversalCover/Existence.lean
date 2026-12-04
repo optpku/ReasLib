@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.UniversalCover.Topology
@@ -7,6 +13,25 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Basic
+
+/-!
+# Existence of universal covers
+
+For a connected, locally path-connected, semilocally simply connected space, the
+endpoint projection from the space of homotopy classes of paths starting at a
+fixed basepoint is a universal covering map.
+
+Over a suitable open neighborhood, the endpoint projection restricts to a
+homeomorphism on each of the disjoint open sheets indexed by the fiber. Lifting
+a path via its initial segments shows that the total space is path connected
+and that the induced map on fundamental groups has trivial image at the
+constant path class. The theorem `exists_universalCoveringMap` packages the
+projection as a map over the base space.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Section 3.8.
+-/
 
 @[expose] public section
 

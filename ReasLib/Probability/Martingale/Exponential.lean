@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum.Filtration
@@ -13,6 +19,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Exponential martingales for partial sums
+
+The Cramér–Lundberg process exponentiates a tilted partial sum and subtracts one
+copy of the cumulant-generating function per increment in the exponent. For
+independent, identically distributed increments with the requisite exponential
+moments, the resulting process is a martingale in the partial-sum filtration.
+
+If the increment law is nonconstant and the tilt is nonzero in the interval
+of finite exponential moments, the square-root expectations decay geometrically.
+The resulting summable tail bounds give almost sure convergence to zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 10.
+-/
 
 public section
 

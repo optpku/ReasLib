@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Derived
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Comparison.Plus
 
+/-!
+# Bounded-below derived comparison imports for prescribed support
+
+This module brings together the full subcategory of modules supported on a subset
+of the prime spectrum and the bounded-below derived comparison framework. That
+framework concerns the relation between the derived category of a weak Serre
+subcategory and complexes in the ambient derived category with cohomology in
+that subcategory.
+-/
+
 @[expose] public section
 
 open CategoryTheory

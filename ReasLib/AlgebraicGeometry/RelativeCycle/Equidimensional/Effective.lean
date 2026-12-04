@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Effective
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Equidimensional
 
+/-!
+# Effectiveness and equidimensionality for relative cycles
+
+This module re-exports fibrewise effectiveness, which requires nonnegative
+cycle coefficients, and equidimensionality, which bounds the relative dimension
+of a closed subscheme containing the support of a family of fibre cycles.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
@@ -11,6 +17,24 @@ import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Closed sums of Hilbert subspaces
+
+In a real Hilbert space, the sum of a closed subspace with finite-dimensional
+orthogonal complement and any linear subspace is closed. In particular, the sum
+of two closed subspaces is closed if one of them or its orthogonal complement
+is finite-dimensional.
+
+In infinite dimension, a construction using an orthonormal sequence and rotations
+through shrinking angles gives two closed subspaces intersecting only at zero
+whose algebraic sum fails to be closed.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapters 2 and 3.
+-/
 
 open scoped InnerProductSpace
 

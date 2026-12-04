@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Recovering the atom at zero from Laplace integrals
+
+For a nonnegative random variable on a finite measure space, the functions
+`exp (-n * Z)` converge pointwise to the indicator of the zero fiber.
+Dominated convergence shows that their integrals tend to the mass of that
+fiber as the natural parameter `n` tends to infinity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 26.
+-/
 
 public section
 

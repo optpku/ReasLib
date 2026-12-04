@@ -12,6 +12,17 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.Whiskering
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek
 
+/-!
+# Coefficients for étale direct image with compact support
+
+This module brings together abelian direct image with proper support
+and the sheaf operations used with modules over a coefficient ring
+`Λ`. For a separated, locally finite-type morphism, the local setup
+assumes sheafification of `Λ`-module presheaves on both small étale sites
+and that forgetting the module structure on the source yields an abelian
+étale sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

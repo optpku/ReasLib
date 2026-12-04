@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatCoefficients
+
+/-!
+# Rational coefficients of the diagonal test polynomial
+
+The diagonal test polynomial for the ADMM unit-circle lower certificate is
+given by an exact rational coefficient list. Entry $j$ is the coefficient of
+the monomial $x^j$, with the constant term first.
+-/
 
 @[expose] public section
 

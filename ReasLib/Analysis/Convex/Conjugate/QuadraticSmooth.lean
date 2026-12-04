@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Quadratic
 public import ReasLib.Analysis.Convex.Conjugate.Smooth
 import ReasLib.Analysis.Normed.Convex
+
+/-!
+# Strong convexity of the conjugate of half the squared norm
+
+On a finite-dimensional real normed space, if half the squared norm is
+globally `1 / σ`-smooth for `σ > 0`, its Fenchel conjugate is finite and
+`σ`-strongly convex on the continuous dual. The dual norm formula gives
+finiteness, so the smoothness-to-strong-convexity theorem applies on the
+whole dual. The result includes the conjugate estimate for squared
+finite-dimensional ℓᵖ norms.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+-/
 
 public section
 

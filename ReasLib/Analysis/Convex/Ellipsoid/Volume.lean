@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Ellipsoid.Radius
@@ -5,6 +11,24 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Tactic.Linarith
+
+/-!
+# Volume of matrix ellipsoids
+
+A matrix ellipsoid with positive-definite shape matrix has Lebesgue volume
+equal to that of a Euclidean ball of the same radius times the square root
+of the shape determinant. The formula is independent of the center and
+is also given for real-valued volume.
+
+In positive dimension, containment of a unit matrix ellipsoid in an
+ellipsoid of radius `R` bounds the difference of their log determinants
+by `2 n log R`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 public section
 

@@ -12,6 +12,16 @@ public import Mathlib.CategoryTheory.Conj
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.DirectedLimit
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
 
+/-!
+# Upper tails of inverse systems of schemes
+
+For a preorder `I` and a starting index `i₀`, `connectedTail` consists of the
+indices `i` with `i₀ ≤ i`. For a diagram of schemes indexed by the order dual
+of `I`, `connectedTailSchemeHom` reads off the transition morphism from an
+arrow in the order dual of that tail. These definitions give an indexing
+setup for studying étale fundamental groups along inverse systems.
+-/
+
 @[expose] public section
 
 noncomputable section

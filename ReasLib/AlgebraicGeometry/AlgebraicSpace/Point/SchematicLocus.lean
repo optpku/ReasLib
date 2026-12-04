@@ -7,6 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
+
+/-!
+# Morphisms from scheme-valued points
+
+For an algebraic space `X` over a scheme `S`, the Yoneda lemma identifies a
+section of its functor of points at a scheme over `S` with a morphism from the
+associated algebraic space to `X`. The definition `ofYonedaSection` sends a
+section to this morphism.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
 noncomputable section

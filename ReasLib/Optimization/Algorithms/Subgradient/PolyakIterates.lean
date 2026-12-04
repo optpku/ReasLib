@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -5,6 +11,22 @@ public import ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence
 public import ReasLib.Optimization.Problems.ConstrainedProblem
 import Mathlib.Topology.Sequences
 import ReasLib.Analysis.MetricSpace.Fejer
+
+/-!
+# Convergence of projected Polyak iterates
+
+For projected subgradient iterates with Polyak stepsizes and bounded selected
+subgradients, distance to each minimizer is nonincreasing. In finite
+dimension this bounds the iterates in a compact ball, giving a cluster point.
+
+Feasibility and convergence of the objective values imply that every cluster
+point is a minimizer. Monotonicity of the distance to such a point then gives
+convergence of the whole sequence to that minimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 public section
 

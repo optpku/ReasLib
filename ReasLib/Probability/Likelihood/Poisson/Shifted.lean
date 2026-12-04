@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
@@ -8,6 +14,22 @@ public import Mathlib.Data.Matrix.Diagonal
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Shifted Poisson objective
+
+The objective clips the observations at zero, shifts the logarithm arguments and their
+weights, and adds a quadratic penalty. At points with strictly positive shifted predictions,
+its gradient applies the transpose of the forward matrix to the clipped residuals divided
+coordinatewise by the shifted predictions, then adds the penalty gradient.
+
+The Hessian is `Kᵀ D(f) K + α I`, where the diagonal entries of `D(f)` are the shifted
+clipped observations divided by the squares of the corresponding shifted predictions.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

@@ -1,5 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib
+
+/-!
+# Column lattices of integral matrices
+
+The integral lattice of a square integer matrix is the range of its action on
+integer coordinate vectors, equivalently the integer span of its columns.
+For a nonsingular matrix, the columns form a basis, the lattice has full rank,
+and its index in the ambient integer coordinate space is the absolute determinant.
+
+Lattice inclusion gives divisibility of the absolute determinants, with the
+determinant of the larger lattice dividing that of the smaller. If the smaller
+lattice has full rank, Smith normal form gives bases for both lattices in which
+each basis vector of the smaller lattice is a positive integer multiple of the
+corresponding basis vector of the larger lattice.
+-/
 
 public section
 open scoped Matrix

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalLExpectation
 
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+
+/-!
+# Monotone convergence for conditional Lebesgue expectation
+
+For an almost surely increasing sequence of almost everywhere
+measurable extended nonnegative functions, conditioning its pointwise
+supremum agrees almost surely with taking the supremum of its
+conditional Lebesgue expectations. The conditioning σ-algebra is a
+sub-σ-algebra and the measure trimmed to it is σ-finite.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.PoissonDifference
@@ -6,6 +12,21 @@ public import ReasLib.Probability.Process.Poisson
 import ReasLib.Probability.Independence.Measurable
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
+
+/-!
+# Continuous-time symmetric random walk on the integers
+
+The walk starts at zero and has independent increments. Over an interval of length
+`t`, an increment has the law of the difference of two independent Poisson
+variables with mean `t / 2`. The same law describes the position at time `t`.
+
+The pointwise difference of two independent Poisson processes of rate `1 / 2`
+realizes such a walk.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 @[expose] public section
 

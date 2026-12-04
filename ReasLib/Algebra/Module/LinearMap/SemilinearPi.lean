@@ -10,6 +10,16 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Extending semilinear maps on finite free modules
+
+Given a semilinear map from a finite coordinate module over `R` to an
+`S`-module, `LinearMap.extendPi` constructs an `S`-linear map from the
+corresponding coordinate module over `S` by using the images of the standard
+basis vectors. `LinearMap.extendPiAlong` uses the same construction for a target
+that is a `T`-module, with its scalars restricted along a homomorphism `S →+* T`.
+-/
+
 @[expose] public section
 
 universe u v w t

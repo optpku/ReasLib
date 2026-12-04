@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subgradient
@@ -10,6 +16,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Projected subgradient trajectories with a retraction
+
+A feasible retraction on real coordinate vectors is required to reduce or
+preserve distance to each feasible comparison point. This is enough to
+derive the one-step squared-distance estimate and a telescoping bound on
+the stepsize-weighted objective gaps.
+
+With bounded feasible subgradients, nonnegative stepsizes tending to zero,
+and divergent stepsize sums, the running best objective value converges
+to the infimum of the feasible values. The comparison points can approach
+the infimum without attaining it.
+-/
 
 @[expose] public section
 

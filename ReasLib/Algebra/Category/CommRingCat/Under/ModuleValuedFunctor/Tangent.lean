@@ -15,6 +15,21 @@ public import Mathlib.Algebra.Category.Ring.Under.Basic
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+/-!
+# Semilinear maps on tangent tensors
+
+The transition map of a module-valued functor `F` along an algebra map
+`B → B'` can be written as a semilinear map `F(B) → F(B')`.
+A morphism of algebra-module pairs `(B, N) → (B', N')` thus induces a
+semilinear map from `N ⊗[B] F(B)` to `N' ⊗[B'] F(B')` by tensoring
+the map of the module coordinates with this transition.
+
+## References
+
+* Johan de Jong and the Stacks Project contributors, *The Stacks Project*,
+  Adequate Modules, [Higher exts of adequate functors](https://stacks.math.columbia.edu/tag/06Z5).
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

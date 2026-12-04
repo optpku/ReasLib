@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Analysis.Convex.Topology
@@ -7,6 +13,23 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Pi
 
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+/-!
+# Exact linear optimization oracles
+
+An exact optimization oracle returns a feasible maximizer for each
+linear objective. When the feasible set has full affine span, so
+does the range of the oracle. For a convex feasible set of full
+affine span in dimension `n`, one can choose `n + 1` affinely
+independent oracle outputs whose mean lies in the interior.
+Translating by the negative of this mean puts the origin in the
+interior of the translated set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
 
 public section
 

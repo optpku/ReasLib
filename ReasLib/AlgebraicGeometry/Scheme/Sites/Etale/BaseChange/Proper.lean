@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Injective
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Set
 
+/-!
+# Proper morphisms and étale base-change maps
+
+This module re-exports proper morphisms of schemes alongside the small étale
+base-change interfaces for set-valued and abelian sheaves. Those interfaces provide
+the canonical comparisons between pullback of pushforward and pushforward of
+pullback in a cartesian square.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
+
+/-!
+# The least Hessian eigenvalue and the Rayleigh quotient
+
+The Rayleigh quotient of the Hessian is its quadratic value divided by the
+squared norm of the direction. At a twice continuously differentiable point in a
+nontrivial finite-dimensional real inner-product space, the Hessian has a least
+eigenvalue. This eigenvalue bounds the Rayleigh quotient below in every nonzero direction.
+In standard Euclidean coordinates, the operator and its matrix have the same
+infimum of the real spectrum.
+-/
 
 @[expose] public section
 

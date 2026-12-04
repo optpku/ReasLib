@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Matrix.SingularValues
 public import ReasLib.Analysis.Convex.ProperFunction
+
+/-!
+# Spectral functions on real matrices
+
+A proper extended-real-valued function is spectral when it factors through the
+eigenvalue coordinates of a real symmetric matrix or through the singular-value
+coordinates of a real rectangular matrix. The associated function is the proper
+profile on those coordinates. On rectangular matrices, an associated profile
+invariant under permutations and sign changes gives a symmetric spectral function.
+Rectangular diagonal matrices provide witnesses that the lift has a nonempty effective
+domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

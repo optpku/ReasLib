@@ -8,6 +8,14 @@ module
 
 public import Mathlib.RingTheory.LocalProperties.InjectiveDimension
 
+/-!
+# Gorenstein local rings
+
+A commutative local ring is Gorenstein if it is Noetherian and has finite
+injective dimension as a module over itself. The class `IsGorensteinLocalRing`
+packages these conditions and provides an `IsNoetherianRing` instance.
+-/
+
 @[expose] public section
 
 universe u

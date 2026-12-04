@@ -10,6 +10,13 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# Étale global sections and field extensions
+
+This module re-exports restriction of global sections of set-valued étale sheaves
+along scheme morphisms and the construction of scheme base change along``
+-/
+
 @[expose] public section
 
 open CategoryTheory

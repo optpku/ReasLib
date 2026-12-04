@@ -9,6 +9,17 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Germ.Category
 
+/-!
+# Stalk maps for representatives of scheme germ morphisms
+
+A representative of a morphism from the germ of a scheme at `x` to the germ
+of a scheme at `y` is a map defined on an open neighborhood of `x` that
+sends `x` to `y`. Its induced map on stalks goes from the local ring at
+`y` to the local ring at `x`. The definition `Hom.Representative.stalkMap`
+uses the stalk map of the representative and the canonical identification of
+the neighborhood stalk with the ambient source stalk.
+-/
+
 @[expose] public section
 
 open CategoryTheory

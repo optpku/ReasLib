@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Etale
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.LocalEquality
 
+/-!
+# Imports for faithfulness in étale descent
+
+This module reexports the category of étale descent data and the canonical
+functor that sends an étale scheme over the base to its pullback equipped
+with descent isomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

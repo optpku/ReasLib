@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Topology.Instances.NNReal.Lemmas
+
+/-!
+# Measurability of integrals along continuous sample paths
+
+For a real-valued process on nonnegative time, assume that evaluation at each
+fixed time is measurable in the sample point and that each sample path is
+continuous in time. Integrating the path over a fixed interval of nonnegative
+times then gives a measurable real function of the sample point.
+-/
 
 public section
 

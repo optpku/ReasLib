@@ -1,9 +1,35 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MapWithInput
 public import Mathlib.Probability.HasCondDistrib
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Kernel.CondDistrib
+
+/-!
+# Transformations of conditional distributions
+
+A conditional law of `Y` given `X` is characterized by disintegrating the
+joint law of `(X, Y)`. Applying a jointly measurable map `g` to that pair
+gives the conditional law of `g(X, Y)` by pushing forward the kernel at each
+conditioning value `x` along `y ↦ g(x, y)`. The module identifies such kernels
+with the canonical conditional distribution almost everywhere under the law of
+`X` in the finite standard Borel setting.
+
+Independence gives a constant conditional law. In particular, for independent
+real variables `U` and `X`, the conditional law of `a * X + U` given `X = x`
+is the law of `U` translated by `a * x`, almost everywhere in `x`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

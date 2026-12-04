@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Computability.TuringMachine.Computable
 public import ReasLib.Complexity.PolynomialTime
 public import ReasLib.Optimization.Problems.Computational
+
+/-!
+# Polynomial-time decision procedures
+
+A polynomial-time decider uses a deterministic TM2 machine to compute
+the Boolean answer on a chosen finite-alphabet encoding of the instances.
+The encoded input length must agree with the size declared by the decision
+problem. The module defines membership in P through the existence of such
+a decider and characterizes it using a polynomial-time Boolean map with
+a TM2 realizer.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.2.
+-/
 
 @[expose] public section
 

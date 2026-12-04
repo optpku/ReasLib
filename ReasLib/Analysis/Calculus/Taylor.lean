@@ -15,6 +15,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Taylor expansions and quantitative remainders
+
+For a real-valued function on a real Hilbert space, Taylor expansion along
+a segment expresses the error of the linear approximation as half the
+Hessian quadratic form at an intermediate point. For functions of one
+real variable, the module defines the Taylor polynomial and gives the
+Lagrange remainder at arbitrary finite order. It also bounds the error of
+a scalar quadratic approximation using the oscillation of the second
+derivative.
+
+For a twice continuously differentiable function on an open convex subset
+of a real normed space, a Hessian Lipschitz bound with constant `γ` relative
+to the base point yields a quadratic Taylor error of at most
+`(γ / 6) * ‖d‖ ^ 3` for a displacement `d` within the domain.
+-/
+
 @[expose] public section
 
 open scoped RealInnerProductSpace Gradient

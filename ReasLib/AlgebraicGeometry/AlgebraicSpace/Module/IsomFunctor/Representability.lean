@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.FlatOver.BaseChang
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Support.Closed
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubset.Proper
 
+/-!
+# Representability of the module Isom functor on algebraic spaces
+
+This module collects imports for studying representability of the presheaf of
+isomorphisms between pullbacks of quasi-coherent modules to schemes over a base.
+It brings together the Isom functor and the functor of points over the base,
+along with finite presentation, base change for relatively flat modules, and
+closed supports that are proper over the base.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

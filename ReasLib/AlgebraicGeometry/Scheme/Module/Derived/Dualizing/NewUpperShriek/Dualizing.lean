@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Ba
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Assignment
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.StructureSheaf
 
+/-!
+# Dualizing complexes and exceptional inverse image
+
+This module collects cohomology of complexes of sheaves of modules, the
+bounded-below coherent category used for exceptional inverse image, and the
+structure sheaf in degree zero. The setup is over a Noetherian base with a
+closed monoidal structure on its derived category of modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

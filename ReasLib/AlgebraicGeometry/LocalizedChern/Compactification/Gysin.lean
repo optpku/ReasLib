@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.LocalizedChern.Compactification
 
+/-!
+# Gysin maps in the compactification setting
+
+This module re-exports the compactification interface for localized Chern classes.
+The interface gathers Gysin at infinity with localized extensions, bivariant
+composition, and proper pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

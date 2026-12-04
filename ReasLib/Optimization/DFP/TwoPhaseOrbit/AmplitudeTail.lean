@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -12,6 +13,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleSummabili
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeDrift
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeLimit
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit
+
+/-!
+# Asymptotic amplitude tail of a two-phase DFP orbit
+
+Every sufficiently small positive orbit on the invariant slow graph with the
+prescribed Taylor data has a positive limiting amplitude `Glim`. The deficit
+in the amplitude ratio for one cycle has leading term `(13 / 2) * ε ^ 4`.
+Combining the tail product of these ratios with the fourth-power scale tail
+shows that the excess of the current amplitude over `Glim` is asymptotic to
+`(13 / 3) * Glim * ε`.
+-/
 
 public section
 

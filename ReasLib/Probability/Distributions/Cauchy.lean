@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Cauchy
@@ -6,6 +12,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The Cauchy density and its tails
+
+For positive real scale, the centered Cauchy law is a probability measure
+obtained by weighting Lebesgue measure by its density. The density is invariant
+under simultaneous reflection of the center and the argument. For any center and
+positive scale, the density is bounded below by `γ / (5 * π * x^2)` for sufficiently
+large `|x|`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 1 and 23.
+-/
 
 public section
 

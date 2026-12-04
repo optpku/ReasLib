@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 public import ReasLib.Analysis.InnerProductSpace.OrientedHyperplane
 import Mathlib.Analysis.InnerProductSpace.Basic
+
+/-!
+# Supporting hyperplanes from subgradients
+
+A nonzero subgradient at `x₀` of a function valued in `WithTop ℝ` is normal
+to a supporting hyperplane of the sublevel set at height `f x₀`. The
+hyperplane passes through `x₀`, and the affine minorant inequality places
+the entire sublevel set in its closed lower half-space.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 3.
+-/
 
 public section
 

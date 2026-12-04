@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Extr
@@ -6,6 +12,24 @@ public import ReasLib.Optimization.Algorithms.MirrorDescent.Euclidean
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.Data.Real.Positive
 public import ReasLib.Optimization.LineSearch.Profile
+
+/-!
+# Projected gradient iterations and line search
+
+For a nonempty closed convex set, the constrained iteration takes a
+gradient step and applies metric projection. Its successor also minimizes
+the Euclidean Mirror-C objective with the set's extended indicator.
+
+The formulation with a supplied projector `P` evaluates the line-search
+profile using the objective after projection. Under exact projected
+line search, the objective at the successor is bounded above by its
+value at every positive trial step after projection.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
+
 @[expose] public section
 noncomputable section
 universe u

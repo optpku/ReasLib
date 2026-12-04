@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.UniformSpace.Cauchy
@@ -5,6 +11,18 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.Topology.UniformSpace.CompleteSeparated
+
+/-!
+# Cauchy sequences and completeness
+
+A uniform space with countably generated uniformity is complete exactly when every Cauchy
+sequence converges. Uniformly continuous maps on a set preserve Cauchy sequences in that set,
+and convergent sequences in pseudometric spaces are Cauchy.
+
+Complete subspaces of separated uniform spaces are closed, and closed subspaces of complete
+uniform spaces are complete. In a complete uniform space, a set is totally bounded exactly
+when its closure is compact.
+-/
 
 public section
 

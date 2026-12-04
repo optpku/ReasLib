@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
@@ -10,6 +16,16 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# First variation of a smooth unit-square penalty
+
+For smooth `ψ`, a smooth function `f`, and a smooth direction `h`, the derivative
+of the penalty along `h` is the integral of the within-set gradient pairing
+`ψ'(|∇f|²) ∇f · ∇h`. When the normal derivative of `f` vanishes on the
+boundary, the divergence theorem gives the same first variation as an `L²`
+pairing of the weighted diffusion of `f` with `h`.
+-/
 
 public section
 

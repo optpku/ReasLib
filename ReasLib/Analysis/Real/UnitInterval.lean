@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Ziyu Wang, Zaiwen Wen, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.UnitInterval
 public import ReasLib.Analysis.MetricSpace.Axioms
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Points and an endpoint swap on the real unit interval
+
+The endpoint swap exchanges zero and one and fixes the interior of the closed
+unit interval. It is a bijective involution, and pulling back the usual
+distance along it gives a metric.
+
+The module also records unit-interval membership for reciprocals of positive
+natural numbers and provides the points one half and two thirds. For a
+parameter in the unit interval, its nonnegative real weight is positive away
+from zero and the complementary weight is positive away from one.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 1.1.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 @[expose] public section
 

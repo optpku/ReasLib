@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,19 @@ public import ReasLib.Analysis.Normed.SplitContraction
 public import ReasLib.Topology.ContinuousMap.SmallLipschitzGraph
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 public import Mathlib.Topology.MetricSpace.Contracting
+
+/-!
+# Contraction estimates for small Lipschitz graph transforms
+
+A pointwise estimate on the distance between two transformed graphs gives a
+contraction in the supremum metric when it is bounded by a constant less
+than one times the original supremum distance. The same criterion applies
+with the rate computed from the bounds for a split map and the graph slope.
+
+If two forward maps are uniformly within distance `C` and the first is
+antilipschitz with constant `K`, their right inverses are pointwise within
+distance `K * C`.
+-/
 
 public section
 

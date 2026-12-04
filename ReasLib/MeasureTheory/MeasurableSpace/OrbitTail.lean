@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
 public import ReasLib.MeasureTheory.MeasurableSpace.Tail
 
 import Mathlib.Dynamics.FixedPoints.Basic
+
+/-!
+# Invariant events and orbit tails
+
+For coordinates obtained by observing successive iterates of a self-map, the
+`n`th iterate pulls events measurable in all coordinates back to events
+measurable in coordinates from `n` onward. If the full coordinate σ-algebra
+contains the ambient σ-algebra, a measurable event invariant under preimage
+by the self-map therefore belongs to every tail stage.
+-/
 
 public section
 

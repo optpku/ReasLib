@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.LDL
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Invertible
+
+/-!
+# Cholesky factorization and linear solves
+
+A positive definite real matrix has a lower triangular Cholesky factor, obtained
+by multiplying the lower factor of its LDL decomposition by the diagonal matrix of
+square roots of the positive diagonal entries.
+
+Given a factorization `A = L * Lᵀ` with `L` invertible, applying the inverses of
+`L` and then `Lᵀ` to the right-hand side solves the system with matrix `A`.
+-/
 
 namespace LDL
 

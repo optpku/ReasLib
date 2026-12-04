@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Derived
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Derived tensor products and sections with support
+
+This module re-exports the derived tensor product and the regular module action for modules over
+commutative rings, together with derived sections supported on subsets of the prime spectrum.
+It also makes available Krull dimension and the full subcategory of derived objects whose
+cohomology satisfies a given object property in every degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

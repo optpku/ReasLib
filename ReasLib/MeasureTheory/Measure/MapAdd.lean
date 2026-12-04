@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+/-!
+# Pushforward under integer addition
+
+For a measure on `ℤ × ℤ`, the mass assigned to `{x}` by the pushforward under
+addition is the sum of the masses at `(x - y, y)` over `y : ℤ`. These points
+are the disjoint singleton pieces of the fiber over `x`.
+-/
 
 public section
 

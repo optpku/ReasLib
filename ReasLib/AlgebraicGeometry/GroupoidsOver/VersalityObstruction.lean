@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.ResidueFieldSkyscraper
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for versality and obstructions
+
+This module re-exports versality at finite type points and the strong Rim–Schlessinger
+condition for categories fibred in groupoids. It also brings together scheme restriction,
+ideal subobjects, residue-field skyscraper modules, and chosen cleavages for fibred
+categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Functor

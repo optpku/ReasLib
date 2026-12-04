@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -9,6 +15,15 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Data.Fin.Tuple.Basic
+
+/-!
+# Triangular transformations of Euclidean space
+
+A triangular transformation fixes the first coordinate and adds to each later
+coordinate a differentiable function of the preceding coordinates. The
+resulting map is differentiable. Its Jacobian is lower triangular with ones
+on the diagonal, so its determinant is one at every point.
+-/
 
 @[expose] public section
 

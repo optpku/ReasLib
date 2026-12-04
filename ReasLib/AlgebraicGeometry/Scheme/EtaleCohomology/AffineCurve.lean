@@ -20,6 +20,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Genus
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleCriteria
 
+/-!
+# Imports for étale cohomology of affine curves
+
+This module collects the sheaf cohomology and geometric background for studying
+smooth affine curves over an algebraically closed field. The imports cover
+sheaves of units and the Kummer setup, modules on the small étale site, and the
+geometry of curves, including the cohomological setup for genus.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

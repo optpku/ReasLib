@@ -15,6 +15,19 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.Calculus
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 
+/-!
+# Subdifferential of the absolute value
+
+In the inner-product and Euclidean representations, the subdifferential of the real
+absolute value is the closed interval `[-1, 1]` at zero and the singleton containing
+the sign of the argument everywhere else. The interval is characterized by the slopes
+`v` satisfying `v * y ≤ |y|` for every real `y`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
+
 @[expose] public section
 
 section

@@ -14,6 +14,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.EtaleCohomology.CechDescent
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsPullback
 public import ReasLib.CategoryTheory.Limits.Shapes.Equalizer
 
+/-!
+# Čech descent data for étale sheaves of sets
+
+For a morphism `f : X ⟶ Y` with Čech nerve, this module defines the
+inverse images of a set-valued étale sheaf along the projections to `Y`,
+their direct images back to `Y`, and the corresponding adjunction units.
+It also describes inverse image along the simplex operators and identifies
+global sections of each direct image with sections of the inverse image
+over the pullback of the identity object of the small étale site of `Y`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

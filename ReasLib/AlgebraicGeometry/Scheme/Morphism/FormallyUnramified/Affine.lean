@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 
+/-!
+# Formal unramifiedness for affine schemes
+
+A morphism between affine schemes is formally unramified exactly when its induced
+ring homomorphism on global sections is formally unramified. This is the affine
+specialization of the local ring-map criterion.
+-/
+
 public section
 
 open CategoryTheory

@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import ReasLib.RingTheory.AdicCompletion.AnalyticallyUnramified.Counterexample
 public import ReasLib.RingTheory.AdicCompletion.RigFlat
 
+/-!
+# Reduced completed principal localizations
+
+For an ideal `I` of a commutative ring `A` and an element `f` of `A`, this
+module takes the quotient of the completed principal localization at `f`
+by its nilradical. It defines the canonical homomorphism from `A` to this
+reduced ring by composing the completed localization map with the quotient map.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Compatibility of divided powers along a ring homomorphism
+
+Given a ring homomorphism `f : A →+* B` and divided powers on ideals `I` of `A`
+and `J` of `B`, `DividedPowers.IsCompatible` asks for a common divided-power
+structure on the sum `J ⊔ I.map f`. The structure must preserve the given divided
+powers via `f` on `I` and restrict to the given divided powers on `J`.
+-/
+
 @[expose] public section
 
 universe u v

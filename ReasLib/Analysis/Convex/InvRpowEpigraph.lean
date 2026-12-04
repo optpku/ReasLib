@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# The reciprocal real-power epigraph
+
+For an arbitrary real exponent `p`, this module defines the constrained
+epigraph of `x ↦ 1 / Real.rpow x p` on the open positive ray.
+The membership lemma expresses the two coordinate inequalities
+`0 < x` and `t ≥ 1 / Real.rpow x p` directly.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 5.
+-/
 
 @[expose] public section
 

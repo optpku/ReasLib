@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -6,6 +12,23 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import ReasLib.InformationTheory.EncodingSize
 public import ReasLib.InformationTheory.RationalEncodingBounds
 public import ReasLib.Optimization.Algorithms.Ellipsoid
+
+/-!
+# Polynomial cutoffs for the ellipsoid method
+
+A cutoff certificate gives a containing initial ellipsoid and an iteration budget
+by which the execution returns a correct feasibility output. The main result assumes
+volume contraction at each continuation and polynomial encoding bounds for the
+initial upper volume bound and the positive lower volume bound for polyhedra with
+nonempty interior. Once the containing carrier shrinks below the lower bound, the
+polyhedron has empty interior. The resulting cutoff for bounded rational systems
+is polynomial in dimension plus encoding size.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
 
 public section
 

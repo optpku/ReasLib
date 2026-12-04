@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.ChernClass
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 
+/-!
+# Imports for pullback of de Rham Chern classes
+
+This module collects the de Rham Chern class context and functoriality of the
+Picard group under scheme pullback. The Picard group tracks line bundles up to
+isomorphism, with tensor product as its group operation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

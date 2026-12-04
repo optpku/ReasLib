@@ -11,6 +11,19 @@ public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Restriction
+
+/-!
+# Sheaf pullback and restriction to slice sites
+
+For a continuous functor `F` between sites and an object `V` of its source,
+`sheafPullbackSliceIso` compares two sheaves on the slice site over `F.obj V`.
+It identifies the restriction of the inverse image with the inverse image of
+the restriction to the slice over `V`, taken along the induced functor on slices.
+
+Under the stated hypotheses, the comparison uses the pointwise left Kan extension
+description of inverse image and the compatibility of sheafification with restriction.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 noncomputable section

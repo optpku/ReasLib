@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Convex.HessianPerturbation
+
+/-!
+# Values and gradients of perturbed quadratics
+
+A perturbation that vanishes at a prescribed point preserves the
+value of half the squared distance from a center there. If the
+perturbation has gradient a at that point, the perturbed function
+has gradient equal to the displacement from the center plus a.
+The gradient result is available both as a gradient certificate
+and as an equality for the gradient operator.
+-/
 
 public section
 

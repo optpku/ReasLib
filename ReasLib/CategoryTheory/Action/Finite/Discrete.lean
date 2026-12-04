@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Action.Continuous
 public import Mathlib.Topology.Category.FinTopCat
 
+/-!
+# Continuous actions on discrete finite sets
+
+The topology on `FintypeCat` supplied by `FintypeCatDiscrete` is discrete.
+Consequently every continuous action of a topological monoid on an object of
+`FintypeCat` belongs to the discrete full subcategory.
+The equivalence `finiteDiscreteEquivalence` equips each action with this
+discreteness proof, and its inverse forgets that proof.
+-/
+
 set_option backward.isDefEq.respectTransparency false
 
 @[expose] public section

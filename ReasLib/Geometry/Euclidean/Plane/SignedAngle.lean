@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,20 @@ public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+
+/-!
+# A signed angle coordinate for planar rotations
+
+On the open set of real `2 × 2` matrices with positive upper-left entry,
+the arctangent of the ratio of the lower-left to the upper-left entry is
+analytic. This coordinate vanishes at the identity and takes values in
+`(-π / 2, π / 2)`.
+
+For a special orthogonal matrix in this chart, the coordinate is the
+unique rotation parameter in that interval. It agrees with the principal
+real representative of a `Real.Angle` when that representative lies
+in the interval.
+-/
 
 public section
 

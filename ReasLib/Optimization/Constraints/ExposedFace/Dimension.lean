@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace
@@ -8,6 +14,21 @@ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Affine dimension of equality sections
+
+A section by a hyperplane with nonzero normal has codimension one in
+`ℝ^(n+1)` when it contains `n+1` affinely independent points. A nonempty
+equality section of a subset of `P` has strictly smaller affine dimension
+than `P` if the normal pairs nontrivially with a direction of the affine
+span of `P`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.2.2.
+-/
 
 open scoped Matrix
 

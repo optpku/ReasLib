@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.TimePartition
@@ -11,6 +17,20 @@ import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Dyadic time partitions
+
+The level-`n` dyadic grid has points `k / 2^n` and mesh `2^(-n)).
+On a finite horizon, the first grid index reaching the endpoint is given
+by rounding up. Clipping the grid at that endpoint preserves refinement.
+The module bounds adjacent gaps and the errors of rounded-up and
+predecessor approximations by the mesh, which tends to zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 @[expose] public section
 

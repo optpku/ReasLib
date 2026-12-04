@@ -14,6 +14,17 @@ public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.Countable
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+/-!
+# Small full subcategories of schemes closed under size bounds
+
+`Scheme.IsSmallBoundClosed` describes a small full subcategory that contains,
+up to isomorphism, every scheme whose size is at most the bound determined by
+any of its members. The bound is the larger of the member's size raised to the
+countable cardinal and the successor of its size. For countable diagrams in
+this subcategory, limits and colimits exist exactly when they exist in the
+ambient category of schemes, and the canonical comparison maps are isomorphisms.
+-/
+
 @[expose] public section
 
 noncomputable section

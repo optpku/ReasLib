@@ -12,6 +12,15 @@ public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical
 
+/-!
+# External Tate twists in classical Weil cohomology
+
+This module provides names for a fixed external Tate twist of a singly graded
+cohomology space and for the exterior product on these twists. The twist is a
+slice at a fixed Tate degree, and the exterior product adds the Tate degrees
+of its two inputs.
+-/
+
 @[expose] public section
 
 noncomputable section

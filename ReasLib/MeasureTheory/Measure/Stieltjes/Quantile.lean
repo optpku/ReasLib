@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Stieltjes
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import Mathlib.Topology.Order.Monotone
+
+/-!
+# Quantiles of Stieltjes functions
+
+The quantile at level `t` is the infimum of the set where a real Stieltjes
+function reaches or exceeds `t`. For a function with tail limits zero and one,
+each interior level lies between the left limit and the function value at its
+quantile. The quantile is monotone on the open unit interval and is continuous
+within that interval almost everywhere for any measure with null singletons.
+-/
 
 public section
 

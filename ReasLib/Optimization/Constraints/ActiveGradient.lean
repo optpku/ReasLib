@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.LICQ
@@ -6,6 +12,16 @@ public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Active gradient spans and correction directions
+
+The gradients of a finite family of active constraints span a finite-dimensional
+subspace of the ambient real Hilbert space. Under the linear independence
+constraint qualification, there are directions in this span whose pairings with
+the active gradients form the identity matrix. Summing these directions gives
+one direction whose pairing with each active gradient is one.
+-/
 
 public section
 

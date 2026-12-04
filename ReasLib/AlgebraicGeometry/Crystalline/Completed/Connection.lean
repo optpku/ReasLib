@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
 public import ReasLib.RingTheory.AdicCompletion.Filtration
 public import ReasLib.Algebra.Module.IdealPower.Quotient.Hom
 
+/-!
+# Connections and coordinates on completed crystalline envelopes
+
+This module reexports the connection infrastructure for crystals and the
+completed divided-power forms of a polynomial envelope, including the
+differentials of the polynomial variables. It also exports the contraction
+of completed tensors with coordinate functionals used for quasi-nilpotence.
+-/
+
 @[expose] public section
 
 set_option maxHeartbeats 1600000

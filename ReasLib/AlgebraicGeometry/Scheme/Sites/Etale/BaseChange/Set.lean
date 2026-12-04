@@ -11,6 +11,17 @@ public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Sites.LeftExact
 
+/-!
+# Base change for set-valued étale sheaves
+
+For maps `f : X ⟶ S` and `g : T ⟶ S`, let `Y` be their pullback with
+projections `h : Y ⟶ X` and `e : Y ⟶ T`. On the small étale sites, the two
+composites of inverse-image functors from `S` to `Y` are canonically isomorphic.
+The adjunction mate of this isomorphism gives `setMap`, which sends the inverse
+image along `f` of the direct image along `g` to the direct image along `h`
+of the inverse image along `e`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

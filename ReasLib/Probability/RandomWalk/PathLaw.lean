@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Independence.FiniteHistory
@@ -8,6 +14,23 @@ public import ReasLib.Probability.RandomWalk.Path
 public import Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict
 public import Mathlib.Probability.IdentDistrib
 import Mathlib.Probability.Kernel.CondDistrib
+
+/-!
+# Path-space laws of additive random walks
+
+The law of the walk started at `x` is the pushforward of the underlying
+probability measure by the entire path of partial sums shifted by `x`.
+Restricting or evaluating this law gives the corresponding finite-history or
+single-time distribution.
+
+For independent and identically distributed increments, the transition
+kernel translates the common increment law by the current position.
+The coordinate process under the path law realizes the powers of this kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

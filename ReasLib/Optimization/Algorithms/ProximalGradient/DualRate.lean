@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
@@ -7,6 +13,23 @@ public import ReasLib.Optimization.Duality.LinearComposite
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Rates for dual proximal gradient
+
+When the Lagrange dual supremum is attained, negating the dual objective
+gives a convex composite minimization problem. With an admissible
+constant curvature `L`, its proximal-gradient rate gives the dual gap
+bound `L ‖y₀ - y⋆‖² / (2 k)` at every positive index.
+
+Strong convexity of the primal term bounds the squared distance from
+the recovered primal argmax to a primal minimizer, with the same
+inverse-linear decay.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 public section
 

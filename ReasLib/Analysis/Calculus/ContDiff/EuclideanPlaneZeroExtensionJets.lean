@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.ZeroExtensionJets
 public import ReasLib.Analysis.Calculus.EuclideanPlaneHessian
+
+/-!
+# Vanishing Hessian of a zero extension in the Euclidean plane
+
+For a real-valued function that is twice continuously differentiable off a
+closed subset of the Euclidean plane, this module gives conditions for the
+operator-valued Hessian of the zero extension to vanish on the entire closed
+set. As the distance to the set tends to zero from outside, the function value
+must be little-o of squared distance and the norm of the first Fréchet
+derivative must be little-o of distance.
+-/
 
 public section
 

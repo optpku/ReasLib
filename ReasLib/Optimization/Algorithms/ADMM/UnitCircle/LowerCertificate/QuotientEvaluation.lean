@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentNumerators
+
+/-!
+# Conjugation and reality of the Laurent quotients
+
+On the unit circle, negating Laurent exponents conjugates the evaluation. The
+reversed integer numerator lists represent these conjugate quotients after
+rescaling by the common denominator. Symmetry of the diagonal lists then shows
+that the shared first diagonal and both second diagonals are real-valued, while
+reversal of each cross numerator list gives the corresponding conjugate cross entry.
+-/
 
 public section
 

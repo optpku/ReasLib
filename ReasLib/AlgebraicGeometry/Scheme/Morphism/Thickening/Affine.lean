@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversallyClosed.AffineDescent
 
+/-!
+# Thickenings and affine descent
+
+This module re-exports the theory of scheme thickenings alongside affine descent tools
+for universally closed morphisms. The descent imports include affine limits, diagonal
+criteria, and approximation of integral morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

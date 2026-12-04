@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# Geometric connectedness and finite presentation
+
+This module re-exports geometric connectedness and geometric reducedness for schemes and
+morphisms, together with the APIs for finite locally free morphisms and morphisms of finite
+presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -16,6 +16,18 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
+/-!
+# Product coordinates and exterior powers for short exact sequences
+
+For a split short exact sequence `A ⟶ B ⟶ C` of modules, a map into `B` and
+its composite into `C` determine a map into `A × C`. Its first component is
+obtained by applying the splitting retraction. The splitting isomorphism
+`A × C ≅ B` carries this pair of components back to the original map.
+
+The file also shows that a cokernel projection induces a surjection on exterior
+powers in every degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

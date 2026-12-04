@@ -13,6 +13,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Imports for descent of étale sheaves
+
+This module reexports inverse image of sheaves of types on small
+étale sites and the characterization of fppf covering families as
+jointly surjective families of flat, locally finitely presented maps.
+It also reexports the scheme morphism APIs for flatness, finite
+presentation, integrality and properness.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits

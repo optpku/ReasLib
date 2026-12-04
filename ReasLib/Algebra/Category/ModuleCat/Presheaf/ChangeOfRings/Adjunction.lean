@@ -9,6 +9,18 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
 public import Mathlib.CategoryTheory.Category.ULift
 
+/-!
+# Extension and restriction of scalars for presheaves of modules
+
+Given a morphism `α : R ⟶ R'` of presheaves of rings on a category `C`, this file
+constructs extension of scalars from presheaves of `R`-modules to presheaves of
+`R'`-modules. It reindexes the presheaves along the equivalence with `AsSmall C`
+and transports the pullback–pushforward adjunction for the identity functor there.
+
+The resulting extension of scalars is left adjoint to restriction of scalars along
+`α`. In particular, pushforward over the identity of `C` along `α` is a right adjoint.
+-/
+
 public section
 
 open CategoryTheory CategoryTheory.Functor

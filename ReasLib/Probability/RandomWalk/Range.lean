@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Notation
@@ -13,6 +19,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import ReasLib.Dynamics.BirkhoffSum.Indicator
+
+/-!
+# Asymptotic range of a random walk with stationary increments
+
+Under a stationary law for the increments, the number of distinct positions visited
+through time `n`, divided by `n`, converges almost surely to the conditional
+probability of never returning to the origin given the shift-invariant `σ`-algebra.
+The proof counts last visits using finite and infinite no-return events on shifted
+paths. For integer paths, a separate bound shows that the normalized range tends
+to zero whenever the partial sums divided by time tend to zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

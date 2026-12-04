@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.MatrixProblem
+
+/-!
+# Exact trajectories of matrix ADMM
+
+An exact two-block trajectory selects finite minimizers of the block objectives
+in succession and updates the multiplier by the primal residual times the
+penalty and relaxation parameters. The initial primal vectors and multiplier
+are arbitrary. Admissibility adds closed proper convex objectives and positive
+parameters.
+
+The module also defines the primal feasibility residual, the change in the
+second constraint image, and the objective value along the iterates.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -10,6 +11,17 @@ public import ReasLib.Analysis.Normed.Lp.TwoBlockFeedback
 public import ReasLib.Optimization.Algorithms.ADMM.InitialForcing
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
+
+/-!
+# Discounted ADMM recursion with arbitrary initial state
+
+The discounted proximal inputs decompose into the response of the zero-state
+feedback operator to the discounted outputs and an explicit forcing from the
+initial position and multiplier. The causal resolvent sums the multiplier
+increments. Adding back the discounted initial multiplier recovers the actual
+multiplier sequence, which is square summable whenever the discounted outputs
+are square summable and the discount lies in `[0, 1)`.
+-/
 
 @[expose] public section
 

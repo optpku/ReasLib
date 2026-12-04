@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.IntCoefficients
@@ -9,6 +15,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Integer coefficient caches for Chebyshev polynomials
+
+A valid cache stores the coefficients of the first-kind Chebyshev polynomials
+in ascending powers. Validity checks the two initial rows and the recurrence
+`T_{m+2} = 2 X T_{m+1} - T_m` through the requested degree. Each row has the
+expected length, coefficients of the opposite parity vanish, and Horner
+evaluation agrees with polynomial evaluation over the reals.
+
+Integer-weighted Chebyshev sums can be expanded by adding scaled rows or by
+computing each monomial coefficient directly. The direct coefficient sum
+can discard rows of insufficient degree or the wrong parity.
+-/
 
 @[expose] public section
 

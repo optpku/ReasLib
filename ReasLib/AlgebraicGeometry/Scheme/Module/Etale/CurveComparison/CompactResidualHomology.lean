@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactResolution
 
+/-!
+# Quotient representatives for compact residual homology
+
+Given a surjective continuous homomorphism `Γ → Q`, `CompactResidualHomology.lift`
+chooses a representative in `Γ` for each element of `Q`. In the exact-sequence
+setting for residual homology, the kernel of this homomorphism is the image
+of the preceding group map `G → Γ`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

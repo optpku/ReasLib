@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.Algebra.FreeDimensional
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
+/-!
+# The subgroup fixing the distinguished unit
+
+For a commutative ring `R` and nonzero dimension `d`, `AlgebraicGeometry.glFixOne R d`
+is the stabilizer of the distinguished unit vector `FreeDimAlgebra.one R d` in the
+general linear group of `Fin d → R`. The membership lemma characterizes this subgroup
+by the condition that the linear automorphism sends the unit vector to itself.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

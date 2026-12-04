@@ -13,6 +13,15 @@ public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+/-!
+# Constant étale coefficients for proper schemes in characteristic p
+
+This module collects small étale cohomology with constant `ZMod n` coefficients
+and base change of schemes along field extensions. It also re-exports
+properness, field characteristic, and algebraic closedness for the setting of
+proper schemes over algebraically closed fields of positive characteristic.
+-/
+
 @[expose] public section
 
 open CategoryTheory

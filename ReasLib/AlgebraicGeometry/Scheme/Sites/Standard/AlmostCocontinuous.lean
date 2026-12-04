@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
 public import ReasLib.CategoryTheory.Sites.AlmostCocontinuous
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Almost cocontinuity and standard scheme sites
+
+This module re-exports the theory of almost cocontinuous functors of sites, where
+cover lifting allows arrows landing in sheaf-theoretically empty objects.
+It also provides access to sheaves for extensions of standard scheme sites and
+to closed immersions and their interaction with scheme covers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

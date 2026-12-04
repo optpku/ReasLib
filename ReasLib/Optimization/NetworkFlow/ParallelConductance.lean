@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -9,6 +10,20 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 public import ReasLib.Optimization.NetworkFlow.Ohmic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.ENNReal.BigOperators
+
+/-!
+# Conductance and resistance of parallel wires
+
+A finite family of wires in parallel is represented by a two-vertex network whose
+off-diagonal conductance is the sum of the wire conductances. With endpoint
+voltages zero and one, the effective conductance for finite positive wire
+conductances is their sum. For positive wire resistances, the effective resistance
+is the reciprocal of the sum of their reciprocals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

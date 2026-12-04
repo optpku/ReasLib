@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Tactic.NormNum
+
+/-!
+# Superlinear error bounds
+
+`HasEventuallySuperlinearErrorBound` bounds the next error by a constant times the product
+of the current error and a lagged error. At zero lag the recurrence is quadratic. For
+nonnegative errors and a positive coefficient, repeated squaring bounds the scaled error
+after any number of steps. A base-two logarithmic threshold gives a sufficient number
+of steps to reach a positive tolerance.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 1.
+-/
 
 @[expose] public section
 

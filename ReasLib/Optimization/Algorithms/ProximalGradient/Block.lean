@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Algebra.Group.BlockUpdate
@@ -6,6 +12,24 @@ public import ReasLib.Analysis.Convex.FunctionScaling
 public import ReasLib.Optimization.Problems.CompositeProblem
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Block proximal-gradient problems
+
+A block proximal-gradient step freezes all coordinates except one and applies the
+proximal map of the corresponding penalty after a partial-gradient step. The block
+gradient mapping is the scaled difference between the old and new block, and reduces
+to the ordinary block gradient when that block has zero penalty.
+
+The module records the domain and smoothness assumptions used in cyclic and randomized
+block methods. It establishes properness, lower semicontinuity, and convexity for the
+separable penalty under the corresponding hypotheses, and records the uniform sublevel
+distance bound used in convex cyclic convergence.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 11 and 13.
+-/
 
 @[expose] public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Differentials
 
+/-!
+# Crystalline differentials for affine work
+
+This module reexports the crystalline differentials interface. It brings
+together crystalline derivations, sections of crystalline modules,
+divided-power differentials on schemes and ideal subobjects.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

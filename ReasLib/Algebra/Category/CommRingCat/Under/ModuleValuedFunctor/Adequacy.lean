@@ -10,6 +10,16 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.TensorExtension
 
+/-!
+# Adequacy and linear adequacy
+
+Given a functor from `A`-modules to a category with kernels, an object is adequate
+if it is isomorphic to the kernel of the image of some module homomorphism.
+Linear adequacy requires both modules in the presentation to be finite free.
+These definitions specialize to module-valued functors using a specified
+tensor-extension functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

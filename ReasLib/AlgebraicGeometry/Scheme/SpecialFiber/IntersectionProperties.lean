@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.IntersectionPairing
 public import ReasLib.LinearAlgebra.Matrix.NegativeSemidefinite
 
+/-!
+# Special-fibre components and matrix tools
+
+This module collects imports for studying intersection matrices of special
+fibres. The geometric import exposes the reduced components of the fibre, and
+the matrix import makes available weighted kernel and matrix–vector order tools
+used in semidefiniteness arguments.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

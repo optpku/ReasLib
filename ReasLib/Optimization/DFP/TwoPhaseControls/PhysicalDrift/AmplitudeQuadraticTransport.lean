@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet
 import all ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet
+
+/-!
+# Transport of the physical amplitude germ
+
+The quadratic germs of the low and high spectral and gradient factors
+determine the germ of the ratio of their low product to their high
+product. A continuous physical amplitude that agrees with this quotient
+near zero inherits its coefficients. Subtracting the quadratic model
+then gives a remainder of order three.
+-/
 
 public section
 

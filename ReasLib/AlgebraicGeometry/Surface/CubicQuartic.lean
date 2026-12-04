@@ -16,6 +16,15 @@ public import Mathlib.RingTheory.LocalRing.Defs
 public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.Excellent
 
+/-!
+# An affine surface defined by cubic and quartic terms
+
+The surface over `ℂ` is cut out in affine three-space by
+`x^3 + y^3 + z^3 + x^4 + y^4 + z^4 = 0`. This module defines its coordinate
+ring as the quotient by the principal ideal of the equation and records the
+coordinate classes and the ideal they generate at the origin.
+-/
+
 @[expose] public section
 
 noncomputable section

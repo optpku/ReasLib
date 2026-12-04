@@ -10,6 +10,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Comp
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.CategoryTheory.Category.Preorder
 
+/-!
+# Tensoring finite quotients with the trivial representation
+
+An open invariant submodule of a compact representation gives a finite quotient
+with a descended group action. Inclusion of open invariant submodules gives the
+transition maps between these quotients.
+
+For each quotient, the tensor product with the trivial right representation is
+presented by imposing the relations `a ⊗ g x = a ⊗ x` in the tensor product over
+the coefficient ring. The canonical projection sends an element of the compact
+representation to the class of one tensored with its image in the quotient.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

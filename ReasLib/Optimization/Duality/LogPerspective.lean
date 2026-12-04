@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# A logarithmic perspective dual objective
+
+The objective combines the perspective `τ ψ*(v / τ)` with the logarithmic
+term `−1 − log τ`. Its domain consists of pairs with positive scale `τ`
+and rescaled vector `τ⁻¹ • v` in the domain of `ψ*`. An evaluation lemma
+gives the objective on an admissible pair.
+-/
 
 @[expose] public section
 

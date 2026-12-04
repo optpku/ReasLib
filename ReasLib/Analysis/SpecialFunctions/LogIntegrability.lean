@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# A logarithmic singularity at zero
+
+The function `x ↦ log |x| / x` is nonintegrable on every nondegenerate
+closed interval containing zero, including when zero is an endpoint.
+Near zero its absolute value dominates `1 / |x|`, whose singularity
+prevents integrability.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 5, Section 5.3.
+-/
 
 @[expose] public section
 

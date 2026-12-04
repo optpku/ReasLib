@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Generated
 
+/-!
+# Inputs for generation by external tensor products
+
+This module reexports derived categories of scheme modules, external tensor
+products on fiber products of schemes, and triangulated envelopes generated
+by one object. It also provides the finite locally free rank API for scheme
+modules and the APIs for finite locally free and smooth morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

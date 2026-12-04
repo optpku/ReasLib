@@ -8,7 +8,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+/-!
+# Discounted finite-lag supply inequalities
+
+Square summability of the discounted point and normal histories gives absolute
+summability of the weighted lag pairings and the two block supplies. If the
+histories lie on subgradient graphs containing the origin, the subgradient
+inequalities bound the supply below by the weighted origin pairing plus a
+signed correction involving the graph heights.
+
+The finite-lag correction tends to zero as the discount tends to one. Near
+one, the two block estimates retain at least half the weight on the origin
+pairing. Changing the initial data affects only a finite prefix of the supply.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

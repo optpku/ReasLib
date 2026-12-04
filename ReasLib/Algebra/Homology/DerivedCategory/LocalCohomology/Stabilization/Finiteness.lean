@@ -8,6 +8,14 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Stabilization
 
+/-!
+# Prerequisites for finiteness and stabilization of local cohomology
+
+This module reexports the local cohomology stabilization imports. They supply
+dualizing complexes, ideal-power predicates, and localization tools for depth and
+ideals, together with associated primes and module support on nonminimal primes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

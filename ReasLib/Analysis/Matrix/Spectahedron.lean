@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Trace
+
+/-!
+# The spectahedron
+
+The spectahedron consists of positive semidefinite real square matrices with trace one.
+Its membership lemma exposes the semidefinite constraint and the trace normalization
+as separate conditions.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 /-- The spectahedron is the set of positive semidefinite real `n × n` matrices with
 trace `1`. -/

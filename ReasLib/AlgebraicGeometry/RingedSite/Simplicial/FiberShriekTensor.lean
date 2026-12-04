@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Pullback.Complex
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.LeftDerived
 public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
 
+/-!
+# Fiber restriction and tensor products on ringed simplicial sites
+
+This module brings together fiberwise constructions and exactness for lower shriek on ringed
+simplicial sites, restriction on ringed topoi, and the monoidal module adjunction on cochain
+complexes. It also imports the left-derived functor and derived adjunction interfaces.
+-/
+
 set_option backward.privateInPublic true
 
 @[expose] public section

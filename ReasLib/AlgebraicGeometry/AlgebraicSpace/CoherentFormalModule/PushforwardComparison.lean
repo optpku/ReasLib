@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Ideal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsoOverOpen
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Coherent.Proper
 
+/-!
+# Imports for comparing completion and pushforward
+
+This module gathers the material on completion by ideal-power quotients, pullback of
+coherent formal modules, and ideal-power annihilation of kernels and cokernels. It
+also re-exports the material on coherent pushforward along proper morphisms and on
+morphisms of algebraic spaces that are isomorphisms over an open subspace.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import ReasLib.Analysis.Convex.HessianLowerBound
 public import ReasLib.Analysis.Calculus.Gradient.HessianNorm
 public import ReasLib.Analysis.Convex.Hessian
+
+/-!
+# Strong convexity of perturbed quadratics
+
+Adding a differentiable perturbation to half the squared distance
+from a center adds the perturbation gradient to the displacement
+from that center. For a twice continuously differentiable
+perturbation, the derivative of this gradient is the identity
+operator plus the derivative of the perturbation gradient.
+
+A uniform bound η < 1 on the norm of the perturbation Hessian
+gives strong convexity with modulus 1 − η. The module proves this
+both for the operator norm of the derivative of the gradient and
+for the norm of the second Fréchet derivative.
+-/
 
 public section
 

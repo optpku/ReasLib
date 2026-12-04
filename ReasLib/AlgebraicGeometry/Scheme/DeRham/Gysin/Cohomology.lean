@@ -18,6 +18,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology.Map
 public import ReasLib.CategoryTheory.Sites.Cohomology.Zero
 
+/-!
+# Imports for Gysin maps on de Rham cohomology
+
+This module collects the comparison of algebraic forms with exterior powers,
+regular immersions, and the setting for local cohomology computed using Koszul
+complexes. It also re-exports module pushforward along closed immersions and
+cohomological comparisons for derived global sections.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

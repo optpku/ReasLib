@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import ReasLib.Probability.Process.DiffusionCoefficients
+
+/-!
+# Scalar drift and diffusion coefficients
+
+Scalar states and time-dependent drift and diffusion coefficients embed
+into the coefficient spaces indexed by `Fin 1`. Evaluating the unique
+coordinate recovers the original scalar formula. A nonnegative time shift
+preserves a uniform spatial Lipschitz bound for the drift and a uniform
+spatial Hölder bound for the diffusion.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 26.
+-/
 
 @[expose] public section
 

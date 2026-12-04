@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.List.Sort
 public import ReasLib.Order.Rearrangement
 import Mathlib.Data.List.GetD
+
+/-!
+# Decreasing rearrangement of real tuples
+
+`Function.descendingRearrangement` sorts a tuple's coordinate list in weakly
+decreasing order. It agrees with the construction that sorts the coordinate
+indices and reverses their order. The resulting tuple is antitone, preserves
+coordinatewise nonnegativity, and has dot product with any antitone tuple
+at least as large as that of the original tuple.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

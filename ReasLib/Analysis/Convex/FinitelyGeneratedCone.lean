@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
@@ -9,6 +15,23 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.RingTheory.Finiteness.Defs
 public import ReasLib.Geometry.Convex.Cone.Hull
 public import ReasLib.Geometry.Convex.Conic
+
+/-!
+# Finitely generated cones in real coordinate spaces
+
+A cone is finitely generated exactly when it is the cone of nonnegative
+linear combinations of the columns of a real matrix. The module identifies
+this matrix representation with the conic hull of the column family.
+
+The generator lemmas allow reindexing the columns and splitting off a
+selected column from a representation. A generator can be deleted when it
+is itself a nonnegative combination of the remaining generators.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming* (2014), Sections 3.5.1, 3.6, and 3.12.
+-/
 
 @[expose] public section
 

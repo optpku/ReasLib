@@ -427,3 +427,17 @@ public import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Biproduct
 public import ReasLib.Algebra.Homology.ShortComplex.Limits
 public import ReasLib.Algebra.Homology.ShortComplex.Colimits.Homology
 public import ReasLib.Algebra.PowerSums
+
+/-!
+# Algebra
+
+This module re-exports results on categories of groups, rings, and modules,
+including change of rings and sheaves of modules, as well as constructions for
+differential graded categories. Its homological algebra imports cover chain
+and cochain complexes, homotopy and derived categories, and differential
+graded algebras and modules.
+
+It also re-exports results on central simple and Azumaya algebras, the Brauer
+group, graded algebras and direct sums, module structure and localization, and
+power sums.
+-/

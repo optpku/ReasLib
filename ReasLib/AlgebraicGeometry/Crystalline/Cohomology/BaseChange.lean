@@ -16,6 +16,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Derived base change for crystalline cohomology
+
+This module collects the relative crystalline ringed topos and derived base
+change imports with flatness, local complete intersection morphisms and Tor
+independence. Tor independence over a common base is tested on the stalk rings
+at pairs of points with the same image in the base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

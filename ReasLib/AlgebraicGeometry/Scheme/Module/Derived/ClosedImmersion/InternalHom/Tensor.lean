@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PseudoCoherent
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.SupportedTensor
 
+/-!
+# Tensor and internal Hom background for closed immersions
+
+This module re-exports derived adjunctions for closed immersions and the
+projection formula for closed embeddings, along with local Tor dimension
+and supported tensor products in monoidal adjunctions. It also collects the
+derived subcategory with quasi-coherent cohomology and its pullback, together
+with the theory of immersions and pseudocoherent morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.StochasticOracle
 public import ReasLib.Probability.Moments.BatchMeanSquare
 import Mathlib.Tactic.Ring
+
+/-!
+# Second-moment bounds for SPIDER batches
+
+A refresh batch averages independent, centered sample-gradient errors at a fixed
+point. Its squared norm is integrable, and its expectation is bounded by the
+oracle noise variance divided by the batch size.
+
+An update batch uses the same sample at each of two fixed points before taking
+the gradient difference. After centering, the batch adds to the squared norm of
+a deterministic error at most the squared mean-square Lipschitz constant times
+the squared distance between the two points, divided by the batch size.
+-/
 
 public section
 

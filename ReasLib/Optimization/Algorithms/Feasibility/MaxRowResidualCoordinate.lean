@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pi.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Algebra.Notation.Pi.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Coordinate updates by maximal row residual
+
+For a square family of affine rows, each step subtracts the chosen row's signed
+residual divided by a fixed positive parameter from the coordinate with the
+same index. The index may depend on the iteration and current point.
+Admissibility requires the selected absolute residual to attain the maximum
+over all rows at each iterate.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

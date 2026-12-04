@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 public import ReasLib.Topology.LocallyFinite.Image
 public import ReasLib.Topology.Specialization.Dimension
 
+/-!
+# Quasi-compact morphisms and locally finite families
+
+This module re-exports the theory of locally finite type and quasi-compact scheme morphisms,
+along with universal catenarity. Its topology imports cover locally finite families and
+dimension functions on specialization orders.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Topology

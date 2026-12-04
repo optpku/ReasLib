@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CompletionAlong.Transport
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsoOverOpen
 
+/-!
+# Solutions to Artin contraction problems
+
+This module collects the standing data for Artin contractions, transport of
+formal completions along closed subsets, and proper morphisms of algebraic
+spaces. It also re-exports the condition that a morphism restrict to an
+isomorphism over an open, such as the complement of a closed subset.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace TypeCat

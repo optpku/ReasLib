@@ -12,6 +12,15 @@ import ReasLib.AlgebraicGeometry.Scheme.Limit.Constructible
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.GeometricallyConnected
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.ConnectedComponents
 
+/-!
+# Geometric connectedness and finite-type approximation
+
+This module re-exports geometric connectedness for schemes and the affine
+finite-type approximation interface. Geometric connectedness of a fiber
+requires its connectedness after extending the residue field to an algebraic
+closure.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

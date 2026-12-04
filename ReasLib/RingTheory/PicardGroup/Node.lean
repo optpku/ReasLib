@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
+/-!
+# Trivial Picard groups of the integers and polynomial rings
+
+The Picard group, which classifies invertible modules up to isomorphism, is
+trivial for the integers and for polynomial rings in one or two variables over
+a field. This module states those three cases as `Subsingleton` results using
+Mathlib's Picard group instances.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Algebra.BigOperators.FiniteSum
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Network utility maximization
+
+Source rates are constrained by individual intervals and shared link
+capacities. The load on a link is the sum of the rates whose routes
+use that link, and the primal objective sums the source utilities.
+
+In the dual projected subgradient iteration, each source selects a rate
+that maximizes its utility less the price of its route times its rate.
+Each link updates its price by a positive step times load minus capacity
+and projects the result onto the nonnegative reals.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 open scoped BigOperators
 

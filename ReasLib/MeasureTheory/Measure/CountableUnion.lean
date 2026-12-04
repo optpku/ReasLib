@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Geometric bounds for countable unions
+
+If each set in an encodable family has measure below
+`c / 2 ^ Encodable.encode i` for a nonnegative `c`, the union has measure
+at most `2 * c`. Countable subadditivity and injectivity of the encoding
+bound the measure by the full geometric series.
+-/
 
 public section
 

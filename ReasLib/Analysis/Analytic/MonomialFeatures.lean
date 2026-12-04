@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Data.Fintype.BigOperators
 public import ReasLib.Analysis.Analytic.Rpow
 public import ReasLib.Analysis.SpecialFunctions.Monomial
+
+/-!
+# Monomial feature lifts and recentering
+
+A feature lift evaluates finitely many real-exponent monomials in the
+generalized coordinates and carries along the ordinary coordinates.
+When the inner generalized outputs are zero or monomials times positive
+analytic units, adjoining the monomials with the pulled-back exponent
+vectors makes the outer features analytic in the enlarged tuple.
+
+Recentering at a face keeps the retained axes and treats increments in the
+positive axes as ordinary coordinates. Where the translated axes stay
+positive, the old features are analytic in the new ones. The module also
+shows that multiplying a normalized residual by a pulled-back monomial
+power preserves its form as zero or a monomial times a nonvanishing
+analytic unit.
+-/
 
 public section
 

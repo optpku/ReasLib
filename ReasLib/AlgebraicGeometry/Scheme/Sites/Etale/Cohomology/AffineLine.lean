@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.ConstantPu
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.ZMod
 
+/-!
+# The affine line and change of base field
+
+`AlgebraicGeometry.Etale.AffineLine.scheme` is the one-dimensional affine
+space over the spectrum of a commutative ring. A field extension
+`k ⟶ k'` induces a map from the affine line over `k'` to the affine line
+over `k` via the corresponding map of spectra.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

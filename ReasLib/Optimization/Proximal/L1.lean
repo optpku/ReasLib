@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Proximal.Separable
 public import ReasLib.Optimization.Proximal.Scalar.AbsoluteValue
+
+/-!
+# Proximal mapping of the ℓ¹ penalty
+
+On a finite Euclidean product, the penalty `λ ‖x‖₁` is the sum of the
+scalar penalties `λ |xᵢ|`. For `λ ≥ 0`, the proximal set is a singleton
+obtained by soft thresholding each coordinate. This shrinks its magnitude
+by `λ` down to a minimum of zero and preserves its sign when it is nonzero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

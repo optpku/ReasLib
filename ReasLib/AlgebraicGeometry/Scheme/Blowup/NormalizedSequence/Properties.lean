@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.NormalizedSequence
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Modification
 public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
 
+/-!
+# Imports for geometric properties of normalized blowup sequences
+
+This module collects the imports for normalized blowups and their sequences
+alongside Krull dimension, projective space over an affine base, and Nagata
+schemes. It also re-exports the predicate for modifications, which are proper
+birational morphisms between integral schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

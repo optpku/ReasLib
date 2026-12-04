@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.NumberTheory.Dioph
+
+/-!
+# Multivariate polynomials for Diophantine relations
+
+`Hilbert10.toDiophPoly` sends a multivariate integer polynomial to its
+integer-valued evaluation function on tuples of natural numbers. Conversely,
+every function in `Poly` agrees on these tuples with some multivariate
+integer polynomial.
+
+`MvPolynomial.RepresentsNat` expresses that a relation holds at an input tuple
+exactly when the tuple extends to a natural-number zero of a given polynomial.
+-/
 
 @[expose] public section
 

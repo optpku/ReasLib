@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Function.SimpleFuncDense
+
+/-!
+# Second countability of the weak topology on probability measures
+
+If a measurable map moves points by at most `δ` outside a set of probability
+at most `δ`, its pushforward lies within Lévy–Prokhorov distance `δ` of the
+original measure.
+
+On a separable pseudometric space, nearest-point maps to finite parts of a dense
+sequence and countable nets of laws on those finite ranges yield second countability
+for the Lévy–Prokhorov metric and hence for the weak topology.
+-/
 
 public section
 

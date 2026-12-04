@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for proper morphisms in derived étale cohomology
+
+This module reexports proper morphisms, pullback on small étale sites
+and the cochain construction of total right-derived functors. It also
+brings together abelian categories of modules and sheaves, derived
+categories, products and the rings of integers modulo a natural number.
+-/
+
 @[expose] public section
 
 open CategoryTheory

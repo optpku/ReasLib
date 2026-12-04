@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -7,6 +13,23 @@ public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.Preorder.Finite
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Data.Set.Image
+
+/-!
+# Minimum-weight subsets
+
+A feasible solution is a member of a family of subsets of a finite
+ground set. Its cost is the sum of its element weights. Nonnegative
+weights make this cost monotone under inclusion.
+
+Every nonempty feasible family has a least-cost member. Any feasible
+subset of an optimal member is still optimal, so an optimum can be
+chosen inclusion-minimal in the feasible family.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 2.4.3.
+-/
 
 open scoped BigOperators
 

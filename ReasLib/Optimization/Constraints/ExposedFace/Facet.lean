@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Order.Preorder.Finite
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
 public import ReasLib.Optimization.Constraints.ValidInequality.Normalization
+
+/-!
+# Facets and facet-defining inequalities
+
+A facet is a maximal proper exposed face under inclusion. A polyhedron has finitely many
+proper faces containing any given proper face, so every proper face is contained in a facet.
+A facet-defining inequality is valid and has a facet as its equality section. The module
+also gives the corresponding formulation for lower-bound inequalities on subsets of the
+nonnegative orthant, with nontriviality expressed by failure of validity on the full orthant.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.8 and 6.2.
+-/
 
 open scoped Matrix
 

@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Defs.Induced
 
+/-!
+# The classical zero locus with its induced topology
+
+For an ideal in a multivariate polynomial ring over a field `k`,
+`MvPolynomial.ClassicalZeroLocus` is the type of common zeros with
+coordinates in `k`. It carries the topology induced from the prime
+spectrum by sending each point to the kernel of evaluation at that point.
+-/
+
 @[expose] public section
 
 universe u v

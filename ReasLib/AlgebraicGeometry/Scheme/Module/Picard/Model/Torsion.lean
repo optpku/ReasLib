@@ -20,6 +20,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Model.TrivialPower
 public import ReasLib.Algebra.Group.Torsion.Map
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Imports for Picard torsion of models
+
+This module re-exports material on Picard groups of thickenings, numerical classes,
+and powers of line bundles. It also brings together torsion subgroups and their maps
+with the geometry of curves and smooth or proper morphisms over discrete valuation rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

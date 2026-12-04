@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.PresentedGroup
@@ -12,6 +18,20 @@ import Mathlib.LinearAlgebra.Matrix.Integer
 import Mathlib.RingTheory.PrincipalIdealDomain
 import ReasLib.GroupTheory.FreeGroup.ExponentSum
 import ReasLib.GroupTheory.PresentedGroup.OneRelator
+
+/-!
+# SQ-universality of one-relator groups
+
+A group with a one-relator presentation on at least three generators is
+SQ-universal. The proof changes free generators to arrange zero exponent sum
+in one generator. The resulting homomorphism to the integers has a kernel
+that surjects onto any countable group, exhibiting that group as a quotient
+of a subgroup.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 2.
+-/
 
 public section
 

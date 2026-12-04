@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
+/-!
+# Module sheaves on affine schemes
+
+This module re-exports the tilde construction, which associates to an
+`R`-module `M` a module sheaf on `Spec R` whose sections are locally fractions.
+It also exports the adjunction in which taking global sections is right
+adjoint to this construction.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

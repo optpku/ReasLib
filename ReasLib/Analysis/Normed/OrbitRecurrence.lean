@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.SpecificLimits.AffineRecurrence
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-!
+# Error bounds along invariant orbits
+
+A bounded error on an invariant set is controlled by a uniform budget if it
+equals a contracted successor error plus a forcing term bounded by the budget
+times the contraction gap. The finite-step version bounds the initial error
+by the geometrically weighted terminal error and the accumulated forcing.
+-/
 
 public section
 

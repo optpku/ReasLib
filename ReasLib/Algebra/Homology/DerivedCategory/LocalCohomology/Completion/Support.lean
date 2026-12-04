@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Completion
 public import ReasLib.Algebra.Module.Torsion.SupportColimit
 
+/-!
+# Support on the closed locus of an adic tower
+
+This module reexports towers of local cohomology of adic quotients and the submodule
+`Ideal.supportColimit I J M`. The latter is the supremum of the `J'`-primary components of
+`M` for ideals `J' ≤ J` whose zero locus meets `V(I)` in the same subset as `V(J)`.
+-/
+
 @[expose] public section
 
 open CategoryTheory DerivedCategory

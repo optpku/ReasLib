@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -11,6 +17,20 @@ import Mathlib.Topology.Algebra.SeparationQuotient.Section
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
+
+/-!
+# Minkowski functionals as suprema over polar sets
+
+On a finite-dimensional real seminormed inner-product space, the Minkowski
+functional of a closed convex set containing zero is the supremum of the inner
+products against its polar set at each point where the functional is finite.
+The active polar vectors are exactly those whose inner products equal the
+Minkowski functional at that point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 3.
+-/
 
 public section
 

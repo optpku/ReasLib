@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -19,6 +25,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cesàro averages of integer translates
+
+The average of the translates `x ↦ f (x + k)` for `0 ≤ k ≤ n`
+is the Birkhoff average for the unit shift on the real line. Lebesgue
+translation invariance preserves `MemLp` under this averaging.
+
+For finite `p > 1`, the averages converge to zero in `Lᵖ`. For a
+compactly supported continuous function the number of overlapping
+translates at each point is bounded, while the support window grows
+linearly. The resulting norm decay extends by density and the
+nonexpansiveness of averaging.
+-/
 
 public section
 

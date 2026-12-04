@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -6,6 +12,16 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import ReasLib.Analysis.Convex.Deriv
 import ReasLib.Analysis.Convex.Topology
 import Mathlib.Topology.Order.Monotone
+
+/-!
+# Measurability and almost-everywhere differentiability of convex functions
+
+A real-valued convex function on an interval is Borel measurable on the interval
+and differentiable almost everywhere for Lebesgue measure restricted to it.
+The differentiability argument uses monotonicity of the left derivative.
+On an open convex domain in a finite-dimensional real normed space, continuity
+also gives Borel measurability of the restriction.
+-/
 
 public section
 

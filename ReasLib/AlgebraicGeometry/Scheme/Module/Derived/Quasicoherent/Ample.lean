@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coho
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections
 
+/-!
+# Ample sheaves and derived operations on schemes
+
+This module brings together the affine-open neighborhood API for ample invertible sheaves
+and the derived category of modules with quasi-coherent cohomology. It also re-exports
+derived tensor products on schemes and derived global sections on ringed spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

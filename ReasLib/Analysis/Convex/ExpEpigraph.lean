@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import ReasLib.Topology.Order.Epigraph
+
+/-!
+# Epigraph of the real exponential
+
+The epigraph of the real exponential consists of pairs whose height is at least the
+exponential of the base coordinate. Its interior consists exactly of the pairs with
+strict inequality.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Section 5.4.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -8,6 +14,16 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Variation of an integral primitive
+
+For a locally integrable real function, the variation of its primitive based at
+zero on a compact interval in the nonnegative half-line equals the integral of
+its absolute value on that interval. The module first bounds the extended
+variation using increments of the primitive, then proves absolute continuity
+of the cumulative variation and obtains the reverse bound by differentiation.
+-/
 
 public section
 

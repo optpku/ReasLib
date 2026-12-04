@@ -10,7 +10,22 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+/-!
+# Doob inequalities in continuous time
+
+For a martingale or nonnegative submartingale with right-continuous paths,
+the terminal absolute `p`-th moment controls the tail of the running
+absolute supremum for `p ≥ 1`. For `p > 1` it also bounds the
+`p`-th moment of that supremum with factor `(p / (p - 1))^p`.
+The argument approximates the supremum by maxima on refining dyadic grids.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).

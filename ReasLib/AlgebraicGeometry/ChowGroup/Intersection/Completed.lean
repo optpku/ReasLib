@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Smooth
 public import ReasLib.AlgebraicGeometry.ChowGroup.Intersection.Total
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Operations
 
+/-!
+# Imports for dimension-completed Chow intersections
+
+This module collects prerequisites for intersection theory on dimension-completed Chow groups.
+Its public imports cover Chow groups on open and closed pieces, smooth Gysin theory,
+total Chow group intersections, and operations on the relative dimension of morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

@@ -11,6 +11,16 @@ public import ReasLib.RingTheory.AdicCompletion.Nat
 public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+/-!
+# Slot maps into envelopes of tensor powers
+
+For a polynomial presentation `P → C`, each slot map from `P` to the tensor power of
+`P` recovers the presentation after composition with the diagonal map to `C`.
+Consequently the composite from `P` to the divided-power envelope of the diagonal
+kernel sends the presentation kernel into the distinguished ideal. On the base ring
+this composite agrees with the envelope's base morphism and preserves divided powers.
+-/
+
 @[expose] public section
 
 universe u

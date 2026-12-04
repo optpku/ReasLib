@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
@@ -6,6 +12,20 @@ public import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Scalar line-search benchmarks
+
+The profile `sin(t)^6 * tan(1 - t) * exp(30 * t)` attains a maximum on
+`[0, 1]`. Negating the profile turns its maximizers into minimizers.
+For `exp(-t) + exp(t)` on `[-1, 1]`, the first golden-section probes have
+equal values, and both possible retained intervals contain the minimizer at zero.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
 
 public section
 

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.PseudoCoheren
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.FiniteType
 
+/-!
+# Fitting ideals of complexes on schemes
+
+This module collects the algebraic construction of Fitting ideals in the
+derived category, sections and pullback of pseudo-coherent complexes, and
+finite-type ideal sheaves. These are the local algebra and sheaf operations
+used to study Fitting ideals of complexes on schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

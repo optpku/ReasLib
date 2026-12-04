@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yi Yuan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -5,6 +11,22 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import ReasLib.Analysis.Calculus.FDerivWithin
+
+/-!
+# The chain rule within sets
+
+For differentiable maps between finite real coordinate spaces, the product
+of the two within-derivative matrices represents a within-derivative of the
+composition. It equals the selected matrix when within-derivatives are
+unique at the source or when all derivative witnesses of the composition
+coincide. The matrix identity also holds when either factor has a zero
+within-derivative witness. A one-variable result covers the right derivative
+at the endpoint of a closed ray.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 6.4.
+-/
 
 @[expose] public section
 

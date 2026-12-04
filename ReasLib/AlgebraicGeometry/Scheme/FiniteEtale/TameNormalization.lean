@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Compleme
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Abhyankar
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
+/-!
+# Normalization and tame ramification along divisors
+
+This module gathers the ingredients for studying normalization in covers of
+the complement of an effective Cartier divisor. It brings together scheme
+normalization, reduced closed subschemes, Cartier divisor complements, and
+finite locally free morphisms, alongside the imports for tame ramification
+and étale neighborhoods.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open scoped AlgebraicGeometry
 

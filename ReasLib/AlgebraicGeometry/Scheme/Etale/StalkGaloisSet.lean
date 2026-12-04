@@ -12,6 +12,16 @@ public import Mathlib.CategoryTheory.Action.Continuous
 public import ReasLib.CategoryTheory.Action.Continuous
 public import Mathlib.FieldTheory.Galois.Profinite
 
+/-!
+# Separable-closure points for étale stalks over a field
+
+For a geometric point of `Spec K`, `residueFieldOf` names the residue field
+at its image. The map `geometricPointHom` takes the spectrum of the embedded
+separable closure of that residue field to `Spec K` via the residue-field
+point. This supplies the geometric point used to consider étale stalks over
+the separable closure.
+-/
+
 open CategoryTheory Opposite
 open AlgebraicGeometry
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -5,6 +11,22 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import ReasLib.Probability.CentralLimit.Lindeberg
 public import ReasLib.Probability.RandomVariableArray.Standardized
+
+/-!
+# Lindeberg and Lyapunov conditions for standardized i.i.d. arrays
+
+Row `n` consists of the first `n + 1` observations, each divided by
+`√(n + 1)`. For independent observations with a common centered law of
+variance one, the Lindeberg tail reduces to a truncated second moment of
+the common law with a cutoff tending to infinity. For a common centered
+law with a finite absolute moment of order `2 + δ`, where `δ > 0`, the
+row's higher-moment sum decays as `(n + 1)^(-δ / 2)`, giving the
+Lyapunov condition.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

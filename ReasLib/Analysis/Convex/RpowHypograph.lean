@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Hypographs of real powers
+
+For a real exponent `p`, the hypograph over the nonnegative ray is defined
+as the zero sublevel set of `x - t ^ p` on `ℝ × [0, ∞)`, with height `x`
+in the first coordinate. The membership rule gives `0 ≤ t` and
+`x ≤ Real.rpow t p`.
+-/
 
 @[expose] public section
 

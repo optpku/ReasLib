@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Imports for the relative de Rham spectral sequence
+
+This module reexports maps of de Rham complexes and their derived direct
+images, along with relative cup products and derived coefficient modules for
+differential operators. It also includes convergence for spectral sequences
+of filtered complexes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ComplexShape

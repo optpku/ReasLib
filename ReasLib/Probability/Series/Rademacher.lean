@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -13,6 +14,20 @@ public import ReasLib.MeasureTheory.Function.LpConvergence
 public import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Rademacher series in `L²`
+
+For independent symmetric Rademacher random variables, the `L²` norm of a finite
+weighted sum equals the `ℓ²` norm of its coefficients. The finite-sum map extends
+uniquely to a continuous linear isometry from square-summable real sequences into
+`L²`. The weighted partial sums converge in `L²` to the image of the coefficient
+sequence under this extension.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 public section
 

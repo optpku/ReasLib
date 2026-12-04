@@ -13,6 +13,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification
 public import ReasLib.LinearAlgebra.ExteriorPower.FormWedge
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Sections of scheme modules on affine opens
+
+The canonical chart from the spectrum of the coordinate ring of an affine
+open has that open as its image. The isomorphism `pullbackSectionsIso`
+identifies the sections of a scheme module on the open with the global
+sections of its pullback to the chart, using the comparison between
+restriction and pullback along the open immersion.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite
 universe u

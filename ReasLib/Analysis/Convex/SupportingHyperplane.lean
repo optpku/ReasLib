@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Suwan Wu, Yunxi Duan
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FiniteCombination
@@ -11,6 +17,27 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.Algebra.AffineSubspace
 import ReasLib.Analysis.Convex.TangentCone.Polar
+
+/-!
+# Supporting hyperplanes and support points
+
+Intersecting a convex hull with a supporting hyperplane gives the convex hull
+of the generating points on the hyperplane. The points where a continuous
+linear functional attains its upper bound form an exposed set.
+
+In real inner product spaces, a support point admits a nonzero normal and lies
+on the frontier. Support points exhaust the frontier of a closed convex set
+in the Hilbert-space cases treated here, including finite dimension. For
+finite-dimensional convex sets, the module also characterizes when a convex
+subset lies in a nontrivial supporting hyperplane and when a point lies on the
+relative frontier.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 7.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 11.
+-/
 
 public section
 

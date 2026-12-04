@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
 import ReasLib.Optimization.Algorithms.ProximalGradient.BlockDescent
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+
+/-!
+# Pathwise randomized block proximal-gradient iteration
+
+A realized block schedule defines a recursion that replaces just the sampled coordinate
+at each step. The iterate depends only on the schedule prefix used so far, and the
+recursion can restart at any iterate with the shifted schedule.
+
+Starting in the effective domain of the separable penalty, the updates remain in that
+domain and satisfy a one-step objective decrease bound in terms of the selected block
+gradient mapping. The coordinatewise residual collects the mappings for all blocks.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 11.
+-/
 
 @[expose] public section
 

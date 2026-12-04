@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.PosSemidef.QuadraticForm
+
+/-!
+# Positive semidefinite functions on additive groups
+
+A complex-valued function `φ` is positive semidefinite when every
+finite matrix with entries `φ (xᵢ - xⱼ)` is positive semidefinite.
+This is equivalent to requiring the quadratic sum against every complex
+coefficient vector to be real and nonnegative.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 open scoped BigOperators ComplexOrder
 

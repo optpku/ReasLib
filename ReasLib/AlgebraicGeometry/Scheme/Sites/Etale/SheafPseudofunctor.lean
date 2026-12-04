@@ -11,6 +11,14 @@ public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 
+/-!
+# Pullback of small étale sheaves of sets
+
+A morphism of schemes induces a base-change functor on their small étale sites.
+The associated sheaf pullback takes a set-valued sheaf on the target scheme
+to a set-valued sheaf on the source scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

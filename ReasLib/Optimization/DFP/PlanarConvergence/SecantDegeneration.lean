@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,21 @@ public import ReasLib.Optimization.DFP.SecantDegeneration
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+
+/-!
+# Secant degeneration in planar DFP
+
+The free secant coefficient is the preceding normalized secant curvature
+times the current inverse Hessian determinant. Strong convexity bounds the
+curvature below, so decay of the coefficient forces the determinant to vanish.
+
+For a twice continuously differentiable strongly convex objective, a planar
+secant iteration with positive weak Wolfe steps has a unique minimizer.
+If the iterates fail to converge to it, the free coefficient is eventually
+bounded above by a constant times the product of adjacent step lengths.
+The inverse Hessian approximations remain bounded in operator norm, while
+their determinants and smallest eigenvalues tend to zero.
+-/
 
 public section
 

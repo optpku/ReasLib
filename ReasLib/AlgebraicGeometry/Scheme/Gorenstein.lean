@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.RingTheory.Gorenstein.Local
 
+/-!
+# Gorenstein schemes
+
+A scheme is Gorenstein if it is locally Noetherian and every stalk of its structure sheaf
+is a Gorenstein local ring. The `Scheme.Gorenstein` class provides a locally Noetherian
+instance for such schemes.
+-/
+
 @[expose] public section
 
 universe u

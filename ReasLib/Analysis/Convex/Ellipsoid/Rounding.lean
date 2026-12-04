@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -15,6 +21,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# Ellipsoidal rounding
+
+An ellipsoidal rounding sandwiches a set between a unit ellipsoid and a concentric dilation.
+This module records rounding and initial approximation conditions and proves the inner
+ellipsoid inclusions for two rank-one updates. The centrally symmetric update uses the
+convex hull of the base ellipsoid and a pair of opposite points. The one-sided update uses
+a single added point and allows the center to shift.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 7.
+-/
 
 public section
 

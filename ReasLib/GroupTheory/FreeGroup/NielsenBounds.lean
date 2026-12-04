@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.GroupTheory.FreeGroup.NielsenSegments
 import all ReasLib.GroupTheory.FreeGroup.NielsenSegments
+
+/-!
+# Length bounds for Nielsen-reduced products
+
+Take a list of elements from a Nielsen-reduced set and its inverses,
+with no adjacent inverse pair. The reduced word length of the
+product is at least the number of factors and at least the reduced
+word length of each individual factor. These bounds follow by
+controlling cancellation at the boundaries between successive
+factors.
+-/
 
 public section
 

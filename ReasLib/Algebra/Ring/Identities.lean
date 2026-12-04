@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Identities
+
+/-!
+# A weighted square identity
+
+In a commutative ring, suppose the weights `a` and `b` sum to one.
+`weighted_square_defect_eq` shows that the weighted sum of the squares of `u` and `v`
+minus the square of their weighted sum is `a * b * (u - v)^2`.
+-/
 
 @[expose] public section
 

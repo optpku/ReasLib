@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Biproduct
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Tensor
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
+/-!
+# Background for Chow Chern class theory
+
+This module re-exports the background for working with Chern classes of finite
+locally free modules. It brings together completed Chow cohomology, restriction
+of bivariant classes, and the relative first Chern class construction, along
+with ring centers, biproducts of scheme modules, and tensor products of finite
+locally free modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

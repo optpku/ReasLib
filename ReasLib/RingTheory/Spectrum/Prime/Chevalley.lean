@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 
+/-!
+# Chevalley's theorem for prime spectra
+
+A ring homomorphism of finite presentation induces a map on prime spectra that
+takes constructible subsets to constructible subsets. The map sends each prime
+ideal of the target ring to its contraction in the source ring. This module
+provides a finite-presentation wrapper for Mathlib's Chevalley theorem.
+-/
+
 @[expose] public section
 
 universe u v

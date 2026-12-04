@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.Dual.Defs
 
+/-!
+# Maps on dual Hom spaces
+
+In a linear category over a field, postcomposition and precomposition induce
+linear maps on Hom spaces. Dualizing these maps gives
+`SerreFunctor.homDualRightMap`, which varies the target of the Hom space
+contravariantly, and `SerreFunctor.homDualLeftMap`, which varies the source
+covariantly.
+-/
+
 @[expose] public section
 
 open CategoryTheory

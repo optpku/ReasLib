@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -11,6 +17,21 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Least-norm corrections for LALM steps
+
+At the trial point, the correction uses the constraint Jacobian and its Gram inverse
+to cancel the base step's linearization remainder in the linearized constraint
+equation. On the regularity region it is the least-norm solution. The corrected
+point adds this displacement to the trial point, and the multiplier update uses
+the constraint value at the corrected point.
+
+If both update segments stay in the regularity region, the correction is quadratic
+in the base step norm and the remaining constraint linearization error is quartic.
+The module also gives bounds at a fixed step radius and perturbed multiplier
+identities for exact and supplied objective gradients.
+-/
 
 public section
 

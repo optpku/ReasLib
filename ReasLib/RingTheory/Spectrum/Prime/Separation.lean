@@ -8,6 +8,14 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# Separation in the Zariski topology
+
+This module reexports the Zariski topology on prime spectra, including the
+spectral space structure and its `T₀` separation property. It also reexports
+the characterization of closed points as maximal ideals.
+-/
+
 @[expose] public section
 
 namespace PrimeSpectrum

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.Convergence
@@ -8,6 +14,23 @@ import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The Fréchet–Shohat theorem
+
+Consider real probability laws whose absolute moments of each order are
+eventually finite and whose raw moments of each order converge. A second-moment
+bound gives tightness on a tail, and higher even moments control the tails of
+the integrals used to pass each raw moment to a weak limit. This gives a weakly
+convergent subsequence whose limit realizes the limiting moments.
+
+If those moments belong to a moment-determinate law, the whole sequence
+converges weakly to that law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Finite stick breaking
+
+The mass at each coordinate is the current break proportion multiplied by
+the product of the earlier residual proportions. A terminal break of one
+assigns the full remainder to the last coordinate. The head-tail recursion
+expresses the later masses as the masses of the shorter construction scaled
+by the first residual proportion.
+
+The module also embeds finite inputs and outputs in real sequences by zero
+padding and proves measurability of these maps.
+-/
 
 public section
 

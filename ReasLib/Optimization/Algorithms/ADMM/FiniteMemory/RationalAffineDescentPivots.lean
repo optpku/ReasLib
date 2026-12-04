@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineDescentEntries
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Exact pivots for the affine ADMM descent certificate
+
+For the principal descent matrix at the extended relaxation endpoint, the
+explicit rational factors satisfy the diagonal and lower-column recurrences
+of an `LDLᵀ` factorization. Each recurrence is checked in the chosen order
+of the eighteen scalar coordinates.
+
+The checked recurrences and pivot bounds give `PositivePivots` with threshold
+`1 / 10000000`, supplying the principal-matrix positivity used by the
+affine certificate.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 public section
 

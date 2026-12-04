@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Subadditive
+
+/-!
+# Fekete's lemma for nonnegative sequences
+
+For a nonnegative subadditive real sequence `a`, the normalized terms
+`a n / n` converge to their infimum over the positive indices.
+Nonnegativity supplies the lower bound required by the general
+subadditive limit theorem.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

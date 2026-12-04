@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.Factorization
 
+/-!
+# Valuative criteria with factored generic arrows
+
+This module re-exports valuative squares in which the map from the spectrum of
+the fraction field of a valuation ring has a chosen factorization through a
+fixed scheme morphism. The restricted criteria ask for existence, uniqueness,
+or unique existence of lifts for all such squares.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Theory
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
+/-!
+# Background for rational Chow cohomology
+
+This module re-exports Chow Chern class theory and tensor products of modules.
+Tensoring the integral graded groups with the rationals gives the coefficient
+groups for rational Chow cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

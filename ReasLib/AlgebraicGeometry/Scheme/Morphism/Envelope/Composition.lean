@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Envelope
 
+/-!
+# Envelopes of schemes
+
+This module reexports `IsEnvelope`. An envelope is a proper, completely
+decomposed morphism, so each target point has a point above it with an
+isomorphic residue field via the induced map.
+-/
+
 @[expose] public section
 
 open CategoryTheory

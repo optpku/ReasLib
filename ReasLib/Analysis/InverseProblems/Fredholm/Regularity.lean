@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Fredholm.L2
@@ -7,6 +13,20 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# Analytic regularity of Gaussian Fredholm blur
+
+The Gaussian blur of a real square-integrable input on the unit interval
+has a representative that is real analytic on the entire real line. The
+proof extends the Gaussian kernel to a complex evaluation variable and
+differentiates the integral under a local integrable bound. The result
+covers every real amplitude and width using Lean's total real division.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 1.
+-/
 
 public section
 

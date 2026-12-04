@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
@@ -11,6 +17,17 @@ public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Topology.Instances.Matrix
+
+/-!
+# The ADMM supply at zero frequency
+
+At the unit-circle point `z = 1`, the lag multipliers are real
+polynomials in the discount and their derivatives at one are the negatives
+of the signed first moments. Balanced moments cancel the off-diagonal
+first-order term of the supply. After division by `1 - α`, the supply
+converges to a diagonal matrix with entries `ω` and `ω γ`, which is
+positive definite for a positive multiplier parameter.
+-/
 
 @[expose] public section
 

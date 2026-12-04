@@ -11,6 +11,24 @@ public import ReasLib.Computability.RegisterMachineUnpair
 public import ReasLib.Computability.RegisterMachinePrec
 public import ReasLib.Computability.RegisterMachineRfind
 
+/-!
+# Register machines for partial-recursive codes
+
+Every `Nat.Partrec.Code` has a finite register machine that computes its
+partial evaluation with register zero as input and output. The construction
+proceeds by induction over the code and leaves the scratch registers zero
+when the machine halts on a clean input.
+
+The clean trace acceptance relation of the resulting program is exactly the
+graph of code evaluation. This gives the machine representation used in the
+formalization of the undecidability of integer polynomial feasibility.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3, for the undecidability application.
+-/
+
 @[expose] public section
 
 namespace Hilbert10

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+/-!
+# Equivariant maps from coset spaces
+
+A `G`-equivariant map from `G ⧸ H` to `G ⧸ K` is determined by its value
+at the identity coset. If that value is `γK`, the map sends `gH` to `gγK`.
+The coset `γK` is fixed by `H` exactly when `γ⁻¹ H γ` is contained in `K`.
+
+More generally, an `H`-fixed point `x` of a `G`-action defines the equivariant
+orbit map `gH ↦ g • x`, which factors through the quotient by the stabilizer of `x`.
+-/
 
 @[expose] public section
 

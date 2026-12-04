@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.InnerProductSpace.Defs
 
 import Mathlib.Tactic.NormNum
+
+/-!
+# Second Fréchet derivatives
+
+A second Fréchet derivative within a set is witnessed by a first-derivative
+map on a neighborhood contained in the set. The derivative of this map at the
+base point is a continuous linear map with values in continuous linear maps.
+
+Global `C²` regularity gives such data on the whole space. Local `C²`
+regularity gives a first derivative near the point and a derivative of the
+first-derivative map at the point. Evaluating the second iterated derivative
+in two directions amounts to fixing the second direction in the first
+derivative and differentiating the resulting map in the first direction.
+-/
 
 @[expose] public section
 

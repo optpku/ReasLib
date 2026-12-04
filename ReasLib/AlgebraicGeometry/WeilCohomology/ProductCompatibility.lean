@@ -9,6 +9,12 @@ module
 public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.CategoryTheory.Category.Basic
 
+/-!
+# Imports for Weil cohomology product compatibility
+
+This module re-exports algebra homomorphisms and basic category theory.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 
+/-!
+# Open immersions and bounded-below étale base change
+
+This module re-exports open immersions and the bounded-below derived setup
+for étale base change. It also supplies torsion conditions on geometric
+stalks and the finite-type and locally finite-type conditions for schemes
+over a field.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

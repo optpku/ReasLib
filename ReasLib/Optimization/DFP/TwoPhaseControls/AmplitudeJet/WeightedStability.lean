@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder.Algebra
 import Mathlib.Analysis.Asymptotics.Lemmas
+
+/-!
+# Cubic weights in amplitude remainder estimates
+
+These lemmas show that an observable difference that factors as `ε ^ 3`
+times a fifth-order residual has order eight at zero. A bounded linear
+combination of the errors in two fifth-order coordinate approximations can
+supply the residual.
+-/
 
 public section
 

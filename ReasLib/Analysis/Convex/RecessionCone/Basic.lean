@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+/-!
+# Recession directions of a set
+
+A direction belongs to `Set.rayRecessionCone` when translating any point of the
+set by a nonnegative multiple of that direction stays in the set. These
+directions form a convex cone containing zero. For a real convex set, it
+suffices to check translation by the direction itself, or by any fixed
+positive multiple. Linear equivalences transport recession cones.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 @[expose] public section
 

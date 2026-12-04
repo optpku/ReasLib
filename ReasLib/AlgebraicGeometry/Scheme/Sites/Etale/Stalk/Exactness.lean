@@ -12,6 +12,14 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
+/-!
+# Imports for exactness of étale stalks
+
+This module brings together geometric points of the small étale site,
+exact functors, and sheafification. It also re-exports the skyscraper sheaf
+construction, which gives a right adjoint to the stalk functor of a site point.
+-/
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 @[expose] public section

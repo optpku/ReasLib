@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Circle.ClosedUnitDisk
 import ReasLib.Topology.Circle.DiskRetraction
 import ReasLib.Topology.Circle.NoRetraction
+
+/-!
+# Brouwer's fixed point theorem for the closed unit disk
+
+Every continuous self-map of the closed complex unit disk has a fixed point.
+If such a map had no fixed point, it would give a continuous retraction of the
+disk onto its boundary circle, contradicting the no-retraction theorem.
+-/
 
 public section
 

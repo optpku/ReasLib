@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -16,6 +17,18 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 import ReasLib.MeasureTheory.Integral.Holder
+
+/-!
+# The continuous dual of real `Lᵖ`
+
+On a σ-finite measure space, integration of products embeds the real
+Hölder-conjugate space isometrically into the continuous dual of `Lᵖ`
+for `1 ≤ p ≤ ∞`. For finite `p` this map is surjective, so every
+continuous real-linear functional is represented by a unique density.
+The proof takes Radon–Nikodym derivatives of signed measures obtained by
+testing the functional on indicators in finite-measure pieces, then
+assembles them into a global density.
+-/
 
 open MeasureTheory ENNReal
 

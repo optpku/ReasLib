@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.ScalarComparison
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Composition
 
+/-!
+# Derived scalar comparisons for ringed topoi
+
+This module re-exports the derived pullback and pushforward adjunction for modules on ringed
+topoi, the comparison of derived sections, and the derived extension and restriction of
+scalars adjunction. It also re-exports the canonical isomorphism between restriction along
+a composite ring map and iterated derived restriction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

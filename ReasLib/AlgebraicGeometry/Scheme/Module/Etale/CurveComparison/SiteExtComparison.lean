@@ -13,6 +13,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 
+/-!
+# Additive sections and change of coefficients on the small étale site
+
+This module defines the functor that forgets the module structure of an étale
+sheaf and the additive global sections functor, given by evaluation at the
+identity étale object. The constant integer sheaf corepresents these sections,
+providing the input for an Ext description of their derived functors.
+The module also gives the isomorphism comparing the underlying abelian group
+of a cochain complex's homology with the homology after forgetting coefficients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite ComplexShape
 open AlgebraicGeometry AlgebraicGeometry.Scheme

@@ -16,6 +16,17 @@ public import Mathlib.CategoryTheory.Sites.Whiskering
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 
+/-!
+# Geometric stalks of étale module sheaves
+
+The stalk of a sheaf of modules over a fixed coefficient ring is the fiber
+at the associated point of the small étale site, taken in the category of
+modules. Forgetting the module structure gives the stalk of the underlying
+sheaf of types. Applying the fiber functor to the terms and differentials of
+a cochain complex gives its stalk complex. Stalkwise flatness means that
+the fiber at every geometric point is flat over the coefficient ring.
+-/
+
 @[expose] public section
 
 noncomputable section

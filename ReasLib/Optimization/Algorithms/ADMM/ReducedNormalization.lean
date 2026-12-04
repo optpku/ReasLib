@@ -4,7 +4,23 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.OrbitHistory
 public import ReasLib.Optimization.Problems.ADMM.SubgradientNormalization
 import Mathlib.Tactic.Module
 
+/-!
+# Normalizing reduced ADMM around a feasible point
+
+The normalization translates each block by its reference point and
+subtracts the affine term given by the common supporting subgradient.
+The second block is reflected, and the centered multiplier is divided
+by the nonzero relaxation factor.
+
+These changes preserve closed proper convexity, put the zero
+position-normal pair in each subgradient graph, and transport the
+update laws to the generated positions and normals used by the
+finite-memory certificates. Consecutive differences of the scaled
+multiplier equal the primal residual.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

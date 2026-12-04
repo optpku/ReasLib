@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.PolynomialData
@@ -6,6 +12,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.F
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
 import Mathlib.Tactic.Linarith
+
+/-!
+# Diagonal positivity on $[-1,-3/4]$
+
+For $x=-1+t/4$, the certificate checks equality between the scaled affine
+substitution and the expansion of the stored degree-256 Bernstein weights.
+The check uses exact integer coefficients and a verified table of powers of
+$-4$. Positivity of all 257 weights proves strict positivity of the diagonal
+polynomial at every point of the closed interval.
+-/
 
 @[expose] public section
 

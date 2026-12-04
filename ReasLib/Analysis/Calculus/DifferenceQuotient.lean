@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.DSlope
@@ -7,6 +13,22 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.Order.LeftRight
+
+/-!
+# Difference quotients and differentiability
+
+For real functions, the limit of the difference quotient on a punctured
+neighborhood characterizes the ordinary derivative. The set-indexed
+formulation adds membership at the base point and gives a derivative
+function on the subtype. The absolute-value function gives opposite
+secant slopes on either side of zero.
+
+For normed-space-valued curves, two one-sided sublinear bounds on the
+secant defect imply differentiability. Limits of bounded continuous
+secant families can also yield a continuous derivative field. Over a
+nontrivially normed field, the extended slope `dslope` gives a derivative
+criterion using the full neighborhood of zero.
+-/
 
 @[expose] public section
 

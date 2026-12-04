@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import ReasLib.Probability.Independence.Density
+
+/-!
+# Independence from Gaussian product densities
+
+Suppose that the joint law of each finite subfamily of measurable real random
+variables has a density given by the product of prescribed one-dimensional
+Gaussian densities with positive variances. Then the whole family is
+independent, and each coordinate has the Gaussian law with the corresponding
+mean and variance. The singleton joint laws identify the marginals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

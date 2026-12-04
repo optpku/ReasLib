@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Module.Injective.Hull
 public import ReasLib.Algebra.Module.Submodule.Essential
 public import ReasLib.RingTheory.Ideal.MinimalPrime.Injective
 
+/-!
+# Fraction rings and injective modules
+
+This module brings together the theory of fraction rings, the submodule lattice,
+and the library's interfaces for injective hulls and injectivity at minimal
+primes.
+-/
+
 @[expose] public section
 
 universe u v

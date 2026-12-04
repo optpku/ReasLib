@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
+
+/-!
+# Matrix signings
+
+A signing chooses independently for each entry whether to keep it or
+negate it. Every signing arises from a Boolean matrix encoding these
+choices. Over a commutative ring, a matrix admits a totally unimodular
+signing exactly when some Boolean choice of signs produces a matrix
+whose square minors have determinants in `{0, 1, -1}`.
+-/
 
 @[expose] public section
 

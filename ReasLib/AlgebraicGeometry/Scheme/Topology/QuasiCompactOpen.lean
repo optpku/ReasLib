@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 
+/-!
+# Affine opens and quasi-compactness
+
+This module re-exports the theory of affine schemes and affine open subsets.
+It makes available the basis of affine opens, the quasi-compactness of each
+affine open, and the identification of an affine scheme with the spectrum
+of its ring of global sections.
+-/
+
 @[expose] public section
 
 universe u

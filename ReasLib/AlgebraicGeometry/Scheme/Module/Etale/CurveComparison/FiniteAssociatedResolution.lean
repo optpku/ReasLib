@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fini
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AmbientAssociatedSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricSource
 
+/-!
+# Finite quotient resolutions and associated étale sheaves
+
+This module re-exports finite quotient coefficient resolutions, associated
+sheaves on the small étale site, and geometric sections and pullback for
+possibly noncommutative coefficients. The setup uses a connected scheme with
+a geometric point and includes extension by zero along an open immersion.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme

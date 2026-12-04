@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Mixed absolute and relative accuracy
+
+Mixed `(ε, δ)` accuracy compares the candidate value scaled by `1 - δ` with
+the reference value plus `ε`, where `ε > 0` and `0 < δ < 1`. A mixed
+approximate solution also requires the candidate to be feasible and the reference
+value to be a lower bound for the objective on the feasible set.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 universe u
 

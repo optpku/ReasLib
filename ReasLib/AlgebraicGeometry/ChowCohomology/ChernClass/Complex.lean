@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.LinearAlgebra.TensorProduct.Map
 
+/-!
+# Pullback and fiber ranks of cochain complexes
+
+This module provides two constructions for Chern class calculations on
+integer-indexed cochain complexes of scheme modules. `pullbackComplex`
+applies pullback to each term and differential. `rankProfile` records at a
+point the dimension of the fiber of the term in each cohomological degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape TopologicalSpace

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import ReasLib.Analysis.InnerProductSpace.SquareRootFinite
 public import ReasLib.LinearAlgebra.Matrix.PosDef.Operator
 public import Mathlib.Analysis.InnerProductSpace.Positive
+
+/-!
+# Square-root normalization of Euclidean operators
+
+A continuous linear operator on a finite real Euclidean space that is bounded
+below by `m • Id` in the Loewner order, with `m > 0`, has a self-adjoint square
+root that is a continuous linear equivalence. Pushing the identity forward by
+this equivalence gives the operator. Pushing the operator forward by the inverse
+equivalence recovers the identity.
+-/
 
 public section
 

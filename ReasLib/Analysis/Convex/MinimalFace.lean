@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Order.Minimal
+
+/-!
+# Inclusion-minimal nonempty faces
+
+`IsMinimalFaceOf` expresses minimality under inclusion among the nonempty
+faces of a set. A singleton is a minimal face exactly when its point is
+extreme. Minimal faces pass from an extreme subset to the ambient set, and
+linear equivalences preserve and reflect the minimal-face property.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.10.
+-/
 
 public section
 

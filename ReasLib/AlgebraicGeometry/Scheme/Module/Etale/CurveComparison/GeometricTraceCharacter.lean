@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.DualSheafTracePairing
 public import Mathlib.Algebra.Module.CharacterModule
 
+/-!
+# Trace pairings and character modules on geometric curves
+
+This module re-exports the trace pairing for dual étale sheaves and the
+character module of a module. The geometric trace setting uses an open
+immersion into a smooth curve over an algebraically closed field and a
+positive torsion order invertible in that field.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open AlgebraicGeometry AlgebraicGeometry.Scheme

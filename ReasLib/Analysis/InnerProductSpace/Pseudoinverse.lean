@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.OrthogonalRange
@@ -5,6 +11,31 @@ public import ReasLib.Analysis.InnerProductSpace.LeastSquares
 import all ReasLib.Analysis.InnerProductSpace.OrthogonalRange
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 import Mathlib.Tactic.TFAE
+
+/-!
+# Bounded and partial pseudoinverses
+
+For an operator with complete domain and range, the bounded pseudoinverse
+projects the datum onto the range, then inverts the operator on the
+orthogonal complement of its kernel. This selects the least-squares
+solution of minimum norm. Between Hilbert spaces, a bounded linear
+selector for all data exists exactly when the range is closed.
+
+For real Hilbert spaces, the Moore–Penrose condition is expressed by the
+normal equation and membership in the kernel complement. The module
+relates this condition to projection identities and gives the formula
+`(T† T)⁻¹ T†` when the normal operator is invertible.
+
+The algebraic partial pseudoinverse is defined on the sum of the range
+and its orthogonal complement. It inverts the range component, vanishes
+on the orthogonal component, and agrees with the bounded pseudoinverse
+when the range is complete.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.Analysis.Convex.Basic
+
+/-!
+# Convexity of invariant probability measures
+
+An invariant probability measure for a self-map has total mass one and is
+preserved by the map. The set of these measures is convex over the extended
+nonnegative reals. Pushforward preserves the weighted sum of invariant measures,
+and weights summing to one preserve total mass.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

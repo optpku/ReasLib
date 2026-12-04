@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Algebra.Order.Group.Indicator
 import ReasLib.Analysis.Fourier.Sawtooth
+
+/-!
+# The Fourier cosine series of an interval indicator
+
+For `0 < t < 1`, the cosine series for the indicator of `[0, t]` has
+constant term `t` and positive-frequency coefficients
+`2 sin(nπt) / (nπ)`. Rewriting each product of a sine and a cosine
+as a sum of two sines gives pointwise convergence of the ordered
+partial sums at `x ∈ (0, 1)` with `x ≠ t`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Entropy.Generator
@@ -9,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Entropy of rotations of the unit circle
+
+Rotations with rational angle have a positive iterate equal to the identity,
+so their Kolmogorov–Sinai entropy is zero. For an irrational angle, the
+partition into two half-circles generates the measurable space. Its length-`n`
+block partition has at most `2 * n` atoms, which bounds the normalized
+entropy by `log (2 * n) / n` and gives zero Kolmogorov–Sinai entropy for
+normalized circle volume.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

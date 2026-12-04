@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.Computational
 public import ReasLib.Complexity.PolynomialTime
+
+/-!
+# NP witness systems and polynomial-time verification
+
+An NP witness system assigns a certificate type to each instance.
+Certificate encoding sizes are bounded by a polynomial in the instance
+size, and a verifier runs in polynomial time in the combined encoding
+size. An instance is positive exactly when it has a certificate that
+the verifier accepts. The existence of such a system defines
+`DecisionProblem.inNP`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 @[expose] public section
 

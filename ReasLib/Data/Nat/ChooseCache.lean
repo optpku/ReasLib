@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Computing binomial coefficients with cached factorials
+
+The factorial recurrence and the initial value of one certify a finite
+factorial table. Within the cache bound, `Nat.cachedChoose` uses the factorial
+quotient when the lower argument is at most the upper argument and returns
+zero otherwise. Beyond that bound it uses `Nat.fast_choose`. A valid table
+makes the cached evaluator agree with `Nat.fast_choose` for all arguments.
+-/
 
 @[expose] public section
 

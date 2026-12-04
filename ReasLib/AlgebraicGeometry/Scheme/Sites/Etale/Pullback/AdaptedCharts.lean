@@ -11,6 +11,18 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback.BoundedGeometry
 public import Mathlib.RingTheory.FinitePresentation
 
+/-!
+# Adapted affine charts for small étale base change
+
+For each point of the source étale object, this file chooses an affine
+neighborhood of its image inside the inverse image of the designated base
+chart. A finite presentation of the neighborhood's coordinate algebra
+identifies it with a polynomial quotient, giving an isomorphism between
+its affine scheme and the spectrum of the quotient. When supplied with a
+comparison over the base scheme, the resulting charts form a family whose
+union contains the image of the source object.
+-/
+
 @[expose] public section
 
 noncomputable section

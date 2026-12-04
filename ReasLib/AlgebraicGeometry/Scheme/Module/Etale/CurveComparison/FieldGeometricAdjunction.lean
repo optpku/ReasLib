@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricSource
 public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
 
+/-!
+# Étale direct image to the spectrum of a field
+
+For a quasi-compact, quasi-separated scheme over a field, `directImage` is the
+pushforward of module sheaves along the structure morphism on small étale
+sites. The functor defining this pushforward sends an étale object over the
+field to its base change to the scheme, denoted by `pulledObject`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

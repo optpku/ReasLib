@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Rela
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Relative.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Relative.Uniqueness
 
+/-!
+# Base change and uniqueness tools for relative dualizing complexes
+
+This module gathers the relative dualizing interfaces for proper flat morphisms and
+the derived pullback–pushforward comparison for base change. It also re-exports
+base change tools for relatively perfect complexes and the homothety map from the
+structure sheaf to the derived endomorphisms of a relative dualizing complex.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

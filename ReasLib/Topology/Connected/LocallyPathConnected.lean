@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Connected.LocallyPathConnected
+
+/-!
+# Local path connectedness
+
+A space is locally path connected exactly when its open path-connected sets
+form a basis. Equivalently, each neighborhood of a point contains a smaller
+neighborhood whose points can all be joined to that point by paths in the
+original neighborhood. This module also provides the instance for binary
+products of locally path-connected spaces.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 1
+  (the neighborhood and basis criteria).
+-/
 
 public section
 

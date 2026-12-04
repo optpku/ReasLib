@@ -15,6 +15,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Imports for smooth stratification
+
+This module re-exports smooth and universally injective morphisms, generic points,
+and the ideal-sheaf tools for defining strata using finite-type ideals. It also
+exports finite locally free morphisms, finite presentation, and thickenings of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

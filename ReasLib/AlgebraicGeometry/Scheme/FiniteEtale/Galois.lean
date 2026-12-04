@@ -17,6 +17,16 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
+/-!
+# Imports for Galois theory of finite étale covers
+
+The exports cover finite limits and colimits of geometric fibers, reflection of
+isomorphisms, and complements of monomorphisms of finite étale covers. They also
+include the Galois condition on set-valued functors, which combines finite fibers,
+exactness, reflection of isomorphisms, and finite decompositions into connected
+objects.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory

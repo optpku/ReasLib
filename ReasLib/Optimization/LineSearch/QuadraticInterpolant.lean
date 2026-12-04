@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
+
+/-!
+# Quadratic interpolation of a line-search profile
+
+The interpolant fits the profile values at zero and at a trial parameter,
+and it uses a prescribed initial slope. At a zero trial parameter it
+reduces to an affine function. For a nonzero trial parameter and nonzero
+interpolation residual, the stationary parameter is given by an explicit
+quotient. Expanding about a stationary point expresses the value difference
+as the signed quadratic coefficient times the squared displacement.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

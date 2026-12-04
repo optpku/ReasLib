@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity.Fl
 public import ReasLib.AlgebraicGeometry.Scheme.Module.LocallyProjective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.FiniteType
 
+/-!
+# Imports for purity and local projectivity
+
+This module gathers the purity and flatness imports with local projectivity
+for sheaves of modules. Local projectivity asks for the sections over each
+affine open to be projective over its ring of functions. The module also
+re-exports affine morphisms, finite presentation, and finite type.
+-/
+
 @[expose] public section
 
 open CategoryTheory

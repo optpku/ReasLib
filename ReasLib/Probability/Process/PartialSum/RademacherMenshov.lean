@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum
@@ -7,6 +13,21 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Probability.Moments.Variance
+
+/-!
+# Rademacher–Menshov sharpness
+
+`RademacherMenshovSharpness` states a sharpness claim for the logarithmic
+weight in the normalization criterion for partial sums. If the log-squared
+weighted inverse-square series of a nondecreasing normalizer diverges,
+the proposition asks for a law on real sequences with pairwise independent,
+centered, unit-variance coordinates whose normalized absolute partial
+sums have infinite limsup almost surely.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 @[expose] public section
 

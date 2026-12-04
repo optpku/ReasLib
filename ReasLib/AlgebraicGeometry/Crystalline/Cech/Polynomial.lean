@@ -10,6 +10,16 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Cover
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+/-!
+# Polynomial algebras on crystalline Čech simplices
+
+The polynomial algebra attached to a tuple of cover indices is the iterated
+tensor product over the base of the polynomial algebras at those indices.
+The module defines the inclusion of each factor and the algebra map from
+a reindexed tensor product to the original one by sending each factor to
+its selected slot.
+-/
+
 @[expose] public section
 
 noncomputable section

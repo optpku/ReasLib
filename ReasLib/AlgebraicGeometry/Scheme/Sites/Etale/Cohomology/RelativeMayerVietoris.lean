@@ -15,6 +15,15 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import ReasLib.CategoryTheory.ComposableArrows.ZeroPrecomp
 
+/-!
+# Site comparison for relative étale Mayer–Vietoris
+
+For an open `W` in `X` and a morphism `X ⟶ Y`, `pulledSite` sends an
+étale `Y`-scheme `T` to the fiber product of `W` and `T` over `Y`, viewed
+as étale over `X`. The natural transformation `siteToAlong` compares this
+with the pullback of `T` to `X` via the map induced by the open immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite

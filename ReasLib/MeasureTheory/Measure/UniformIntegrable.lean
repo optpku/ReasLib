@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -7,6 +13,25 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Data.ENNReal.Infimum
+
+/-!
+# Uniform integrability along probability measures
+
+`ProbabilityMeasure.UniformIntegrableWrt` requires the first moments on
+the tails of a real-valued function to go to zero uniformly over a sequence
+of probability measures. This agrees with ordinary `L¹` uniform
+integrability for random variables on a common probability space with the
+corresponding laws.
+
+For a continuous, uniformly integrable function, weak convergence of the
+probability measures implies integrability under the limit and convergence
+of integrals. Bounded continuous truncations handle the weak convergence,
+and the uniform tail bound controls the truncation error.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

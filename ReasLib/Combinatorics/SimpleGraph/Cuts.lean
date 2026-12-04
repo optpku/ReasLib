@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+/-!
+# Edge cuts of simple graphs
+
+The edge boundary of a vertex set consists of the edges with one endpoint
+on each side. This file defines cuts as sets and, in finite settings, as
+finsets of ambient edges. Any walk between opposite sides uses a cut edge,
+so the unique edge of a singleton edge cut is a bridge.
+
+The cut cardinality is submodular. Its counting identity accounts for twice
+the number of edges between the two set differences. The file also defines
+proper cuts and cuts separating two specified vertices, and shows that an
+edge family lies in a cut exactly when the graph formed by that family is
+bipartite.
+-/
 
 public section
 

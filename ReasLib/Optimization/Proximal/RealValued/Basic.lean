@@ -10,6 +10,15 @@ public import ReasLib.Optimization.Proximal.Basic
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Optimization.Proximal.Defs
 
+/-!
+# Proximal minimizers of real-valued functions
+
+For a real-valued function on a normed additive group, coercing the function
+to `EReal` gives the same proximal minimizers as minimizing the real
+objective `v ↦ f v + ‖v - x‖ ^ 2 / 2`. The equivalence lets real-valued
+arguments use the extended-real proximal correspondence.
+-/
+
 @[expose] public section
 
 section

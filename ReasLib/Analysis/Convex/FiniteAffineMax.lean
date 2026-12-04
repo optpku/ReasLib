@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -8,6 +14,22 @@ public import Mathlib.Data.PNat.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 
 public import ReasLib.Analysis.Convex.StdSimplexMax
+
+/-!
+# Finite maxima of affine functions
+
+The pointwise maximum of a nonempty finite family of real affine functions is
+convex on any convex domain, and at every point some branch attains the maximum.
+
+For the maximum of absolute matrix-row pairings minus row offsets, the two signs
+of each row give two affine branches with the same offset. The resulting finite
+maximum equals the supremum of the weighted branch scores over the standard
+simplex on the signed row indices.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 6.
+-/
 
 public section
 

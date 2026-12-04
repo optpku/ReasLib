@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -9,6 +10,16 @@ public import ReasLib.Analysis.Calculus.Gradient.Estimates
 public import ReasLib.Analysis.Convex.QuadraticRemainder
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Tactic.NormNum
+
+/-!
+# Gradients from quadratic affine-model bounds
+
+Suppose a function on a real Hilbert space differs from its affine model at
+each base point by at most `L / 2` times the squared distance. The error is
+then little-o of the distance, so the field defining the linear part of the
+model is the gradient. The same bound gives an `L`-Lipschitz gradient and
+hence a continuously differentiable function.
+-/
 
 public section
 

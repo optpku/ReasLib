@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -8,6 +14,20 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Generalized elimination for equality constraints
+
+A nonsingular coordinate change splits the variables into basic and
+nonbasic blocks. A supplied elimination map expresses the basic
+coordinates in terms of the nonbasic ones, so minimization on the
+transformed feasible set reduces to minimization along its graph.
+
+Differentiating the graph constraint gives a relation between its
+Jacobian blocks. When the basic block is nonsingular and a multiplier
+satisfies basic stationarity, the reduced gradient is the nonbasic
+component of the Lagrangian stationarity residual.
+-/
 
 @[expose] public section
 

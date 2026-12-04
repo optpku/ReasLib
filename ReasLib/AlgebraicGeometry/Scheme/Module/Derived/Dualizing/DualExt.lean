@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Normaliz
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.Ext
 
+/-!
+# Dual Ext sheaves and dualizing complexes
+
+This module re-exports dual Ext sheaves, formed by taking degree `-i` cohomology of
+the derived internal Hom out of a module in degree zero, and the cumulative supports
+of these sheaves. It also brings together coherent modules on schemes, locality and
+normalization degrees for dualizing complexes, and Ext for normalized dualizing
+complexes over rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

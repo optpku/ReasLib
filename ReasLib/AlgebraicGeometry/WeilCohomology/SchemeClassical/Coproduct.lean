@@ -10,6 +10,13 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Fundament
 import Mathlib.Algebra.Algebra.Prod
 import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 
+/-!
+# Classical Weil cohomology coproduct imports
+
+This module re-exports `SchemeClassical.FundamentalClass`, the import for
+classical Weil cohomology in the coproduct setting.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.PoissonDifference
@@ -10,6 +16,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Asymptotics for equal Poisson counts
+
+For independent Poisson counts of equal rate `μ / 2`, the probability of
+agreement multiplied by `√μ` converges to `1 / √(2π)` as `μ` tends to infinity.
+The proof conditions on the total count. An even total contributes a central
+binomial probability, and the rescaled contribution concentrates on totals
+near `μ`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

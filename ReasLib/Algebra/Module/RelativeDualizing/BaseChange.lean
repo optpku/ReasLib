@@ -10,6 +10,16 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import ReasLib.Algebra.Module.RelativeDualizing
 
+/-!
+# The algebra map for base change of a finite model
+
+Given compatible maps from `B` and `C'` to `C` over `R`,
+`Algebra.RelativeDual.baseChangeHom` sends a pure tensor in `B ⊗[R] C'`
+to the product of the images of its two factors in `C`. The scoped instance
+`Algebra.RelativeDual.baseChangeAlgebra` equips `C` with the induced
+algebra structure over `B ⊗[R] C'`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

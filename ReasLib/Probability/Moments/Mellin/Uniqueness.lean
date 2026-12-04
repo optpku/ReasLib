@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.Mellin
@@ -8,6 +14,24 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Uniqueness from Mellin transforms
+
+Two probability laws on the nonnegative reals agree if their Mellin transforms
+agree on an interval `[0, ε]` with `ε > 0` and one law has a finite positive
+Mellin moment. On the positive half-line, taking logarithms converts the Mellin
+transform to a moment-generating function. Uniqueness determines the positive
+part, and the total probability determines the mass at zero.
+
+The corresponding result for negative exponents follows by taking reciprocals.
+Finiteness of a negative moment ensures that the laws used in this reduction
+have zero mass at zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

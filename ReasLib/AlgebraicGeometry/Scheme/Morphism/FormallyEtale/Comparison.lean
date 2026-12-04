@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallyEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallySmooth
 
+/-!
+# Formally étale and formally smooth morphisms
+
+This module re-exports formal étaleness and formal smoothness for scheme morphisms.
+Both properties are expressed through the induced maps on coordinate rings of
+compatible affine opens. For morphisms between affine schemes, formal étaleness
+can be checked on the map of global sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory

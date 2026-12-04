@@ -8,6 +8,16 @@ module
 
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Basic
 
+/-!
+# Pasting the lower triangle of a dotted arrow
+
+Suppose a square has right edge `f ≫ g`. A middle filler with diagonal `d` gives a
+comparison `z ≅ d ≫ g`, and a filler of the remaining square with diagonal `a` gives
+`d ≅ a ≫ f`. This module defines the lower comparison for the outer diagonal `a`
+by whiskering the second comparison with `g` and pasting with the first comparison
+and the associator to obtain `z ≅ a ≫ (f ≫ g)`.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

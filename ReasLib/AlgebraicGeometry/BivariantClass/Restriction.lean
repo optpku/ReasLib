@@ -11,6 +11,14 @@ public import Mathlib.CategoryTheory.Limits.EpiMono
 public import ReasLib.AlgebraicGeometry.ChowGroup.FlatPullback
 public import ReasLib.AlgebraicGeometry.ChowGroup.Gysin.Relative
 
+/-!
+# Imports for restriction in bivariant intersection theory
+
+This module re-exports limits of schemes and the categorical theory of
+epimorphisms and monomorphisms. Its Chow group imports cover flat pullback
+and relative Gysin homomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

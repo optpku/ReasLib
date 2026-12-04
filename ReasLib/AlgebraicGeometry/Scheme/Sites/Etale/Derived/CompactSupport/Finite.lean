@@ -13,6 +13,17 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Finiteness setup for compactly supported étale cohomology
+
+This module sets up the finiteness question for a separated finite-type scheme
+over a field with coefficients in a commutative Noetherian ring. The hypotheses
+include sheafification and pullback on the small étale sites, along with the
+derived direct image and derived global sections used in the compactification
+construction. The imports provide constructibility for the input sheaves and
+finiteness of modules for the resulting cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

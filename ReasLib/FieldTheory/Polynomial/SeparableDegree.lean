@@ -12,6 +12,17 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.FieldTheory.SeparableDegree
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Separable degree and distinct roots of a polynomial
+
+The separable degree of a polynomial over a field is the cardinality of its root set in
+an algebraically closed extension. For an irreducible polynomial, separability is equivalent
+to the absence of repeated roots in the algebraic closure.
+
+In characteristic `p`, substituting `X ^ p` for `X` leaves the number of distinct roots
+unchanged.
+-/
+
 @[expose] public section
 
 open Polynomial

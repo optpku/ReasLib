@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Over.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Square
 
+/-!
+# Ordered intersections of schemes over a base
+
+A nonempty ordered family of schemes over a base `S` mapping to a common target
+has an iterated fibre product in the category of schemes over `S`. The recursion
+starts with the first member and forms a pullback over the target each time a new
+member is added. The construction supplies the map to the common target and
+projections to the first and last members.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

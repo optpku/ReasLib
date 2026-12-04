@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantConvolution
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentLookup
 import Mathlib.Tactic.IntervalCases
+
+/-!
+# Laurent convolution for the start determinant
+
+Exact checks compare blocks of stored integer Laurent numerators with the
+direct determinant convolution at the start endpoint. The convolution
+multiplies the two diagonal coefficient lists and subtracts the cross-entry
+product with reflected coefficients. Combining the block checks identifies
+the full 1025-entry numerator list with the determinant convolution.
+-/
 
 namespace ADMM.UnitCircle.LowerCertificate.Determinant
 

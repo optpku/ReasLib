@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -11,6 +12,16 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic.Ring
+
+/-!
+# Volumes of positive simplices
+
+The nonnegative vectors whose coordinates sum to at most `a` form a measurable
+simplex. For `a ≥ 0`, its real Lebesgue volume in dimension `m` is `a ^ m / m!`.
+The proof slices along the first coordinate and integrates the volumes of the
+lower-dimensional sections. The file also gives formulas for finite reindexing,
+coordinate translations, and reflection of shifted simplices.
+-/
 
 public section
 

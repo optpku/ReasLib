@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Imports for direct images of top relative differentials
+
+This module collects derived direct image of de Rham complexes and higher
+direct images of modules on ringed sites. It also reexports smoothness,
+properness, and relative dimension for the study of top relative forms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.ContractionSequence
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Uniqueness
 
+/-!
+# Domination of regular models
+
+This module reexports the contraction-sequence and uniqueness material for
+regular models of curves. The imports bring together morphisms of regular
+models and exceptional-curve contractions with the model-existence,
+arithmetic-genus, and projective-morphism material used to study uniqueness.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

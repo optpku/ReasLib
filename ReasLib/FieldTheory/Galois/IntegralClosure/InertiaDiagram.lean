@@ -15,6 +15,17 @@ public import ReasLib.RingTheory.Ideal.Inertia
 public import ReasLib.RingTheory.Invariant.ResidueField
 public import ReasLib.Topology.Category.ProfiniteGrp.InertiaDiagram
 
+/-!
+# Integral-closure maps for inertia diagrams
+
+For a local domain, this module equips the separable closure of the function field
+of its spectrum with an algebra structure over the domain. In a Galois extension of
+the fraction field, it gives the residue field at a maximal ideal of the integral
+closure an algebra structure over the base residue field when the ideal lies over the
+base maximal ideal. It also provides the Galois restriction homomorphism to a normal
+intermediate field.
+-/
+
 @[expose] public section
 
 open scoped Pointwise

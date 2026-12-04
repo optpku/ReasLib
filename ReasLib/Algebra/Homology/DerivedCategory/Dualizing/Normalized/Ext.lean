@@ -13,6 +13,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.InjectiveAmplitude.Ext
 public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.Closed
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.RHom
 
+/-!
+# Ext and normalized dualizing complexes
+
+This module re-exports module depth and Krull dimension together with the
+finite-length setup for normalized dualizing complexes. It also exposes derived
+internal Hom and Ext criteria for bounding the degrees of injective resolutions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

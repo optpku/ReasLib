@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupportTrace
 
+/-!
+# Trace setup for constructible étale complexes of finite Tor dimension
+
+This module sets up the derived global sections and inverse-image operations
+for the compactly supported trace over a finite field with finite Noetherian
+coefficients. Its tensor hypotheses cover both the tensor product of étale
+module sheaves and the total tensor product of their cochain complexes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

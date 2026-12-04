@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Matrix.Diagonal
+
+/-!
+# Wright–Fisher diffusion coefficients and duality
+
+The scalar diffusion coefficient is the square root of `γ * x * (1 - x)`
+on the unit interval and vanishes outside it. For the finite interacting
+model, the diffusion matrix uses the nonnegative parts of `x i` and
+`1 - x i` in each diagonal entry. The migration drift sums weighted
+coordinate differences and vanishes on constant configurations.
+
+The polynomial duality observable is the product of the complexified
+coordinates raised to the corresponding natural-number exponents.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 26.
+-/
 
 @[expose] public section
 

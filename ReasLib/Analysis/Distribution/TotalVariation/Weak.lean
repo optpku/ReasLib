@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.TotalVariation
@@ -6,6 +12,23 @@ public import ReasLib.MeasureTheory.Function.Lp
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Weak lower semicontinuity of total variation
+
+Total variation is lower semicontinuous for the weak topology on `L¹` because it
+is the supremum of the pairings with fixed admissible divergence fields. This gives
+a liminf inequality for weakly convergent `L¹` sequences. On a finite-measure domain
+the continuous inclusion into `L¹` gives the corresponding inequality for weak
+`Lᵖ` convergence with `1 ≤ p < ∞`.
+
+The same supremum argument gives weak `L¹` lower semicontinuity for continuous dual
+penalties vanishing at zero and for the smooth norm and Huber approximations.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

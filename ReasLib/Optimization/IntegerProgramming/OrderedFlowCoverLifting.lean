@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.FlowCover
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Convert
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lifting functions for ordered flow covers
+
+Sorting the cover weights in decreasing order gives a description of the lifting
+function through prefix sums and a cut index determined by the cover excess.
+The module evaluates the function on the resulting constant intervals and gaps
+and proves superadditivity for nonnegative arguments whose sum stays in the
+admissible interval.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 public section
 

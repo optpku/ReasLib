@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Prod.Basic
 public import ReasLib.Analysis.Calculus.Gradient.ProdL2
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+
+/-!
+# Derivatives of a potential composed in one coordinate
+
+The potential `compositionPotential Φ ξ` sends `(x, z)` to `Φ (ξ x, z)`.
+Its first directional derivative pairs the two slice gradients of `Φ` with the
+transformed first direction and the original second direction, respectively.
+
+With `z` fixed, the second directional derivative adds the Hessian quadratic form
+in the lifted direction to a pairing with the second derivative of `ξ`. The
+third directional derivative adds a mixed Hessian term and a pairing with the
+third derivative of `ξ` to the cubic derivative of `Φ`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 5.
+-/
 
 @[expose] public section
 

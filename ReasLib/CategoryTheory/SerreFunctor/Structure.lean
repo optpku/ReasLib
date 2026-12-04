@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.Dual.Defs
 
+/-!
+# Serre functors
+
+A `SerreFunctor` on a category linear over a field is a linear autoequivalence
+`S` equipped with linear isomorphisms identifying `Hom(X, Y)` with the dual
+of `Hom(Y, S(X))`. The two naturality laws express compatibility of this
+pairing with composition in each object.
+-/
+
 @[expose] public section
 
 open CategoryTheory

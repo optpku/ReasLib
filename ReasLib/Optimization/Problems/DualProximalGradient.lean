@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Strong
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Data.Real.Positive
+
+/-!
+# Problem assumptions for dual proximal gradient
+
+The composite problem has objective `f x + g (A x)`, where `f` is proper,
+lower semicontinuous, and strongly convex on its effective domain and `g`
+is proper, lower semicontinuous, and convex. The relative-interior qualification
+is equivalent to the existence of a point in the relative interior of `dom f`
+whose image under `A` lies in the relative interior of `dom g`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

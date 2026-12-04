@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Clos
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Base change and objects supported on closed subsets
+
+This module brings together the derived adjunction for quasicoherent cohomology,
+derived modules supported on closed subsets, the cohomology condition defining
+`DerivedQCoh`, and categorical base change for adjunctions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
@@ -5,6 +11,24 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.MkIffOfInductiveProp
 public import ReasLib.Data.Real.Positive
+
+/-!
+# Two-block alternating minimization
+
+For an objective given by a coupling plus two block penalties, the first
+subproblem fixes the old second block. The resulting half-step fixes the
+new first block for the second subproblem. The pair trajectory, with initial
+minimization in the second block, is characterized using the general cyclic
+scheme on a dependent `Fin 2` product.
+
+The module also defines the partial infima of the full objective and the
+marginals obtained by omitting the frozen block's penalty before taking
+the infimum over the other block.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

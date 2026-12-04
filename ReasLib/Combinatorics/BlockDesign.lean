@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fintype.Prod
+
+/-!
+# Block designs as incidence matrices
+
+A binary incidence matrix records which points belong to which blocks.
+`Matrix.HasBlockDesignParameters` requires each point to lie in `r` blocks, each block
+to contain `k` points, and each pair of distinct points to lie together in `λ` blocks.
+
+The module constructs a cyclic incidence matrix for the Fano plane using the
+offsets `0`, `1`, and `3` modulo seven and verifies the parameters `(3, 3, 1)`.
+-/
 
 open scoped BigOperators
 

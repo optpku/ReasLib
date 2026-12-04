@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurent
+
+/-!
+# Exact Laurent data for the two lag blocks
+
+The normalized lag polynomials for blocks 0 and 1 are stored as lists of
+integer exponents paired with exact rational coefficients. Each list
+concatenates consecutive exponent ranges to give the ordered window from
+$-256$ through $256$. `normalizedLag` selects either list by its block index.
+-/
 
 @[expose] public section
 

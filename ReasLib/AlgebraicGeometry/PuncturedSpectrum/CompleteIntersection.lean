@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.UniqueFactorization
 public import ReasLib.RingTheory.UniqueFactorizationDomain.RegularLocal
 public import ReasLib.RingTheory.CompleteIntersection.Local
 
+/-!
+# Punctured spectra of local complete intersections
+
+This module brings together the Picard theory of punctured spectra and the map on
+spectra induced by completion at the maximal ideal. It also re-exports Picard theory
+and unique factorization results, including material on regular local rings, along
+with the definition of complete-intersection local rings via their completions.
+-/
+
 @[expose] public section
 
 universe u

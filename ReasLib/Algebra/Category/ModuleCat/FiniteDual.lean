@@ -12,6 +12,16 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import ReasLib.Algebra.Category.ModuleCat.Topology.Limit
 public import ReasLib.CategoryTheory.InverseSystem.Positive
 
+/-!
+# The finite topology on the algebraic dual
+
+For a vector space `V` over a field `k`, `FiniteDual.topology` is the coarsest
+topology on the algebraic dual of `V` making restriction to the dual of each
+finite-dimensional subspace continuous, with each target dual given the
+discrete topology. A basic neighborhood of a functional consists of the
+functionals agreeing with it on a fixed finite-dimensional subspace.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

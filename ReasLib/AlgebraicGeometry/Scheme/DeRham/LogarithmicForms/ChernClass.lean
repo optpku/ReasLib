@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.LocallyRinged
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 
+/-!
+# Logarithmic forms and first Chern classes
+
+This module brings together logarithmic forms, the de Rham Chern class
+interface, and the cohomological description of Picard classes. The sheaf of
+local generators of a line bundle is a torsor under the sheaf of units,
+which supplies its first cohomology class. The imports also provide
+pullback for line bundles and Picard classes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf

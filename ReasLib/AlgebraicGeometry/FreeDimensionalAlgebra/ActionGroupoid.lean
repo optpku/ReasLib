@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.FreeDimensionalAlgebra
 public import ReasLib.AlgebraicGeometry.Scheme.UniversalFiniteFree.Points
 public import Mathlib.CategoryTheory.NatIso
 
+/-!
+# Scheme points and the action groupoid of free algebras
+
+For a scheme `T` and positive rank `d`, a `T`-point of the universal finite free
+algebra scheme specifies a free algebra structure over the global sections of `T`.
+The equivalence `AlgebraicGeometry.FA.pointArrowEquiv` pairs such a point with a
+change of basis in `glFixOne` to describe an arrow in the action groupoid. Its
+inverse recovers the group element as the first coordinate.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

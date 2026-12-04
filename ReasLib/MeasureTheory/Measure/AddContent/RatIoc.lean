@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -15,6 +16,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
+
+/-!
+# Interval-length content on the rationals
+
+The traces of real half-open intervals on the rationals form a semiring. Their
+lengths define a finitely additive content that is continuous from below and from
+above along monotone sequences with limits in the semiring.
+
+Countable subadditivity fails. The rational trace of the unit interval with its
+left endpoint removed has content one and is covered by countably many interval
+traces whose total content is at most one half.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

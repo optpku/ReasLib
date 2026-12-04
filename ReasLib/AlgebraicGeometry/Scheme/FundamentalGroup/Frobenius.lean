@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Galois
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
 
+/-!
+# Closed-point data for Frobenius
+
+For a locally finite type scheme over a finite field, `residueCard` gives the
+size of the residue field at a closed point. The module also identifies the
+canonical geometric point above a closed point as the composite of the spectrum
+map from an algebraic closure of the residue field and the residue-field point
+of the scheme.
+-/
+
 @[expose] public section
 noncomputable section
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Etale

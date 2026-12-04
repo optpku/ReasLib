@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.DiscreteValuationRing.Localization.ReducedQuoti
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.UniformizerRoot
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.FieldRamification
 
+/-!
+# Uniformizer roots and tame ramification
+
+This module re-exports the construction of extensions obtained by adjoining a root of a
+discrete valuation ring uniformizer, together with field ramification over a discrete
+valuation ring. The field ramification API includes the condition that a degree be prime to
+the residue characteristic and the unramifiedness predicate for fraction-field extensions.
+-/
+
 @[expose] public section
 
 universe u

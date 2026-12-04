@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
@@ -7,6 +13,18 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import ReasLib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Prod
+
+/-!
+# Finite products of measures
+
+The product of finitely many σ-finite measures is characterized among σ-finite
+measures by its values on measurable rectangles. For finite or Lebesgue–Stieltjes
+measures on `ℝ`, half-open rectangles suffice.
+
+The module also identifies the Lebesgue density of a product of finite measures
+with densities as the product of the coordinate densities. Splitting off the last
+two coordinates gives their marginals and the product measure on the prefix.
+-/
 
 public section
 

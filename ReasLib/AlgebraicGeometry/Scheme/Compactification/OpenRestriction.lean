@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Restrict
 
+/-!
+# Restricting the interior of a compactification
+
+For a quasi-compact open `W` of a quasi-separated interior `X`, `restrictOpen`
+constructs a compactification of `W` over the original base using the same proper
+ambient scheme. Its interior immersion is the inclusion of `W` into `X` followed
+by the original interior immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Set
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# Separably closed fields and set-valued étale base change
+
+This module re-exports the theory of separably closed fields and the canonical
+base-change comparison for sheaves of sets on small étale sites of schemes
+in a cartesian square.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

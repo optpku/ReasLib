@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.AugmentingPathAlgorithm
@@ -10,6 +16,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A longest augmenting-path counterexample
+
+In a four-vertex network with four outer arcs of capacity `u` and a middle arc
+of capacity one, two three-arc residual paths alternate in using the middle arc
+forward and backward. Each chosen path is longest among the simple residual
+source-to-sink paths at that stage.
+
+The run first terminates after `2 * u` augmentations. For positive `u`, this gives
+an exponential lower bound in the binary encoding length of the varying capacity.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.12.
+-/
 
 public section
 

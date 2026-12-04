@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.GlobalSections
 public import Mathlib.Algebra.Homology.Embedding.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 
+/-!
+# Completed crystalline connections and de Rham cohomology imports
+
+This module collects the completed crystalline connection and global sections
+imports, along with embeddings of complexes and derived-category homology
+sequences. The connection imports bring together adic quasi-nilpotence and
+coordinates on divided power envelopes.
+-/
+
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false

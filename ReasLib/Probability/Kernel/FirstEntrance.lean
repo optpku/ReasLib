@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Harmonic
 public import Mathlib.Probability.Process.HittingTime
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+/-!
+# First-entrance extensions
+
+The first-entrance extension retains the prescribed value on the target set.
+At a starting point outside that set it takes the expectation of the datum
+evaluated at the process stopped at its first entrance from time one.
+Row integrability and the one-step averaging identity imply harmonicity
+outside the target set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

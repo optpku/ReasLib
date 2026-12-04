@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.VanishingCycles.Prope
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LocalAcyclicity.Smooth
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LocalAcyclicity.LocallyConstant
 
+/-!
+# Étale specialization imports for smooth and proper morphisms
+
+This module gathers the vanishing-cycle stalk comparison imports with the
+theory of proper morphisms, and the local acyclicity imports with the theory
+of smooth morphisms. It also re-exports the locally constant and torsion
+coefficient constructions used in étale local acyclicity.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

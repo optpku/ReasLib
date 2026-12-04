@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathVariation.Weighted
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic variation under composition
+
+Composing a continuous real path with a continuously differentiable
+function preserves continuous dyadic quadratic variation. The bracket
+of the composite at time `T` is the integral over `[0, T]` of the
+squared derivative evaluated along the original path, against the
+Lebesgue–Stieltjes measure of its bracket. The formula holds both for
+chosen realizations of the brackets and for the canonical ones.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 @[expose] public section
 

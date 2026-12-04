@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.StalkBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.DerivedProper
 
+/-!
+# Geometric stalks and proper étale base change
+
+This module re-exports the setup for comparing geometric stalks with
+cohomology on fibers. Its imports bring together derived étale sections,
+strict Henselian neighborhoods, and the base-change maps and torsion
+conditions used in the proper setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

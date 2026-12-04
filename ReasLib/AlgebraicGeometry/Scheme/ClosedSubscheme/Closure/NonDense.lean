@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 
+/-!
+# An open subscheme in a countable polynomial quotient
+
+Over a field `k`, this module forms the affine spectrum of the polynomial ring on
+`x` and the countable family `z n`, modulo the relations `x ^ (n + 1) * z n = 0`.
+It defines the open complement of the common vanishing locus of the `z n`, namely
+the union of the principal opens where one of these coordinates is invertible.
+-/
+
 @[expose] public section
 
 noncomputable section

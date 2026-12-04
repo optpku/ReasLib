@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.RationalMap.Modification
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.NormalizedDomination
 
+/-!
+# Modifications of rational maps and normalized blowups
+
+This module gathers the imports for modifications of rational maps and domination by
+normalized blowup sequences. The latter brings in the Nagata condition and a criterion
+for birationality using generic points and their local rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
 
+/-!
+# Purity for finite étale covers of a punctured spectrum
+
+For a local ring `A`, `HasPurity A` means that every finite étale cover of the complement
+of the closed point of `Spec A` is isomorphic, over that open subscheme, to the restriction
+of a finite étale cover of `Spec A`. This is expressed as essential surjectivity of base
+change along the open immersion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

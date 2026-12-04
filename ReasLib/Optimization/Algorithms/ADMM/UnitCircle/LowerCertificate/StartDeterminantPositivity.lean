@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LeafPositivity
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantBernstein
+
+/-!
+# Start determinant positivity on [-1, 1]
+
+Nine exact Bernstein certificates prove strict positivity on closed dyadic
+subintervals that cover `[-1, 1]`. Combining them yields strict positivity
+of the rational start determinant polynomial on the full interval, including
+the endpoints.
+-/
 
 public section
 

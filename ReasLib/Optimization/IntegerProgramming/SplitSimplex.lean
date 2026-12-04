@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
@@ -15,6 +21,21 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Split closures of a mixed-integer simplex
+
+For the simplex defined by `0 ≤ y ≤ x₁`, `y ≤ x₂`, and `x₁ + x₂ + 2y ≤ 2`,
+the coordinates `x₁` and `x₂` are designated integer. The inequalities
+`x₁ ≥ 3y` and `x₂ ≥ 3y` describe the first split closure together with the
+original constraints. Every finite iterate contains a point of positive height,
+while the mixed-integer hull lies in `y = 0`. Thus `y ≤ 0` has no finite split rank.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 5 and 6.
+-/
 
 open scoped BigOperators Matrix
 

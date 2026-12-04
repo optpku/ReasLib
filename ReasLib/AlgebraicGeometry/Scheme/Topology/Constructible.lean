@@ -15,6 +15,16 @@ public import ReasLib.Topology.Constructible.LocallyClosed
 public import ReasLib.Topology.Constructible.LocallyConstructible
 public import ReasLib.Topology.ConstructibleTopology.Spectral
 
+/-!
+# Constructible subsets and the topology of schemes
+
+This module re-exports the topology of constructible and locally constructible
+sets, including the interfaces for locally closed sets and for the
+constructible topology on spectral spaces. The scheme imports supply
+quasi-separatedness, and the set-theoretic imports supply partitions and
+locally finite families.
+-/
+
 @[expose] public section
 
 open Topology

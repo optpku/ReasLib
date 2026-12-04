@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Group.FreeGroup.Basis
 import Mathlib.GroupTheory.FreeGroup.Reduce
+
+/-!
+# Free bases of generated subgroups
+
+A subset `X` of a group freely generates its subgroup closure exactly when
+the canonical homomorphism from the free group on `X` into the ambient group is
+injective. Equivalently, every nonempty reduced word on `X` evaluates to an
+element other than the identity.
+
+A homomorphism that maps a subset bijectively onto a free basis witnesses that
+the subset freely generates its own subgroup closure.
+-/
 
 @[expose] public section
 

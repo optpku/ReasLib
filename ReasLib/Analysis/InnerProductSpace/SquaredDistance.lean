@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
@@ -7,6 +13,25 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Differentiability of half the squared distance
+
+For a nonempty closed convex set in a finite-dimensional real inner product
+space, the gradient of half the squared distance is the point minus its
+metric projection. The first-order remainder lies between zero and half
+the squared norm of the increment.
+
+The projection residual is 1-Lipschitz, giving global 1-smoothness. The
+smoothness result extends to arbitrary convex sets by taking closures and
+using the convention that the infimum distance to the empty set is zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 3 and 5.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

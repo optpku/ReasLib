@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.PredecessorSecantRecurrence
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ResidualComposition
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Tactic.Ring
+
+/-!
+# Endpoint recurrences for graph-jet secants
+
+The endpoint recurrence certificate records how a secant defect splits into
+a distinguished composition term transported by the inverse center map and
+a finite sum of other terms. Bounds on that sum give an error estimate in
+terms of the transported defect and a forcing term proportional to the
+increment.
+
+A left inverse transfers the uniform endpoint estimate to forward centers.
+Under strict contraction and a uniform sublinear bound on the successor
+defect, the forward defect is little-o of the increment if it vanishes at
+zero. When this defect represents a first-order remainder, the estimate
+gives the corresponding Fréchet derivative.
+-/
 
 public section
 

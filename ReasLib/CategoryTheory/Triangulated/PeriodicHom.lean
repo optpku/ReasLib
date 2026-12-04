@@ -15,6 +15,17 @@ public import Mathlib.CategoryTheory.Triangulated.Triangulated
 public import Mathlib.CategoryTheory.Triangulated.TriangleShift
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.Matress
 
+/-!
+# Periodic Hom terms for triangles
+
+The three objects of a triangle extend to an integer-indexed family by applying
+one shift for every three degrees. Two triangles give a bigraded family of additive
+Hom groups, with the source in degree `-p` and the target in degree `q`.
+
+The file defines precomposition and postcomposition as additive group morphisms,
+along with the forward and inverse actions of the shift on morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Pretriangulated ComplexShape HomologicalComplex₂ Limits

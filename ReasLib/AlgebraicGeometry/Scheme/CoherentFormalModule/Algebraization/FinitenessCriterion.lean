@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleCompon
 public import ReasLib.AlgebraicGeometry.Scheme.Depth
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
 
+/-!
+# Imports for finiteness criteria in formal algebraization
+
+This module gathers regular sequences and finite local freeness at the stages of a
+coherent formal module. Its public imports also cover point closures, irreducible
+components, depth on schemes, and dualizing complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

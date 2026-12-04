@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.InternalHom.Coherent
 public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.Bidual
 
+/-!
+# Duality for dualizing complexes on schemes
+
+This module brings together the scheme-local framework for dualizing complexes and
+coherent cohomology of derived internal Hom. The intended duality functor sends a
+complex `E` to the derived internal Hom from `E` to the dualizing complex `K`.
+The setup names separate sections for bounded-below and bounded duality on compact,
+locally Noetherian schemes.
+-/
+
 @[expose] public section
 open CategoryTheory
 open CategoryTheory.ObjectProperty

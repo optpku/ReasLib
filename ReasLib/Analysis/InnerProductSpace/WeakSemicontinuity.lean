@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
@@ -8,6 +14,26 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Real.Sqrt
 import ReasLib.Analysis.InnerProductSpace.WeakTopology
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Sequential weak lower semicontinuity
+
+A real-valued functional is sequentially weakly lower semicontinuous if
+its value at each weak limit is bounded above by the extended-real liminf
+of its values along the sequence. Lower semicontinuity in the weak topology
+implies this property, as does norm lower semicontinuity with convex
+sublevel sets.
+
+The norm, translated squared norms, and squared residuals of weakly
+continuous maps satisfy the sequential property. Distance to a fixed point
+of a real Hilbert space is lower semicontinuous in the weak topology.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapters 2 and 6.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 3.
+-/
 
 public section
 

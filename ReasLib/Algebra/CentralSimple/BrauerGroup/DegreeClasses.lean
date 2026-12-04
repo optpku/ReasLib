@@ -8,6 +8,15 @@ module
 
 public import ReasLib.Algebra.CentralSimple.BrauerGroup.Degree
 
+/-!
+# Central simple algebras of fixed degree
+
+For a field `K` and a natural number `d`, `CSA.DegreeAlgebra` is the subtype of
+finite-dimensional central simple `K`-algebras of degree `d`. These algebras
+have dimension `d ^ 2` over `K`. `CSA.DegreeAlgebra.Isomorphic` expresses the
+existence of a `K`-algebra equivalence between two members of this subtype.
+-/
+
 @[expose] public section
 
 universe u v

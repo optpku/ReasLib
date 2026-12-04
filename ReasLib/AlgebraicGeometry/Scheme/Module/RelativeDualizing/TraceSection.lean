@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Module.RelativeDualizing.TraceElement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
+/-!
+# Imports for the trace section of the relative dualizing sheaf
+
+This module re-exports the algebraic trace-element imports together
+with the relative dualizing sheaf and flatness of scheme morphisms.
+These imports provide the setting for interpreting algebra traces
+on affine opens as sections of the relative dualizing sheaf for
+flat, locally quasi-finite morphisms.
+-/
+
 @[expose] public section
 
 noncomputable section

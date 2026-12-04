@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -12,6 +13,23 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Tactic.Ring
+
+/-!
+# Compound Poisson measures
+
+A finite intensity measure on the real line defines a compound Poisson
+probability measure by a weighted sum of its convolution powers. Its
+characteristic function at `t` is the exponential of the intensity integral
+of `exp (i t x) - 1`. Removing intensity mass at zero leaves this law unchanged.
+
+Adding intensities corresponds to convolving their laws. Dividing the intensity
+by a positive integer therefore gives a convolution root, proving infinite
+divisibility.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

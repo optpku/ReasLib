@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -10,6 +16,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.Calculus.Deriv.Pow
+
+/-!
+# Moments of a power-law kernel
+
+For the kernel `u^s / (1 + u^p)^j`, the module defines the moment integral
+over the positive half-line and the finite and infinite uniform-grid
+quadrature sums. The samples are taken at positive multiples of the step size.
+
+The kernel is nonnegative on positive inputs and is bounded above by `u^s`.
+When `p > 0`, the sharper bound `u^(s - jp)` holds for `u ≥ 1`. The module
+also gives the derivative at positive arguments, monotonicity for `s ≤ 0`,
+and continuity at zero for positive `p` and `s`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

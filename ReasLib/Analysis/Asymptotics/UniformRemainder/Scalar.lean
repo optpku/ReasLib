@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
+
+/-!
+# Uniform remainders for a single parameter
+
+Ordinary asymptotic estimates at zero become uniform remainder estimates
+by viewing a function of a real increment as a family indexed by `Unit`.
+The big-O results preserve a supplied coefficient or give a positive one.
+Both the big-O and little-o results cover powers of the absolute increment
+with real exponent and ordinary powers with natural exponent.
+-/
 
 public section
 

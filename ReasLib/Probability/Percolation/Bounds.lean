@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -10,6 +11,21 @@ module
 public import ReasLib.Probability.Percolation.Threshold
 public import ReasLib.Analysis.Real.UnitInterval
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Bounds on critical percolation probabilities
+
+This module turns subcritical vanishing and supercritical positivity into
+bounds on the critical parameter. If percolation vanishes below
+`1 / (2 * d - 1)`, is positive in dimension two above `2 / 3`, and the
+critical parameter is antitone in dimension, the critical parameter in each
+dimension `d ≥ 2` lies between these bounds. A separate criterion gives
+critical parameter one in dimension one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 @[expose] public section
 

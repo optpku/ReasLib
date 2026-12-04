@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Integer powers of 64 for determinant certificates
+
+The first 513 powers of 64 are stored in a lookup tree for exact affine
+coefficient calculations. The cache validity proof checks the initial value
+and multiplication by 64. The resulting evaluator gives `64 ^ m` at
+every natural exponent, evaluating powers directly above 512.
+-/
 
 @[expose] public section
 

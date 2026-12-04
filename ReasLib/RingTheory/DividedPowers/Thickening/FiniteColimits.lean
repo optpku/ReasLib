@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Preserves
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.Algebra.Category.Ring.Under.Basic
 
+/-!
+# Finite colimit interfaces for divided power thickenings
+
+This module re-exports the quotient algebra of a divided power thickening
+and the category of commutative rings under a fixed ring. It also re-exports
+the functorial preservation classes for finite limits and colimits, including
+the classes for finite nonempty diagrams.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

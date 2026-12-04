@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Projected
 public import ReasLib.Optimization.Constraints.ReducedHessian
 public import ReasLib.Optimization.LineSearch.Profile
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Gradient projection with a reduced Newton correction
+
+An outer iteration first takes a projected gradient step. At the resulting
+point, it applies the inverse reduced Hessian to the negative full gradient
+to obtain a correction direction. The second update projects the point
+obtained by moving along that direction. The exact line-search condition
+compares the objective after projection at the selected step with its value
+at every positive trial step.
+-/
 
 public section
 

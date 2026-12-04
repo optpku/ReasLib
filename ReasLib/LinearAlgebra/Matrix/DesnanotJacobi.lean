@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Tactic.Ring
+
+/-!
+# The Desnanot–Jacobi determinant identity
+
+For a block matrix with an invertible leading block and a two-by-two trailing block,
+`Matrix.det_fromBlocks_jacobi` expresses the product of the full and leading
+determinants as the difference of two products of bordered determinants. Each
+bordered matrix retains the leading block and one additional row and column.
+The proof applies the Schur complement formula to all five bordered or full
+determinants and expands the resulting two-by-two determinant.
+-/
 
 @[expose] public section
 

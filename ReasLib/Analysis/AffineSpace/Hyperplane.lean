@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import ReasLib.Analysis.AffineSpace.Basic
 import ReasLib.Analysis.AffineSpace.Matrix
@@ -6,6 +12,19 @@ import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Hyperplanes in real coordinate space
+
+In positive dimension, the hyperplanes in `ℝ^n` are exactly the sets defined by a
+single dot-product equation with a nonzero normal vector. The normal and offset
+are unique up to multiplication by the same nonzero scalar.
+
+The module relates constant dot products on a nonempty set to the orthogonal
+complement of the direction of its affine span. It also shows that every proper
+affine span lies in a hyperplane and that every affine subset of `ℝ^n` with
+`0 < n` is an intersection of finitely many hyperplanes.
+-/
 
 public section
 

@@ -13,6 +13,14 @@ public import ReasLib.RingTheory.Ideal.Principal
 public import ReasLib.RingTheory.LocalRing.Quotient
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Principal quotients and punctured spectra
+
+This module re-exports punctured spectra, finite étale restriction, and the closed immersion
+of affine spectra induced by a quotient. The algebraic imports provide principal ideals and
+the local ring structure on a quotient by an element of the maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

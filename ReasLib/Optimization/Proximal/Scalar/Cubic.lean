@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Normed.Group.Real
+
+/-!
+# Proximal mapping of the nonnegative cubic penalty
+
+The penalty equals `lam * u ^ 3` on the nonnegative ray and is infinite
+outside it. For `lam > 0`, its unique proximal point is zero at nonpositive
+inputs. At a positive input `x`, it is the positive root of
+`3 * lam * u ^ 2 + u - x = 0`. Factoring the objective gap at this root
+proves optimality and uniqueness.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

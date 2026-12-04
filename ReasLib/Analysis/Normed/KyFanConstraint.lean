@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Hyperplane
@@ -9,6 +15,21 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Tactic
+
+/-!
+# The capped simplex and sums of largest coordinates
+
+The capped simplex consists of vectors with coordinates in `[0, 1]` whose
+coordinate sum is `k`. It is the intersection of a coordinate box and an
+affine hyperplane, and is closed, convex, and nonempty when `k` is at most the
+dimension. Its support value at a vector equals the sum of that vector's
+`k` largest coordinates. An indicator of a set of indices for those coordinates
+attains the maximum.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

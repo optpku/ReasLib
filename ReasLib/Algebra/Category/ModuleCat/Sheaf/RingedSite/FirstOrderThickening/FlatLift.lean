@@ -10,6 +10,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening
 
+/-!
+# Flat lifts over first-order thickenings
+
+This module re-exports the setup for first-order thickenings of ring sheaves,
+module extensions, and comparison maps for commutative squares of thickenings.
+A first-order thickening is a locally surjective map of commutative ring
+sheaves with square-zero kernel. The comparison-map construction relates the
+pullback of the base kernel tensored with a module to the submodule obtained by
+multiplying a lift by the target kernel.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

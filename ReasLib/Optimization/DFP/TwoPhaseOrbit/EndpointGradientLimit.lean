@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleSummability
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeLimit
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradientLimit.UniformBounds
+
+/-!
+# Positive limits of endpoint gradient norms
+
+Along a sufficiently small orbit on an invariant slow curve, the gradient
+norms at the even and odd endpoints converge to the same positive limiting
+amplitude. Interleaving gives convergence along the full endpoint sequence.
+A single closed interval bounded away from zero also contains every endpoint
+gradient norm for all sufficiently small positive initial scales.
+-/
 
 public section
 

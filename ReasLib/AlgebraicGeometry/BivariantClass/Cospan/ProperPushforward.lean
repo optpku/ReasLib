@@ -11,6 +11,19 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Reindex
 public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward.Composition
 public import ReasLib.AlgebraicGeometry.CycleGroup.FlatPullback.BaseChange
 
+/-!
+# Base change of proper maps for cospan pushforward
+
+For a morphism `f : X₂ ⟶ X₁` of schemes over `S` and a map `Z' ⟶ X₁`,
+`properBaseChangeMap` compares the pullback of `f` with the pullback of the
+identity of `X₁` along the same map. Its composites with the target projections
+are the source projection to `X₂` followed by `f` and the source projection to
+`Z'`, respectively.
+
+The comparison is proper when `f` is proper. A further base change of `Z'`
+gives a cartesian square of comparison maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Set.Card
@@ -8,6 +14,21 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 
 import Mathlib.Data.Nat.Find
 import Mathlib.Order.Interval.Set.Nat
+
+/-!
+# Partial sums and the range of a random-walk path
+
+For a one-sided increment path, `pathPartialSum` gives the position starting at zero
+and `rangeCount` counts the distinct positions visited through time `n`, including
+the starting point. The module defines finite and infinite no-return events and
+the event of infinitely many returns. Shifting the increment path identifies a
+return to zero with a revisit to the position at the shift time. Counting times
+with no later revisit gives deterministic bounds on the range.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

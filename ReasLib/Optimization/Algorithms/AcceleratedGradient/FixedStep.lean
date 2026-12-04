@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AcceleratedGradient.Recurrence
@@ -6,6 +12,23 @@ public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Type-I fixed-step accelerated gradient
+
+The trajectory takes a gradient step of size `1 / L` from each
+interpolation point. The interpolation coefficient is the positive root
+of the estimating-sequence curvature equation. For positive initial
+curvature and `0 ≤ μ < L`, every coefficient lies in `(0, 1)`, and the
+iterates, centers and curvatures satisfy the accelerated recurrence.
+An `L`-Lipschitz gradient yields the corresponding objective descent
+inequality.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 public section
 

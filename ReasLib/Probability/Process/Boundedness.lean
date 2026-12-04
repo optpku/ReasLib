@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.Probability.Process.Stopping
 public import Mathlib.Topology.Instances.NNReal.Lemmas
+
+/-!
+# Bounded continuous-time processes
+
+A deterministic bound controls every path, while a pathwise bound can depend
+on the sample point. A deterministic bound can also hold outside a single
+null set uniformly over time. These bounds give integrability or uniform
+integrability of measurable time slices under the stated finite-measure
+hypotheses. Stopping preserves a deterministic bound, and stopping a
+continuous path before a fixed horizon makes it bounded.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 @[expose] public section
 

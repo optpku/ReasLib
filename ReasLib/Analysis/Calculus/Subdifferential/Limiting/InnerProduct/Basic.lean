@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct
+
+/-!
+# Sequential limiting subgradients in inner product spaces
+
+The limiting subdifferential of a real-valued function consists of norm
+limits of vector Fréchet subgradients along sequences of points converging
+to the base point and with objective values converging to the base value.
+The construction applies in any real inner product space. A Fréchet
+subgradient gives a limiting subgradient by taking constant sequences.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,16 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
 
+/-!
+# Pullback projections from the small Zariski site
+
+For a scheme morphism $f : T \to S$, an open subscheme $U$ of $S$ pulls back to
+$U \times_S T$. After viewing the pullback as a scheme over $S$, the projection
+to $U$ is natural in the open subscheme. This module constructs that natural
+transformation using the counit of the adjunction between postcomposition and
+pullback in the slice categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor Opposite

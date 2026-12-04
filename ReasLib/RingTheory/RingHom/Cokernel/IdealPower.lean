@@ -8,6 +8,17 @@ module
 
 public import ReasLib.Algebra.Module.IdealPower.Predicate
 
+/-!
+# Ideal-power annihilation of ring homomorphism cokernels
+
+For a ring homomorphism `f : R →+* S` and an ideal `I` of `R`,
+`RingHom.Cokernel.IsAnnihilatedByPower` says that some power of `I` sends every
+element of `S` into the image of `f` under the scalar action induced by `f`.
+The equivalence `RingHom.Cokernel.isAnnihilatedByPower_iff` identifies this
+condition with annihilation by a power of `I` on the `R`-module quotient of `S`
+by the range of the algebra linear map.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Primal
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.Convex.FiniteEpigraph
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Tactic.Linarith
+
+/-!
+# The effective epigraph of a Fenchel dual
+
+For a `WithTop ℝ`-valued function with nonempty effective domain, the effective
+epigraph of its Fenchel dual is the intersection of the closed affine halfspaces
+obtained by fixing a point of the primal effective domain in the defining
+supremum. It is therefore closed and convex. An empty primal effective domain
+gives an everywhere negative-infinite dual with empty effective epigraph.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Section 6.1.1.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Tikhonov.Discrepancy
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Tikhonov discrepancy parameter benchmarks
+
+The nonsaturated and saturated discrepancy benchmarks use different
+powers of the noise variance divided by sample size. At the critical
+exponent the parameter is defined using the infimum of positive roots of
+a logarithmic equation. For positive scale parameters and `p > 1`, the
+profile is strictly increasing on its small positive branch, and the
+benchmark eventually equals the root on that branch and tends to zero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

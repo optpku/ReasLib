@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.ArtinApproximation.Etale.Existence
 
+/-!
+# Étale neighborhoods in Artin approximation
+
+This module re-exports the imports for étale Artin approximation of scheme morphisms.
+It brings together finite-type morphisms, étale approximation on schemes, and the
+ring-theoretic existence material for étale approximation at a prime ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory IsLocalRing

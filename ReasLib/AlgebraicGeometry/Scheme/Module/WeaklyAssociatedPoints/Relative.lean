@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints
 
+/-!
+# Scheme fibers and weakly associated points
+
+This module brings together scheme-theoretic fibers and the weakly associated point
+interface for scheme modules. The fiber over a point is formed by base change to
+its residue field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

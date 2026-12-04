@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
@@ -6,6 +12,18 @@ public import ReasLib.Analysis.FunctionSymmetry.PermutationAverage
 public import ReasLib.MeasureTheory.MeasurableSpace.Tail
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Logic.Equiv.Fintype
+
+/-!
+# Exchangeable σ-algebras of sequences
+
+Measurable real functionals invariant under permutations of the first `n`
+coordinates generate the σ-algebra of measurable events with the same
+invariance. Intersecting these σ-algebras gives the exchangeable σ-algebra,
+with corresponding pullback results for sequence-valued maps. Averaging over
+prefix permutations yields an observable measurable for the corresponding
+stage. The coordinate tail σ-algebra lies inside the exchangeable σ-algebra,
+and the inclusion is strict for Boolean sequences.
+-/
 
 @[expose] public section
 

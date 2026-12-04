@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
@@ -9,6 +15,19 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Real.Sqrt
+
+/-!
+# Primal-dual gap bounds
+
+The infimum and supremum of the two slices through a feasible pair are
+ordered by the value at that pair. Under weak duality, the sum of the primal
+and dual deviations is nonnegative and bounded by the primal-dual gap.
+
+The module bounds the gap using smoothing biases or residual certificates.
+For symmetric smoothing, the two budget contributions reduce to a multiple
+of the geometric mean of the budgets. Stagewise residual bounds tending to
+zero imply convergence of the corresponding gaps to zero.
+-/
 
 namespace ReasLib.Optimization.Duality
 

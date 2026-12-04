@@ -13,6 +13,20 @@ public import Mathlib.RingTheory.RingHom.FiniteType
 public import ReasLib.Algebra.Module.Flat.Relative
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Flat module models for ring homomorphisms
+
+`RingHom.FlatModel` packages the data expressing a commutative ring map `R →+* S` and
+an `S`-module `M` as base changes of a stage map `R₀ →+* S₀` and an `S₀`-module `M₀`
+that is flat over `R₀`. The ring pushout identifies `R ⊗[R₀] S₀` with `S`, and the
+module comparison identifies `S ⊗[S₀] M₀` with `M`.
+
+The finite-type predicate requires `R₀` to be of finite type over `ℤ`, the stage map
+to be of finite type, and `M₀` to be finite over `S₀`. The finite-presentation predicate
+requires finite presentation of the stage map and of `M₀` over `S₀`. These are the
+model data used in the first two parts of [Stacks Project, Tag 02JO](https://stacks.math.columbia.edu/tag/02JO).
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

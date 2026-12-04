@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
 public import Mathlib.CategoryTheory.Monoidal.Category
 
+/-!
+# Naturality imports for Fourier–Mukai functors
+
+This module re-exports the Fourier–Mukai setup for quasi-coherent modules,
+monoidal category theory, and the restriction of natural transformations and
+natural isomorphisms to full subcategories. The restriction applies when
+both functors preserve the chosen object properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.ForwardDiff
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.StateSignals
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.DiscountedLagSupply
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.OrbitHistory
 import Mathlib.Tactic.Module
+
+/-!
+# Initialization corrections for the ADMM lag supply
+
+The graph positions and normals start at the first generated update, and the
+residual is the forward difference of the scaled multiplier history. The
+corresponding auxiliary sequences obtained by shifting the histories and
+padding with zero agree at positive indices. Discounted square summability
+thus transfers from the shifted histories to the actual signals.
+
+For lag length `ℓ`, the two supplies agree from index `ℓ + 1`. The
+discount-independent initialization error records the absolute supply
+differences on that finite prefix and the weighted residual-energy difference
+at index zero.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Optimization.Algorithms.ADMM.PrimalUpdate
 public import ReasLib.Optimization.Proximal.Defs
+
+/-!
+# Alternating direction linearized proximal multiplier method
+
+AD-LPMM treats a two-block objective with affine coupling `A x + B z = c`.
+Each block takes a proximal step from a point shifted by an adjoint
+constraint residual. The second block uses the updated first block, and
+the multiplier then adds the penalty-scaled residual using both new
+iterates. Admissible linearization parameters dominate the penalty times
+the squared operator norm of the corresponding block map.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

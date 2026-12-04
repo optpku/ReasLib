@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.MonomialChart
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Tactic.Ring
+
+/-!
+# Monomial charts for ordered power cones
+
+For positive real exponents `a` and `b`, the nonnegative region
+`y ^ b ≤ x ^ a` is parametrized by `x = s ^ a⁻¹` and
+`y = (s * v) ^ b⁻¹`, with `s ≥ 0` and `v ∈ [0, 1]`.
+This substitution gives a monomial cube chart on two distinct coordinates.
+Its linear exponent map combines both exponents in the radial coordinate and
+rescales the second exponent in the ratio coordinate. Every cube point
+satisfying the cone inequality has a cube preimage, including the vertex.
+-/
 
 public section
 

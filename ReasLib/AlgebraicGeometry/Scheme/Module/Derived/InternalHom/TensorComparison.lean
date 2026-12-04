@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Aff
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.TorDimension.Affine
 
+/-!
+# Finiteness and tensor comparisons for derived internal Hom
+
+This module gathers perfectness criteria for derived internal-Hom comparisons with
+coherence and finiteness conditions on the resulting complexes. It also re-exports
+affine criteria for perfectness, pseudo-coherence, and Tor-dimension, together
+with injective amplitude and quasi-coherent cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -15,6 +16,19 @@ import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.AnalyticJetGerm
 import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.PureScaleJets
 import all ReasLib.Analysis.Asymptotics.UniformRemainder
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Fourth-order radius jet along the DFP slow graph
+
+The fourth-order Taylor jet of the normalized two-leg radius factor depends on
+the cubic and quartic coefficients of the two graph components. For the slow-graph
+coefficients, the jet is `1 - 3 * ε^3 + (5 / 2) * ε^4`.
+
+Fifth-order perturbations of the graph preserve the signed recurrence through
+degree five, with correction terms `-(3 / 2) * ε^4` and `(5 / 4) * ε^5`.
+The module gives a sixth-order uniform bound for the remainder on a small positive
+interval and a linear bound for its order-five remainder modulus.
+-/
 
 public section
 

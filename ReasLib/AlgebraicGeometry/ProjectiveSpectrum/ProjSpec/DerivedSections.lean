@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSection
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
 public import ReasLib.CategoryTheory.DerivedCategory.Limit.Coproducts
 
+/-!
+# Derived global sections and the Proj–Spec diagram
+
+This module re-exports the comparison diagram for a nonnegatively graded ring and its tail
+algebra, together with the unbounded right derived functor of module-valued global sections
+on ringed spaces. It also brings into scope derived restriction of scalars and coproducts
+in derived categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

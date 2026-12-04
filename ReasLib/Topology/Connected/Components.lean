@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Connected.Metric
+
+/-!
+# Connected components of metric spaces
+
+Two points of a metric space are equivalent when they lie in a common connected
+subset. The equivalence class of a point is its connected component. Each class
+is connected in the induced metric and closed in the ambient space.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 2, Section 2.4.
+-/
 
 @[expose] public section
 

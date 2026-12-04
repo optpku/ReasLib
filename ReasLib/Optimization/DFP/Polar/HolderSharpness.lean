@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,17 @@ public import ReasLib.Optimization.DFP.Polar.InterpolationSum
 public import ReasLib.Optimization.DFP.Polar.ActualObjective
 public import ReasLib.Analysis.Calculus.Gradient.HessianHolder
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+/-!
+# Sharpness of the one-half Hölder exponent for the polar objective
+
+Along the even steps, the gradient Taylor remainder is of cubic order in the
+cycle scale, while the displacement is of quadratic order. Dividing the
+remainder by the displacement norm to the power `1 + β` gives a ratio of
+order `t^(1 - 2β)`. For `β > 1/2` this diverges as the scale goes to zero,
+ruling out a Hölder bound of exponent `β` for the Hessian on the initial
+objective sublevel set.
+-/
 
 public section
 

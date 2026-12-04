@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pushforward.Additive
 
+/-!
+# Direct image for étale module sheaves
+
+This module re-exports the additive direct-image API for sheaves of modules
+on the small étale site, used in forming derived direct image.
+-/
+
 @[expose] public section
 
 open CategoryTheory

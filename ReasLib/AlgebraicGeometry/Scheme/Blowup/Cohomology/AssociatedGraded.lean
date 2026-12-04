@@ -16,6 +16,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 public import ReasLib.Algebra.Module.Graded.Shift.NatInt
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.Basic
 
+/-!
+# Associated graded objects and sections on blowups
+
+This module re-exports the Rees quotient model of the associated graded ring
+of an ideal and the associated graded modules of the adic filtration. It
+brings these together with the section maps and graded modules of twisted
+sections on `Proj`, as well as global sections and local fiber dimensions
+for scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

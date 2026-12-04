@@ -9,6 +9,13 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.DenseOpen
 
+/-!
+# Imports on separated morphisms and relative dimension on dense opens
+
+This module re-exports separatedness for scheme morphisms and the module on
+relative dimension on dense open subschemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

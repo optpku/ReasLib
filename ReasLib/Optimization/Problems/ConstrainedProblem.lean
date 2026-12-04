@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -14,6 +20,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Constrained convex minimization
+
+The module packages real-valued convex Lipschitz objectives on closed convex
+feasible sets and proper lower semicontinuous convex extended-real objectives
+with specified optimal sets and values. It relates the real restriction of
+an objective to optimality and proves a quadratic growth bound from strong
+convexity on the feasible set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 8 and 10.
+-/
 
 @[expose] public section
 

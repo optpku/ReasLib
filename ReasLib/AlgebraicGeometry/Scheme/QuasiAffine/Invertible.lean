@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.QuasiAffine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.NonvanishingOpen
 
+/-!
+# Nonvanishing opens on quasi-affine schemes
+
+This module collects the theory of quasi-affine schemes and nonvanishing opens of
+sections of invertible sheaves. These opens generalize the basic opens cut out by
+global functions, which form an affine basis on a quasi-affine scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

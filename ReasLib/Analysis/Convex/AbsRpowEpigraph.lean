@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Epigraph of a real power of absolute value
+
+`Real.absRpowEpigraph` uses the constrained epigraph on the entire real line with
+`WithTop ℝ` values. At a real point `x`, a real height `t` belongs to the epigraph
+exactly when `t ≥ |x| ^ p`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 5.
+-/
 
 @[expose] public section
 

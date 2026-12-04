@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -6,6 +12,21 @@ public import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Set.Finite.Lattice
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Extrema of weighted sums on the standard simplex
+
+A simplex-weighted average of finitely many real scores lies between their
+minimum and maximum. A weight vector concentrated at an extremal index
+attains each bound. The results include supremum and infimum formulas for
+the weighted sums, and a finite maximum formula using `Finset.sup'`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 6.
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions*, Section 4.
+-/
 
 public section
 

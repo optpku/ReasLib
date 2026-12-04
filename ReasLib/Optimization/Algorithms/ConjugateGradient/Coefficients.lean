@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Nonlinear conjugate-gradient coefficients
+
+This module defines the Dai–Yuan, Fletcher–Reeves, and signed Polak–Ribière
+coefficients and their sequences along iterates. Dai–Yuan divides the next
+squared gradient norm by the pairing of the gradient change with the current
+direction. Fletcher–Reeves uses the ratio of consecutive squared gradient
+norms. Polak–Ribière pairs the next gradient with the gradient change and
+divides by the current squared gradient norm.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 4.
+-/
 
 public section
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Data.Nat.Triangle
 public import ReasLib.Analysis.Real.Decimal
 public import Mathlib.NumberTheory.Real.Irrational
+
+/-!
+# A decimal with increasing blocks of zeros
+
+The decimal digits of `decimalWithIncreasingZeroBlocks` are one at positive
+triangular indices and zero elsewhere. Bounds on the decimal series verify that
+its prefixes give the prescribed expansion. Given any proposed positive period,
+a sufficiently late one is followed at that offset by a zero. This rules out
+eventual periodicity, which every rational decimal expansion satisfies.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 1.5.
+-/
 
 open scoped BigOperators
 

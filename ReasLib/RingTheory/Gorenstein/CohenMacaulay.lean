@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.Gorenstein.Ring
 public import ReasLib.RingTheory.CohenMacaulay.Ring
 
+/-!
+# Gorenstein and Cohen-Macaulay rings
+
+This module re-exports the Gorenstein and Cohen-Macaulay conditions on
+Noetherian rings, each expressed at every prime localization. It also
+re-exports the depth and Krull dimension equality for prime localizations
+of a Cohen-Macaulay ring.
+-/
+
 @[expose] public section
 
 universe u

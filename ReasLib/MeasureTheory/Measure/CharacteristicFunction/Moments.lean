@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -13,6 +14,18 @@ import Mathlib.Algebra.Group.ForwardDiff
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.Linarith
+
+/-!
+# Even moments from derivatives of a characteristic function
+
+For a probability measure on `ℝ`, `evenMoment_of_charFun_differentiable` shows that
+`2n` derivatives of the characteristic function at zero in the neighborhood sense
+imply integrability of `x ↦ x ^ (2 * n)`. The moment equals `(-1)^n` times the
+`2n`th derivative at zero.
+
+The proof bounds integrals of nonnegative even powers of a scaled sine using
+centered finite differences, then applies Fatou's lemma as the mesh tends to zero.
+-/
 
 open ProbabilityTheory Filter
 open scoped BigOperators Topology fwdDiff

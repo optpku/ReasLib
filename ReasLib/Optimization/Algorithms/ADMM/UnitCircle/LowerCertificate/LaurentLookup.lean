@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.ChunkLookup
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentNumerators
+
+/-!
+# Lookup tables for Laurent numerators
+
+Chunked trees store the integer numerators of the shared diagonal quotient, the
+second and cross quotients at both endpoints, and the two shifted determinants.
+The validation lemmas relate tree lookups to the original numerator lists. The
+quotient lists have 513 entries and the determinant lists have 1025.
+-/
 
 @[expose] public section
 

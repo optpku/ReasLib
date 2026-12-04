@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Retract
 public import ReasLib.Algebra.Category.ModuleCat.Pure
 public import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Criteria
 
+/-!
+# Imports for presentations of pure projective modules
+
+This module brings together direct sums of modules, categorical retracts, and
+criteria for universal exactness of short complexes. It re-exports the definition
+of pure projectivity in terms of the exactness of the covariant Hom functor on
+universally exact short complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

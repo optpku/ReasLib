@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Composition of limits within sets
+
+Let `f` map a real set `A` into a real set `B` and tend to `b` as its
+argument approaches `a` within `A`. This makes `f` tend to the neighborhood
+filter at `b` within `B`, so a limit of `g` along that filter gives the
+corresponding limit of `g ∘ f` within `A`. The limit of `g` may be an
+extended real number.
+
+## References
+
+* Jiří Lebl, *Basic Analysis I: Introduction to Real Analysis, Volume I*,
+  Chapter 3, Section 5.
+-/
 
 @[expose] public section
 

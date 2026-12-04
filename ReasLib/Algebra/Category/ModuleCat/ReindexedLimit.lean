@@ -9,6 +9,16 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 
+/-!
+# Reindexed limit maps for modules
+
+Given a ring homomorphism `f : R →+* S` and compatible stage maps from a reindexed
+diagram of `R`-modules to a diagram of `S`-modules with scalars restricted along
+`f`, we construct an `f`-semilinear map between their limits. Its projection to
+each target stage is the corresponding source projection followed by the given
+stage map. The construction uses preservation of limits by restriction of scalars.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 universe u v w v₁ w₁

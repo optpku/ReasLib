@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -6,6 +12,16 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Optimal values on feasible sets
+
+The extended-real supremum of a real objective on a feasible set covers the empty
+and unbounded cases. It bounds every feasible objective value from above, and its
+value on a union is the maximum of the two individual suprema. The module also
+defines the real infimum of the objective values for minimization in a
+finite-dimensional normed space.
+-/
 
 public section
 

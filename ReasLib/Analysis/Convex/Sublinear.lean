@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Cone.Extension
@@ -10,6 +16,26 @@ public import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.PositiveHomogeneous
 public import ReasLib.Data.EReal.SMul
+
+/-!
+# Sublinear functions
+
+Sublinearity combines positive homogeneity with subadditivity. Real-valued
+sublinear functions on real modules are convex and are locally Lipschitz in
+finite-dimensional normed spaces. On real coordinate spaces their unit
+sublevels are closed and convex, with the origin in the interior.
+
+A linear functional dominated by a sum of two sublinear functions splits into
+functionals dominated by the respective summands. For extended-real functions,
+the module defines sublinearity using subadditivity on the effective domain.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 6.2.1.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 10.
+-/
 
 @[expose] public section
 

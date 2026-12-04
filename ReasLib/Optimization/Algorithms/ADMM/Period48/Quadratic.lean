@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.Definiteness
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.Realization
 import Mathlib.Tactic.NormNum
+
+/-!
+# The quadratic form of the period-48 Gram matrix
+
+The Gram matrix defines a positive quadratic form on the two blocks of
+48 coefficients. Cyclic shifts preserve the form, so it takes the same
+value on the residual at every phase. A Gram factor realizes the form as
+a squared Euclidean norm and maps the first-block phase vectors injectively.
+-/
 
 @[expose] public section
 

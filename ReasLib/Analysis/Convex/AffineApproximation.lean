@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -9,6 +15,16 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
+
+/-!
+# Approximation by supporting affine minorants
+
+For a real-valued function on an open convex subset of a finite-dimensional real normed
+space, convexity is equivalent to admitting a touching affine minorant at every point.
+It is also equivalent to being the pointwise supremum of a nonempty family of all its
+affine minorants, or the pointwise limit of successive finite maxima of a sequence
+of affine minorants.
+-/
 
 public section
 

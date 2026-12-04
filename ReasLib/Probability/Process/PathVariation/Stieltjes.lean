@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathVariation
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Stieltjes
 import Mathlib.Tactic.Ring
+
+/-!
+# Stieltjes measures of dyadic square variation
+
+A continuous dyadic square-variation witness is increasing and starts at zero.
+Its Lebesgue–Stieltjes measure has finite mass on each interval `[0, T]`,
+where the mass equals the witness evaluated at `T`. The module also chooses a
+bracket and its measure for paths in the continuous square-variation class.
+
+Integrals of constants and finite linear combinations of prefix indicators reduce
+to linear combinations of bracket values.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 @[expose] public section
 

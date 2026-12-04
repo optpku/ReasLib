@@ -7,3 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RepresentationTheory.CompletedGroupRing.Basic
+
+/-!
+# Completed group rings for curve comparison
+
+This module re-exports the construction of the completed group ring over an
+arbitrary coefficient ring. Its elements are compatible families in the
+group rings of the open normal quotients, with coordinate projections to
+those group rings.
+-/

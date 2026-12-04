@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Localization
@@ -9,6 +15,21 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Localization of stochastic linearized augmented Lagrangian runs
+
+The localization sublevel bounds the objective by a confidence-dependent
+threshold and the constraint norm by twice the multiplier bound divided by
+the penalty. A localization set contains this sublevel and has a closed
+step-radius neighborhood inside the regularity region.
+
+The exit time is the first visit to the complement from iteration one onward.
+On a surviving prefix, the next step segment stays in the regularity region
+and the step and constraint norms are bounded. Integrating squared steps and
+gradient errors over their survival events defines the corresponding stopped
+energies.
+-/
 
 public section
 

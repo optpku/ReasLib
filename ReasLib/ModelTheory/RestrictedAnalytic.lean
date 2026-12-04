@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Analytic.Restricted
@@ -6,6 +12,20 @@ public import Mathlib.ModelTheory.Algebra.Ring.Basic
 public import Mathlib.ModelTheory.Complexity
 
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# A first-order language for restricted analytic functions
+
+The ordered-ring language is expanded by restricted analytic functions, total
+inversion, and positive integer-degree roots. In the real interpretation,
+each restricted analytic function is extended by zero outside its closed cube.
+
+The real structure satisfies a universal theory expressing this zero convention
+and substitution identities certified on the relevant cubes. The substitution
+axioms also relate two rescalings of the same analytic germ in models with the
+prescribed real constants and multiplication, whenever the arguments satisfy
+the cube conditions.
+-/
 
 @[expose] public section
 

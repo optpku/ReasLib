@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Limiting
 import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+/-!
+# Isometric invariance of the Kurdyka–Łojasiewicz property
+
+A real linear isometric equivalence transports Fréchet and limiting
+subgradients and preserves the extended distance from zero to the limiting
+subdifferential. These identities allow the local Kurdyka–Łojasiewicz
+inequality to be pulled back with the same desingularizer. Applying the
+result in both directions gives invariance of the KL property.
+-/
 
 public section
 

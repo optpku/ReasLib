@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Group.Defs
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.Basic.Unique
 
+/-!
+# Isomorphisms of cancellable idempotents
+
+`SemigroupalCategory.UnitSeedIso` bundles an isomorphism between two cancellable
+idempotents that intertwines their chosen multiplications. Multiplying after
+applying the comparison to both tensor factors gives the same morphism as
+multiplying first and then applying the comparison.
+-/
+
 @[expose] public section
 
 universe v u

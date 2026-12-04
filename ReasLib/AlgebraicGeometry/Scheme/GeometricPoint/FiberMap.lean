@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
+/-!
+# Geometric point maps and pullbacks
+
+This module re-exports postcomposition of a geometric point with a scheme
+morphism together with Mathlib's categorical pullback API. These are the
+operations used to map a geometric point to the base and to form a geometric
+fiber by pulling back along a geometric point.
+-/
+
 @[expose] public section
 
 noncomputable section

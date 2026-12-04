@@ -10,6 +10,20 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 public import ReasLib.FieldTheory.Galois.KrullTopology
 
+/-!
+# Nonabelian first cohomology
+
+For a group `G` acting by automorphisms on a group `A`, a multiplicative
+1-cocycle satisfies `c (σ * τ) = c σ * (σ • c τ)`. Two cocycles are
+cohomologous if they differ by a twist by one element of `A`. The quotient
+by this equivalence relation defines the set `nonabelianH1`.
+
+For a topological source group and discrete coefficients, the same construction
+on continuous cocycles gives `continuousNonabelianH1`. The module also equips
+the projective general linear group over a field with the action induced
+by applying field automorphisms to matrix entries.
+-/
+
 @[expose] public section
 
 universe u v

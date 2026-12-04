@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -9,6 +15,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The exponential-law rate function
+
+For an exponential law of rate `θ > 0`, the Fenchel conjugate of the extended
+log-moment-generating function is `θ * x - log (θ * x) - 1` for `x > 0` and
+infinite for `x ≤ 0`. Its unique zero is the mean `1 / θ`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

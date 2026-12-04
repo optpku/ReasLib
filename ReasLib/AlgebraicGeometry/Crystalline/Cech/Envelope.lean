@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Polynomial
 public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
 public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 
+/-!
+# Reindexing crystalline Čech envelope data
+
+A simplex operator sends a tuple of affine cover indices to the tuple obtained
+by precomposing with its order-preserving map. This module defines that
+reindexing and brings together the polynomial presentations and divided-power
+envelope constructions used for crystalline Čech intersections.
+-/
+
 @[expose] public section
 
 noncomputable section

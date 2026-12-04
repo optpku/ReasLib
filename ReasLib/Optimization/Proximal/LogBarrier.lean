@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Optimization.Proximal.Scalar.LogBarrier
 public import ReasLib.Optimization.Proximal.Separable
+
+/-!
+# Proximal mapping of the logarithmic barrier
+
+For a positive coefficient `lam`, the separable negative-log barrier on the positive
+orthant of a finite Euclidean space has a unique proximal point. Its coordinate at
+input `x j` is `(x j + Real.sqrt (x j ^ 2 + 4 * lam)) / 2`. The vector formula
+follows by applying the scalar barrier formula in each coordinate.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

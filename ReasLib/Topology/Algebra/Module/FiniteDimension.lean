@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+
+/-!
+# Continuous linear maps with finite-dimensional range
+
+A continuous linear map from an infinite-dimensional space over a division
+ring has a nontrivial kernel if its range is finite-dimensional. Indeed, an
+injective map would embed the domain linearly into that finite-dimensional
+range, forcing the domain to be finite-dimensional too.
+-/
 
 public section
 

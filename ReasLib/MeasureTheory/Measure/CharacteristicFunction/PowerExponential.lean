@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.CharacteristicFunction
@@ -5,6 +11,16 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Tactic
+
+/-!
+# Power-exponential characteristic functions
+
+The complex-valued function `t ↦ exp (-|t|^α)` takes the value one at
+zero for positive `α`. When `α > 2`, it cannot be the characteristic
+function of a real probability measure. At a suitable frequency, doubling
+the argument increases the defect of the real part from one by more than
+a factor of four, violating the characteristic-function doubling bound.
+-/
 
 public section
 

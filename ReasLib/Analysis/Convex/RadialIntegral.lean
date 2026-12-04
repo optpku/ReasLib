@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
@@ -8,6 +14,26 @@ public import ReasLib.MeasureTheory.Integral.Primitive
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
+
+/-!
+# Convexity of radial integrals
+
+Integrating a nondecreasing function from zero to the norm of a
+vector gives a convex function when the integrand is nonnegative
+at zero. A strictly increasing integrand gives strict convexity
+in a strictly convex normed space.
+
+In a real inner-product space, a strictly increasing nonnegative
+integrand gives uniform convexity on bounded convex sets. This
+includes powers of the norm with exponent greater than one.
+The constant integrand one gives the norm, whose midpoint gap
+vanishes along any segment from zero to a nonzero vector.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapters 8 and 10.
+-/
 
 public section
 

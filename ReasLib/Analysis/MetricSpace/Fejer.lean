@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.DistanceToSets
@@ -14,6 +20,28 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.MetricSpace.Pseudo.Real
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Fejér monotone sequences
+
+A sequence is Fejér monotone with respect to a set when its distance
+to each point of the set is nonincreasing. A nonempty target set gives
+boundedness of the sequence and convergence of its distance to the set.
+The distance between a term and any later term is at most twice the
+earlier term's distance to the set.
+
+In a complete pseudometric space with a nonempty closed target,
+convergence to a point of the target, existence of a subsequential limit
+in the target, and a zero lower limit of the distances to the target are
+equivalent. A uniform contraction factor for those distances gives a
+geometric error bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces* (2017), Chapter 5.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Probability.ProductMeasure
 import Mathlib.Data.Finset.Lattice.Fold
+
+/-!
+# Countable product probability measures
+
+The product of a sequence of probability measures on dependent
+measurable spaces is uniquely determined by its masses on measurable
+initial cylinders. Each such mass is the product of the finitely many
+constrained coordinate masses.
+
+For sequences in a common space, the measurable equivalence separating
+coordinate zero from the shifted tail sends the infinite product law
+to the product of the zeroth marginal and the shifted infinite product.
+-/
 
 public section
 

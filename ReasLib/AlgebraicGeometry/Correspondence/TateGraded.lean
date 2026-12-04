@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Correspondence.Graded
 public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Finite
 
+/-!
+# Degrees for Tate-graded correspondences
+
+The degree from a Tate index `a` to an index `b` is the difference `b - a`.
+The identity has degree zero, and the differences add under composition:
+`(b - a) + (c - b) = c - a`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

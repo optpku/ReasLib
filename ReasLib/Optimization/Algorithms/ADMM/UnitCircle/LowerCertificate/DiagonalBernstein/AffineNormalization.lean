@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Int.PowerCache
 public import ReasLib.Data.Tree.Lookup
+
+/-!
+# Affine normalization for diagonal Bernstein certificates
+
+The degree-256 diagonal certificates use integer powers to clear denominators in
+affine changes of variable. This module supplies the scales `4 ^ 256`, `2 ^ 256`,
+and `8 ^ 256`, the positive common Bernstein denominators, and validated power
+tables for those bases and for `-1`.
+-/
 
 @[expose] public section
 

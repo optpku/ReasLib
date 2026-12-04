@@ -13,6 +13,17 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.Convex.Mul
+
+/-!
+# Proximal optimality for real-valued convex functions
+
+A point `u` is proximal to `x` for a convex real-valued function exactly
+when the continuous linear functional represented by `x - u` is a subgradient
+at `u`. At a differentiability point, this is the equation identifying the
+Fréchet derivative with that residual functional. The proof differentiates
+the squared-distance penalty and uses the convex subdifferential sum rule.
+-/
+
 public section
 open Set InnerProductSpace
 open scoped Pointwise

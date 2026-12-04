@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -20,6 +21,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cubic error between polar and gradient angle lifts
+
+The endpoint displacement from the limiting center differs from the
+endpoint gradient by the phase center error. On a sufficiently small
+invariant slow curve this error is cubic in the cycle scale, and the
+gradient norm has a uniform positive lower bound. The resulting small
+oriented-angle errors are compatible with the real lifts in both phases.
+
+The difference of the polar and gradient lifts is uniformly bounded by
+a constant times the cubed scale. In each phase it is little-o of the
+squared scale as the orbit approaches zero scale.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.NegativeEntropy
@@ -7,6 +13,19 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Fenchel conjugate of log-sum-exp
+
+On a nonempty finite coordinate space, the Fenchel conjugate of
+`x ↦ log (∑ i, exp (x i))` under the dot-product pairing is negative entropy
+on the standard simplex. It has value `∑ i, y i * log (y i)` on the simplex,
+with zero contribution from zero coordinates, and positive infinity elsewhere.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

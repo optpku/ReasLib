@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.SectionComponent
 
+/-!
+# Relative identity component of a group scheme
+
+The unit section selects an identity point in each fibre of the structure morphism.
+The set `identityComponentLocus` consists of the images in the total space of the
+connected components containing those points in their respective fibres.
+-/
+
 @[expose] public section
 
 universe u

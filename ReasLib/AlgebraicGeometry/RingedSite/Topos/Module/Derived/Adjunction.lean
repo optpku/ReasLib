@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Pushforw
 public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 
+/-!
+# Imports for derived module adjunctions on ringed topoi
+
+This module gathers the pullback–pushforward adjunction for sheaves of modules on
+ringed topoi and the corresponding derived pullback and pushforward constructions.
+It also re-exports categorical machinery for adjunctions on homotopy categories and
+for restricting derived adjunctions.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

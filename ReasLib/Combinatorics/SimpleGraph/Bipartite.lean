@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
+
+/-!
+# Bipartiteness and odd cycles
+
+A simple graph is bipartite exactly when it has no odd cycle. The module
+relates this condition to the parity of all closed walks. An odd closed walk
+has length at least three, and if it fails to be a cycle, it splits into two
+shorter closed walks, one of odd length. Induction then gives an odd cycle.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 2.
+-/
 
 public section
 

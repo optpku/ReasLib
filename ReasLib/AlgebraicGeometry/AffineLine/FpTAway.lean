@@ -13,6 +13,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.RingTheory.Localization.Away.Basic
 
+/-!
+# A principal open of the affine line over `𝔽_p[t]`
+
+For a prime `p`, this module localizes `𝔽_p[t][x]` at the polynomial
+`x * (x - t) * (t * x - 1)`. The spectrum of the localization is the open locus
+where all three factors are invertible. The coefficient map gives its projection
+to the affine line with coordinate `t`.
+-/
+
 @[expose] public section
 
 noncomputable section

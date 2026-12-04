@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.Profile
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Exact line search on the positive ray
+
+An exact step is a strictly positive length `τ` that minimizes the
+one-dimensional profile of the objective along the search direction over
+all positive lengths. An exact step schedule imposes this minimization
+condition at each iterate with its own search direction.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

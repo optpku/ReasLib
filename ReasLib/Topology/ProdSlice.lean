@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Constructions.SumProd
+
+/-!
+# Local equality on slices of a product
+
+If two functions on a product agree near a point, then at every sufficiently nearby
+point their restrictions to the slice fixing the first coordinate agree near the
+second coordinate. The restriction uses continuity of the map that pairs the fixed
+first coordinate with a variable second coordinate.
+-/
 
 public section
 

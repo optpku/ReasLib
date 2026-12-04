@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -8,6 +14,15 @@ public import ReasLib.Analysis.Convex.Set
 public import ReasLib.MergeRecovery.Analysis.Convex.Function
 public import ReasLib.MergeRecovery.PrivateAccess
 public import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Bounded images of convex functions on balls
+
+A real convex function bounded above by `M` on an open ball is also
+bounded below there. Reflecting a point across the center `x` and applying
+the midpoint inequality gives the lower bound `2 * f x - M`.
+The result holds in real seminormed spaces.
+-/
 
 @[expose] public section
 

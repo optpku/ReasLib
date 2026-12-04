@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Selection
@@ -7,6 +13,17 @@ import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Order.LeftRightNhds
+
+/-!
+# Power bounds near zero for semialgebraic functions
+
+A nonnegative function `w` with semialgebraic graph on a right-hand interval
+and right limit zero at zero satisfies `w t ≤ A * t ^ ε` on a smaller interval,
+for some `A > 0` and `0 < ε ≤ 1`. A polynomial equation for the graph gives
+the bound after factoring out the lowest powers of the input and of the value.
+The remaining coefficients give a local estimate of an integer power of
+`w t` by a constant times `t`.
+-/
 
 public section
 

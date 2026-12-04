@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.ZeroExtension
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Vanishing derivatives of zero extensions on a closed set
+
+Extending a function by zero on a closed set gives zero Fréchet derivative
+there if the function is differentiable on the complement and its norm
+is little-o of the distance to the set. For real-valued functions on a
+real Hilbert space this also gives a zero gradient.
+
+For a twice continuously differentiable function on the complement, the
+second Fréchet derivative of the extension vanishes on the set under
+stronger decay conditions. The function's norm must be little-o of the
+squared distance and its first derivative's norm little-o of the distance.
+-/
 
 public section
 

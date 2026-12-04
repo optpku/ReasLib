@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Probability.Independence.InfinitePi
@@ -7,6 +13,32 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestart
 import all ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedRestart
 import ReasLib.Probability.Independence.MeasurePreserving
+
+/-!
+# Canonical stopped restarts of the corrected method
+
+The countable product of restart blocks supplies each stopped corrected
+attempt with its own oracle noise and an independent uniform output
+index. Pulling back a single stopped scheduled attempt gives mutually
+independent selector and finite attempt records with a common law.
+
+A measurable localization set containing the initial point and satisfying
+the local region condition yields a canonical safeguarded restart at the
+corrected SPIDER schedule.
+-/
+
+/-!
+# Product measure for canonical stopped restarts
+
+One restart block pairs a uniform output index with a canonical
+oracle-noise array under the product law. The probability measure for
+countably many restart attempts is the countable product of this common
+block law.
+
+Projection onto any block preserves the block law. Its index has the
+prescribed uniform law, and its noise projection preserves the canonical
+oracle product measure.
+-/
 
 public section
 

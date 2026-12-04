@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Moore–Penrose pseudoinverses
+
+For a rectangular real matrix `A`, `Matrix.IsMoorePenroseInverse B A` states that
+`A * B * A = A` and `B * A * B = B`, with both `A * B` and `B * A`
+symmetric. `Matrix.isMoorePenroseInverse_iff` exposes the four identities for use
+in either direction.
+-/
 
 public section
 

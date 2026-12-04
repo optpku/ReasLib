@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.Ergodic.Ergodic
@@ -6,6 +12,21 @@ public import ReasLib.Probability.Independence.IID
 
 import Mathlib.Probability.IdentDistribIndep
 import Mathlib.Probability.Independence.ZeroOne
+
+/-!
+# Ergodicity from independent orbit coordinates
+
+Suppose the measurable coordinates obtained by iterating a self-map and then
+applying a fixed observable generate the ambient σ-algebra. If these coordinates
+are independent, every strictly invariant measurable event is a tail event and
+has probability zero or one by Kolmogorov's zero-one law. This gives
+pre-ergodicity. The module also gives the i.i.d. specialization and its ergodicity
+conclusion under measure preservation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

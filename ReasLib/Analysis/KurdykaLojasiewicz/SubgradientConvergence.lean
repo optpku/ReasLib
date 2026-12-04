@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Analysis.Convex.Deriv
@@ -15,6 +21,19 @@ public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.Re
 public import ReasLib.Analysis.KurdykaLojasiewicz.Limiting
 public import ReasLib.Logic.Function.Trajectory
 import ReasLib.Analysis.Series.SummationByParts
+
+/-!
+# Convergence of subgradient descent trajectories
+
+For a proper, lower semicontinuous and bounded-below Kurdyka–Łojasiewicz
+objective, a bounded Euclidean trajectory is Cauchy if it satisfies
+sufficient decrease and subgradient relative error and every cluster
+point is critical at the infimum of the trajectory's objective values.
+
+The proof uses one desingularizer near the common cluster level. Its
+concavity converts the slope inequality and the decrease estimate into
+summability of the successive distances.
+-/
 
 public section
 

@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineLowerEntries
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Exact pivots for the affine ADMM storage lower bound
+
+The rational matrix for the storage lower bound at the extended relaxation
+endpoint has an explicit `LDLᵀ` factorization. The module checks the diagonal
+pivot and lower-column recurrences on all eighteen scalar coordinates.
+
+The resulting `PositivePivots` certificate uses threshold `1 / 10000000`
+and supplies the positivity needed for the storage lower bound.
+
+## References
+
+* Benqi Liu, Qiming Dai, and Zaiwen Wen,
+  *The multiplier step size in classical two-block ADMM: convergence and counterexamples* (2026).
+-/
 
 public section
 

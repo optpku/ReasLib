@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum.Hitting
@@ -10,6 +16,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Maximal inequalities for independent partial sums
+
+Kolmogorov's inequalities bound the one-sided and absolute maxima of centered,
+square-integrable partial sums using the variance of the final sum. Etemadi's
+inequality bounds the absolute maximum using the largest individual tail
+probability at one third of the threshold and requires only independence and
+measurability. With uniformly bounded variances, the Kolmogorov bound also gives
+an almost-sure growth bound at the scale `√n (log n)^(1/2 + ε)` for every positive
+`ε`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

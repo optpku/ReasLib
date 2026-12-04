@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
 
+/-!
+# Dimension and fibres for slicing groupoid schemes
+
+This module re-exports the fibre theory for restrictions of groupoid schemes.
+It also brings together affine schemes, Cohen–Macaulay morphisms, fibre dimension,
+and pointwise finite-type results for use in the study of slices.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

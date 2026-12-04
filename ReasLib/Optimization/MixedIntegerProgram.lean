@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Optimization.FeasibleRegion
 public import ReasLib.Optimization.MixedInteger
+
+/-!
+# Mixed-integer linear programs and their LP relaxations
+
+A mixed-integer linear program maximizes a linear objective over
+nonnegative integer and real variable blocks subject to linear
+inequalities. Dropping the integrality constraint gives its linear
+programming relaxation. Any optimal solution of the relaxation bounds the
+mixed-integer objective from above. If its integer block is integral, it
+also solves the original program and attains the same value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 1.1.
+-/
 
 open scoped Matrix MixedIntegerNotation IntegerVectorNotation
 

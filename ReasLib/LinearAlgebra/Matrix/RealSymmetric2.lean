@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,21 @@ public import Mathlib.Analysis.Analytic.WithLp
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
 import ReasLib.Analysis.Analytic.Sqrt
+
+/-!
+# Eigenvalues and eigenvectors of real symmetric two-by-two matrices
+
+For the matrix with diagonal entries `a, d` and off-diagonal entry `b`, the
+spectral gap is `√((d - a)^2 + 4 * b^2)`. The module identifies the two roots
+from the quadratic formula with Mathlib's ordered eigenvalues and proves
+that both roots are simple when the gap is positive.
+
+On the open set `a < d`, normalizing the vector with coordinates
+`[d - low a b d, -b]` gives a unit eigenvector for the lower eigenvalue
+with positive first coordinate. Its quarter-turn gives the orthogonal unit
+eigenvector for the upper eigenvalue. The gap, eigenvalues, and both
+normalized eigenvector branches are real analytic on this set.
+-/
 
 public section
 

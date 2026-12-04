@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.RingTheory.DedekindDifferent.Ideal
 
+/-!
+# Affine ideal sheaves and the Dedekind different
+
+This module re-exports the construction that transports an ideal of a
+ring to ideal sheaf data on its spectrum, together with the ring-level
+Dedekind different interface for relative dualizing modules of finite
+flat algebras.
+-/
+
 @[expose] public section
 
 noncomputable section

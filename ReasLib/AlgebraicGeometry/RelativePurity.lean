@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Operations
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
+/-!
+# Relative purity of scheme modules
+
+This module re-exports purity and universal purity for scheme modules, along a
+fibre and over every point of the base. It also brings together finite
+generation under pullback, quasi-coherence in module descent, and the theory
+of finite type and quasi-finite morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.AffineCompa
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Affine cotangent comparisons and derived categories
+
+This module re-exports the maps from the polynomial presentation of a
+section-ring map to the sections of the canonical sheaf presentation. It
+also re-exports the homology and derived-category structures on module
+sheaves on a scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ComplexShape HomologicalComplex

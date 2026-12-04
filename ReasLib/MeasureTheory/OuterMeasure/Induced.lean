@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,16 @@ module
 public import Mathlib.MeasureTheory.OuterMeasure.Induced
 public import ReasLib.MeasureTheory.SetFunction
 import Mathlib.MeasureTheory.OuterMeasure.OfFunction
+
+/-!
+# Outer measures induced by set functions
+
+A set function defined on a family containing the empty set and vanishing
+there induces an outer measure. Its value on any set is the infimum of the
+sums over countable covers by members of the family. This value is bounded
+above by the original value on each member of the family, with equality
+when the set function is countably subadditive.
+-/
 
 public section
 

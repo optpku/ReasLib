@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import ReasLib.RingTheory.Algebra.UniversalFiniteFree
 
+/-!
+# The universal finite free family of affine schemes
+
+For each positive rank, the spectrum of the coefficient ring is the base scheme
+and the spectrum of the universal finite free algebra is the family scheme.
+The projection is induced by the structure map from the coefficient ring to the
+universal algebra.
+-/
+
 @[expose] public section
 
 open CategoryTheory

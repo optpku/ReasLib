@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Rank
@@ -5,6 +11,20 @@ public import ReasLib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+
+/-!
+# The row and column sum matrix
+
+The assignment constraint matrix sends a square array to its row sums and
+column sums. It has rank `2 * n - 1` in natural-number arithmetic, and its
+kernel consists of arrays with every row and column sum zero. Signed rectangle
+directions give explicit elements of this kernel.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 3.7.
+-/
 
 public section
 

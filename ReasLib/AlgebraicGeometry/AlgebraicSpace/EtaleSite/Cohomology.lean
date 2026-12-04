@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
 
+/-!
+# Imports for étale cohomology of algebraic spaces
+
+This module re-exports general sheaf cohomology, the presentation of the small
+étale site by scheme charts, and the theory of filtered categories. It also
+re-exports quasi-compactness and absolute separation properties for algebraic
+spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry AlgebraicSpace

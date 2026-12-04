@@ -19,6 +19,20 @@ public import Mathlib.Topology.DiscreteQuotient
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.Separation.Hausdorff
 
+/-!
+# Filtered colimits of function rings on discrete quotients
+
+For a commutative ring `k` and a topological space `T`, `functionColimit k T`
+is the filtered colimit of the rings of `k`-valued functions on the discrete
+quotients of `T`. A refinement gives a map from the finer quotient to the
+coarser one, so precomposition sends functions in the opposite direction.
+When `T` is compact, these quotients are finite.
+
+Constant functions give the colimit its canonical `k`-algebra structure.
+A continuous map from `T` to a finite Hausdorff space also induces a ring map
+from the function ring on that space into the colimit.
+-/
+
 @[expose] public section
 
 universe u v w x

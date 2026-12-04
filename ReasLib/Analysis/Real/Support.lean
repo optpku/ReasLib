@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+/-!
+# Compact support of real functions
+
+A real function has compact topological support exactly when it
+vanishes outside some ordered closed interval. For continuous
+functions with this property, continuity forces the values at the
+endpoints to vanish as well. The interval integral is independent of
+the chosen ordered closed interval containing the support.
+
+The module relates the interval-based predicates to Mathlib's
+`HasCompactSupport` and gives symmetric interval bounds on topological
+support.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 3, Section 3.8.
+-/
 
 public section
 

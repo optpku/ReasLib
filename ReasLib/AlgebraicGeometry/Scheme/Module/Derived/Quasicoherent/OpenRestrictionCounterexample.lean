@@ -16,6 +16,16 @@ public import ReasLib.RingTheory.DualNumber.Residue
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.Algebra.Category.ModuleCat.AB
 
+/-!
+# Tools for open restriction of derived adjoints
+
+This module reexports the affine description of complexes with quasicoherent
+cohomology, their derived adjunctions and base change tools, and results on
+countable coproducts in derived categories. It also collects finiteness results
+for modules and dual numbers, the residue quotient of the dual numbers by
+`(ε)`, and the theory of finite scheme morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

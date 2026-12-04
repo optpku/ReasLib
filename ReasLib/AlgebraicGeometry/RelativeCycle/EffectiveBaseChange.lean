@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.RelativeCycle
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers.Effective
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.Operations
 
+/-!
+# Effective relative cycles and base change
+
+This module re-exports the relative cycle, effectiveness, and fibre cycle family
+operations modules. Relative cycles encode compatibility with specialization over
+discrete valuation rings, and effectiveness requires nonnegative coefficients on
+each fibre. The imported operations include base change and flat pullback of
+families of fibre cycles.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

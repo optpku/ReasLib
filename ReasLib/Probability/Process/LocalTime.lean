@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.BorelCantelli
+
+/-!
+# Local time at zero
+
+The local time of an integer-valued walk counts its visits to zero strictly
+before time `n`. Advancing the time by one adds the indicator that the
+walk is at zero at time `n`. For a walk with measurable coordinates under a
+finite measure, the local time is integrable and its integral is the sum
+of the earlier return probabilities.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 10.
+-/
 
 public section
 

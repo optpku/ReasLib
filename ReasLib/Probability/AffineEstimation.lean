@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -9,6 +15,19 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Probability.Notation
 public import ReasLib.Probability.Moments.CovarianceMatrix
 public import ReasLib.Probability.SquaredError
+
+/-!
+# Affine estimation of random vectors
+
+The admissible predictors of a random vector from a Euclidean observation are
+square-integrable affine functions of that observation. A minimum-variance
+linear estimator is an admissible predictor that minimizes the mean squared error.
+
+`covarianceFormulaEstimator` applies the cross-covariance matrix times the inverse
+observation covariance matrix to the centered observation, then adds the target
+mean. The module rewrites this predictor as a matrix and offset and proves that
+affine predictors of square-integrable observations are square-integrable.
+-/
 
 public section
 

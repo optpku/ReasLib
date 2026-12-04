@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Conj
@@ -8,6 +14,19 @@ import Mathlib.GroupTheory.HNNExtension
 import Mathlib.GroupTheory.PushoutI
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Logic.Equiv.List
+
+/-!
+# Embedding countable groups into groups with prescribed conjugacy
+
+Every countable group embeds in a countable group in the same universe
+in which any two elements of equal order are conjugate. This also
+applies to pairs of infinite-order elements.
+
+For each equal-order pair, the construction uses an HNN extension to
+conjugate its cyclic subgroups by a stable letter. An amalgamated
+product combines these extensions over the original group. Iterating
+this enlargement and taking the direct limit gives the desired group.
+-/
 
 namespace Group
 

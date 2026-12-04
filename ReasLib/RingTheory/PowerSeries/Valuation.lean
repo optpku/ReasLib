@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.Valuation.ValuationRing
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Formal power series and valuation rings
+
+This module re-exports univariate formal power series, module flatness, and Krull
+dimension as measured by chains of prime ideals. It also re-exports valuation
+rings, their characterization by total divisibility, and the valuation on the
+fraction field of a valuation ring.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -5,6 +11,21 @@ public import Mathlib.Probability.Kernel.Invariance
 public import ReasLib.Probability.Kernel.MarkovSemigroup
 public import ReasLib.Probability.Process.Markov.GeneratorMatrix
 public import ReasLib.Probability.Process.Markov.QMatrix
+
+/-!
+# Stationarity and Q-matrix balance
+
+The conditional balance criterion states that invariance of a
+probability measure at every time is equivalent to a zero weighted
+sum in each column of the generator. The weights are the singleton
+masses of the probability measure. The module defines this criterion
+for a Markov semigroup with a singleton Q-matrix generator and gives
+its unfolded form.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

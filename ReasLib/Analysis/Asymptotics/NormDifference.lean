@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Tactic.Ring
+
+/-!
+# Big-O bounds from differences of squared norms
+
+If the sum of two norms is eventually bounded below by a positive
+constant `c`, a Big-O bound for the difference of their squares gives
+a Big-O bound at the same scale for the difference of the norms.
+Factoring the difference of squares divides the bound constant by `c`.
+-/
 
 public section
 

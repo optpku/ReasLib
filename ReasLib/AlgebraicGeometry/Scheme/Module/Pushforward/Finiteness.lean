@@ -17,6 +17,15 @@ public import ReasLib.RingTheory.FormalFiber.Serre
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.RingTheory.KrullDimension.Basic
 
+/-!
+# Finiteness prerequisites for higher direct images
+
+This module re-exports higher direct images of module sheaves, coherence and
+support, and the construction of closed subschemes from point closures. It also
+brings together the commutative algebra of depth, Krull dimension, universal
+catenarity, and properties of formal fibers, including Serre's conditions.
+-/
+
 @[expose] public section
 
 open scoped ENat

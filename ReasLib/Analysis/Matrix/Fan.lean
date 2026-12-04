@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Matrix.DoublyStochastic
 public import ReasLib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Tactic.Ring
+
+/-!
+# Fan's trace inequality for symmetric matrices
+
+The trace pairing of two real symmetric matrices is at most the dot
+product of their ordered eigenvalue lists. Equality holds exactly
+when one orthogonal basis diagonalizes both matrices with their
+eigenvalues in the prescribed order.
+
+The proof reduces the trace pairing to the action of a doubly stochastic
+matrix formed by squaring the entries of the orthogonal change of basis.
+Rearrangement bounds and their equality conditions give the inequality
+and the common diagonalization.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 section
 

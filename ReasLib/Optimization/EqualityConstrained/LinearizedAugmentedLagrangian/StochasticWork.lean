@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticComplexity
@@ -12,6 +18,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Work bounds for the stochastic linearized augmented Lagrangian method
+
+The stochastic-gradient count charges one evaluation per sample at a SPIDER
+refresh and two per sample at an incremental update. Counting refreshes and
+bounding the rounded inner batch size gives a finite-horizon bound.
+
+With the canonical iteration budget, the gradient count is `O(ε⁻³)` as the
+positive tolerance tends to zero. Constraint evaluations, constraint Jacobian
+evaluations, and Jacobian-induced linear solves each have count `O(ε⁻²)`.
+-/
 
 public section
 

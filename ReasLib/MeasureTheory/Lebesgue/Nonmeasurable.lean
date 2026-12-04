@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Lebesgue
@@ -6,6 +12,17 @@ public import ReasLib.MeasureTheory.MeasurableSpace.Cardinality
 public import ReasLib.MeasureTheory.OuterMeasure.TwoPiece
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Nonmeasurable sets for Lebesgue outer measure
+
+On the real line, Carathéodory measurability for Lebesgue outer measure agrees
+with null measurability for Lebesgue measure. The module relates witnesses of
+nonmeasurability to strict failures of the Carathéodory splitting identity.
+It gives a subset of the closed unit interval with full outer measure and a
+complement of positive outer measure, and derives failures of finite and
+countable additivity on disjoint families.
+-/
 
 public section
 

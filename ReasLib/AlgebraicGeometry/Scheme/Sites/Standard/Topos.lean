@@ -9,6 +9,14 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
 
+/-!
+# Topoi of standard scheme sites
+
+`StandardTopology.BigTopos τ S` is the category of type-valued sheaves on the
+big site of a scheme `S` for the chosen standard topology `τ`. Its objects are
+sheaves for `overTopology τ S` on the category of schemes over `S`.
+-/
+
 @[expose] public section
 
 universe u w

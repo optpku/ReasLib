@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Exponential
@@ -6,6 +12,24 @@ public import ReasLib.MeasureTheory.Function.TestFunction
 public import ReasLib.Probability.RandomMeasure.Poisson
 public import ReasLib.Probability.RandomMeasure.Transforms
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+
+/-!
+# Laplace and characteristic transforms of Poisson point processes
+
+This module formulates the Poisson Laplace identity for nonnegative measurable
+tests and the characteristic-function identity for bounded real measurable
+tests under the required integrability hypotheses. The Laplace definitions
+use `ENNReal.toReal`, which sends infinity to zero.
+
+A measurable pushforward of the intensity acts on the Laplace functional
+by precomposition of the test. The module also proves that the corresponding
+kernel identity is preserved by a measurable image whose intensity is
+locally finite.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

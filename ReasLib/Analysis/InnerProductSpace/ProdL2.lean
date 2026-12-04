@@ -1,5 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Yijie Wang, Yunxi Duan
+-/
+
 module
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
+
+/-!
+# Products with the ℓ² norm
+
+The `L2Prod` constructions transport the norm, real inner product, and
+completeness of `WithLp 2 (E × F)` to the ordinary product type. With
+the transported norm the coordinate map is a linear isometry.
+
+For `HilbertProd2 H`, the product of `H` with the real line, the squared
+norm is `‖v‖ ^ 2 + r ^ 2` and the inner product is
+`⟪v, w⟫_ℝ + r * s`. Negation of the first coordinate can be moved between
+the arguments of the product inner product, and applying it twice
+recovers the original point.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 public section
 

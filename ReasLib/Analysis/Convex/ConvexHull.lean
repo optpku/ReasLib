@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+
+/-!
+# Suprema and convex combinations on convex hulls
+
+A convex function has the same supremum on the hull of a finite nonempty
+vertex set as on the vertices. For a quasiconvex function with values in a
+complete lattice, the same holds for the hull of an arbitrary subset of
+its domain, by convexity of sublevel sets.
+
+A weighted Minkowski sum with nonnegative weights summing to one is
+contained in the convex hull of the union of the summand sets.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 9.
+-/
 
 public section
 

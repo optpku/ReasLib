@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Series.RootTest
@@ -14,6 +20,23 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import ReasLib.Analysis.SpecificLimits.GeometricSeries
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Centered real power series
+
+`FormalPowerSeriesCenteredAt` packages the coefficients of a real series at
+a fixed center and takes its convergence radius from the corresponding scalar
+formal multilinear series. The series converges absolutely inside the radius
+and diverges outside it. The module also gives a root-limsup criterion for
+the convergence region and Abel limits at endpoints where the series is summable.
+
+The partial sums converge uniformly on smaller closed intervals. The module
+proves termwise differentiation and integration, compares the radii of the
+derived and integrated series with that of the original, and gives coefficient
+bounds for changes of center. Addition, scalar multiplication, and Cauchy
+products agree with the corresponding operations on sums inside a common
+convergence interval.
+-/
 
 @[expose] public section
 

@@ -14,6 +14,15 @@ import ReasLib.AlgebraicGeometry.Scheme.GlobalSections.Proper
 import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.ValuationRing
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Valuation
 
+/-!
+# Tools for closed descent loci of scheme modules
+
+This module re-exports closed immersions, geometric integrality, invertible modules,
+and the predicate for representing a module descent locus. The predicate characterizes
+factorization through the representing morphism by whether the base-changed module
+comes from a finite locally free module on the new base.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

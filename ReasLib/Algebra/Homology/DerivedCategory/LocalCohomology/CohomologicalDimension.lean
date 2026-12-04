@@ -15,6 +15,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Tors
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import ReasLib.RingTheory.Ideal.FiniteGeneration.Family
 
+/-!
+# Local cohomological dimension of an ideal
+
+`Ideal.LocalCohomology.HasDimensionLE` says that a bound `d ≥ -1` works if the local
+cohomology of the regular module, placed in degree zero, vanishes above `d`. The predicate
+quantifies over right adjoints to the inclusion of derived modules with ideal-power torsion
+cohomology. For a finitely generated ideal, `Ideal.LocalCohomology.dimension` is defined as
+the infimum of these integer bounds.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules

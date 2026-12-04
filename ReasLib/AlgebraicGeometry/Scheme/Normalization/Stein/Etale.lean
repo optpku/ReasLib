@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
+/-!
+# Stein factorization and étale morphisms
+
+This module collects prerequisites for studying Stein factorization of proper
+morphisms. It re-exports finite presentation for scheme morphisms, geometric
+reducedness, and the theory of étale morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

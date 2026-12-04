@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
@@ -7,6 +13,22 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Cubic remainder bounds for Newton's quadratic model
+
+On a convex domain with an `L`-Lipschitz Hessian, the absolute difference
+between the objective at `y` and the second-order Taylor model based at
+`x` is at most `(L / 6) ‖y - x‖³`. Integrating along the segment from
+`x` to `y` expresses this error in terms of the change in the Hessian.
+
+The module also gives the whole-space version for functions with a
+globally Lipschitz Hessian.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapters 1 and 4.
+-/
 
 public section
 

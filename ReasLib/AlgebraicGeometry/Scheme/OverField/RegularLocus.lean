@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.RegularLocus
 
+/-!
+# Regular loci over perfect fields
+
+This module brings together perfect fields, schemes locally of finite type over
+a field, and pointwise smoothness. It re-exports the regular and singular loci
+of a scheme, defined by the regularity of its local rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

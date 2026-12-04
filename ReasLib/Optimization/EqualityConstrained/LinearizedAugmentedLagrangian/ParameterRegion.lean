@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionParameters
+
+/-!
+# Parameter regions for base and corrected LALM
+
+Fixing the proximal and penalty parameters leaves the positive step
+radius and multiplier bound as the coordinates of each admissibility
+region. The initialized regions also impose the bounds on the initial
+multiplier and scaled constraint residual.
+
+With at least one constraint, the base region is contained in the
+corrected region at the same parameter values. The inclusion also holds
+for the initialized regions when the starting data are shared.
+-/
 
 public section
 

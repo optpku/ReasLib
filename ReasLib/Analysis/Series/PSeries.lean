@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Analysis.PSeries
+
+/-!
+# Summability of reciprocal squares
+
+The series with terms `1 / (n + 1)^2` is summable over the natural numbers.
+The result specializes Mathlib's p-series criterion to exponent two and shifts
+the index so the denominators begin at one.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 /-- The series of reciprocal squares of the positive integers is summable. -/
 public theorem one_div_nat_sq_summable_from_one :

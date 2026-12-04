@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Ziyu Wang, Zaiwen Wen, Yifan Bai, Yijie Wang, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
@@ -7,6 +13,26 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import ReasLib.Analysis.MetricSpace.Sequence
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Norms and metrics on finite ℓᵖ products
+
+Finite `PiLp` norms have coordinate power-sum formulas and satisfy Hölder's
+inequality. On real tuples, the taxicab, Euclidean, and supremum metrics admit
+explicit comparison constants and give equivalent notions of sequence convergence.
+
+For a dependent product, scaling each component by the square root of its positive
+weight turns the weighted ℓ² norm into the ordinary product norm. Repeating a
+vector in every block scales its norm by the square root of the number of blocks.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 1, 11, and 12.
+* Terence Tao, *Analysis II*, Chapter 1, Section 1.1.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 9.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 15.
+-/
 
 namespace PiLp
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Positivity
 import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+
+/-!
+# Regularity along the two-leg DFP slow curve
+
+For an invariant slow graph with the prescribed Taylor coefficients, forward
+orbits starting at sufficiently small positive scale stay near the base state
+`(0, 2, 1)`. Continuity there gives a common positive lower bound for the ten
+selected removable factors from the two legs. Along these orbits both output
+metrics have simple spectra, and the four denominators used to recover the
+canonical coordinates are uniformly bounded away from zero.
+-/
 
 public section
 

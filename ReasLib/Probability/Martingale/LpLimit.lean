@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Basic
@@ -15,6 +21,23 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Probability.Martingale.Maximal
 import ReasLib.Probability.Process.DyadicPartition
+
+/-!
+# Timewise Lᵖ limits of continuous-time martingales
+
+For `p ≥ 1`, the fixed-time `Lᵖ` limits of a sequence of martingales for a common
+filtration admit a martingale representative. Conditioning a later limit class gives
+the earlier limit class.
+
+If `p > 1` and the original martingales have almost surely continuous paths, a Doob
+maximal estimate and Borel–Cantelli give a subsequence with an almost surely continuous
+limit. The resulting martingale represents the fixed-time limit classes, and the full
+sequence converges to it in `Lᵖ` at each deterministic time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal MeasureTheory NNReal ProbabilityTheory Topology

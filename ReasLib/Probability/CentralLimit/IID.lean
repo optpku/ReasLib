@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.CentralLimitTheorem
@@ -5,6 +11,21 @@ import Mathlib.MeasureTheory.Measure.LevyConvergence
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# The central limit theorem for i.i.d. sequences
+
+The centered partial sums of independent identically distributed real random
+variables with finite, nonzero variance are standardized by dividing by the
+square root of the sum's variance. Their laws converge weakly to the standard
+Gaussian law, and their characteristic functions converge at each frequency.
+Probabilities of closed intervals, including intervals with infinite endpoints,
+converge to the integral of the standard Gaussian density over the interval.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

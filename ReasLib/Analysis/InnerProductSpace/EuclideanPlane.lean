@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma, Yi Yuan, Zichen Wang, Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -8,6 +14,21 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Uniform continuity in the Euclidean plane
+
+Euclidean distance in the real plane is bounded by the sum of the two
+coordinate distances. Pairing uniformly continuous real-valued functions
+gives a uniformly continuous map into the plane. Coordinate addition and
+subtraction are uniformly continuous on the whole plane. The product map
+fails uniform continuity, as `(t, 0)` and `(t, 1 / t)` become arbitrarily
+close while their products differ by one.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 2.3.
+-/
 
 namespace EuclideanSpace
 

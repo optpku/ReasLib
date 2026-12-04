@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# The compensated square of an Itô integral
+
+The second-moment compensator integrates the square of the integrand over
+`[0, t]) with respect to Lebesgue measure. Subtracting this compensator from the
+square of the integral process defines its compensated square. The compensator
+vanishes at time zero, and the compensated square starts at zero whenever the
+integral process does.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 public section
 

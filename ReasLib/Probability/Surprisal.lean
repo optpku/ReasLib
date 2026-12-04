@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.Basic.ENNReal.BigOperators
+
+/-!
+# Surprisal of symbols and finite words
+
+The surprisal of a symbol is the negative logarithm of its mass under a given PMF,
+with value `+∞` at zero mass. A word's probability under the product law is the
+product of the masses of its letters, so its negative log probability is the sum
+of their surprisals. The same identity is real-valued when every letter lies in
+the support of the PMF.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 @[expose] public section
 

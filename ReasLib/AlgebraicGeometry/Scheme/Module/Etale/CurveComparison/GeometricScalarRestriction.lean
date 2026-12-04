@@ -9,6 +9,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldGeometricAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedCochainTransport
 
+/-!
+# Restriction of scalars on small étale sheaves
+
+For a ring homomorphism `h : S →+* T`, `GeometricScalarRestriction.sheaves`
+takes a sheaf of `T`-modules on a scheme's small étale site to a sheaf of
+`S`-modules by restricting scalars along `h` on sections. It is the
+postcomposition functor induced by module restriction of scalars when
+that functor preserves the sheaf condition.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

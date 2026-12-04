@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.LocallyConvex.Separation
 import ReasLib.Analysis.Normed.CoordinateDual
+
+/-!
+# Linear inequalities separating a point from a convex set
+
+A point outside a closed convex set in finite real coordinate space
+strictly violates a dot-product inequality valid on the set. For the
+convex hull of a finite sample, the same inequality bounds every sample
+point and gives a positive separation margin at the excluded point.
+-/
 
 open scoped Matrix
 

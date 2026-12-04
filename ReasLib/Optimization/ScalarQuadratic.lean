@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Scalar quadratic extrema
+
+A nonpositive multiple of a squared displacement is bounded above by its
+value at the center. For the real quadratic `a t² / 2 + b t` with `a > 0`,
+the minimum on a symmetric closed interval is attained by clipping the
+unconstrained minimizer `-b / a` to the interval.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 9.
+-/
 
 public section
 

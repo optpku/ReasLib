@@ -13,6 +13,19 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Open images under group scheme multiplication
+
+For a group scheme `G` over a field `k`, left multiplication by a `T`-valued
+point is an open map from `T ×ₖ G` to `G`. In particular, for an open subscheme
+`U` of `G`, the image of `T ×ₖ U` under this map is open.
+
+The image on underlying scheme points of a group scheme homomorphism contains
+the identity and is stable under inversion. If this image is open, the constant
+identity map from the spectrum of any residue field of `G` factors through
+the corresponding open subscheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

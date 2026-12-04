@@ -19,6 +19,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Section
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension.Infinitesimal
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction.Composition
 
+/-!
+# Sheaves of modules over first-order thickenings
+
+This module re-exports exactness and change-of-scalars tools for sheaves of modules
+on ringed sites. These include restriction of scalars, tensor products and their
+section maps, and the kernel ideal of a square-zero thickening as a module over
+the quotient ring sheaf. It also re-exports the infinitesimal map for mixed-scalar
+extensions over a locally surjective square-zero thickening.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

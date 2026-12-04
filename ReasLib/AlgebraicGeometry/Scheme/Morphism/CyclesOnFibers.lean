@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.CycleGroup
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Support
 
+/-!
+# Dimension for cycles on scheme fibers
+
+For a locally finite type morphism and a point of its target,
+`Scheme.Hom.fiberCycleDimension` gives an integer-valued dimension on points of the
+scheme-theoretic fiber. It applies the relative dimension function to the fiber over
+the spectrum of the target point's residue field with base dimension zero. The value
+at a fiber point is the transcendence degree of its residue field over that base field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

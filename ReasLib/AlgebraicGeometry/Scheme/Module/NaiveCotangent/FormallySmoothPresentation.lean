@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.Transitivity
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallySmooth.NaiveCotangent
 
+/-!
+# Imports for formally smooth presentations of the naive cotangent complex
+
+This module brings together two-term complexes, conormal sequences for
+immersions, and the cotangent interfaces for immersions, composition, and
+formally smooth morphisms. These are the ingredients of a presentation by
+the conormal sheaf of an immersion into a formally smooth scheme and the
+pullback of the ambient relative differentials.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

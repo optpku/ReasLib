@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 public import Mathlib.Topology.MetricSpace.Polish
+
+/-!
+# Borel measurability of products
+
+Closed lower orthants generate the product σ-algebra on a finite product of real lines.
+The proof uses the countable spanning family of closed lower rays with rational endpoints.
+A map into such a product is therefore measurable exactly when the preimage of every closed
+lower orthant is measurable. The module also identifies the Borel σ-algebra of a countable
+product of Polish spaces with the product σ-algebra and records that the product is Polish.
+-/
 
 open Set MeasurableSpace
 

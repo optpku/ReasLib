@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 import Mathlib.Tactic.Linarith
@@ -7,6 +13,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantCoefficients
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
+
+/-!
+# Lower determinant positivity on `[-11/16, -5/8]`
+
+After substituting `x = (-11 + t) / 16`, the certificate compares integer Horner
+encodings to verify the degree-512 Bernstein expansion with denominators cleared.
+Its strictly positive Bernstein weights prove strict positivity of the rational
+lower determinant on the closed interval.
+-/
 
 @[expose] public section
 

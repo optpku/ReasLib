@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -7,6 +13,22 @@ import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The theta body of a graph
+
+The theta body consists of vertex vectors that admit a positive semidefinite
+matrix witness. The distinguished entry is one, the distinguished row and the
+vertex diagonal recover the vector, and entries on graph edges vanish. Stable-set
+indicators have rank-one witnesses, and convexity extends these witnesses to
+the stable-set polytope. Positive semidefiniteness also gives the clique bounds,
+placing the theta body inside the clique relaxation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.2.
+-/
 
 open scoped BigOperators
 

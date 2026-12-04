@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Pushout.AdmissibleSpan.StructureM
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.RingTheory.Pullback.FiniteType
 
+/-!
+# Admissible pushout tools for finite-type questions
+
+This module re-exports the admissible-span pushout API, Mathlib's theory of
+Noetherian schemes, and the finite-type ring pullback module. The ring-theoretic
+setting is the pullback of algebras over a common quotient, the affine
+counterpart of a scheme pushout.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
@@ -6,6 +12,23 @@ public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Moments.Variance
 public import ReasLib.Probability.Expectation
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Arrays of real random variables
+
+A real random-variable array has a finite row at each natural-number index. The row
+length may vary with the index. The module defines the measurable sum of each row
+and its law under a probability measure.
+
+The predicates on arrays express independence within each row, centering of every
+entry, and normalization by requiring the variances in each row to sum to one.
+For a null array, the entries are centered and the largest tail probability in a row
+tends to zero at each fixed positive threshold.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

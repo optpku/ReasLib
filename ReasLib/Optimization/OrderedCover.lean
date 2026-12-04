@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.PureIntegerLinearProgram
 public import ReasLib.Optimization.MixedIntegerProgram
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
+
+/-!
+# Ordered-cover linear and integer programs
+
+The ordered-cover model minimizes a linear cost in a shared scalar and a vector
+of individual contributions. All coordinates are nonnegative, and the shared
+scalar plus each individual contribution must meet its covering bound. The module
+characterizes feasible points and attained costs for the continuous, all-integer,
+and mixed-integer variants, and gives a four-variable pure integer example.
+-/
 
 open scoped BigOperators IntegerVectorNotation Matrix MixedIntegerNotation
 

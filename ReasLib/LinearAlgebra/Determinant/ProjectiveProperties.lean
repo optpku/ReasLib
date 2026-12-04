@@ -13,6 +13,20 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Mathlib.LinearAlgebra.TensorProduct.Free
 
+/-!
+# Determinant properties for finite projective modules
+
+The determinant of an endomorphism of a finite projective module over a commutative
+ring is multiplicative under composition and commutes with extension of scalars.
+Extending a split finite free presentation gives a split presentation over the new
+ring, and lifting the extended endomorphism agrees with extending the original lift
+up to the canonical coordinate isomorphism.
+
+## References
+
+* The Stacks Project, Chapter 111.
+-/
+
 @[expose] public section
 
 universe u v w

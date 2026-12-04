@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.Constraints.MixedCut
+
+/-!
+# Cutting-plane executions for mixed-integer linear programs
+
+The initial relaxation contains the mixed-integer feasible set. Each stage
+records an optimal basic solution of its relaxation. If that solution is
+feasible for the original program, the stage returns it as an optimum.
+Otherwise a valid cut excludes the current solution, and the next relaxation
+is the intersection of the current one with the cut halfspace.
+
+The execution predicate packages these initial and stagewise conditions.
+-/
 
 open scoped Matrix MixedIntegerNotation IntegerVectorNotation
 

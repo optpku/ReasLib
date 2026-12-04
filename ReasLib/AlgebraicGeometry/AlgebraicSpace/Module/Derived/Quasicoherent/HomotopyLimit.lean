@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.GlobalSections.Abelian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.RightAdjoint
 
+/-!
+# Sequential homotopy limits and quasi-coherent cohomology
+
+This module re-exports the definition of a sequential homotopy limit via a
+distinguished triangle built from the product of the terms. The other imports
+cover cohomological boundedness, closure properties of derived subcategories
+defined by their cohomology, affine algebraic spaces, abelian-valued derived
+global sections, and the framework for right adjoints.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

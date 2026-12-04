@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.Module
+
+/-!
+# Telescoping of the two-leg center displacement
+
+For two planar legs with an orthogonal intermediate frame `F`, the center
+displacement is the sum of the two step displacements minus the net gradient
+increment, all expressed in the initial frame. If the gradient increments are
+`A₀ s₀` and `A₁ s₁` in the respective frames, telescoping expresses the center
+displacement as `(s₀ - A₀ s₀) + F (s₁ - A₁ s₁)`. In particular it vanishes
+under identity controls.
+-/
 
 public section
 

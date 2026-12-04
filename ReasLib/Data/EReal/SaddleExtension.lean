@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import ReasLib.Data.EReal.SaddlePoint
+
+/-!
+# Signed-infinity extensions of saddle payoffs
+
+A real payoff on `C × D` extends to the ambient product by assigning positive
+infinity on `C × Dᶜ`, negative infinity on `Cᶜ × D`, and an arbitrary fallback
+where both coordinates lie outside the domain.
+
+For nonempty subsets of finite-dimensional real coordinate spaces, the extension
+preserves the row infima on `C` and the column suprema on `D`. It preserves
+the maximin and minimax values, and its saddle points are exactly the saddle
+points of the restricted payoff viewed in the ambient product.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 36.
+-/
 
 @[expose] public section
 

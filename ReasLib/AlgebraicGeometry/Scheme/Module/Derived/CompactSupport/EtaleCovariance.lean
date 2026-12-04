@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.OpenRestriction
 
+/-!
+# Étale pullback and open restriction for compact support
+
+This module re-exports the étale pullback and compactly supported open
+restriction modules. These bring together pullback in the coherent and
+quasi-coherent settings and restriction along open immersions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

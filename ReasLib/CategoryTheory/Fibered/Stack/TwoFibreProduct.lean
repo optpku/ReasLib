@@ -12,3 +12,12 @@ public import ReasLib.CategoryTheory.Fibered.Stack.TwoFibreProduct.Pseudofunctor
 public import ReasLib.CategoryTheory.Fibered.Stack.TwoFibreProduct.Thin
 public import ReasLib.CategoryTheory.Fibered.Stack.PseudoPullback.Faithful
 public import ReasLib.CategoryTheory.Fibered.Stack.PseudoPullback.Equivalence
+
+/-!
+# Two-fibre products of stacks in groupoids
+
+This module collects the canonical two-fibre product of stacks in groupoids, its
+pseudopullback universal property, and its pseudofunctoriality on cospans. It re-exports
+closure results for discrete and thin fibres, as well as results on faithfulness and
+equivalences in bilimit pseudopullbacks.
+-/

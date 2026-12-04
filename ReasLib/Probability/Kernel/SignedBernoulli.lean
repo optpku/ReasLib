@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MapWithInput
@@ -8,6 +14,20 @@ import Mathlib.Probability.Kernel.CondDistrib
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A signed Bernoulli kernel
+
+The kernel chooses `1` or `-1` by comparing a uniform draw on the unit interval
+with `(x + 1) / 2` clipped to that interval. Its mean equals `x` on `[-1, 1]`.
+For an almost surely bounded observable with values in that interval, this gives
+a signed kernel with the prescribed mean and a signed variable on a product
+extension whose conditional expectation recovers the observable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

@@ -12,6 +12,15 @@ public import ReasLib.RingTheory.FormalFiber.CohenMacaulay
 public import ReasLib.RingTheory.FormalFiber.PRing
 public import ReasLib.RingTheory.FormalFiber.Serre
 
+/-!
+# Formal fibers and local cohomology
+
+This module re-exports the local cohomology imports for Gorenstein rings and
+the theory of universally catenary rings. It also exposes the `P`-ring
+condition on fibers of completed local rings, along with Cohen–Macaulayness
+and Serre's condition `(S_n)` as properties of formal fibers.
+-/
+
 @[expose] public section
 
 open CategoryTheory

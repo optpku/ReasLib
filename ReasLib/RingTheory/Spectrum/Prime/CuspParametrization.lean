@@ -14,6 +14,15 @@ public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# A localized parametrization of the plane cusp
+
+Over a commutative ring `k`, `Cusp.cuspAway k` is the polynomial ring
+`k[t]` with `t - 1` inverted. The algebra map `Cusp.cuspHom` sends the
+coordinate functions `x` and `y` to `t ^ 2` and `t ^ 3`, respectively,
+so their images satisfy the cusp equation `y ^ 2 = x ^ 3`.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Yifan Bai
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Gradient descent iterates
+
+The gradient method starts from a prescribed point and subtracts the current step
+size times the gradient at each iteration. The recurrence uniquely determines the
+trajectory. With a constant step size, the iterates are repeated applications of the
+same map, so a tail can be restarted from any iterate. The constant-step recurrence
+is also the forward Euler discretization of the negative-gradient flow.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 1.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapters 3 and 8.
+-/
 
 @[expose] public section
 

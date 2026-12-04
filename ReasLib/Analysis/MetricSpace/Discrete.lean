@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Ziyu Wang, Zaiwen Wen, Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Yi Yuan
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.Sequence
@@ -6,6 +12,21 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Topology.Compactness.Compact
+
+/-!
+# The discrete metric
+
+The discrete metric has distance zero on equal points and one on distinct points.
+Balls of radius one half are singletons, convergence to a point is eventual equality
+to it, and Cauchy sequences are eventually constant. The space is complete and
+bounded, and its compact subsets are exactly the finite ones. Every open cover of a
+subset has the uniform radius one half for balls about its points.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapters 1 and 2.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 7.4.
+-/
 
 @[expose] public section
 

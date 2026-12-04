@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.Normed.Operator.Banach
+
+/-!
+# Restriction to the orthogonal complement of the kernel
+
+A continuous linear map restricts to an injection from the orthogonal
+complement of its kernel into its range. If the domain is complete,
+orthogonal decomposition shows that the restriction is onto the range,
+giving a linear equivalence. If the range is also complete, this is a
+continuous linear equivalence.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 public section
 

@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gateaux
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Gâteaux differentiability of the norm at the origin
+
+The right-hand directional derivative of the norm at zero in direction `y` is `‖y‖`.
+The directions `y` and `-y` give the same positive value when `y` is nonzero, so
+these derivatives cannot be represented by a continuous linear functional. Thus the
+norm on a nontrivial real inner-product space is not Gâteaux differentiable at zero.
+-/
 
 public section
 

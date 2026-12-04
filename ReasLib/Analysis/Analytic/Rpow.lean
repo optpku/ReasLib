@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+/-!
+# Real powers of positive analytic functions
+
+If a real-valued function on a real normed space is analytic and positive at a
+point, raising it to a constant real power preserves analyticity there. Near
+the point the power is the exponential of the exponent times the logarithm
+of the function.
+-/
 
 public section
 

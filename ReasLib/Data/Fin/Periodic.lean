@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Data.Fin.Basic
+
+/-!
+# Periodic extension of finite vectors
+
+For a positive length `n`, `Fin.periodicIndex` reduces an integer index modulo `n`.
+It fixes indices in the original range, respects subtraction of finite indices, and
+is invariant under adding a full period. `Function.periodicExtension` uses this
+reduction to extend a vector on `Fin n` to an integer-indexed sequence of period
+`n` that agrees with the vector on its original range.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

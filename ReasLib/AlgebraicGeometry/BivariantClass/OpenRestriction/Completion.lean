@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.BivariantClass.Composition
 
+/-!
+# Finite support for open restriction of bivariant classes
+
+This module re-exports bivariant composition and gives an internal
+direct-sum lemma. A family with finite support determines an element of the
+direct sum by summing over its nonzero indices. The lemma shows that each
+coordinate recovers the value of the original family.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

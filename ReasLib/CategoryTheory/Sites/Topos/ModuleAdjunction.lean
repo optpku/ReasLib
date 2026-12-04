@@ -9,6 +9,16 @@ module
 public import ReasLib.CategoryTheory.Sites.Topos.InternalModule
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 
+/-!
+# Component maps of internal module morphisms
+
+Let `R` be a sheaf of rings on a site. For two sheaves of `R`-modules,
+`CategoryTheory.Sheaf.InternalModule.underlyingApp` evaluates a morphism between
+their underlying sheaves of types at an object of the site. The resulting
+function is expressed between the carriers of the original section modules, so
+their module instances remain available to typeclass inference.
+-/
+
 @[expose] public section
 
 open CategoryTheory

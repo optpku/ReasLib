@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Fin.Tuple.Reflection
+
+/-!
+# LDL pivots for rational lower storage bounds
+
+This module checks the diagonal and lower-column recurrences for the
+matrices used to bound the storage quadratic form from below. The checks
+give positive pivots with bound `1 / 10000000` at the lower endpoints of
+cases one through three and at the upper endpoint of case three.
+-/
 
 public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.ResiduallyFinite
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import ReasLib.RingTheory.Jacobson.FiniteType
+
+/-!
+# Residual finiteness of special linear subgroups
+
+Every finitely generated subgroup of the special linear group over a field is
+residually finite. The entries of a finite generating set generate a coefficient
+ring over the integers. For each nonidentity element, a maximal ideal with finite
+residue field can be chosen so that reduction preserves an entry that differs
+from the identity matrix.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 3.
+-/
 
 public section
 

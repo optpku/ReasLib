@@ -7,6 +7,22 @@ Authors: Chenyi Li
 module
 public import Mathlib.Analysis.Convex.Function
 import Mathlib.LinearAlgebra.AffineSpace.Ordered
+
+/-!
+# Strict quasiconvexity
+
+A function on a convex set is strictly quasiconvex when its value at an
+interior point of a segment with distinct endpoints is strictly below the
+larger endpoint value. This gives uniqueness of a minimizer whenever one
+exists. On an ordered module, a strictly increasing or strictly decreasing
+function on a convex set satisfies the strict quasiconvex inequality.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapters 10 and 11.
+-/
+
 public section
 open Set
 

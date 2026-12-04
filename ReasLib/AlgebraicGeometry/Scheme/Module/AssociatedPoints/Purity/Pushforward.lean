@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Rel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Relative.Pushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Operations
 
+/-!
+# Purity and pushforward
+
+This module gathers purity and the pushforward contexts for quasi-coherent
+modules under finite morphisms and for relative weakly associated points. It
+also re-exports finite type morphism operations, including stability under
+composition and base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

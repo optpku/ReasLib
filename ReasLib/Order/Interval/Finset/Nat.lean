@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# The finite initial interval of natural numbers
+
+`Finset.iicOrderIsoFin` identifies the elements of the finite interval `Iic n` with
+`Fin (n + 1)`. In both directions it keeps the underlying natural number and
+converts between being at most `n` and being strictly less than `n + 1`.
+-/
 
 public section
 

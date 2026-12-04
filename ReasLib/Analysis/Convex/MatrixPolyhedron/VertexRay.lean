@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ExtremeGenerators
@@ -5,6 +11,20 @@ import ReasLib.Analysis.Convex.FiniteCombination
 import ReasLib.Analysis.Convex.FinitelyGeneratedCone
 import ReasLib.Geometry.Convex.Cone.Hull
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lifted vertex and ray representation of a polyhedron
+
+A point of a nonempty pointed polyhedron is a convex combination of its vertices
+plus a conic combination of representatives of its extreme recession rays.
+With vertex columns `V` and ray columns `R`, the lifted system imposes
+`x = V λ + R μ`, nonnegative weights, and a unit sum for the vertex weights.
+Projection onto `x` recovers the original polyhedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 3.18.
+-/
 
 public section
 

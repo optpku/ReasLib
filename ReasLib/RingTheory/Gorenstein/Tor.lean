@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Tor.Notation
 public import ReasLib.Algebra.Module.Injective.Hull
 public import ReasLib.RingTheory.Gorenstein.Local
 
+/-!
+# Module Tor and injective hulls
+
+This module re-exports notation for the module Tor functors and the definition
+of injective hulls as essential embeddings into injective modules. It also
+re-exports Gorenstein local rings, residue fields of local rings, and the
+basic theory of Krull dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

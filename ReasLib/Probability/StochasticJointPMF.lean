@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Stochastic
 public import ReasLib.Probability.ExpectationMaximization
 import Mathlib.Basic.ENNReal.BigOperators
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Joint laws from a column-stochastic matrix
+
+A prior probability vector `f` on hidden states and a column-stochastic matrix `K`
+determine a joint mass function with mass `K i j * f j` at hidden state `j` and
+observation `i`. Its observed marginal is the matrix-vector product `K f`. Varying
+`f` over the standard simplex gives a family of joint laws whose observed masses
+are used by discrete expectation maximization.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

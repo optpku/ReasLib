@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import ReasLib.AlgebraicGeometry.WeilCohomology.ChernTheory
 
+/-!
+# Scalar extension imports for Chern theory
+
+This module re-exports Chern theory in Weil cohomology, base change of schemes
+over field spectra, and pullback on Picard groups. It also exposes the maps on
+tensor products used to extend coefficients.
+-/
+
 @[expose] public section
 
 noncomputable section

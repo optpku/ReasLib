@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Open separations of disconnected subsets
+
+A nonempty subset of a pseudometric space is disconnected precisely when it
+can be covered by two ambient open sets whose intersections with the subset
+are nonempty and disjoint. The characterization follows from the definition
+of preconnectedness and the nonemptiness hypothesis.
+-/
 
 public section
 

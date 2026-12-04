@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,19 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Analyticity
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Analyticity
+
+/-!
+# The second-leg low-gradient quotient
+
+The numerator is the dot product of the canceled second-leg gradient with the
+unnormalized low eigenvector of the output metric. The denominator is the
+normalization of that eigenvector. Both are analytic at `(0, 2, 1)`, and the
+denominator is one there, so it stays nonzero nearby.
+
+The frame-entry and coordinate identities identify the low gradient factor
+with this quotient, allowing its transverse derivative to be computed from
+the numerator and denominator.
+-/
 
 public section
 

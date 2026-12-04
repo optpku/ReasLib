@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -11,6 +17,19 @@ import ReasLib.Optimization.IntegerProgramming.KnapsackCoverFacets
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
+
+/-!
+# Extended knapsack cover inequalities
+
+For a binary knapsack cover, the extension adjoins items whose weight is at least
+the largest weight in the cover. The extended inequality bounds the sum of the
+selected coordinates in this extension by the original cover cardinality minus one.
+
+For positive weights in descending order and bounded by the capacity, a Chvátal
+rounding presentation proves validity. When the cover is minimal, tight binary
+points span the kernel of the supporting functional through their differences,
+so the equality face is a facet of the knapsack polytope.
+-/
 
 @[expose] public section
 

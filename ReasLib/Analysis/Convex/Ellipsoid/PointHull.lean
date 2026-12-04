@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
 public import ReasLib.Analysis.Convex.Ellipsoid.Radius
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
+
+/-!
+# Convex hull of an ellipsoid and a point
+
+The one-sided ellipsoid hull is the convex hull of a centered ellipsoid and one point.
+For a positive-definite matrix `G`, the ellipsoid with shape matrix `G⁻¹` is the unit
+ball of the norm induced by `G`. The support of the hull in each direction is the
+maximum of the ellipsoid's support and the inner product with the added point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 7.
+-/
 
 public section
 

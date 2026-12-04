@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+/-!
+# Measurable sections of products
+
+Fixing either coordinate in a product gives a measurable map from the other
+factor into the product. Pulling a measurable set back along this map gives a
+measurable section, and composing a measurable function with it gives a
+measurable function of the remaining coordinate.
+-/
 
 public section
 

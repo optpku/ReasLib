@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -9,6 +10,19 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
+
+/-!
+# Wedges of pointed topological spaces
+
+A pointed space is represented by a map from the terminal space in `TopCat`. This file shows
+that the coproduct of a family of pointed spaces, when it exists, is a wide pushout in `TopCat`
+of the basepoint maps. Thus continuous maps from the summands to a space that agree at the
+basepoints uniquely determine a continuous map from the wedge.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 2, Section 8.
+-/
 
 public section
 

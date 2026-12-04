@@ -8,7 +8,22 @@ import Mathlib.Tactic.Module
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.Algebra.Module.Basic
 
+/-!
+# Convergence of the reduced ADMM iterates
+
+For two closed proper convex block objectives, a feasible reference pair
+with a common supporting subgradient provides a center for the reduced
+orbit. For a positive relaxation factor below `3/2` or one admitting
+a finite-memory certificate, the normalized state is bounded and its
+residuals are square-summable.
+
+Convergence of the normalized state gives limits for the second block and
+multiplier in the original coordinates. The vanishing residual gives the
+first-block limit, and the two limiting blocks sum to zero.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

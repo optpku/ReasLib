@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import ReasLib.Optimization.IntegerProgramming.EuclideanStep
+
+/-!
+# Matrix products for the integer Euclidean algorithm
+
+For a nonzero integer pair, a finite sequence of floor-remainder steps
+takes its row vector to one with second entry zero. The ordered product of
+the step matrices implements this transformation, and the absolute value
+of the terminal first entry is the gcd of the input pair. Each step matrix
+has determinant minus one, so the product has an integer two-sided inverse.
+-/
 
 @[expose] public section
 

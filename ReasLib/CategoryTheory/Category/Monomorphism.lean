@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.Category.Basic
 
+/-!
+# Composition of monomorphisms
+
+In any category, the composite of two monomorphisms is a monomorphism. Indeed,
+an equality after composing with both morphisms can be cancelled first against
+the second morphism and then against the first. `CategoryTheory.Mono.comp`
+exposes this result using Mathlib's `CategoryTheory.mono_comp`.
+-/
+
 @[expose] public section
 
 universe u v

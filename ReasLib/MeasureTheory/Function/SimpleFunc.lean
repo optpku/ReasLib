@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Basic.Countable.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Simple functions and indicator expansions
+
+A measurable function with finite range defines a simple function by
+taking its singleton fibers. For an additive codomain, this yields a
+finite sum of constants times indicators of disjoint measurable sets.
+For extended nonnegative values, the lower integral is the corresponding
+sum of constants weighted by the measures of the sets.
+
+A measurable extended nonnegative function is the supremum of its
+increasing simple approximations. Expanding the increments of those
+approximations gives a countable sum of weighted measurable indicators.
+-/
 
 public section
 

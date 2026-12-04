@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Set.Lattice.Bounded
@@ -5,6 +11,14 @@ public import Mathlib.Data.Set.Lattice.Disjoint
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Data.Set.Lattice.Order
+
+/-!
+# Intersections of families of sets
+
+`Set.biInter` intersects the sets in an indexed family over a specified subset of
+the index type. A point in an indexed intersection belongs to every member of
+the family, so a nonempty intersection implies that each member is nonempty.
+-/
 
 universe u v
 

@@ -12,6 +12,16 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Complement
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 
+/-!
+# Étale sections with support in a closed subscheme
+
+For a closed immersion `i : Z ⟶ X` with open complement `j`, the sheaf
+of sections supported on `Z` is the kernel of the unit map
+`F ⟶ j_* j^* F` for an abelian sheaf `F` on the small étale site of
+`X`. This module defines that kernel functor and its inclusion into
+`F`, as well as its inverse image on the small étale site of `Z`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

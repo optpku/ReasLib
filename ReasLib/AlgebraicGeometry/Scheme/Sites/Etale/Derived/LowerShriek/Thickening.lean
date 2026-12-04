@@ -12,6 +12,16 @@ public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.GroupTheory.Torsion
 
+/-!
+# Thickening comparison setup for étale pushforward with compact support
+
+This file sets up a comparison for two schemes over a common base related
+by a thickening. It records the assumptions for computing compactly supported
+pushforward from a compactification of each scheme, and the exactness
+hypotheses for inverse image on étale module sheaves along the map between
+the sources.
+-/
+
 @[expose] public section
 
 open CategoryTheory

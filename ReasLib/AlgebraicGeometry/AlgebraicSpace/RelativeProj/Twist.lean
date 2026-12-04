@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.GradedMap
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
 
+/-!
+# Local charts for twist presentations of relative Proj
+
+For an algebraic space `X` over a scheme `S`, a Zariski open of an object of the small
+étale site of `X` gives an open immersion over `S`. Given an affine open of an étale atlas,
+`chartFibreOver` pulls back the local relative Proj to that open. The fibre maps into the
+twist space through the local cover, and its inclusion and projection to the base open
+form a commutative square over `S`.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Opposite
 open CategoryTheory.Limits

@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.AlgebraicGeometry.Crystalline.ZariskiComparison
 
+/-!
+# Abelian pushforward imports for crystalline sites
+
+This module collects the crystalline and Zariski comparison imports with
+the theory of abelian sheaves and total right-derived functors. The
+derived-functor imports provide a construction using K-injective resolutions
+for functors with a Grothendieck abelian source.
+-/
+
 @[expose] public section
 
 noncomputable section

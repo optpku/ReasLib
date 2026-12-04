@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection.BaseChange
 
+/-!
+# Base change for derivations into quotient differentials
+
+If a map between two targets of Kähler differentials commutes with the canonical
+base-change map on Kähler differentials, it also intertwines the derivations into
+those targets. The compatibility follows by evaluating the square on the universal
+differential of an element of the original algebra.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

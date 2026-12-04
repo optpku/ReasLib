@@ -9,6 +9,19 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+/-!
+# Cyclicity from bounds on torsion subgroups
+
+Let `A` be an abelian group whose exponent divides `n`. If for every divisor
+`d` of `n` the subgroup killed by `d` has at most `d` elements, then `A` is
+finite and cyclic, and its order divides `n`. The module also gives the
+cyclicity conclusion when the torsion cardinalities are specified by equalities.
+
+## References
+
+* The Stacks Project, Fields, Roots of unity ([Tag 09HX](https://stacks.math.columbia.edu/tag/09HX)).
+-/
+
 @[expose] public section
 
 universe u

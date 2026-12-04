@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Order.Minimizer
@@ -7,6 +13,21 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Adding a convex inequality to a maximization problem
+
+Suppose a concave objective has a unique maximizer under one convex inequality.
+If the maximizer satisfies a second convex inequality, it remains the unique
+maximizer with both constraints. If it violates the second inequality, the new
+maximizer set agrees with the maximizer set on the zero-level slice of that
+constraint. In the latter case, a feasible point that satisfies the second
+inequality strictly can be improved by moving to the slice.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

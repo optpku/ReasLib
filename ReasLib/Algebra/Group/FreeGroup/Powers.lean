@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Group.FreeGroup.Basis
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+
+/-!
+# Powers of cyclically reduced elements in free groups
+
+If the reduced word for a free-group element is cyclically reduced, the reduced
+word for its `n`th natural power is the concatenation of `n` copies of that word.
+Its reduced-word length is therefore `n` times the original length. The length
+formula also holds for a cyclically reduced representative relative to a chosen
+free basis.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -15,6 +21,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.EnergyConvergence
 public import ReasLib.Optimization.Algorithms.ADMM.PotentialDescent
 public import ReasLib.Optimization.Algorithms.ADMM.Scheme
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Context
+
+/-!
+# Subgradient and energy estimates for convex ADMM
+
+The estimates use errors measured from a KKT point and two quadratic
+potentials. The first potential controls the multiplier error and the
+image of the second-block error. The second adds a weighted squared
+feasibility residual.
+
+The block minimization conditions supply subgradients at the iterates.
+Monotonicity against the KKT subgradients and between successive
+second-block subgradients bounds the cross terms in the energy descent
+calculation.
+-/
 
 noncomputable section
 

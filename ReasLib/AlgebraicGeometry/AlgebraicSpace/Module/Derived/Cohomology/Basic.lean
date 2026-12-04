@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Basic
 
+/-!
+# Cohomology of derived modules on algebraic spaces
+
+This module reexports the basic derived-module imports for algebraic spaces. They bring together
+abelian categories of sheaves of modules, limits of quasi-coherent modules, and the derived-category
+framework for requiring cohomology objects to lie in a specified subcategory.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory

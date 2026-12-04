@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Noetherian
 public import ReasLib.RingTheory.Depth
 public import ReasLib.Topology.KrullDimension.Local
 
+/-!
+# Finite étale covers near zero schemes of ample sections
+
+This module gathers the restriction theory for finite étale covers on open
+neighborhoods of a closed subscheme, purity for punctured local spectra,
+and connectedness results for zero schemes of ample sections. It also
+re-exports tools for étale fundamental groups, depth, and local Krull dimension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

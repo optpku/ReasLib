@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 public import ReasLib.RingTheory.Catenary.Field
 
+/-!
+# Total Chow groups in Gysin theory over a field
+
+This module re-exports total relative Chow groups, which assemble the Chow
+groups in all integer degrees, together with the Gysin interfaces for regular
+immersions. The imports also give the scheme-over-a-field setting and the
+universal catenarity of fields and their spectra.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

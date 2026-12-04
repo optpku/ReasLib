@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Base
 public import ReasLib.AlgebraicGeometry.Crystalline.StructureSheaf
 
+/-!
+# Base and structure sheaf imports for crystalline sites
+
+This module collects the prime-local divided-power base data and the imports
+for the crystalline structure sheaf. The latter bring in the crystalline site
+and pushforward of module sheaves along continuous functors.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

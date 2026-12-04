@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
@@ -8,6 +14,19 @@ public import ReasLib.Analysis.Convex.ProperFunction
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Semicontinuity.Defs
 import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# The Kurdyka–Łojasiewicz inequality at noncritical points
+
+When zero is outside the limiting subdifferential, the closed graph in
+point, value and subgradient coordinates gives a positive lower bound on
+the slope for nearby points with nearby objective values. The reciprocal
+of that bound scales a linear desingularizer for a real-valued objective.
+
+For a proper lower semicontinuous Euclidean objective allowed to take
+`⊤`, the module proves the pointwise inequality at noncritical points in
+the domain of the limiting subdifferential.
+-/
 
 @[expose] public section
 

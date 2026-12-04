@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealShe
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.SmoothSurface
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Intersection.Number
 
+/-!
+# Curves on smooth surfaces and intersection numbers
+
+This module collects the public imports for treating curves on smooth surfaces
+as effective Cartier divisors. The imports cover the ideal-sheaf presentation
+of effective Cartier divisors and the numerical-polynomial and finite-difference
+formulations of intersection numbers for invertible modules on closed subschemes
+proper over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

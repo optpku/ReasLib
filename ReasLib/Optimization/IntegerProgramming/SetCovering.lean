@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.Blocker
@@ -9,6 +15,22 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Set covering and blockers
+
+A binary vector satisfies the incidence-matrix covering constraints exactly when its support
+meets every set in the given family. The support-minimal feasible vectors are the
+characteristic vectors of the minimal transversals, which form the blocker.
+
+For a blocking pair and nonnegative weights, the module relates the covering problem to
+minimum-weight selection from a family whose minimal members form the other side of the pair.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.3.
+-/
 
 open scoped BigOperators
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
@@ -6,6 +12,23 @@ public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Analysis.Convex.Mul
 public import ReasLib.Analysis.Convex.Sublinear.EReal
 import Mathlib.Tactic.Linarith
+
+/-!
+# Examples of real and extended-real convex functions
+
+The one-variable examples include exponentials, powers on the positive or
+nonnegative half-line, the negative logarithm, and the reciprocal square
+root of a positive constant minus the square of the variable. The restricted
+functions are extended by positive infinity outside their domains.
+
+A separate example gives an improper convex function taking both infinite
+values and also a finite value. The absolute value gives a convex, positively
+homogeneous function that fails to be linear.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
@@ -7,6 +13,21 @@ public import ReasLib.Probability.Kernel.Consistency
 import Mathlib.Data.Fin.Pigeonhole
 import Mathlib.Probability.Kernel.Composition.Lemmas
 import ReasLib.Order.Interval.Finset.Nat
+
+/-!
+# Finite-dimensional laws from transition kernels
+
+Along a finite increasing chain of times, successive transitions define a
+kernel from the starting state to the space of finite histories. An initial
+measure then gives the joint law on those histories. For Markov transitions,
+forgetting the terminal coordinate gives the law on the prefix. If the
+transitions are also consistent, projecting to any increasing subchain that
+retains the initial time gives the law on that subchain.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 14 and 17.
+-/
 
 set_option backward.isDefEq.respectTransparency false
 

@@ -12,6 +12,16 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Valuation.ValuationRing
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Submersive
 
+/-!
+# The localization–quotient coproduct over a spectrum
+
+For a commutative ring `A` and a prime ideal `p`, this module defines the coproduct
+of the spectra of `Aₚ` and `A/p` over `Spec A`. Its structure morphism is
+induced by the localization and quotient homomorphisms. On points, the two
+summands give the primes contained in `p` and the primes containing `p`,
+respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.LpConvergence
@@ -14,6 +20,17 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.IndicatorConstPointwise
+
+/-!
+# Convergence of indicator sequences
+
+Indicators of measurable sets converge in mean to zero exactly when each set
+has finite measure and their measures tend to zero. The typewriter sequence
+sweeps through the dyadic subintervals of the unit interval and converges to
+zero in mean and in local measure, while pointwise convergence fails there.
+Indicators of intervals escaping to infinity converge pointwise and in local
+measure but retain unit `L¹` norm.
+-/
 
 open Filter
 open scoped ENNReal Topology

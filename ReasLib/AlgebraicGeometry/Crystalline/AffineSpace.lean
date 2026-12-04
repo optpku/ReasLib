@@ -20,6 +20,15 @@ public import ReasLib.RingTheory.Kaehler.DeRham.PadicPolynomial
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 
+/-!
+# Affine space over the residue field of the p-adic integers
+
+This module sets up affine space over `𝔽_p` for crystalline cohomology over
+`Spec ℤ_[p]`. It defines the ideal sheaf associated to the principal ideal `(p)`
+and the structure morphism from the p-adic base to the spectrum of the integers
+localized at `p`.
+-/
+
 @[expose] public section
 
 noncomputable section

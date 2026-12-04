@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 
+/-!
+# A low-degree fork for cosimplicial objects
+
+For a cosimplicial object `S`, `lowDegreeFork` uses the coface `S.δ 1` from
+degree zero to degree one as a fork over the cofaces `S.δ 2` and `S.δ 1` from
+degree one to degree two. The coface identity makes the two composites equal.
+-/
+
 @[expose] public section
 
 universe v u

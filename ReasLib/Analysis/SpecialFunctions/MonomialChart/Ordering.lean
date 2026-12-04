@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.MonomialChart.PowerCone
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Order.WellFoundedSet
 import Mathlib.Tactic.LinearCombination
+
+/-!
+# Ordering exponents by monomial charts
+
+A finite family of exponent vectors becomes a coordinatewise chain after
+pullback on each chart of a finite cover of the closed cube. The construction
+first orders pairs by refining along opposite power cones, then iterates the
+refinement, using monotonicity to preserve previous comparisons.
+
+A finite coinitial subset of a nonempty support yields a least transformed
+exponent once the chart orders that subset. Pullback also preserves
+well-foundedness of the coordinate supports.
+-/
 
 public section
 

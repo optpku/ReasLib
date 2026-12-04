@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
@@ -9,6 +15,25 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+
+/-!
+# Reciprocal Hessian local norms along lines
+
+Along the line t ↦ x + t • h, the associated univariate function is
+the reciprocal of the Hessian local norm of h. Its parameter domain
+requires the line point to lie in the original domain and the Hessian
+quadratic form in direction h to be strictly positive there.
+
+For a three times continuously differentiable function on an open
+domain, the derivative of this slice is the negative third directional
+derivative divided by twice the cube of the local norm. A bound on
+the absolute value of this ratio gives a bound on the derivative
+within the parameter domain.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 5.
+-/
 
 public section
 

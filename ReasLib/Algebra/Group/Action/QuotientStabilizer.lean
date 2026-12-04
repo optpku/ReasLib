@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.GroupTheory.GroupAction.Quotient
+
+/-!
+# Transitive actions as coset spaces
+
+For a transitive action of `G` on `S` and a point `s : S`,
+`quotientStabilizerEquivOfIsPretransitive` identifies `S` with the left cosets
+of the stabilizer of `s`. The equivalence sends the coset represented by `g` to
+`g • s` and is equivariant for the left action on the cosets. In particular,
+the canonical map `MulAction.ofQuotientStabilizer G s` is bijective.
+-/
 
 @[expose] public section
 

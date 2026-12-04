@@ -14,6 +14,15 @@ public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.Henselian.StrictHenselization
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Relative flatness and henselizations
+
+This module re-exports flatness after restriction of scalars along a ring map,
+as well as henselization and strict henselization of local rings. The imports
+also supply schemes, an interface for recognizing tensor products, and a
+predicate for lists of equivalent propositions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

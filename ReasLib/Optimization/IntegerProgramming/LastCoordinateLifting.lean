@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.Optimization.Constraints.ValidInequality
+
+/-!
+# Lifting inequalities in the last binary coordinate
+
+An inequality valid on the last-coordinate-zero slice of a binary set
+extends to the whole set by assigning a coefficient to the last
+coordinate. When the last-coordinate-one slice is nonempty, the largest
+valid coefficient is the right-hand side minus the maximum of the
+partial left-hand side on that slice.
+
+The module also treats lifting from the last-coordinate-one slice and
+bounds the dimension of the lifted equality face using the equality
+face on the zero slice.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Sections 7.2 and 7.7.
+-/
 
 open scoped BigOperators Matrix
 

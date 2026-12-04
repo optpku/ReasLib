@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -14,6 +20,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Stable-set facets of cycles, wheels, and alpha-critical graphs
+
+For the five-cycle, the module proves that nonnegativity, edge inequalities,
+and the odd-cycle bound define facets. For the wheel with that cycle as rim,
+the rim nonnegativity and rim edge inequalities still define facets, and the
+odd-cycle bound lifts to a facet with coefficient two on the hub.
+
+The cardinality inequality defines a facet whenever the spanning graph of
+edges whose deletion increases the stability number is connected.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 public section
 

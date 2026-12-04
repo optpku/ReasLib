@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Seminorm.DualNorm
@@ -5,6 +11,26 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Primal and dual norms from bilinear forms
+
+A real bilinear form `B` with positive-definite quadratic map gives
+the norm `x ↦ √(B x x)`. In finite dimension, the dual norm of a
+functional is its supremum on the primal unit ball. For symmetric
+`B`, if `z` represents the functional `g` through `B z x = g x`,
+the dual norm equals `√(g z)`.
+
+The primal and dual norms bound the absolute value of the pairing.
+The formulas also apply to continuous dual elements, and the
+Riesz identification relates them to the seminorm dual norm on
+the original inner product space.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapters 4 and 5.
+-/
 
 public section
 

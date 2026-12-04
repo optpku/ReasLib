@@ -22,6 +22,26 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+/-!
+# Hyperplane separation in real coordinate spaces
+
+This module defines separation by a hyperplane and its proper, strict, and
+strong forms. It characterizes proper and strong separation of nonempty sets
+using the extended-real suprema and infima of their projections onto a normal.
+
+For nonempty convex sets, proper separation is equivalent to disjoint
+intrinsic interiors. Strong separation is equivalent to a positive distance
+between the sets, or to exclusion of the origin from the closure of their
+Minkowski difference. Nonempty disjoint closed convex sets with no common
+nonzero recession direction admit strong separation. The module also gives
+separators containing a prescribed affine subspace and closed half-spaces
+containing proper convex subsets of positive-dimensional space.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 11.
+-/
+
 public section
 
 open scoped Pointwise

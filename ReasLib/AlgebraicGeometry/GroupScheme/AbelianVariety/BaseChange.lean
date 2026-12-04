@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 
+/-!
+# Field extensions and abelian varieties
+
+This module re-exports the definition of an abelian variety as a proper geometrically integral
+group scheme over a field. It also exposes field-extension base change for schemes over a field,
+including the pullback of their group scheme structures.
+-/
+
 @[expose] public section
 
 open CategoryTheory

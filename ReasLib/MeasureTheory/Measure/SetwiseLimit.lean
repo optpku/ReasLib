@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -14,6 +15,16 @@ import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.MeasureTheory.Measure.FiniteMeasure
 import Mathlib.Order.SetAccumulate
 import Mathlib.Tactic.Push
+
+/-!
+# Setwise limits of finite measures
+
+A sequence of finite measures whose values converge on every measurable set
+defines a measure with those limits as its values. The proof establishes
+countable additivity by reducing to subsets of the natural numbers, where the
+setwise limit is the sum of the limiting singleton masses. The resulting
+measure may have infinite total mass.
+-/
 
 open Filter
 

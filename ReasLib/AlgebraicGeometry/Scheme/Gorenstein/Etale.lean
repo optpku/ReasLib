@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.ObjectProperty.SiteLocal
 
+/-!
+# Gorenstein schemes and the étale topology
+
+This module re-exports the Gorenstein condition on schemes, the étale sites of schemes, and
+the categorical framework for object properties that are local for a Grothendieck topology.
+The Gorenstein condition combines local Noetherianity with a condition on all local rings.
+-/
+
 @[expose] public section
 
 universe u

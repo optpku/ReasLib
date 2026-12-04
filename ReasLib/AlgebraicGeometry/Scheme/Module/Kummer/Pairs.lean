@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Kummer.Isomorphisms
 public import ReasLib.CategoryTheory.Monoidal.Invertible.Duality
 
+/-!
+# Kummer pairs
+
+This module collects the imports for working with an invertible scheme module equipped with a
+trivialization of its `n`th tensor power. These include tensor powers and roots of unity,
+along with the exact pairings that identify tensor inverses with duals.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry RingedSpace

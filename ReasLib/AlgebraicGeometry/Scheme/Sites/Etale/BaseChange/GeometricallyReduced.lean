@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.GeometricallyConnectedFiber.EtaleCover
 
+/-!
+# Étale covers in the geometrically reduced base-change setting
+
+This module re-exports the connected factorization condition on small étale
+objects and finite affine refinements of étale covers of affine schemes. It
+brings these together with the setup for studying geometrically connected
+fibers of finitely presented morphisms over étale neighborhoods.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Probability.ConditionalProbability
@@ -7,6 +13,18 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
 public import ReasLib.Optimization.EqualityConstrained.StochasticKKT
 public import ReasLib.Probability.PMF.Uniform
+
+/-!
+# Uniform output of a stochastic LALM run
+
+For `K ≥ 2`, an index `k` is drawn uniformly from `1, …, K - 1`, independently
+of the oracle samples. The output is the primal and multiplier pair at
+iteration `k + 1`. When the selected points almost surely lie in the regularity
+region, the expected squared KKT residual is the uniform average of the
+fixed-index residual mean squares. The conditional version expresses the
+residual mean square using the integral restricted to survival through `K`
+and the inverse survival probability.
+-/
 
 public section
 

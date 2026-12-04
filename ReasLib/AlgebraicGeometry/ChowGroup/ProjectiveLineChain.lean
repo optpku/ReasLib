@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowGroup
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.FunctionField
 
+/-!
+# Imports for projective-line chains and Chow groups
+
+This module collects prerequisites for studying chains of projective lines in a scheme
+over a field. It re-exports rational equivalence and fixed-degree Chow groups together
+with the function-field imports for the projective line.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

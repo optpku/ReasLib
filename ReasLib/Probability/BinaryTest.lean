@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.ConditionalProbability
 import Mathlib.Tactic.NormNum
+
+/-!
+# Posterior probabilities for a binary test
+
+Bayes' rule gives the probability of a defect conditional on an alarm or on
+its absence. For a defect prior of `1 / 50`, sensitivity `19 / 20`, and
+false-alarm rate `1 / 10`, the posterior probabilities are `19 / 117` after an
+alarm and `1 / 883` after no alarm.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

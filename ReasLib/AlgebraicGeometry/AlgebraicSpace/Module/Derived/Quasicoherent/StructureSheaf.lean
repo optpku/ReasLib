@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Tensor
 
+/-!
+# Tensor imports for the structure sheaf of an algebraic space
+
+This module re-exports the tensor theory for étale modules over the structure sheaf.
+The ordinary tensor over the structure sheaf extends by totalization to unbounded
+complexes, and tensoring on the right admits a derived functor.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory

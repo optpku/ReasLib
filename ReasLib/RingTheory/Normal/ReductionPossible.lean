@@ -20,6 +20,16 @@ public import ReasLib.RingTheory.Normal.Local
 public import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.RingTheory.RegularLocalRing.Domain
 
+/-!
+# Imports for reduction arguments on rational singularities
+
+This module re-exports background on scheme cohomology and its global-sections
+module structure, normal schemes, and proper birational modifications. The ring
+theory imports cover complete and regular local rings, Nagata rings, integral
+closure, separability of fraction-field extensions, Krull dimension, and module
+length.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

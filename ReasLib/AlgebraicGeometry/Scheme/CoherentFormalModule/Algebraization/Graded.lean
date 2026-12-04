@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Algebraizati
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Restriction
 
+/-!
+# Graded modules in formal algebraization
+
+This module re-exports graded module categories and the quotient grading induced
+by the powers of a homogeneous ideal. It brings these together with ideal-power
+torsion, inverse systems of finite modules, and the canonical extension,
+completion, and restriction of coherent formal modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

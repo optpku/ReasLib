@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticExit
@@ -12,6 +18,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Uniform stochastic output conditioned on survival
+
+For a SPIDER-scheduled run, the pre-exit energy bounds control the integral of
+the squared KKT residual over trajectories that stay in the localization set
+through iteration `K`. The output index is drawn independently and uniformly
+from `1, …, K - 1`.
+
+The buffered localization condition gives survival probability at least
+`1 - confidence`. Dividing the restricted integral by that probability bounds
+the conditional mean square by `C_st / ((1 - confidence) * (K - 1))`.
+-/
 
 public section
 

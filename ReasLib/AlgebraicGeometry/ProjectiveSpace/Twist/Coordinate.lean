@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
 
+/-!
+# Coordinates and twisting sheaves on projective space
+
+This module re-exports the homogeneous coordinates and standard affine
+charts of projective space, together with twisting sheaves on projective
+spectra. It also exports the construction of a global section of a module
+sheaf by restricting a value on the whole space to each open.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

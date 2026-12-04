@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.EmpiricalLaw
@@ -13,6 +19,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Sanov's theorem on a finite alphabet
+
+The laws of the empirical measures of independent, identically distributed samples
+on a finite discrete space satisfy a large-deviation upper bound on weakly closed
+sets and a lower bound on weakly open sets. The rate at a probability measure is
+its relative entropy with respect to the common sampling law. The speed is
+`n + 1`, the number of samples in the empirical measure indexed by `n`.
+
+The proof counts empirical types and approximates candidate laws by types
+supported on the support of the sampling law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

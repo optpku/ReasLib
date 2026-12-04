@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.UnifTight
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+/-!
+# Dominated convergence in measure
+
+A sequence of integrable real functions converging in measure and dominated in
+absolute value by a common integrable majorant converges in L¹ to an integrable
+limit. Its integrals therefore converge to the integral of that limit.
+
+For a first-countable parameter space, the module also proves continuity of a
+parameter-dependent integral using almost-everywhere continuity in the parameter
+and an integrable majorant.
+-/
 
 public section
 

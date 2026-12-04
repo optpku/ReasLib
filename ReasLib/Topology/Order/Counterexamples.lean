@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.Monotone
 public import Mathlib.Analysis.SpecificLimits.Normed
+
+/-!
+# Discontinuous increasing real functions
+
+A bounded strictly increasing function on the unit interval can have infinitely many
+discontinuities. The construction adds a floor-indexed partial sum of a geometric series to
+the identity below 1, producing jumps at the points `1 - 1 / (k + 1)` as they approach 1.
+The set of discontinuities on the interval is countable.
+
+A second function makes an upward unit jump at zero. Its range is `(-∞, 0) ∪ [1, ∞)`,
+and the inverse on that range is continuous.
+-/
 
 public section
 

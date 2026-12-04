@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Analysis.Convex.Polytope
 import Mathlib.Analysis.Convex.KreinMilman
 import Mathlib.Analysis.Convex.Topology
+
+/-!
+# Exposed faces of polytopes
+
+An exposed face of a polytope in a finite-dimensional real normed space is
+the convex hull of its own extreme points. These belong to any finite
+generating set for the polytope, so there are only finitely many exposed
+faces and hence finitely many facets.
+
+Continuous linear equivalences preserve the counts of nonempty exposed
+faces and of facets. An exposed face of a continuous linear image lifts
+to an exposed face by intersecting its preimage with the source set.
+-/
 
 universe u
 

@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.VFISTA
 public import ReasLib.Optimization.Algorithms.ProximalGradient.StrongConvexDescent
+
+/-!
+# Geometric convergence of V-FISTA
+
+For a strongly convex smooth term with modulus `σ` and smoothness modulus `L_f`,
+V-FISTA uses the condition number `κ = L_f / σ`. The analysis interpolates between
+the current iterate and an optimizer and uses quadratic completion to bound the
+next Lyapunov energy, the sum of the objective gap and a squared residual term.
+
+For finite initial objective value, the energy contracts by `1 - 1 / √κ`.
+The extended-real objective gap is bounded by the corresponding geometric factor
+times the initial gap plus `σ / 2` times the initial squared distance to the optimizer.
+When `κ = 1` on a nontrivial space, every positive-index iterate attains the optimal value.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

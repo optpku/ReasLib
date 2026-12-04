@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+
+/-!
+# Continuous multilinear maps with real scalar inputs
+
+Evaluation at the all-ones tuple inverts the canonical equivalence from a real
+normed space to continuous multilinear maps on tuples of real scalars. In
+particular, the operator norm of the difference of two such maps equals the norm
+of their difference evaluated at that tuple.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.Augmentation
@@ -5,6 +11,24 @@ import Mathlib.Data.Fintype.Card
 import Mathlib.Data.List.Chain
 import Mathlib.Data.List.Duplicate
 public import Mathlib.Order.Lattice.Nat
+
+/-!
+# Paths and distances in residual networks
+
+Generalized residual paths include the empty path from a vertex to itself.
+On a finite vertex set, residual distance is the minimum length of such a path
+and takes the value `Fintype.card V` when the target is unreachable. List paths
+from the source describe the same reachable set as the closure of residual steps.
+
+Shortest paths have no repeated vertices, and each arc on a shortest path
+increases the distance from its source by one. The module also defines longest
+paths among simple residual source-to-sink paths.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.3.3 and Section 4.12.
+-/
 
 public section
 

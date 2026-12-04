@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import ReasLib.AlgebraicTopology.Sphere.SimplyConnected
 public import ReasLib.Topology.Covering.Universal
 public import ReasLib.Topology.ProjectiveSpace.Antipodal
+
+/-!
+# The universal cover of real projective space
+
+In dimension at least two, the sphere is simply connected, so its antipodal quotient
+map is a universal cover of real projective space. The fundamental group at each
+basepoint has cardinality two because the covering fiber has two points. It is
+therefore isomorphic to the cyclic group of order two.
+-/
 
 public section
 

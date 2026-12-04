@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.AugmentedMinimizers
@@ -12,6 +18,19 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite convex objectives for periodic and growing ADMM trajectories
+
+An orthogonally symmetric strict projection cycle yields continuous,
+finite, closed convex piecewise-quadratic objectives with unique
+unit-penalty block minimizers. The original cycle is realized by a
+periodic trajectory with positive constant objective sum. If a phase
+has nonzero residual, another pair of objectives realizes expanding
+phase rays. For an expansion factor `κ > 1`, the residual norm grows
+as `κ^k` and the objective sum as `κ^(2*k)`. Both constructions
+have a zero-valued primal optimum and a KKT triple at the origin.
+-/
 
 @[expose] public section
 

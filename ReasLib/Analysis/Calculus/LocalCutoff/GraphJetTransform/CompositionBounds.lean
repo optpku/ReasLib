@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,17 @@ module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.UniformRemainderCertificate
 public import Mathlib.Combinatorics.Enumerative.Composition
+
+/-!
+# Uniform bounds for sums over compositions
+
+A composition of `r` with a block of size greater than one has at most
+`r - 1` blocks. The module combines termwise norm bounds for compositions
+with fewer than `r - 1` blocks and those with exactly `r - 1` blocks.
+Finiteness gives one neighborhood of zero on which the sum is bounded
+uniformly over the parameter set. Bounds proportional to `‖t‖` give a
+bound of the same form for the whole sum.
+-/
 
 public section
 

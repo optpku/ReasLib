@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointBump
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointIsolation.SupportDistance
+
+/-!
+# Distance from endpoint bump supports to the limiting circle
+
+Consider a sufficiently small invariant slow-curve orbit whose centers
+converge and whose amplitudes tend to a positive limit. The topological support
+of each endpoint bump lies in its interpolation ball. Eventually, every point
+of that support has distance to the limiting circle between two positive
+multiples of the scale of the endpoint's cycle. The same constants work for
+both endpoint phases.
+-/
 
 public section
 

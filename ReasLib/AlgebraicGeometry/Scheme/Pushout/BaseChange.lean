@@ -10,6 +10,18 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 
+/-!
+# Restriction from a pushout of schemes
+
+For a span `X ← Z → Y` with a pushout and a morphism property `P` stable under
+base change, `baseChangeSquare` compares the two ways to restrict an object over the
+pushout to `Z`. The canonical isomorphism comes from composition of pullbacks and
+commutativity of the pushout square.
+
+The resulting functor `baseChange` sends an object with property `P` over the pushout
+to its pullbacks over `X` and `Y`, together with their identification over `Z`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

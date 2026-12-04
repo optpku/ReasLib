@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Process.HittingTime
+
+/-!
+# First-hit probabilities for a killed path
+
+`F_A` measures the probability under the starting law `P x` that a discrete path
+first enters `insert y A` at `y` in finite time, with time zero allowed. For
+`y ∉ A` this is the probability of reaching `y` before `A`. For `y ∈ A` it is
+the first-hit mass at `y`. The set `S_A` consists of the targets with positive
+first-hit probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

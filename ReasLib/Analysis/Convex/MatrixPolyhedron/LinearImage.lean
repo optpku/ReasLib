@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone
+
+/-!
+# Linear images and recession cones of polyhedra
+
+A linear image of a real polyhedron is polyhedral. In a decomposition
+as a polytope plus a finitely generated cone, the map sends the polytope
+to a polytope and the cone generators to generators of the image cone.
+For a nonempty polyhedron this cone is the recession cone, so taking
+the recession cone commutes with the linear image.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.12.
+-/
 
 @[expose] public section
 

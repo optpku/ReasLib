@@ -10,6 +10,19 @@ public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Power sums of distinct elements
+
+For a nonempty finite family of pairwise distinct elements of an integral domain,
+`PowerSums.existsExponentSumNeZero` gives a natural exponent for which the sum of their
+powers is nonzero. The proof uses linear independence of the characters that send an
+exponent to the corresponding power of a family member.
+
+## References
+
+* [The Stacks Project, Linear independence of characters](https://stacks.math.columbia.edu/tag/0EM9)
+-/
+
 @[expose] public section
 
 universe u v

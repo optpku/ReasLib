@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import ReasLib.Probability.Process.Stationary
 
 import Mathlib.MeasureTheory.Group.Arithmetic
+
+/-!
+# Moving averages of integer-time processes
+
+The moving-average transform is the finite linear filter
+`∑ i ∈ Finset.range (k + 1), c i * X (n - i)` applied to each real
+sample path. Nonnegative coefficients that sum to one give the
+moving-average weight condition.
+
+The path transform is measurable and commutes with time shifts, so
+filtering a stationary process preserves stationarity. A one-based
+coefficient family is supported by inserting a zero at lag zero.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 9 and 20.
+-/
 
 public section
 

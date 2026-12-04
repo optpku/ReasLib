@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.AddContent
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Countable weighted sums of additive contents
+
+A sequence of extended nonnegative real-valued contents on a fixed family of
+sets can be combined pointwise with nonnegative real weights. The resulting
+sum is again an additive content, with finite additivity following by
+interchanging the sum over disjoint sets with the sum over contents.
+The construction preserves σ-subadditivity when each summand has it.
+-/
 
 public section
 

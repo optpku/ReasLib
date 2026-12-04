@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.RelativeDimension
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Imports for dimensions of components over a field
+
+This module gathers smoothness over a field and relative dimension loci for
+smooth morphisms. It also re-exports closed immersions and topological Krull
+dimension for studying the dimensions of closed subschemes and their components.
+-/
+
 @[expose] public section
 
 open CategoryTheory

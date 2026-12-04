@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Ellipsoid
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
+
+/-!
+# Matrix ellipsoids of arbitrary radius
+
+`matrixEllipsoid` bounds the square root of the inverse-matrix quadratic
+form of the displacement from its center. For a positive-definite shape
+matrix this is a bound in the associated dual norm. Radius one recovers
+the affine ellipsoid, and using the inverse shape matrix at center zero
+gives the primal unit ball. Positive definiteness also gives compactness
+of the affine ellipsoid and convexity in the centered case.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 public section
 

@@ -21,6 +21,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Gorenstein
 
+/-!
+# Tools for left adjoints of Fourier–Mukai transforms
+
+This module reexports the Fourier–Mukai interface for complexes with
+quasicoherent cohomology, alongside derived adjunctions, perfect complexes,
+and relative dualizing complexes. It also brings in functoriality of
+internal Hom in closed monoidal categories and the scheme-theoretic
+interfaces for proper, flat, and Gorenstein morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

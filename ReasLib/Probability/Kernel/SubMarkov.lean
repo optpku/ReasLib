@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.RowwiseFinite
 public import Mathlib.Probability.Kernel.Composition.Prod
+
+/-!
+# Sub-Markov kernels
+
+A sub-Markov kernel has total mass at most one in each row. This bound implies
+both uniform finiteness and rowwise finiteness. It is preserved by composition,
+measurable changes of input, measurable pushforwards of output, and pairing an
+input with its output. Markov kernels satisfy the bound with equality.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 public section
 

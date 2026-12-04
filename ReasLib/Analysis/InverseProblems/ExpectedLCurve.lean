@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -12,6 +13,24 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import ReasLib.Analysis.InverseProblems.LCurve
 public import ReasLib.Optimization.Optimality.OptimalFamily
+
+/-!
+# Expected Tikhonov L-curve
+
+For each data size and regularization parameter, the expected L-curve uses
+the mean squared data residual and the mean squared reconstruction norm.
+The signed curvature formula uses these energies and the parameter derivative
+of the solution energy. A normalized profile expresses the curvature along
+a parameter sequence as the negative sum of two terms with a shared
+denominator, determined by scalar sequences tending to zero.
+
+Minimizing negative expected curvature over positive competitors is equivalent
+to the pointwise corner comparison at each data size.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

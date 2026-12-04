@@ -15,6 +15,19 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Composition
 public import ReasLib.RingTheory.Algebra.TensorProduct.BaseChange
 
+/-!
+# Base change of upper shriek presentations
+
+A polynomial presentation of an (R)-algebra (A) gives a map from the polynomial ring
+over (R') to (A \otimes_R R'). The coefficients act through the right tensor factor,
+and each variable maps to the image of its original value through the left tensor factor.
+
+For a presentation of the algebra map, the polynomial ring over (R') is canonically
+isomorphic to the scalar extension of the original polynomial ring. Tensoring that scalar
+extension over the original polynomial ring with (A) identifies the target with
+(A \otimes_R R').
+-/
+
 @[expose] public section
 
 open CategoryTheory

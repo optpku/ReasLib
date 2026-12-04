@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Quotient
 
+/-!
+# Principal-open Čech imports for fraction classes
+
+This module re-exports the principal-open Čech quotient interface. This
+includes the diagonal action of a module morphism on a finite direct sum
+and restriction of a module sheaf to the common zero locus of a finite
+family of global sections.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace

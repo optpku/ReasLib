@@ -15,6 +15,22 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.Tactic.Ring
 
+/-!
+# Affine minorants from epigraph separation
+
+On a locally convex real space, a point strictly below the epigraph of a
+proper lower semicontinuous convex function lies strictly below some global
+affine minorant. The slope has finite Fenchel conjugate under the evaluation
+pairing. Positivity at the origin also gives a slope in the zero sublevel of
+the conjugate. In finite dimension a corresponding separation result applies
+to points outside the epigraph closure under the stated normalization and
+minorant hypotheses.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
+
 public section
 
 namespace ERealFunction

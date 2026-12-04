@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradient
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterDisplacement
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradientLimit
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterTailUniform
+
+/-!
+# DFP endpoints avoid the limiting center
+
+For sufficiently small positive initial scale on an invariant slow curve,
+every endpoint differs from any limit of the cycle centers. At each of the
+two phases, the endpoint is its phase center plus its gradient. The uniform
+positive lower bound on the gradient norm dominates the cubic bound on the
+distance from that phase center to the limiting center.
+-/
 
 public section
 

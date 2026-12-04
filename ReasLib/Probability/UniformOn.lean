@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.UniformOn
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import Mathlib.Algebra.Group.Equiv.Basic
+
+/-!
+# Uniform measures on finite spaces
+
+On a finite measurable space with measurable singletons, the uniform measure
+assigns a set its cardinality divided by the cardinality of the space.
+In a finite additive group, right translations preserve this measure because
+they permute the group and hence preserve the cardinality of preimages.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

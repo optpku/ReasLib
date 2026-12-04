@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.BaseChan
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Identity
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 
+/-!
+# Imports for pulling back derived global sections
+
+This module re-exports base change for derived modules on ringed topoi and the
+identification of derived restriction of scalars along the identity ring map
+with the identity functor. It also imports the single-degree complex functors
+into the homotopy category.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

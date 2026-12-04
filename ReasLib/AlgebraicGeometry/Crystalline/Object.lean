@@ -16,6 +16,21 @@ public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 
+/-!
+# Crystalline objects and their morphisms
+
+Fix a scheme `S` with a divided-power ideal sheaf `I` and a scheme `X`
+over the closed subscheme defined by `I`. A `CrystallineObject` consists
+of a scheme `U` over `X` and a thickening `U ⟶ T` over `S`. The
+kernel ideal of the immersion carries divided powers compatible with
+restriction to affine basic opens.
+
+A `CrystallineObject.Hom` gives maps on the sources and thickenings that
+commute with the immersions and structure maps. On affine sections the
+thickening map pulls the target ideal into the source ideal and preserves
+the divided powers.
+-/
+
 open AlgebraicGeometry CategoryTheory
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -5,6 +11,20 @@ public import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic.NormNum
+
+/-!
+# The gradient Kurdyka–Łojasiewicz inequality
+
+For a real-valued energy on a real Hilbert space, the pointwise property
+bounds the product of the desingularizer derivative and the gradient norm
+below by one on a local positive energy window. The module also expresses
+this property at every cluster point of a map along a filter.
+
+For a sequence contained in a compact set with a common energy at its
+cluster points, finitely many local desingularizers can be restricted to
+one window and summed. The resulting gradient inequality applies to all
+sufficiently late iterates whose energy gap lies in the window.
+-/
 
 public section
 

@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Analysis.Analytic.Constructions
+
+/-!
+# Analytic Cramer vectors
+
+For a matrix family with real analytic entries and a fixed right-hand side,
+the Cramer vector is analytic even at singular matrices. Its coordinates are
+determinants with one column replaced by the right-hand side.
+
+Applied to the Jacobian of an analytic coordinate map, this construction
+gives an analytic vector field that the Jacobian sends to the fixed direction
+multiplied by its determinant.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import ReasLib.Optimization.DFP.Polar.Recurrence
+
+/-!
+# Cartesian data of the polar DFP orbit
+
+The radius at an even index is the infinite tail product of the two
+radius factors from each remaining cycle. Dividing by the first factor of
+the current cycle gives the odd radius. Each point is its radius times the
+unit vector at its polar angle, and the prescribed gradient is a scalar
+multiple of that point.
+
+Inverting the local polar matrix and conjugating by the rotation at the
+prescribed angle gives the inverse Hessian approximation in Cartesian
+coordinates.
+-/
 
 public section
 

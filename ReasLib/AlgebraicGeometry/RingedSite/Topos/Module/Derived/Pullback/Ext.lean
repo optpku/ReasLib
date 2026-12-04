@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.CellModel
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import Mathlib.CategoryTheory.Functor.KanExtension.Basic
 
+/-!
+# Derived pullback and extension groups
+
+This module re-exports the cell replacement machinery for derived inverse image of module
+complexes on ringed topoi and the general construction of left derived functors using cell
+replacements. It also exposes the notation for derived extension groups, whose elements
+are morphisms into shifts of the target in the derived category.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

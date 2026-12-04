@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Lattice
@@ -10,6 +16,24 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fourier formulas for lattice random walks
+
+The characteristic function of the `n`-step law from the origin is the
+`n`th power of the one-step characteristic function. For simple symmetric
+walk the latter is the average of the coordinate cosines. Even return
+probabilities are normalized integrals of even powers of this symbol over
+the frequency cube. Shifting every coordinate by π negates the symbol and
+preserves its even powers.
+
+For the difference of two independent steps with the same law, the
+characteristic function is the original function times its complex conjugate.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

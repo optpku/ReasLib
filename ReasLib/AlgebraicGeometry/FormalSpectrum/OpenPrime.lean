@@ -11,6 +11,16 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import ReasLib.RingTheory.Topology.Adic.Basic
 
+/-!
+# Open prime ideals
+
+For a topological commutative ring `A`, `OpenPrime A` is the subspace of
+`Spec A` consisting of prime ideals that are open in `A`. These are the
+points used to construct the formal spectrum. A continuous ring homomorphism
+pulls an open prime back to an open prime by taking the inverse image of
+its underlying ideal.
+-/
+
 @[expose] public section
 
 universe u

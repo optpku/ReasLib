@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.PolynomialData
@@ -6,6 +12,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.F
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
 import Mathlib.Tactic.Linarith
+
+/-!
+# Diagonal positivity on `[-1/2, 0]`
+
+The substitution `x = (-1 + t) / 2` sends the unit interval onto this subinterval.
+Blockwise integer coefficient identities verify the degree-256 Bernstein expansion
+of the diagonal numerator after clearing denominators. Its strictly positive
+Bernstein weights give strict positivity of the rational diagonal polynomial on
+the closed subinterval.
+-/
 
 @[expose] public section
 

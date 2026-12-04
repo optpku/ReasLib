@@ -15,6 +15,19 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 
+/-!
+# Closed linear images of the nonnegative orthant
+
+Every vector in a linear image of a finite-dimensional nonnegative orthant
+has a nonnegative preimage of minimum norm. For a convergent sequence of
+image vectors, the minimum-norm preimages form a bounded sequence. The
+boundedness argument rules out escape to infinity by subtracting a
+nonnegative kernel direction obtained from normalized preimages.
+
+A convergent subsequence of the bounded preimages then gives a nonnegative
+preimage of the limit, proving that the linear image is closed.
+-/
+
 @[expose] public section
 
 namespace NonnegativeOrthant

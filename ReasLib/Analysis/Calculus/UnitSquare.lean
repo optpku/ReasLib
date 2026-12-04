@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -10,6 +11,20 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Real
+
+/-!
+# Test vector fields on the unit square
+
+This module defines the closed unit square and its coordinate faces. It proves
+that within-set derivatives are unique on the square and bundles `C¹` test
+fields with Euclidean norm bounded by one and with both components zero on the
+boundary. Their divergence is the sum of the within-set derivatives of the
+components in their respective coordinate directions.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002).
+-/
 
 public section
 

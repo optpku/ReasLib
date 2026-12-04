@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.OpenBaseChange
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 
+/-!
+# Dominance and open base change
+
+This module reexports the theorem that a morphism with dense image remains dominant
+after base change along a morphism whose underlying map is open. It also reexports
+the fpqc site of schemes.
+-/
+
 @[expose] public section
 
 universe u

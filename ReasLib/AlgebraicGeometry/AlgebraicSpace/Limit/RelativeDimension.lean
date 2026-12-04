@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.RelativeDimensio
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Relative dimension and inverse limits of algebraic spaces
+
+This module brings relative dimension into the setup for base change along an
+inverse system of algebraic spaces with affine transition maps. The setup
+fixes a quasi-compact stage and two quasi-compact algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

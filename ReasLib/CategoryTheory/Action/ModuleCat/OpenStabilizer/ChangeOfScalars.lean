@@ -10,6 +10,18 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 
+/-!
+# Change-of-scalars maps for actions on modules
+
+For a ring homomorphism `R →+* S`, this module uses the extension–restriction
+adjunction to transpose the underlying module maps of equivariant morphisms
+in both directions. These maps support change of scalars for actions with
+open stabilizers.
+
+For the canonical map `ℤ →+* R`, the same adjunction sends the integer-cast
+map into the restricted regular `R)-module to the canonical map `R ⊗[ℤ] ℤ ⟶ R`.
+-/
+
 @[expose] public section
 
 noncomputable section

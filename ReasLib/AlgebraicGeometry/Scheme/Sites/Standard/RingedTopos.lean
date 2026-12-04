@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.LowerShriek
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 
+/-!
+# Ringed topoi of standard scheme sites
+
+This module re-exports ringed morphisms of standard scheme sites, lower shriek on
+standard big sites, and the general theory of morphisms between site-presented
+ringed topoi. It also re-exports the comparison between cocontinuous direct image
+and change of coefficients when the coefficient functor preserves the relevant
+right Kan extensions.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory Functor Opposite
 open scoped MorphismOfTopoiIn

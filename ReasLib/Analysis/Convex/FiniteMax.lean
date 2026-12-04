@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Finite maxima of real-valued functions
+
+The function `maxTypeObjective` takes the pointwise maximum of a nonempty finite
+family. Its value is at most a given threshold exactly when every component value
+is at most that threshold. If every component is convex on a common set, their
+pointwise maximum is convex on that set.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 2.
+-/
 
 public section
 

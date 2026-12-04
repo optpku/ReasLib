@@ -15,6 +15,15 @@ public import Mathlib.Order.WithBotTop
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Localization.Submodule
 
+/-!
+# Derived support, depth, and localization imports
+
+This module re-exports dualizing complexes, depth defined by vanishing of local
+cohomology, and the category of closed subsets of a prescribed support. It also
+gathers localization imports for ideals, submodules, and derived categories,
+together with the basic theory of Krull dimension and orders with adjoined bounds.
+-/
+
 @[expose] public section
 
 open CategoryTheory

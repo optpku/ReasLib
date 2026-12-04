@@ -17,6 +17,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular
 
+/-!
+# Rational-point setup for regular models of curves
+
+This file sets up the hypotheses for studying a smooth curve with a rational
+point and a proper, flat, regular model of finite type over a discrete valuation
+ring. The data include an identification of the curve with the generic fiber,
+a bijective map on global sections for the curve's structure morphism, and a
+finite indexing of the irreducible components of the closed fiber.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

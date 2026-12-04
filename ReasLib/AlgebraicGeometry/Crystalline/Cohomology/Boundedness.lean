@@ -17,6 +17,15 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Dimension bounds and crystalline cohomology
+
+This module brings together sheaf cohomology, crystals of modules and the small
+crystalline structure sheaf imports with the geometry of finitely presented
+morphisms. The embedding dimension bound on a morphism is a uniform upper
+bound on the residue-field dimensions of its relative tangent spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Indicator
 public import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Limits and continuity of singleton indicators
+
+A real-valued function that equals a fixed height at one real point and vanishes elsewhere
+has limit zero along the punctured neighborhood of that point. It is continuous on the
+complement of the singleton and is discontinuous at the singleton point whenever its height
+is nonzero.
+-/
 
 public section
 

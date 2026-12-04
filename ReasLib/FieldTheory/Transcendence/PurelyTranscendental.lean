@@ -13,6 +13,19 @@ public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Purely transcendental field extensions
+
+`FieldExtension.IsPurelyTranscendental` means that an extension is isomorphic
+over its base field to the fraction field of a multivariable polynomial ring.
+This is equivalent to being generated as a field by an algebraically independent
+family, or by a transcendence basis that generates the whole extension.
+
+In particular, adjoining a single transcendental element gives a purely
+transcendental extension. `RingHom.IsPurelyTranscendental` expresses the same
+property for a field homomorphism using its induced algebra structure.
+-/
+
 @[expose] public section
 
 universe u v

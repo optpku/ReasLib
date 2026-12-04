@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
 public import ReasLib.CategoryTheory.Sites.Sheafification.Map
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
+/-!
+# Constant groups and constant sheaves on scheme sites
+
+This module gathers constant groups in algebraic geometry and constant sheaves on sites.
+It also re-exports small standard scheme sites and tools for extending sheaves from finite
+affine covers, forming pullback sections of modules, and applying sheafification to maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

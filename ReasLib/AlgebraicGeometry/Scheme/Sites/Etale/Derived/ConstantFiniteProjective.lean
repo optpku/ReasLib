@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Sites.LocallyConstant.Derived.ChainMap
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Derived.Model
 public import Mathlib.Topology.Connected.Basic
 
+/-!
+# Finite projective models on connected étale sites
+
+This module re-exports bounded complexes of finitely generated projective
+modules and the machinery for representing derived sheaf objects by cochain
+complexes and restricting them to slice sites. It brings these together with
+constructibility and finite Tor dimension on the small étale site of a
+connected scheme with Noetherian coefficients.
+-/
+
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 open DerivedCategory.TStructure
 

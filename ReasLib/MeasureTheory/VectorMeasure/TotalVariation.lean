@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
@@ -5,6 +11,17 @@ public import Mathlib.Analysis.Normed.Group.Seminorm
 import Mathlib.Tactic.Finiteness
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The total variation norm of a signed measure
+
+The total variation mass on the whole space is the sum of the masses of the
+positive and negative Jordan parts. It is also the supremum of `s A - s Aᶜ`
+over measurable sets `A`, attained by the positive set of any Hahn decomposition.
+
+This mass defines an additive group norm on signed measures. The norm bounds
+the absolute value of the signed measure of each measurable set.
+-/
 
 open Set
 

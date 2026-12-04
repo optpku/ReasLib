@@ -10,6 +10,16 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import ReasLib.RingTheory.Localization.AtPrime.Map
 public import ReasLib.RingTheory.RingHom.Cokernel.IdealPower
 
+/-!
+# Maximal-ideal patching
+
+This module brings together finiteness predicates, maps between prime-complement
+localizations, and the predicate that a power of an ideal annihilates the additive
+cokernel of a ring homomorphism. The patching setup uses a Noetherian commutative
+ring, finitely many distinct maximal ideals, and a ring homomorphism from the
+localization at each of those ideals.
+-/
+
 @[expose] public section
 
 universe u

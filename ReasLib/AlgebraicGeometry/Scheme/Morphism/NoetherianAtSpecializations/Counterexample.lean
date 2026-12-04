@@ -12,6 +12,16 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NoetherianAtSpecializations
 
+/-!
+# The coordinate ring of infinitely many axes
+
+This module constructs the coordinate ring used in the counterexample setting
+for Noetherianity at specializations. It quotients the polynomial ring over
+`ℂ` in variables indexed by the integers by the ideal of products of distinct
+variables. The equations permit at most one coordinate to be nonzero at a
+field-valued point.
+-/
+
 @[expose] public section
 
 noncomputable section

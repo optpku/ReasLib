@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Open sets as unions of balls
+
+A subset of a pseudometric space is open exactly when it is a union of open
+balls of positive radius. The balls can be indexed by pairs consisting of a
+center and a radius.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

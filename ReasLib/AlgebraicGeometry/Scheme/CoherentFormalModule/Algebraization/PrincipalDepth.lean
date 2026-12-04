@@ -12,6 +12,14 @@ public import ReasLib.RingTheory.Completion.LocalRing
 public import ReasLib.RingTheory.Depth.Localization
 public import Mathlib.Algebra.Regular.Defs
 
+/-!
+# Depth and local cohomology for principal algebraization
+
+This module gathers imports for the principal-ideal setting of formal algebraization.
+It brings together finiteness of local cohomology, dualizing complexes, completion
+at the maximal ideal of a local ring, localization of depth, and regular elements.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

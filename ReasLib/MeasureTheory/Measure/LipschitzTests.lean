@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.Regular
@@ -8,6 +14,18 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.CompactlySupported
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+
+/-!
+# Lipschitz tests for Radon measures
+
+On a metric Borel space, Radon measures are determined by their common
+integrals against `[0, 1]`-valued functions with Lipschitz constant at
+most one. On a locally compact metric Borel space, compactly supported
+tests from the same class suffice.
+
+Scaled thickened indicators provide the test functions used to recover
+the masses of compact sets.
+-/
 
 @[expose] public section
 

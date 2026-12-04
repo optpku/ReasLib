@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.HigherDirectImage.Com
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 
+/-!
+# Base change setup for higher direct images of étale complexes
+
+The higher direct image in degree p is the degree-p homology of the total
+derived pushforward of a cochain complex of abelian étale sheaves. The module
+identifies pullback of the small étale site and inverse image of abelian sheaves
+along an identity morphism with their respective identity functors. It also
+records the assumptions for a commutative square and for two composable squares.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme

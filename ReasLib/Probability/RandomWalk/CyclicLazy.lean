@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
@@ -17,6 +23,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The lazy walk on a finite cycle
+
+At each step the walk on `Fin N` moves to the cyclic successor with probability
+`r` and holds with probability `1 - r`. The chain is irreducible and aperiodic
+on a nonempty cycle, and the uniform law is invariant.
+
+For a cycle of length at least two, the discrete Fourier expansion bounds
+convergence in total variation from any initial law by a constant times a
+power of the largest modulus of a nonconstant Fourier mode. The module gives
+that modulus explicitly in terms of `r` and `sin (π / N)`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

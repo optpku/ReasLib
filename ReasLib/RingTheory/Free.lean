@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.Module.RingHom
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 
+/-!
+# Free ring homomorphisms
+
+A ring homomorphism `f : R →+* A` is free if `A` admits an `R`-basis for the
+module structure induced by `f`. The predicate `RingHom.Free` expresses this
+using `Module.Free` with scalar multiplication given by `r • a = f r * a`.
+-/
+
 @[expose] public section
 
 universe u v

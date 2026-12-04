@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -18,6 +19,16 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentEnt
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Upper-endpoint descent for the memory-eight certificates
+
+At `47 / 25` and `377 / 200`, the difference of the symmetrized previous and
+current storage embeddings, less the supply matrix, equals the tabulated
+descent matrix. Once the reconstructed storage agrees with its table, the
+reconstructed descent matrix annihilates both constant modes and all unpivoted
+LDL pivots of its leading principal block exceed `1 / 10000000`.
+-/
 
 public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.AffineSupport
 public import ReasLib.Set.Operator.Precomposition
+
+/-!
+# Subdifferential under reflection
+
+For functions on a real inner-product space with values coerced to the extended reals,
+a vector is a subgradient of `y ↦ f (-y)` at `x` exactly when its negative is a
+subgradient of `f` at `-x`. Thus reflecting a function negates both the base point
+and the subgradient vectors in its subdifferential operator.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 16.
+-/
 
 public section
 

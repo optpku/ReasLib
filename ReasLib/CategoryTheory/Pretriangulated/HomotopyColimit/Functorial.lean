@@ -9,6 +9,20 @@ module
 public import ReasLib.CategoryTheory.Limits.FunctorCategory.Pointwise.Coproduct
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Definition
 
+/-!
+# Functorial sequential homotopy colimits
+
+For a sequence of functors from `C` to a pretriangulated category `D`,
+`CategoryTheory.HomotopyColimit.Functorial.IsOf` expresses that a target functor
+is presented as the homotopy colimit of the sequence. The presentation consists of
+a pointwise coproduct of the functors, a natural transformation from the coproduct
+to the target, and a connecting natural transformation from the target to the
+coproduct shifted by one.
+
+At each object of `C`, the telescope endomorphism of the evaluated coproduct and
+the two evaluated natural transformations must form a distinguished triangle in `D`.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits CategoryTheory.Pretriangulated

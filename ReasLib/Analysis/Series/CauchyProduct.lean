@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -9,6 +15,23 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+
+/-!
+# Cauchy products of real series
+
+Mertens' theorem identifies the sum of a Cauchy product with the product of
+the two sums when both series converge and at least one converges absolutely.
+The alternating sequence `(-1)^n / √(n + 1)` gives a counterexample when
+multiplied by itself. The convolution terms have magnitude at least one.
+
+For real power series, `Real.cauchyProductCoeff` gives the coefficient
+convolution. The convolution of the evaluated monomials factors out the
+common power, yielding a product formula for summable monomial sequences.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 2, Section 2.6.
+-/
 
 @[expose] public section
 

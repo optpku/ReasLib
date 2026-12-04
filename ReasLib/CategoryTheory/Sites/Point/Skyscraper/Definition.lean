@@ -8,6 +8,14 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
+/-!
+# Set-valued skyscraper sheaves at points of a site
+
+A point of a Grothendieck site and a set determine a skyscraper sheaf. The abbreviation
+`Point.setSkyscraperSheaf` specializes Mathlib's skyscraper sheaf construction to sheaves
+valued in types.
+-/
+
 @[expose] public section
 
 open CategoryTheory GrothendieckTopology

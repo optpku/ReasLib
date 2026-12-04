@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Differen
 public import ReasLib.AlgebraicGeometry.Scheme.AssociatedPoints.GenericPoints
 public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
 
+/-!
+# Imports for the different in the generically étale setting
+
+This module brings together the Gorenstein different, the relation between generic points
+of irreducible components and associated points of the structure sheaf, and the local
+definition of Cohen–Macaulay schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory SheafOfModules

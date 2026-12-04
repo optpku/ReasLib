@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.BaseChange.
 public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DeterminantComparison
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 
+/-!
+# Pullback imports for cotangent determinants
+
+This module gathers the determinant theory of perfect complexes, base-change
+interfaces for naive cotangent complexes, and open immersions. The
+relative-differentials imports provide the canonical isomorphism between the
+two iterated pullbacks of a module around a commutative square of schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

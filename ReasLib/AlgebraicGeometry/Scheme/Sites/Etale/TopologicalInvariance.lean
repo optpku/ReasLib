@@ -11,6 +11,14 @@ public import Mathlib.CategoryTheory.Sites.Equivalence
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
 
+/-!
+# Étale sites and universal homeomorphisms
+
+This module re-exports affine étale sites, equivalences of sites, and base change on small
+étale sites. It also re-exports the scheme morphism property of being a universal
+homeomorphism, meaning that every base change induces a homeomorphism of underlying spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory

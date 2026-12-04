@@ -14,6 +14,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import ReasLib.CategoryTheory.Pro.Presentation
 
+/-!
+# Depth, annihilation, and pro-objects in formal algebraization
+
+This module re-exports local completion and depth infrastructure alongside
+annihilation conditions on kernels and cokernels of maps of coherent formal
+modules. It also collects scheme module cohomology, bounds on local cohomology,
+dualizing complexes, and the presentation of pro-objects by cofiltered diagrams.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

@@ -7,6 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+/-!
+# Module isomorphisms after restriction of scalars
+
+Given a ring homomorphism from `A` to `B`, an additive equivalence from
+a `B`-module to an `A`-module induces an isomorphism of `A`-modules if
+it intertwines the action through the ring homomorphism with the given
+`A`-action. The source of the resulting isomorphism uses the usual
+restriction-of-scalars functor.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImageStalk
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
+/-!
+# Sections at schemes over the étale base
+
+For a morphism `p : X ⟶ S`, `strictHenselianSections` evaluates the pointwise left
+Kan extension of an étale sheaf's underlying presheaf at `X` over `S`.
+The input `p` may be any morphism to `S`.
+-/
+
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 
 universe u v w

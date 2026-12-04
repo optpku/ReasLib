@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.PicardGroup
 public import ReasLib.RingTheory.Ideal.Localization
 
+/-!
+# Invertible modules and ideal localization imports
+
+This module re-exports invertible modules and their isomorphism classes in the
+Picard group, with tensor product as the group operation. It also re-exports
+extension of ideals to localizations at prime ideals and the associated quotients.
+-/
+
 @[expose] public section
 
 universe u

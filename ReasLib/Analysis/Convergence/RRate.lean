@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -5,6 +11,22 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.LiminfLimsup
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Root rates of convergence
+
+The order-`p` root rate is the limsup of the norm errors raised to
+`1 / (k + 1)` for `p = 1` or `1 / p^(k + 1)` for `p > 1`.
+The first and second root rates classify linear and quadratic R-convergence
+and their faster and slower variants for sequences with the stated limit.
+A separate global geometric bound gives convergence and summability
+of the norm errors.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 1.5.
+-/
 
 @[expose] public section
 

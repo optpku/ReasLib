@@ -14,6 +14,17 @@ public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 
+/-!
+# Pullback of global sections of étale sheaves
+
+Global sections on the small étale site are obtained by evaluating a sheaf
+at the identity object. For a morphism `f : X ⟶ Y`, evaluating the unit of
+the inverse-image and direct-image adjunction at the identity of `Y` gives
+a map from global sections on `Y` to sections of the inverse image at the
+base change of that object to `X`. The construction is given for sheaves of
+sets and of abelian groups.
+-/
+
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
 open AlgebraicGeometry
 

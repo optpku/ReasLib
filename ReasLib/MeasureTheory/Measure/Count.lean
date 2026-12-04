@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.WithDensity
+
+/-!
+# Weighted counting measures
+
+On a countable measurable space with measurable singletons, a density with respect
+to counting measure assigns each set the sum of the weights of its points. Weights
+with total sum one give a probability measure. On a finite space, the constant
+unit density gives a finite measure.
+-/
 
 public section
 

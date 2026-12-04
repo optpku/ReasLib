@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.Degree
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Degree and ampleness for line bundles on curves
+
+This module re-exports the degree theory for vector bundles on proper curves and
+the APIs for ampleness under finite morphisms and pullback of invertible sheaves.
+It also exposes the reduced closed subschemes associated to irreducible components.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

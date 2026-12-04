@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Equivalence
 
+/-!
+# Transferring a square across equivalences
+
+Given equivalences `E : A ≌ B` and `F : C ≌ D`, functors `K : A ⥤ C` and `H : B ⥤ D`,
+and a natural isomorphism `K ⋙ F.functor ≅ E.functor ⋙ H`, `transferSquare` constructs
+a natural isomorphism `H ⋙ F.inverse ≅ E.inverse ⋙ K`. It uses the inverse of the counit
+of `E` to insert `E.inverse ⋙ E.functor` on the left, then uses the given square in reverse
+and the inverse of the unit of `F` to cancel `F.functor ⋙ F.inverse` on the right.
+-/
+
 @[expose] public section
 
 open CategoryTheory

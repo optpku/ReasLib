@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Cyclic
@@ -7,6 +13,21 @@ public import ReasLib.Optimization.BestValue
 import ReasLib.Optimization.Algorithms.ConditionalGradient.Convergence
 import ReasLib.Analysis.Normed.Convergence
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Stationarity of cyclic block proximal gradient
+
+A complete cycle gives sufficient decrease in terms of the squared
+Euclidean norm of the tuple of block proximal-gradient residuals.
+Summing the decreases shows that the residuals tend to zero and that
+their best norm through cycle `k` decays at order `1 / √(k + 1)`.
+Every cluster point of the outer iterates is feasible for the
+block-separable penalty and stationary for the composite objective.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 11.
+-/
 
 public section
 

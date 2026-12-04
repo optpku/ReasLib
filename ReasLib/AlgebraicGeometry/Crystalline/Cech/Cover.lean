@@ -12,6 +12,17 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 
+/-!
+# Polynomial presentations of crystalline Čech covers
+
+A crystalline Čech cover of a separated scheme over a closed subscheme of
+`Spec A` consists of affine opens and a surjective polynomial `A`-algebra
+presentation of the sections on each open. Finite intersections again give
+affine charts, with scalar actions induced by the original structure map.
+The base ideal vanishes on their coordinate rings when it defines the
+closed subscheme, and local nilpotence of `p` restricts to these rings.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.RingTheory.Gorenstein.Local
 public import ReasLib.RingTheory.Normal.RationalSingularity
 
+/-!
+# Blowups and rational double points
+
+This module gathers the ingredients for studying rational double points by
+blowing up singular points. It re-exports singular-point blowup sequences,
+normality and regularity of schemes, and the local-ring modules on rational
+singularities, the Gorenstein condition, and adic completion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

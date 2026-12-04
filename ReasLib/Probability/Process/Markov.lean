@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 import Mathlib.Data.Finset.Sort
@@ -6,6 +12,22 @@ public import Mathlib.Probability.Notation
 public import ReasLib.Probability.Process.FiniteHistory
 public import ReasLib.Probability.ConditionalProbability
 public import ReasLib.MeasureTheory.Function.ConditionalExpectation.Partition
+
+/-!
+# The Markov property and finite histories
+
+The Markov property for an adapted process says that the conditional
+probability of a future state event given the filtration at the present
+time agrees almost surely with the conditional probability given the
+present state. For a countable state space with measurable singletons,
+the property for the natural history is equivalent to the corresponding
+singleton conditional probability identities on finite histories of
+positive probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

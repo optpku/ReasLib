@@ -1,8 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Topology.Semicontinuity.EnvelopeEpigraph
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Analysis.Convex.ProperFunctionOn
+
+/-!
+# Closure of extended-real convex functions
+
+For functions on finite real coordinate spaces, lower semicontinuity is
+equivalent to closedness of the real-height epigraph and of every real
+sublevel set. A closed improper convex function is constant positive
+infinity or constant negative infinity.
+
+The convex closure is the lower semicontinuous hull for functions that
+avoid negative infinity. In this case it is given by the neighborhood
+liminf, and its real-height epigraph is the closure of the original
+epigraph. If the function takes negative infinity anywhere, its convex
+closure is constant negative infinity. Convex closure is monotone and
+preserves the infimum.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 7.
+-/
 
 @[expose] public section
 

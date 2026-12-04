@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Geometric fibres and lifts
+
+For a scheme morphism and a geometric point of its target, `geometricFiber`
+is the fibre product with the spectrum of the point's algebraically closed
+field. The two projections form a cartesian square over the target.
+
+`GeometricPoint.Fiber` records lifts of the geometric point to the source
+scheme. Each lift gives a geometric point of the source with the same field.
+-/
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u

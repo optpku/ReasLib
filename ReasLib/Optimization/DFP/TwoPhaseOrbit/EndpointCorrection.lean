@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,18 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterTailUniform
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointSet
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradient
 public import ReasLib.Optimization.DFP.TwoPhaseControls
+
+/-!
+# Gradient corrections at two-phase orbit endpoints
+
+At endpoint `xₖ` with prescribed gradient `gₖ`, the associated center is
+`xₖ - gₖ`. The correction to the gradient `xₖ - C` of the quadratic centered
+at `C` is therefore `C - (xₖ - gₖ)`. The module identifies the centers at
+even and odd endpoints and bounds the correction relative to the limiting
+center by a constant times the cube of the cycle scale. As the interpolation
+radius is the squared cycle scale, the same bound is linear in the product
+of the scale and radius.
+-/
 
 public section
 

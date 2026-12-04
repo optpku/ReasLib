@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch
 public import Mathlib.Analysis.Convex.Function
 import ReasLib.Analysis.Convex.FirstOrder
+
+/-!
+# Stationary steps on a search ray
+
+A nonnegative step with zero directional derivative minimizes the profile of
+a differentiable convex objective on the search ray. Conversely, any positive
+exact step is stationary if the objective is differentiable there. The first
+stationary step is defined as the least nonnegative parameter at which the
+objective is differentiable and its gradient is orthogonal to the direction.
+-/
 
 public section
 

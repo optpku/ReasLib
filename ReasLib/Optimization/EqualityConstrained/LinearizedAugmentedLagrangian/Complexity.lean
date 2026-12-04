@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Expect
@@ -15,6 +21,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Deterministic residual complexity of LALM
+
+On an admissible prefix, Lyapunov descent bounds the sum of squared steps. The KKT
+residual comparison then bounds the uniform mean squared residual over successor
+iterates 2 through `K` by `C_det / (K - 1)`.
+
+Under the deterministic region condition, the minimum-residual pair in this range
+is an approximate KKT pair once the iteration threshold is met. A ceiling budget
+gives `O(ε⁻²)` bounds on iterations, exact-gradient evaluations, and exact
+Jacobian-induced linear-system solves as the positive tolerance tends to zero.
+-/
 
 public section
 

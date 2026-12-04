@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.List.TFAE
@@ -7,6 +13,23 @@ public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.MeasureTheory.Function.UnifTight
 public import ReasLib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.Tactic.TFAE
+
+/-!
+# Lᵖ convergence and convergence in mean
+
+Convergence of functions in `Lᵖ` for `p ≥ 1` is expressed through
+convergence of their almost-everywhere classes. It is equivalent to
+vanishing `Lᵖ` seminorm of the errors when the functions and the limit
+belong to `Lᵖ`. It implies convergence in measure, and limits agree
+almost everywhere.
+
+For real-valued sequences and finite `p ≥ 1`, existence of an `Lᵖ`
+limit is equivalent to the Cauchy condition and to convergence in
+measure to an `Lᵖ` function together with uniform integrability and
+uniform tightness in the corresponding exponent. The module also gives
+a convergence-in-mean criterion on finite measure spaces using
+convergence in measure and uniform integrability.
+-/
 
 open Filter
 open scoped ENNReal Topology

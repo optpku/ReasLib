@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import ReasLib.Probability.Independence.EventClasses
+
+/-!
+# Independence tested on closed lower orthants
+
+A measurable family of real random variables is independent if and only if
+the probability of every finite simultaneous system of lower bounds of the form
+`X j ≤ x j` factors as the product of the corresponding marginal probabilities.
+The criterion uses that closed lower rays generate the Borel sigma-algebra
+on the real line.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

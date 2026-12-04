@@ -18,6 +18,24 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckLarge
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckUniverse
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# The Grothendieck abelian category of sheaves of modules
+
+Let `C` be a category with objects in universe `u` and morphisms in universe `v`,
+and let `O` be a sheaf of rings for a Grothendieck topology on `C`. This module
+provides a separator for sheaves of `O`-modules in universe `max u v`, assuming
+weak sheafification for abelian groups and that its equivalences are the locally
+bijective morphisms. With sheafification, the category of sheaves of
+`O`-modules is Grothendieck abelian. In particular, it has exact filtered
+colimits in that universe.
+
+The Stacks Project discusses enough injectives and functorial injective
+embeddings for this category in
+[Modules on a ringed site](https://stacks.math.columbia.edu/tag/01DU) and their
+use for derived categories in
+[Functorial injective embeddings and resolution functors](https://stacks.math.columbia.edu/tag/0142).
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

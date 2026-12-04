@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.AffinePullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 
+/-!
+# Imports for pulling back complexes on divisor charts
+
+This module re-exports the divisor-chart imports together with pullback for effective
+Cartier divisors and the theory of perfect complexes. It also exposes affine derived
+pullback for complexes with quasicoherent cohomology, which corresponds to derived
+extension of scalars on the coordinate rings.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

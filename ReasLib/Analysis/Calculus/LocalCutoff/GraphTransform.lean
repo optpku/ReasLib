@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import ReasLib.Analysis.Calculus.LocalCutoff.CenterProjection
 public import ReasLib.Topology.ContinuousMap.SmallLipschitzGraph.Transform
 public import ReasLib.Analysis.Normed.SplitContraction
+
+/-!
+# The graph transform for a cutoff center–stable map
+
+The transform sends a graph to the stable coordinate of its image,
+parametrized by the inverse of the center projection along that graph.
+Bounds on the center derivative and the stable coordinate show that it
+preserves the radius, Lipschitz slope, and vanishing at the origin of a
+small Lipschitz graph.
+
+Split center and fiber estimates control the change in this inverse
+parametrization between two graphs. Together with the stable-coordinate
+estimate, they give a contraction criterion in the supremum metric.
+-/
 
 public section
 

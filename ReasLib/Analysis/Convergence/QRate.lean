@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Analysis.Asymptotics.Lemmas
+
+/-!
+# Convergence rates from one-step norm errors
+
+Linear convergence combines convergence to a specified point with a fixed
+one-step contraction of the norm errors, either at every index or
+eventually. Superlinear convergence uses a little-o bound on the next
+error relative to the current one. Quadratic convergence uses a big-O
+bound relative to its square and implies superlinear convergence. A
+uniform contraction of the norm errors also suffices to prove ordinary
+convergence.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

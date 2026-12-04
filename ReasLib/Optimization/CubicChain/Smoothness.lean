@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -17,6 +18,20 @@ import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Lipschitz Hessian of the cubic chain
+
+The cubic chain objective `fk` has a globally Lipschitz continuous
+Hessian with constant `8 * √2`. The proof writes the cubic terms as
+functions of linear coordinate forms and bounds the Hessian differences
+through their quadratic forms. The empty chain uses the coordinate
+cubics alone.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Section 4.3.
+-/
 
 noncomputable section
 

@@ -13,6 +13,15 @@ public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Depth from local cohomology
+
+Over a Noetherian ring, `Ideal.derivedDepth` measures the initial vanishing of local cohomology
+with support in an ideal for a bounded-below complex with finitely presented cohomology.
+It is the supremum in `WithTop ℤ` of the bounds below which all local cohomology groups vanish.
+Over a local ring, `CategoryTheory.DerivedCategory.depth` uses the maximal ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

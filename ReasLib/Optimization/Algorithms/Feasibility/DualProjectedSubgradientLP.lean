@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.NNReal.Defs
+
+/-!
+# Dual projected subgradient iteration for a linear program
+
+At each nonnegative multiplier `λ`, a minimizing coordinate of `c + Aᵀ λ` selects a
+simplex vertex `x`. The dual update adds the Euclidean-normalized residual `A x - b`
+with step size `1 / √(k + 1)` and projects the result onto the nonnegative orthant.
+The module defines the recursive multiplier and primal-vertex sequences and states
+the admissibility condition on the coordinate selector.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

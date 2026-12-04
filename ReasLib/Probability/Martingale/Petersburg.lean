@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.LpConvergence
@@ -14,6 +20,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The Petersburg doubling strategy
+
+A gambler doubles the stake after each loss on a fair coin and stops at the first
+win. The accumulated gain is the stochastic integral of this predictable stake
+against the cumulative payoff martingale. After `n` rounds, the gain is `1 - 2^n`
+if every round was lost and `1` if a win has occurred.
+
+The gain process is a martingale with expectation zero at every finite time.
+It converges almost surely to one, fails to converge in mean, and is not uniformly
+integrable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 9 and 11.
+-/
 
 public section
 

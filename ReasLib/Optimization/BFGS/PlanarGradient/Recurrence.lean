@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.PlanarGradient
+
+/-!
+# Identities for the planar gradient recurrence
+
+In an oriented real plane, the pre-step inner-product relation expresses
+the parallel and tangent coefficients using the oriented area of the
+normalized adjacent gradients. Positive angular separation lets that area
+cancel in their ratio, leaving the magnitude of the preceding perturbation
+times the ratio of the gradient norms.
+
+A nondegenerate step preserves the pre-step relation, and the new gradient
+lies in the span of the adjacent gradient difference. The angular separation
+is multiplied by the previous gradient norm divided by the norm of that
+difference.
+-/
 
 public section
 

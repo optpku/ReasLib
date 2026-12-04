@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Relative.SumRank
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Sum.Factorization
 
+/-!
+# Complements of relative effective Cartier divisors
+
+This module re-exports the factorization of an inclusion of effective Cartier
+divisors as a divisor sum and the relative effectivity of the complementary
+divisor. It also exports results relating relative effective Cartier divisors
+on smooth relative curves to finite locally free closed subschemes and
+computing the rank of their sum.
+-/
+
 @[expose] public section
 
 open CategoryTheory

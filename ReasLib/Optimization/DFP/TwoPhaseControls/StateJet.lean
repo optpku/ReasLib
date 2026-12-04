@@ -18,7 +18,20 @@ import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
+/-!
+# Uniform fourth-order jets of the two-leg DFP state map
+
+The joint residual subtracts fourth-order models from the normalized radius
+factor and the two transverse defects. The defects compare the updated state
+with the graph evaluated at the updated signed scale. The residual is jointly
+analytic in the graph coefficients and scale near zero scale.
+On each closed coefficient ball, a single scale neighborhood keeps all thirteen
+regularity factors uniformly positive and gives a uniform fifth-order Taylor
+remainder. Projecting to the two transverse coordinates retains the remainder bound.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).

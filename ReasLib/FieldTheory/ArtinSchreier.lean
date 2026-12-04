@@ -11,6 +11,16 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.Trace.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Artin–Schreier generators
+
+A cyclic Galois extension of prime degree `p` in characteristic `p` has a
+generator `z` such that `z ^ p - z` lies in the base field. The proof constructs
+`z` by a weighted orbit sum so that a generator of the Galois group sends it to
+`z + 1`. This action fixes `z ^ p - z`, and prime degree forces `z` to generate
+the extension.
+-/
+
 @[expose] public section
 
 open scoped IntermediateField

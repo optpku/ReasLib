@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.CoordinatewiseMaxSmoothing
@@ -11,6 +17,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Smooth approximations of absolute value
+
+The square-root, shifted log-sum-exp, and Huber smoothings of absolute value have
+gradient Lipschitz constant `1 / μ` for `μ > 0`. Their uniform error bounds are
+`μ`, `μ log 2`, and `μ / 2`, respectively. The shifted log-sum-exp is
+`μ log (cosh (x / μ))`, with derivative `tanh (x / μ)`. Lower bounds on the
+admissible errors show that the Huber smoothing attains the least uniform error
+at the stated smoothness among these three constructions.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

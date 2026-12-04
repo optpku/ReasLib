@@ -10,6 +10,16 @@ public import ReasLib.CategoryTheory.Sites.Simplicial.Cartesian
 public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedSystem
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
 
+/-!
+# Restriction for simplicial systems of derived abelian sheaves
+
+This module reexports the theory of systems of derived abelian sheaves on a simplicial
+diagram of sites. Such a system has an object in the unbounded derived category at each
+simplex, with transition maps from the derived inverse image that are compatible with
+identities and composition. The imports also cover Cartesian comparison maps and
+composition of morphisms of topoi.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor

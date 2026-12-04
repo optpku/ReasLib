@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction
 import Mathlib.LinearAlgebra.Dual.Lemmas
+
+/-!
+# Support functions of linear fibers
+
+A nonempty fiber of a real linear map is a translate of its kernel by any
+feasible point. Its support at a dual functional is evaluation at that point
+plus the extended indicator of the range of the dual map. Thus the support
+is finite exactly on that range.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+-/
 
 @[expose] public section
 

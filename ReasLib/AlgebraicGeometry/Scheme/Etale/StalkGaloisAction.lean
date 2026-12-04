@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.CategoryTheory.Sites.Point.Category
 
+/-!
+# Geometric point automorphisms on étale stalks
+
+An automorphism over `S` of a geometric point of `S` acts on the lifts of
+that point to étale `S`-schemes by precomposition. The resulting natural
+transformation `geometricPointFiberMap` induces `stalkGaloisAction`, an
+endomorphism of the stalk of each set-valued presheaf on the small étale site.
+-/
+
 open CategoryTheory Opposite
 open AlgebraicGeometry
 

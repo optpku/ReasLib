@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 public import Mathlib.Analysis.InnerProductSpace.Dual
+
+/-!
+# Riesz representation of affine supports
+
+In a real Hilbert space, a continuous linear functional gives an affine support
+to a real-valued function at a point exactly when its Riesz vector is a
+subgradient of the function lifted to `WithTop ℝ`. At the origin, this reduces
+to the bound `f 0 + g y ≤ f y` for every `y`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 7.
+-/
 
 public section
 

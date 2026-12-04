@@ -13,6 +13,17 @@ module
 public import Mathlib.Condensed.Discrete.Module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Condensed
 
+/-!
+# Locally constant condensed modules on finite spaces
+
+For an `R`-module `P`, the locally constant condensed module has sections
+given by locally constant functions into `P`. On the one- and two-point compact
+Hausdorff spaces, restriction along the first-point inclusion selects the first
+value, and pullback along the projection gives the constant function on two
+points. The comparison map for the condensed-module adapter intertwines both
+pullbacks with restriction in the associated sheaf of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

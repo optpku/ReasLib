@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.OpenCover.FiniteIntersections
 public import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Data.Set.Finite.Basic
+
+/-!
+# Paths subordinate to a finite open cover
+
+Let a finite open cover consist of path-connected sets with a common
+base point, and suppose each intersection of a nonempty finite
+subfamily is again a cover member. For every endpoint, one can choose
+a path from the base point lying in every cover member that contains
+the endpoint. The path is chosen inside the intersection of those members.
+-/
 
 public section
 

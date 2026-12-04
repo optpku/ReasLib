@@ -18,6 +18,17 @@ public import ReasLib.RingTheory.Normal.Local
 public import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.RingTheory.Normal.RationalSingularity
 
+/-!
+# Dualizing complexes and minimal resolutions
+
+This module re-exports dualizing theory for modules and schemes, the affine comparison for
+derived internal Hom, and the setting for relative normalization of dualizing complexes.
+It also re-exports scheme fibers, ideal sheaves of effective Cartier divisors, and minimal
+resolutions, through which every resolution of the same target factors. The ring-theoretic
+imports collect Krull dimension and local and Nagata ring material used in the study of
+rational singularities.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

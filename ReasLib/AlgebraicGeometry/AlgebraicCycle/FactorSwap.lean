@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 public import ReasLib.RingTheory.Catenary.Field
 
+/-!
+# Algebraic cycles and geometry over a field
+
+This module gathers algebraic cycle and dimension-function infrastructure
+together with schemes over a field. Its public imports also cover products of
+morphisms locally of finite type, properness and descent for projective
+morphisms, and universal catenarity for fields and affine schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

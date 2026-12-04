@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.BoundedVariation.Normed
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.Topology.MetricSpace.Cauchy
+
+/-!
+# Completeness of bounded variation
+
+On an open Euclidean domain `Ω`, the space `BV(Ω)` is complete for the norm
+given by the sum of the `L¹` norm and distributional total variation.
+A Cauchy sequence first converges in `L¹`. Lower semicontinuity of total
+variation puts the limit in `BV(Ω)` and passes the Cauchy bound on variation
+of differences to the limit.
+-/
 
 public section
 

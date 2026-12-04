@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -5,6 +11,19 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Solution sets of linear equality constraints
+
+Affine constraints over the reals define fibers of a matrix linear map, and
+homogeneous constraints define its kernel. Two systems with the same row span
+and a common feasible point have the same solution set. Every feasible system
+therefore has an equivalent presentation with linearly independent rows and
+at most as many equations as ambient coordinates.
+
+For a system partitioned into basic and free coordinates, an invertible basic
+block determines the basic coordinates from the free ones.
+-/
 
 @[expose] public section
 

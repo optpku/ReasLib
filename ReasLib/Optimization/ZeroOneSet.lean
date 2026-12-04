@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.MixedZeroOne
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
+
+/-!
+# Binary solutions of real linear inequalities
+
+The set `zeroOneSet A b` consists of real vectors whose coordinates are
+zero or one and satisfy `A x ≤ b` componentwise. The module identifies
+membership with feasibility in a mixed binary and continuous linear set
+whose continuous block has dimension zero.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 2.14.
+-/
 
 open scoped Matrix
 open ReasLib.Optimization.IntegerProgramming

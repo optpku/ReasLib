@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Loca
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import Mathlib.Data.Fintype.Fin
 
+/-!
+# Imports for comparing local Hom cochains along open immersions
+
+This module reexports the setup for restriction of local Hom on small étale
+sites and for taking products of local Hom terms along a degree diagonal.
+It also reexports the homological complex embedding functor and finite ordinal
+types used in the complex constructions.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

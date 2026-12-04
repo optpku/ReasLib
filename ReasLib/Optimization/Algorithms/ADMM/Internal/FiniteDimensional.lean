@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -18,6 +24,16 @@ import all ReasLib.Optimization.Algorithms.ADMM.Internal.Context
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Estimates
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Energy
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Summability
+
+/-!
+# Finite-dimensional convergence of two-block ADMM
+
+In finite dimensions, injectivity of both constraint maps gives bounded primal
+iterates from bounds on their images. A convergent subsequence yields a KKT
+point by residual convergence and closedness of the subdifferential graphs.
+Centering the potential at that point upgrades subsequence convergence to
+convergence of both full primal sequences and the multiplier sequence.
+-/
 
 noncomputable section
 

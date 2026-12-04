@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Newton
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TensorProduct
 
+/-!
+# Tensor product imports for derived Chern classes
+
+This module re-exports the derived Chern class and Newton polynomial interfaces
+alongside the derived tensor product of modules on a ringed space. The tensor
+product imports include the closure of perfect complexes under derived tensor
+products.
+-/
+
 @[expose] public section
 
 open CategoryTheory

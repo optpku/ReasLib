@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Action.Quotient.Category
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Action.Trivial
 
+/-!
+# Classifying stacks of group algebraic spaces
+
+This module brings together the quotient-stack setup for actions of group algebraic spaces
+and the trivial action on the terminal algebraic space over the base. The quotient of that
+trivial action is the classifying stack of the group, which parametrizes its torsors.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

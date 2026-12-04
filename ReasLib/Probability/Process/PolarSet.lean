@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.Process.HittingTime
+
+/-!
+# Polar sets for a process
+
+A set is polar for a process and a family of starting laws if its
+strictly positive hitting time is almost surely infinite under each
+starting law. Equivalently, under each law almost every path avoids
+the set at all positive times. When the infinite hitting-time event
+is measurable, polarity says this event has probability one for
+every starting point.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 public section
 

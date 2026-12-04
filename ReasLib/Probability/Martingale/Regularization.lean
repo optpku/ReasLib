@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Notation
@@ -23,6 +29,20 @@ import ReasLib.MeasureTheory.Function.ConditionalExpectation.ReverseConvergence
 import ReasLib.Probability.Martingale.Maximal
 import ReasLib.Probability.Process.DyadicPartition
 import ReasLib.Probability.Process.Filtration
+
+/-!
+# Doob regularization of supermartingales
+
+A real supermartingale indexed by nonnegative real times admits a càdlàg modification
+when the filtration satisfies the usual conditions and the expectation is right-continuous
+in time. The construction takes right limits along dyadic times. Upcrossing estimates
+provide the one-sided limits outside a null set, and the usual conditions allow the
+modification to be defined with càdlàg paths at every sample point.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 open Filter MeasureTheory TimePartition
 open MeasureTheory.Filtration

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,16 @@ module
 
 public import ReasLib.Topology.Real.VanishingStepModulo
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+
+/-!
+# Cluster points of angles with vanishing steps
+
+Let a strictly decreasing real sequence tend to minus infinity with successive
+drops tending to zero. Every point of the unit circle is a cluster point of its
+image under `Circle.exp`. For each target angle, a subsequence converges to that
+angle after adding suitable integer multiples of `2π`, which leave the circle
+exponential unchanged.
+-/
 
 public section
 

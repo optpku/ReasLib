@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SelfConcordance
 public import Mathlib.Geometry.Convex.Cone.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.NormNum
+
+/-!
+# Beta compatibility with self-concordant barriers
+
+`IsBetaCompatibleWith` expresses a cone-order bound on the third directional
+derivative of a map by its negated second directional derivative, scaled by
+three times the compatibility parameter and the local Hessian norm of a
+self-concordant barrier. Reversing the direction gives the corresponding
+bound on the negated third derivative.
+
+The module proves compatibility for constant maps when the cone contains
+zero and establishes closure under positive scaling, addition, and positive
+linear combinations.
+-/
 
 public section
 

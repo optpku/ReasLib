@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.AlmostCocontinuous
 public import ReasLib.CategoryTheory.Sites.AlmostCocontinuous.Colimits
 public import ReasLib.CategoryTheory.Sites.AlmostCocontinuous.Exactness
 
+/-!
+# Sheaf pushforward for standard scheme sites
+
+This module re-exports continuity and almost cocontinuity for standard scheme
+sites, together with the colimit and exactness theory for pushforward along
+almost cocontinuous functors. In the general site theory, almost cocontinuity
+gives exactness of continuous pushforward for additive and module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

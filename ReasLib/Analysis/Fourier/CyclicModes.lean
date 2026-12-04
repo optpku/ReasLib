@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.ZMod.Defs
+
+/-!
+# Removing the zero mode from a cyclic Fourier sum
+
+If a mass is expressed as the normalized sum of complex modes on `ZMod N` and
+the zero mode equals one, subtracting `1 / N` leaves the normalized sum of the
+nonzero modes. A uniform bound `A` on those modes gives the deviation bound
+`((N - 1) / N) * A` by the triangle inequality.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

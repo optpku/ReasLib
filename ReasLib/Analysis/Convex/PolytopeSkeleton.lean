@@ -1,9 +1,35 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Edge
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# The skeleton graph of a polytope
+
+The skeleton is the simple graph whose vertices are extreme points and
+whose adjacency relation is given by edges of the set. For a polyhedron,
+distinct extreme points are adjacent exactly when their midpoint lies on
+no segment joining two points of the polyhedron outside their own segment.
+
+The module also gives criteria for minimizing a linear objective over a
+subset of vertices. A global minimizing vertex suffices when it belongs
+to the subset. A minimizing neighbor suffices when all neighbors belong
+to the subset and each vertex in the subset has objective value at least
+that of some neighbor.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 3.11 and 3.18.
+-/
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 

@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+
+/-!
+# Concavity of a sum of fractional powers raised to a power
+
+For `p > 1`, the map `(x, y) ↦ (x^(1/p) + y^(1/p))^p` is concave on
+the closed nonnegative quadrant. On that quadrant it is positively
+homogeneous of degree one and superadditive, which yields the concavity
+inequality for convex combinations.
+-/
 
 noncomputable section
 

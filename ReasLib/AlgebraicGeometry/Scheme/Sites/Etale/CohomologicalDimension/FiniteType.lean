@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.CohomologicalDimension
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 
+/-!
+# Étale cohomological dimension for finite-type schemes
+
+This module re-exports the definition of étale cohomological dimension in
+terms of locally torsion abelian sheaves and the higher direct image framework
+for morphisms of schemes. It also exposes the structures for schemes over a
+field and the predicate that their structure morphism is of finite type.
+-/
+
 @[expose] public section
 
 open CategoryTheory

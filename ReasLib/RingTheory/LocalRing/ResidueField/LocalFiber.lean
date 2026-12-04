@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 
+/-!
+# Local rings of fibers
+
+Let `S` be an `R`-algebra and let `q` be a prime of `S` over a prime `p` of `R`.
+Base change of `S_q` from `R_p` to the residue field `κ(p)` is isomorphic to the
+quotient of `S_q` by the extension of `p`. The same tensor product describes the
+local ring of the fiber over `p` at a prime whose contraction to `S` is `q`.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

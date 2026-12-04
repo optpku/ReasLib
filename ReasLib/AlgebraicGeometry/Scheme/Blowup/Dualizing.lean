@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.TwistingSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 
+/-!
+# Dualizing complexes and cohomology for blowups
+
+This module re-exports the dualizing-complex tools used for rational
+singularities and proper curves, together with the cohomology of scheme
+modules over the global section ring. It also brings in the exceptional-fibre
+theory and the twisting sheaves given by powers of the exceptional ideal.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

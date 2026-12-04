@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Basic.NNReal.Basic
 public import ReasLib.Data.Real.Positive
+
+/-!
+# Condition number from smoothness and strong convexity
+
+The condition number is the ratio of a nonnegative smoothness constant to a
+strictly positive strong-convexity modulus. This module introduces the notation
+`κ(Lf, σ)`, gives its quotient formula, and proves nonnegativity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

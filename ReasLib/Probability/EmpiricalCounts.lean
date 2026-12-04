@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -14,6 +15,20 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Empirical counts for paired samples
+
+A rational point of the finite probability simplex can be scaled by a
+positive integer so that all coordinates are natural-number counts. For
+paired samples of observed and hidden values, summing the joint counts over
+the hidden value gives the observed count. This also identifies the sum with
+the scaled simplex coordinate when the observed counts have that form.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

@@ -14,6 +14,20 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.Points
 
+/-!
+# Tangent pullbacks and dual-number skyscraper sheaves
+
+For a morphism of algebraic schemes over an algebraically closed field,
+`IsTangentPullback` characterizes a sheaf map from the pushed-forward structure
+sheaf to a dual-number skyscraper at a rational point. The tangent map must
+send the closed point of the dual-number spectrum to a point over that rational
+point, and the map on the support stalk must agree with the induced stalk map.
+
+The module also defines the logarithmic derivative `b / a` of a dual-number
+unit `a + bε` and realizes scalars and dual numbers as global sections of their
+respective additive skyscraper sheaves.
+-/
+
 open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace
 open TopCat.Sheaf
 open TopCat.Sheaf.Skyscraper

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
@@ -6,6 +12,24 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Poisson tails, sums, and vector laws
+
+A uniform upper bound on the rates gives summable Poisson tails at thresholds
+growing with the index, so the corresponding exceedances occur only finitely
+often almost surely. Finite sums of independent Poisson counts have rate equal
+to the sum of the individual rates.
+
+The Poisson vector law is the product of its coordinate laws and determines the
+rate vector. The scalar laws also admit an absolute continuity criterion that
+accounts for the point mass at zero when the rate vanishes.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 2, 5, and 7.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

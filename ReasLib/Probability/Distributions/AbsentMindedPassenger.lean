@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Order.Interval.Finset.Nat
@@ -7,6 +13,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The absent-minded passenger problem
+
+A probability mass function records which reserved seats are taken out of
+order when the first passenger chooses uniformly and later passengers
+choose uniformly if their seats are occupied. The first passenger gets
+their own seat with probability `1 / n`. For passenger `k ≥ 2` the
+probability is `(n - k + 1) / (n - k + 2)`, giving `1 / 2` for the last
+passenger when there is more than one seat.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 8.
+-/
 
 @[expose] public section
 

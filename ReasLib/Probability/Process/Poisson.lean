@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic
@@ -5,6 +11,20 @@ public import ReasLib.Probability.Distributions.Poisson
 public import ReasLib.Probability.Distributions.Poisson.Convolution
 public import ReasLib.Probability.Process.Basic
 public import ReasLib.Probability.Process.Stationary
+
+/-!
+# Poisson counting processes
+
+A Poisson process of rate `α` is a nondecreasing natural-valued process starting
+at zero whose increments are independent and whose increment over `(s, t]` has
+Poisson parameter `α * (t - s)`. The module derives the marginal laws and
+stationarity of increments, and gives a criterion in terms of the Poisson
+convolution semigroup.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

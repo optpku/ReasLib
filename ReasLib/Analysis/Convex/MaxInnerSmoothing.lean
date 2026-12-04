@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.LogSumExp
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
+
+/-!
+# Log-sum-exp smoothing of a maximum of inner products
+
+For a finite family of vectors, `smoothMaxInnerApproximation` applies the
+scaled log-sum-exp function to their inner products with the argument. For
+a nonempty family, the maximum of these scores is the real value of the support
+function of the family's range. The smoothed value lies between that maximum
+and the maximum plus `μ log N`, where `μ > 0` is the smoothing parameter and
+`N` is the number of indices.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 @[expose] public section
 

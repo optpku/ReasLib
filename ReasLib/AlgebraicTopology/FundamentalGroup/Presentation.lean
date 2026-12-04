@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup.VanKampen
 public import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# Presentations of fundamental groups from open covers
+
+Let a space be covered by two open sets with a common basepoint. If the first set and
+the overlap are path connected and the second set is simply connected, van Kampen
+identifies the fundamental group of the space with the fundamental group of the first
+set modulo the normal closure of the image of the overlap.
+
+`FundamentalGroup.equivPresentedGroupOfOpenCover` turns this quotient into a group
+presentation when the fundamental group of the first set is identified with a free
+group and the chosen relators generate the transported normal subgroup.
+The accompanying lemma sends a loop class from the first set to the class of its
+corresponding free word.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Order.IntermediateValue
@@ -5,6 +11,20 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Instances.Sign
 import Mathlib.Topology.Connected.TotallyDisconnected
+
+/-!
+# Connected sets and order
+
+A nonempty subset of the real line is connected exactly when it is an interval
+or a singleton. In a linear order with the order topology, an order-connected
+set lies on one side of each of its frontier points. A continuous function
+into an ordered space has constant sign on any preconnected set on which it
+never takes the value zero.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 7, Section 2.
+-/
 
 public section
 

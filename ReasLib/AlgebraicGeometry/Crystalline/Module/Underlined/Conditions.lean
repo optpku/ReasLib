@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Module.Underlined
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 
+/-!
+# Base hypotheses for underlined crystalline modules
+
+This module brings the underlined crystalline module interface together
+with the affine and global sections interfaces. It fixes a prime-local base
+with divided powers compatible with affine restriction and a scheme over its
+closed fibre on whose affine opens the prime is nilpotent.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

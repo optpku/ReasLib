@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig.Pushforward
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Small-to-big étale pushforward and proper morphisms
+
+This module reexports the small-to-big étale pushforward comparisons and
+the theory of proper and finite morphisms used with them. The comparison
+relates direct images on the small and big sites via the inverse image
+from the small topos to the big topos, for sheaves of sets and at the
+derived level for abelian and `ZMod n` coefficients.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

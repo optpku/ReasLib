@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.LineRatio
+
+/-!
+# Quadratic-form bounds for the two-phase controls
+
+For either phase and `0 < ε < 1 / 4`, the control quadratic form lies between
+`1 / 2` and `3 / 2` times the Euclidean norm squared. Its deviation from the
+norm squared is bounded by `2 * |ε|` times that quantity. Dividing the curvature
+by the phase factor `tau` gives a nonnegative quotient between `3 / 4` and
+`9 / 2` times the squared norm.
+-/
 
 public section
 

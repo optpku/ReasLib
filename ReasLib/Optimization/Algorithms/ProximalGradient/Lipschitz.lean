@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
@@ -14,6 +20,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# Lipschitz and cocoercivity bounds for proximal gradient
+
+For smoothness constant `Lf` and curvature `L`, the gradient mapping
+on the interior of the effective domain is `(2L + Lf)`-Lipschitz.
+With a globally convex `L`-smooth term, the proximal-gradient update
+at step length `1 / L` is nonexpansive, and the gradient-mapping
+norm is nonincreasing along the fixed-step trajectory. In that setting
+the mapping is also `3 / (4L)`-cocoercive and `4L / 3`-Lipschitz.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

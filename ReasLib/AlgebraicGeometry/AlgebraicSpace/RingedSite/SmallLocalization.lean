@@ -21,6 +21,15 @@ public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 public import ReasLib.CategoryTheory.Limits.OverPost
 
+/-!
+# Localization of étale ringed topoi
+
+This module brings together localization of étale ringed topoi, morphisms of
+ringed topoi with their structure sheaf maps, and sheaf composition on slice
+sites. It also re-exports categorical tools for the slice constructions,
+including topologies on over categories and adjunctions for Kan extensions.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

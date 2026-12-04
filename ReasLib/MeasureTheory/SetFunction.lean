@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Additivity and subadditivity of set functions
+
+This module defines finite and countable additivity for functions from
+a family of sets to the extended nonnegative reals. Additivity gives a sum
+formula for pairwise disjoint families whose union belongs to the domain.
+The finite and countable subadditivity predicates bound the value of a set
+by the sum of the values of the members of any corresponding cover.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 1.
+-/
 
 @[expose] public section
 

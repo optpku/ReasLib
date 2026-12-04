@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.DoublyStochastic
@@ -5,6 +11,21 @@ public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.LinearAlgebra.Matrix.Action
+
+/-!
+# Permutation matrices and their orthogonal action
+
+The module defines the sets of permutation matrices and generalized real permutation
+matrices. A generalized permutation matrix has exactly one nonzero entry in each row
+and column, with value `1` or `-1`. Ordinary real permutation matrices act orthogonally
+by permuting vector coordinates. Conjugation by a permutation matrix reindexes the rows
+and columns together, with formulas for diagonal matrices and for a permutation expansion
+of the entrywise squares of an orthogonal matrix.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 @[expose] public section
 

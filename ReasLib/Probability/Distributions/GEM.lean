@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.StickBreaking
@@ -11,6 +17,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Measurability
 import Mathlib.Tactic.NormNum
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# GEM distributions
+
+The two-parameter GEM law is the distribution of the weights produced
+by breaking a stick using independent beta fractions. For `0 ≤ α < 1`
+and `θ > -α`, the zero-indexed fraction `n` has shapes `1 - α` and
+`θ + (n + 1) α`. At `α = 0` the fractions are identically distributed
+with law `Beta(1, θ)`. The module proves continuity of the stick-breaking
+map and identifies the one-parameter law obtained from any independent
+sequence with these common marginals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 24.
+-/
 
 public section
 

@@ -12,6 +12,15 @@ public import Mathlib.Data.Fin.Rev
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Basic
 
+/-!
+# Projective bundle imports for Chern class theory
+
+This module re-exports finite locally free rank predicates and the
+projective bundle models used in Chern class theory. The projective bundle
+interface describes the universal property in terms of compatible
+isomorphism classes of invertible quotients.
+-/
+
 @[expose] public section
 
 open CategoryTheory

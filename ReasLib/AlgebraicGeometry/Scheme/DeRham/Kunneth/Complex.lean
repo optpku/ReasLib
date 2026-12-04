@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.DifferentialOperator
 public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.Derived.Coefficients
 
+/-!
+# Imports for complexes in the de Rham Künneth comparison
+
+This module brings together the differential-operator description of the
+relative de Rham differential and the coefficient setting for deriving complexes
+of differential operators. It also re-exports tensor compatibility for extending
+nonnegatively graded cochain complexes by zero to integer degrees.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ComplexShape

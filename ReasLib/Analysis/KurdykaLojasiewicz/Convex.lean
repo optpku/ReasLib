@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
 public import ReasLib.Topology.MetricSpace.InfDist
+
+/-!
+# The convex Kurdyka–Łojasiewicz inequality from growth
+
+`ConvexAnalysis.HasKLWith` fixes a neighborhood, a strict upper level band,
+and a desingularizer. For an extended-real objective with a subgradient at
+the base point, the slope in this inequality is the extended distance from
+zero to the subdifferential. The module gives an equivalent formulation
+using the norm of each subgradient.
+
+For a proper lower semicontinuous convex objective in finite dimension, a
+local power lower bound on the objective gap in terms of distance to the
+global minimizer set yields the KL inequality with a power desingularizer
+on the same window.
+-/
 
 public section
 

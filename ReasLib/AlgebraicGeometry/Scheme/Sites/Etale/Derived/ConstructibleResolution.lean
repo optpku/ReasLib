@@ -14,6 +14,16 @@ public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Flat resolution setup for constructible étale complexes
+
+This module brings together constructible étale module sheaves, extension by
+zero, and flat objects for the sheaf tensor product. It sets up the study of
+flat resolutions on a quasi-compact, quasi-separated scheme with Noetherian
+coefficients. Monoidal localization for sheafification allows the presheaf
+tensor product to induce a tensor product on sheaves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

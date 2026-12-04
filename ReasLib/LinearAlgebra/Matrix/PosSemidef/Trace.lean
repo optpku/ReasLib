@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Algebra.Order.Star.Real
+
+/-!
+# Traces of products of positive semidefinite matrices
+
+For real positive semidefinite matrices `A` and `B`, the trace of `A * B`
+is nonnegative. Factoring `B` as `Cᵀ * C` and cycling the factors inside the
+trace reduces the claim to nonnegativity of the trace of the positive
+semidefinite matrix `C * A * Cᵀ`.
+-/
 
 open scoped MatrixOrder
 

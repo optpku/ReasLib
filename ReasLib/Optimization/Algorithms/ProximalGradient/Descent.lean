@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Order.WeightedPotential
@@ -5,6 +11,15 @@ public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Convex.FirstOrder
 public import ReasLib.MergeRecovery.PrivateAccess
 public import ReasLib.Optimization.Proximal.RealValued.Optimality
+
+/-!
+# A one-step proximal-gradient potential inequality
+
+For real-valued convex summands, a forward gradient step followed by a proximal step
+bounds the composite objective gap to any comparison point by a drop in squared
+distance to that point. The inequality retains a squared-step correction weighted by
+`1 - L a`, where `L` is the smoothness constant and `a` is the step size.
+-/
 
 @[expose] public section
 

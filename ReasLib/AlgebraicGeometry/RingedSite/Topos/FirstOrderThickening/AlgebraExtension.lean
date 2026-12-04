@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.NaiveCotangent.Functoriality
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.AlgebraExtension
 
+/-!
+# Square-zero algebra extensions and the naive cotangent complex
+
+This module brings together the classification of square-zero algebra extensions on a ringed
+site by degree-one Ext of the relative naive cotangent complex and the inverse-image and
+derived pullback interfaces used to compare cotangent complexes and Ext along morphisms of
+ringed topoi.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open CategoryTheory.Sheaf.InternalModule

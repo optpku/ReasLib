@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Optimality.StationaryPoint
 public import ReasLib.Analysis.Convex.NormalCone
 public import ReasLib.Analysis.Convex.Subdifferential
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# First-order stationarity on a feasible set
+
+Constrained stationarity specializes composite stationarity to the
+extended-real indicator of the feasible set. It is equivalent to
+differentiability and membership of the negative gradient functional in
+the normal cone. In inner-product form, it requires feasibility and a
+nonnegative gradient pairing with every displacement to a feasible
+point, together with differentiability.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*
+  (2017), Chapter 3.
+-/
 
 @[expose] public section
 

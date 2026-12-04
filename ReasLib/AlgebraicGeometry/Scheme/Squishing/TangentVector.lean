@@ -14,6 +14,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import ReasLib.AlgebraicGeometry.Scheme.Squishing.TangentMaps
 
+/-!
+# Dual-number units in tangent-vector squishing
+
+For a field `k`, the logarithmic derivative of a dual-number unit
+`a + b ε` is `b / a`. The theorem `dualNumberDlog_mul` shows that this
+ratio takes multiplication of units to addition in `k`. The file also
+establishes local facts about sections and restrictions of skyscraper
+sheaves used in the tangent-vector setting.
+-/
+
 open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace
 open TopCat.Sheaf
 open TopCat.Sheaf.Skyscraper

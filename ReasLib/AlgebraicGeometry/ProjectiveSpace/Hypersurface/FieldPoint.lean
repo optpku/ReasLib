@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Hypersurface
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.FieldPoint
 
+/-!
+# Coordinate projection on field-valued points of a hypersurface
+
+`IsCoordinateProjectionOnFieldPoints` specifies how a morphism from a
+hypersurface in projective three-space to the projective line acts on points
+over field extensions of the base. For coordinates `(x₀ : x₁ : x₂ : x₃)`
+satisfying the hypersurface equation, the morphism sends the point to
+`(x₀ : x₁)` whenever the first two coordinates are not both zero.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

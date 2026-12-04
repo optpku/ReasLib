@@ -9,6 +9,16 @@ module
 public import Mathlib.CategoryTheory.Functor.Const
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Pasting.Basic
 
+/-!
+# Comparison for pasting right factorizations
+
+This module re-exports right-factorization pasting and constant functors. For a
+pseudopullback cone over `f ≫ g`, the pasting construction composes the
+right-hand isomorphism of the right-factor dotted arrow with the right-hand
+isomorphism of the left-factor dotted arrow whiskered by `g`. The associator
+then identifies the target with the composite through `f ≫ g`.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

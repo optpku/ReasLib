@@ -10,6 +10,19 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExtendedCech
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Koszul.Functoriality
 public import Mathlib.Algebra.Homology.Embedding.Extend
 
+/-!
+# Powers of sections for Koszul complexes
+
+On a ringed site, `sectionPow` raises a global section of the structure sheaf to a
+power by exponentiating its value on each object. A finite family of sections
+`f` defines a linear form on a finite free module sheaf by sending generator `i`
+to `f i` raised to the power `n + 1` at stage `n`.
+
+The diagonal endomorphism that multiplies generator `i` by `f i` intertwines
+consecutive linear forms. It defines the transition from the form for exponent
+`n + 2` to the form for exponent `n + 1`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

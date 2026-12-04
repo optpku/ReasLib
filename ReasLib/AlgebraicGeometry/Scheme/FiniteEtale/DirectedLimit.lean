@@ -12,6 +12,14 @@ public import Mathlib.CategoryTheory.Localization.Construction
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
 
+/-!
+# Finite étale covers and categorical constructions for directed systems
+
+This module re-exports the category of finite étale covers and its pullback
+functors. It also exposes the Grothendieck construction for bicategorical
+diagrams, locally discrete bicategories, and localization of categories.
+-/
+
 @[expose] public section
 
 noncomputable section

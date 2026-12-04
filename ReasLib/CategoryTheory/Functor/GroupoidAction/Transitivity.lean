@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Functor.GroupoidAction
 public import ReasLib.Algebra.GroupAction.Transitivity
 public import Mathlib.CategoryTheory.IsConnected
 import Mathlib.CategoryTheory.Conj
+
+/-!
+# Transitive groupoid actions
+
+A functor from a groupoid to types is transitive when the action of each vertex
+group on its fiber has a single nonempty orbit. The defining action applies the
+functor to inverse loops. Inversion of orbit witnesses shows that the direct
+action of `End b` on the fiber at `b` gives the same transitivity condition.
+
+An isomorphism between objects conjugates their vertex groups and induces an
+equivariant equivalence of fibers. For a connected groupoid this makes
+transitivity equivalent to transitivity on the fiber at any chosen object.
+-/
 
 universe u v
 

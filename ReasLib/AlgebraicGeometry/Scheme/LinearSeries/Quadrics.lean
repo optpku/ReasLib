@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
+/-!
+# Projective quadrics and linear series on curves
+
+This module re-exports the homogeneous-equation and containment predicates
+for projective hypersurfaces, which apply to quadrics when the defining form
+has degree two. It also brings together projective coordinates and twists,
+global sections over a field, and the cohomological setting for the
+arithmetic genus of curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Data.Set.Defs
+
+/-!
+# A binary formulation of vertex coloring
+
+Binary assignment variables give each vertex one color and forbid adjacent
+vertices from sharing a color. Linking constraints require the
+corresponding color-usage variable to be one for any assigned color. The
+objective sums the color-usage variables. Every proper coloring yields a
+feasible assignment by taking the indicators of its vertex colors and its
+used colors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 2.14.
+-/
 
 open scoped BigOperators
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.RectangularSVD
@@ -6,6 +12,22 @@ public import ReasLib.Analysis.FunctionSymmetry.AbsoluteSymmetry
 public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Data.List.GetD
+
+/-!
+# Fenchel conjugates of singular-value functions
+
+For an extended-real-valued function invariant under permutations and sign
+changes, composing with the ordered singular-value vector defines a
+function on real rectangular matrices. Its Fenchel conjugate under the
+Frobenius pairing is the vector Fenchel conjugate evaluated at the ordered
+singular values of the dual matrix. Von Neumann's trace inequality gives
+the upper bound, and matrices with aligned singular bases give the reverse
+bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 public section
 

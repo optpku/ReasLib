@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Positive semidefinite completion of block matrices
+
+A real symmetric block matrix with positive definite leading block `A` and
+upper-right block `B` has a positive semidefinite completion that preserves
+the leading columns. Choosing the lower-right block to be `Bᵀ * A⁻¹ * B`
+makes the Schur complement of `A` zero, so the block positivity criterion
+applies.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.Ext
 
+/-!
+# Depth and Ext in dualizing theory
+
+This module re-exports the Ext setup for studying depth with dualizing
+complexes. The exported ingredients include module depth and Krull dimension,
+finite length, and derived Hom.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

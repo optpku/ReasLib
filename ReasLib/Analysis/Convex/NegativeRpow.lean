@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+/-!
+# Fenchel conjugate of a negative power
+
+`negative_rpow_extension p` is the extended-real function equal to
+`-x^p / p` on the nonnegative ray and to `∞` on negative inputs. For
+`0 < p < 1`, its Fenchel conjugate is finite at negative dual inputs `y`,
+where its value is `-(-y)^q / q` with `q = p / (p - 1)`. At nonnegative
+dual inputs the supremum defining the conjugate is infinite.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

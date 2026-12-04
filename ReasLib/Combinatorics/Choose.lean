@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -8,6 +14,16 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# A power approximation for binomial coefficients
+
+For fixed `k ≥ 1`, `Nat.choose_sub_pow_div_factorial_bound` bounds the absolute
+difference between `n.choose k` and `n^k / k!` by a constant times `n^(k - 1)`,
+uniformly for natural `n`. The estimate follows by bounding the difference
+between the descending factorial and the corresponding power before dividing by
+`k!`.
+-/
 
 public section
 

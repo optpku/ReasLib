@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.Henselian.StrictHenselization
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.Topology.NoetherianSpace
 
+/-!
+# Imports for finite étale covers of punctured spectra
+
+This module brings together finite étale covers, the open complement of the closed
+point of a local spectrum, and strict Henselizations of local rings. It also
+re-exports finiteness of irreducible components on quasi-compact opens of locally
+Noetherian schemes, quasi-compact morphisms, and Noetherian topology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

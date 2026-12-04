@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Perspective.FiniteSum
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Ring
+
+/-!
+# Power perspective divergence
+
+The scalar generator is the real power on the strictly positive half-line, extended
+by positive infinity elsewhere. The divergence sums the perspectives of this
+generator over a finite index type. On strictly positive vectors its terms are
+`yᵢ (xᵢ / yᵢ)^α`, and a nonpositive entry of either vector makes the divergence
+infinite. For exponents at least one, its real-height epigraph is jointly convex.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

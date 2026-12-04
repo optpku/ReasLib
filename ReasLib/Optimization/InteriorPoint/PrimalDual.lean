@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,21 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Primal-dual states and Newton directions
+
+The state of a primal-dual interior-point method consists of a primal vector,
+a multiplier vector, and a slack vector. For primal and slack vectors `x` and
+`s`, the average complementarity is `μ = xᵀ s / n`, and the centering
+correction in coordinate `i` is `σ μ - xᵢ sᵢ`. The module also defines
+scaling a Newton direction and taking a step along it in all three blocks.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 9.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.RegularVanishing
 
+/-!
+# Inputs for splitting truncations of derived scheme modules
+
+This module re-exports the regular-scheme vanishing interfaces, including
+the bounded derived categories with specified cohomology and the Ext tools
+used to study splitting of truncations.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

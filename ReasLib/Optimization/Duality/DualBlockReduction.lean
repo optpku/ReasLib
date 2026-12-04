@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.DualBlockProximalGradient
@@ -10,6 +16,17 @@ import ReasLib.Data.EReal.Supremum
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Reduction of a two-block proximal-gradient dual
+
+For the objective `f + g₁ + g₂`, absorb the first block into the strongly
+convex term `f + g₁`. The reduced dual objective at a fixed second block is
+the supremum of the original dual objective over the first block. The
+reduction preserves the optimal dual value and sends an optimal block pair
+to an optimal second block. A reduced primal maximizer at that block
+minimizes the original composite objective.
+-/
 
 universe u
 

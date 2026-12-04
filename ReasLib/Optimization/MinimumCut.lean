@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -8,6 +14,22 @@ public import Mathlib.Basic.Real.Basic
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import ReasLib.Combinatorics.SimpleGraph.CutCoordinates
 public import ReasLib.Combinatorics.SimpleGraph.CutWeight
+
+/-!
+# Minimum cuts and spanning-tree covers
+
+A proper cut in a finite simple graph separates two nonempty vertex sets.
+The binary edge formulation requires each spanning tree to meet the set of
+selected edges. On a connected graph with nonnegative weights, cut indicators
+are feasible and every feasible selection contains a cut of no greater
+weight. The two formulations therefore have the same least objective value.
+The module also proves that taking the lightest minimum source–sink cut
+from a fixed source to all other vertices finds a minimum proper cut.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 2.4.
+-/
 
 open scoped BigOperators
 

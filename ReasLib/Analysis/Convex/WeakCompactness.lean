@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -6,6 +12,21 @@ import ReasLib.Analysis.Convex.Compactness
 import ReasLib.Analysis.Convex.WeakClosed
 import ReasLib.Analysis.InnerProductSpace.WeakTopology
 import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
+
+/-!
+# Weak compactness of convex sets
+
+Bounded norm-closed convex subsets of a real Hilbert space are compact
+and sequentially compact in the weak topology. In particular, every
+sequence in such a set has a weakly convergent subsequence with limit in
+the set. The convex hull of a finite union of weakly compact convex sets
+is also weakly compact.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 public section
 

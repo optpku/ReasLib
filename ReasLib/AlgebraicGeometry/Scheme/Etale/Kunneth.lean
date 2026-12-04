@@ -9,6 +9,19 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import ReasLib.CategoryTheory.Adjunction.RelativeCupProduct
+
+/-!
+# The relative Künneth morphism in étale cohomology
+
+For a cartesian square of schemes with fibre product `P` over `S`, this module
+constructs the map from the tensor product of the two derived direct images on
+`S` to the derived direct image of the tensor product of the pullbacks to `P`.
+The construction takes the functors, adjunctions, and tensor comparison as data.
+The maps `leftLeg` and `rightLeg` come from the two adjunction counits, and `map`
+combines them using the relative cup product. The definition `adjointMap` gives
+the corresponding composite on the inverse-image side of the adjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

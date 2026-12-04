@@ -32,6 +32,30 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Normed.Module.Basic
 public import ReasLib.Analysis.Convex.StandardSimplex
 
+/-!
+# Convex functions and real epigraphs
+
+For real-valued functions, convexity on a convex domain can be expressed
+as a segment inequality or as the corresponding lower bound along an
+extrapolated affine ray. For extended-real-valued functions,
+`is_convex_function` means convexity of the epigraph with real heights.
+The module relates that definition to Jensen inequalities and, for proper
+functions, to convexity of the real part on the effective domain.
+
+The real epigraph of a pointwise supremum is the intersection of the
+individual epigraphs, and the epigraph of a finite pointwise infimum is
+their union. Convexity is preserved by affine precomposition and pointwise
+suprema, and by finite nonnegative weighted sums when the summands avoid
+negative infinity.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 8.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 3.
+-/
+
 @[expose] public section
 
 universe u v

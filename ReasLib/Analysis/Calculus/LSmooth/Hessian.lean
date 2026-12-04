@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LSmooth
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.MeanValue
+
+/-!
+# Smoothness from a uniform second derivative bound
+
+A twice continuously differentiable real-valued function on a real normed
+space is globally `L`-smooth exactly when the operator norm of its second
+Fréchet derivative is bounded by `L` everywhere. The forward implication
+uses the derivative bound for Lipschitz maps, and the reverse applies the
+mean value inequality to the first derivative field.
+-/
 
 @[expose] public section
 

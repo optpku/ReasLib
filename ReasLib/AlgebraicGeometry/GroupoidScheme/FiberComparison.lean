@@ -13,6 +13,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.RepresentedBy
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 
+/-!
+# Imports for fiber comparisons in groupoid schemes
+
+This module re-exports scheme fibers, groupoid schemes, and the small
+standard sites of schemes. It also brings together the APIs for local
+isomorphisms, flatness, and representatives of morphisms of scheme germs.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

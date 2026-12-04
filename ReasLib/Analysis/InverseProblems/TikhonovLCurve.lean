@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -8,6 +9,24 @@ module
 
 public import ReasLib.Analysis.InverseProblems.LCurve
 public import ReasLib.Optimization.Applications.Tikhonov
+
+/-!
+# The Tikhonov L-curve
+
+For finite-dimensional Tikhonov regularization, the L-curve pairs the logarithm
+of the squared discrepancy with the logarithm of the squared reconstruction
+norm. `Tikhonov.IsLCurveParameter` expresses the corner criterion as
+maximization of signed curvature over the positive regularization parameters.
+
+The curvature identity specializes the general energy formula to these
+coordinates, assuming positive, twice continuously differentiable energies,
+a positive solution-energy derivative, and the stipulated relations between the
+residual and solution derivatives.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 @[expose] public section
 

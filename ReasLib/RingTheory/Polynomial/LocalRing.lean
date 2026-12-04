@@ -1,6 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Liang Xiao, Haochen Ju, Zichen Wang
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Isomorphisms of polynomial quotients over a field
+
+A ring homomorphism stabilizes the base field if its action on scalars is
+given by a field automorphism. Such a map has a vector subspace as its image,
+and an injective map between finite-dimensional algebras of equal dimension
+is an isomorphism.
+
+A base-field-stabilizing isomorphism between quotients by irreducible
+polynomials forces their degrees to agree. The image of the variable has a
+unique reduced polynomial representative, which gives a substitution after
+applying the field automorphism to the coefficients. The substitution
+induces maps on the quotients by powers of the irreducibles. These maps are
+isomorphisms when the image of the source irreducible is the target
+irreducible times a factor coprime to it.
+
+## References
+
+* Mohamad Maassarani, [*On some local rings*](https://arxiv.org/abs/2512.19197),
+  Section 2.
+-/
 
 @[expose] public section
 

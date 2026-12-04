@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Algebra.CharP.Two
 import Mathlib.Tactic.NormNum
+
+/-!
+# Integer determinants and reduction modulo two
+
+Every principal submatrix of `2 • A - 1` reduces to the negative identity
+over `ZMod 2`. A finite square integer matrix with that reduction has odd
+determinant, and in particular its determinant is nonzero. The nonvanishing
+lemma uses the fact that reduction commutes with taking determinants.
+-/
 
 public section
 

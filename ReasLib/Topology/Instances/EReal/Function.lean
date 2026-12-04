@@ -11,6 +11,23 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
+/-!
+# Continuity and semicontinuity for extended-real-valued functions
+
+Coercing a continuous real-valued function to `EReal` gives a lower
+semicontinuous function. This applies in particular to Lipschitz functions.
+Conversely, on a set where an extended-real-valued function takes finite
+values, continuity of its real part implies continuity of the original
+function there.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2, for coercion
+  and lower semicontinuity.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 10, for the use of
+  finite-valued continuity in the relative-interior argument.
+-/
+
 @[expose] public section
 
 universe u

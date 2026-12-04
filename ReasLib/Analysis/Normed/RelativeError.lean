@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Relative error in normed groups
+
+The relative error of an iterate is its distance from the reference
+solution divided by the norm of that solution. It is nonnegative and,
+for a nonzero reference solution, vanishes exactly at an exact iterate.
+The reverse triangle inequality also bounds the deviation of a norm
+ratio from one by the corresponding relative distance.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 9.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 public noncomputable section
 

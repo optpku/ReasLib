@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallyEtale
 
+/-!
+# Composition of formally étale morphisms
+
+This module re-exports formal étaleness for scheme morphisms, including its stability
+under composition and base change. It also exports the affine coordinate ring criterion
+and the unique lifting characterization for affine first-order thickenings.
+-/
+
 public section
 
 open CategoryTheory

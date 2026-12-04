@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Projection
@@ -21,6 +27,23 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Algebra.MvPolynomial.Equiv
+
+/-!
+# Semialgebraic selection and regularity near zero
+
+A semialgebraic relation in finitely many real coordinates has a semialgebraic
+section that meets every nonempty fiber in exactly one point. For a scalar
+output, the construction samples the roots of the specialized polynomials and
+the intervals between and outside those roots. It then selects the least
+feasible sample.
+
+On a sufficiently small interval to the right of zero, a semialgebraic scalar
+graph satisfies a polynomial equation. A regular equation and implicit
+differentiation give continuous differentiability and a semialgebraic derivative
+graph, and the derivative has a constant weak sign on a smaller interval.
+These results give sections whose selected coordinates are continuously
+differentiable with fixed-sign derivatives of monotone absolute value.
+-/
 
 public section
 

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -12,6 +13,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Lyapunov bounds on finite base LALM prefixes
+
+A finite-prefix certificate records bounds on the initial and terminal
+Lyapunov values and a descent inequality with squared base steps and
+two adjacent squared estimator errors. Telescoping bounds the terminal
+value by the initial value plus accumulated error, and bounds the
+positive-index step energy by the potential gap and accumulated error.
+
+With a radius bound on step zero, the step-energy bound extends to
+the whole prefix.
+-/
 
 public section
 

@@ -15,6 +15,15 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.GroupTheory.Torsion
 
+/-!
+# Prerequisites for cohomology of algebraic spaces
+
+This module re-exports the étale and fpqc topologies on schemes and the
+Ext-based cohomology of abelian sheaves on a site. It also brings together
+smooth morphisms, affine spectra, representable morphism properties, local
+surjectivity on sites, and torsion in groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

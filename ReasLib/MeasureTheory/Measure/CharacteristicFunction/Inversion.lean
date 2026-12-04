@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Fourier
@@ -10,6 +16,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fourier inversion for characteristic functions
+
+A probability measure on the real line with an integrable characteristic
+function has a Lebesgue density given by the real part of its suitably rescaled
+inverse Fourier transform. Gaussian smoothing yields nonnegativity and
+integrability of the density. The density is continuous, and its absolute
+value is bounded by the integral of the norm of the characteristic function.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.Lipschitz
 public import ReasLib.Analysis.Convex.UniformConvexity
+
+/-!
+# Higher-order condition numbers
+
+The degree-`p` condition number is the supremum of admissible
+degree-`p` uniform-convexity coefficients divided by the optimal
+Lipschitz constant for the `(p - 1)`st derivative, when the parameters
+are finite and the denominator is positive. The module also defines
+classes combining degree-two and degree-three uniform convexity with
+global derivative Lipschitz bounds, and proves positivity of the
+uniform-convexity parameters supplied by these classes.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Section 4.2.
+-/
 
 public section
 

@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedAttempt
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Range
+
+/-!
+# First-exit semantics for stopped LALM attempts
+
+A finite stopped attempt is active up to its first exit from the localization
+set. Success is equivalent to all in-horizon endpoints staying in that set,
+with `K + 1` used as the first-exit index on success. The executed transitions
+form the prefix of length `min K τ`, where `τ` is the first-exit index. On
+failure this prefix includes the transition producing the retained exit point.
+-/
 
 public section
 

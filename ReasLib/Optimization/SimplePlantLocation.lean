@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -6,6 +12,23 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.StdBasis
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Optimization.UncapacitatedFacilityLocation
+
+/-!
+# The simple plant location polytope
+
+The convex hull of binary assignment and opening vectors has affine direction
+space given by the kernel of the assignment row-sum map when there are at
+least three facilities. With `m ≥ 2` customers and `n ≥ 3` facilities, its affine
+dimension is `m * n + n - m`.
+
+The module shows that setting an assignment to zero, setting an opening
+variable to one, or making an assignment equal its corresponding opening
+variable defines a facet under those same size assumptions.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 3.18.
+-/
 
 open Set
 open scoped BigOperators

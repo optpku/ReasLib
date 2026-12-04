@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
@@ -5,6 +11,20 @@ public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# The discounted ADMM supply symbol
+
+Each of the two blocks has nonnegative forward and backward lag weights.
+The corresponding Fourier multipliers combine with the point and normal
+rows to give a two-by-two matrix. The supply symbol is the negative
+Hermitian part of that matrix, with a squared-delay penalty on the second
+coordinate.
+
+The symbol vanishes at zero frequency and unit discount. Its affine
+dependence on the multiplier parameter makes endpoint bounds applicable
+throughout the intervening interval.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.FactorialSeries
 public import ReasLib.NumberTheory.Rational.Denominator
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+/-!
+# Irrationality of the real exponential at one
+
+Multiplying the factorial series for `Real.exp 1` by `n!` makes its partial
+sum through index `n` an integer. For `n ≥ 3`, the scaled tail lies strictly
+between zero and one, so the product cannot be an integer. If `Real.exp 1`
+were rational, choosing `n` at least as large as its denominator would make
+that denominator divide `n!`, a contradiction.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.5.
+-/
 
 public section
 

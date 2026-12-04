@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,19 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricFiberLengthOneExtraction
+
+/-!
+# Norm bounds for ordered-partition sums
+
+Each summand of a higher composition derivative evaluates a continuous
+multilinear map on vectors indexed by the block sizes of an ordered finite
+partition. An operator norm bound `A` and a common slot bound `B` give a
+bound of `A * B ^ c.length` for the summand indexed by `c`.
+
+Excluding the single-block partition lets the sum be estimated using inner
+derivatives of lower order. Also excluding the all-singleton partition
+allows lower-order bounds for the outer derivatives.
+-/
 
 public section
 

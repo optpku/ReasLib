@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Deriv
@@ -5,6 +11,23 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Scalar logarithmic potentials for rounding
+
+The centrally symmetric and one-sided rounding problems lead to scalar
+objectives on `[0, 1)` that are weighted sums of logarithms of affine
+functions of the step. The module computes the derivatives and the
+critical steps, proves that those steps maximize the objectives, and
+evaluates the objectives there. For one-sided rounding it also gives
+logarithmic and rational lower bounds for the maximum in terms of the
+normalized excess of the radius over the dimension.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 7.
+-/
 
 public section
 

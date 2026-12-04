@@ -14,6 +14,18 @@ public import ReasLib.FieldTheory.Separable.Generated
 public import ReasLib.RingTheory.Depth
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.Conormal
 
+/-!
+# Nodal local rings
+
+A nodal local ring is Noetherian and reduced, with a two-dimensional cotangent space
+over its residue field. In some cotangent basis, a binary quadratic form with nonzero
+leading coefficient and nonzero discriminant vanishes in the associated graded ring
+of the maximal ideal.
+
+`NodalLocalRing.quadraticAlgebra` is the residue-field algebra obtained by adjoining
+a root of the polynomial formed by dehomogenizing a chosen quadratic relation.
+-/
+
 @[expose] public section
 
 noncomputable section

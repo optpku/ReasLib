@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,19 @@ module
 
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet
+
+/-!
+# Quadratic expansion of a low eigenframe
+
+For a path of real symmetric two-by-two matrices based at `diag(0, 1)`,
+quadratic expansions of the entries determine the expansion of the canonical
+unit eigenvector for the smaller eigenvalue. The off-diagonal entry determines
+the linear tilt. At second order the tilt also depends on the first-order
+change in the diagonal gap.
+
+Completing the eigenvector to a positively oriented orthonormal frame gives
+quadratic expansions for all four frame entries.
+-/
 
 public section
 

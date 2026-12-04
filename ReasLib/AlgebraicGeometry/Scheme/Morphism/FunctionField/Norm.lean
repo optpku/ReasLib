@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Norm.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
 
+/-!
+# Norms and function-field degrees
+
+This module re-exports the algebra norm, given by the determinant of left
+multiplication, and the function-field degree of a morphism of integral schemes.
+For a supplied finite extension of function fields, the degree is its dimension
+over the base function field.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Topology.Defs.Basic
+
+/-!
+# Harmonic measure from a boundary exit law
+
+Given a starting law at an interior point and a measurable map recording
+the exit position on the boundary, harmonic measure is the pushforward
+of the starting law by that map. Its value on a measurable boundary set
+is the probability of exiting in that set. Integrating a boundary
+function against harmonic measure agrees with integrating its pullback
+against the starting law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

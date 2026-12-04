@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.GlobalConvergence
+
+/-!
+# Weak-Wolfe DFP convergence on an initial sublevel set
+
+Positive inverse DFP steps satisfying the weak Wolfe conditions decrease the
+objective, so every iterate stays in the initial sublevel set. The module
+states the global gradient convergence claim with Hessian bounds restricted
+to that set. A certified weak-Wolfe counterexample with global Hessian bounds
+restricts to a counterexample to this claim at the same Wolfe coefficients.
+-/
+
 public section
 
 noncomputable section

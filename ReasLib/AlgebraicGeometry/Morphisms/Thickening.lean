@@ -14,6 +14,20 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiAffine.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Morphisms of thickenings
+
+A morphism of thickenings gives a commuting square between the closed subschemes
+and their ambient schemes. The maps on the closed subschemes and on the ambient
+schemes are simultaneously surjective, quasi-compact, separated, or quasi-separated.
+Universal closedness, universal injectivity, and universal openness also agree
+between the two maps.
+
+The comparison uses the surjective closed immersions defining the thickenings.
+For separatedness and quasi-separatedness it compares the two diagonals via the
+induced map on their fiber products.
+-/
+
 set_option backward.defeqAttrib.useBackward true
 set_option backward.isDefEq.respectTransparency false
 

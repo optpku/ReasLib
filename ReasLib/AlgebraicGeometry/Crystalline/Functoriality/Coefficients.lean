@@ -21,6 +21,15 @@ public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import ReasLib.CategoryTheory.Functor.Derived.Exact
 
+/-!
+# Relative setting for crystalline coefficient functoriality
+
+The module fixes a map of schemes over the closed fibre of a prime-local
+crystalline base, with the prime nilpotent on every affine open of the source.
+It provides the context for coefficient functoriality with values in the
+derived categories of abelian sheaves on the two small Zariski sites.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

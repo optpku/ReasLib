@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Adjunction
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 
+/-!
+# Derived global sections and change of scalars
+
+This module re-exports the comparison between derived global sections and derived direct image
+for sheaves of modules on ringed sites, together with the derived pullback-pushforward
+adjunction. It also re-exports the adjunction between derived extension and restriction of
+scalars along a homomorphism of commutative rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -9,6 +15,22 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Perfect
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Derivatives of functions on set subtypes
+
+For a real function on a subset of the line, the subtype derivative is
+defined by a punctured difference quotient. For a function between
+Euclidean spaces with a restricted domain, the analogous definition uses
+the normalized linearization error at a limit point. For a restriction of
+an ambient function it agrees with the Fréchet derivative within the set
+at such points, and the derivative is unique at interior points.
+
+The module defines successive scalar derivatives by zero extension and
+within-set differentiation. It compares the recursion with iterated
+within-set derivatives and defines finite-order differentiability and
+smoothness on real sets without isolated points.
+-/
 
 @[expose] public section
 

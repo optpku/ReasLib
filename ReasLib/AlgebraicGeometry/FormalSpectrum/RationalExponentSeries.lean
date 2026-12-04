@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.Valuation.RationalExponentSeries
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AdicSpfSquare
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.Colimit
 
+/-!
+# Rational-exponent series and formal spectra
+
+This module re-exports nonnegative rational-exponent series with support finite on
+bounded intervals. It also re-exports the modules on adic formal-spectrum squares
+over complete discrete valuation rings and colimit presentations of formal spectra
+by affine thickenings.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

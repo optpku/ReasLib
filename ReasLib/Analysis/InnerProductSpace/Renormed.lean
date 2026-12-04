@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Monotone.Invertible
 public import Mathlib.Topology.UniformSpace.Equiv
+
+/-!
+# Hilbert spaces with an inverse-weighted inner product
+
+A self-adjoint, strongly monotone bounded linear operator `U` on a real Hilbert
+space defines the pairing `(x, y) ↦ ⟪U⁻¹ x, y⟫`. The type
+`ContinuousLinearMap.Renormed` equips the original vectors with this inner product
+and its induced norm. Two-sided norm bounds make the identity on underlying vectors a
+uniform equivalence and transfer completeness to the new metric.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 public section
 

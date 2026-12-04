@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SumIntegralComparisons
@@ -6,6 +12,27 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.IntervalIntegral
 public import ReasLib.MeasureTheory.Integral.Improper
+
+/-!
+# Comparisons between sums and integrals
+
+Monotonicity bounds finite sums of integer samples by interval integrals.
+Convexity gives an upper bound using intervals centered at the sample
+points. For positive powers, integrating the power function gives a lower
+bound for the corresponding finite sum.
+
+For a nonnegative decreasing function integrable on compact subintervals
+of a half-line, the sampled series converges exactly when the improper
+integral does. In the convergent case the sample sum exceeds the integral
+by at most the initial sample.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 8 and 13.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 6.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 5.5.
+-/
 
 @[expose] public section
 

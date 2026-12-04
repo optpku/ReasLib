@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Analytic.Multiindex
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
+/-!
+# Taylor expansion in one coordinate
+
+Fixing all but one coordinate of a real multiindex power series gives a
+one-variable series by grouping terms of the same degree in that coordinate.
+With the absolute summability bound on the original coefficients, the grouped
+series satisfies the same radius bound, and its coefficients are the iterated
+derivatives of the slice at zero divided by factorials.
+
+Under the summability hypothesis on the shifted coefficients, truncation at
+degree `d` gives a Taylor polynomial of degrees below `d` plus the chosen
+coordinate to the power `d` times an analytic remainder. This identity also
+holds where the chosen coordinate is zero.
+-/
 
 public section
 

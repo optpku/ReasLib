@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Affine
 
+/-!
+# Scheme-theoretic closure of a finite union of principal opens
+
+For a finite family of elements $f_i$ of a commutative ring $A$, the
+scheme-theoretic closure of the union of the principal opens $D(f_i)$ in
+$\operatorname{Spec} A$ is canonically isomorphic to $\operatorname{Spec}(A/I)$.
+Here $I$ is the kernel of the map from $A$ to the product of the localizations
+$A_{f_i}$. Equivalently, $I$ consists of the elements that vanish in every one
+of these localizations.
+-/
+
 @[expose] public section
 
 open CategoryTheory

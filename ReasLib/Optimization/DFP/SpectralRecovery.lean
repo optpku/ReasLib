@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.CycleBoundaryState
+
+/-!
+# Spectral recovery of a planar DFP cycle-boundary state
+
+Two ordered positive eigenvalues and two positive oriented gradient
+coordinates uniquely determine the positive radius, shape, metric scale,
+and gradient amplitude of the canonical state. Given an oriented unit
+low-eigenvalue direction, `CycleBoundaryState.ofSpectral` constructs the
+state and recovers the prescribed diagonal metric and gradient coordinates
+in its frame.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -5,6 +11,24 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Measure.TightNormed
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
+
+/-!
+# Size-biased probability measures
+
+For a law on the nonnegative reals with finite first moment, `sizeBias` normalizes
+the measure weighted by the identity function. When the first moment is positive,
+the mass of a measurable set is its contribution to the first moment divided by
+the total first moment.
+
+For a nonnegative random variable of mean one, the upper tail of its size-biased
+law is the truncated first moment of the original variable. A family of such
+size-biased laws is tight exactly when the original variables are uniformly
+integrable in `L¹`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

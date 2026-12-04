@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Homology.SpectralSequence.Grothendieck
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Acyclicity
 
+/-!
+# Terms of the étale Leray spectral sequence
+
+For an abelian étale sheaf on the source of a scheme morphism, this module
+defines the second-page terms and abutment of étale Leray using the
+Grothendieck construction for direct image followed by global sections. It
+also defines higher direct images and étale cohomology as right-derived
+functors, including the map on cohomology induced by a morphism of sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

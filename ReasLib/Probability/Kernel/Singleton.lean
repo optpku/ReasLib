@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.Composition.Comp
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+
+/-!
+# Singleton masses under kernel composition
+
+The mass of a target singleton under a composite kernel is bounded below by
+the product of the two singleton masses along any fixed intermediate state.
+In particular, two positive singleton transitions yield a positive transition
+under composition.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

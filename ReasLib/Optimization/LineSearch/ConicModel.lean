@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# One-dimensional conic-model updates
+
+The conic model computes a new step from the objective values and derivatives
+at two successive iterates and the step between them. The formulas first
+compute a square-root quantity and then use it with the endpoint slopes
+to obtain the next step. A recorded trajectory starts at index one and
+requires a nonnegative radicand and nonzero divisors at every update.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 public section
 

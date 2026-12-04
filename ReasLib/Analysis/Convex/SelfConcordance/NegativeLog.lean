@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.DirectionalSlice
@@ -16,6 +22,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+
+/-!
+# Self-concordance of the negative logarithm
+
+On the positive real ray, the negative logarithm has Hessian local
+norm `|u| / x` in direction `u` and is a self-concordant barrier with
+parameter one. The affine perturbation `ε * x - log x` retains standard
+self-concordance and has Newton decrement `|1 - ε * x|`. It is unbounded
+below at `ε = 0` and attains its minimum at `1 / ε` when `ε > 0`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 5.
+-/
 
 public section
 

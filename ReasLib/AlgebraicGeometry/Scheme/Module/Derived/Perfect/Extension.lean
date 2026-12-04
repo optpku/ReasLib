@@ -14,6 +14,15 @@ import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension.FlatCok
 import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.TFAE
 import ReasLib.CategoryTheory.Pretriangulated.Triangle.Split
 
+/-!
+# Extension and cohomology of perfect complexes
+
+This module re-exports the pseudo-coherent extension interface for quasi-compact
+opens in affine schemes. It also exposes perfect duality and derived Ext for
+cohomology detection, together with the fixed-right derived tensor interface
+for complexes with quasi-coherent cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpace.Hom.IsFlat

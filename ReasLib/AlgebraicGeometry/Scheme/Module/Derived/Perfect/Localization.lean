@@ -15,6 +15,16 @@ public import ReasLib.CategoryTheory.ObjectProperty.Localization.Comparison
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift
 
+/-!
+# Quasi-isomorphisms of bounded finite locally free complexes
+
+This module defines the full subcategory of the homotopy category of
+$\mathcal O_X$-modules on bounded cochain complexes with finite locally free
+terms. It equips this subcategory with the morphism property obtained by
+restricting the ambient quasi-isomorphisms, giving the class of maps to
+invert in a localization.
+-/
+
 @[expose] public section
 
 open CategoryTheory

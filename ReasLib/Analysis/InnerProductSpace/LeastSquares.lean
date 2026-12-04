@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.LeastSquares
@@ -9,6 +15,25 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Data.List.TFAE
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+
+/-!
+# Least squares in inner product spaces
+
+A least-squares solution for a continuous linear map has residual orthogonal to
+its range. When the adjoint is available this is equivalent to the normal
+equation. If a solution exists, all solutions form an affine translate of the
+kernel, and any minimum-norm solution lies in the orthogonal complement of the
+kernel.
+
+For a map with closed range between Hilbert spaces, the orthogonal projection of
+the data onto the range gives the common image of the least-squares solutions and
+ensures that a solution exists.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 3.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapters 2 and 5.
+-/
 
 public section
 

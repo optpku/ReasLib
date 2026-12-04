@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpHolder
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.InnerProductSpace.L2
+
+/-!
+# Diagonal operators on real ℓ²
+
+Coordinatewise multiplication by a real sequence defines a bounded operator
+on ℓ² exactly when the sequence is bounded. The operator norm is the supremum
+of the absolute diagonal entries, and the operator is self-adjoint. It is
+injective exactly when every diagonal entry is nonzero, and its quadratic
+form is nonnegative when all entries are nonnegative.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 @[expose] public section
 

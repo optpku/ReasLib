@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactModules
 public import Mathlib.CategoryTheory.Opposites
 
+/-!
+# Categorical inputs for compact module duality
+
+This module re-exports compact modules over a finite commutative ring and
+opposite categories, which provide the setting for contravariant duality.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

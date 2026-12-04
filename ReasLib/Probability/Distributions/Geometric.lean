@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.CDF
@@ -5,6 +11,19 @@ public import Mathlib.Probability.Distributions.Geometric
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.MeasureTheory.Measure.Real
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# The CDF of a scaled geometric law
+
+For success probability `p > 0`, the geometric law puts mass
+`1 - (1 - p)^m` on the first `m` nonnegative integers. Under the scaling
+`k ↦ k / a` with `a > 0`, the CDF vanishes below zero. At a nonnegative
+threshold `x`, it equals `1 - (1 - p)^(⌊a * x⌋ + 1)`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 13.
+-/
 
 public section
 

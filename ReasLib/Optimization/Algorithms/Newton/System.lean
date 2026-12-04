@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Newton iteration for nonlinear systems
+
+On a finite-dimensional real normed space, the Newton step for `F(x) = 0`
+subtracts the inverse Jacobian applied to `F(x)` at a point where the
+Jacobian is nonsingular. The trajectory interface records admissibility
+at every iterate and supports restarting from any iterate. If a Newton
+step preserves admissibility, iterating the step defines a canonical orbit.
+In one dimension the update reduces to subtracting the function value
+divided by its derivative.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 1
+-/
 
 public section
 

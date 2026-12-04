@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 
+/-!
+# Imports for tensor products of ample invertible sheaves
+
+This module reexports the scheme-level ampleness module, which provides affine open
+neighborhoods as a predicate on points and opens of a scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -18,6 +19,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Distance of interpolation supports from the limiting circle
+
+For a sufficiently small invariant slow-curve orbit with limiting center and
+positive limiting amplitude, distances from points in the interpolation
+balls to the limiting circle are eventually comparable to the cycle scale.
+The comparison constants work for every family of subsets of those balls
+along the same orbit. A linear lower bound also holds at every index, with
+one constant for all sufficiently small initial scales.
+-/
 
 public section
 

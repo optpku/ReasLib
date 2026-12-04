@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch
 public import ReasLib.Optimization.QuasiNewton
+
+/-!
+# A BFGS step with exact line search
+
+An exact step stores a positive-definite Hessian approximation and a
+nonnegative step size that minimizes the objective along the search ray.
+The direction solves the Hessian system with the negative gradient as
+its right-hand side. The step size and direction determine the next
+iterate and hence the secant displacement and gradient difference.
+
+The next Hessian approximation is the BFGS update for that secant pair.
+It is positive definite under the positive curvature condition.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen,
+  *The Minimum Q-Order of BFGS with Exact Line Search Is One* (2026).
+-/
 
 public section
 

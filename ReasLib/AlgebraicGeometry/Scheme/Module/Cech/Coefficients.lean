@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 public import Mathlib.AlgebraicGeometry.Scheme
 
+/-!
+# Coefficient ringed spaces for Čech complexes
+
+For a morphism `f` from the ringed space of a scheme `X` to a ringed space
+`Y`, `relativeSpace f` equips the topological space of `X` with the
+inverse image of the structure sheaf of `Y`. Modules on this space and their
+morphisms use the resulting base scalar action. The unit of the sheaf
+inverse-image and direct-image adjunction supplies the structure-sheaf map
+for the canonical morphism `relativeSpaceMap f` to `Y`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

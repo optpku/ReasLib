@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# The missing rational supremum at the square root of two
+
+The rational numbers whose squares are less than two form a nonempty,
+bounded set with no least upper bound in the rationals. Density of the
+rationals in the reals forces any candidate for the least upper bound to
+equal the real square root of two, which is irrational.
+
+The module also proves directly from this irrationality that no rational
+number has square two.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I* (2025), Section 1.1.
+-/
 
 public section
 

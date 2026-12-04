@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Effective
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers
 
+/-!
+# Support and effectiveness of fibre cycles
+
+This module re-exports cycle support and fibrewise effectiveness. It also
+provides the dimension function on a scheme-theoretic fibre, given by
+relative dimension over the residue field of the base point.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

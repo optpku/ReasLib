@@ -12,6 +12,15 @@ public import ReasLib.LinearAlgebra.BilinearForm.AdjointCoker
 public import ReasLib.LinearAlgebra.BilinearForm.IntegralLattice
 public import ReasLib.LinearAlgebra.Matrix.NegativeSemidefinite
 
+/-!
+# Torsion subgroups as modules over residue rings
+
+For an additive commutative group and a natural number `n`, the subgroup
+of elements killed by `n` has a canonical module structure over `ZMod n`.
+Integer scalar multiplication descends to residue classes because multiples
+of `n` act by zero on the subgroup.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 
+/-!
+# Ring localization and prime spectra
+
+This module re-exports the basic theory of localizing a commutative ring at a
+submonoid, including the uniqueness of localization up to algebra equivalence.
+It also re-exports the type of prime ideals and its order by ideal inclusion.
+-/
+
 @[expose] public section
 
 universe u

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Distance
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Noetherian
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.AffinePresentation
 
+/-!
+# Distance chains and affine-space presentations
+
+This module collects distance chains on Noetherian schemes, finite-type morphisms
+in the Noetherian setting, and presentations of schemes over a field by closed
+immersions into affine space. A distance chain joins a closed subset to a point
+by a zigzag of irreducible point closures.
+-/
+
 @[expose] public section
 
 open Set TopologicalSpace

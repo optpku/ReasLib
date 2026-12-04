@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.LinearAlgebra.Matrix.Dual
+
+/-!
+# Fenchel conjugation on real coordinate spaces
+
+The Fenchel conjugate of an extended-real function on `Fin n → ℝ` is the
+supremum of the dot-product pairing minus the function value. Coordinate
+conjugation and biconjugation agree with their algebraic-dual counterparts
+under the dot-product identification.
+
+The conjugate is closed and convex and reverses pointwise order. Bounding its
+value at a given dual vector is equivalent to finding an affine minorant
+with that slope. The module also gives a Fenchel–Young bound and computes
+the conjugate of constant infinite functions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 12.
+-/
 
 @[expose] public section
 

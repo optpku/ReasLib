@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Henselization
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+/-!
+# Geometric fibers and strict henselization
+
+For a morphism `X ⟶ S` and a geometric point of `S`, a map over `S` from the spectrum
+of the geometric point's field to a chosen strict henselization induces a map from the
+geometric fiber of `X` to the base change of `X` to that strict henselization.
+The construction uses the identity on `X` in the map of pullbacks.
+-/
+
 @[expose] public section
 
 open CategoryTheory

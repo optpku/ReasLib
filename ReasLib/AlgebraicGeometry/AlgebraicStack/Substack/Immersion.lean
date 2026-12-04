@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Substack
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Hom.Factorization
 
+/-!
+# Factorization through a substack
+
+Given a morphism of categories fibred in groupoids and a property of objects
+in its target, `FactorsThrough` asserts that every object in the image
+satisfies the property. For a substack specified by such a property, this
+expresses that the morphism lands in the substack.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -12,6 +12,20 @@ public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.CategoryTheory.NatIso
 
+/-!
+# Global sections and stalks at geometric points
+
+For sheaves of sets on the small étale site, global sections are evaluation
+at the terminal object `X ⟶ X` and are right adjoint to the constant sheaf
+functor. For the spectrum of an algebraically closed field, the identity
+lift gives a canonical germ map from global sections to the identity stalk.
+
+The module identifies the image of this identity point along a geometric
+point's structure morphism with the original point and transports stalks
+along that identification. It also defines the functor taking global
+sections after inverse image along a geometric point.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

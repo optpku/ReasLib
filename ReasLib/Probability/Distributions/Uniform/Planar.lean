@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
@@ -23,6 +29,23 @@ import Mathlib.Tactic.Ring
 public import Mathlib.Probability.ConditionalProbability
 import ReasLib.MeasureTheory.Measure.WithDensity
 import ReasLib.Probability.JointDensity
+
+/-!
+# Conditional laws for uniform points in the plane
+
+This module considers normalized area on the closed unit disc and on
+`[-1, 1]²`. Given the first Cartesian coordinate, the second is uniform on
+the corresponding vertical chord of the disc or on `[-1, 1]` in the square.
+
+Given the radius, the principal angle `arctan (y / x)` is uniform on
+`[-π / 2, π / 2]` for the disc. For the square it is uniform on the principal
+angles allowed by the intersection of the circle of that radius with the
+square. Each description holds almost everywhere for the conditioning law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

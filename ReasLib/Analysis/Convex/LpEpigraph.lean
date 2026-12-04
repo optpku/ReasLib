@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PowerCone
@@ -5,6 +11,24 @@ public import ReasLib.Analysis.Convex.WithTopFunction
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Ring
+
+/-!
+# ℓₚ epigraph cones and lifted logarithmic barriers
+
+The height-first epigraph cone consists of pairs `(τ, z)` for which
+the coordinate ℓₚ seminorm of `z` is at most `τ`. The lifted domain
+uses an auxiliary vector `x` whose coordinates sum to `τ` and requires
+each triple `(xᵢ, τ, zᵢ)` to lie in a scalar power cone.
+
+The barrier domain requires positive scale and strict coordinatewise
+power-cone inequalities. The lifted logarithmic barrier is the sum of
+the scalar power-cone barriers, with an explicit formula in terms of
+the positive bases and squared slacks.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 5.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Set.Countable
@@ -11,6 +17,20 @@ public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.Order.CountableSupClosed
 public import Mathlib.Order.Disjointed
 public import Mathlib.Order.SupClosed
+
+/-!
+# Closure properties of families of sets
+
+For families containing the empty set, the π-system condition is equivalent to closure
+under binary intersections. For families closed under complements, De Morgan's laws
+equate closure under unions with closure under intersections, both for pairs and for
+countable subfamilies.
+
+Closure under set differences gives closure under binary intersections and keeps the
+canonical disjoint pieces of an indexed family in the original family. Together with
+closure under nonempty countable unions, it also gives closure under nonempty
+countable intersections.
+-/
 
 @[expose] public section
 

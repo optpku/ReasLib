@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.Composition
 public import Mathlib.CategoryTheory.Sites.Continuous
 
+/-!
+# Composition of small étale module pushforwards
+
+For composable scheme morphisms and a fixed coefficient ring, successive
+direct images of module sheaves are canonically isomorphic to direct image
+along the composite. The isomorphism comes from the compatibility of
+base change of étale objects with composition.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

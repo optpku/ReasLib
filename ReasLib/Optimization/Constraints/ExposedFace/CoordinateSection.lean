@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace
 public import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
+
+/-!
+# Lifting inequalities from a coordinate section
+
+The section of the polyhedron `b ≤ A *ᵥ x` at `x j = 0` is the feasible set obtained by
+adding a single coordinate equality. When the section is nonempty, a valid lower bound
+there extends to the whole polyhedron after adding a suitable multiple of `x j` to the
+linear form. The right-hand side is preserved.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.18.
+-/
 
 open scoped Matrix
 

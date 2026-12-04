@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 import Mathlib.Data.Nat.Bitwise
+
+/-!
+# Binary submasks of natural numbers
+
+A natural number is a binary submask of another if every bit set in the first
+number is also set in the second. The relation is reflexive and transitive.
+Being a submask of `2 ^ k - 1` is equivalent to fitting in `k` bits. A
+power-of-two boundary splits the relation into separate conditions on the
+low bits and the high bits.
+-/
 
 @[expose] public section
 

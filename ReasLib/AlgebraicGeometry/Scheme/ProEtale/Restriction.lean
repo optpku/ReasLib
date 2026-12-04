@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Sites.Proetale
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 
+/-!
+# Restriction on the small pro-étale site
+
+For a weakly étale morphism `j : U ⟶ X`, composition with `j` sends a weakly
+étale scheme over `U` to a weakly étale scheme over `X`. The functor
+`ProEt.restriction j` implements this postcomposition on the small pro-étale
+sites.
+-/
+
 set_option backward.isDefEq.respectTransparency false
 
 @[expose] public section

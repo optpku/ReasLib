@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
@@ -7,6 +13,22 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.FunProp
+
+/-!
+# Support functions of compact sets
+
+The extended-real support function of a compact set is continuous. In
+finite dimensions, a nonempty compact set has a nonempty compact set of
+maximizers in each direction. The set of maximizers is convex when the
+original set is convex.
+
+For a convex body, the real projection of the support function equals
+the attained supremum of the inner products in the given direction.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapters 3 and 7.
+-/
 
 public section
 

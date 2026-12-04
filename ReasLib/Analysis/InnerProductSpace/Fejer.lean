@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.Fejer
@@ -18,6 +24,27 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fejér monotonicity and convergence in Hilbert spaces
+
+An orthonormal sequence is Fejér monotone with respect to zero. If the
+reference set of a Fejér monotone sequence has nonempty interior, a
+squared-distance decrease bounds the successive increments and yields
+summability of their norms and strong convergence. For a nonempty closed
+convex reference set, the sequence of metric projections converges strongly.
+
+A Fejér monotone or uniformly quasi-Fejér monotone sequence converges weakly
+to a point in its nonempty reference set when all weak subsequential limits
+belong to that set. There are also weak convergence results for sequences
+approaching every tail closed convex hull of a quasi-Fejér monotone
+sequence and for weighted averages whose individual coefficients tend to
+zero, under the corresponding condition on weak subsequential limits.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 5.
+-/
 
 public section
 

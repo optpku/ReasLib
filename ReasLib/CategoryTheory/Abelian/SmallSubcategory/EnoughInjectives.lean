@@ -9,6 +9,14 @@ module
 public import ReasLib.CategoryTheory.Abelian.SmallSubcategory
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
+/-!
+# Small abelian subcategories and enough injectives
+
+This module re-exports small abelian full subcategories with exact inclusion
+into an ambient abelian category, together with the theory of injective objects
+and the `EnoughInjectives` condition that every object embeds into an injective.
+-/
+
 @[expose] public section
 
 universe i w v u

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.RingTheory.GradedAlgebra.Veronese.Basic
 
+/-!
+# Homogeneous submodules of a Veronese ring
+
+The `d`-Veronese ring places the original degree `n * d` piece in degree `n`.
+`GradedRing.Veronese.grading` realizes this piece inside the Veronese direct sum
+as the `ℤ`-submodule of elements whose components vanish in every degree other than `n`.
+-/
+
 @[expose] public section
 
 open scoped DirectSum

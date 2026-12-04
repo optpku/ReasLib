@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Restriction
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
+/-!
+# Restriction of module sheaves to nested affine opens
+
+For affine opens `U' ⊆ U`, the restriction of functions from `U` to `U'`
+induces a map between the spectra of their section rings.
+`Scheme.Modules.nestedAffinePullbackIso` identifies restriction to `U`
+followed by pullback along this map with direct restriction to `U'`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

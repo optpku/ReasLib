@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Connection
 public import Mathlib.CategoryTheory.Equivalence
 
+/-!
+# Completed crystalline connections and categorical equivalences
+
+This module brings together the completed crystalline connection imports and
+the API for equivalences of categories. The connection imports include divided
+power envelope coordinates, adic filtrations and adically quasi-nilpotent
+connections.
+-/
+
 @[expose] public section
 
 noncomputable section

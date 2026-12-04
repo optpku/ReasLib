@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.DistanceToSets
@@ -6,6 +12,19 @@ public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Maximum distance to a finite family of sets
+
+The maximum-distance objective takes the largest point-to-set distance over a
+nonempty finite index type. It agrees with the indexed supremum of these
+distances and is 1-Lipschitz. When the sets are closed and have a common point,
+the objective has minimum zero and its minimizers are exactly their intersection.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+-/
 
 universe u v
 

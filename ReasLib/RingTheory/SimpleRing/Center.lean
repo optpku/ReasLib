@@ -9,6 +9,15 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.RingTheory.SimpleRing.Field
 
+/-!
+# Centers of finite-dimensional simple algebras
+
+Let `A` be a finite-dimensional algebra over a field `k` whose underlying ring is simple.
+Its center is a field by simplicity and is finite-dimensional over `k` as a
+subspace of `A`. The theorem `Subalgebra.center_finiteFieldExtension` packages these
+two facts, showing that the center is a finite field extension of `k`.
+-/
+
 @[expose] public section
 
 universe u v

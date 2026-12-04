@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FourierMukai.RelativeEquivalence
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.FourierMukai.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant
 
+/-!
+# Smoothness and properness of Fourier–Mukai objects
+
+For a Fourier–Mukai object over a scheme, this module registers smoothness
+and properness of its structure morphism as typeclass instances. These
+instances make the conditions stored in the object available to lemmas
+about smooth and proper morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Impurity
 
+/-!
+# Descent of impurity
+
+This module provides the import context for studying descent of impurity. It
+re-exports the impurity module, which brings relative associated points of
+scheme modules and étale neighborhoods into scope.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.Annihilator
 
+/-!
+# Hilbert–Samuel polynomial and multiplicity imports
+
+This module re-exports the Hilbert–Samuel polynomial and multiplicity API through
+`ReasLib.RingTheory.Ideal.HilbertSamuel.Annihilator`. The same import provides
+results on module Krull dimension, annihilators, support, and finite length.
+-/
+
 @[expose] public section
 
 universe u v

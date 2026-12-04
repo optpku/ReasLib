@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import Mathlib.CategoryTheory.Preadditive.LeftExact
 
+/-!
+# Kernels and graded module evaluation on ringed sites
+
+This module brings together the abelian and limit structure for modules over differential
+graded algebras, the tensor product of module sheaves, and Mathlib's results on
+preservation of kernels and left exactness of additive functors.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped SheafOfModules.RingedSite.DifferentialGradedAlgebra

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.Degree
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Generated
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Torsion
 
+/-!
+# Global generation tools for proper curves
+
+This module brings together curve cohomology and the inputs for studying global
+generation on proper curves, including relative very ampleness, degree, and torsion
+in sheaves of modules. The global generation API expresses generation by finitely
+many sections as the existence of an epimorphism from a finite free sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

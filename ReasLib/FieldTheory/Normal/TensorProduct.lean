@@ -11,6 +11,20 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.RingTheory.PiTensorProduct
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# The normal closure as a quotient of a tensor product
+
+When the set of `K`-embeddings of `L` into an algebraic closure of `L` is finite,
+the tensor product over `K` of one copy of `L` per embedding maps onto the
+normal closure of `L/K`. On a pure tensor the map multiplies the images of the
+entries under their corresponding embeddings. For a finite extension, the
+factors can be indexed by a finite type of size equal to the separable degree.
+
+## References
+
+* The Stacks Project, [Splitting fields](https://stacks.math.columbia.edu/tag/0EXL).
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

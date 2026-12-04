@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
@@ -8,6 +14,19 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Nat.Set
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Order.MonotoneConvergence
+
+/-!
+# Sufficient decrease for extended-real objectives
+
+Sufficient decrease means every successor objective value is finite and
+each objective drop dominates a fixed positive multiple of the squared
+step norm. On the finite part of a bounded-below energy sequence this
+implies that successive step distances tend to zero.
+
+If the real sublevel sets are bounded, a finite first successor objective
+value and nonnegative dissipation at each step give a bounded trajectory.
+Both results allow an infinite initial objective value.
+-/
 
 public section
 

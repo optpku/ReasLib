@@ -9,6 +9,19 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.ClosedSupport
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 
+/-!
+# Nonminimal primes and pairs of closed supports
+
+A prime in `T` belongs to `nonminimalPrimes T` when it strictly contains another
+prime in `T`. Over a Noetherian ring, the nonminimal primes of a
+specialization-stable subset are again stable under specialization.
+
+A support pair `(Z, f)` consists of a closed subset of the prime spectrum and a
+ring element. The preorder compares both `Z` and the principal closed set
+`V(f)` by inclusion. The full subcategory `SupportPairs T T'` imposes
+the containments `Z ⊆ T` and `Z ∩ V(f) ⊆ T'`.
+-/
+
 @[expose] public section
 
 open CategoryTheory Set TopologicalSpace

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.UnitSquare.DivergencePairing
 public import Mathlib.Data.EReal.Basic
+
+/-!
+# Total variation on the unit square
+
+Total variation is the extended-real supremum of divergence pairings of an
+integrable datum against continuously differentiable vector fields with
+pointwise norm at most one and zero boundary values. The definition works
+on `L¹` classes, and ordinary integrable functions enter through their
+canonical `L¹` classes. The comparison lemmas bound the supremum and
+identify its value when a test field attains an upper bound.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 8.
+-/
 
 public section
 

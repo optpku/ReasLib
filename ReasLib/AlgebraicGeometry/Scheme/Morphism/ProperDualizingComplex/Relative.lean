@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+/-!
+# Relative dualizing complexes for proper morphisms
+
+This module brings together proper morphisms, the local theory of dualizing
+complexes on Noetherian schemes, and tools for constructing right adjoints
+to derived pushforward on complexes with quasi-coherent cohomology. Such a
+right adjoint applied to the target's structure sheaf gives the relative
+dualizing complex.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

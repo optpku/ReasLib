@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Polynomial bounds by a finite family
+
+A real-valued function is polynomially bounded by a finite family if a multivariate
+polynomial evaluated on that family's values dominates the function pointwise.
+Precomposing the function and all members of the family with the same map
+preserves the bound with the same polynomial witness.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 1.3.
+-/
 
 @[expose] public section
 

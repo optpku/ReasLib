@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Basic
 public import ReasLib.Probability.Process.Predictable
 public import ReasLib.Probability.Process.StochasticIntegral
+
+/-!
+# Discrete-time martingale transforms
+
+The discrete stochastic integral sums the increments of a process weighted
+by a locally bounded predictable integrand. Conditional expectation pulls the
+predictable coefficient out of each increment. The transform preserves
+martingales and, for nonnegative integrands, preserves submartingales and
+supermartingales. Conversely, testing against all such integrands characterizes
+each property, since the unit integrand recovers the process minus its initial
+value.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

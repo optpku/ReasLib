@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
@@ -5,6 +11,16 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Data.Nat.Factorial.DoubleFactorial
 import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+
+/-!
+# Moments of the standard Gaussian
+
+The odd moments of the standard Gaussian vanish by symmetry. Its moment of
+order `2k` is `(2k)! / (2^k k!)`, the odd double factorial. The even moment
+is computed by integrating the Gaussian density on the positive half-line and
+using the Gamma integral. The formulas also apply to random variables with the
+standard Gaussian law.
+-/
 
 public section
 

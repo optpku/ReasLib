@@ -11,6 +11,16 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.RingHom.Etale
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 
+/-!
+# Elementary étale localization at compatible primes
+
+For a ring map `R → S` and a prime `q` of `S` lying over a prime `p` of `R`,
+`RingHom.ElementaryEtaleLocalization` records a commutative square with
+étale maps `R → R'` and `S → S'`. The chosen primes of `R'` and `S'` lie over
+`p` and `q`, respectively, and are compatible along `R' → S'`. The two étale
+maps induce isomorphisms on the corresponding residue fields.
+-/
+
 @[expose] public section
 
 universe u v w x

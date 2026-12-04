@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Algebra
 
+/-! # Quasi-coherent graded algebra sheaves
+
+For a sheaf of commutative rings on a site and a grading by an additive monoid, a graded
+algebra sheaf is quasi-coherent if its component in every degree is quasi-coherent as a
+sheaf of modules over the base ring sheaf. This module defines the predicate
+`GradedAlgebraSheaf.IsQuasicoherent` by requiring quasi-coherence in each degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

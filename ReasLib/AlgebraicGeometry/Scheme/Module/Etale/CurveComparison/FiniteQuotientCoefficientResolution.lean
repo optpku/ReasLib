@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.OpenQuotientInflation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGroupAlgebraModule
 
+/-!
+# Finite quotient coefficients for discrete modules
+
+This module re-exports inflation along quotients by open normal subgroups and
+modules over group algebras with general ring coefficients. These provide the
+setting for viewing finite discrete modules through quotient actions.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

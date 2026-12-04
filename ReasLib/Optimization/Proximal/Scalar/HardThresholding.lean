@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
@@ -9,6 +15,21 @@ import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Tactic.Ext
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Proximal mappings of scalar origin spikes
+
+For `λ ≥ 0`, the scalar penalty with value `-λ` at zero and zero elsewhere
+has the same proximal mapping as the weighted nonzero indicator. The mapping
+returns zero below the magnitude threshold `√(2λ)`, the input above it, and
+both candidates at equality. For a positive spike at zero, the proximal set
+is empty at the origin because the infimum is approached along nonzero
+points. At every nonzero base point the input is the unique minimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,13 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeOver
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback.Cohomology
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback.StructureSheaf
 
+/-!
+# Imports for derived global sections on algebraic spaces
+
+This module re-exports schemes over an algebraic space and the imports for
+derived pullback on cohomology and on the structure sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

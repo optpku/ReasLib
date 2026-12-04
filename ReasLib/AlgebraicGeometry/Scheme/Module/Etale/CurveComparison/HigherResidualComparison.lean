@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricSections
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 
+/-!
+# Geometric pullback and composition of right derived functors
+
+This module re-exports pullback and its composition isomorphism for module
+sheaves on small étale sites. It also re-exports comparison isomorphisms for
+right derived functors, including the objectwise comparison with
+postcomposition by an additive functor that preserves homology.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

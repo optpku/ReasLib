@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Adjunction.Unique
 
+/-!
+# Derived étale sheaves and closed immersions
+
+This module re-exports the condition that a set-valued étale sheaf restricts
+to the terminal sheaf on the open complement of a closed immersion. It brings
+together the imports for derived sections with support and the construction of
+unbounded derived adjunctions with an exact left adjoint.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

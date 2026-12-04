@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.VanishingCycles
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
+/-!
+# Étale coefficients for local acyclicity
+
+For a scheme `X`, `constZModEtale X n` is the constant abelian sheaf with
+value `ℤ/nℤ` on the small étale site of `X`.
+The construction `etaleSheafInDegreeZero` places an abelian étale sheaf in
+cohomological degree zero in the derived category used for étale vanishing cycles.
+-/
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 @[expose] public noncomputable section

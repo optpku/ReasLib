@@ -12,6 +12,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+/-!
+# Imports for relative perfection and thickenings
+
+This module collects relative perfection for complexes of modules on ringed
+spaces and pseudo-coherence for thickenings. It also imports flatness, finite
+presentation, and pullback squares for the scheme-theoretic setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory

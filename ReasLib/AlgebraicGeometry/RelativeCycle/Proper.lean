@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers.Proper
 public import ReasLib.AlgebraicGeometry.RelativeCycle
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.Operations
 
+/-!
+# Proper morphisms and families of fibre cycles
+
+This module re-exports relative cycles, cycles on fibres, and proper closed
+subschemes. It also exports operations on fibre cycle families, including
+pushforward along a proper morphism over the base, computed fibre by fibre.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

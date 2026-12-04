@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -6,6 +12,22 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Prod
+
+/-!
+# Fredholm integral operators on real L²
+
+A square-integrable kernel on the product space induces a unique bounded operator
+on real L² whose value is given almost everywhere by integrating the kernel against
+the input. Its operator norm is bounded by the square root of the integral of the
+squared kernel.
+
+For sigma-finite measures the adjoint is the operator with the two kernel variables
+exchanged. Thus an almost everywhere symmetric kernel induces a self-adjoint operator.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+-/
 
 public section
 

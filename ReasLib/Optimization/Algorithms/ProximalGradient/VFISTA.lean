@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
 public import ReasLib.Optimization.Algorithms.Acceleration
 import Mathlib.Tactic.Module
+
+/-!
+# V-FISTA iterates and residuals
+
+V-FISTA takes a proximal-gradient step from the extrapolated point and adds
+fixed momentum along the displacement between successive primal iterates.
+Both sequences start at the same point, and the momentum is `(t - 1) / (t + 1)`
+with `t = √(L_f / σ)`.
+
+The residual relative to a reference point is the primal displacement from that
+point plus `t + 1` times the extrapolation displacement. The module proves this
+identity and the initialization and successor equations for both sequences.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

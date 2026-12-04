@@ -21,6 +21,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Stru
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
+/-!
+# Derived functors for Fourier–Mukai transforms on perfect complexes
+
+This module re-exports the derived pullback, tensor and pushforward
+interfaces used in Fourier–Mukai transforms, together with their
+perfect-complex counterparts and the composition interface. It also
+exposes the scheme-theoretic setting for such transforms, including
+proper and smooth morphisms, fiber products and schemes over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

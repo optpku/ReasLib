@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
+
+/-!
+# Hilbert bases and separability
+
+A subset of a real Hilbert space indexes a Hilbert basis via its inclusion
+exactly when it is orthonormal and its algebraic span is dense.
+A real Hilbert space is separable exactly when it admits such a basis indexed
+by a countable subset.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 public section
 

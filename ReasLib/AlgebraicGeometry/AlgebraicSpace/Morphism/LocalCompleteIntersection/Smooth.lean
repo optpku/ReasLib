@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocalCompleteInt
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.RegularImmersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
 
+/-!
+# Smooth morphisms and local complete intersections of algebraic spaces
+
+This module re-exports the theory of smooth morphisms, local complete intersection
+morphisms, and regular immersions of algebraic spaces. It also brings together the
+infrastructure for checking morphism properties on étale charts and for composing
+morphism properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

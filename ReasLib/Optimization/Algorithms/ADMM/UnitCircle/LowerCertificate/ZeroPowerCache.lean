@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Integer powers of zero for determinant certificates
+
+A lookup tree gives the affine offset powers for a zero offset, with one
+at exponent zero and zero thereafter through exponent 512. A recurrence
+check certifies the table, and direct exponentiation extends the evaluator
+to all natural exponents.
+-/
 
 @[expose] public section
 

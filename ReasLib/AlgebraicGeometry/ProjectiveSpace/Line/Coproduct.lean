@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# The coproduct of two projective lines
+
+`ProjectiveLine.Coprod.scheme` is the disjoint union of two copies of the standard
+projective line over a field `k`. The two structure morphisms to `Spec k` induce
+the structure morphism of the coproduct.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

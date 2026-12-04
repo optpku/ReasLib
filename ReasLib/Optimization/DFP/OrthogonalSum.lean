@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,19 @@ public import ReasLib.Optimization.LineSearch
 public import ReasLib.Optimization.DFP.OrthogonalSum.Transport
 public import ReasLib.Optimization.DFP.OrthogonalSum.Lift
 public import ReasLib.Optimization.LineSearch.OrthogonalSum
+
+/-!
+# DFP iterations in an orthogonal sum
+
+A DFP orbit embeds into the left summand by adding a squared-norm quadratic
+on the right to the objective and an identity block to each inverse Hessian
+approximation. Points, gradients, and search directions embed by zero
+extension. The block extension commutes with the inverse DFP update for
+embedded secant pairs and preserves and reflects positive definiteness.
+
+The same construction lifts inverse iterations with positive step lengths.
+Weak Wolfe acceptance is equivalent for a step and its embedded copy.
+-/
 
 public section
 

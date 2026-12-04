@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import ReasLib.Analysis.Seminorm.ExtendedDual
+
+/-!
+# Gram seminorms of finite families
+
+The Gram seminorm of a coefficient vector is the norm of the corresponding linear
+combination. It is also the square root of the quadratic form of the Gram matrix,
+and it is a norm when the coefficient map is injective. Its extended-real dual
+is the support function of the Gram unit ball and agrees with the ordinary dual
+norm in the norm case.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.ProjectiveBundle
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 
+/-!
+# Indexing the initial summands of a projective bundle decomposition
+
+`initialIndex` embeds the indices of the first `r - 1` summands into
+`Fin r` by keeping the same underlying natural number. All indices except
+the last come from this inclusion when `r` is positive. The domain is
+empty for `r = 0` and `r = 1`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

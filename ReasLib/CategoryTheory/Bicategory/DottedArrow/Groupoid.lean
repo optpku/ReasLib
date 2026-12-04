@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Construction
 
+/-!
+# Dotted arrows in locally groupoidal bicategories
+
+This module re-exports the category of diagonal fillers of a fixed 2-commutative
+square together with the locally groupoidal bicategory interface. In a locally
+groupoidal bicategory, every 2-morphism between two diagonals is invertible in the
+ambient hom-category.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

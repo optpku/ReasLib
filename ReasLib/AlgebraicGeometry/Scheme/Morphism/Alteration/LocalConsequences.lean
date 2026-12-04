@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.RingTheory.Regular.JRing
 public import ReasLib.RingTheory.RingHom.Fiber.Map
 
+/-!
+# Local algebra for alterations with regular source
+
+This module re-exports the setup for alterations with regular source together
+with completed local rings at prime ideals, normal local rings, and Nagata
+finiteness conditions. The exports also include the J-ring conditions on
+regular loci and the fibers of ring homomorphisms over residue fields.
+-/
+
 @[expose] public section
 
 open CategoryTheory

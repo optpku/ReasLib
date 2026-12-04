@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Ring
+
+/-!
+# Affine bounds in ordered fields
+
+An inequality `x ≤ c + a * x` with `a < 1` gives the bound
+`x ≤ c / (1 - a)`. This module also gives a bound for a cycle of three
+inequalities by composing them into a single inequality of this form.
+
+An affine expression with nonpositive offset and positive slope is positive
+at some nonnegative input. A separate lemma removes an arbitrarily small
+positive perturbation from the coefficient of a nonnegative factor.
+-/
 
 public section
 

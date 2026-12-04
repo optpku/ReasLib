@@ -14,6 +14,15 @@ public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Projection
 
+/-!
+# The cotangent topology and sheafification
+
+The projection that forgets the polynomial affine target of a presentation
+induces a Grothendieck topology on the category of presentations from the
+small étale topology. With this topology, presheaves valued in commutative
+rings in the successor universe admit sheafification.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace

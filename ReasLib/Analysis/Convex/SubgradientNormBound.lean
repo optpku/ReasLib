@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
+
+/-!
+# Uniform subgradient norm bounds
+
+`SubgradientNormBoundOn f C` packages a positive constant that bounds the norm
+of every continuous-dual subgradient of the extended-real function `f` at
+every point of `C`. The accessor `SubgradientNormBoundOn.bound` returns the chosen
+real constant.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 8.
+-/
 
 @[expose] public section
 

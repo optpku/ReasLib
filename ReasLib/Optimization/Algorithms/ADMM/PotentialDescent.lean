@@ -9,6 +9,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
+
+/-!
+# A potential inequality for relaxed ADMM
+
+The multiplier update and the two block support inequalities give a one-step
+energy estimate. Support between adjacent second-block iterates bounds the
+mixed term by one involving the previous primal residual.
+
+Young's inequality, with different weights for relaxation at most one and
+relaxation above one, absorbs the mixed term into a residual correction to
+the potential. The resulting decrease bounds weighted squares of the
+second-block increment and the new primal residual. Both weights are
+positive for relaxation strictly between zero and the golden ratio.
+-/
+
 public section
 noncomputable section
 

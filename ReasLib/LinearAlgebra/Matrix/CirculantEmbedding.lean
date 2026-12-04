@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Data.Fin.CenteredWindow
 public import ReasLib.LinearAlgebra.Matrix.Periodic
 public import ReasLib.LinearAlgebra.Matrix.Toeplitz
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Circulant embedding of a two-dimensional kernel
+
+A centered kernel table on an odd grid defines a kernel on integer offsets by
+extension by zero. The block-circulant generator doubles each base-grid
+dimension, places the nonnegative offsets first and the wrapped negative
+offsets last, and inserts a zero row and column at the midpoints.
+
+For nonzero doubled periods, evaluating this generator periodically at
+differences of base-grid indices gives the same centered table entries as
+the original block Toeplitz matrix with Toeplitz blocks.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

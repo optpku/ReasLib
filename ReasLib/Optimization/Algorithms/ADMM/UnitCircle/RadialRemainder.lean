@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.RadialExpansion
@@ -6,6 +12,18 @@ public import ReasLib.LinearAlgebra.Matrix.PosDef.Sylvester
 public import ReasLib.LinearAlgebra.Matrix.PosDef.LowerBound
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.MetricSpace.ProperSpace
+
+/-!
+# Radial remainder of the ADMM supply symbol
+
+The discounted symbol equals the unit-discount symbol plus `1 - α` times
+a matrix remainder. The remainder extends continuously to unit discount
+for nonzero complex arguments. At zero frequency, balanced first moments
+identify its value at unit discount with the first-order diagonal. For positive
+relaxation this gives a uniform positive lower bound near that frequency for
+discounts below one. Compactness gives a uniform lower bound on the remainder
+over the full unit circle for discounts from one half up to one.
+-/
 
 @[expose] public section
 

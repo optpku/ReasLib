@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
@@ -8,6 +14,23 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Shannon entropy in a logarithmic base
+
+This file defines Shannon entropy of a finite probability mass function
+as the finite sum of `-p(e) log_b(p(e))`, stored in the extended reals.
+A logarithmic base is positive and differs from one.
+
+Jensen's inequality gives a nonnegative logarithmic ratio sum for positive
+comparison weights summing to one. For a base greater than one, this yields
+an upper bound on entropy by the cross-entropy against positive weights
+whose total mass is at most one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 @[expose] public section
 

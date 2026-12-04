@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Asymptotic work bounds for gradient methods
+
+The dimension filter lets `n` tend to infinity with model order
+`0 < p < n (n + 1) / 2`. On this filter, the gradient-method complexity
+profile is big-O of the short-step interior-point scale when the positive
+accuracy parameter is eventually at most `C / p` for a suitable constant.
+At `δ = n` the comparison scale vanishes. The module also combines
+gradient, projection, and auxiliary work into a per-iteration bound of
+`O(n² (n + p))`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

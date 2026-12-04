@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Group.Action
@@ -6,6 +12,16 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
+
+/-!
+# Orbit averaging for finite group actions
+
+The orbit average of a real-valued function averages its translates with one term per
+group element. For measurable actions it is measurable with respect to the invariant
+σ-algebra. Under an invariant probability measure, orbit averaging preserves
+integrability and almost-everywhere equality, and it preserves the integral over each
+invariant measurable set.
+-/
 
 public section
 

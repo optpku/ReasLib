@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Ray parameters for split intersection cuts
+
+For an affine ray `f + t d` starting at `0 < f < 1`, the nonnegative parameters
+that keep it in `[0, 1]` end at `f / (-d)` for a negative slope and at
+`(1 - f) / d` for a positive slope. A zero slope allows every nonnegative
+parameter and gives a zero reciprocal coefficient for the intersection cut.
+The module also computes the corresponding interval suprema in `ℝ≥0∞`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 public section
 

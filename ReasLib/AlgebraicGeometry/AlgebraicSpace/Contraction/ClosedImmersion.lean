@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.ComplementMap
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.CompletionAlong.Scheme
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.ClosedImmersion
 
+/-!
+# Closed immersions and contraction solutions
+
+This module collects imports for contraction solutions of algebraic spaces,
+maps on open complements, and restriction of scheme completions to opens.
+It also re-exports the closed immersion theory for presheaves over schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace

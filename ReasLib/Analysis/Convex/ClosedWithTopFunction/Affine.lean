@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ClosedWithTopFunction
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-!
+# Affine pullbacks of closed convex functions
+
+Precomposing a `WithTop ℝ`-valued function with a continuous affine map
+preserves closedness and convexity on the inverse image of the original
+constraint set. The constrained epigraph is pulled back by the affine map
+on the domain together with the identity on the height coordinate. The
+finite-dimensional forms also cover a linear map followed by a translation.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2nd ed., 2018), Chapter 3.
+-/
 
 public section
 

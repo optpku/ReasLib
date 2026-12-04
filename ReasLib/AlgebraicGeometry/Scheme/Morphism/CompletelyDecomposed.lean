@@ -12,6 +12,18 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.AlgebraicGeometry.ResidueField
 
+/-!
+# Completely decomposed families of scheme morphisms
+
+A family of morphisms to a scheme is completely decomposed if, for each point of the
+target, its canonical morphism from the spectrum of its residue field lifts to some
+member of the family. Thus some member has a rational point over the residue field
+in the fiber over each target point.
+
+`CompletelyDecomposedFamily` expresses this condition for an indexed family, and
+`Scheme.Hom.CompletelyDecomposed` specializes it to a single morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.TwoBlockFeedback
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
+
+/-!
+# Causal recursion for two-block feedback
+
+The recursion starts with zero memory. At each time the first block responds to
+its input, the second block responds using the current first output, and the
+two memory coordinates update from the outputs. The resulting input and output
+satisfy the feedback equation for arbitrary forcing. The order of evaluation
+also gives uniqueness on each finite prefix.
+-/
 
 @[expose] public section
 

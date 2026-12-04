@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Notation.Defs
+
+/-!
+# Signed letters for free-group words
+
+A signed letter pairs a basis letter with a Boolean exponent sign.
+Inversion flips the sign and keeps the basis letter fixed, so inverting
+twice gives the original signed letter.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 @[expose] public section
 

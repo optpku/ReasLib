@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.FeasibleRegion
@@ -8,6 +14,23 @@ import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Tauto
 import ReasLib.LinearAlgebra.Matrix.PosSemidef.Completion
+
+/-!
+# Mixed Lovász–Schrijver relaxations with two binary variables
+
+The one-step linear relaxation `N` and semidefinite relaxation `NPlus`
+use lifted matrix witnesses for a nonnegative polyhedron with two
+distinguished binary coordinates. Both contain the convex hull of the mixed
+binary feasible points. When the two distinguished coordinates lie in the unit
+box throughout the base polyhedron, the relaxations coincide. The proof
+constructs a positive semidefinite completion of the leading block of a
+linear witness, using convex decompositions in the degenerate cases.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 @[expose] public section
 

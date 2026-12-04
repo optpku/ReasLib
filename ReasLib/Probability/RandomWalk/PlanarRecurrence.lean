@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.Lattice
@@ -24,6 +30,21 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Recurrence of centered planar random walks
+
+A walk on `ℤ²` whose increment law has zero coordinate means and finite Euclidean
+second moment is recurrent from every starting point. The proof shows that the sum
+of the probabilities of being at the origin at time `n`, starting at the origin,
+diverges. It reduces walks supported on a rank-one subgroup to the integer case
+and uses Fourier estimates for rank two. The recurrence theorem also applies to a
+translation-invariant transition matrix via its origin row.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

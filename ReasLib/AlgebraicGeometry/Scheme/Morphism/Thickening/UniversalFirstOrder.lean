@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Universal first-order thickenings
+
+A thickening over `X` is universal to first order if its defining ideal sheaf
+is square-zero and every map over `X` from the closed subscheme of a
+first-order thickening to its closed subscheme extends uniquely to a map of
+thickenings. `Thickening.IsUniversalFirstOrder.lift` chooses this extension
+for a given map on the closed subschemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

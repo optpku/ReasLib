@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Local agreement of sums with disjoint supports
+
+At a point in the topological support of one summand, a pointwise sum with
+pairwise disjoint supports equals that summand. When the supports lie in
+pairwise disjoint closed balls of positive radius, the sum agrees with the
+corresponding summand on a neighborhood of each center. This local agreement
+transfers gradient certificates to the sum at those centers.
+-/
 
 public section
 

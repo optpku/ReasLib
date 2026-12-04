@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
 public import ReasLib.Optimization.Problems.AlternatingMinimization
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Objective gap bound for convex alternating minimization
+
+For a finite-block convex composite objective, the convex rate assumptions
+supply a positive radius bounding the distance from the initial sublevel
+set to every minimizer. The theorem applies an assumed estimate for every
+admissible radius to this one radius.
+
+For every iteration `k ≥ 2`, the resulting bound is the maximum of a
+geometrically decaying multiple of the initial gap and a term proportional
+to `L_f p^2 R^2 / (k - 1)` for `p` blocks.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 public section
 

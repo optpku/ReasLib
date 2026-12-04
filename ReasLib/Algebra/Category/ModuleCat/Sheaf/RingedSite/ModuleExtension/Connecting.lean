@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtensio
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension.ExistenceObstruction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Exact
 
+/-!
+# Module extensions and short exact sequences of thickenings
+
+This module re-exports short exact sequences of flat first-order thickenings, trivial
+module extensions over split thickenings, and pushouts of module extensions. It also
+exports the degree-two Ext obstruction to realizing a prescribed infinitesimal map
+by an extension, and exactness of restriction of scalars for sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

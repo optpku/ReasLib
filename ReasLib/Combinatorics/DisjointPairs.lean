@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Bounding families of disjoint pairs
+
+A family of ordered disjoint pairs of subsets of an `n`-element set has at most
+`2^n` members if every first component and every second component have an
+intersection of size different from one. The condition applies even when the
+two components come from different pairs.
+
+The proof of `Finset.card_disjointPairFamily_le` covers the family by two
+subfamilies and drops the last coordinate injectively within each, preserving
+the hypotheses for induction.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.10.1.
+-/
 
 /-- If two coordinates have the same value under the map that drops the last coordinate,
 then the coordinates are equal. -/

@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.List.OfFn
+
+/-!
+# Lists tabulated by finite functions
+
+Zipping two tabulated lists with a binary operation gives the tabulation of
+the pointwise operation. For a rectangular family of entries, equality of the
+nested list tabulations implies equality of the lists of row functions.
+-/
 
 public section
 

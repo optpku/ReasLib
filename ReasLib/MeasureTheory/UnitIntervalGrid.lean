@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Grid labels on the unit interval
+
+A monotone grid from zero to one labels each point by the number of grid
+points strictly below it. The zero fiber is the singleton `{0}`, and each
+successor fiber is the half-open interval between adjacent grid points.
+These fibers make the label map measurable.
+
+Under the uniform measure on the unit interval, the label has zero mass
+at zero and mass equal to the corresponding interval length at each
+successor. The successor masses give the rates associated with the grid
+cells in the Poisson construction.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

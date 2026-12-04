@@ -12,6 +12,20 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+/-!
+# A power series construction for nonflat localization
+
+Over a field `k`, let `R` be the polynomial ring in `y`, `z`, and countably
+many variables `aᵢ`, modulo the relations `y * aᵢ = 0` and `aᵢ * aⱼ = 0`
+for all indices. The `aᵢ` thus generate a square-zero ideal annihilated by
+`y`. The module constructs the coefficientwise map from `R[[X]]` to the
+power series ring over `R[1/z]` used in the Stacks Project counterexample.
+
+## References
+
+* The Stacks Project, [Nonflat completions](https://stacks.math.columbia.edu/tag/0AL8).
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 public import Mathlib.RingTheory.Polynomial.Basic
 
+/-!
+# Derived coextension and polynomials
+
+This module reexports the framework for derived coextension, the right adjoint
+to derived restriction of scalars, together with the basic theory of polynomial
+rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory

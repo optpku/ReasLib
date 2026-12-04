@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import ReasLib.Optimization.Problems.Basic
 public import ReasLib.Optimization.Problems.Algorithm
 public import ReasLib.Analysis.Polynomial.BoundedByNat
+
+/-!
+# Computational optimization and approximation
+
+An optimization problem assigns real objective values to feasible solutions of
+encoded instances and specifies minimization or maximization. Optimality is
+comparison with every feasible solution at factor one. An approximation
+algorithm has polynomial runtime in the input encoding size and meets the
+multiplicative comparison with every feasible solution.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+/-!
+# The standard nodal family
+
+The equation `uv = a` defines an affine scheme over the parameter scheme
+`Spec ℤ[a]`. The coordinate ring is `ℤ[u,v,a]/(uv - a)`, and the structure
+morphism is induced by sending the base parameter `a` to its class in
+this quotient.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

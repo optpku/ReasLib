@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -5,6 +11,22 @@ public import ReasLib.LinearAlgebra.Matrix.Rank
 import Mathlib.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+/-!
+# KKT systems for equality-constrained quadratic programs
+
+The block equations for the primal point and multiplier are represented by
+the signed matrix `[[G, -A], [-Aᵀ, 0]]`. With full constraint rank, its
+invertibility is equivalent to invertibility of the Hessian reduced to the
+constraint kernel. Positive definiteness of the reduced Hessian therefore
+gives a unique solution for each right-hand side. The module also gives
+Schur-complement and null-space formulas for the inverse blocks.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 9.3.
+-/
 
 public section
 

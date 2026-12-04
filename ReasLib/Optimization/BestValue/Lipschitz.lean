@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import ReasLib.Optimization.BestValue
+
+/-!
+# Lipschitz bounds for best sampled values
+
+The minimum objective value through a given index is at most the
+objective value of the last sample. If that sample and a reference
+point lie in a set where the objective is `M`-Lipschitz and have
+distance at most `D`, the best value minus the reference value is at
+most `M * D`.
+-/
 
 public section
 

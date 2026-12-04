@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg.Continuity
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+
+/-!
+# Continuity of the second-leg observables
+
+At the canceled base point `(0, 2, 1)`, the first-leg spectral and gradient
+factors keep the denominators in the second update nonzero. This gives entrywise
+continuity of the updated metric and gradient. The continuous low-eigenvector
+formula then gives continuity of the frame entries and of the pair of gradient
+coordinates measured in that frame.
+-/
+
 public section
 
 noncomputable section

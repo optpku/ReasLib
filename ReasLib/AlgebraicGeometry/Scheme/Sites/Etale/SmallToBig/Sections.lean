@@ -11,6 +11,17 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
 
+/-!
+# Pullback projections for the small-to-big étale comparison
+
+For `f : T ⟶ S` and an étale object `U ⟶ S`, the projection
+`T ×_S U ⟶ U` is a morphism in the big étale site over `S`. These
+projections form a natural transformation from base change followed by
+relocalization along `f` to the inclusion of the small étale site of `S`.
+The construction uses the counit of the slice adjunction between
+postcomposition and base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor Opposite

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Differentials.TraceRule
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Multiplication
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeZero
 
+/-!
+# Ringed-space squares for the de Rham trace
+
+The trace comparison for differential forms uses commutative squares of
+underlying ringed spaces. The abbreviation `absoluteRingedSquare` takes the
+square of a scheme morphism over the terminal scheme to ringed spaces, and
+`relativeRingedSquare` does the same for a square over a fixed base scheme.
+The imports bring in the trace rule interface and exterior multiplication.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace

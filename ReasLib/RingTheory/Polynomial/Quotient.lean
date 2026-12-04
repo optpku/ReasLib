@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.RingTheory.AdjoinRoot
+
+/-!
+# Finite-dimensional polynomial quotients
+
+For a field `𝕜` and a nonzero polynomial `P`, the quotient `𝕜[X] ⧸ (P)` is
+finite-dimensional over `𝕜`. The proof uses the power basis of the residue class
+of `X` supplied by `AdjoinRoot.powerBasis`.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,19 @@ module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.RadiusEnvelope
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.RawDefectDerivativeBridge
+
+/-!
+# A radius envelope for inverse-coordinate defects
+
+The supremum of the defect norms over all base points and increments
+of size at most a given radius turns an inverse-coordinate recurrence
+into a scalar radius recurrence. If the recurrence factor is $p$, the
+inverse map enlarges increments by at most $c$, and both $p$ and $pc$
+are below one, the envelope is sublinear near zero when the forcing
+is uniformly little-o of the increment. This gives a little-o estimate
+for the original defect at every base point.
+-/
+
 public section
 
 noncomputable section

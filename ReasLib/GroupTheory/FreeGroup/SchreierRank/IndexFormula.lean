@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: ReasBook Team
+-/
+
+/-
 Adapted from Arthur742Ramos/KuroshSubgroupTheorem, GraphCoveringTheory/IndexFormula.lean,
 revision 911707126c8b9bb0c764bf853008fe1053c0aad9.
 Licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -10,6 +15,21 @@ module
 public import ReasLib.GroupTheory.FreeGroup.SchreierRank.Cover
 public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
 public import Mathlib.Tactic
+
+/-!
+# Schreier's index formula
+
+A finite-index subgroup of index `d` in a free group on `n`
+generators has a free basis of size `d * n + 1 - d`, with
+subtraction in the natural numbers. For positive `n` this is
+`1 + d * (n - 1)`.
+
+In a connected free groupoid with a finite generating quiver, the
+edges outside a spanning tree give a basis of the endomorphism
+group at the root. The Schreier graph for the left coset action has
+`d` vertices and `d * n` generator edges. The endomorphism group
+at the identity coset is the subgroup itself.
+-/
 
 @[expose] public section
 

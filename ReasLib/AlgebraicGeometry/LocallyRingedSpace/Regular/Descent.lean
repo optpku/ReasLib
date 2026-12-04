@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatMorphism
 public import ReasLib.RingTheory.EssentialFiniteness.Basic
 public import ReasLib.RingTheory.RegularLocalRing.Flat
 
+/-!
+# Regularity and flat descent for locally ringed spaces
+
+This module gathers the ingredients for studying descent of regularity on stalks. It
+re-exports locally ringed spaces, flatness of ringed-space morphisms defined on stalks,
+essential finite presentation of ring maps, and the ring-theoretic setting for descent of
+regularity along flat local homomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

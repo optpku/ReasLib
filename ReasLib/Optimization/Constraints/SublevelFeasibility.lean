@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Order.Sublevel
 public import Mathlib.Topology.Closure
+
+/-!
+# Feasible sets containing an initial sublevel set
+
+A feasible set is sufficiently large at a base point when it contains the
+point in its interior and contains every point whose objective value is at
+most the base value. The definition applies to preorder-valued objectives
+on a topological space. The whole space satisfies both conditions.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Section 4.4.
+-/
 
 public section
 

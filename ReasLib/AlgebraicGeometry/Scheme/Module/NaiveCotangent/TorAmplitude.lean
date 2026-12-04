@@ -18,6 +18,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.TorAmplitude
 public import ReasLib.RingTheory.RingHom.Perfect.Basic
 
+/-!
+# Tor amplitude of the naive cotangent complex on schemes
+
+This module re-exports the ring-level theory of Tor amplitude for naive cotangent complexes
+alongside the affine comparison and the tools for perfection and finite Tor dimension on
+affine schemes. It brings these together with the theories of perfect ring maps and of
+flat, finitely presented, local complete intersection, and syntomic morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

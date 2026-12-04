@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,16 @@ public import ReasLib.Analysis.Convex.HessianLowerBound
 public import ReasLib.Analysis.Convex.Hessian
 public import Mathlib.Analysis.Calculus.MeanValue
 import ReasLib.Analysis.Calculus.Gradient.Hessian
+
+/-!
+# Gradient secant bounds from Hessian bounds
+
+Quadratic-form bounds on the Hessian control the inner product of a gradient
+difference with the corresponding displacement. A positive uniform lower bound
+gives strong monotonicity and strictly positive pairings at distinct points.
+A uniform operator-norm bound makes the gradient Lipschitz and bounds the
+absolute pairing by the bound times the squared displacement norm.
+-/
 
 public section
 

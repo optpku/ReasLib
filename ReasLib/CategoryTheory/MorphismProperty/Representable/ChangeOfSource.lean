@@ -7,6 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.CategoryTheory.MorphismProperty.Representable.ChangeOfBase
 
+/-!
+# Change of source for relatively representable morphisms
+
+Let `f : F ⟶ G` and `f' : F' ⟶ G` be morphisms of presheaves that are relatively
+representable with respect to Yoneda. An isomorphism `α : F ⟶ F'` over `G` induces a map
+between their representing pullback objects over each test map `yoneda.obj A ⟶ G`.
+The square formed by this comparison map, the two projections to `A`, and `𝟙 A` is a
+pullback. In particular, the comparison is an isomorphism over `A`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

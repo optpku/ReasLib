@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Modification
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ideal.Eta.Derived
 
+/-!
+# Imports for affine divisor-chart modifications
+
+This module combines the blowup and ideal-sheaf interfaces for divisor-chart modifications
+with the derived eta interface for schemes. The latter relates derived eta for a principal
+effective Cartier ideal on an affine scheme to derived eta over its coordinate ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

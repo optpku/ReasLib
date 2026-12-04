@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Galois.Basic
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Set-valued Galois functors
+
+`CategoryTheory.Functor.IsGalois` combines conditions on a category and a functor
+from it to types. The category has finite limits and colimits, and every object
+is a finite coproduct of connected objects. The functor takes values in finite
+sets, preserves finite limits and colimits, and reflects isomorphisms.
+-/
+
 @[expose] public section
 
 universe vC uC w

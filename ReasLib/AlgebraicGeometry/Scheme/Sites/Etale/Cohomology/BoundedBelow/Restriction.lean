@@ -15,6 +15,15 @@ public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 
+/-!
+# Restriction and bounded-below derived étale sections
+
+This module brings together restriction of sections on small étale sites and
+bounded-below right-derived functors for abelian sheaves. The imports provide
+comparisons for derived sections and inverse image, along with tools for
+composing right-derived functors with exact functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

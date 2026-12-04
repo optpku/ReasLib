@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.DyadicPartition
@@ -15,6 +21,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Variation and covariation along partitions
+
+For a continuous real path, variation along an admissible partition
+sequence is expressed through sums of powers of absolute increments.
+Quadratic covariation uses products of increments of two paths.
+The corresponding variation processes are pointwise limits at
+each horizon, with the last increment clipped at that horizon.
+
+For dyadic partitions, first-power variation recovers total variation
+and locally bounded variation implies zero square variation. The
+module also develops polarization and scaling identities, and bounds
+mixed sums by the geometric mean of the square sums.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 21 and 25.
+-/
 
 @[expose] public section
 

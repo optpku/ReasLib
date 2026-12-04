@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
@@ -9,6 +15,19 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperEnd
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Constant-mode actions for rational ADMM certificates
+
+For each of the four finite-memory ADMM certificate cases, this file proves that
+applying the assembled supply matrix to the two constant modes at either parameter
+endpoint gives the tabulated rational action matrix. The cases have memory lengths
+two, six, eight, and eight, with sixteen, thirty-two, forty, and forty action entries
+at each endpoint, respectively.
+
+The equalities are checked entry by entry using the formulas for the two
+constant-mode columns and exact rational arithmetic.
+-/
 
 public section
 

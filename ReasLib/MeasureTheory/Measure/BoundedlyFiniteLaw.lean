@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.BoundedlyFiniteVague
 import Mathlib.Probability.Process.FiniteDimensionalLaws
+
+/-!
+# Probability laws of boundedly finite measures
+
+On a locally compact Polish Hausdorff space, a probability law on boundedly
+finite measures is determined by the joint laws of finite tuples of
+integrals against nonnegative compactly supported continuous functions.
+It is also determined by the joint laws of evaluations on finite families
+of pairwise disjoint bounded Borel sets. The disjoint-set criterion
+recovers arbitrary finite tuples of evaluations by partitioning the union
+into disjoint membership cells.
+-/
 
 public section
 

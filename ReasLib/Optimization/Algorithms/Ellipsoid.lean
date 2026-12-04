@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Closure
+
+/-!
+# Exact ellipsoid executions for rational feasibility
+
+An ellipsoid state stores a center and a carrier containing the candidate polyhedron.
+A valid step can return a feasible center, use a violated row to certify empty interior,
+or continue with a carrier containing the intersection of the old carrier and the row's
+halfspace. The module defines execution with a prescribed step budget and the correctness
+condition for its feasible-point and empty-interior outputs.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.5.
+-/
 
 public section
 

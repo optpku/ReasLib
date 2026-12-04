@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+/-!
+# Strong mixing of a self-map
+
+Strong mixing requires the probability of a measurable event intersected with
+the `n`-fold preimage of another event to converge to the product of their
+probabilities. The definition uses real-valued probabilities, and the module
+proves the corresponding limit for extended nonnegative measures.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 @[expose] public section
 

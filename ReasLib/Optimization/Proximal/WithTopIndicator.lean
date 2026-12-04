@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Normed.Projection
 public import ReasLib.Optimization.Proximal.WithTop
 public import ReasLib.Set.Indicator
+
+/-!
+# Proximal sets of WithTop indicators
+
+For a nonempty set and a positive proximal parameter, the proximal
+minimizers of its indicator are exactly its nearest points to the
+center. On a finite-dimensional Euclidean space, the module expresses
+this set for nonempty closed sets as the set-valued metric projection.
+-/
 
 public section
 

@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.Subquotient
 
+/-!
+# Coherent subquotients on locally Noetherian schemes
+
+This module re-exports the coherent subquotient API. On a locally Noetherian
+scheme, quasi-coherent submodules and quotients of coherent modules are coherent.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

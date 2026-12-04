@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Probability.Density
 public import Mathlib.Probability.Independence.Basic
 public import ReasLib.MeasureTheory.Measure.PiWithDensity
+
+/-!
+# Independence and factorization of densities
+
+A measurable real-valued family with continuous densities for its finite joint
+laws is independent exactly when every such density factors pointwise into the
+corresponding marginal densities. For a finite independent family with a joint
+Lebesgue density, the canonical PDF factors into the marginal PDFs almost
+everywhere. The module also relates a density on a singleton coordinate space to
+the density of the corresponding real-valued marginal.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

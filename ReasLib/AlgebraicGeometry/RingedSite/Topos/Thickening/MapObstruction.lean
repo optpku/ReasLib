@@ -16,6 +16,19 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.CellModel
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Algebra.Category.Ring.Colimits
 
+/-!
+# Constructions for map obstructions on ringed topoi
+
+For the obstruction construction associated with maps of thickenings, this file sets up
+good truncation from below in the derived category. Given a map of complexes `f : A ⟶ U`
+that becomes a quasi-isomorphism after truncation in degrees at least `n`, the descent
+construction transports a derived morphism `A ⟶ L` to one from `U` to `L` when `L`
+is concentrated in degrees at least `n`.
+
+The file also supplies a binary-colimit instance for sheaves of commutative rings under
+weak sheafification and introduces the degree-zero complex functor for sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

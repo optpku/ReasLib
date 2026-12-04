@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import ReasLib.Probability.FiniteDimensionalLaws
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Convergence of finite-dimensional distributions
+
+Finite-dimensional convergence requires convergence in distribution of the
+process evaluations at every finite tuple of nonnegative times.
+Weak convergence of the laws on the finite set of sampled times implies
+convergence for any tuple with those times, including repeats. Conversely,
+convergence for the tuple listing a finite set in increasing order gives
+convergence of the laws indexed by the set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

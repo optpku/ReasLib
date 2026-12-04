@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# First-order nondegeneracy
+
+For a real Hilbert space objective, `firstOrderNondegeneracyCoefficient` is the
+inner product of the gradient and the displacement from a reference point, divided
+by the product of their norms. First-order nondegeneracy requires a global minimizer,
+differentiability away from it, and a uniform positive lower bound on this coefficient.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Section 4.2.
+-/
 
 @[expose] public section
 

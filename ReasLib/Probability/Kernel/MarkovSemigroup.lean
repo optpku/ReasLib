@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Probability.Kernel.Composition.Comp
 public import ReasLib.Probability.Kernel.Consistency
 public import ReasLib.Probability.Kernel.MeasureComp
+
+/-!
+# Markov semigroups
+
+A Markov semigroup has an identity kernel at time zero and satisfies the
+Chapman–Kolmogorov composition law. Restriction to an additive time submonoid
+preserves the semigroup laws, and on commutative time the kernels commute.
+The module proves consistency for kernels indexed by time differences and
+constructs a discrete-time semigroup from the powers of a Markov kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14 and 17.
+-/
 
 public section
 

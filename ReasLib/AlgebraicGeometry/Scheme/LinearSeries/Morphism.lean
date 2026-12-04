@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist.Coordinate
 
+/-!
+# Tools for morphisms from linear series
+
+This module brings together the theory of regular schemes and curves over a
+field with line-bundle degrees and global sections. It also re-exports
+projective-space coordinates and twists, which provide the target-side
+constructions for studying maps to projective space from linear series.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

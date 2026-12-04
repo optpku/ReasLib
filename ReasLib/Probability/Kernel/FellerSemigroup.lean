@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.MarkovSemigroup
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.Topology.Instances.NNReal.Lemmas
+
+/-!
+# Feller semigroups
+
+A Feller semigroup is a Markov semigroup indexed by nonnegative real time whose
+expectation operators preserve continuous real functions vanishing at infinity
+and converge pointwise to the identity at time zero. The module defines this
+action on `C₀(E, ℝ)` and gives the constant identity family as an example on a
+Borel state space.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

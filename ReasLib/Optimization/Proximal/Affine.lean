@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.AffineAdjoint
@@ -10,6 +16,24 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Proximal mappings under affine changes of variables
+
+If the linear part `L` of a continuous affine map `φ` satisfies
+`L L* = α I` with `α > 0`, the proximal set of a proper function pulled
+back by `φ` is obtained from the proximal set of the function scaled by
+`α` at `φ(x)`. Each codomain minimizer `z` is lifted by the correction
+`x + α⁻¹ L*(z - φ(x))`.
+
+For scalar dilations and translations the proximal set is transported by the
+inverse affine map after rescaling the codomain objective. A separate formula
+also accounts for an overall scalar multiplying the pulled-back function.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

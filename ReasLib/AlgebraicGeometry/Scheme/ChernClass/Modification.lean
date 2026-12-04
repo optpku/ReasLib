@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Envelope.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Modification
 
+/-!
+# Derived modules and modifications
+
+This module collects the tools for working with perfect complexes on schemes in the
+setting of modifications, the proper birational morphisms between integral schemes.
+It re-exports cochain-complex boundedness, derived pullback, finite locally free
+representatives and their ranks, and the imports for base change of envelopes.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

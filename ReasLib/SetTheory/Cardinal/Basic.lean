@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.SetTheory.Cardinal.Basic
+
+/-!
+# Cardinal comparison and countability
+
+Equivalences and injections characterize equality and comparison of
+cardinalities, with universe lifts allowing types from different universes
+to be compared. The cardinal `ℵ₀` characterizes equivalence with `ℕ`.
+
+For a set, equivalence of its subtype with `Fin n` expresses that it has
+exactly `n` elements. Equivalence with `ℕ` expresses countable infinitude.
+These descriptions give the usual finiteness and countability predicates.
+Cantor's theorem gives a strict cardinal inequality between a type and its
+powerset and rules out a surjection onto the powerset.
+-/
 
 @[expose] public section
 

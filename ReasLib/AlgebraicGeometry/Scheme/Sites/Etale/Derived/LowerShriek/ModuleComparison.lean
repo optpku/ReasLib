@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.C
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LocallyQuasiFinite
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 
+/-!
+# Derived lower shriek for quasi-finite morphisms
+
+This module sets out the hypotheses for comparing the compactification
+construction of derived lower shriek with the construction for quasi-finite
+morphisms, using sheaves of modules on the small étale site. The general
+case fixes a compactification of a separated quasi-finite morphism. The
+finite case assumes that the compactification map is finite and that its
+direct image preserves finite limits and finite colimits.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

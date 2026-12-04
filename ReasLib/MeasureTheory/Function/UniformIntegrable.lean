@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -15,6 +16,20 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Finiteness
+
+/-!
+# Uniform integrability and convergence of integrals
+
+On a finite measure space, the de la Vallée Poussin criterion characterizes uniform
+integrability of an integrable real family by a uniform integral bound for a
+nondecreasing, convex, superlinear function of its absolute values. A uniform Lᵖ
+bound with p > 1 also gives uniform integrability in L¹.
+
+The module proves stability under operations including sums, domination and restriction.
+It also gives convergence of integrals for uniformly integrable sequences converging
+almost everywhere on a finite measure space, with a version for set integrals over
+sets of finite measure.
+-/
 
 public section
 

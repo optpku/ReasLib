@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Etale.Finite
 public import ReasLib.RingTheory.RingHom.IndEtale.BaseChange
 
+/-!
+# The category of ind-étale algebras
+
+`CommAlgCat.IndEtale R` is the full subcategory of commutative `R)-algebras
+whose structure maps are ind-étale. The module bundles algebras with this
+property and constructs morphisms and isomorphisms from algebra homomorphisms
+and algebra equivalences.
+-/
+
 @[expose] public section
 
 open CategoryTheory

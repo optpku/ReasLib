@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Group.ULift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.UniverseLift.Morphism
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
 
+/-!
+# Universe lifts and bilinear maps of module sheaves
+
+This module re-exports the algebraic structures on `ULift` and the universe
+lifting of module morphisms on algebraic spaces. It also re-exports the
+bilinear-map interface for module sheaves on ringed sites, where bilinear maps
+on local sections are compatible with restriction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry

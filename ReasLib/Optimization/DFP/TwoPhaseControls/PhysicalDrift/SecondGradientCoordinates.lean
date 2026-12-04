@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
+
+/-!
+# Second gradient coordinates in the low eigenframe
+
+In the fixed low-eigenvector frame, the normalized second gradient has coordinates
+given by the low gradient factor and the radius times the high gradient factor.
+A simultaneous sign change of the frame and fixed-frame coordinates preserves
+the positive low coordinate in the oriented frame.
+
+A pathwise signed-frame certificate uses this identity to compare the physical
+amplitude ratio with the low gradient factor near zero radius. The comparison
+transfers its quadratic radius expansion to the amplitude ratio, with constant
+coefficient one and linear coefficient zero.
+-/
 
 public section
 

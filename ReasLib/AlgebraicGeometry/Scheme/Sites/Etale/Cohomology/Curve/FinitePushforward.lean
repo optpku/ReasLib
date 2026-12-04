@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Curve.Exte
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Acyclicity
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FinitePushforward
 
+/-!
+# Finite morphisms and the étale cohomology of curves
+
+This module re-exports direct image for abelian sheaves on small étale sites
+and the prerequisites for studying it along finite morphisms, including
+geometric fibers, stalks, and higher direct images. It also exports the curve
+cohomology predicates for vanishing and finiteness.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

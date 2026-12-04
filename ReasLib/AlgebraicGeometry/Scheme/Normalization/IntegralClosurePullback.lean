@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure
 
+/-!
+# Integral closure and normalization prerequisites
+
+This module collects normalization prerequisites for locally Noetherian schemes
+and the theory of finite type morphisms. It also re-exports the integral closure
+results for extensions of fraction fields, including surjectivity on prime spectra.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Limits

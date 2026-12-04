@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMemoryTwoLowerEntries
@@ -8,6 +14,17 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntr
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Lower-endpoint descent for the memory-two certificate
+
+The eight-dimensional descent table gives the difference of the symmetrized
+previous and current storage embeddings after subtracting the supply matrix.
+It kills both constant modes, and its six-dimensional leading principal block
+is the candidate for the positive LDL pivot check. An equality for the
+reconstructed storage transfers the kernel and pivot conclusions to the
+reconstructed descent matrix.
+-/
 
 public section
 

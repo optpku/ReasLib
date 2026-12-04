@@ -13,6 +13,14 @@ public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Triangulated.Functor
 
+/-!
+# Imports for functors out of bounded derived categories
+
+This module re-exports the enough-negative-objects condition on abelian categories and the
+single-object functor API for bounded derived categories. It also exposes Mathlib's API for
+essential images, fully faithful functors, morphisms into shifts, and triangulated functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

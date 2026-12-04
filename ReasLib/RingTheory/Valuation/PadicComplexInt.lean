@@ -9,6 +9,14 @@ module
 public import Mathlib.NumberTheory.Padics.Complex
 public import ReasLib.RingTheory.Valuation.RankOneAdic
 
+/-!
+# Valuative relation on the p-adic complex integers
+
+For a prime `p`, this module equips `PadicComplexInt p` with a valuative relation by
+pulling back the valuation of `ℂ_[p]` along the algebra map. The resulting relation
+compares p-adic complex integers by the values of their images in `ℂ_[p]`.
+-/
+
 @[expose] public section
 
 noncomputable section

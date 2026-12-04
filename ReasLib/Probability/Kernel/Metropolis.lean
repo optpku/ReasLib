@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.Kernel.Matrix.Reversibility
 public import ReasLib.Probability.TransitionMatrix
+
+/-!
+# Metropolis transition matrices and kernels
+
+The Metropolis construction multiplies each off-diagonal proposal weight by a
+truncated ratio of reverse to forward target-weighted proposal weights. The unused
+row mass becomes a holding probability. A stochastic proposal yields a stochastic
+matrix and hence a Markov kernel on a discrete state space.
+
+For a proposal with symmetric support and a target with positive singleton masses,
+the matrix satisfies detailed balance. On a countable discrete space the
+corresponding kernel is reversible with respect to the target distribution.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

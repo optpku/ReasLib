@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Topology.MetricSpace.Holder
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
+
+/-!
+# From local to global Hölder bounds on intervals
+
+On a convex subset of the real line with pairwise distances bounded
+by T, a Hölder bound at distances at most ε > 0 extends to all
+pairs. For exponent γ in (0, 1], subdividing a segment into equal
+pieces gives the global constant by multiplying the local constant
+by ⌈T / ε⌉ to the power 1 − γ.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RelativeInterior
@@ -9,6 +15,25 @@ import Mathlib.Analysis.Normed.Affine.Isometry
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Comparing interiors of convex sets
+
+For finite-dimensional convex sets, the cone-defined relative interior agrees
+with the interior in the affine span, the strong relative interior, and the
+quasirelative interior. It is nonempty for nonempty convex sets, has the same
+closure as the set, and is unchanged by taking the closure of the set.
+It commutes with binary intersections when the relative interiors meet.
+
+In a real inner product space, a convex set with nonempty ordinary interior
+has the same ordinary interior, algebraic core, relative interior, strong
+relative interior, and quasirelative interior.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 public section
 

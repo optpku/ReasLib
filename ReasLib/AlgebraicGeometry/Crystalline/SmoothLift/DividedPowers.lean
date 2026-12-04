@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Object
 public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 
+/-!
+# The closed fibre of a lift over a divided-power base
+
+For a scheme `Y` over `S = Spec A` and the closed subscheme `S₀` cut out by an
+ideal sheaf on `S`, `smoothLift` is the fibre product `Y ×ₛ S₀`.
+Its projections give the inclusion into `Y` and the structure map to `S₀`.
+The pullback construction applies to any morphism `Y → S` and provides the
+closed fibre used in the smooth-lift setting.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.InformationTheory.Sparsity
@@ -16,6 +22,19 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Tactic
+
+/-!
+# Euclidean projection onto sparse vectors
+
+The nearest vectors with at most `s` nonzero coordinates are obtained by
+keeping `s` coordinates of largest absolute value and zeroing the others.
+The result describes the whole projection set, including the choices allowed
+by ties, using supports that attain the sum of the `s` largest magnitudes.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

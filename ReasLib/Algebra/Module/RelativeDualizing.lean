@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.BasicOpen
 public import ReasLib.LinearAlgebra.TensorProduct.RightModule
 public import ReasLib.RingTheory.QuasiFinite.FiniteType
 
+/-!
+# Relative dualizing modules
+
+This module gathers prerequisites for relative duality over commutative algebras.
+It exports linear duals and tensor products, including the scoped module action
+of the right tensor factor. It also exports results on basic affine opens of an
+open immersion and the finite-type quasi-finiteness condition, which give
+algebraic and geometric tools for working locally.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.Diagonal
 public import Mathlib.Data.Rat.Defs
 
+/-!
+# Minus-one indices of numerical types
+
+`NumericalType.IsMinusOneIndex` singles out components of genus zero whose
+self-intersection is the negative of their weight. This is the local
+condition excluded by numerical minimality.
+-/
+
 namespace NumericalType
 
 /-- The property that an index has component genus zero and diagonal entry equal to

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.SingularFourierDecay
@@ -6,6 +12,25 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.Data.PNat.Equiv
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
+
+/-!
+# Spectral source conditions
+
+The weighted source series divides each squared right singular coefficient by the
+corresponding squared singular value. For vectors orthogonal to the kernel,
+summability characterizes membership in the range of the adjoint. If squared
+singular values and squared coefficients obey exact power laws with exponents
+`p` and `q` and the coefficient prefactor is nonzero, summability holds exactly
+when `q > p + 1`.
+
+The module also defines the associated squared source quantities as series sums,
+using inverse squares for the adjoint source condition and inverse fourth powers
+for the normal operator source quantity.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

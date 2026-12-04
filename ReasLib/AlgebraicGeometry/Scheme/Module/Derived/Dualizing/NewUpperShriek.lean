@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Duality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Uniqueness
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.Relative
 
+/-!
+# Derived-category tools for exceptional inverse image
+
+This module re-exports derived pullback, bounded derived categories with prescribed
+cohomology, and duals defined by internal Hom. The scheme imports bring together
+finite-type morphisms over Noetherian schemes, duality and uniqueness for dualizing
+complexes, and relative normalization along finite-type morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

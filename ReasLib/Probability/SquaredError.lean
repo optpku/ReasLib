@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Probability.Notation
+
+/-!
+# Expected squared error for Euclidean estimators
+
+`minimumVarianceLinearObjective` is the expected squared Euclidean distance
+between an estimate and the target random vector. The defining formula applies
+to any pair of Euclidean-valued functions and supplies the objective for
+minimum-variance linear estimation.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

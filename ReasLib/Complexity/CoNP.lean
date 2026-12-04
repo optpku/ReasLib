@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.Computational
 public import ReasLib.Complexity.PolynomialTime
+
+/-!
+# Certificates for co-NP
+
+A `CoNPWitnessSystem` gives a certificate type for each decision instance, a
+polynomial bound on certificate size in terms of the instance size, and a
+verifier whose time bound is polynomial in the combined encoding size. An
+instance has an accepting certificate exactly when its answer is false.
+A decision problem belongs to co-NP when such a system exists.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.Iteration
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Summable step sizes can converge to a nonminimizer
+
+For the absolute-value objective on the real line, start at `1` and take
+subgradient steps of size `2⁻⁽ᵗ⁺²⁾`. The iterates stay positive, so the
+constant direction `1` is a valid subgradient at every step. The step sizes
+sum to `1 / 2`, and the iterates converge to `1 / 2` while the objective
+attains its minimum at zero.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 8.
+-/
 
 @[expose] public section
 

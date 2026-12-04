@@ -8,6 +8,17 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil
 
+/-!
+# Pushforward in pre-Weil cohomology
+
+For a morphism `f : X ⟶ Y` between nonempty equidimensional objects, a
+source class `a` defines a functional on target cohomology by sending `b`
+to the trace on `X` of `f⁎ b · a`. Contracting this functional with the
+second factor of the diagonal tensor of `Y` gives the cohomological
+pushforward of `a`. The twisted version transports this map to the
+external dimension twists using the supplied Tate coordinates.
+-/
+
 @[expose] public section
 
 noncomputable section

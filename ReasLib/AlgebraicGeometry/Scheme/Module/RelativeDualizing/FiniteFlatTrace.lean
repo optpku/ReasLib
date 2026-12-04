@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.TraceSec
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.TraceComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.StructureSheaf
 
+/-!
+# Imports for trace maps of finite flat morphisms
+
+This module brings together the imports for the trace section of the
+relative dualizing sheaf and for comparing finite trace maps in the
+derived category with quasi-coherent cohomology. It also re-exports the
+structure sheaf as an object of that derived category in degree zero.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -8,6 +8,15 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Action
 
+/-!
+# The projective general linear group
+
+Over a division ring, the projective general linear group of a module
+is the image of its general linear group in the permutation group of
+its projective space. The canonical homomorphism sends each linear
+automorphism to the permutation it induces on projective points.
+-/
+
 @[expose] public section
 
 open scoped LinearAlgebra.Projectivization

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Analysis.SpecificLimits.Basic
+
+/-!
+# Rational and dyadic approximation in the nonnegative reals
+
+The nonnegative rationals have dense image in the nonnegative reals.
+The right dyadic approximation of a nonnegative real rounds it up to
+the next point of a mesh of spacing `2⁻ⁿ`, leaving mesh points fixed.
+These approximations lie above or at the original value and converge to it
+as the mesh spacing tends to zero.
+-/
 
 namespace NNReal
 

@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 
+/-!
+# Finite type and Noetherian algebraic spaces
+
+This module re-exports Noetherian conditions on algebraic spaces and the definitions of
+locally finite type and finite type morphisms. It also makes available separation conditions
+expressed through diagonals, the realization of schemes over a base as algebraic spaces,
+and the spectrum and Noetherian ring APIs.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

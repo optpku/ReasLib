@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
@@ -9,6 +15,24 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.MeasureTheory.Measure.TightNormed
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Tight families of measures
+
+A family of finite measures is tight if a single compact set can make the
+complement mass arbitrarily small uniformly over the family. On a Polish
+space this holds for every finite family of finite Borel measures. On the
+real line it is equivalent to the existence of a nonnegative measurable
+weight tending to infinity outside compact sets whose integrals are
+uniformly bounded over the family.
+
+The module also proves tightness of the laws of pairwise sums when both
+families of marginal laws are tight and addition is continuous.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 13 and 21.
+-/
 
 public section
 

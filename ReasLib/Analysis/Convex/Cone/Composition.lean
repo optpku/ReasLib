@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Geometry.Convex.Cone.Basic
+
+/-!
+# Feasibility under composition with a cone order
+
+The set `coneCompositionFeasibleSet Q₁ K ξ Q₂` consists of pairs `(x, z)`
+with `x ∈ Q₁` for which some `(y, z) ∈ Q₂` satisfies `ξ x - y ∈ K`.
+Thus `ξ x` dominates the first coordinate of a feasible pair in the order
+induced by `K`, with the second coordinate fixed.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 5.
+-/
 
 @[expose] public section
 

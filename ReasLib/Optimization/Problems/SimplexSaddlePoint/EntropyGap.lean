@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Entropy
 public import ReasLib.Analysis.Matrix.OperatorNorm
 import ReasLib.Optimization.Duality.PrimalDualGap
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Entropy smoothing bounds for simplex matrix games
+
+An intermediate smoothed primal value splits the primal-dual gap into a smoothing
+error and a residual gap. Under the stated entropy budget and residual bound
+`r`, the gap belongs to `[0, 4 ‖A‖ / √(N (N + 1)) + r]`, where the norm is
+the Euclidean operator norm of the game matrix. The spectral version expresses
+the norm as the square root of the supremum of the spectrum of `Aᵀ * A`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+-/
 
 public section
 

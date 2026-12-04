@@ -1,6 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
+
+/-!
+# Derivatives at endpoints of a closed interval
+
+For a real function continuous on a nondegenerate closed interval and
+differentiable in its interior, an inward one-sided limit of the ordinary
+derivative gives differentiability within the interval at the endpoint.
+The within-interval derivative is equal to that limit. When the function
+has an ordinary derivative at an endpoint, the within-interval derivative
+agrees with it.
+-/
 
 open Set Filter
 open scoped Topology

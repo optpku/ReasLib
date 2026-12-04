@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.UniformRemainder
 public import Mathlib.Analysis.Normed.Operator.Basic
+
+/-!
+# Defect estimates for affine cocycles
+
+A differentiated affine cocycle identity splits the successor's first-order
+secant defect into the successor linear map applied to the predecessor defect
+and remainders from the linear coefficient, translation, and base increment.
+If the linear map has norm at most `p` and the remainders have total norm at
+most `η * ‖s‖` for a successor increment `s`, the successor defect has norm at
+most `p` times the predecessor defect norm plus `η * ‖s‖`.
+-/
 
 public section
 

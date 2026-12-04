@@ -4,11 +4,24 @@ public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
 
+/-!
+# Fourier families and real Gram matrices
+
+`fourierFamily` multiplies a table of cyclic complex phases by coordinate
+amplitudes. The real inner product of two such vectors sums the real parts of
+conjugate products over the coordinates.
+
+When conjugate phase products depend only on cyclic displacement, common real
+coordinate scalings enter the inner product through their squares. The real
+Gram matrix of two stacked Fourier families is positive semidefinite.
+-/
+
 @[expose] public section
 
 open scoped BigOperators RealInnerProductSpace
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

@@ -10,6 +10,24 @@ public import ReasLib.Analysis.Convex.FunctionClosure
 public import ReasLib.Analysis.Convex.EpigraphInterior
 import ReasLib.Analysis.Convex.ImproperFunction
 
+/-!
+# Convex closure and relative interiors
+
+The closure of a proper convex function is closed and proper and agrees
+with the original function on the relative interior of its effective
+domain. Convex functions with the same relative interior of their
+effective domains and equal values there have equal closures.
+
+Taking the closure can add only relative boundary points to the
+effective domain. Its set closure, relative interior, and affine dimension
+are preserved. A proper convex function with an affine effective domain
+is already closed.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 7.
+-/
+
 public section
 
 open scoped Topology

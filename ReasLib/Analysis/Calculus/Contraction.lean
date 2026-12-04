@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue
@@ -5,6 +11,18 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic.NormNum
 public import ReasLib.Analysis.MetricSpace.Contraction
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+/-!
+# Derivative criteria for contractions on real intervals
+
+A differentiable self-map of a closed interval is a strict contraction if
+its within-interval derivative is continuous and has absolute value less
+than one throughout the interval. A bound of one on the derivative on the
+open interval, together with continuity at the endpoints, makes the map
+nonexpanding. Conversely, a differentiable nonexpanding map has a
+within-interval derivative of absolute value at most one, including at
+the endpoints.
+-/
 
 @[expose] public section
 

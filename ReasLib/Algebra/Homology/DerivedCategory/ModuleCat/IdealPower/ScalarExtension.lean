@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Tors
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
+/-!
+# Scalar extension and ideal-power-torsion cohomology
+
+This module re-exports the full subcategory of derived modules with
+ideal-power-torsion cohomology and the adjunction between derived extension
+and restriction of scalars. It also exposes the construction that restricts a
+functor to full subcategories when it preserves the required object property.
+-/
+
 @[expose] public section
 
 open CategoryTheory

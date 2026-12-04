@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.ContinuousOn
+
+/-!
+# Continuity of a lift in a local sheet
+
+Suppose the preimage of a base neighborhood is homeomorphic over the base
+to its product with a fiber. A set-theoretic lift of a continuous map is
+continuous at a point if its fiber coordinate is constant on an open
+neighborhood of that point. The inverse homeomorphism sends the continuous
+pair of the base map and the constant fiber coordinate back to the lift.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 7.
+-/
 
 @[expose] public section
 

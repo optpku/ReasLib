@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.StrongConvexDescent
 public import ReasLib.Optimization.ConditionNumber
 public import Mathlib.Data.PNat.Basic
 import ReasLib.Analysis.Convergence.GeometricRate
+
+/-!
+# Linear rates for strongly convex proximal gradient
+
+For a strongly convex smooth summand and a constant or B2 rule with curvatures
+bounded by `α * L_f`, each step contracts the squared distance to a minimizer
+by the factor `1 - σ / (α * L_f)`, where `σ` is the strong convexity modulus.
+This yields geometric bounds on squared distance and on the composite objective
+gap at positive indices. A logarithmic iteration bound gives a sufficient index
+for a prescribed positive objective tolerance.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

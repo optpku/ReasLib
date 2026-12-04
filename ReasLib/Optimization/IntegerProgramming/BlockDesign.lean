@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Combinatorics.BlockDesign
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
+
+/-!
+# A binary linear formulation of block designs
+
+The incidence matrix has prescribed row and column sums. Each pair of distinct
+rows has a prescribed dot product, counting the blocks that contain both points.
+Binary auxiliary entries linearize the product of the two incidence entries in
+each column. The resulting system is feasible exactly when a binary incidence
+matrix with the given block design parameters exists.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 9.
+-/
 
 open scoped BigOperators
 

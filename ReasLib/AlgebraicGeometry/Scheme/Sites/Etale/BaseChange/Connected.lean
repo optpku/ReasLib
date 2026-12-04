@@ -13,6 +13,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Set-valued étale base change and geometric connectedness
+
+This module collects the set-valued base-change map on small étale sites and the scheme
+constructions for strict henselizations and geometric points. It also brings into scope
+geometric connectedness and the flatness, quasi-compactness, and quasi-separatedness
+conditions for morphisms of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

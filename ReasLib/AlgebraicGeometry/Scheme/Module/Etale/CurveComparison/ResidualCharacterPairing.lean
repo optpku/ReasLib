@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Comp
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RelativeCohomologyUnderlying
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactHomologyPairing
 
+/-!
+# Inputs for residual character pairings
+
+This module reexports geometric residual homology and relative residual
+cohomology for schemes over a field. It also brings together their
+exact-functor comparison inputs and the derived completed tensor products
+used for compact homology pairings over finite coefficient rings.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

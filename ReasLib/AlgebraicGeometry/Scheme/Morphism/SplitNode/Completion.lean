@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.SplitNode
 public import ReasLib.RingTheory.AdicCompletion.LocalMap
 
+/-!
+# Fibres and completions for split nodes
+
+This module collects the scheme-theoretic imports for fibres of flat, locally
+finite-type morphisms and the study of split nodes over a field. It also re-exports
+the algebraic setting for maximal-ideal completions of local rings and multivariate
+formal power series.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

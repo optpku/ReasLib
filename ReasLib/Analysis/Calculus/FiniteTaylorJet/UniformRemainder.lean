@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,22 @@ public import ReasLib.Analysis.Calculus.ContDiff.CompactFiber
 public import ReasLib.Analysis.Calculus.IteratedDeriv
 public import Mathlib.Analysis.Calculus.Taylor
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+
+/-!
+# Uniform Taylor remainders on compact parameter sets
+
+A uniform remainder bound controls each jet error by `C * ‖h‖ ^ q` on one
+radius for all parameters. The estimates can be restricted to directions
+of norm at most one and transported through products and continuous linear
+maps.
+
+For a jointly `C^m` family along a compact parameter fiber, every
+positive coefficient `C` works with exponent `m` on a sufficiently small
+common radius. Compactness gives uniform control of the oscillation of the
+top derivative, and Taylor's theorem along radial segments turns that
+control into a remainder estimate. Applications include analytic families
+and first-order expansions about translation centers in a compact set.
+-/
 
 public section
 

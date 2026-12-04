@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+/-!
+# Galton–Watson processes
+
+A Galton–Watson process starts with one ancestor. Each successive population is
+the sum of one offspring count for each individual in the current generation.
+`IsGaltonWatsonProcess` records this pointwise recursion together with a jointly
+independent array of offspring counts, each with the same law on the natural
+numbers.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 public section
 

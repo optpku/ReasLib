@@ -12,6 +12,14 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
+/-!
+# Ext groups for abelian étale sheaves
+
+The category of abelian sheaves on the small étale site of a scheme in universe `u`
+has Ext groups in universe `u + 1`. This instance makes the standard Ext construction
+available in the setting of topological invariance of étale cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian

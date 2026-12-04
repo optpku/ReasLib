@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerive
 public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
+/-!
+# Bounded-below derived pushforward for algebraic stacks
+
+This module sets up the fppf module categories for the bounded-below right derived
+direct image of algebraic stacks over a base scheme. The imports provide the
+homotopy-category construction and the injective-resolution machinery for computing
+right derived functors in individual degrees. The local instances fix the abelian
+and localization structures used by `ModuleDerived`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack CategoryTheory

@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
+/-!
+# Rational maps over a base scheme
+
+For two schemes over a common base, a rational map is over the base exactly when
+it has a representative on a dense open subscheme that commutes with the
+structure morphisms to the base.
+-/
+
 @[expose] public section
 
 open scoped AlgebraicGeometry

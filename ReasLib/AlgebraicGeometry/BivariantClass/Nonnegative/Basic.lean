@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.Composition
 public import ReasLib.AlgebraicGeometry.BivariantClass.FiniteSum
 
+/-!
+# Imports for nonnegative bivariant classes
+
+This module re-exports the bivariant modules for composition and finite sums.
+These imports bring together direct-sum grading, reindexing of relative Chow
+groups, and finite-set sums.
+-/
+
 @[expose] public section
 
 open CategoryTheory

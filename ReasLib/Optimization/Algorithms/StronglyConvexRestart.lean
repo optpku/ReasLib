@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -6,6 +12,21 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# A half-gap restart index for strong convexity
+
+A positive iteration count is admissible when the inverse-power rate bound
+`2^(5/2) * c * M_f * Δ₀^(3/2) / k^p` is at most half the initial
+objective gap `Δ₀`. For positive `p` and `Δ₀`, the admissible set is nonempty
+because the denominator grows without bound. The module defines the least
+admissible index and proves its positivity and comparison with any admissible
+iteration count.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 5.
+-/
 
 public section
 

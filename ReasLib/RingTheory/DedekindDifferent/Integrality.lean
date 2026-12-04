@@ -11,6 +11,16 @@ public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import ReasLib.RingTheory.DedekindDifferent.TraceDual
 public import ReasLib.RingTheory.Normal.Ring
 
+/-!
+# Imports for integrality and the Dedekind different
+
+This module re-exports the different and its trace pairing description, together
+with the normal ring API for integral closedness in the total ring of fractions.
+It also exports the right-factor algebra structure on tensor products and the
+étale algebra API for studying finite algebras after inverting non-zero-divisors
+in the base ring.
+-/
+
 @[expose] public section
 
 open scoped Algebra.TensorProduct.Right TensorProduct

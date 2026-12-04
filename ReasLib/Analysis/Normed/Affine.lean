@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
@@ -5,6 +11,22 @@ public import Mathlib.Analysis.Normed.Group.AddTorsor
 public import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Continuous affine maps on normed spaces
+
+The norm of the linear part bounds the displacement of a continuous affine map
+by a constant times the displacement of its input. For real-valued maps, a
+continuous affine minorant of a linear functional must have that functional as
+its linear part. Consequently a discontinuous linear functional admits no
+continuous affine minorant on the whole space.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 10.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

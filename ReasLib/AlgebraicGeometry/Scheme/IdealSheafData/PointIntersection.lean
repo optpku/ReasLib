@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Kernel
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.IdealStalk
 
+/-!
+# Ideal sheaves and module length for point intersections
+
+This module re-exports the construction of closed subschemes from ideal sheaves and
+the kernel ideal sheaf of a morphism of locally ringed spaces. It also exposes the
+stalk-module and module length APIs used to describe lengths at points of an
+intersection.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -10,6 +10,16 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.Basic
 
+/-!
+# Projective classes of linear endomorphisms
+
+For a vector space `V` over a field `k`, `ProjectiveEndomorphism.Space k V`
+is the projectivization of the vector space of linear endomorphisms of `V`.
+Its elements are nonzero endomorphisms up to multiplication by a nonzero
+scalar. The module gives a chosen nonzero representative of each class
+and defines the class of the identity when `V` is nontrivial.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

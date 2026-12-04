@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactPrecomp
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.HigherDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.ConstantPullback
 
+/-!
+# Underived base change for abelian étale sheaves
+
+Inverse image on abelian sheaves over small étale sites is compatible with composition.
+In a cartesian square with vertical maps `f` and `f'` and horizontal maps `g` and `g'`,
+this identifies the inverse images obtained by the two paths around the square.
+Taking the mate under the inverse-image and direct-image adjunctions gives
+`underivedBaseChange`, the natural transformation from `g⁎ f₊` to `f'₊ g'⁎`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

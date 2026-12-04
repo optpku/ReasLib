@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.GlobalSections.Linear
 public import ReasLib.CategoryTheory.InverseSystem.Sequential.PrincipalTorsion.Kernel
 public import ReasLib.CategoryTheory.InverseSystem.Sequential.PrincipalTorsion.Quotient
 
+/-!
+# Principal torsion systems for scheme modules
+
+This module re-exports quasi-coherent module sheaves and scalar multiplication by
+global functions on sections over opens. It also exports two presentations of
+sequential inverse systems associated to a scalar: kernels of its positive powers
+on an object where it acts epimorphically, and cokernels of its positive powers.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

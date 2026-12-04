@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Smooth
 public import ReasLib.AlgebraicGeometry.GroupScheme.Connected
 public import ReasLib.AlgebraicGeometry.GroupScheme.GeometricallyIrreducible
 
+/-!
+# Imports for characterizations of abelian varieties
+
+This module brings together the abelian variety API and results on smoothness,
+projectivity, and quasi-projectivity. It also re-exports material on connectedness
+and geometric irreducibility for group schemes over fields, along with the
+`List.TFAE` API for expressing equivalences among propositions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

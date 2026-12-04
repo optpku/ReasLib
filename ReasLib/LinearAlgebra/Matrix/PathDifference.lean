@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Fin
@@ -5,6 +11,18 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
 
 import Mathlib.Tactic.Linarith
+
+/-!
+# First differences on a finite path
+
+`Matrix.pathDifference n` maps `n` interior values to the `n + 1` successive
+differences obtained by putting a zero at each boundary. Its first row gives the
+first interior value, its last row gives the negative of the last interior
+value, and its other rows take adjacent differences. The matrix-vector map is
+injective. The transpose takes predecessor-minus-successor differences of
+values on `Fin (n + 1)`, and left multiplication by a diagonal matrix weights
+the rows individually.
+-/
 
 public section
 

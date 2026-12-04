@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -5,6 +11,23 @@ public import Mathlib.Topology.Algebra.Module.Basic
 public import ReasLib.Topology.MetricSpace.Projection
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Best approximation in a submodule and its ambient space
+
+If a set lies in a submodule admitting orthogonal projection, projecting a
+point onto that submodule first preserves its nearest points in the set.
+The squared norm of the orthogonal residual adds the same constant to the
+squared distance to every candidate.
+
+Existence of a nearest point for every input, or proximinality, is therefore
+equivalent in the submodule and in the ambient space. In a real Hilbert
+space this applies in particular to the closed linear span of the set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 public section
 

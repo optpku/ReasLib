@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import ReasLib.MeasureTheory.Measure.Stieltjes
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Integral.Prod
+
+/-!
+# Integration by parts for Stieltjes measures
+
+For two real Stieltjes functions, integration by parts on `(a, b]` expresses
+the integral against one Stieltjes measure in terms of the endpoint products and
+the integral of the other function's left limit against the opposite measure.
+Using both functions' right-continuous values gives an additional term, the sum
+of the products of their jumps on the interval.
+-/
 
 public section
 

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Iteration
 public import ReasLib.Optimization.Algorithms.ConditionalGradient.Subproblem
 public import ReasLib.Analysis.Convex.ConstrainedFunction
 public import ReasLib.Analysis.Convex.ExtendedIndicator
+
+/-!
+# Conditional gradient on a feasible set
+
+Using the extended-real indicator of a nonempty set as the regularizer reduces
+the generalized conditional-gradient subproblem to minimizing the gradient's
+linear form over that set. The trajectory starts at a feasible point and each
+step moves toward a feasible linear minimizer by the prescribed fraction in
+`[0, 1]`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 noncomputable section

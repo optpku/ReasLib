@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Order.Median
@@ -8,6 +14,21 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring.RingNF
+
+/-!
+# Medians and the one-dimensional Fermat–Weber problem
+
+A point minimizes the sum of absolute deviations from a finite real
+sample exactly when at least half the sample lies at or below it and
+at least half lies at or above it. These two count inequalities control
+the change in the objective under moves in either direction. If one
+inequality fails, moving toward the side containing more than half
+the sample gives a strict decrease.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 open scoped BigOperators
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -17,6 +18,23 @@ import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Ordered flow-cover capacities
+
+An enumeration of a flow cover gives a sequence of capacities and its prefix
+sums. These sums express the residual capacity after removing a prefix and
+the accumulated penalty when a fixed amount is subtracted from each prefix
+entry. Under a nonincreasing order, the first `k` positions bound the
+total capacity of any `k`-element subset. The cut index is the last position
+whose capacity is strictly above the penalty threshold, whenever such a
+position exists.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 @[expose] public section
 

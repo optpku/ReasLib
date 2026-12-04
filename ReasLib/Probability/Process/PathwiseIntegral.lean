@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 public import ReasLib.Probability.Process.TimePartition
+
+/-!
+# Scalar pathwise Itô integrals along partitions
+
+For a continuous real integrator, each partition sum multiplies the
+integrand at a left endpoint by the path increment up to the next
+point or the time horizon. A pathwise Itô integral realization
+requires these sums to converge at every horizon along the given
+admissible partition sequence. The totalized integral defined by
+`limUnder` agrees with any such realization.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

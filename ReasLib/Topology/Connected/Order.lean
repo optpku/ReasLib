@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma, Yi Yuan, Zichen Wang, Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Topology.Connected.Metric
@@ -5,6 +11,19 @@ public import ReasLib.Order.OrdConnected
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Tactic.TFAE
+
+/-!
+# Connected subsets of the real line
+
+A nonempty subset of the real line is connected exactly when it contains the
+closed interval between any two of its points. The equivalence with order
+connectedness is stated both for topological connectedness and for connectedness
+in the induced metric.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 2, Section 4.
+-/
 
 @[expose] public section
 

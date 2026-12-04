@@ -9,6 +9,19 @@ module
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Topology.Separation.Hausdorff
 
+/-!
+# Periodicity of pointwise limits
+
+A pointwise limit along a nontrivial filter into a Hausdorff space inherits
+any fixed period shared by the functions eventually along that filter.
+For each argument, the shifted and unshifted values eventually agree, so
+their limits are equal by uniqueness of limits.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 5, Section 1.
+-/
+
 @[expose] public section
 
 namespace Function

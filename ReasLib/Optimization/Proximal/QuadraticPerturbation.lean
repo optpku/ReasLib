@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Data.Real.Positive
+
+/-!
+# Quadratic-affine proximal objective for ADPMM
+
+The ADPMM proximal objective adds three terms to an extended-real penalty
+`h`. These are the quadratic penalty `(ρ / 2) ‖L u‖²`, the quadratic form
+`(1 / 2) ⟪u, P u⟫`, and the linear term `⟪a, u⟫`. The parameter `ρ` is
+positive.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

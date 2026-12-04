@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Monotone.Defs
+
+/-!
+# Unimodal functions on ordered intervals
+
+A function is unimodal on a closed interval when it strictly decreases up to
+a turning point and strictly increases thereafter. The turning-point comparison
+condition is equivalent to these two strict monotonicity conditions. On a
+linearly ordered domain, comparing the values at two ordered sample points
+gives a smaller closed interval on which the function is still unimodal.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 2.
+-/
 
 public section
 

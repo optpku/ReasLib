@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.Stieltjes
@@ -5,6 +11,17 @@ import ReasLib.Probability.CDF
 import Mathlib.MeasureTheory.Measure.Count
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.Order.LeftRightNhds
+
+/-!
+# Atomic Lebesgue–Stieltjes measures
+
+A weighted sum of step functions with summable nonnegative weights defines a
+Stieltjes function whose measure is the corresponding sum of weighted Dirac
+masses. An unweighted counting sum of Dirac measures along a real sequence is a
+Lebesgue–Stieltjes measure exactly when the sequence has no cluster point. In
+that case a signed count anchored at zero gives a Stieltjes function for the
+measure.
+-/
 
 public section
 

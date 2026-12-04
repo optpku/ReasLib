@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.Notation.Pi.Defs
 public import ReasLib.Order.Minimizer
+
+/-!
+# The generalized conditional-gradient subproblem
+
+At a base point `x`, the subproblem objective adds the linear form
+`p ↦ ⟪p, ∇ f(x)⟫` to the extended-real penalty `g`. The argmin is the set
+of all global minimizers, with a membership lemma expressing the minimizing
+property directly.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

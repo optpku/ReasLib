@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Order.Interval
@@ -5,6 +11,24 @@ public import Mathlib.Topology.Order.Monotone
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Monotone functions and limits
+
+For monotone and antitone real functions, one-sided limits and limits at
+infinity are expressed as suprema or infima of the relevant images when
+bounded, and as infinite limits in the corresponding unbounded cases.
+For a nonconstant monotone function on an interval, continuity is
+equivalent to having an interval as its range. The inverse of a strictly
+increasing function on an interval is continuous on its range.
+
+The file also gives an infimum limit for decreasing sequences and
+relates monotonicity to antitonicity under negation of extended-real functions.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 3, Section 6.
+-/
 
 public section
 

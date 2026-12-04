@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
@@ -7,6 +13,22 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Order.Filter.AtTopBot.Basic
+
+/-!
+# Symmetry of sequence sums and means
+
+Permuting the first `k` entries of a sequence in an additive commutative monoid
+preserves every prefix sum of length at least `k`. A real arithmetic mean is
+therefore invariant under permutations within its own prefix, and swapping an
+entry with one outside that prefix can change the mean.
+
+Every finite prefix permutation preserves the limsup of the arithmetic means
+and the extended nonnegative sum of the absolute values of the entries.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

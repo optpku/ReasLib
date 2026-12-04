@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
+/-!
+# Ideals at the origin of a multivariate polynomial ring
+
+Evaluation at the zero tuple is the constant-coefficient map to the base ring.
+`MvPolynomial.spanMapCX σ m` contracts an ideal `m` along this map. Its elements
+are exactly the polynomials whose constant coefficient belongs to `m`. The map
+is surjective because every coefficient is the image of a constant polynomial,
+so the contraction of a maximal ideal is maximal.
+-/
+
 @[expose] public section
 
 universe u v

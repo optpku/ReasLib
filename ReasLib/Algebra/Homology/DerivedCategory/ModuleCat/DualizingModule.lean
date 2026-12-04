@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import ReasLib.RingTheory.Normal.Local
 public import Mathlib.RingTheory.KrullDimension.Basic
 
+/-!
+# Dualizing modules
+
+For a commutative Noetherian ring `A`, `ModuleCat.IsDualizingModule` requires
+an `A`-module to be finitely generated and every integer shift of its
+degree-zero complex to be an intrinsic dualizing complex in the derived
+category of `A`-modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

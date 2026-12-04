@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.PoissonDifference
@@ -7,6 +13,15 @@ public import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Moment and cumulant transforms of Poisson differences
+
+The moment-generating function of the difference of independent Poisson
+counts of rates `a` and `b` is the product of their transforms at `u`
+and `-u`. For equal rates `t / 2` it is `exp (t * (cosh u - 1))`,
+so the cumulant-generating function is `t * (cosh u - 1)`.
+-/
 
 public section
 

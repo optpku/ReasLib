@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitBasis
@@ -6,6 +12,21 @@ public import ReasLib.Optimization.LinearProgramming.RowRestriction
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import ReasLib.Optimization.IntegerProgramming.SplitCuts
+
+/-!
+# Split closures of row-restricted polyhedra
+
+When a row set admits a unique multiplier representing a split normal and the
+split strictly shrinks its row-restricted polyhedron, the split hull is obtained
+by adding one cut from that multiplier. For a nonempty feasible region, the
+pure-integer split closure equals the intersection of the split closures of the
+systems restricted to all linearly independent row sets.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.1.
+-/
 
 public section
 

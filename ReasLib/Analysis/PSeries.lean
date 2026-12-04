@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -19,6 +20,28 @@ public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+
+/-!
+# Power series tails and reciprocal sums
+
+Integral comparison bounds the error between a discrete real-power sum and
+its integral over a finite block or an infinite tail. For `s > 1`, the
+tail of the series with terms `n⁻ˢ` is asymptotic to
+`(s - 1)⁻¹ * j ^ (1 - s)` at starting index `j`. The comparison also
+gives summability thresholds and tail asymptotics for powers of a sequence
+with a known power-law equivalent.
+
+The harmonic partial sums are unbounded. The reciprocal-square series
+converges, with explicit upper and lower bounds obtained from a partial sum
+and an estimate of its remaining tail.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 12.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 2, Section 2.1,
+  and Chapter 5, Section 5.5.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 open scoped BigOperators
 open Bornology

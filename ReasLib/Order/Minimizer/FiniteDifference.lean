@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Group.ForwardDiff
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Finite differences at a minimizer
+
+For a real-valued sequence minimized on the natural interval from `0` to `n`,
+a minimizing index below `n` has a nonpositive backward difference and a
+nonnegative unit forward difference. At index zero the backward difference
+vanishes because subtraction on natural numbers truncates at zero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

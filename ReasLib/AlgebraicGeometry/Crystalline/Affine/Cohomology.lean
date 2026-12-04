@@ -10,6 +10,15 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Tensor
 
+/-!
+# Affine crystalline cohomology imports
+
+This module brings together sheaf cohomology, the affine crystalline setup and the
+tensor and differential imports for crystalline modules. In the affine setup the ideal
+sheaf and its divided powers on the spectrum are compared with the original ideal
+and its divided powers on the base ring.
+-/
+
 @[expose] public section
 
 noncomputable section

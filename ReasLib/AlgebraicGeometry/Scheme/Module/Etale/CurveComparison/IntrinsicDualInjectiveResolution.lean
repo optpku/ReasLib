@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Loca
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteAssociatedResolution
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.OpenExtensionInjectiveResolution
 
+/-!
+# Resolution constructions for intrinsic étale duals
+
+This module re-exports the augmentation and comparison for local Hom, finite
+associated sheaf resolutions, and injective resolutions for extension by zero
+along an open immersion. These imports provide the resolution setting for
+roots-of-unity duals on the small étale site, with opposite-ring coefficients
+for duals of modules over a finite ring.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Positive orthant of a real product
+
+`PoissonLikelihood.positiveOrthant ι` is the product of the open positive
+rays indexed by `ι`. Membership is equivalent to strict positivity of
+every coordinate. The definition works for arbitrary index types and
+provides the positive-rate domain used for Poisson likelihoods.
+-/
 
 public section
 

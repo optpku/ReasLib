@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -10,6 +16,21 @@ import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel conjugates of quadratic-affine functions
+
+For a positive semidefinite matrix `A`, the Fenchel conjugate of
+`x ↦ (1 / 2) * xᵀAx + bᵀx + c` is finite on the translated range
+`b + range A`. There its value is `(1 / 2) * ⟪y - b, x⟫ - c` for a
+range vector `x` solving `Ax = y - b`. Outside that translated range the
+value is positive infinity. When `A` is positive definite, the inverse
+matrix gives a maximizer and an explicit conjugate formula at every `y`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

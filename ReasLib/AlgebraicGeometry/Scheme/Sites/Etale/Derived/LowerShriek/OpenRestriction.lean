@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.OpenRestriction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
 
+/-!
+# Restricting the source of étale pushforward with compact support
+
+Given a compactification of a separated finite-type morphism and a
+quasi-compact open subscheme of its source, this file sets up the restriction
+of the compactification to that open. It records the hypotheses for extending
+by zero along the open inclusion and along its composite with the
+compactifying immersion, then applying derived proper pushforward.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

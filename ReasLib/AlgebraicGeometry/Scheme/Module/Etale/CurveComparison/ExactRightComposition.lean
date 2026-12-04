@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.MappedResolutionComparison
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 
+/-!
+# Exact functors applied to injective resolutions
+
+This module reexports the construction that applies an exact additive functor
+degreewise to the cochain complex of an injective resolution. It also exposes
+right-derived functors for computing the derived values of additive functors.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

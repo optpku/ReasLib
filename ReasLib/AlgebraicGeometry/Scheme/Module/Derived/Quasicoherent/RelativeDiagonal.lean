@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.FourierMukai
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.StructureSheaf
 
+/-!
+# Tools for Fourier–Mukai kernels on the relative diagonal
+
+This module re-exports the Fourier–Mukai operations, derived pushforward, and the
+structure sheaf viewed as a complex in degree zero. It supplies the interfaces for
+separated and finite locally free morphisms and for flatness of module sheaves
+over the base used in studying relative diagonal kernels.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

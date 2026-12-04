@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Derived completeness and cohomology on schemes
+
+This module gathers the derived completeness and completion-map interfaces
+used for quasicoherent ideals on locally Noetherian schemes. It also
+re-exports ideal-power quotients of modules, pseudo-coherent complexes, and
+derived sections and hypercohomology on opens of a ringed space.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits RingedSite.Hom.ModuleDerived

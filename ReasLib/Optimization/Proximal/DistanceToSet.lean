@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
@@ -8,6 +14,21 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
+
+/-!
+# Proximal mappings for distance to a convex set
+
+Let `C` be a nonempty complete convex subset of a real inner product space,
+and let `p` be the metric projection of `x` onto `C`. For a nonnegative
+weight `λ`, the proximal point of `λ * dist(·, C)` moves from `x` toward `p`
+by distance `λ`, stopping at `p` if it reaches the set. For the penalty
+`(λ / 2) * dist(·, C)²`, the proximal point lies a fraction `λ / (1 + λ)`
+of the way from `x` to `p`. Both formulas characterize singleton proximal sets.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
@@ -10,6 +16,21 @@ import ReasLib.Analysis.KurdykaLojasiewicz.LocalConvergence
 import ReasLib.Optimization.Algorithms.ProximalGradient.WithTopDescent
 import ReasLib.Optimization.Proximal.WithTop.Optimality
 import ReasLib.Optimization.Proximal.WithTop.Regularity
+
+/-!
+# Kurdyka–Łojasiewicz convergence for proximal-gradient runs
+
+Consider a bounded proximal-gradient run in finite-dimensional Euclidean space
+for a proper, lower semicontinuous, bounded-below penalty valued in `WithTop ℝ`
+plus a continuously differentiable real term. The inverse step sizes are
+uniformly bounded above and uniformly above the Lipschitz constant of the
+smooth gradient.
+
+Sufficient decrease and a limiting-subgradient bound control the finite tail
+starting at the first update. Under the Kurdyka–Łojasiewicz condition for the
+composite objective, the tail has summable step lengths and the full sequence
+converges to a point whose domain-restricted limiting subdifferential contains zero.
+-/
 
 public section
 

@@ -13,6 +13,15 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Functor.Over.LeftKanExtension
 public import ReasLib.CategoryTheory.Sites.Localization.LowerShriek.AssociatedSheaf
 
+/-!
+# Sheaf localization over a subcanonical site
+
+This module re-exports sheaves, sheafification, and the result that a subcanonical
+Grothendieck topology induces a subcanonical topology on each slice category.
+It also re-exports left Kan extensions for over categories and the associated
+sheaf construction for the lower-shriek functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

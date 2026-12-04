@@ -11,6 +11,14 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+/-!
+# A cubic affine family with no section
+
+This module defines the affine scheme cut out by `1 + t * x ^ 3 + t ^ 2 * y ^ 3` and its
+projection to `Spec ℂ[t]`. Setting `t = 0` turns the defining polynomial into `1`, so the
+fiber over the origin is empty. A section would have to give a point in that fiber.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

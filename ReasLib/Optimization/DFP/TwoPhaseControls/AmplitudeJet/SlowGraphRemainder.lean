@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -15,6 +16,20 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+
+/-!
+# Amplitude expansion along the polynomial slow graph
+
+Along the polynomial slow graph, the removable first-leg spectral and
+gradient factors and the low second-leg gradient factor admit polynomial
+approximations with errors of order eight in the scale. The same calculation
+gives the off-diagonal metric entry and the bottom-right entry minus the
+low eigenvalue for each output frame to that order.
+
+For the normalized two-leg amplitude ratio the expansion is
+`1 - (13 / 2) * ε ^ 4 + (116 / 5) * ε ^ 6 - (976 / 5) * ε ^ 7`
+with remainder `O(ε ^ 8)` near zero.
+-/
 
 public section
 

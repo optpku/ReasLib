@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Canonical states at DFP cycle boundaries
+
+A unit vector and its positively oriented perpendicular define an orthogonal
+frame for a two-dimensional cycle-boundary state. The positive state parameters
+determine the diagonal entries of the inverse Hessian and the two coordinates
+of the gradient in that frame. The resulting inverse Hessian is positive
+definite and the gradient is nonzero.
+-/
 
 public section
 

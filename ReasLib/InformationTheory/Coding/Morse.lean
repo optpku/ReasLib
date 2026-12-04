@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.InformationTheory.Coding.PrefixCode
@@ -5,6 +11,17 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Ternary Morse coding for German letter frequencies
+
+This file encodes the 26 Latin letters using dot, dash, and a terminating
+pause. The pause makes the ternary Morse code prefix-free.
+
+For the probability distribution given by the German letter frequency
+table, the expected codeword length is exactly `3.4429` symbols and bounds
+the base-three entropy from above.
+-/
 
 @[expose] public section
 

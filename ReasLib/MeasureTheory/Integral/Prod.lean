@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Prod
+
+/-!
+# Product integrals and Fubini on the real plane
+
+For a measurable nonnegative integrand, a pushforward on the right factor of a
+product measure can be replaced by composition with the map in the second
+coordinate, assuming the right measure is s-finite.
+
+For an almost-everywhere measurable, absolutely integrable function on the real
+plane, the coordinate sections are integrable almost everywhere and the two
+iterated integrals equal the product integral. The same equalities hold for the
+absolute value.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 8.5.
+-/
 
 @[expose] public section
 

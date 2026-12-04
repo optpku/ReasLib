@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.PrincipalInternalHom
 
+/-!
+# Multiplication by global sections on a ringed site
+
+A global section of the structure sheaf has a value on each object of the site.
+The map `actionApp` acts on the module of sections over that object by
+multiplication by this value. This supplies the objectwise action used in
+localization away from a global section.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalClosed

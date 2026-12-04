@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,22 @@ public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.MetricInverse
 public import ReasLib.LinearAlgebra.SpectralRadius.ContractingNorm
 public import Mathlib.Analysis.Normed.Lp.WithLp
+
+/-!
+# Local invariant graphs for center–stable maps
+
+A finite-dimensional map of class $C^ν$ at the origin, with $ν ≥ 2$,
+fixing the origin and with linearization $(u,z) ↦ (u,Lz)$, admits a
+local forward-invariant graph of class $C^ν$ tangent to the real center
+axis when the stable block $L$ has complex spectral radius below one.
+
+For an operator norm below one, the proof cuts off the nonlinear
+remainder, takes a fixed point of the metric graph transform, and
+transfers the invariance equation back to the original germ. An
+equivalent contracting seminorm gives the general case by renorming
+the stable space.
+-/
+
 public section
 
 open Filter

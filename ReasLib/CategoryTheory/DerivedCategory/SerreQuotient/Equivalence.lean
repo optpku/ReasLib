@@ -10,6 +10,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.SerreQuotient.Bounded
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Equivalence
 
+/-!
+# Derived Serre quotients and equivalences
+
+This module re-exports the bounded-below, bounded-above, and bounded forms of the
+derived Serre quotient. Their kernels consist of the objects whose cohomology belongs
+to the Serre class. It also re-exports the framework for restricting exact derived
+functors to these subcategories and the construction of the functors, unit, and
+counit on unbounded derived categories induced by an equivalence of abelian categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory

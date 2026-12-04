@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
@@ -7,6 +13,25 @@ public import ReasLib.Probability.Moments.CovarianceMatrix
 
 import Mathlib.Probability.Distributions.Gaussian.CharFun
 import Mathlib.Probability.Distributions.Gaussian.Fernique
+
+/-!
+# Multivariate Gaussian laws
+
+A multivariate Gaussian law is determined by its mean and positive-semidefinite
+covariance matrix. Under a matrix map `A`, these parameters become `A μ` and
+`A C Aᵀ`. For positive-definite covariance, a Cholesky factor gives a
+construction as an affine image of a standard Gaussian vector.
+
+For the positive-definite predicate `HasMultivariateNormalLaw`, the module gives
+equivalent descriptions by the laws of all scalar projections and by the
+characteristic function. The projection along `v` has mean `⟪v, μ⟫` and variance
+`vᵀ C v`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

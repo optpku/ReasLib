@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.EuclideanAction
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Preconditioned conjugate gradients
+
+The initialization and update predicates describe preconditioned conjugate gradients
+for a linear system with affine residual. They express the preconditioned gradient
+using the inverse matrix and recover the equivalent linear solve for a positive-definite
+preconditioner.
+
+`PCG.Run` bundles the finite-dimensional matrix recurrence, including the step size and
+direction coefficient with their nonzero denominators on continuing steps. Once the
+residual vanishes, the run keeps the iterate fixed and the residual and direction zero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 4.
+-/
 
 @[expose] public section
 

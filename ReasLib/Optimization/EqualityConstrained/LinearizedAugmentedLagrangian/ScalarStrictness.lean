@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.ScalarCoordinate
@@ -10,6 +16,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Strict inclusion of LALM parameter regions
+
+Two globally regular scalar problems exhibit strict inclusion of the base
+parameter region in the region for LALM with a second-order correction.
+The zero objective with the identity constraint separates the regions
+before initialization. With objective `sin x` and constraint
+`2 * x - cos x`, the unique feasible starting point and a multiplier of
+norm four give an initialized example. At proximal parameter 50 and
+penalty 2200, the base region is empty and the corrected region contains
+the pair with step radius `1 / 20` and multiplier bound 4.
+-/
 
 public section
 

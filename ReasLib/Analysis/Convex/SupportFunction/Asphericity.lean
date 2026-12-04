@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Asphericity
@@ -8,6 +14,20 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+
+/-!
+# Asphericity bounds for finite support functions
+
+The support function of a nonempty finite row family is bounded above by the
+Euclidean norm of the vector of row inner products. When the rows span the
+space, this pullback seminorm is a norm. For a zero-sum family of `m ≥ 2` rows,
+the supporting functionals at the origin contain the pullback dual ball of
+radius `1 / √(m (m - 1))` and lie in the pullback dual unit ball.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 public section
 

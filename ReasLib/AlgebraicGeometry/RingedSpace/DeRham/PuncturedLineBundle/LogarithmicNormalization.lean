@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.PuncturedLineBundle.G
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham.Wedge
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 
+/-!
+# De Rham operations for logarithmic normalization on punctured line bundles
+
+This module re-exports the geometry of restricting forms to the punctured
+line bundle and the restriction of scalars used to compare its de Rham terms
+over the base. It also re-exports wedge multiplication on relative de Rham
+complexes and the construction of pure tensor sections of module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape Opposite

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactCompletedAction
 
+/-!
+# Completed actions on compact modules
+
+This module re-exports the completed action constructions for compact
+modules. The setting is continuous representations of a compact
+topological group over a finite commutative coefficient ring.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 noncomputable section

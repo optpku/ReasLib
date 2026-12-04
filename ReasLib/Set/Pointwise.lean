@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Pointwise operations on sets
+
+The Minkowski sum and pointwise difference of two sets consist of all sums
+and differences of pairs of their elements, respectively. Scaling a singleton
+by a set of real scalars gives the corresponding multiples of its sole element.
+Preimages under an additive equivalence commute with finite Minkowski sums.
+-/
 
 open scoped Pointwise
 

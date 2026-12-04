@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Instances.CantorSet
@@ -6,6 +12,18 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
+
+/-!
+# Lebesgue measure of Cantor sets
+
+The middle-thirds Cantor set has Lebesgue measure zero, since its
+stage-`n` approximants have measure at most `(2 / 3)^n`.
+
+The module also constructs a closed subset of the unit interval by
+retaining the two outer quarters at every stage. Base-four expansions
+with digits only zero and three give points in this set. Its approximants
+have measure at most `(1 / 2)^n`, so the resulting set is null.
+-/
 
 set_option backward.isDefEq.respectTransparency false
 

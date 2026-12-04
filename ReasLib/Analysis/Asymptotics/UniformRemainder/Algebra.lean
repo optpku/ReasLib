@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 public import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Topology.Order.OrderClosed
+
+/-!
+# Algebra of uniform remainder estimates
+
+Sums and differences of remainders of the same order add their bound
+coefficients. Products and pointwise scalar actions multiply the
+coefficients and add the orders. Taking norms preserves the estimate,
+and division by a factor whose norm is uniformly bounded below by
+`m > 0` preserves the order and divides the coefficient by `m`.
+
+For bounds with a vanishing modulus, sums and differences use sums of
+the moduli. A pair with the product norm uses their pointwise maximum.
+-/
 
 public section
 

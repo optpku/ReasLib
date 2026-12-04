@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
 
+/-!
+# The homogeneous spectrum
+
+For an `ℕ`-graded commutative ring, `ProjectiveSpectrum.homogeneousSpectrum`
+presents the points of the projective spectrum as a subset of the homogeneous
+ideals. Membership means that the underlying ideal is prime and does not
+contain the irrelevant ideal.
+-/
+
 @[expose] public section
 
 namespace ProjectiveSpectrum

@@ -9,6 +9,20 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.Data.Set.Function
 
+/-!
+# Function graphs and set-valued operators
+
+A subset of a product is the graph of a total function exactly when each first
+coordinate has a unique second coordinate. For specified subsets of the domain
+and codomain, `ReasLib.isFunctionGraphEquivSubtype` identifies functional graphs
+with functions between the corresponding subtypes.
+
+A `SetValuedOperator` can assign any set of values to an input. Its graph records
+membership in those value sets, its domain consists of inputs with nonempty
+values, and a selection chooses one value at each point of the domain. The
+module also defines the range, image, and composition of these operators.
+-/
+
 @[expose] public section
 
 namespace ReasLib

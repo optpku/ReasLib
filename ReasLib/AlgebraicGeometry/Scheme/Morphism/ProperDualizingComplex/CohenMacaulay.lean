@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.CohenMacaulay
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.CategoryTheory.DerivedCategory.Concentrated.Basic
 
+/-!
+# Dualizing complexes and the Cohen–Macaulay condition
+
+This module brings together proper duality, dualizing modules, and the
+Cohen–Macaulay conditions for schemes and coherent modules. The imports cover
+the stalkwise Cohen–Macaulay condition, equidimensionality, and concentration
+of derived objects in specified cohomological degrees.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

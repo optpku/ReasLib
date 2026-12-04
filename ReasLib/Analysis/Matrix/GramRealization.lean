@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Square-root realization of Gram pairings
+
+Applying the positive semidefinite square root of a real Gram matrix to
+coefficient vectors realizes their Gram pairing as a Euclidean dot product.
+The realization identity is proved for two-block index sets. For fixed
+coefficients the pairing is linear in the Gram matrix, so it distributes
+over scaled sums of matrices.
+-/
 
 @[expose] public section
 

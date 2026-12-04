@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -7,6 +13,18 @@ public import ReasLib.Optimization.Algorithms.GradientDescent.Descent
 public import ReasLib.Optimization.Algorithms.GradientDescent.Rate
 public import ReasLib.Optimization.Algorithms.GradientDescent.StrongConvex
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
+
+/-!
+# Convergence of fixed-step gradient descent
+
+For a globally convex objective with an `L`-Lipschitz gradient, a fixed
+step size `a > 0` with `La ≤ 1` gives convergence of objective values
+to the minimum whenever it is attained. In finite dimensions, the
+iterates are Fejér monotone with respect to the minimizer set and
+converge to a minimizer. The iterate convergence result applies both
+to a sequence satisfying the update equation and to the
+`gradient_method` recurrence.
+-/
 
 @[expose] public section
 noncomputable section

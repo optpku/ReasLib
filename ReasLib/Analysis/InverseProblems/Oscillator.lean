@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
+/-!
+# Identifying mass and stiffness in an undamped oscillator
+
+A twice continuously differentiable displacement satisfies the oscillator
+model at the observed times when mass times acceleration plus stiffness
+times displacement equals the constant forcing. If the displacement and
+acceleration at two observed times form an invertible two-by-two system,
+the observed trajectory and forcing uniquely determine the stiffness and mass.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 6.
+-/
 
 public section
 

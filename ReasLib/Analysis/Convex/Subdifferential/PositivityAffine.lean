@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Positivity
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-!
+# Strict positivity inequalities under affine precomposition
+
+For a function strictly positive on a set, the corresponding positivity
+inequality holds at two points whose affine images lie in that set. A
+whole-space subgradient at the first image is transported by the adjoint
+of the affine map's linear part. For a matrix map with a translation, this
+transport is multiplication by the transpose.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 7.
+-/
 
 public section
 

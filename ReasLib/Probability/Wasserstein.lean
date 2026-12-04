@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Wasserstein.Approximation
@@ -6,6 +12,24 @@ public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+
+/-!
+# Kantorovich–Rubinstein duality
+
+For probability measures with finite first moments on a complete second-countable
+metric space, the extended 1-Wasserstein distance equals the supremum of signed
+differences of integrals over real-valued 1-Lipschitz functions that vanish at a
+fixed point. The proof uses finite-range approximations of the two measures and
+duality on the resulting finite metric spaces.
+
+On bounded spaces the first-moment condition is automatic and the test functions
+can be used without fixing their value at a point. There is also a formulation
+with bundled bounded continuous test functions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 open MeasureTheory
 open scoped ENNReal ProbabilityTheory BoundedContinuousFunction

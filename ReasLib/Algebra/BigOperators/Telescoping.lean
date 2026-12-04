@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# A finite telescoping bound
+
+If each term `a k` of a real sequence is bounded above by the successive
+difference `b k - b (k + 1)` for `k < N`, the sum of the first `N` terms of
+`a` is at most `b 0 - b N`.
+-/
 
 public section
 

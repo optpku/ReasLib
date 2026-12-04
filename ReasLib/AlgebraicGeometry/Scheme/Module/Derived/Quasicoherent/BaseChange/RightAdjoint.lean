@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.BaseChange
 
+/-!
+# Derived base change and adjunction mates
+
+This module re-exports the Tor-independent derived base change interface and the
+derived pullback–pushforward adjunction for complexes with quasi-coherent cohomology.
+It also exports the mates correspondence, which transports natural transformations
+across adjunctions.
+-/
+
 public section
 
 open AlgebraicGeometry CategoryTheory

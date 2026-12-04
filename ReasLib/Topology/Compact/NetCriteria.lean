@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Defs.Basic
 public import Mathlib.Tactic
+
+/-!
+# Compactness criteria using nets
+
+A subset is compact exactly when every family of closed sets whose finite
+intersections meet the subset has a total intersection that meets it. In a
+Hausdorff space, compactness is also equivalent to every net in the subset
+having a cluster point there, or, equivalently, a subnet converging there.
+
+The subnet construction orders pairs of a neighborhood of a cluster point
+and an index whose net value lies in that neighborhood. Projection to the
+original indices gives a monotone, cofinal reindexing.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, 2nd ed., Chapter 1.
+-/
 
 open Filter
 open scoped Topology

@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Topology.ContinuousMap.Basic
+
+/-!
+# The boundary of the closed unit disk
+
+`Circle.toClosedUnitDisk` includes the complex unit circle into the closed unit disk
+as a continuous map. Any retraction along this inclusion fixes every boundary point.
+Multiplying a boundary point by a real parameter in `[0, 1]` gives a point in the disk.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 1, Section 6.
+-/
 
 @[expose] public section
 

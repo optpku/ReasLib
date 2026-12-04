@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField
 public import Mathlib.FieldTheory.Separable
 
+/-!
+# Function fields and separability
+
+This module re-exports the function-field maps associated to dominant morphisms
+of integral schemes, together with Mathlib's theory of separable field extensions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

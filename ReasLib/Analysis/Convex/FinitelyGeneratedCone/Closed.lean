@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone
 public import Mathlib.Analysis.Normed.Group.Constructions
 import ReasLib.Geometry.Convex.Cone.Closed
+
+/-!
+# Closedness of finitely generated cones
+
+The set of nonnegative linear combinations of a finite family of real matrix
+columns is closed. The proof identifies the column cone with the conic hull
+of the finite set of columns and applies the closedness theorem for finite
+conic hulls.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 3.6.
+-/
 
 public section
 

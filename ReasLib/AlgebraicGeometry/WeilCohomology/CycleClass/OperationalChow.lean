@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 public import ReasLib.RingTheory.Catenary.Field
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SmoothProjective
 
+/-!
+# Imports for operational Chow cycle classes
+
+This module re-exports operational Chow cohomology and its restriction
+interface together with rational Chow cycle classes and the Chern character
+for vector-bundle `K₀`. It also exposes catenarity over fields and the smooth
+projective Weil cohomology context.
+-/
+
 @[expose] public section
 
 open Algebra.TensorProduct AlgebraicGeometry CategoryTheory

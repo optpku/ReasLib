@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Noetherian
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 public import ReasLib.Topology.Specialization.Dimension
 
+/-!
+# Generic points and module length
+
+This module re-exports module length and change of rings, the generic
+points of one-dimensional irreducible components, and local Noetherianity
+for closed subschemes cut out by ideal sheaves. It also collects
+finite type morphisms, universal catenarity, and dimension functions on
+specialization orders.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

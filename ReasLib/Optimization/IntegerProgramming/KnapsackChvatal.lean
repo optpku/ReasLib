@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -7,6 +13,24 @@ public import ReasLib.Optimization.IntegerProgramming.Knapsack
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Chvátal presentations for binary knapsack inequalities
+
+A Chvátal presentation takes a nonnegative combination of the knapsack row and
+the variable bounds and rounds the aggregate right-hand side down. A minimal
+cover gives such a presentation with coefficient one on the cover and, off
+the cover, the weight divided by the largest cover weight and rounded down.
+The rounded right-hand side is the size of the cover minus one.
+
+Lowering any coefficients preserves the presentation at the same right-hand
+side by increasing the multipliers of the lower bounds.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 open scoped BigOperators Matrix
 

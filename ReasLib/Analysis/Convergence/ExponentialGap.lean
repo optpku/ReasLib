@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -5,6 +11,16 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Stopping bounds from exponential gap comparisons
+
+Taking logarithms of a one-step exponential bound on a positive successor gap
+gives an upper bound on the step count in terms of the prefactor and the ratio
+of adjacent gaps. The specialized bounds use scale `√Qf` and include a
+stopping-index estimate when the previous internal value is bounded below by a
+positive accuracy threshold.
+-/
 
 public section
 

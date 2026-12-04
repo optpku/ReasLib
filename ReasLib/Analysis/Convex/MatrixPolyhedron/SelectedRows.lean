@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ActiveRows
 public import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
 import ReasLib.Optimization.LinearProgramming.Duality
 import Mathlib.Tactic.Linarith
+
+/-!
+# Selected constraint rows of a polyhedron
+
+Summing selected rows gives a valid inequality and an explicit nonnegative
+dual multiplier supported on those rows. On a nonempty feasible region the
+row-sum objective attains its maximum. Equality with the sum of the selected
+bounds forces each selected constraint to be tight.
+
+Along a recession direction, a zero row-sum slope forces every selected row
+to have zero slope. If the selected rows vanish along an extreme recession ray,
+the same holds for every row with positive weight in any dual multiplier for
+their sum.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 3.18.
+-/
 
 public section
 

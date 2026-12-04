@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.KrullDimension.Module
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
 
+/-!
+# The module associated to a normalized dualizing complex
+
+For a commutative Noetherian local ring `A`, `dualizingModule` takes the
+cohomology of a normalized dualizing complex in degree minus the Krull
+dimension of `A`. The definition converts the dimension to a natural number
+before negating it as a cohomological degree.
+-/
+
 @[expose] public section
 
 open CategoryTheory

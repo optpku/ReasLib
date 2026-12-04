@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sigmoid
@@ -5,6 +11,18 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.CDF
 public import ReasLib.MeasureTheory.Measure.Exhaustion
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Measurable subsets of prescribed mass
+
+For a measure on a standard Borel space that vanishes on singletons, a measurable
+set of finite mass contains a measurable subset of any prescribed mass up to its
+own. The proof normalizes the restricted measure and uses a distribution-function
+cut after embedding the space into the unit interval.
+
+If the measure is σ-finite with infinite total mass, choosing exact cuts in
+disjoint finite-mass sets gives countably many disjoint measurable sets of mass `1`.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
+/-!
+# Quasi-finite scheme morphisms
+
+This module re-exports the theory of quasi-finite scheme morphisms, which combines finite type
+with local quasi-finiteness. It also exposes the pointwise finite-type quasi-finiteness condition
+and its characterization on affine neighborhoods.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

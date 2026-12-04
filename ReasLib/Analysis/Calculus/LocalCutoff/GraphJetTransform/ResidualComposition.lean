@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Real
 public import ReasLib.Analysis.Normed.FiniteSum
+
+/-!
+# Uniform estimates for finite composition residuals
+
+A residual is the principal term plus a finite sum over all branches except a
+distinguished one. On a set of centers and within a fixed increment radius,
+its norm is at most `ε` when the principal bound and the branch count times
+the per-branch bound are each at most `ε / 2`. A pointwise transport identity
+for the principal all-ones branch lets the same estimate use a bound on its
+transported expression.
+-/
 
 public section
 

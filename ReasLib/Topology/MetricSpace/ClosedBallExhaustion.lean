@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Defs
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.Sequences
+
+/-!
+# Closedness from intersections with closed balls
+
+A subset of a metric space is closed if its intersection with each closed ball
+of positive integer radius about a fixed center is closed. Every convergent
+sequence in the subset is bounded, so one such intersection contains all its
+terms and hence its limit.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 1.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -5,6 +11,21 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Edge and clique relaxations for stable sets
+
+The edge relaxation imposes nonnegativity and bounds the sum at each edge by
+one. The fractional stable-set polytope also bounds each coordinate by one
+and is the slice at height one of its homogenized cone. The clique relaxation
+bounds the sum on each clique by one. It equals the fractional stable-set
+polytope when every finite clique has at most two vertices.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 open scoped BigOperators
 

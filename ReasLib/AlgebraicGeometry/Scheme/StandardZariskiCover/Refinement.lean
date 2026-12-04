@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.StandardZariskiCover
 
+/-!
+# Finite standard Zariski covers
+
+This module re-exports finite covers by principal opens cut out by global
+sections, with an arbitrary finite index type. The exported API views the
+distinguished opens and their inclusions as a scheme open cover and shows
+that its members are affine when the scheme is affine.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

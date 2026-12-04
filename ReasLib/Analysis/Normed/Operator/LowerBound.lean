@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower norm bounds for linear operators
+
+An invertible continuous linear map controls the norm of its input by
+the norm of its output times the operator norm of its inverse. A continuous
+linear equivalence also gives a lower bound with the reciprocal inverse
+norm. A real linear operator with lower bound `γ₀ > 0` retains a lower
+bound of `γ₀ / 2` under a perturbation of operator norm at most `γ₀ / 2`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapters 1, 3, 5, and 12.
+-/
 
 public section
 

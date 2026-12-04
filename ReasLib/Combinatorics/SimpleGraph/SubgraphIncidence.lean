@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-!
+# Subgraph incidence vectors
+
+A subgraph determines a zero-one vector indexed by the edges of its
+ambient graph. Summing the real vector over all edges counts the edges
+of the subgraph. Summing over the ambient edges induced by a vertex
+subset counts the subgraph edges induced by that subset. The vector
+is nonnegative and is the coordinatewise cast of an integer vector.
+The module also characterizes the edges induced by the complement of
+a connected component.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 4.
+-/
 
 public section
 

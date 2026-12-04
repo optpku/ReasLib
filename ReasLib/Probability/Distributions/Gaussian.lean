@@ -9,6 +9,26 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+/-!
+# Real Gaussian laws
+
+Affine transformations of a real Gaussian variable transform its mean
+affinely and multiply its variance by the square of the scale factor.
+The module computes the log density at positive variance, the second moment,
+and the mass of the half-line ending at the mean. It also gives a lower
+bound on the mass of intervals under a centered Gaussian of positive variance.
+
+Weighting the standard Gaussian law by the reciprocal of its density
+recovers Lebesgue measure. Closed right tails have Gaussian mass tending
+to zero and infinite Lebesgue measure, so Lebesgue measure fails total
+continuity with respect to the standard Gaussian law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 1, 7, 13, and 23.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
+
 set_option backward.isDefEq.respectTransparency false
 
 public section
@@ -98,7 +118,8 @@ theorem not_totallyContinuous_volume_standardNormal :
   simp [Real.volume_Ici] at hn
 
 /-
-Authors: Xuanzhi Ren
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
 -/

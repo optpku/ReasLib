@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.FiniteProbabilityMeasure
 public import ReasLib.Probability.Entropy.DiscreteKL
+
+/-!
+# Relative entropy and weak convergence on finite alphabets
+
+For a fixed reference law on a finite discrete space, relative entropy
+is lower semicontinuous in the weak topology on probability measures.
+Within the set of laws absolutely continuous with respect to the reference
+law, convergence of every singleton mass implies convergence of the
+relative entropies.
+-/
 
 public section
 

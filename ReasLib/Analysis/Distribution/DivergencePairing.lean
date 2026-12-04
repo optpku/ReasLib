@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.Holder
@@ -6,6 +12,21 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
 public import ReasLib.Analysis.Distribution.AdmissibleDivergence
+
+/-!
+# Divergence pairings on open Euclidean domains
+
+`admissibleDivergencePairing` integrates an `L¹` function against the divergence of an
+admissible test field over the domain. The divergence lies in `L∞`, so the product is
+integrable. Negating the function has the same effect as negating the test field.
+
+For a fixed field the pairing is a continuous linear functional on `L¹`. Its
+`EReal`-valued form is lower semicontinuous in the norm topology.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.MirrorDescent.RealIteration
@@ -11,6 +17,24 @@ public import ReasLib.Optimization.Problems.CompositeProblem
 public import ReasLib.Optimization.Proximal.SecondProxObjective
 import ReasLib.Analysis.Convex.FunctionScaling
 import ReasLib.Optimization.Problems.MirrorC
+
+/-!
+# Bregman forms of mirror descent and Mirror-C
+
+The mirror-descent and Mirror-C update objectives can be written, up to an
+additive constant, as a linearized step term plus the Bregman distance from
+the current iterate, with the scaled composite penalty included for Mirror-C.
+The constant cancels in objective comparisons, so the two formulations have
+the same feasible minimizers.
+
+An extended-real indicator encodes the feasible set in the mirror-descent
+proximal objective. The module also relates Bregman objective comparisons
+to support inequalities for the constrained potential.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree
 
+/-!
+# The free locus of a scheme module
+
+For a sheaf of modules on a scheme, `AlgebraicGeometry.Scheme.Modules.freeLocus`
+is the open consisting of points with an open neighborhood on which the
+restricted sheaf is free. It is defined as the supremum of all opens on which
+that restriction is free.
+-/
+
 @[expose] public section
 open TopologicalSpace
 noncomputable section

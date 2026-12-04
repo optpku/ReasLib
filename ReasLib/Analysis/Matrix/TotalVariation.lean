@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Discrete total variation of real matrices
+
+The isotropic total variation sums the Euclidean norms of the horizontal
+and vertical forward differences at each matrix entry. The anisotropic
+total variation sums the absolute values of those differences. Differences
+past the right or bottom boundary are zero. The resulting formulas
+identify the interior, last-row, and last-column contributions, and both
+variations vanish if either dimension is zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

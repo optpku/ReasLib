@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.Trajectory
@@ -8,6 +14,25 @@ import ReasLib.Analysis.Convex.GradientMonotonicity
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.Matrix.Hermitian
+
+/-!
+# Realizing planar sequences as exact-line-search BFGS runs
+
+For a differentiable strongly convex objective, a sequence of distinct points and
+gradients in a common plane is realized by identity-initialized BFGS under prescribed
+orthogonality and span relations. Each new gradient is orthogonal to the preceding
+step, and each gradient after the first two is a nonzero multiple of the preceding
+gradient difference. The first step is a positive multiple of the negative initial
+gradient.
+
+The resulting Hessian approximations preserve the plane and act as the identity
+on its orthogonal complement.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen,
+  *The Minimum Q-Order of BFGS with Exact Line Search Is One* (2026).
+-/
 
 public section
 

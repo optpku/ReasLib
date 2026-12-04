@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Analytic.OfScalars
+
+/-!
+# Power series for symmetric spectral functions
+
+A real power series with positive radius of convergence and nonnegative
+coefficients from degree two onward defines a function on the open interval
+of convergence. It also defines a function on real symmetric matrices whose
+eigenvalues lie in that interval, by summing the scalar function over the
+eigenvalues with multiplicity. On this domain the matrix function is the sum
+of the series whose terms are the scalar coefficients times the traces of
+the corresponding matrix powers.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+-/
 
 @[expose] public section
 

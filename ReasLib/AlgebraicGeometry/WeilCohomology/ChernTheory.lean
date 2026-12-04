@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 public import ReasLib.AlgebraicGeometry.WeilCohomology.CycleClass.ClosedSubscheme
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.AxiomA8
 
+/-!
+# Diagonal classes in Chow theory
+
+The predicate `IsDiagonalCycle` expresses that a homogeneous class of degree
+`d` on `X × X` is the pushforward of the degree-zero unit of the Chow ring
+of `X` along a specified diagonal. The module brings this construction into
+the setting of cycle classes and Chern classes for Weil cohomology.
+-/
+
 @[expose] public section
 
 noncomputable section

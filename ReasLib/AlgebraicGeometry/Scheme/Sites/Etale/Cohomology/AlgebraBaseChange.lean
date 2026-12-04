@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AlgebraBaseChange
 public import ReasLib.CategoryTheory.Sites.Cohomology.Map
 
+/-!
+# Étale cohomology and base change along algebras
+
+This module re-exports pullback of abelian étale sheaves to schemes obtained by
+base change along a diagram of algebras, both at individual stages and at the
+colimit algebra. It also exports the maps on objectwise sheaf cohomology induced
+by morphisms of abelian sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

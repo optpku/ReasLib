@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fini
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteProjectiveComplexReplacement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactDegreePlacement
 
+/-!
+# Finite quotient coefficients and complex replacement
+
+This module re-exports the finite quotient coefficient setup for discrete
+modules, the degree-zero free stage of a projective replacement, and the
+placement of chain degree `i` in cochain degree `2 - i`. These constructions
+are used with finite coefficient complexes concentrated in degrees zero
+through two.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

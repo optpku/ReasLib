@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
+/-!
+# Morphisms of compactifications over the base
+
+For two compactifications of a fixed interior over `S`, a morphism induces a map
+between their ambient schemes. `ambientMap_comp_structure` expresses that this map
+is over `S`: composing it with the target structure map gives the source
+structure map.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme

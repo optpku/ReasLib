@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvex.Seminorm
@@ -11,6 +17,28 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# First-order conditions for strong convexity
+
+A gradient at a feasible point gives an affine lower bound with a quadratic
+correction. The correction uses the squared distance measured by the norm or
+by the seminorm in the strong convexity hypothesis. Adding the two bounds with
+the points exchanged yields a lower bound on the gradient-difference pairing.
+
+On an open convex differentiability domain, uniform quadratic lower support
+with a positive modulus characterizes strong convexity. Strong monotonicity
+of the gradient also characterizes strong convexity on convex subsets of an
+open differentiability domain. For whole-space objectives, a zero gradient
+gives a minimizer and the corresponding quadratic growth bound.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 2.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming*, Chapter 1.
+-/
 
 public section
 

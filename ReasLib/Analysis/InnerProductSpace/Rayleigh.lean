@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+
+/-!
+# Rayleigh quotients and the self-adjoint operator norm
+
+For a bounded self-adjoint operator on a real Hilbert space, the operator
+norm is the supremum of the absolute value of its quadratic form on the
+closed unit ball. The proof uses invariance of the Rayleigh quotient under
+nonzero rescaling to evaluate it on unit vectors.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 2.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -8,6 +9,20 @@ module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Bases
+
+/-!
+# A basis for the topology of the extended real line
+
+`EReal.realIntervalRayBasis` consists of open intervals with real endpoints together
+with lower and upper open rays with real cutoffs. The intervals give neighborhood
+bases at finite points, while the lower and upper rays give neighborhood bases at
+negative and positive infinity, respectively.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 1.
+-/
 
 public section
 

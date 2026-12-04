@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -11,6 +17,21 @@ import Mathlib.Tactic.Ring
 import ReasLib.Optimization.LinearProgramming.Duality
 -- Unfold primal_objective_values to work with its image witnesses in the boundedness proof.
 import all ReasLib.Optimization.LinearProgramming
+
+/-!
+# Integer points in a strip of irrational slope
+
+On integer pairs satisfying `1 ≤ x₂ ≤ √2 x₁`, the linear objective
+`√2 x₁ - x₂` is strictly positive. A sequence from a Pell recurrence makes
+these values converge to zero, so the infimum is unattained. The same objective
+has an unattained finite infimum on the convex hull of the feasible integer
+points, which rules out a polyhedral description.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.12.
+-/
 
 public section
 

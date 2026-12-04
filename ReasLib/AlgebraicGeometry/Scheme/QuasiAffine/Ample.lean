@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.QuasiAffine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 
+/-!
+# Quasi-affine schemes and ample invertible sheaves
+
+This module reexports the theory of quasi-affine schemes and the scheme-module
+framework for ampleness. It brings together open immersions into affine schemes
+and the description of ampleness in terms of affine nonvanishing neighborhoods
+of sections of powers of an invertible sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

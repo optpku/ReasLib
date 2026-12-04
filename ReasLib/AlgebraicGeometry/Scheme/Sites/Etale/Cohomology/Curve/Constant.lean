@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Curve.Exte
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.ZMod
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Constant coefficients in the étale cohomology of curves
+
+This module re-exports constant abelian sheaves of integers modulo a natural
+number and the smoothness condition for scheme morphisms. It also exports
+predicates expressing vanishing and finiteness of global étale cohomology in
+the curve setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

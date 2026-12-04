@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FiberBetti
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FiberEulerCharacteristic
 
+/-!
+# Derived pullback and fiber Euler characteristics
+
+This module re-exports the imports for fiber Betti numbers and Euler
+characteristics. Together they expose derived pullback, residue fields,
+and locally free models of perfect complexes for studying the alternating
+sum of dimensions of derived fiber cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

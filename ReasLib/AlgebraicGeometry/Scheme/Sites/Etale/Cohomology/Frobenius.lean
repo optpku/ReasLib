@@ -19,6 +19,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.PullbackIs
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Geometric
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Frobenius.FiniteField
 
+/-!
+# Frobenius and étale cohomology over finite fields
+
+This module collects absolute Frobenius for schemes, arithmetic Frobenius for
+finite fields, and Frobenius on the étale site. It re-exports geometric étale
+cohomology and the sheaf pullback comparisons used to study Frobenius on
+cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory AlgebraicGeometry.Scheme.Hom

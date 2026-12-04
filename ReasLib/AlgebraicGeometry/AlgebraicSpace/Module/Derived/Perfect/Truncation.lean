@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 
+/-!
+# Perfect complexes and truncation
+
+This module re-exports perfect complexes on algebraic spaces, truncation functors for
+t-structures, and extension groups given by shifted morphisms in the derived category.
+It also re-exports the interfaces for quasi-compactness and absolute separation properties
+of algebraic spaces, and the basic theory of the `atTop` and `atBot` filters.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

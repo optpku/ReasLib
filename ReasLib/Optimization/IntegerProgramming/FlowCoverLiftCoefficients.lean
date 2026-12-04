@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -15,6 +16,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Lifting coefficients for ordered flow covers
+
+For a flow cover ordered by descending capacity, an outside coefficient pair
+gives an affine minorant of the lifting profile with two distinct contacts
+precisely when it satisfies the corresponding one-step criterion. For a
+positive outside capacity at most the budget, the module classifies these
+pairs into four admissible families by examining breakpoints and gaps
+of the profile.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 public section
 

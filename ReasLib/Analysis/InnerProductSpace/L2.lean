@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+/-!
+# Coordinate formulas for real ℓ²
+
+The inner product of two real square-summable families on an arbitrary index
+type is the sum of their pointwise products. For a real square-summable
+sequence indexed by the natural numbers, the norm is the square root of the
+sum of its squared coordinates.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 public section
 

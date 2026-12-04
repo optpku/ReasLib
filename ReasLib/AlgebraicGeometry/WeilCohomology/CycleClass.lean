@@ -9,6 +9,16 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import Mathlib.Algebra.Category.Ring.Basic
 
+/-!
+# Pullback-natural cycle classes
+
+A `CycleClass` assigns to each object a graded ring homomorphism from the
+nonnegative grading of its integral Chow ring to the diagonal grading of its
+cohomology ring. Pulling back a Chow class before taking its cycle class agrees
+with pulling back the resulting cohomology class. `CycleClass.ofLaws` packages
+the graded maps and this compatibility.
+-/
+
 @[expose] public section
 
 open CategoryTheory

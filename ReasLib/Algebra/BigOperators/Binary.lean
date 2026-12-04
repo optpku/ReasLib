@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Finite sums of binary values
+
+A sum of values that are zero or one on a finite set counts the entries equal to one.
+For real-valued coordinates, the sum also equals the cardinality of the nonzero support
+on that set, cast to the reals.
+-/
 
 @[expose] public section
 

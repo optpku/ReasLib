@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.IrreducibleComponents
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.RationalBridge
 
+/-!
+# Base change and components of rational bridges
+
+This module re-exports field-extension base change for schemes in the over
+category and the associated comparison of irreducible components. It also
+exports the rational bridge API, including the scheme-theoretic intersection
+of a component with the closure of its complement.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.SchemeOverField CategoryTheory CategoryTheory.Limits

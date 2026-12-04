@@ -11,6 +11,17 @@ public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
 public import ReasLib.RingTheory.DividedPowers.Thickening.Category
 public import Mathlib.Algebra.MvPolynomial.Basic
 
+/-!
+# Imports for crystalline divided-power envelopes
+
+This module re-exports the envelope tower interface, the category of affine
+divided-power thickenings, and the theory of completed crystalline objects.
+A completed crystalline object is a divided-power ring over the base that is
+`p`-adically complete and surjects onto the target with its divided-power ideal
+as kernel. Multivariate polynomial rings are also available for presentations
+over the base.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
 import ReasLib.Optimization.LinearProgramming.StrictFeasibility
 import Mathlib.Tactic.Linarith
+
+/-!
+# Implicit equalities in linear inequality systems
+
+An implicit equality is a row that is tight at every feasible point.
+Replacing these rows by equations and retaining the other inequalities
+preserves the feasible set. If that set is nonempty, it contains a point
+strictly satisfying every remaining row.
+
+Every recession direction of a nonempty feasible set lies in the kernel
+of each implicit equality row.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 3.7.
+-/
 
 open scoped Matrix
 

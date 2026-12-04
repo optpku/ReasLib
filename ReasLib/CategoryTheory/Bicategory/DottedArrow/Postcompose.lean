@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Construction
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.PseudoCone.Bilimit
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Postcompose
 
+/-!
+# Postcomposing dotted arrows
+
+A dotted arrow over a pseudopullback cone comes with invertible 2-cells comparing its composites
+with the legs of the cone and the original cospan. When a square on the right is specified by an
+invertible 2-cell, the dotted arrow can be composed with the top edge of that square. This module
+constructs the two comparison isomorphisms for the resulting outer rectangle by whiskering the
+original comparisons and using the associator and the 2-cell of the square.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

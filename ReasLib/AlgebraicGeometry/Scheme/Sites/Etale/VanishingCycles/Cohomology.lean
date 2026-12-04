@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.VanishingCycles.Cospecialization
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Sections
 
+/-!
+# Étale sections and geometric fibers for vanishing cycles
+
+This module re-exports the cospecialization setup for vanishing cycles, including
+the projection from the geometric fiber to the fiber over the strict henselization.
+It also re-exports the derived-sections setup for abelian étale sheaves and the
+comparison of global sections with global sections of a direct image.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Feasibility.GreedyProjection
 public import ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence
 public import ReasLib.Optimization.Problems.MaxDistance
+
+/-!
+# Greedy projection as a Polyak subgradient method
+
+For a finite family of closed convex sets with nonempty intersection, projecting onto
+a farthest set agrees with a Polyak subgradient step on the maximum distance to the
+sets. The step uses the normalized projection residual when that distance is positive
+and fixes the iterate when it is zero.
+
+The smallest maximum distance among the first `k + 1` iterates is at most the initial
+distance to the common intersection divided by `√(k + 1)`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 public section
 

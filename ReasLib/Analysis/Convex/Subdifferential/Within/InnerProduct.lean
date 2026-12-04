@@ -9,6 +9,15 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 
+/-!
+# Vector subdifferentials within a set
+
+A vector lies in `innerProductSubdifferentialWithinAt` when its inner-product
+functional lies in the continuous-dual subdifferential within the set. This
+preimage description works in any real inner product space. For the whole space,
+it recovers `innerProductSubdifferentialAt`.
+-/
+
 @[expose] public section
 
 open Set InnerProductSpace

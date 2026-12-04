@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Order.Filter.AtTopBot.Interval
 public import ReasLib.MeasureTheory.Function.L2
 public import ReasLib.Analysis.InnerProductSpace.Orthonormal
+
+/-!
+# Fourier series on the additive circle
+
+For a continuous complex-valued function on a circle of positive period,
+symmetric Fourier partial sums converge in `L²` and converge uniformly
+when the coefficients are absolutely summable. Parseval's identity gives
+the squared `L²` norm as the sum of squared coefficient norms.
+
+On the unit circle, trigonometric polynomials satisfy finite Fourier
+inversion and Plancherel identities and approximate every continuous
+complex-valued function in the uniform norm.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 5.
+-/
 
 @[expose] public section
 

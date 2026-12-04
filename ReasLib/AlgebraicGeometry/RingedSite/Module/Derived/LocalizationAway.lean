@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 
+/-!
+# Localization away from a section on a ringed site
+
+This module re-exports the ingredients for localization away from a section. They
+include the action of local sections on module sheaves, restriction of derived
+module categories to slice sites, and the passage of exact functors to derived
+categories. It also re-exports sequential homotopy limits defined by Milnor triangles.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

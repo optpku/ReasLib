@@ -9,6 +9,13 @@ module
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
+/-!
+# Immersions into locally Noetherian schemes
+
+An immersion into a locally Noetherian scheme is quasi-compact. Its source
+is also locally Noetherian, since immersions are locally of finite type.
+-/
+
 @[expose] public section
 
 universe u

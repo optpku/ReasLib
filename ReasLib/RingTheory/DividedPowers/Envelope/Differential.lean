@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
+/-!
+# Differentials of a divided-power envelope
+
+For an envelope diagram `A → B → D`, the usual base-change map sends
+`D ⊗[B] Ω_{B/A}` to the Kähler differentials of `D` over `A`. Composing with the
+quotient by the divided-power differential relations gives the `D`-linear map
+`DividedPowerEnvelope.differentialComparison`.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

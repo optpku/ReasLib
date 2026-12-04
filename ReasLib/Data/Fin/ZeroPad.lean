@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Zero padding of finite tuples
+
+`Fin.zeroPadDouble` extends a tuple of length `n` to length `2 * n`
+by appending `n` zeros. Under the indexing equivalence with
+`Fin n ⊕ Fin n`, it is the function with the original tuple on the
+left summand and the zero function on the right.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

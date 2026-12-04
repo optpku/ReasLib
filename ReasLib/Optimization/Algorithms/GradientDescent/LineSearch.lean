@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
+
+/-!
+# Exact line search for gradient descent
+
+A schedule satisfies exact line search if the objective is differentiable
+at every iterate and each step size minimizes the objective along
+the nonnegative ray in the negative gradient direction. The interface
+provides the gradient certificate, nonnegativity of the selected step,
+and its optimality on the ray.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 1.
+-/
 
 public section
 

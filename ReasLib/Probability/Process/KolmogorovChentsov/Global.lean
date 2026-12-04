@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Modification.Holder
@@ -8,6 +14,23 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# A global Kolmogorov–Chentsov modification
+
+For a real process on nonnegative time with a Kolmogorov moment bound on every
+finite interval, one modification has locally Hölder paths for all positive
+orders `γ` supported by those bounds. An order is supported when each horizon
+admits a bound with `γ < β / α`, and the moment parameters may vary with the
+horizon. The construction patches a countable family of finite-interval versions.
+On any fixed interval with an admissible exponent, a deterministic Hölder
+constant bounds the modified paths there with probability at least `1 - ε`
+for any `ε > 0`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal

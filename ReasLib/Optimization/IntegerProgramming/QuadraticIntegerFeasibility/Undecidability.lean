@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.QuadraticIntegerFeasibility.Polynomial
@@ -7,6 +13,21 @@ import ReasLib.NumberTheory.Hilbert10.DPRM
 import ReasLib.NumberTheory.Hilbert10.NormalForm
 import ReasLib.NumberTheory.Hilbert10.PolynomialCodeRepresents
 import Mathlib.Computability.Halting
+
+/-!
+# Undecidability of quadratic integer feasibility
+
+There is no computable decision procedure for integer solvability of finite
+nonempty systems of quadratic inequalities with integer coefficients. The
+Davis–Putnam–Robinson–Matiyasevich theorem represents halting at input zero by
+a fixed Diophantine polynomial. Encoding a program as the input of that
+polynomial gives a computable many-one reduction to quadratic feasibility.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 public section
 

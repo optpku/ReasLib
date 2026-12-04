@@ -14,6 +14,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
+/-!
+# Abelian étale base change and module coefficients
+
+This module re-exports the underived base-change map for abelian étale sheaves
+and the basic theory of proper morphisms. It also provides the local
+`ℓ`-torsion condition and the functor that forgets a sheaf of modules to its
+underlying abelian sheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

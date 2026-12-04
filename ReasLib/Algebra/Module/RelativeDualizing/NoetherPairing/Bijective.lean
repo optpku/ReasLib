@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Module.RelativeDualizing.NoetherPairing
 
+/-!
+# Flatness and the Noether pairing
+
+This module combines the Noether pairing interface with flat module theory.
+It brings the annihilator base-change imports for the Noether different
+together with flatness, which ensures that tensoring preserves injections.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

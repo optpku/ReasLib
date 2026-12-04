@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Differentials
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallyEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.UniversalFirstOrder.FormallyUnramified
 
+/-!
+# Formal étaleness and universal first-order thickenings
+
+This module re-exports formal étaleness and its unique lifting criterion, together with
+the universal first-order thickening framework for formal unramifiedness. It also
+re-exports conormal modules and relative differentials.
+-/
+
 @[expose] public section
 
 open CategoryTheory

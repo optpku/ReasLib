@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Tactic.Ring
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
+/-!
+# Changes of variables in real integrals
+
+For a continuously differentiable substitution `g` on a closed
+interval, integrating `f (g x) * deriv g x` gives the oriented
+integral of `f` between the images of the endpoints. The integrand
+`f` is assumed continuous on a closed interval containing the image.
+
+For `h > 0`, the affine substitution `u = (t + a) * h` takes the
+positive half-line to the tail above `a * h`. An integrable function
+on that tail pulls back to an integrable function, with the factor
+`h` giving equality of the respective integrals.
+-/
 
 @[expose] public section
 

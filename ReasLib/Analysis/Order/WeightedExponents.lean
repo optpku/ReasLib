@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -6,6 +12,15 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Order.Antichain
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Minimal and weighted exponents
+
+In a finite product of well-founded real exponent sets, every exponent of a subset
+lies above one of its finitely many coordinatewise minimal exponents. Nonnegative
+weights give a well-founded set of weighted sums. For strictly positive weights,
+only finitely many natural-number multiindices have weighted sum below a fixed bound.
+-/
 
 public section
 

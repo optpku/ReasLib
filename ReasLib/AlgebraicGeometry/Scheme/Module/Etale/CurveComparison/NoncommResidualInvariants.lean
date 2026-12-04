@@ -8,6 +8,18 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommInvariants
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualCoinvariants
 
+/-!
+# Residual actions on geometric invariants
+
+Given continuous group homomorphisms `G → Γ → Q` with the image of `G` equal
+to the kernel of the surjection onto `Q`, the `G`-fixed vectors of a discrete
+`Γ`-module carry a residual `Q`-action. An element of `Q` acts through any lift
+to `Γ`, since the kernel fixes the invariant vectors. The stabilizers for the
+residual action are open because their preimages in `Γ` are open and `Γ → Q` is
+a quotient map. Restricting equivariant linear maps to fixed vectors gives an
+additive functor on discrete representations over an arbitrary ring.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

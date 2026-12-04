@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Basic
+
+/-!
+# Finite cyclic configurations for consensus ADMM
+
+Two indexed vector families and a positive multiplier step size determine
+a cyclic configuration. The module defines the predecessor at each phase,
+the residual, the primal vertices, and the normal vectors used to describe
+projection conditions. Linear maps preserve these constructions, and the
+comparison set at a phase consists of the origin and vertices at the other
+phases.
+-/
 
 @[expose] public section
 

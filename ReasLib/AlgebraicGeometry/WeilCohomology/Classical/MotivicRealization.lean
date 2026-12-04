@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.SmoothProjective
 public import ReasLib.CategoryTheory.GradedObject.Instances
 public import ReasLib.CategoryTheory.GradedObject.KoszulBraiding
 
+/-!
+# Imports for classical motivic realization
+
+This module re-exports the classical Weil cohomology context, graded linear
+correspondences, and the functoriality and duality interfaces for Chow motives.
+It also exposes the monoidal structure on graded modules with Koszul signs
+for the target of realization.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory

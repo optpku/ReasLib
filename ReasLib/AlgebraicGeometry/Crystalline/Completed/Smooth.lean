@@ -10,6 +10,15 @@ public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.Taylor
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Equivalence
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 
+/-!
+# Smooth envelopes over a crystalline base
+
+For a surjection from a smooth `A`-algebra onto the closed-fibre algebra, the
+structural map from `A` to the divided-power envelope gives the coefficient
+action on that envelope. The module defines this action internally and brings
+in adic Taylor maps and the completed crystalline connection framework.
+-/
+
 @[expose] public section
 
 noncomputable section

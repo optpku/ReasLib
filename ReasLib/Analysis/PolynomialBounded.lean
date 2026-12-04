@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Polynomial bounds for nonnegative functions
+
+A function is polynomially bounded by another if evaluating a real polynomial at
+the second function gives a pointwise upper bound for the first. The same polynomial
+witness gives a bound after both functions are precomposed with any map.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 1.3.
+-/
 
 universe u v
 

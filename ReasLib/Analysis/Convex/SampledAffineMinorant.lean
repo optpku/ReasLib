@@ -1,9 +1,45 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 import Mathlib.Tactic.Ring
+
+/-!
+# Convex combinations of sampled affine minorants
+
+At a sample point `yᵢ`, a subgradient `gᵢ` yields the affine minorant
+`x ↦ f (yᵢ) + ⟪gᵢ, x - yᵢ⟫`. Evaluation of a finite weighted sum of these
+affine maps is the weighted sum of the individual evaluations. With
+nonnegative weights summing to one, the sum is again a global minorant
+of the function.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
+
+/-!
+# Affine models at a sample point
+
+A sample point `y`, a value `fy`, and a slope vector `g` determine the
+affine map `x ↦ fy + ⟪g, x - y⟫`. If the value is sampled from a convex
+function and the slope is a subgradient at the sample point, this map
+is a global lower bound on the function over its convex domain.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 3.
+-/
 
 @[expose] public section
 

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.NumericalType.Equivalence
 public import ReasLib.AlgebraicGeometry.NumericalType.Genus
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusOneIndex
 
+/-!
+# Minimal numerical types
+
+A numerical type is minimal if it has no index of component genus zero
+whose self-intersection equals the negative of its weight.
+`NumericalType.IsMinimal` expresses this condition by excluding
+`NumericalType.IsMinusOneIndex` at every index.
+-/
+
 namespace NumericalType
 
 /-- A numerical type is minimal when none of its indices is a `(-1)`-index. -/

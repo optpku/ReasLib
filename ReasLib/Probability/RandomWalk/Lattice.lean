@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Data.Int.LatticePoint
@@ -8,6 +14,23 @@ public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Probability.Distributions.Uniform
 public import ReasLib.Probability.PMF.Uniform
+
+/-!
+# Translation-invariant random walks on the integer lattice
+
+A lattice increment law defines a stochastic step matrix by translating the law to
+each starting site. Conversely, the row at the origin determines every row of a
+translation-invariant Markov kernel. The symmetric simple walk chooses a coordinate
+and a sign uniformly.
+
+Subtracting two independent increments of a common law gives the convolution of
+that law with its reflection. The `n`-step law of the resulting difference walk
+from the origin is the convolution of the base `n`-step law with its reflection.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 17 and 18.
+-/
 
 public section
 

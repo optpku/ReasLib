@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.QuadraticScaling
@@ -12,6 +18,22 @@ public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
 import ReasLib.Analysis.Calculus.Gradient.Hessian.Optimality
 import ReasLib.LinearAlgebra.Matrix.PosDef.Operator
 import ReasLib.Analysis.Matrix.PosDef
+
+/-!
+# Hessian matrices in Euclidean space
+
+`ConvexAnalysis.hessian` represents the derivative of the gradient in the
+standard orthonormal basis. The module gives entry formulas for the Hessian
+and for its derivative in a prescribed direction, and relates the Hessian
+matrix to the operator-valued Hessian.
+
+Positive definiteness at a stationary point gives a strict local minimum
+under differentiability of the gradient. At a local minimum of a `C²`
+function the gradient vanishes and the Hessian matrix is positive
+semidefinite. Lipschitz continuity of the Hessian gives two-sided Loewner
+bounds for the matrices. A local version packages a matrix representation of
+the derivative and an operator-norm Lipschitz bound on a common ball.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Pi
+
+/-!
+# Monomial substitutions on the unit cube
+
+A `MonomialCubeChart` is a continuous self-map of the closed unit cube with an
+injective, monotone linear map on exponent vectors. Substituting the chart into a
+monomial with nonnegative real exponents gives the monomial with the pulled-back
+exponent vector.
+
+The identity and composition give charts, with the exponent maps composing in
+reverse order. Finite covers by charts remain covers when each chart is refined
+by a cover of its parameter cube.
+-/
 
 @[expose] public section
 

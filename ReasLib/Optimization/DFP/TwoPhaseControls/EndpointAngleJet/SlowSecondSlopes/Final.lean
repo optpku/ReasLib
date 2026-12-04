@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.EndpointAngleJet.SlowSecondReduction
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.QuotientGerm
+
+/-!
+# Final gradient slope along the polynomial slow graph
+
+This module expands the first-leg spectral and gradient factors through degree
+four and substitutes them into the quotient for the final second-leg gradient
+slope in the first-leg frame. The resulting slope agrees with
+`slowFinalSlopePolynomial` through degree six, with a seventh-order remainder
+at zero.
+-/
 
 public section
 

@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 
+/-!
+# Global sections of integral schemes universally closed over a field
+
+For a universally closed morphism from an integral scheme to the spectrum of a field, the
+algebra of global sections is itself a field. `Scheme.Hom.globalSectionsField` equips this
+algebra with the field structure supplied by Mathlib's result on universal closedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

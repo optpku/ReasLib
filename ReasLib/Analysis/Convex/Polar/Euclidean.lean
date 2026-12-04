@@ -10,6 +10,21 @@ public import ReasLib.Analysis.Convex.Polar
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
 import Mathlib.Tactic.NormNum
 
+/-!
+# Unit polars of Euclidean balls and a simplex
+
+The unit polar of the simplex of nonnegative vectors with coordinate sum
+at most one consists of functionals whose value on each coordinate vector
+is at most one. For a closed ball of center `c` and nonnegative radius
+`r`, the polar condition is that the functional's value at `c` plus `r`
+times the Euclidean norm of its coefficient vector is at most one. This
+gives an explicit polar for the unit disk centered at `(1, 0)`.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 14.
+-/
+
 @[expose] public section
 
 /-- Each coordinate vector `e_j` belongs to the subprobability simplex `{x | x ≥ 0, ∑ x ≤ 1}`. -/

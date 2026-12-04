@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+
+/-!
+# Fox derivations on integral group rings
+
+The module defines the integral group ring of a free group and the Fox
+derivation predicate for integral group rings of arbitrary groups. A Fox
+derivation is an integer-linear endomorphism satisfying
+`D (u * v) = ε(v) • D u + u * D v`, where `ε` is the augmentation.
+The product rule implies that the derivation vanishes on the unit.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 public section
 

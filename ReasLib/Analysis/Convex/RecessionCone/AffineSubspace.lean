@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 public import ReasLib.Analysis.Convex.RecessionCone.Set
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+
+/-!
+# Recession cones of affine subspaces
+
+The recession cone of a nonempty affine subspace is its direction submodule,
+so nonempty parallel affine subspaces have the same recession cone. The module
+also identifies the lineality submodule of a translated submodule and shows
+that the lineality of a nonempty set lies in the direction of its affine span.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

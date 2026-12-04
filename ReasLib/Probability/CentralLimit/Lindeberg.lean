@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -5,6 +11,24 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.L2Space
 import ReasLib.Analysis.SpecialFunctions.Pow
 public import ReasLib.Probability.RandomVariableArray
+
+/-!
+# Lindeberg and Lyapunov conditions
+
+For a centered real array, the Lindeberg condition requires square-integrable
+entries and vanishing row sums of truncated second moments, normalized by the
+row-sum variance. At each positive threshold the truncation retains entries
+whose absolute value is at least that threshold times the row standard deviation.
+The Lyapunov condition instead uses normalized absolute moments of order
+`2 + δ` for some `δ > 0`.
+
+The module bounds the Lindeberg quantity by the Lyapunov quantity times
+`ε^(-δ)` and proves that the Lyapunov condition implies the Lindeberg condition.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

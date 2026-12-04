@@ -14,6 +14,15 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+/-!
+# Imports for local surjectivity on the fppf site
+
+This module re-exports the Mathlib APIs for schemes, the fppf and fpqc
+topologies, and local surjectivity of presheaf morphisms. It also exposes
+sheaves on over sites and the APIs for comma categories and representability
+associated with morphism properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry MorphismProperty

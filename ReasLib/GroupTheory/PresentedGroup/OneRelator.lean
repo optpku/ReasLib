@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.PresentedGroup
 public import ReasLib.GroupTheory.FreeGroup.ExponentSum
+
+/-!
+# Changes of generators for one-relator presentations
+
+An automorphism of the free group carries the normal closure of a relator
+to the normal closure of its image. The resulting isomorphism of one-relator
+groups acts on quotient classes by applying the automorphism to words.
+If there are at least two free generators, one can choose the automorphism
+so that the new relator has exponent sum zero in some generator.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 5.
+-/
 
 public section
 

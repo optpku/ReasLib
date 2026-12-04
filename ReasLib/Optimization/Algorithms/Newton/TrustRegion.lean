@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Newton.QuadraticModel
 public import ReasLib.Optimization.Algorithms.RegularizedNewton.Step
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Trust-region Newton steps and shifted Hessian updates
+
+The trust-region model compares a candidate displacement against the
+quadratic model on the closed ball of the specified positive radius.
+The shifted Hessian update subtracts the solution of the shifted system
+with the gradient as its right-hand side. Its multiplier condition sets
+the shift to zero for a step strictly inside the radius and requires a
+positive shift when the step norm reaches or exceeds the radius.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 4
+-/
 
 public section
 

@@ -9,6 +9,19 @@ module
 public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 
+/-!
+# A subgradient of the largest eigenvalue
+
+For a real symmetric matrix and a unit eigenvector for its largest eigenvalue, the
+rank-one outer product of the eigenvector with itself is a subgradient of the
+largest-eigenvalue function. The subgradient is represented using the Frobenius
+inner product on symmetric matrices.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
+
 @[expose] public section
 
 open scoped Matrix Matrix.Norms.Frobenius RealInnerProductSpace

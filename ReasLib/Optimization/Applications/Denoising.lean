@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Analysis.Matrix.Normed
 public import ReasLib.Data.Real.Positive
+
+/-!
+# Variational denoising objectives
+
+For data `d) in a real normed space, the fidelity term is
+`‖x - d‖² / 2`. The objective adds an extended-real regularizer to this
+term, and its optimal value is the infimum of the objective over all
+signals. The two-dimensional specialization uses total variation as the
+regularizer for a rectangular array.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

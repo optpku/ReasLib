@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.DGCup
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.PushforwardTensor
+
+/-!
+# Iteration of degree-two actions
+
+`evenDegree` computes the accumulated degree after repeated steps of size two.
+In a category with integer shifts, `iterateDegreeTwo` starts with the identity
+and repeatedly composes with a given degree-two shifted endomorphism.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape
 open RingedSite.Hom

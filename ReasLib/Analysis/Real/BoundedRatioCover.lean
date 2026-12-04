@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Compactness.FiberCover
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Topology.Algebra.Ring.Real
+
+/-!
+# Finite covers for bounded ratios
+
+On a compact set, the map `(x, t) ↦ (base x, scale x * t)` sends ratios
+in `[-cutoff, cutoff]` onto the values satisfying
+`|value| ≤ cutoff * scale x` for nonnegative scales. At a zero scale,
+the inequality forces the value to be zero and the ratio can be chosen as zero.
+
+An open cover of the fiber over `(center, 0)` has a finite subfamily
+that covers the bounded-ratio points over a neighborhood of this target.
+When the patches are covered by chart images, the postcomposed chart images
+cover the corresponding nearby values.
+-/
 
 public section
 

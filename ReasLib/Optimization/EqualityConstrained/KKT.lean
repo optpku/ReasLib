@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -8,6 +9,24 @@ module
 
 public import ReasLib.Optimization.EqualityConstrained.Regularity
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# KKT residuals for equality-constrained problems
+
+A primal point and multiplier form an approximate KKT pair when the
+stationarity and feasibility norms are each below the prescribed
+tolerance. Exact KKT pairs are the zero-tolerance case. The aggregate
+residual is the Euclidean norm of the two component norms. An aggregate
+bound implies both componentwise bounds, and the converse holds with a
+factor of `√2`. The stationarity map and aggregate residual are continuous
+on the regularity region and have measurable zero extensions.
+
+## References
+
+* Benqi Liu, Kangkang Deng, Zichen Wang, and Zaiwen Wen,
+  *A Fixed-Penalty Linearized Augmented Lagrangian Method with Classical
+  Multiplier Updates*, Section 2.
+-/
 
 public section
 

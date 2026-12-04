@@ -15,6 +15,14 @@ public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.ScalarComparison
 
+/-!
+# Base rings for crystalline sections
+
+The coefficient ring attached to a base scheme is its ring of global functions,
+lifted to the universe of crystalline coefficients. A morphism of base schemes
+acts contravariantly on these rings by pullback of global functions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

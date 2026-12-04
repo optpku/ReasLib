@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteCoefficientRestriction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RootsStalkEvaluation
 
+/-!
+# The field map of a geometric point
+
+For a geometric point `xbar` of a scheme `X` over an algebraically closed
+field `K`, `ActualIntrinsicDualStalk.fieldMap` is the map from `K` to the
+field of `xbar`. The composite `Spec xbar.K → X → Spec K` induces this map
+on global sections via the affine identifications. This field map is the
+input for evaluating roots of unity at the point in the intrinsic dual
+stalk comparison.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.GeometricPoint

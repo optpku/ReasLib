@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
+
+/-!
+# The octahedral intersection cut from coordinate splits
+
+Each coordinate split contributes a unit lower bound with ray coefficients
+twice the absolute value of that coordinate. Adding the split inequalities
+and dividing by the positive dimension `p` yields the octahedral
+intersection cut. Its coefficient on a ray is `2 / p` times the sum of
+the absolute values of the ray coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.5.
+-/
 
 public section
 

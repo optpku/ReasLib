@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import ReasLib.MeasureTheory.Measure.WithDensity
+
+/-!
+# Densities of finite products on the real line
+
+For finitely many σ-finite measures with measurable densities relative
+to real Lebesgue measure, the product measure has a density relative to
+product Lebesgue measure. At each point the density is the product of
+the coordinate densities evaluated at the corresponding coordinates.
+-/
 
 public section
 

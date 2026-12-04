@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -17,6 +18,22 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Reduced gradients by elimination of basic variables
+
+A map from nonbasic to basic variables defines the reduced objective and
+constraints. The chain rule expresses the reduced objective gradient using
+the two partial gradients and the Jacobian of the basic-variable map. When
+the reduced constraints vanish on a neighborhood and the basic constraint
+Jacobian is invertible, the multiplier obtained from basic stationarity
+makes the nonbasic Lagrangian gradient equal to the reduced gradient.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 11.2.
+-/
 
 public section
 

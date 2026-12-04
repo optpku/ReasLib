@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Regularity
 
+/-!
+# Smoothness and geometric regularity over a field
+
+This module re-exports the category of schemes over a field, pointwise
+smoothness for scheme morphisms, and the APIs for geometric regularity,
+geometric normality, and geometric reducedness.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

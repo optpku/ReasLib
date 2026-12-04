@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.PuncturedOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Imports for Chow groups of punctured products
+
+This module brings together Chow localization at an open subscheme, classes of rational
+points, and the geometry of products of curves with points removed. The punctured opens
+are complements of point closures, and their product is realized as an open subscheme of
+the full product.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

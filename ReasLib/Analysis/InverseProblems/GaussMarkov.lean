@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# The precision-form Gauss–Markov operator
+
+For a design matrix `K` and noise covariance `C_N`, this module defines
+the data-to-parameter matrix `(Kᵀ C_N⁻¹ K)⁻¹ Kᵀ C_N⁻¹`. The defining
+identity holds for all matrices of the given sizes because the matrix
+inverse is total and takes singular matrices to zero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -15,6 +21,20 @@ import Mathlib.Tactic
 import ReasLib.Analysis.Complex.Phase
 import ReasLib.MeasureTheory.Integral.Holder
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Characteristic functions of measures and probability laws
+
+For real probability measures, unit modulus at a nonzero frequency
+characterizes concentration on an affine integer lattice. Unit modulus along
+nonzero frequencies tending to zero forces a point mass. In real inner
+product spaces, a frequency where the characteristic function equals one
+gives an almost-sure phase constraint and a period of the function.
+The module also establishes positive semidefiniteness for finite Euclidean
+measures, affine transformation and reflection formulas on the real line,
+and uniform equicontinuity for tight families of Euclidean probability
+measures.
+-/
 
 public section
 

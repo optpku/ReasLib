@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Completeness
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.InternalHom
 
+/-!
+# Derived completeness and internal Hom on ringed sites
+
+This module brings together localization away from a section, ideal sheaves,
+and homotopy limits for the study of derived completeness. It also reexports
+internal Hom for module sheaves, the closed monoidal structure on cochain
+complexes, and the K-injective machinery used in derived internal Hom.
+-/
+
 @[expose] public section
 
 open CategoryTheory

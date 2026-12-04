@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.FunctionalAnalysis.SequenceSpace.C0
+
+/-!
+# Coordinate evaluation on `c₀`
+
+For real sequences tending to zero, evaluation at any fixed coordinate is
+`1`-Lipschitz in the supremum norm and defines the continuous real-linear functional
+`C0Seq.evalCLM`. Each coordinate's absolute value is bounded by the norm, and
+the norm equals the supremum of these absolute values.
+-/
 
 public section
 

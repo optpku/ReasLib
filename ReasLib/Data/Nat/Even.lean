@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Logic.Equiv.Defs
+
+/-!
+# The natural numbers and the even naturals
+
+Doubling is a bijection from `ℕ` to the subtype of even natural
+numbers. `Nat.evenEquiv` packages this bijection as an equivalence
+whose value at `n` has underlying natural number `2 * n`.
+-/
 
 @[expose] public section
 

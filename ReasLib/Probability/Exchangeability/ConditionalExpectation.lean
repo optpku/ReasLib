@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import ReasLib.MeasureTheory.MeasurableSpace.Exchangeable
 public import ReasLib.Probability.Exchangeability.Reindexing
+
+/-!
+# Conditional expectation for exchangeable sequences
+
+For an exchangeable sequence under a finite measure, conditioning an
+integrable measurable functional on the σ-algebra invariant under
+permutations of the first `n` coordinates gives the average over those
+permutations, almost surely. In particular, for an exchangeable real
+sequence on a probability space, the conditional expectation of the first
+coordinate is the empirical mean of the first `n` coordinates for positive
+`n`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

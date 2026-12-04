@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMemorySixUpperDescentEntries
@@ -10,6 +16,17 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentPiv
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Upper-endpoint descent for the memory-six certificate
+
+The sixteen-dimensional rational descent matrix equals the symmetrized previous
+storage embedding minus the symmetrized current embedding and the supply matrix.
+It annihilates the two constant modes, and its fourteen-dimensional leading
+principal block agrees with the candidate used to verify positive LDL pivots.
+The reconstructed descent matrix inherits these properties once the reconstructed
+storage matrix agrees with its table.
+-/
 
 public section
 

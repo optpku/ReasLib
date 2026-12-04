@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ActiveSet
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Binding constraints in the nonnegative orthant
+
+A coordinate is binding for an objective at a point when that coordinate is zero and the
+corresponding objective gradient component is strictly positive. The module identifies the
+binding set with the intersection of the active coordinate set and the positive gradient
+coordinates, and proves its inclusion in the active set.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

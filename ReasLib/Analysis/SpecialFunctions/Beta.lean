@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+/-!
+# The beta integral on the positive half-line
+
+For positive shape parameters `a` and `b`, the integral of
+`y^(b - 1) / (1 + y)^(a + b)` over `(0, ∞)` equals the real part of the Euler
+beta integral at `a` and `b`. The substitution `y ↦ y / (1 + y)` takes
+the positive half-line onto the open unit interval.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

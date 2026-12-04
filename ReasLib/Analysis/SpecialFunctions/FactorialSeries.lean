@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
@@ -6,6 +12,23 @@ public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
+
+/-!
+# Prefix and tail estimates for reciprocal factorials
+
+The tail of the reciprocal-factorial series after index `n` is
+bounded by a geometric series of ratio one half. This gives a tail
+bound of `2 / (n + 1)!` and, for `n ≥ 3`, a strict bound by
+`1 / n!`.
+
+Multiplication by `n!` makes the prefix sum through `n` a natural
+number and puts the remaining tail strictly between zero and one when
+`n ≥ 3`.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 4, Section 4.5.
+-/
 
 public section
 

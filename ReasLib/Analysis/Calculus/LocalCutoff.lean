@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,20 @@ public import ReasLib.Analysis.Calculus.ContDiff.SupportBounds
 public import Mathlib.Data.Set.Pointwise.Support
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Support
+
+/-!
+# Cutoffs of nonlinear remainders
+
+Multiplying a nonlinear remainder by a rescaled cutoff gives a perturbation
+of a continuous linear map. When the cutoff is one near the origin, the
+perturbation agrees with the original nonlinear map there. It agrees with
+the linear map outside the cutoff support.
+
+The module proves smoothness and identifies the derivative at the origin
+when the remainder vanishes there to first order. Under local bounds on the
+remainder and its derivative, shrinking a compact cutoff makes the derivative
+of the cutoff remainder uniformly small.
+-/
 
 public section
 

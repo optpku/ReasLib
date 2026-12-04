@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Algebra.Group.Commute.Basic
@@ -8,6 +14,16 @@ import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
 import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 import Mathlib.Algebra.Group.Torsion
+
+/-!
+# Commuting powers in free groups
+
+If nonzero integer powers of two elements of a free group commute,
+the two elements belong to a common cyclic subgroup. In particular,
+two elements commute exactly when they lie in a common cyclic
+subgroup. Commutation is an equivalence relation on the nonidentity
+elements.
+-/
 
 universe u
 public section

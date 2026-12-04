@@ -13,6 +13,19 @@ public import Mathlib.Topology.Order.Basic
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.Order.Compact
 
+/-!
+# Closedness of real cone hulls
+
+A finitely generated pointed cone is closed in a Hausdorff real topological vector
+space. The proof writes the hull as a finite union of cones on linearly independent
+subfamilies, each a closed image of a nonnegative orthant. The file also identifies
+this hull with the closed conical hull of the convex hull of the generators and zero.
+
+In a real normed space, the pointed cone hull of a compact convex set avoiding zero
+is closed. Ray recession directions of a nonempty set belong to the closure of its
+convex cone hull, which also contains zero.
+-/
+
 @[expose] public section
 noncomputable section
 open Set Finset

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.KKT
@@ -8,6 +14,18 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# KKT residual bounds for fixed-penalty LALM
+
+Stationarity at the next iterate is bounded by the current step using the
+perturbed model identity. The squared feasibility residual equals the squared
+multiplier increment divided by the squared penalty. With adjacent regular
+segments and the step and multiplier bounds, the aggregate squared KKT residual
+is controlled by the sum of the two squared steps. The module also defines the
+deterministic complexity coefficient obtained by multiplying this residual
+comparison constant by the Lyapunov budget.
+-/
 
 public section
 

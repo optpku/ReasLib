@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Order.PartialMax
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.MonotoneConvergence
+
+/-!
+# Convergence of partial maxima
+
+At a point where a sequence of real-valued functions is bounded above, the
+maximum of its first `n + 1` values increases with `n` and converges to the
+supremum of all the values at that point.
+-/
 
 public section
 

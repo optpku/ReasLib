@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.GeneralizedJacobian.Matrix
@@ -6,6 +12,23 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+
+/-!
+# Newton iteration with a generalized Jacobian
+
+To solve `F(x) = 0` in Euclidean space, nonsmooth Newton iteration chooses
+a nonsingular matrix from the generalized Jacobian of `F` at the current
+iterate. It applies the inverse matrix to the residual and subtracts the
+result from that iterate.
+
+The module also expresses the selected matrices as invertible continuous
+linear maps in the generalized Jacobian and gives the corresponding
+operator form of the recurrence.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 14.
+-/
 
 @[expose] public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
@@ -5,6 +11,16 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Basic.Real.Basic
 public import ReasLib.Set.Graph
+
+/-!
+# Pointwise linear combinations of set-valued operators
+
+For operators with values in subsets of a real module, the value of `A + r • B`
+at `x` is the Minkowski sum of `A x` and `r • B x`. Its graph consists of pairs
+`(x, u + r • v)` formed from graph points of `A` and `B` with the same first
+coordinate. Its domain is the intersection of the two domains, since a value
+can be formed exactly when both input value sets are nonempty.
+-/
 
 open scoped Pointwise
 

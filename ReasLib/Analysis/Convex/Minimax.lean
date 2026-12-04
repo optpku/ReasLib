@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Topology.Sion
 public import Mathlib.Topology.UnitInterval
+
+/-!
+# Sion minimax and linearization weights
+
+A continuous payoff that is convex in the minimizing variable and concave in the
+maximizing variable has a saddle point on a product of nonempty compact convex
+sets. Consequently the infimum of the slice suprema equals the supremum of the
+slice infima. A subtype formulation gives an extended-real saddle point.
+
+For two real objectives, a minimax linearization weight lies in the unit interval
+and makes the extended-real infimum of their weighted average equal to the infimum
+of their pointwise maximum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Chapter 3 (minimax linearization weights).
+-/
 
 public section
 

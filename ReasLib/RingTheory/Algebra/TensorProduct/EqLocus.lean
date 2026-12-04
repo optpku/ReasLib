@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import ReasLib.RingTheory.Algebra.TensorProduct.RingHom
 
+/-!
+# Subrings and tensor-product comparison maps
+
+This module re-exports basic subring theory and the ring-homomorphism API for
+tensor products. The latter includes restriction to either factor or to the base
+ring, tensor products associated to spans of ring homomorphisms, and the
+comparison maps induced by commutative squares.
+-/
+
 @[expose] public section
 
 universe u v

@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Reachability
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Cyclic classes of Markov kernels
+
+A cyclic decomposition into classes indexed modulo `d` advances by one class
+along each positive one-step transition and by `n` along each positive
+`n`-step transition. An irreducible discrete Markov kernel with common positive
+period `d` admits such a decomposition. Its classes are unique up to a cyclic
+shift of the labels.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 18.
+-/
 
 public section
 

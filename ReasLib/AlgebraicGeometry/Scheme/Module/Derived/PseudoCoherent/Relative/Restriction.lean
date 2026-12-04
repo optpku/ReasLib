@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Rel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.AffineSpace.StandardZariskiCover
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Relative pseudo-coherence and affine open covers
+
+This module re-exports the framework for relative pseudo-coherence on
+schemes together with the standard Zariski cover and derived restriction
+interfaces used for affine-space charts.
+-/
+
 @[expose] public section
 
 open CategoryTheory

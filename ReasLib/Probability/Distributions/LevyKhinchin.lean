@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -14,6 +20,24 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Lévy–Khintchin exponents
+
+A real Lévy–Khintchin triple consists of a Gaussian coefficient, a drift, and a
+jump measure. A canonical jump measure has no atom at zero and integrates
+`min (x ^ 2) 1`. This condition gives σ-finiteness and controls the jump kernel
+centered by subtracting the linear term on `|x| < 1`. The resulting exponent is
+continuous, and an integrable change of centering is absorbed by a drift correction.
+
+For laws on the nonnegative half-line, the subordinator representation expresses
+the negative log-Laplace transform as a drift term plus the integral of the
+Laplace jump kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 16 and 24.
+-/
 
 public section
 

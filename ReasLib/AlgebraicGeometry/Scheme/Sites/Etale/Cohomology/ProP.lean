@@ -18,6 +18,15 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.KrullTopology
 
+/-!
+# Pro-p groups and primary torsion in étale cohomology
+
+This module collects pro-`p` groups and maximal pro-`p` subgroups, Galois groups
+with the Krull topology, and global sections and cohomology on the small étale
+site. It re-exports locally `p`-power torsion sheaves and constant sheaves,
+including the ingredients for coefficients in `ZMod p`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

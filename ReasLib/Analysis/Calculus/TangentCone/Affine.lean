@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+/-!
+# Positive tangent cones of affine level sets
+
+At a point of the level set `{x | L x = b}` of a continuous real linear
+map, the positive tangent cone equals the kernel of `L`. Feasible
+displacements lie in the kernel, and continuity keeps their scaled limits
+in it. Conversely, each kernel vector gives a feasible ray from the
+base point.
+-/
 
 open scoped Topology
 

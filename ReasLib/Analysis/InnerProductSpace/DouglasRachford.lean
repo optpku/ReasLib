@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
@@ -7,6 +13,25 @@ public import Mathlib.Geometry.Euclidean.Projection
 import ReasLib.Analysis.InnerProductSpace.OrthogonalProjection
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
+
+/-!
+# The Douglas–Rachford operator
+
+For two self-maps `T₁` and `T₂`, the Douglas–Rachford operator is the average
+of the identity and the composition of their reflectors `2Tᵢ - Id`. It has the
+same fixed points as this composition and is firmly nonexpansive when both
+maps are firmly nonexpansive.
+
+When `T₁` is an affine orthogonal projector, the fixed points are exactly
+where the two maps agree. For a linear subspace, the operator also splits into
+the projection of `T₂ x` onto the subspace and the projection of `x - T₂ x`
+onto its orthogonal complement.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 public section
 

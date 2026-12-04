@@ -11,6 +11,17 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.RingTheory.DividedPowers.Category.Quotient
 public import ReasLib.RingTheory.DividedPowers.Thickening
 
+/-!
+# Objects of the affine crystalline category
+
+`DividedPowerThickening.CRIS` is the type of affine divided-power thickenings
+over fixed data `A →+* C). The map to `C` kills the divided-power ideal of
+`A`, and the chosen prime is nilpotent in `C` and in each thickening ring.
+Each object carries a divided-power base map and a map from `C` to its
+quotient by the divided-power ideal, with the two maps from `A` to that
+quotient agreeing.
+-/
+
 @[expose] public section
 
 open CategoryTheory

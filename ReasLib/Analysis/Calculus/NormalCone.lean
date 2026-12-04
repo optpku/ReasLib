@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -5,6 +11,22 @@ public import Mathlib.Tactic
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.NormalCone
+
+/-!
+# Fréchet and limiting normal cones
+
+The Fréchet, strong limiting, and weak-star limiting normal cones of a set
+are the corresponding subdifferentials of its extended-real indicator.
+For a point of the set, a Fréchet normal is a continuous linear functional
+whose value on nearby feasible displacements is bounded above by any
+positive multiple of the displacement norm, locally. For convex sets this
+recovers the convex normal cone, and in finite dimensions the two limiting
+normal cones agree.
+
+A differentiable function at a constrained local minimum has its negative
+derivative in the Fréchet normal cone. The module also expresses limiting
+stationarity for the sum of a differentiable objective and an indicator.
+-/
 
 @[expose] public section
 

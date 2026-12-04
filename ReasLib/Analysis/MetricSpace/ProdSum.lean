@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma, Yi Yuan, Zichen Wang, Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
+
+/-!
+# The sum metric on a product
+
+`prodSumDist` adds the distances in the two coordinates of a product. It is
+symmetric, satisfies the triangle inequality, and vanishes exactly when both
+coordinates agree. `prodSumMetricSpace` packages these facts as a metric
+space structure on the product.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 2, Section 2.2.
+-/
 
 /-- Sum distance on a product of metric spaces:
 `d((x,y),(x',y')) = dist x x' + dist y y'`. -/

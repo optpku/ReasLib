@@ -15,6 +15,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
 
+/-!
+# Higher direct images and open immersions
+
+This module re-exports higher direct images of module sheaves on ringed
+spaces, defined by deriving pushforward. It also collects the interfaces
+for quasi-compact scheme morphisms, locally Noetherian schemes, and
+quasi-coherent, coherent, and finite locally free module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

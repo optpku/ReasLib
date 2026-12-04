@@ -12,6 +12,19 @@ public import Mathlib.RingTheory.Ideal.Prime
 public import Mathlib.RingTheory.Multiplicity
 public import Mathlib.RingTheory.Valuation.Basic
 
+/-!
+# Integer-valued valuations on polynomials
+
+`Polynomial.IsIntegerValuation` describes additive valuations on a polynomial
+ring over a field that are trivial on nonzero constants. Its axioms concern
+nonzero polynomials, and `Polynomial.IsIntegerValuation.extend` gives zero
+value `⊤` in `WithTop ℤ`.
+
+The module also defines the zero map, scaled negative degree, and scaled
+multiplicity. The quantity `Polynomial.gaussMin` takes the minimum of
+`i * ν X` over the exponents in the support of a nonzero polynomial.
+-/
+
 @[expose] public section
 
 noncomputable section

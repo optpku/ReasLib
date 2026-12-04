@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionMultip
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.Multiplicity
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.TorMultiplicity
 
+/-!
+# Local intersection multiplicities and Hilbert–Samuel multiplicities
+
+This module re-exports the Tor-length definition of local intersection multiplicity for
+closed subschemes of a regular scheme. It also exposes the Hilbert–Samuel multiplicity of
+an ideal on a module, computed from the normalized leading coefficient of the
+Hilbert–Samuel polynomial, and the comparison of Hilbert–Samuel multiplicity with
+colength for parameter ideals.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

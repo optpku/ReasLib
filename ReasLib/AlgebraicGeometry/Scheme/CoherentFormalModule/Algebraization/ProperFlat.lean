@@ -18,6 +18,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.InfinitesimalFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.RingTheory.Completion.LocalRing
 
+/-!
+# Restriction to open infinitesimal fibres
+
+Let `X` be a scheme over a local ring and let `Z` be a closed subset of `X`.
+A coherent formal module on the complement of `Z` is taken along the pullback of
+the maximal ideal. For each positive stage, `onInfinitesimalFiber` pulls the
+stage module back to the open part of the corresponding infinitesimal fibre
+lying over that complement.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

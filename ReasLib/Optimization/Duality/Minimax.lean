@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
@@ -5,6 +11,16 @@ public import Mathlib.Data.EReal.Operations
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.Order.CompleteLattice.Basic
+
+/-!
+# Negation identities for minimax values
+
+For the payoff `B(v)(w - v)` over a common feasible set, reversing the
+difference negates the payoff and exchanges suprema with infima. Its
+maximin is thus the negative of the reversed payoff's minimax, in both
+the extended-real and real formulations. When the original extended-real
+minimax and maximin agree, the same identity gives their common value.
+-/
 
 namespace ReasLib.Optimization.Duality
 

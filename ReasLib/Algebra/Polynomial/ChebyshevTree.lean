@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
@@ -21,6 +27,19 @@ public import ReasLib.Algebra.Polynomial.ChebyshevRows.Degree256
 public import ReasLib.Algebra.Polynomial.IntCoefficients
 public import ReasLib.Algebra.Polynomial.ChebyshevCache
 import Mathlib.Data.Fintype.Fin
+
+/-!
+# First-kind Chebyshev lookup through degree 256
+
+`ADMM.UnitCircle.LowerCertificate.Data.chebyshevTree` stores integer coefficient lists
+in ascending order of powers, indexed by degree. The cache validity theorem checks
+the initial rows `[1]` and `[0, 1]` and assembles the coefficient identities for
+`T_(n+2) = 2 * X * T_(n+1) - T_n` through degree 256.
+
+`Polynomial.Chebyshev.tree_eval` shows that Horner evaluation over the reals of
+the stored row cast to rational coefficients gives the corresponding first-kind Chebyshev
+polynomial at any real argument.
+-/
 
 @[expose] public section
 

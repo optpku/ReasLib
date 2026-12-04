@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumExtension
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumHessianBound
 public import ReasLib.Analysis.Convex.HessianPerturbation.Bounds
+
+/-!
+# Hessian and strong convexity bounds for disjoint perturbations
+
+The objective is half the squared distance to a fixed point plus a sum of
+perturbations supported in pairwise disjoint shrinking balls. Boundary decay
+of the sum and its first two derivatives makes its zero extension across the
+closed set of interest twice continuously differentiable. A bound η on the second
+derivative norm of each summand on its support gives global Hessian bounds
+1 − η and 1 + η. When η < 1, the objective is strongly convex with modulus 1 − η.
+-/
 
 public section
 

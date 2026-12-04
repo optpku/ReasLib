@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
@@ -5,6 +11,18 @@ public import Mathlib.CategoryTheory.Groupoid.Basic
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.IsConnected
+
+/-!
+# Covering functors of groupoids
+
+A covering functor of groupoids is surjective on objects and gives a bijection on each
+outgoing star, the set of arrows with a fixed source. It therefore induces an injective
+homomorphism on each vertex group. A covering is regular at a chosen object when the
+image of this homomorphism is normal, and universal there when the image is trivial.
+
+A functor between two coverings of the same base is itself a covering if the triangle
+commutes strictly and the target groupoid is preconnected.
+-/
 
 public section
 

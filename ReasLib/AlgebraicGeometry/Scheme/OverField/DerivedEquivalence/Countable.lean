@@ -13,6 +13,14 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.PerfectDerived
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 
+/-!
+# Imports for derived equivalences over countable fields
+
+This module gathers perfect derived categories of schemes over a field and
+triangulated structures on functors. It also re-exports smooth and proper
+morphisms, countability, and algebraic closedness of fields.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

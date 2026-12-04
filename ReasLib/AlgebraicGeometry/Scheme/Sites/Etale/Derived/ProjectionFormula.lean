@@ -21,6 +21,17 @@ public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 
+/-!
+# Setup for the étale derived projection formula
+
+The derived projection formula compares the tensor product of a derived
+direct image with a complex on the base to the derived direct image of the
+tensor product with that complex's pullback. This file records the monoidal
+sheafification and cochain tensor product hypotheses on the source and target
+small étale sites, both for general commutative coefficients and for
+universe-lifted integer coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory

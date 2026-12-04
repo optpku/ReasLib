@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Basic.NNReal.Defs
 public import ReasLib.Probability.Process.Euclidean
+
+/-!
+# Coefficient conditions for stochastic differential equations
+
+This module defines time-dependent drift and diffusion coefficients in real
+coordinate spaces, with separate state and driver dimensions for the diffusion
+coefficient. The SDE conditions impose uniform spatial Lipschitz and linear
+growth bounds and measurability in time at each fixed state. The Stroock–Varadhan
+growth condition at time zero gives quadratic bounds on the diffusion matrix
+entries and linear bounds on the drift components.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 26.
+-/
 
 @[expose] public section
 

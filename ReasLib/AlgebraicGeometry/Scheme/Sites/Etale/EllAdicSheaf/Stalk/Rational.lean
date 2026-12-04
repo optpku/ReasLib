@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Stalk.Fi
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Constructible
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+/-!
+# Rational stalks of ℓ-adic sheaves
+
+This module brings together the integral ℓ-adic stalk framework, stagewise
+constructibility on the small étale site, and the finite-dimensional linear
+algebra used to study stalks with rational coefficients.
+-/
+
 @[expose] public section
 
 noncomputable section

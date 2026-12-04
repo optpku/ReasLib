@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -8,6 +9,24 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Generalized reduced-gradient trials
+
+Dyadic backtracking halves the trial steplength. The nonbasic coordinates
+move along the negative reduced gradient, while corrections in the basic
+coordinates apply the inverse transpose of the basic Jacobian block to
+the current constraint residual.
+
+At a fixed steplength the finite search finds the first correction that
+passes the residual test. Acceptance also requires that this correction
+strictly decrease the objective from its value at the current iterate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), as credited at the ReasBook project level.
+-/
 
 @[expose] public section
 

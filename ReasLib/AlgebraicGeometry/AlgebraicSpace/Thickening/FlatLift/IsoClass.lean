@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Torsor.Defs
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FlatLift.Translation
 
+/-!
+# Isomorphism classes of flat first-order lifts
+
+This module reexports the additive torsor interface and the imports used for
+translation of flat lifts across first-order thickenings of algebraic spaces.
+Those imports bring together square-zero algebras, Ext groups for flat lifts,
+and presented solutions of the first-order deformation equation.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -8,6 +9,18 @@ Upstream source: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930b
 module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
+
+/-!
+# Reparameterizing uniform remainders
+
+A map tending to the original product filter pulls back a uniform remainder
+estimate. A power bound for the transformed increment then supplies the new order,
+with coefficient equal to the product of the two bound coefficients.
+
+On the path `b = ε`, `r = ε ^ 2`, a mixed bound with gauge
+`|b| ^ p * |r| ^ q` has order `p + 2 * q` and keeps its coefficient.
+In particular, the gauges `|r| ^ 3` and `|b| * |r| ^ 3` give orders six and seven.
+-/
 
 public section
 

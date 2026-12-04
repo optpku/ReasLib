@@ -14,6 +14,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor
 public import ReasLib.CategoryTheory.Functor.Derived.TensorComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.Derived.ExternalProduct
 
+/-!
+# Derived functor tools for relative cup products
+
+This module re-exports the tensor comparison for left-derived functors and the
+construction of a cup product on a right adjoint from a tensor comparison on
+its left adjoint. The ringed-site imports provide derived pullback and
+pushforward adjunctions and composition of derived pushforwards. The external
+product import supplies interfaces for complexes with differential operators.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

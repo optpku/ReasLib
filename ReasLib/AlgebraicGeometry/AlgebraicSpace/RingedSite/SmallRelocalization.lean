@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.Relocalization
 public import ReasLib.CategoryTheory.Equivalence.TransferSquare
 public import ReasLib.CategoryTheory.Sites.Localization.Subcanonical
 
+/-!
+# Relocalization and the small étale site of an algebraic space
+
+This module reexports the small étale localization and spaces-étale relocalization modules
+for algebraic spaces. It also gathers the categorical ingredients for comparing direct images
+on slice sites, including mates of adjunctions and the transport of commutative squares
+along equivalences.
+-/
+
 public section
 
 noncomputable section

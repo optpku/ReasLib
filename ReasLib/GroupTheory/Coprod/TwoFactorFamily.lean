@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.ULift
+
+/-!
+# Two factors in indexed free products and pushouts
+
+`Monoid.CoprodI.twoFactorFamily` uses `Bool` to index two factors
+in a common universe. The two lifted factors inherit their monoid or
+group structures. Given homomorphisms from a common group to the two
+factors, `twoFactorAmalgamatingMaps` lifts the targets to give the
+corresponding indexed pushout diagram.
+-/
 
 @[expose] public section
 

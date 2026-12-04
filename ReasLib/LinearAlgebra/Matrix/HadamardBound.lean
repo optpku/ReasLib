@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -7,6 +13,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Hadamard bounds for real matrices
+
+The absolute determinant of a real square matrix is at most the product of
+the Euclidean norms of its columns. In particular, an entrywise absolute
+bound of `M` gives the determinant bound `n^(n/2) M^n` in dimension `n`.
+
+For an invertible matrix, the norm of a column of the inverse transpose,
+multiplied by the absolute determinant, is bounded by the product of the
+original column norms with the corresponding column omitted.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Sections 9.1 and 9.5.
+-/
 
 public section
 

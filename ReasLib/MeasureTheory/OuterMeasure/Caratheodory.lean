@@ -15,6 +15,25 @@ public import Mathlib.MeasureTheory.Measure.Module
 public import Mathlib.MeasureTheory.Measure.OuterMeasure
 public import Mathlib.MeasureTheory.Measure.Sum
 
+/-!
+# Additivity and approximation for Carathéodory sets
+
+Intersecting an arbitrary set with a finite disjoint union of Carathéodory
+measurable sets splits its outer measure into a finite sum. The induced
+measure is countably additive on disjoint families of Carathéodory sets.
+
+Disjoint cover and finite approximation estimates pass from a generated
+σ-algebra to the Carathéodory σ-algebra when every Carathéodory set lies
+between two sets in the generated σ-algebra whose difference is null.
+The upper set preserves the excess-mass estimate for covers, and the lower
+set preserves the symmetric-difference estimate for finite approximations.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Chapter 7.
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 1.
+-/
+
 namespace MeasureTheory.OuterMeasure
 
 /-- A member of a pairwise disjoint family is disjoint from the union over a finite set of other

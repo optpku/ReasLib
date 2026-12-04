@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Set.Card
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
+
+/-!
+# Minimal covers for a unit-weight knapsack
+
+With `2m` unit-weight items and capacity `m - 1` for `m > 0`, the minimal covers
+are exactly the subsets of size `m`. The number of minimal covers is therefore
+`choose (2m) m`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 public section
 

@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Derived
 
+/-!
+# Restriction to the complement of principal opens
+
+A finite family of global functions determines a closed subset by their
+common vanishing. `pullbackFunctor` restricts scheme modules to this subset
+with the inverse-image structure sheaf. `sectionSumMap` sends a module
+morphism to the diagonal map on a finite direct sum, viewed in the category
+of modules on the underlying ringed space.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace

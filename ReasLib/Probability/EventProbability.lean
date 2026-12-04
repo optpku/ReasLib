@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Topology.UnitInterval
+
+/-!
+# Probabilities of indexed events
+
+A fixed probability measure assigns each event a real probability in
+`[0, 1]`. Applying this assignment to an indexed family gives a
+unit-interval-valued function of the index. If the family increases
+by set inclusion, its probability function is monotone.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 @[expose] public section
 

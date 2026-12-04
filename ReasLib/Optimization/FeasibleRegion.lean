@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -11,6 +17,21 @@ import Mathlib.Logic.Equiv.Set
 import Mathlib.Tactic.Ring
 import ReasLib.Optimization.Farkas
 import ReasLib.Set.FunctionLaws
+
+/-!
+# Feasible regions for mixed-integer linear systems
+
+A two-block system `A x + G y ≤ b` defines a mixed polyhedron. With
+nonnegativity on both blocks, its mixed-integer feasible set is the intersection
+of its LP relaxation with the lattice that requires integrality of `x`.
+Concatenating the two coefficient blocks identifies mixed polyhedra with ordinary
+polyhedra in the flattened coordinates, for real as well as rational data.
+
+The file also characterizes containment of a nonempty mixed polyhedron by
+nonnegative row multipliers and defines mixed-integer linear representability by
+projection. A separate projection formula describes the elimination of a
+nonnegative real block from an equality system by multiplier inequalities.
+-/
 
 open scoped IntegerVectorNotation Matrix MixedIntegerNotation
 

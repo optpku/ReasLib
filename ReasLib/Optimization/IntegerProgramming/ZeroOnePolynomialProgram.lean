@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
+
+/-!
+# Binary polynomial programs
+
+A binary polynomial program has a real multivariate polynomial objective and
+finitely many polynomial equality constraints. Its feasible set consists of
+vectors with coordinates in `{0, 1}` on which every constraint polynomial vanishes.
+The module defines objective evaluation and characterizes the attained objective
+values by the existence of a feasible binary vector with that value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.12.
+-/
 
 public section
 

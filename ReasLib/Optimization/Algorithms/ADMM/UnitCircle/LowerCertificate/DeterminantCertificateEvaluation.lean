@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -9,6 +10,16 @@ module
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantChebyshevEvaluation
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantPowerCoefficients
 import Mathlib.Data.Rat.Cast.CharZero
+
+/-!
+# Evaluating the determinant certificates
+
+For each endpoint, equality of the monomial coefficients in degrees 0 through
+512 identifies the direct Chebyshev expansion with the scaled integer
+coefficients of the interval certificate. Canceling the common scale then gives
+equality of the real polynomial associated to the Laurent determinant and the
+rational certificate polynomial at every real input.
+-/
 
 public section
 

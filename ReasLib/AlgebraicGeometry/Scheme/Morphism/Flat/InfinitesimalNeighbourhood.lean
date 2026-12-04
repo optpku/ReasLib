@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.InfinitesimalNeighbourhood
 public import ReasLib.RingTheory.Flatness.QuotientPowers.LocalCriterion
 
+/-!
+# Flatness and infinitesimal neighbourhoods
+
+This module re-exports Noetherian scheme theory and pointwise flatness for scheme morphisms.
+It also brings together the construction of infinitesimal neighbourhoods of immersions
+via powers of their defining ideal sheaves and local flatness criteria based on
+quotients by ideal powers.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

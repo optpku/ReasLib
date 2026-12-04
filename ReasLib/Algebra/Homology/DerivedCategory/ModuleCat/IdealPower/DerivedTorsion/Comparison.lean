@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Deri
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Torsion
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Comparison
 
+/-!
+# Derived torsion and torsion cohomology
+
+This module re-exports the derived ideal-power torsion construction and the inclusion
+of the full subcategory of derived modules with ideal-power-torsion cohomology. It also
+re-exports the general comparison from the derived category of a weak Serre subcategory
+to the full subcategory defined by cohomology in that class.
+-/
+
 @[expose] public section
 
 open CategoryTheory

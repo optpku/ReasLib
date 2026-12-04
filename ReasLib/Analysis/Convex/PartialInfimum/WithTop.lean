@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -8,6 +9,21 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 
 public import ReasLib.Analysis.Convex.PartialInfimum
 public import ReasLib.Analysis.Convex.WithTopFunction
+
+/-!
+# Convexity of partial infima for functions with value +∞
+
+For a convex feasible set in a product space, take the infimum of an objective
+over the second coordinate at each fixed first coordinate. An objective with
+values in `WithTop ℝ` is viewed in `EReal` so that empty and unbounded-below
+fibers have their usual infinite infima. If the real part of the objective is
+convex on its effective domain, the real part of the partial infimum is convex
+on each convex set of first coordinates where the infimum is finite.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 public section
 

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.BirkhoffSum.Basic
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+
+/-!
+# Integrability of Birkhoff sums
+
+The sum of the first `n` observations along an orbit of a measure-preserving
+self-map is integrable whenever the real-valued observable is integrable.
+The successor recursion adds the initial observation to the shorter sum
+started at the next point of the orbit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

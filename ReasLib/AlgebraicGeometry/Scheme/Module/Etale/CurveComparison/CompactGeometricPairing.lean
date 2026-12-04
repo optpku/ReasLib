@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AmbientDerivedComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactFiniteInput
 
+/-!
+# Compact homology and geometric étale cohomology of curves
+
+This module re-exports the ambient derived comparison interfaces for smooth,
+geometrically connected curves, including geometric sections and the
+acyclicity and resolution tools for comparing derived functors. It also
+exposes the compact homology pairing interfaces for finite coefficients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

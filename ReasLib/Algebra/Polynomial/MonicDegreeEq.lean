@@ -8,6 +8,16 @@ module
 
 public import Mathlib.Algebra.Polynomial.Monic
 
+/-!
+# A monic binomial of prescribed positive degree
+
+For a positive integer `d` and an element `a` of a commutative ring,
+`Polynomial.MonicDegreeEq.binomial` bundles `X ^ d - C a` as a polynomial of
+prescribed monic degree. Its coefficient at `d` is `1`, and every coefficient
+above `d` vanishes. Coercing the bundled polynomial back to the polynomial ring
+recovers the original binomial.
+-/
+
 @[expose] public section
 
 open Polynomial

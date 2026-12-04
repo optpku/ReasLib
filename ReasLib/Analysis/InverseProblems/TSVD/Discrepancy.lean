@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.PNat.Notation
 public import ReasLib.Analysis.InverseProblems.TSVD.Objective
+
+/-!
+# The discrepancy principle for TSVD
+
+At a positive sample size `n`, a truncation index is a discrepancy choice if it
+lies between zero and `n` and its squared data residual divided by `n` equals
+the noise variance `σ ^ 2`. A discrepancy family satisfies this condition at
+every positive sample size.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

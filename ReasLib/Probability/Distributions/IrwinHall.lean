@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -13,6 +14,16 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# The Irwin–Hall distribution function
+
+This file computes the probability that the sum of `m` independent uniform
+coordinates on `[0, 1]` is at most a nonnegative threshold `t`. The result is
+the alternating sum of `(-1)^k (m.choose k) (t - k)^m / m!` for
+`0 ≤ k ≤ ⌊t⌋`. Inclusion-exclusion on the unit cube expresses the sublevel
+volume in terms of translated simplices.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawObservable
@@ -18,6 +24,19 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic drift of the two-leg center displacement
+
+The normalized center bracket combines the first eigenframe with the two
+radius-normalized displacements. A signed-frame certificate identifies this
+bracket with the raw low-coordinate displacement after scaling. The canonical
+bracket germ then gives the quadratic drift of the physical displacement.
+
+On a common neighborhood of radius zero in the bounded parameter set, the
+remainder is at most a constant times `G * |b| * |r| ^ 3`, where `G` is the
+positive displacement scale and `b` is the mixed control.
+-/
 
 public section
 

@@ -14,6 +14,14 @@ public import ReasLib.RingTheory.GradedAlgebra.GeneratedBy
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.Triple
 
+/-! # Imports for the relative Proj functor
+
+This module re-exports the relative Proj triples and the affine étale site of an
+algebraic space. It also makes available graded algebra and graded monoid theory,
+including quasi-coherence for graded algebra sheaves and generation of a graded
+algebra by a single homogeneous component.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry

@@ -16,6 +16,19 @@ public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
 
+/-!
+# Small étale sheaf constructions for vanishing cycles
+
+This module sets up abelian sheaves on the small étale site and their unbounded
+derived category. Global sections are evaluation at the identity étale object,
+and `unitToPullback` compares that object with the base change of the target's
+identity object along a scheme morphism.
+
+The predicate `InducedStrictHenselizationTriangle` expresses that a map between
+chosen strict henselizations at a geometric point and its image commutes with
+the structural maps over the original scheme morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

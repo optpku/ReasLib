@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.AcceleratedDual
 public import ReasLib.Optimization.Proximal.Separable
+
+/-!
+# Fast dual block proximal gradient
+
+For a strongly convex primal term with modulus `σ` and `p` dual blocks, the parameter
+`p / σ` bounds the Lipschitz constant of the smooth dual term induced by the diagonal map.
+A fast trajectory forms a primal maximizer from the extrapolated blocks, updates each
+dual block by a proximal condition, and applies the accelerated momentum recurrence.
+Separability assembles the coordinate updates into a single proximal step on the product space.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 

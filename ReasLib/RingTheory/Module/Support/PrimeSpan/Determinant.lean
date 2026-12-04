@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Module.FiniteLength.Determinant
 public import ReasLib.RingTheory.Module.Support.PrimeSpan
 public import Mathlib.RingTheory.Localization.Module
 
+/-!
+# Finite-length determinants and prime localization
+
+This module reexports the determinant-space construction for a finite-length
+module over a local ring. The construction uses symbols over the residue field
+with relations for dependent entries, unit changes, and admissible adjacent
+swaps. The module also reexports prime-span and module localization imports.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -8,6 +14,24 @@ public import ReasLib.Probability.Process.Filtration
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import ReasLib.Analysis.Convex.Abs
+
+/-!
+# Basic martingale and submartingale lemmas
+
+This module develops the calculus of martingales, submartingales, and supermartingales.
+It gives one-step tests in discrete time, reindexing along monotone time maps, and
+restriction to smaller filtrations when the process remains adapted. Conditional Jensen's
+inequality supplies submartingales from convex transforms, including absolute powers
+under the relevant integrability assumptions.
+
+The module also relates expectations to the martingale inequalities, treats centering at
+time zero, constructs extensions with a value at infinity using conditional expectations,
+and proves uniform integrability for real backward martingales.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 9, 11, and 12.
+-/
 
 open ProbabilityTheory
 open scoped ProbabilityTheory

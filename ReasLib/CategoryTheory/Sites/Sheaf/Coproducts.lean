@@ -10,6 +10,16 @@ public import Mathlib.CategoryTheory.Sites.Preserves
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.Algebra.Category.Grp.Limits
 
+/-!
+# Sheaves and coproducts on a site
+
+This module re-exports Mathlib's theory of category-valued sheaves and the limits of groups
+and commutative groups, including their additive versions. It also re-exports criteria for
+a presheaf of types to take an initial object to a terminal object and disjoint coproducts
+to products. These criteria use the sheaf condition for the empty presieve and for the
+presieve of coproduct inclusions, respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

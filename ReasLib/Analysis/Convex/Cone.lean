@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yuhao Jiang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Join
@@ -9,6 +15,23 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Topology.Defs.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import ReasLib.Analysis.Convex.Cone.Span
+
+/-!
+# Cones and convex cones
+
+The predicates in this module describe cones, salience and solidity. On real
+coordinate spaces, a convex cone is equivalently a set closed under addition and
+positive scaling. Intersections preserve this property, and a cone containing zero
+is closed under nonnegative scaling.
+
+For a convex cone containing zero, differences of cone elements give both the
+linear and affine spans. The intersection with its negative is its largest linear
+subspace. The convex join of two cones containing zero is their Minkowski sum.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 2.
+-/
 
 @[expose] public section
 

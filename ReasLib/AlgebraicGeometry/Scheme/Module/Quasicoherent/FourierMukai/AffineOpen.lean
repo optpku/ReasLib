@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.AffineOpenCo
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Naturality
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
 
+/-!
+# Affine-open tools for quasi-coherent modules
+
+This module re-exports tools for open immersions, quasi-coherent pushforward,
+and stalks, alongside naturality for functors restricted to full subcategories.
+It also makes available the affine diagonal criterion for affineness of a
+morphism from an affine scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

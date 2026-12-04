@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.NormalizedSequence
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 
+/-!
+# Imports for finite normalized blowup sequences
+
+This module re-exports the normalized blowup sequence interface and the reduced
+induced scheme structure on the closure of a point. The latter includes the
+closed immersion into the ambient scheme and the maps induced by scheme
+morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Hyperplane
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
+
+/-!
+# Nearest points on hyperplanes
+
+A level set `{z | ⟪z, u⟫_ℝ = η}` with nonzero normal `u` is a translate of
+the kernel of its defining functional. In a real Hilbert space this hyperplane
+is Chebyshev, so each point has a unique nearest point on it. The projection
+adds `((η - ⟪x, u⟫_ℝ) / ‖u‖ ^ 2) • u` to `x`, and the distance to that
+projection is `|⟪x, u⟫_ℝ - η| / ‖u‖`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 3.
+-/
 
 universe u
 

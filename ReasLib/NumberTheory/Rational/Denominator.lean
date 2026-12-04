@@ -21,6 +21,19 @@ public import Mathlib.Tactic.NormNum
 
 public import Mathlib.RingTheory.Localization.Rat
 
+/-!
+# Reduced denominators of rational numbers
+
+A rational number is an integer exactly when its reduced denominator is one.
+Multiplying a rational by any natural multiple of its denominator also gives
+an integer, with the equality stated after casting to the reals.
+
+For a fixed bound on the reduced denominator, there are only finitely many
+rationals in the closed unit interval. Their numerators lie between zero and
+their denominators, so bounded pairs of integers suffice to enumerate them.
+The same finiteness result holds for their images in the real unit interval.
+-/
+
 public section
 
 /-- A natural multiple of a rational number is an integer cast whenever the rational denominator divides the multiplier. -/

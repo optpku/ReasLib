@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# Stagewise lower bounds for a terminal objective
+
+If the terminal objective agrees with a stage objective on that stage's set,
+a lower bound on the stage objective also bounds the terminal objective at
+the stage iterate. The result applies in particular when the lower bound is
+an attained stage minimum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 2.
+-/
 
 public section
 

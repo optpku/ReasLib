@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Comparison
 
+/-!
+# Étale relocalization and ph comparison imports
+
+This module gathers the small-to-big étale relocalization imports and the
+comparisons for the ph topology. The latter include the functor that takes an
+fppf sheaf to the ph sheafification of its underlying presheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory

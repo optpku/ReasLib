@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
 
+/-!
+# Linearity for module sheaves over a field
+
+This module re-exports coherence and linear global sections for ringed-space
+modules, together with the comparison between scheme and ringed-space modules.
+For a scheme over a field, the structure morphism induces an algebra over the
+field on the ring of global functions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

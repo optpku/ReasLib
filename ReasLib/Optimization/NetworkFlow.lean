@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -8,6 +14,21 @@ public import Mathlib.Data.Finset.Dedup
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Tactic.MkIffOfInductiveProp
+
+/-!
+# Directed network flows and circulations
+
+Tail and head maps index arcs in a directed network. The module defines
+incoming and outgoing sums and the circulation cone of nonnegative arc
+vectors whose incoming and outgoing flows agree at each vertex. It also
+defines circuits and their characteristic vectors, and proves that a
+simple circuit has exactly one entering and one leaving arc at each
+incident vertex.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 4.3.
+-/
 
 open scoped BigOperators
 

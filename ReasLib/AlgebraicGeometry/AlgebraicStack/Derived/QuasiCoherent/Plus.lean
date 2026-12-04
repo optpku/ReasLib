@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient.Factorization.Exact
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Derived.QuasiCoherent
 
+/-!
+# Bounded-below derived categories with quasi-coherent cohomology
+
+This module sets up the context for the bounded-below parts of `DerivedLQCohFbc`
+and `DerivedQCoh` on algebraic stacks. Boundedness below imposes vanishing of
+cohomology in all sufficiently negative degrees. The imports provide tools for
+imposing cohomological conditions and comparing the resulting bounded-below
+categories with their unbounded counterparts.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack CategoryTheory

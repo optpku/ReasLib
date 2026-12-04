@@ -10,6 +10,24 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Final
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
+
+/-!
+# Pointwise left Kan extensions on slice categories
+
+For `F : C ⥤ D` and `U : Over (F.obj V)`, `overKanForget` sends a
+costructured arrow indexing the slice extension at `op U` to its underlying
+costructured arrow indexing the extension along `F.op` at `op U.left`.
+If both categories have binary products and `F` preserves them, taking the
+product of a source object with `V) defines a left adjoint to
+`overKanForget`. Hence the forgetful functor is final.
+
+When the pointwise left Kan extensions exist, finality identifies their
+colimits at each slice object. These identifications assemble into
+`overKanIso`, which compares extending a contravariant functor along the
+opposite of the induced slice functor with extending along `F.op` and
+then restricting to the target slice.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 noncomputable section

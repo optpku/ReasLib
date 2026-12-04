@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Field.Rat
@@ -8,6 +14,21 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import ReasLib.LinearAlgebra.Matrix.ColumnHermite
 public import ReasLib.Optimization.IntegerProgramming.RationalLinearSystem
+
+/-!
+# Integer solutions from column Hermite form
+
+Under a right-unimodular change of variables, the coefficient matrix
+has an invertible leading block `D` followed by zero columns. The equation
+has an integer solution exactly when the forced leading coordinates
+`D⁻¹ b` are integral. In that case, appending any integer tail and applying
+the unimodular change of variables parametrizes all integer solutions.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.5.2.
+-/
 
 public section
 

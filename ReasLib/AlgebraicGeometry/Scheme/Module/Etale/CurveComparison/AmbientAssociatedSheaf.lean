@@ -14,6 +14,15 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.RingTheory.Finiteness.Basic
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Acyclicity
 
+/-!
+# Inputs for ambient associated étale sheaves
+
+This module re-exports the associated sheaf construction on the small étale
+site and acyclicity results for modules with open stabilizers. It also collects
+site limits, skyscraper sheaves at points of a site, open subgroups, quotient
+group actions, and ring finiteness.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme

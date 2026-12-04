@@ -9,6 +9,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fiel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricProjectiveChain
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGeometricDualCochainComparison
 
+/-!
+# Field and geometric character comparisons
+
+This module re-exports the field character cochain setup, the projective
+chain setup for finite discrete coefficients, and the geometric dual cochain
+comparison for finite rings. These imports bring together the field and
+geometric sides of the character comparison for curves with possibly
+noncommutative coefficients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

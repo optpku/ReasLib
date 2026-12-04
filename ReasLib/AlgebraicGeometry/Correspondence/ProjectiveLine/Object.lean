@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Correspondence.Category
 public import ReasLib.AlgebraicGeometry.Correspondence.ProjectiveLine
 
+/-!
+# The projective line in correspondence geometry
+
+This module brings together Chow and graph correspondence imports with the geometry
+of the projective line over a field. The projective-line imports provide its
+self-product over the field and the constant endomorphism associated to a rational
+point.
+-/
+
 @[expose] public section
 
 open CategoryTheory

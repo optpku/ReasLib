@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Module.RelativeDualizing.Product
 public import ReasLib.RingTheory.Kaehler.NoetherDifferent.BaseChange
 public import ReasLib.RingTheory.Kaehler.NoetherDifferent.Prod
 
+/-!
+# Base-change and product imports for the Noether pairing
+
+This module collects the relative dualizing and Noether different imports
+for scalar extension and finite products. The exports include the canonical
+algebra map from a base-changed finite model, componentwise algebra structures
+on products, and tensor-product constructions for both operations.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

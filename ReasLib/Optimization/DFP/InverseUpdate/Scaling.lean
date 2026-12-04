@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.InverseUpdate.QuadraticForm
+
+/-!
+# Scaling the inverse DFP secant pair
+
+Multiplying both secant vectors by a common nonzero scalar leaves the
+inverse DFP update unchanged. The two denominators scale by the square of
+that scalar, which preserves their nonvanishing and the sign of the
+secant curvature. The file also records the rescaled secant equation and
+positive definiteness of the update under positive curvature.
+-/
 
 public section
 

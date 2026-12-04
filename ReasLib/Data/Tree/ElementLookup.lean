@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import Mathlib.Data.List.GetD
+
+/-!
+# Element lookup in binary trees
+
+Flattening a lookup tree lists its leaf values from left to right. The
+validity check verifies recursively that each node stores the number of
+leaves in its left subtree as its split index. At every in-bounds index of
+a valid tree, lookup agrees with lookup in the flattened list.
+-/
 
 @[expose] public section
 

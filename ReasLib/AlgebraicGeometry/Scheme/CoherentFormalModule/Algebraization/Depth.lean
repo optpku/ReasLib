@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import Mathlib.CategoryTheory.EssentialImage
 
+/-!
+# Depth and completion in algebraization
+
+This module collects coherent completion and its local depth infrastructure along
+with the Noetherian property of open subschemes. It also re-exports dualizing
+complexes, vanishing bounds for local cohomology, and the categorical essential
+image used to express when objects arise from a functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory

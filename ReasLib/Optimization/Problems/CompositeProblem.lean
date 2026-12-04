@@ -16,6 +16,22 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.Subdifferential.Bounded
 
+/-!
+# Composite minimization problems
+
+The objective is the pointwise sum of two extended-real functions. The
+convex and mirror-descent models package a nonempty optimal set and its
+optimal value, with the mirror-descent model also bounding subgradients of
+the first term on the domain of the second. The smooth model requires a
+Lipschitz gradient on the domain of the nonsmooth term and includes a
+conversion from constrained convex minimization using the feasible-set
+indicator.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 9 and 10.
+-/
+
 @[expose] public section
 
 universe u v

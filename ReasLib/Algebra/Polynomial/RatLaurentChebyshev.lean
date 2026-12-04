@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatLaurent
 public import ReasLib.Analysis.SpecialFunctions.Chebyshev
 public import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
+
+/-!
+# Chebyshev polynomials for Laurent values on the unit circle
+
+For a Laurent term with rational coefficient `c` and integer exponent `m`,
+the real and imaginary polynomials contribute `c * T_m` and `c * U_(m-1)`,
+respectively. At a complex point `z` of norm one, both polynomials are evaluated
+at `z.re`, and the imaginary value has the additional factor `z.im`.
+
+Permuting terms preserves the real polynomial. The terms at opposite nonzero
+exponents contribute through the sum of their coefficients because
+`T_(-m) = T_m`.
+-/
 
 @[expose] public section
 

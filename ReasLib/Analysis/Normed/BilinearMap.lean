@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Tactic.Ring
+
+/-!
+# Continuity of real bilinear maps
+
+Continuity at the origin of the uncurried map is equivalent to joint continuity
+and to a global bound of the form `‖T x y‖ ≤ C * ‖x‖ * ‖y‖`. These conditions
+also characterize bounded bilinear maps and give a curried continuous linear
+map. The norm bound allows limits to pass through bilinear evaluation for
+pairs of convergent nets.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 public section
 

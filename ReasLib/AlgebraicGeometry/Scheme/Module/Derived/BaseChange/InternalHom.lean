@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.BaseChange
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 public import ReasLib.CategoryTheory.Monoidal.Closed.PullbackComparison
 
+/-!
+# Background for base change of derived internal Hom
+
+This module re-exports derived tensor products and derived base change for
+scheme modules. It also collects functoriality and the pullback comparison
+for internal Hom in closed monoidal categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Smooth
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Basic
+
+/-!
+# Strong limiting subgradients near a differentiable point
+
+Suppose a real-valued function has a Fréchet derivative in a neighborhood
+of a point and the derivative field is norm-continuous at that point.
+Then the strong limiting subdifferential is the singleton containing the
+base derivative. Along any sequence witnessing a limiting subgradient,
+the Fréchet subgradients eventually equal the derivatives at the
+corresponding points and hence converge to the base derivative.
+-/
 
 @[expose] public section
 

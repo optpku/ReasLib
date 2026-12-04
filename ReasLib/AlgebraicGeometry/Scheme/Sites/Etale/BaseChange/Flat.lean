@@ -11,6 +11,16 @@ public import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 
+/-!
+# Étale covers with geometrically connected factorizations
+
+For a morphism `X ⟶ S`, `HasConnectedFactorizationCover` requires every small
+étale object over `X` to admit an étale cover whose members factor over `S`
+through small étale objects over `S`. The map from each cover member to the
+corresponding object over `S` is quasi-compact and has geometrically connected
+fibers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

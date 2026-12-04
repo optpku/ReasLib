@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.PureInjective.Copresentation
 public import ReasLib.Algebra.Homology.CochainComplex.UniversallyExactCoresolution
 
+/-!
+# Pure injective coresolutions of modules
+
+A pure injective coresolution of a module over a commutative ring is an augmented
+nonnegative cochain complex with pure injective terms whose augmented sequence
+remains exact after tensoring with any module. The constructor takes tensor-stable
+injectivity of the augmentation and range–kernel equalities after tensoring.
+Forgetting termwise pure injectivity gives the underlying universally exact coresolution.
+-/
+
 @[expose] public section
 
 open CategoryTheory

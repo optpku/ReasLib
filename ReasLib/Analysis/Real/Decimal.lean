@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Real.OfDigits
@@ -8,6 +14,24 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Decimal expansions of real numbers
+
+The first `n` decimal places give a lower approximation with error at most
+`10⁻ⁿ`. Every digit stream determines a unique value in `[0, 1]`, and each
+point of `(0, 1]` has a unique expansion when every lower bound is strict
+and the leading digit is zero. The closed bounds agree with Mathlib's
+`Real.ofDigits` on the shifted stream.
+
+A decimal diagonal construction produces a point outside any sequence in
+`(0, 1]`. The digits of a rational point in that interval are eventually
+periodic.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 1.5.
+-/
 
 open Filter
 open scoped BigOperators

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,23 @@ module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Operations
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Ext
+
+/-!
+# Separating coefficient changes in finite Taylor jet composition
+
+The degree-n coefficient of a composite is a sum over ordered compositions of n.
+At positive degree, changing only the inner coefficient of degree n contributes
+through the single block of size n, with the outer linear coefficient acting on
+the change. Changing only the outer coefficient of degree n contributes through
+the n blocks of size one, applying the change to the inner linear coefficient
+in every slot.
+
+Replacing selected coefficients isolates these two contributions from changes in
+lower degrees. The resulting identities give operator norm and repeated-input
+bounds at any positive retained degree, including estimates for nested composition
+with product-valued jets and scalar reparametrizations.
+-/
+
 public section
 
 namespace FiniteTaylorJet

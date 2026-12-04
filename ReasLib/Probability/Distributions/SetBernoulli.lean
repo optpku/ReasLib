@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -7,6 +13,20 @@ public import ReasLib.Probability.Independence.Blocks
 import Mathlib.Probability.Independence.InfinitePi
 import ReasLib.Analysis.Real.UnitInterval
 meta import Mathlib.Tactic.FinCases
+
+/-!
+# Finite patterns under set-Bernoulli laws
+
+Under a set-Bernoulli law, membership coordinates in a block are independent
+of those in its complement. Consequently, deleting the block from the random
+set gives events that factor against prescribed patterns inside the block.
+For a parameter strictly between zero and one, every pattern on a finite
+block of the underlying set has positive probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

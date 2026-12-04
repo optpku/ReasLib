@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Analysis.Convex.Cone.Extension
+
+/-!
+# Subdifferentials under affine precomposition
+
+The dual of the linear part of an affine map pulls subgradients of an
+extended-real function back to subgradients of the composition. For a
+convex function, this inclusion is an equality when the source space is
+finite-dimensional and the image point lies in the interior of the
+finite domain. The reverse inclusion uses annihilation of the kernel
+and extension of a functional dominated by the directional derivative.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

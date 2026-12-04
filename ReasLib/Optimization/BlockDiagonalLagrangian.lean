@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.WithTop
@@ -9,6 +15,23 @@ import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Tactic.Push
 public import ReasLib.Data.Finset.PiSup
 public import ReasLib.Optimization.DantzigWolfe
+
+/-!
+# Lagrangian relaxation with block-diagonal constraints
+
+Dualizing the coupling inequalities separates the binary maximization
+over the finite feasible pattern sets of the blocks. At a fixed
+nonnegative multiplier, the relaxation value is the multiplier paired
+with the coupling right-hand side plus the sum of the block suprema for
+the reduced objectives. Values in `WithBot ℝ` account for empty pattern
+sets. The dual value is the infimum of the separated expression over
+nonnegative multipliers.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 8.5.
+-/
 
 open scoped BigOperators Matrix
 

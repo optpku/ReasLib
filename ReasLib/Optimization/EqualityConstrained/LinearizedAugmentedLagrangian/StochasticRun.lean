@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -13,6 +14,19 @@ public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.PositivePenaltyParameters
 public import ReasLib.Optimization.Algorithms.SPIDER
+
+/-!
+# Stochastic linearized augmented Lagrangian trajectories
+
+`TrajectoryData` records the oracle samples and the primal-dual iterates for a
+fixed-penalty run. Each step minimizes the model with a clipped SPIDER gradient
+estimate. The record includes measurability and independence of the pre-batch
+state from the fresh samples.
+
+The module defines the mean squares of the gradient error and the primal step.
+It also relates almost-sure prefix admissibility to a pathwise admissible
+version and transports trajectories along measure-preserving maps.
+-/
 
 public section
 

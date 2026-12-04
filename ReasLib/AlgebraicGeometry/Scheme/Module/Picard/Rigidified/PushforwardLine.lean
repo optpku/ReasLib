@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Rigidified
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Prerequisites for pushforward in rigidified Picard theory
+
+This module re-exports the construction of a section for rigidifying a line bundle
+after base change, along with perfect pushforward for flat coefficients and the
+vector-bundle locus of a perfect complex. It also collects representability of
+morphism properties, smoothness, projectivity, and the geometry of curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

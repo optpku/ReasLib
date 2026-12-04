@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Correspondence.Graph
 public import ReasLib.AlgebraicGeometry.Correspondence.Transpose.Graph
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Proper
 
+/-!
+# Degrees for actions of transposed graphs
+
+The lemmas record the degree conversions for the pushforward and pullback
+actions of a transposed graph under Poincaré duality. They convert the input
+Chow degree `s` to the dual degree `d - s` in dimension `d` and show how
+the graph's degree shift gives the output dual degree `e - s` in
+dimension `e`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

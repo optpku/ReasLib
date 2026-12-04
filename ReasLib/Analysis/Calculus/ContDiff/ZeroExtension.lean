@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+/-!
+# Differentiating zero extensions across closed sets
+
+Extending a differentiable function by zero on a closed set commutes with
+taking the Fréchet derivative when the function is little-o of the distance
+to the set. For a function that is `C²` on the complement, little-o decay
+of the value relative to squared distance and of the first derivative
+relative to distance gives the corresponding second derivative identity.
+If the second derivative also tends to zero as the distance tends to zero
+from outside, the extension is globally `C²`.
+-/
 
 public section
 

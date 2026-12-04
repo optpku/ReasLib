@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Factorization
 public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Commutation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersection.Regular
 
+/-!
+# Imports for Gysin maps and intersection theory on regular schemes
+
+This module re-exports Gysin factorizations and the modules for bivariant
+composition and commutation. The intersection-theoretic imports include
+canonical Chern classes, rational vector-bundle K-theory, and the bound on
+Chern-character degrees supplied by finite Krull dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

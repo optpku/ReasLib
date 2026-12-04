@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.NormalCone.Inward
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# Inward normals to linear level sets
+
+At any point of a level set `L x = b` in a finite-dimensional real
+inner-product space, the inward normal cone is the range of the adjoint
+of `L`. Both signs of each kernel vector are feasible displacements, so a
+normal must be orthogonal to the kernel.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 variable {E F : Type*}
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.PushoutI
 public import ReasLib.GroupTheory.Coprod.TwoFactorFamily
+
+/-!
+# Two-factor amalgamated free products
+
+This file constructs the free product of two groups with subgroups identified
+along a specified isomorphism. It gives the embeddings of the factors, the
+map from the amalgamated subgroup, and evaluation of alternating words.
+
+Words of length at most one are reduced. In a longer reduced word, each
+syllable lies outside the image of the amalgamating map in its factor.
+For injective amalgamating maps, any nonempty reduced word represents a
+nonidentity element.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 4.
+-/
 
 @[expose] public section
 

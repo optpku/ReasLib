@@ -14,6 +14,17 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+/-!
+# Linear projection of a plane hypersurface
+
+For a bivariate polynomial `f` over a commutative ring `k`, the quotient by `(f)`
+is the coordinate ring of the plane hypersurface cut out by `f`.
+`MvPolynomial.linearFormAeval` is the pullback from the affine line for the
+projection given by a linear form. It evaluates a univariate polynomial at the
+class of `α * X 0 + β * X 1` in that quotient. The lemma
+`MvPolynomial.linearFormAeval_X` identifies the image of the univariate variable.
+-/
+
 @[expose] public section
 
 universe u

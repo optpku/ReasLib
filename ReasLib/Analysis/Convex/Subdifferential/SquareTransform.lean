@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.Positivity
@@ -6,6 +12,20 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Subgradients of the half-square transform
+
+For the transformed objective `f̂ = f² / 2`, a subgradient `g` at a
+point `x` with `f x ≥ 0` gives the transformed subgradient `f x • g`.
+Under the strict positivity condition on a set, the affine lower support
+for `f̂` can be strengthened by adding half the square of the original
+support slope `⟪g, y - x⟫` for points in that set.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 7.
+-/
 
 @[expose] public section
 

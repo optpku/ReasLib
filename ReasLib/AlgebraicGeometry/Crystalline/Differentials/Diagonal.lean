@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Differentials.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject.Quasicoherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.IdealSubobject.Kernel
 
+/-!
+# Diagonal and affine differential imports for the crystalline site
+
+This module combines the crystalline diagonal and affine differential
+imports with scheme-theoretic ideal sheaves and kernels on ringed spaces.
+The ideal-sheaf imports provide quasi-coherence and the kernel construction
+for maps of structure sheaves, the data used in a conormal description of
+differentials along a diagonal.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry.Scheme.Crystalline
 open CrystallineModuleSheaf DividedPowers DividedPowerScheme.RelativeDifferentials

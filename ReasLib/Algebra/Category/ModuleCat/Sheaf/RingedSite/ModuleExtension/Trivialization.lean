@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.Abelian.Extension.Ext
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension.IsoClass
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension.Trivial
 
+/-!
+# Split extensions and extension classes on ringed sites
+
+This module re-exports the biproduct construction used for trivial module
+extensions over a first-order thickening. It also exposes the abelian-category
+theory of fixed-endpoint extension classes, their Baer sum, and their
+identification with `Ext` in degree one, under which pullback and pushout act
+on the quotient and kernel endpoints, respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

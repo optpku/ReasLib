@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Matrix null-space correction
+
+`Matrix.nullSpaceCorrection` sends a seed matrix `V` to `(I - U Aᵀ) V` and fixes every
+seed whose columns lie in the kernel of `Aᵀ`. For the block row `Aᵀ = [B  N]` and
+the block column `U = [B⁻¹; 0]`, correcting the seed `[0; I]` gives `[-B⁻¹ N; I]`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 9.3.
+-/
 
 public section
 

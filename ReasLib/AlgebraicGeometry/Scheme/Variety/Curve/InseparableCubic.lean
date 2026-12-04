@@ -16,6 +16,18 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.RingTheory.RingHom.PurelyInseparable
 
+/-!
+# A projective cubic and its projection to the line
+
+This file constructs the cubic defined by `T₁²T₀ - T₂³ + aT₀³` over a field
+as the Proj of its graded coordinate ring. The quotient map gives a morphism
+to the projective plane, and the coordinates `(T₀ : T₁)` define a projection
+to the projective line because they have no common zero on the cubic.
+
+On the chart where `T₀` is nonzero, the dehomogenized equation is
+`x² - y³ + a`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

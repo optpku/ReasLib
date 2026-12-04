@@ -14,6 +14,15 @@ public import Mathlib.Algebra.Module.MinimalAxioms
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+/-!
+# Cohomology of modules on algebraic spaces over a field
+
+This module collects the sheaf cohomology and module theory used for algebraic spaces
+over the spectrum of a field. It re-exports modules on the small étale site, the algebra
+structure on global functions of a scheme over an affine base, and the Mathlib foundations
+for sheaf cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory

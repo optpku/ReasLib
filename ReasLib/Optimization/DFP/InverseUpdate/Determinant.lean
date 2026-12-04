@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Optimization.DFP.InverseUpdate
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+/-!
+# Determinant of the inverse DFP update
+
+For a positive definite matrix `H` and a secant pair `(s, y)` with positive
+curvature, the inverse DFP update multiplies `det H` by
+`(sᵀ y) / (yᵀ H y)`. The proof uses the matrix determinant lemma to reduce
+the two rank-one corrections to a two-by-two determinant.
+-/
 
 public section
 

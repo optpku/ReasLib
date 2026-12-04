@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.VagueConvergence
@@ -8,6 +14,19 @@ import Mathlib.MeasureTheory.Integral.CompactlySupported
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Topology.UrysohnsLemma
 import Mathlib.Tactic.Abel
+
+/-!
+# Polishness of the vague topology on Radon measures
+
+On a locally compact Polish metric space with its Borel σ-algebra, the space of
+Radon measures with the vague topology is Polish. Successive differences of
+continuous cutoffs for a compact exhaustion give compactly supported weights
+that embed each Radon measure into a sequence of finite measures.
+
+The range is closed in the countable product of finite-measure spaces. It consists
+of sequences satisfying compatibility equations that recover each coordinate by
+applying its weight to a finite sum of coordinates.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.DyadicIncrements
@@ -10,6 +16,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Dyadic tail bounds under the Kolmogorov condition
+
+The finite-interval Kolmogorov increment bound gives tail estimates for the error
+of right dyadic sampling and for increments between adjacent mesh points. A
+union bound over each mesh controls the event that some adjacent increment
+exceeds `2 ^ (-n * q)`. The real masses of these events decay geometrically and
+are summable when `q < β / α`, where `α` is the moment order and `1 + β` is the
+time exponent.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

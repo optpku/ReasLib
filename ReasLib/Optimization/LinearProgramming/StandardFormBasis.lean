@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Order.Hom.PowersetCard
 public import ReasLib.Optimization.LinearProgramming.StandardForm
+
+/-!
+# Bases for standard-form linear programs
+
+A basis selects an invertible square submatrix of the constraint matrix by
+choosing and ordering its columns. The associated basic solution solves the
+equality constraints on those columns and vanishes elsewhere, so its support
+columns are linearly independent. The module also defines the basis dual
+vector and reduced costs, and expresses basis optimality as simultaneous
+primal and dual feasibility.
+-/
 
 public section
 

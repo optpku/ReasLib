@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Moving
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.RegularLocus
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionCycle.Open
 
+/-!
+# Moving subvarieties and regular loci
+
+This module re-exports the interfaces for moving subvarieties by linear projection
+and studying regular loci of varieties. It also exposes the intersection-cycle
+interface for open subschemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Scheme Scheme.IdealSheafData TopologicalSpace

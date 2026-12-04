@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
@@ -9,6 +15,21 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.Semicontinuity.Basic
 public import ReasLib.MergeRecovery.Analysis.Convex.Function
 public import ReasLib.MergeRecovery.PrivateAccess
+
+/-!
+# Proximal mappings of radial functions
+
+For a proper lower semicontinuous convex scalar profile `g` that is infinite
+on negative inputs, the proximal set of `g ∘ norm` is determined by the
+scalar proximal set. At a nonzero base point `x`, each scalar proximal point
+at `‖x‖` gives a radius on the ray through `x`. At zero, every vector whose
+norm belongs to `prox[g] 0` is a proximal point. The space is assumed
+nontrivial so that every nonnegative radius is realized.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

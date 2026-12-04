@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.FinitePresentation
 
+/-!
+# Finite-type quasi-coherent subalgebras
+
+For a scheme `S`, `finiteTypeProperty` asks for an epimorphism from a
+finitely presentable object in the category of sheaves of commutative
+`𝒪_S`-algebras. For a quasi-coherent algebra sheaf `A`, this module singles
+out the subobjects of `A` whose carrier algebras are quasi-coherent and
+satisfy that finite-type condition.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.BaseChange.InternalHom
 public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Functoriality.Perfect
 
+/-!
+# Derived coextension, internal Hom, and perfectness
+
+This module reexports the internal Hom interface for base change of derived
+coextension. Its finiteness imports supply the tensor–internal Hom comparison
+maps and the associated notions of perfectness, pseudo-coherence, Tor amplitude,
+and injective amplitude.
+-/
+
 @[expose] public section
 
 noncomputable section

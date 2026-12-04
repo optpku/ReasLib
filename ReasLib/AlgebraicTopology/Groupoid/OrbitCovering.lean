@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
 public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.GroupTheory.GroupAction.Quotient
+
+/-!
+# Objects of an orbit covering of a groupoid
+
+The vertex group at `b` acts on arrows `b ⟶ x` by precomposition with inverse
+loops. For a subgroup `H` of the vertex group, the objects over `x` are the
+`H`-orbits of these arrows. The object type is the dependent sum of these
+quotients over all targets, and the projection sends an arrow's orbit to its
+target.
+-/
 
 @[expose] public section
 

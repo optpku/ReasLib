@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,19 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterTail
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterConvergence
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.FrameAngleDivergence
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointClusterSet
+
+/-!
+# Asymptotics of the two-phase DFP orbit
+
+For a sufficiently small initial scale on an invariant slow curve, the scale at
+cycle `j` is asymptotic to `((9 / 2) * j) ^ (-1 / 3)`. The amplitude converges
+to a positive limit, with an excess asymptotic to `13 / 3` times that limit and
+the current scale. Both the boundary and intermediate centers approach a common
+limit with cubic error in the scale. The lifted frame angle tends to minus
+infinity, and the endpoint cluster set is the circle with the limiting center
+and amplitude.
+-/
+
 public section
 
 open Filter

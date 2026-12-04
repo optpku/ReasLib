@@ -17,6 +17,18 @@ public import ReasLib.Algebra.Homology.CochainComplex.Truncate.Colimit
 public import ReasLib.Algebra.Module.LocalizedModule.Away.Cech.Koszul
 public import ReasLib.Algebra.Module.LocalizedModule.Away.Cech.Tensor
 
+/-!
+# Hom terms for the powered Koszul complex
+
+For a commutative ring `A` and a coefficient module `M`, the degree-`p` Hom
+term consists of linear maps from the `(p + 1)`st exterior power of `Fin r → A`
+to `M`. Signed complementation of the exterior basis identifies the
+`(r - p)`th exterior power with the dual of the `p`th exterior power for
+`p ≤ r`. The finite-free tensor–Hom equivalence then identifies the tensor
+product of `M` with that complementary exterior power with linear maps from
+the `p`th exterior power to `M`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape MonoidalCategory Set

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Pushforward
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.SiteSized
 
+/-!
+# Interfaces for derived crystalline pushforward
+
+This module reexports the evaluation interface for crystalline pushforwards
+together with right-derived direct image along morphisms of ringed topoi and
+restriction to localized ringed sites. It also provides access to sheaves of
+modules with section carriers in the universe of the site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

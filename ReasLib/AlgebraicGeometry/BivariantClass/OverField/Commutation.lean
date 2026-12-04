@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.OverField
 public import ReasLib.AlgebraicGeometry.BivariantClass.Commutation
 
+/-!
+# Bivariant class imports over a field
+
+This module re-exports the field-specific setting for bivariant classes and the
+general bivariant commutation interface. The field-specific imports cover
+cartesian squares over a field, fundamental classes in Chow groups, and exterior
+products.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

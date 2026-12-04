@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yi Yuan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -5,6 +11,19 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.MetricSpace.Contraction
+
+/-!
+# Lipschitz perturbations of the identity
+
+A perturbation that fixes the origin and is `1/2`-Lipschitz on an open
+Euclidean ball of radius `r` gives an injective map `x ↦ x + g x`. Its image
+contains the concentric open ball of radius `r / 2`. The range inclusion
+comes from solving for each preimage by a contraction on a smaller closed ball.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 6.6.
+-/
 
 namespace ReasLib
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib
 public import ReasLib.Optimization.FourierMotzkin
+
+/-!
+# Farkas certificates for finite linear systems
+
+A Farkas certificate for `A *ᵥ x ≤ b` is a nonnegative row multiplier
+that annihilates `A` and pairs negatively with `b`. Such a multiplier
+excludes feasibility. Over a linearly ordered field, Fourier–Motzkin
+elimination lifts a certificate from the reduced system and proves the
+converse by induction on the number of variables.
+
+The module also gives multiplier criteria for mixed systems, nonnegative
+solutions of equality systems, and strict homogeneous inequalities. For a
+nonempty inequality system, validity of an inequality is characterized by
+a nonnegative row multiplier.
+-/
 
 open scoped BigOperators Matrix
 

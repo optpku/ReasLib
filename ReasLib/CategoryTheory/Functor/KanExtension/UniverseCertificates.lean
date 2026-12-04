@@ -11,6 +11,21 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import Mathlib.CategoryTheory.Sites.LeftExact
 
+/-!
+# Universe bounds for Kan extensions and sheafification
+
+For a functor `F : C ⥤ D`, the maximum of the object and morphism universes
+of `C` and `D` bounds the structured-arrow categories used to compute
+pointwise right Kan extensions along `F.op`. At that value universe, both
+type-valued and ring-valued presheaves have pointwise right Kan extensions,
+and type-valued presheaves also have left Kan extensions. The forgetful
+functor from rings to types preserves these right Kan extensions by preserving
+the limits of the structured-arrow diagrams.
+
+For a Grothendieck topology on `C`, the maximum of the object and morphism
+universes of `C` suffices for type-valued sheafification.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 universe a b v w

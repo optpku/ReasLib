@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.CenteredTwoPoint
@@ -13,6 +19,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Mixtures of centered two-point laws
+
+Every mean-zero real probability law with finite second moment can be
+represented by mixing centered laws on pairs `(u, v)` with `u < 0 ≤ v`.
+The mixing law integrates the second moment `-u * v` of each component
+to give the second moment of the original law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 22.
+-/
 
 public section
 

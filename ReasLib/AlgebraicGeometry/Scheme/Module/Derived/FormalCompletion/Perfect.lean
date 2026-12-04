@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Cohe
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfect.InternalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Perfect.Tensor
 
+/-!
+# Formal completion and perfect complexes
+
+This module re-exports formal completion comparisons and the quasi-coherent homotopy
+limit construction for systems on infinitesimal thickenings. It also exports pushforward
+results involving derived tensor products and internal Homs with perfect complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

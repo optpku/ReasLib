@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism
 
+/-!
+# Ringed crystalline interfaces for open subschemes
+
+This module reexports the ringed crystalline morphism interface for work
+with open subschemes over a prime-local divided-power base. The interface
+includes ringed crystalline sites and the small Zariski site of a scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace

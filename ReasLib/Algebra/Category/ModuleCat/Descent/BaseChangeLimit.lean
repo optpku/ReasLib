@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Descent.UniversallyInjective
 public import ReasLib.LinearAlgebra.UniversallyInjective.FaithfullyFlat
 
+/-!
+# Base change and universal injectivity in module descent
+
+This module gathers constructions for extension of scalars and pushforward in
+module descent, together with results on universal injectivity. In particular,
+it re-exports the result that the algebra map of a faithfully flat algebra
+remains injective after tensoring with any module.
+-/
+
 @[expose] public section
 
 open CategoryTheory

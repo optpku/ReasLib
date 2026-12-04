@@ -17,6 +17,15 @@ public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Data.Set.Lattice.Order
 
+/-!
+# Imports for representability of Fitting loci
+
+This module re-exports the Fitting locus imports and pullback of modules to
+scheme charts. It also re-exports local generation by a fixed number of
+sections and finite local freeness of a fixed rank, the conditions on pulled
+back modules used to describe Fitting loci by their functors of points.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

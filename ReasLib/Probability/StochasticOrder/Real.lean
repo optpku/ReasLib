@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Coupling
@@ -6,6 +12,19 @@ import ReasLib.MeasureTheory.Measure.Stieltjes.Quantile
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.Linarith
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Ordered couplings of real laws from their quantiles
+
+If the CDF of `ν₂` is pointwise at most the CDF of `ν₁`, the corresponding quantile
+of `ν₁` is at most that of `ν₂` at each level in `(0, 1)`. Evaluating both quantiles
+at a common uniform level gives a coupling with marginals `ν₁` and `ν₂` that assigns
+probability one to pairs `(x, y)` with `x ≤ y`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

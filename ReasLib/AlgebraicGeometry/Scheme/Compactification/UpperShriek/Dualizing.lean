@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RelativeDualizing.ProperFlat
 
+/-!
+# Upper shriek and dualizing complexes
+
+This module re-exports the compactification construction of upper shriek
+and its flat-morphism theory. It also exposes locality for dualizing
+complexes and the theory of relative dualizing complexes for proper flat
+morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

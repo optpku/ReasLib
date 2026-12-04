@@ -20,6 +20,21 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+/-!
+# A plane model for a biquadratic affine curve
+
+Over `ℚ`, the source curve is cut out by
+`s ^ 2 = (r - 1) * (r - 2) * (r - 3)` and
+`t ^ 2 = (r + 1) * (r + 2) * (r + 3)`.
+Taking `x = r` and `y = s + t` gives the plane equation
+`y ^ 4 - 4 * x * (x ^ 2 + 11) * y ^ 2 + 144 * (x ^ 2 + 1) ^ 2 = 0`.
+
+The module presents the two coordinate rings and proves that the quartic vanishes under this
+substitution. It constructs the induced `ℚ`-algebra map from the plane coordinate ring to
+the source coordinate ring and composes it with the canonical map to the source ring's
+fraction-ring localization.
+-/
+
 @[expose] public section
 
 noncomputable section

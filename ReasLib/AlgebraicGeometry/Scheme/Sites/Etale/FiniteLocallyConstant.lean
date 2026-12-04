@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant.YonedaComparison
 
+/-!
+# Finite locally constant sheaves on the small étale site
+
+This module re-exports the finite étale representation and Yoneda comparison
+API for finite locally constant sheaves of types. It includes constructions
+for viewing affine opens of an étale test scheme and pullbacks of affine
+base opens as étale test objects.
+-/
+
 @[expose] public section
 
 open CategoryTheory

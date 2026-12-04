@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.GlobalSections.Abelian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.RightAdjoint
 
+/-!
+# Imports for boundedness of right adjoints on algebraic spaces
+
+This module re-exports cohomological criteria for boundedness in derived categories, the
+definitions of affine algebraic spaces and affine morphisms, and abelian-valued derived
+global sections. It also re-exports the imports for right adjoints on derived categories
+of complexes with quasi-coherent cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

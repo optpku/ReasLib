@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.ClosedImmersion
 
+/-!
+# Mayer–Vietoris tools for closed-immersion pushouts
+
+This module re-exports the closed-immersion pushout imports together with
+pullback of free sheaves of modules, short exact complexes, and finite locally
+free scheme morphisms. These are the geometric and sheaf-theoretic tools for
+studying exact sequences on a scheme glued along a common closed subscheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

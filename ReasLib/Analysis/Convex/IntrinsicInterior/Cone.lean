@@ -10,6 +10,22 @@ public import ReasLib.Analysis.Convex.Cone
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import Mathlib.Analysis.Convex.Cone.Closure
 
+/-!
+# Relative interiors of convex cones
+
+The relative interior of a Euclidean convex cone is invariant under
+strictly positive dilation. Both the relative interior and the closure
+can be bundled as convex cones. For a nonempty convex set, the relative
+interior of its positive conic hull consists of positive multiples of
+points in its relative interior. For a finite family of generators,
+a combination with strictly positive coefficients lies in the relative
+interior of the pointed cone they generate.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 6 and 18.
+-/
+
 public section
 
 noncomputable section

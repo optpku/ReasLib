@@ -19,6 +19,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.RelativeRestriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension
 
+/-!
+# Derived pushforward of perfect complexes
+
+This module collects perfect and relatively perfect complexes, coherent
+cohomology under derived pushforward, and the derived base-change comparison.
+It also reexports the theory of proper and flat morphisms, finite presentation,
+and the Tor-dimension conditions used to study perfectness over a base.
+-/
+
 @[expose] public section
 
 open CategoryTheory

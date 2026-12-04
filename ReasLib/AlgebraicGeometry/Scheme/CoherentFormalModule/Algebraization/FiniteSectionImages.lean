@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Algebraizati
 public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
 public import ReasLib.RingTheory.Topology.Adic.InverseLimit
 
+/-!
+# Section systems and the Mittag-Leffler condition
+
+This module re-exports the section systems used in canonical extension and the
+completion infrastructure for affine algebraization. It brings these together
+with the Mittag-Leffler condition on transition images and the filtration on
+an inverse limit given by the kernels of its projections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

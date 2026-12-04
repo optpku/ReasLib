@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Convex
@@ -8,6 +14,22 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Distance potentials and Fenchel conjugacy
+
+The distance potential of a set is half the difference between the squared
+norm and the squared distance to the set. For a nonempty set in a real inner
+product space, it is the supremum of the affine functions
+`x ↦ ⟪y, x⟫ - ‖y‖² / 2` indexed by points `y` of the set, which gives
+convexity. For a nonempty closed convex set in finite dimensions, the primal
+Fenchel conjugate is half the squared norm plus the extended indicator
+of the set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 2 and 4.
+-/
 
 @[expose] public section
 

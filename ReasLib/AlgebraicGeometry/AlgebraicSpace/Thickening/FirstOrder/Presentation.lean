@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafCompositio
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.CommRingHom
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FirstOrder
 
+/-!
+# Sheaf-theoretic tools for first-order thickenings
+
+This module collects the ringed-site and etale-site tools for studying
+first-order thickenings of algebraic spaces. The public imports cover the
+additive exact sequence of a kernel ideal, lifting ring sheaf maps through
+square-zero extensions, and sheaf cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

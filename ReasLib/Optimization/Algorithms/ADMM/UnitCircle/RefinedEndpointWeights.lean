@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.RationalData
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Data.Rat.BigOperators
 import Mathlib.Data.Rat.Cast.Order
+
+/-!
+# Lag weights for the refined ADMM endpoint
+
+Rows zero and one of the unit-circle symbol correspond to the finite-memory
+blocks `F` and `J`. Rational data with repeated signed lags are summed
+and cast to real backward and forward weights. The moment calculation
+tracks the sign convention and proves that the two rows have equal first
+moments.
+-/
 
 @[expose] public section
 

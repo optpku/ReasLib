@@ -9,6 +9,15 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Basic.Finite.Defs
 
+/-!
+# Complex arguments
+
+This module re-exports Mathlib's principal argument of a complex number,
+with values in `(-π, π]`, and its trigonometric and polar-coordinate
+identities. It also exposes the `Finite` and `Infinite` typeclasses
+and their basic equivalence lemmas.
+-/
+
 @[expose] public section
 
 universe u

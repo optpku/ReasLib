@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.ConditionalLExpectation
@@ -5,6 +11,20 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.LebesgueBoch
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower conditional expectation
+
+The extended-real function `lowerCondExp` subtracts the conditional
+Lebesgue expectation of the negative part from that of the positive
+part. On a probability space an integrable negative part ensures that
+the result lies in `(-∞, ∞]` almost surely.
+
+The lower conditional expectation is monotone and agrees almost surely
+with ordinary conditional expectation on integrable functions. It is
+also the almost-sure limit along increasing integrable approximations
+bounded below by the negative of the limit function's negative part.
+-/
 
 public section
 

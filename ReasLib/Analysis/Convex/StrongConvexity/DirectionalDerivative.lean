@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -13,6 +14,16 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Topology.Algebra.ContinuousAffineMap
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Directional lower bound for strongly convex functions
+
+At an interior point of a strongly convex domain, the right directional
+derivative toward a feasible point gives a first-order lower bound with
+an additional quadratic term. Subtracting a quadratic from the restriction
+to the line reduces the bound to the comparison between a right derivative
+and a secant slope of a convex function.
+-/
 
 universe u
 

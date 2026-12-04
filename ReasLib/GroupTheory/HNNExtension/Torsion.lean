@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.HNNExtension
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Data.PNat.Basic
 import Mathlib.Data.List.Chain
+
+/-!
+# Torsion in HNN extensions
+
+Every element of finite order in an HNN extension is conjugate to an
+element of the base group. The proof reduces by conjugation to a cyclically
+reduced word and uses the normal form to show that a nonempty cyclically
+reduced sequence of stable-letter syllables stays nontrivial under positive
+powers. In particular, any exact positive order realized in the extension
+is realized in the base group.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 4.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Optimization.Proximal.Indicator
+
+/-!
+# Moreau envelope of a convex set indicator
+
+For a nonempty closed convex set in a complete real inner product space,
+the metric projection minimizes the indicator plus the quadratic penalty.
+Since the indicator vanishes there, its Moreau envelope at `x` is the
+squared distance from `x` to the set divided by `2 μ`, where `μ > 0`
+is the envelope parameter.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

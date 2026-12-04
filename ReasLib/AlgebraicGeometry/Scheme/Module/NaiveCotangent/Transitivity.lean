@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent.Transitivity
 
+/-!
+# Transitivity for naive cotangent complexes
+
+This module re-exports the naive cotangent complex and the ringed-space
+transitivity constructions. For composable maps `X ⟶ Y ⟶ Z`, the latter
+provide the tower of inverse-image structure sheaves on `X` and identify
+the iterated inverse image from `Z` with the inverse image along the
+composite.
+-/
+
 @[expose] public section
 
 open CategoryTheory

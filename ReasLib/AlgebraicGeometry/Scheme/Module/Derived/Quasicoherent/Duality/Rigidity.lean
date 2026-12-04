@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Tens
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Topology
 
+/-!
+# Rigidity tools for derived quasicoherent duality
+
+This module reexports derived pullback, the structure sheaf in degree zero,
+and derived tensoring with a fixed right factor for complexes with
+quasicoherent cohomology. It also imports the right adjoint interface for
+derived pushforward and the topological consequences of finite presentation.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

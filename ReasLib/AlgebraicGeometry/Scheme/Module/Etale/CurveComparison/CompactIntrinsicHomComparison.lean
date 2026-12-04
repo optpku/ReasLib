@@ -17,6 +17,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Exac
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCharacterEndpoint
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricCharacterPairing
 
+/-!
+# Derived Hom and character pairings for geometric curves
+
+The imports collect injective and projective resolution interfaces for
+comparing compact chains with derived Hom on the small étale site, along with
+the normalized trace and geometric character pairing interfaces. The local
+instance records that the cardinality of the finite coefficient ring is
+nonzero, as needed for coefficients modulo that cardinality.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+
+/-!
+# Measurable test functions
+
+This module bundles two classes of tests on a measurable space. Nonnegative tests take
+values in the extended nonnegative reals, and bounded real tests carry a uniform bound
+on their absolute values. Both types coerce to functions and provide measurability of
+the underlying map.
+-/
 
 @[expose] public section
 

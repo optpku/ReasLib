@@ -11,6 +11,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Prime
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.FieldRamification
 
+/-!
+# Codimension-one ramification of finite étale covers
+
+Let `U` be a dense open of a scheme `X` whose stalks at the generic points
+of prime divisors disjoint from `U` are discrete valuation rings. For a finite
+étale cover of `U`, the boundary fiber algebra is the ring of global sections
+of the pullback to the spectrum of the fraction field of such a stalk. Its
+maximal ideals select quotient fields, one for each branch.
+
+The codimension-one predicates ask that the resulting field extensions be
+unramified or tamely ramified over the boundary valuation rings at every
+branch. The module proves that unramifiedness implies tame ramification.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open scoped AlgebraicGeometry
 

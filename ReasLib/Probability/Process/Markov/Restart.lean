@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Realization
@@ -7,6 +13,21 @@ import ReasLib.Probability.Process.FiniteHistory
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.Probability.Kernel.Integral
 import Mathlib.Tactic
+
+/-!
+# Restarting a Markov chain after a fixed history
+
+On a time-`n` history event that fixes the current state to `y`, the
+restricted law of any finite future tuple is the law started at `y`
+scaled by the mass of the history event. This gives a product formula
+for future events, including a prescribed state at a later time.
+Finite avoidance and a limit also give product formulas for hitting
+a state or returning to `y` at a strictly positive time after the restart.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

@@ -8,6 +8,15 @@ module
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
 public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
 
+/-!
+# Whole-space specialization of the within subdifferential
+
+For a real-valued function on a real normed space, testing the affine support
+inequality on the whole space gives the same continuous-dual set as
+`subdifferentialAt`. The equality connects the within-set definition to the
+subgradient predicate for the function coerced to extended reals.
+-/
+
 @[expose] public section
 
 /-- On the whole space the within support set is the existing real-valued continuous-dual view. -/

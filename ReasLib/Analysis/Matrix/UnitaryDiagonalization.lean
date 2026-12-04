@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Complex.Phase
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.UnitaryGroup
+
+/-!
+# Singular value decompositions from unitary diagonalization
+
+For a complex matrix given in a unitary eigenbasis, split the diagonal eigenvalue
+matrix into a unitary phase factor and a nonnegative diagonal of moduli. Absorbing the
+phase factor into the left unitary basis gives a singular value decomposition with the
+original right basis and the moduli in the supplied eigenvalue order.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 @[expose] public section
 

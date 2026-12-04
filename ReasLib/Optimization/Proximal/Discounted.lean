@@ -4,7 +4,22 @@ public import ReasLib.Optimization.Proximal.Coordinate
 public import ReasLib.Analysis.Normed.Lp.Truncation
 import Mathlib.Tactic.NormNum
 
+/-!
+# Discounted proximal maps on two-block sequences
+
+At time `k`, each block's proximal map evaluates its input divided by
+`α ^ (k + 1)` and multiplies the result by the same factor. For a positive
+discount this preserves nonexpansiveness at each time and in the
+finite-prefix ℓ² norms. When zero is a subgradient at the origin of each
+block objective, the map fixes the zero sequence and takes square-summable
+inputs to square-summable outputs.
+
+The module also relates the rescaled proximal homotopy point and residual
+to the discounted output and the corresponding input-output difference.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

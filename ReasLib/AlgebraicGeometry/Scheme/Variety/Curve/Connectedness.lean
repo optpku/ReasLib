@@ -15,6 +15,15 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Imports for connectedness of curves
+
+This module collects the theory of schemes over a field, proper morphisms,
+dualizing complexes, and sheaf cohomology. It also re-exports connectedness
+and Krull dimension for the underlying topological spaces, along with the
+theory of algebraically closed fields.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal.Exact
 
+/-!
+# Underlying additive maps after restriction of scalars
+
+For a map of sheaves of rings `α : O ⟶ O'`, `toAdditive` takes an
+`O`-linear map into the restriction of an `O'`-module and returns the
+corresponding map of abelian sheaves. It forgets the source and target module
+structures and uses the canonical identification of the target's underlying
+abelian sheaf before and after restriction of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

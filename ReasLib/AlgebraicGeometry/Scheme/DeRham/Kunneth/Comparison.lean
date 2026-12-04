@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.Wedge
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.Derived.ExternalProduct
 public import ReasLib.Algebra.Homology.Embedding.Bifunctor
 
+/-!
+# Direct image for the de Rham Künneth comparison
+
+For a morphism of ringed spaces, `stagedFormPushforward` first takes the direct
+image along the underlying continuous map and then restricts scalars along the
+structure-sheaf map. `stagedFormPushforwardIso` identifies this composite with
+the usual direct image functor on modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape

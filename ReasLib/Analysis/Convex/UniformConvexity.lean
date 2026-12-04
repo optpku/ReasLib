@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Strong
@@ -7,6 +13,28 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Uniform convexity and power moduli
+
+A lower bound on the midpoint Jensen gap of a convex function yields a
+uniform convexity inequality for arbitrary convex weights. On bounded convex
+sets in a real inner product space, composing the norm with a continuous,
+strictly increasing, strictly convex profile on the nonnegative ray yields
+a uniformly convex function. Taking a pointwise maximum preserves a common
+uniform or strong convexity modulus.
+
+For degree `p`, the module uses the power modulus `r ↦ (σ / p) * r^p`.
+When the positive coefficients giving whole-space uniform convexity form a
+nonempty bounded set, their supremum is the positive degree-`p` parameter.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 10.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapters 3 and 4.
+-/
 
 public section
 

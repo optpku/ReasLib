@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -9,6 +10,20 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedObservables
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.UniformOutput
 public import ReasLib.Optimization.EqualityConstrained.KKT
+
+/-!
+# Uniform output of a finite stopped attempt
+
+The output law is the product of a uniform selector on `1, …, K - 1`
+and the law of the finite stopped-attempt record. On successful records,
+the output integrand is the squared KKT residual extension at the
+selected successor. It is zero on the other records.
+
+A certificate gives a lower bound on success probability and bounds the
+integral of the residual by that probability times a finite nonnegative
+scale. The normalization lemma constructs this scale from separate
+probability and residual bounds.
+-/
 
 public section
 

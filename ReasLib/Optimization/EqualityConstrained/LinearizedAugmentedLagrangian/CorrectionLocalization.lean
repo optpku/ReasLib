@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Thickening
@@ -7,6 +13,19 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Localization for corrected LALM steps
+
+If the regularity region contains the closed thickening of a set by the
+corrected displacement radius, both segments of a corrected step from that
+set stay in the region whenever the base step satisfies its radius bound.
+
+The deterministic localization set imposes bounds on the objective and the
+constraint norm. This file defines the initial potential bound, the objective
+threshold derived from it, and the lower bound for the corrected Lyapunov
+potential.
+-/
 
 public section
 

@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup.OneRelator
 public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.Tactic.DeriveFintype
+
+/-!
+# The genus-two surface group
+
+The standard genus-two presentation has four generators and a single relator,
+the product of the two commutators `[a₁, b₁][a₂, b₂]`.
+
+`GenusTwoSurface.fundamentalGroupEquiv` applies this presentation to a based open
+cover by a path-connected open set whose fundamental group is free on the four
+generators and a simply connected open set. The intersection must be path connected
+with infinite cyclic fundamental group, and its generator must map to the relator
+under inclusion into the first open set. The resulting isomorphism identifies the
+ambient fundamental group with the quotient by the normal closure of the relator.
+-/
 
 public section
 

@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Stru
 public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Gorenstein
 
+/-!
+# Dualizing complexes and the Gorenstein locus
+
+This module collects the scheme-local dualizing and Gorenstein interfaces together
+with derived tensor products, stalkwise Tor dimension, and the structure sheaf as a
+complex. These are the ingredients for studying dualizing complexes on the locus
+where the local rings are Gorenstein.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

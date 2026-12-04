@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ExtremeGenerators
 import ReasLib.Analysis.Convex.Caratheodory
 import ReasLib.Geometry.Convex.Cone.Caratheodory
+
+/-!
+# Carathéodory bounds for vertices and extreme rays
+
+Each point of a pointed polyhedron splits into a convex combination of
+vertices and a conic combination of extreme rays. The vertices can be
+chosen affinely independent with cardinality at most the affine dimension
+of the polyhedron plus one. The ray generators can be chosen linearly
+independent with cardinality at most the dimension of the linear span of
+the recession cone. The same compression applies whenever a vertex and
+ray decomposition is already given.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.14.
+-/
 
 public section
 

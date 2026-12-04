@@ -18,6 +18,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Realization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatMorphism
 
+/-!
+# Algebra sheaves and relative spectra for finite étale extensions
+
+This module re-exports the structure-sheaf algebra on `X` obtained by pushing forward the
+structure sheaf of `V` along a composite `V ⟶ U ⟶ X`. It brings together relative-spectrum
+constructions and base-change comparisons, along with coherence, stalkwise depth, finite locally
+free rank, and reflexivity for module sheaves. The imports also provide étale morphisms of schemes
+and stalkwise flatness for morphisms of ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

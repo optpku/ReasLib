@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Convex.SupportFunction
+
+/-!
+# Support function of a parabolic region
+
+The region consists of points `(x₀, x₁)` satisfying `x₀ + x₁² / 2 ≤ 0`.
+In a direction `(y₀, y₁)` with `y₀ > 0`, the support value is
+`y₁² / (2 * y₀)`, attained on the boundary by maximizing a concave quadratic
+in `x₁`. The support value is zero at the origin and `⊤` in every other
+direction with `y₀ ≤ 0`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 2.
+-/
 
 @[expose] public section
 

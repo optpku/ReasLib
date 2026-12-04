@@ -8,6 +8,15 @@ module
 
 public import ReasLib.NumberTheory.FunctionField.Adeles
 
+/-!
+# Adelic prerequisites for Weil differentials
+
+This module re-exports the adelic setup for a one-variable function field.
+It includes places given by discrete valuation rings containing the constants,
+the adele ring formed as a restricted product of the local completions, and
+the lattices of adeles whose local valuations are bounded by a divisor.
+-/
+
 @[expose] public section
 
 open scoped RatFunc

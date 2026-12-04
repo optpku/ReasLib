@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Curv
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteHigherEquivariance
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualSitePairing
 
+/-!
+# Compactly supported comparisons for finite commutative coefficients
+
+This module re-exports the arithmetic and geometric trace comparison,
+geometric base change for compact supports, and refinements of curve
+compactifications. It also collects the finite-coefficient higher comparison
+and the residual site pairing used with those constructions.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

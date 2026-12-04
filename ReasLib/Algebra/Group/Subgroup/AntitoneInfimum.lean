@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Monotone.Defs
+
+/-!
+# Intersections in antitone families of subgroups
+
+In an antitone family of subgroups indexed by a preorder, the intersection
+of the subgroups at two indices lies in the subgroup at every common lower
+bound of those indices. The lemmas express this containment using two
+inequalities, membership in the set of lower bounds, or a greatest lower
+bound.
+-/
 
 @[expose] public section
 

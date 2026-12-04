@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersectio
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersection.Perfect
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Perfect.Regular
 
+/-!
+# Local complete intersections and regular schemes
+
+This module re-exports the theory of regular schemes, finite type morphisms, and
+local complete intersection morphisms. Its imports also cover perfect morphisms
+over regular schemes and perfect factors of local complete intersection morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

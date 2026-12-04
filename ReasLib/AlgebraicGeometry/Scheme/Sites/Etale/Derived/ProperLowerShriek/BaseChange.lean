@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ProperLowerShriek
 
+/-!
+# Base-change data for proper direct image and lower shriek
+
+This module sets up a cube with two commutative squares joined by four
+cartesian faces. The original square has proper vertical maps and
+separated, locally quasi-finite horizontal maps locally of finite type.
+The hypotheses specify small étale module sheafification and derived
+categories at the vertices, and the Kan extensions for inverse image
+along edges and the indicated composites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

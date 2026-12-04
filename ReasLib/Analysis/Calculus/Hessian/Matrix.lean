@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Hessian
@@ -6,6 +12,19 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.SesquilinearForm.Star
+
+/-!
+# Hessian matrices in Euclidean space
+
+The standard-basis matrix of the second Fréchet derivative represents the
+Hessian bilinear form. For twice continuously differentiable functions this
+matrix is symmetric, and its Euclidean operator norm equals the norm of the
+second derivative.
+
+The module also defines the Hessian matrix within a set. On an open convex
+set, a twice continuously differentiable function is convex exactly when
+this matrix is positive semidefinite at every point.
+-/
 
 @[expose] public section
 

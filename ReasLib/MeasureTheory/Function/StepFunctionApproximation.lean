@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Real.StepFunction
@@ -9,6 +15,20 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Step function approximation in Lebesgue Lᵖ
+
+For a compactly supported continuous real function, sampling on a
+uniform grid gives a compactly supported step function. A bound on
+the oscillation at the grid scale controls the `eLpNorm` error by
+that bound times the length of the sampling interval to the power
+`1 / p`.
+
+For real `p ≥ 1`, the density of compactly supported continuous
+functions extends this approximation to all real-valued Lebesgue
+`Lᵖ` functions on the real line.
+-/
 
 public section
 

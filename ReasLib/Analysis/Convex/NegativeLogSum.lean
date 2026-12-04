@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
@@ -9,6 +15,22 @@ public import ReasLib.Analysis.InnerProductSpace.StrongDual
 public import ReasLib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.Order.PositiveOrthant
 public import ReasLib.Analysis.Real.ExtendedSupInf
+
+/-!
+# Coordinatewise negative logarithm
+
+The sum of the scalar negative-log barriers is finite exactly on the strictly
+positive orthant. Under the dot-product pairing its Fenchel conjugate equals
+`-n - ∑ i, log (-y i)` on the strictly negative orthant and `+∞` elsewhere.
+
+On a finite Euclidean product the barrier is proper, lower semicontinuous,
+and convex. For a positive threshold `α`, vectors with positive coordinates
+and coordinate product at least `α` form its sublevel set at `-log α`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 4 and 6.
+-/
 
 @[expose] public section
 

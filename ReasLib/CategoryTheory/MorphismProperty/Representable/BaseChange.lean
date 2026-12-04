@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
+/-!
+# Base change for relatively representable morphisms
+
+This module reexports Mathlib's theory of relative representability and of morphism properties
+tested on represented pullbacks. It provides the pullback constructions for morphisms relatively
+representable with respect to a functor, including stability of relative representability under
+base change.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory

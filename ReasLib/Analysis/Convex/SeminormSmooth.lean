@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ContDiff
@@ -14,6 +20,24 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.TFAE
+
+/-!
+# Convex smoothness in a norm and its dual
+
+The smooth convex class consists of convex `C¹` functions whose ambient
+gradient increments, measured in the dual norm, are Lipschitz in the
+primal norm. The norm is represented by a seminorm that vanishes only
+at zero. On the whole space and for a positive Lipschitz constant, this
+condition is equivalent to bounds on tangent errors, gradient
+increments, and Jensen gaps, including a characterization using only
+function values. The module also provides estimates on convex feasible
+sets and defines the `C²` subclass.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 2.
+-/
 
 public section
 

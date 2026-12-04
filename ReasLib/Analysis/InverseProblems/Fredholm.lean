@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+/-!
+# Fredholm blur and midpoint quadrature
+
+The first-kind blur operator on the unit interval integrates the input
+against a kernel depending on the difference between evaluation and
+integration coordinates. For a Gaussian kernel, sampling at pairs of
+uniform grid midpoints and multiplying by the grid spacing gives the
+entries of the discrete blur matrix.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 1.
+-/
 
 public section
 

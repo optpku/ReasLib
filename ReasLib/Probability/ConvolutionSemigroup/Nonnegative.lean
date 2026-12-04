@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.ConvolutionSemigroup
 import ReasLib.Topology.NNReal
 import Mathlib.MeasureTheory.Measure.Portmanteau
+
+/-!
+# Nonnegative convolution semigroups
+
+For a continuous real convolution semigroup, a single strictly positive-time
+law concentrated on the nonnegative half-line forces every marginal to be
+concentrated there. The support condition propagates through convolution
+and halving of time, then passes to weak limits along right dyadic
+approximations.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 14.
+-/
 
 open Filter MeasureTheory
 open scoped MeasureTheory Topology

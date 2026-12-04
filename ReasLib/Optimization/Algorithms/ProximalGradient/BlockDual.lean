@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 public import ReasLib.Optimization.Algorithms.ProximalGradient.DualBlock
 public import ReasLib.Algebra.Group.BlockUpdate
+
+/-!
+# One-block updates for dual proximal gradient
+
+A dual update replaces one selected coordinate by a proximal point
+computed using the gradient of the conjugate at the sum of the current
+blocks. The other coordinates stay fixed. The trajectory records a
+sequence of these updates from a prescribed initial point.
+
+The selected dual update is equivalent to an affine correction of a
+proximal step for the corresponding primal summand.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 @[expose] public section
 universe u

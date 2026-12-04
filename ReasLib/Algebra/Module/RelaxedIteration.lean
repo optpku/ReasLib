@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Abel
+
+/-!
+# Relaxed fixed-point iteration
+
+`relaxedOperatorIteration` starts at a prescribed point in a real module and
+updates it by adding the current fixed-point residual `Tₙ xₙ - xₙ` scaled
+by `λₙ`. Both the operator and the relaxation parameter may vary with the step.
+
+The lemmas give the initial and successor values, express the successor as
+the affine combination `(1 - λₙ) • xₙ + λₙ • Tₙ xₙ`, and identify the increment
+with the scaled residual.
+-/
 
 public section
 

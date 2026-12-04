@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -5,6 +11,16 @@ public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.LinearAlgebra.Matrix.Trace
+
+/-!
+# The linear assignment problem
+
+The assignment objective pairs the cost and decision matrices entrywise,
+equivalently as the trace of the transposed cost matrix times the decision
+matrix. Feasible decisions are binary square matrices with every row and
+column summing to one, expressed as the binary part of the doubly
+stochastic set.
+-/
 
 public section
 

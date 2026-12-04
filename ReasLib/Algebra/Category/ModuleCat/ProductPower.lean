@@ -13,6 +13,15 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 
+/-!
+# The product-power functor on modules
+
+For a commutative ring `R` and an index type `I`, `ModuleCat.piConst R I` sends an `R`-module
+`M` to the product of copies of `M` indexed by `I`. It forms this product by taking the limit
+of the constant diagram on the discrete category `Discrete I`. This functor preserves finite
+colimits.
+-/
+
 @[expose] public section
 
 universe u

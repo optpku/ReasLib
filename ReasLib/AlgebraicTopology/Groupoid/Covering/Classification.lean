@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.Groupoid.Covering.Functor
@@ -5,6 +11,20 @@ public import ReasLib.AlgebraicTopology.UniversalCover.Existence
 import ReasLib.AlgebraicTopology.Groupoid.Covering
 import ReasLib.CategoryTheory.Groupoid.Covering.Classification
 import ReasLib.Topology.Covering.Classification
+
+/-!
+# Classification of connected coverings by fundamental groupoids
+
+For a connected, locally path-connected, semilocally simply connected space,
+taking fundamental groupoids gives an equivalence between connected covering
+spaces and connected coverings of the base's fundamental groupoid.
+
+The proof compares two models for each subgroup of the fundamental group at a
+chosen basepoint. The quotient of the universal cover by that subgroup induces
+a groupoid covering with the same vertex-group image as the groupoid orbit
+cover at its distinguished point. The orbit models exhaust the connected
+groupoid coverings up to isomorphism.
+-/
 
 public section
 

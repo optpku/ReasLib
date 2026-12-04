@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.QuasiNewton.JacobianUpdate
 public import ReasLib.Analysis.Convergence.RRate
+
+/-!
+# Quasi-Newton trajectories
+
+A trajectory records the iterates and their Jacobian or inverse Jacobian
+approximations for solving `F x = 0` with a set-valued update rule. The module
+defines tails of Jacobian trajectories and relates the two formulations by
+inverting the approximations under the appropriate invertibility assumptions.
+It also packages existence and linear convergence of all trajectories from a
+specified initial pair.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 @[expose] public section
 

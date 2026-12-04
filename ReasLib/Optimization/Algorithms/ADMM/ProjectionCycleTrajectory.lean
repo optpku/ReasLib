@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
@@ -5,6 +11,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.ConsensusTrajectory
 public import ReasLib.Optimization.Problems.ADMM.ConsensusOptimality
 import ReasLib.Optimization.Proximal.IndicatorQuadratic
 import Mathlib.Tactic.Abel
+
+/-!
+# Consensus ADMM trajectories from projection cycles
+
+The phasewise support inequalities extend to the convex hull of each
+block's vertices and the origin. They certify the two unique block
+minimizers for the extended indicator objectives, realizing the cyclic
+sequences as a unit-penalty consensus ADMM trajectory.
+
+The origin is primal optimal with value zero and gives a zero-multiplier
+KKT point. The least positive post-update period divides the number of
+phases. A nonzero phase residual recurs infinitely often and prevents
+the primal residual sequence from tending to zero.
+-/
 
 public section
 

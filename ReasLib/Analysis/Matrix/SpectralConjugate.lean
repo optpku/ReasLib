@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Tactic
 public import Mathlib.Algebra.Order.Rearrangement
@@ -21,6 +27,21 @@ public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 public import ReasLib.Analysis.Matrix.DoublyStochastic
 public import ReasLib.LinearAlgebra.Matrix.Permutation
 public import ReasLib.Analysis.Matrix.Fan
+
+/-!
+# Fenchel conjugates of eigenvalue functions
+
+The Fenchel conjugate of a permutation-symmetric profile lifted to real symmetric
+matrices is the conjugate of the profile evaluated on the ordered eigenvalues. The
+matrix pairing is the Frobenius inner product, expressed as the trace of a product.
+Fan's trace inequality bounds that pairing by the dot product of the ordered
+eigenvalues, and matrices diagonal in a common orthogonal basis realize the vector
+pairing used for the reverse bound.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

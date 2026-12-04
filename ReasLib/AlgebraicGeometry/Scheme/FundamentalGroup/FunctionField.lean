@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.GenericPoint
 public import Mathlib.AlgebraicGeometry.FunctionField
 
+/-!
+# The fundamental-group map from the function field
+
+For an integral scheme, the residue map at the generic point identifies the
+function field with the generic residue field. A separable closure of the
+function field defines a geometric generic point. The morphism from the
+spectrum of the generic stalk to the scheme then induces a continuous
+homomorphism between their étale fundamental groups, with these compatible
+base points.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory
 noncomputable section

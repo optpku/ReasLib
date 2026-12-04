@@ -18,6 +18,19 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Order
 
+/-!
+# Ordinary double point rings
+
+`IsOrdinaryDoublePointRing k A` expresses that the `k`-algebra `A` is isomorphic
+to a quotient of a two-variable formal power series ring over a finite separable
+extension of `k`. The defining series has order two and its quadratic initial form
+is nondegenerate.
+
+The module also defines equivalence of coefficient-field and binary-quadratic pairs
+by transport along a `k`-algebra isomorphism of coefficient fields, change of basis,
+and scaling by a unit.
+-/
+
 @[expose] public section
 
 noncomputable section

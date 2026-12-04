@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtale
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AtlasCharts
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 
+/-!
+# Geometric points and étale atlas charts
+
+This module re-exports geometric points of algebraic spaces and their lifts
+through schemes étale over the space. It also re-exports affine étale charts
+over a chosen scheme atlas and the étale topology on schemes.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace

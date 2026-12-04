@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -12,6 +13,19 @@ import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Co
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Energy and success bounds for a stopped SPIDER schedule
+
+For a corrected SPIDER schedule with horizon at least two, the finite stopped
+path bounds the cumulative base-step energy in terms of estimator-error
+energy. The prescribed batch sizes make the feedback coefficient at most one
+half, giving horizon-independent bounds on both energies.
+
+When the exit threshold is the estimator-error bound divided by a positive
+confidence parameter, the probability of success is at least one minus that
+parameter.
+-/
 
 public section
 

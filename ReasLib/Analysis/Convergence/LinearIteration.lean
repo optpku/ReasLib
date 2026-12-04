@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.GeometricRate
 public import Mathlib.Analysis.Normed.Operator.Basic
+
+/-!
+# Geometric bounds for linear iterations
+
+For the recurrence `a (k + 1) = A k (a k)`, a uniform operator norm bound
+`‖A k‖ ≤ 1 - q` gives `‖a k‖ ≤ ‖a 0‖ * (1 - q)^k`. The result applies to
+varying continuous linear operators on a seminormed space.
+-/
 
 public section
 

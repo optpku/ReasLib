@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -11,6 +12,23 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+/-!
+# Inversion of bordered matrices
+
+For a real matrix formed by bordering `B` with a column `b`, its transpose,
+and a scalar `β`, the scalar Schur complement is `β - bᵀ B⁻¹ b`. If `B`
+is invertible, the bordered matrix is invertible exactly when this scalar is nonzero.
+
+When `B` is also symmetric, the inverse is the block diagonal matrix with
+blocks `B⁻¹` and zero plus a rank-one correction. The correction is the outer
+product of `[B⁻¹ b; -1]` with itself, divided by the scalar Schur complement.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 11.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Operations
 public import ReasLib.AlgebraicGeometry.FormalDeformation.RimSchlessinger
 public import ReasLib.CategoryTheory.Cofibered.FiberIsoClass
 
+/-!
+# Tangent spaces for graded algebra deformations
+
+This module brings together the public imports for studying first-order deformations
+of finite projective graded algebras. It re-exports the infinitesimal graded algebra
+module, dual-number operations, and isomorphism classes in fibers of cofibered
+categories. It also imports the module on the Rim–Schlessinger pullback condition
+for deformations over Artinian local algebras.
+-/
+
 @[expose] public section
 
 open CategoryTheory Functor

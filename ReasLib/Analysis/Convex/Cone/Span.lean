@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Geometry.Convex.Cone.Basic
@@ -5,6 +11,20 @@ public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 import Mathlib.Tactic.NormNum
+
+/-!
+# Linear spans of convex cones
+
+The linear span of a nonempty convex cone consists of differences of pairs of
+cone elements. For a nonempty convex set, its generated cone has the same span,
+so the same difference formula applies. If the set is symmetric about the origin,
+its convex cone hull already equals its linear span.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, second edition (2017), Chapter 6.
+-/
 
 public section
 

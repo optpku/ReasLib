@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.IdentDistrib
@@ -7,6 +13,22 @@ public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Probability.IdentDistribIndep
 import Mathlib.Probability.Process.FiniteDimensionalLaws
 import Mathlib.Topology.Compactness.SigmaCompact
+
+/-!
+# Laws of random measures with independent increments
+
+Two random measures with independent increments have the same law if their
+masses on each bounded measurable set have the same distribution. The proof
+first obtains the joint laws of masses on disjoint sets by independence.
+It partitions any finite family of bounded measurable sets into disjoint
+membership cells to recover the joint evaluation laws for overlapping sets.
+The bounded evaluations generate the measurable structure on the space of
+measures, so those finite-dimensional laws determine the random-measure law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

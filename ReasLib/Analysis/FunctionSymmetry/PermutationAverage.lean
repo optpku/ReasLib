@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -9,6 +15,23 @@ public import ReasLib.Analysis.Sequence.Cesaro
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Averaging over coordinate permutations
+
+`exchangeableAverage` averages a real-valued functional over all permutations
+of the first `n` coordinates of a sequence. Reindexing the sum shows that the
+result is invariant under those permutations.
+
+For a positive prefix length, each coordinate occurs equally often in the
+first position. Averaging evaluation at that position therefore gives the
+arithmetic mean of the prefix, or the Cesàro prefix average for a sequence
+of real-valued functions evaluated at a common point.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 @[expose] public section
 

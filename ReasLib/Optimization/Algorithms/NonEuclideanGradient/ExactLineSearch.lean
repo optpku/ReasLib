@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Order.Minimizer
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Descent
+
+/-!
+# Exact line search for non-Euclidean gradient descent
+
+The exact line-search stepsizes minimize the objective over the
+nonnegative ray from the current point in the chosen descent direction,
+scaled by the dual norm of the derivative. An exact line-search schedule
+requires the reciprocal curvature at each iterate to be such a minimizer.
+
+For a globally `L_f`-smooth objective with `L_f > 0`, comparison with
+the trial stepsize `1 / L_f` gives sufficient decrease of at least
+`1 / (2 L_f)` times the squared dual norm.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

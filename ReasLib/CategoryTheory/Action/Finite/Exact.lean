@@ -9,6 +9,15 @@ module
 public import ReasLib.CategoryTheory.Action.Finite.Forget
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Exactness and finite continuous actions
+
+This module re-exports the underlying-set functor for continuous actions of a
+topological group on finite discrete sets. It also exposes bundled left exact and
+right exact functors, defined by preservation of finite limits and finite colimits
+respectively, and bundled exact functors, which preserve both.
+-/
+
 @[expose] public section
 
 open CategoryTheory

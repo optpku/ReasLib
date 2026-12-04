@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,16 @@ public import ReasLib.Analysis.Asymptotics.PositiveProduct
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.PowerTail
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeDrift
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeLimit
+
+/-!
+# Uniform amplitude bounds for two-phase DFP orbits
+
+For sufficiently small positive initial scale on an invariant slow curve
+with the prescribed jets, the deviations of successive amplitude ratios
+from one have a uniformly small sum. Bounds on the corresponding positive
+products put every amplitude and its limit in one compact interval bounded
+away from zero, uniformly over these initial scales.
+-/
 
 public section
 

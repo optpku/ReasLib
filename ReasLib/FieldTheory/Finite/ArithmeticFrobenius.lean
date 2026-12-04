@@ -9,6 +9,15 @@ module
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+/-!
+# Arithmetic Frobenius of a finite field
+
+For a finite field `k` of cardinality `q`, the arithmetic Frobenius is the
+`k`-algebra automorphism of its algebraic closure given by `x ↦ x ^ q`.
+`FiniteField.arithmeticFrobenius` packages this map as an element of the Galois
+group of the algebraic closure over `k`.
+-/
+
 @[expose] public section
 
 universe u

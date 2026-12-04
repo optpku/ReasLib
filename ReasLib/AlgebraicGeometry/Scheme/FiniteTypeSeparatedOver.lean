@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
+/-!
+# Separated finite-type schemes over a Noetherian base
+
+`Scheme.FiniteTypeSeparatedOver S` is the full subcategory of the slice over a
+Noetherian scheme `S` on objects whose structure morphisms are separated and of
+finite type. Both properties are available as instances on the structure
+morphism of each object.
+-/
+
 @[expose] public section
 
 open CategoryTheory

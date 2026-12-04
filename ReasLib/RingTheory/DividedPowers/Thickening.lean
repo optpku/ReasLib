@@ -11,6 +11,17 @@ public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import ReasLib.RingTheory.DividedPowers.Category.Quotient
 
+/-!
+# Divided-power thickenings
+
+Fix a prime `p`, a ring `A` over the localization of `ℤ` at `(p)`, and
+a map `f : A →+* C` that kills the divided-power ideal of `A). Assume
+that `p` is nilpotent in `C`. A `DividedPowerThickening` consists of a
+divided-power ring `(B, J)` in which `p` is nilpotent, a divided-power
+morphism from the base to `B`, and a map `C →+* B ⧸ J`.
+The two composites from `A` to `B ⧸ J` agree.
+-/
+
 @[expose] public section
 
 universe u v w

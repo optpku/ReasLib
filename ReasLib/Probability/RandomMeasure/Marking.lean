@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Map
+
+/-!
+# Marking random measures
+
+At each sample point, the mark function assigns a mark to every point of the
+base space. The marked measure is the pushforward of the base measure under
+the map pairing each point with its mark. It is a measure on the product of
+the base and mark spaces. The pushforward takes the value zero if the graph
+map fails to be almost everywhere measurable for the base measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Min Cui, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.EReal.Inv
+
+/-!
+# Positive and negative parts of extended reals
+
+The positive and negative parts of an extended-real-valued function are
+defined pointwise by `max (f x) 0` and `max (-f x) 0`. After conversion to
+`ℝ≥0∞`, each part is bounded by the absolute value and their sum equals it.
+These identities support the decomposition of the Lebesgue integral into
+its positive and negative contributions.
+
+## References
+
+* Terence Tao, *Analysis II* (2022), Section 8.3.
+-/
 
 @[expose] public section
 

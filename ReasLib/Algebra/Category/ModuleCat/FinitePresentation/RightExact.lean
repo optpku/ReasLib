@@ -12,6 +12,16 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.SingleObj
 
+/-!
+# Finitely presented modules and right-exact functors
+
+This module re-exports finite presentation for bundled modules, the passage
+between right modules and left modules over the opposite ring, and bundled
+right-exact functors, which preserve finite colimits. It also re-exports
+additive functors and the preadditive structure on the one-object category
+associated to a ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

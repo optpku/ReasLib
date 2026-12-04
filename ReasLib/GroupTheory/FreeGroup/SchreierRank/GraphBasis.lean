@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: ReasBook Team
+-/
+
+/-
 Adapted from Arthur742Ramos/KuroshSubgroupTheorem, FiniteGraphFreeGroup/Proof.lean,
 revision 911707126c8b9bb0c764bf853008fe1053c0aad9.
 Licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -10,6 +15,17 @@ module
 public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
+
+/-!
+# A spanning-tree basis for the fundamental group of a graph
+
+The fundamental group at a root vertex is the endomorphism group of that
+vertex in the free groupoid of the graph. For a finite weakly connected
+quiver, a rooted spanning tree in the symmetrified quiver gives a free
+basis indexed by the original edges outside the tree. The tree has one
+edge for each nonroot vertex, so the rank is the number of edges plus
+one minus the number of vertices.
+-/
 
 @[expose] public section
 

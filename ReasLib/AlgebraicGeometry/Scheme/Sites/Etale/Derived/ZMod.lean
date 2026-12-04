@@ -18,6 +18,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
 public import ReasLib.CategoryTheory.Adjunction.ExactFunctor
 
+/-!
+# Derived étale inverse image with `ZMod n` coefficients
+
+For sheaves of `ZMod n`-modules on the small étale site, this file gives the
+inverse-image and direct-image adjunction associated to a scheme morphism.
+Under the exactness hypotheses on inverse image, `zmodDerivedInverseImage`
+uses the exact left adjoint to act on the unbounded derived categories.
+
+The file also supplies sheafification via the dense affine étale subsite
+and Grothendieck abelian instances for modules and sheaves in arbitrary
+carrier universes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

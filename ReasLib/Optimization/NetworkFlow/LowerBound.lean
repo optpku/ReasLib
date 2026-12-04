@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.STFlow
 public import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
+
+/-!
+# Auxiliary flow network for lower bounds
+
+Subtracting an arc's lower bound leaves capacity equal to the upper bound
+minus the lower bound. The lower bounds induce a net balance at each
+vertex. The auxiliary network uses the positive and negative parts of
+that balance as capacities on arcs from a new source and to a new sink.
+The module computes the auxiliary cut capacities and proves that the total
+capacity out of the source equals the total capacity into the sink.
+-/
 
 public section
 

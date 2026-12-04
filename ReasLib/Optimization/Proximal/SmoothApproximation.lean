@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SmoothApproximation
 public import ReasLib.Optimization.Proximal.MoreauEnvelope
 public import ReasLib.Topology.Instances.EReal.Function
+
+/-!
+# Smooth approximation by the Moreau envelope
+
+For a convex, globally `L`-Lipschitz real-valued function on a proper real
+inner product space, the real part of its Moreau envelope with parameter
+`μ > 0` is a convex lower approximation with error at most `μ L² / 2`.
+Its gradient is globally `1 / μ`-Lipschitz. This envelope supplies a family
+of smooth approximations for all positive parameters.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

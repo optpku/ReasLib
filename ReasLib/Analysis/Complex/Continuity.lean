@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
+
+/-!
+# Continuity of complex-valued functions
+
+For a map from a pseudometric space to `ℂ`, continuity at a point is equivalent
+to continuity there of both real-valued coordinate functions. The reverse
+implication uses the continuous linear equivalence between `ℂ` and `ℝ × ℝ`.
+-/
 
 @[expose] public section
 

@@ -16,6 +16,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Tensor products and base change for étale module sheaves
+
+This module brings together the small étale pullback and base-change interfaces for
+sheaves of `ZMod n`-modules with the tensor comparison for direct image.
+It also re-exports the derived tensor setting and the Tor-amplitude condition, which
+bounds the cohomological degrees of derived tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

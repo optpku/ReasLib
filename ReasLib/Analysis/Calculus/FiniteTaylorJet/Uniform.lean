@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -15,6 +16,22 @@ public import Mathlib.Analysis.Analytic.IteratedFDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+/-!
+# Uniform families of finite Taylor jets
+
+An order-`m` family at a fixed expansion point is uniform on a parameter
+set when every coefficient is uniformly bounded and the remainder is
+uniformly little-o of `‖h‖ ^ m`. Each prescribed positive remainder
+constant can be achieved on a radius shared by all parameters.
+
+Uniformity is preserved by addition, continuous linear postcomposition,
+and multiplication in a normed real algebra. Composition applies when the
+inner values at the expansion point match the outer expansion point. This
+gives restriction along `ε ↦ (ε, ε²)` and, at suitable common base values,
+reciprocal, square-root, and norm postcomposition. Joint `C^m` regularity
+along a compact parameter fiber yields uniform derivative-constructed jets.
+-/
 
 public section
 

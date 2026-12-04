@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction.Compositi
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.UpperShriek.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.UpperShriek.LocallyQuasiFinite.Composition
 
+/-!
+# Composition context for étale upper shriek
+
+The public imports bring together the identification of upper shriek with
+restriction along étale morphisms and the composition isomorphisms for upper
+shriek along locally quasi-finite morphisms. They also provide the site
+restriction and extension by zero context for comparing these functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

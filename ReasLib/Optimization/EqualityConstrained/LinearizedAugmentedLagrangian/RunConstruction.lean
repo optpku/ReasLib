@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseParameters
@@ -13,6 +19,20 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Construction of fixed-penalty LALM runs
+
+Positive penalty and proximal coefficients make the quadratic step operator
+positive definite. Its inverse applied to the negative model gradient at zero
+gives the unique minimizing step. The explicit-gradient solver is continuous
+on regular inputs, and extending it by zero outside this domain gives a globally
+measurable solver.
+
+Iterating the minimizing step and updating the multiplier by the penalty-scaled
+constraint residual at the new point constructs the infinite deterministic run.
+Uniqueness of the step gives uniqueness of the initialized run.
+-/
 
 public section
 

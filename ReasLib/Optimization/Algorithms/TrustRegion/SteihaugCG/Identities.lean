@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.TrustRegion.SteihaugCG
@@ -5,6 +11,22 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Identities for Steihaug conjugate gradients
+
+For interior iterations that continue and pass the residual test, the
+gradient and search-direction pairings are determined by the preconditioned
+residual pairings. Ratios of those residual pairings also give the
+cross terms in the trust-region weight matrix. At a continuing step with
+positive curvature, the quadratic model decreases by half the squared
+residual pairing divided by the direction's curvature.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 6.
+-/
 
 noncomputable section
 

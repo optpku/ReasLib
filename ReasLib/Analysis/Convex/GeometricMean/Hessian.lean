@@ -10,6 +10,20 @@ public import ReasLib.Analysis.Convex.GeometricMean
 public import ReasLib.Analysis.Calculus.Hessian.Coordinate
 import ReasLib.Analysis.Convex.Hessian
 
+/-!
+# Hessian of the negative geometric mean
+
+On the positive orthant in nonzero dimension, the Hessian quadratic form of
+the negative geometric mean is the second derivative along a line. Its formula
+involves the sum and the sum of squares of the coordinate ratios `z i / x i`.
+Cauchy–Schwarz yields positive semidefiniteness of the Hessian and hence
+convexity on the positive orthant.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 4.
+-/
+
 open scoped BigOperators Matrix
 
 namespace Real

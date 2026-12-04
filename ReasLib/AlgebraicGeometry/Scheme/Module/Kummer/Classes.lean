@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Kummer.Pairs
 
+/-!
+# Kummer classes
+
+This module re-exports the Kummer pairs module and reserves the
+`AlgebraicGeometry.Scheme.Modules.Kummer.Classes` namespace for classes over a
+scheme. The namespace currently contains no class constructions.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry RingedSpace

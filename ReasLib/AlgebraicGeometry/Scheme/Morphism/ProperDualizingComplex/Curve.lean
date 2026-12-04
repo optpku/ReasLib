@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.P
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.RingTheory.CohenMacaulay.Module
 
+/-!
+# Dualizing complexes and local algebra for curves
+
+This module collects the proper duality imports used for curves over a field, together
+with the field-algebra structures on stalks and residue fields. It also reexports
+Cohen–Macaulay conditions for modules, which compare depth with the dimension of the
+support over a Noetherian local ring.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

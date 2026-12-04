@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -8,6 +9,20 @@ module
 
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.GroupTheory.Finiteness
+
+/-!
+# Generators and relators of presented groups
+
+A group presented on finitely many generators is finitely generated.
+An isomorphism from a presented group to a group `G` transports the
+defining generators to a generating family in `G`. Evaluation on this
+family sends the defining relators and every word in their normal closure
+to the identity.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 2.
+-/
 
 @[expose] public section
 

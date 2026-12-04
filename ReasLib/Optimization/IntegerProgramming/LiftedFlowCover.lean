@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
@@ -5,6 +11,25 @@ public import ReasLib.Optimization.IntegerProgramming.FlowCover
 public import ReasLib.Optimization.IntegerProgramming.OrderedFlowCover
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+/-!
+# Lifted flow-cover inequalities
+
+A lifted flow-cover inequality adds a coefficient pair for the flow and
+binary variables of each item outside the cover. The module defines four
+admissible coefficient patterns from the ordered cover weights and the
+cover excess, and expresses the lifted left-hand side as an affine functional.
+
+Zeroing both variables outside the cover preserves single-node flow
+feasibility and its convex hull. This projection sends the equality face of
+the original flow-cover inequality into the lifted equality locus at the
+same right-hand side.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 public section
 

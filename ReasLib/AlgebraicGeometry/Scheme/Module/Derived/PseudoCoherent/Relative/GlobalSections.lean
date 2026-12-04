@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.PseudoCoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Relative.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Chow.Derived.Restriction
 
+/-!
+# Derived global sections and relative pseudo-coherence
+
+This module reexports the projective-space framework for detecting pseudo-coherence
+by derived global sections of twists and by derived Hom from perfect complexes. It
+also brings together relative pseudo-coherence over flat locally finitely presented
+morphisms and restriction of derived Chow presentations to opens.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

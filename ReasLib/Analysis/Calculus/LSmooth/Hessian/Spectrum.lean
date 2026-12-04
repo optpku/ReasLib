@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LSmooth.Hessian
 public import ReasLib.Analysis.Calculus.Hessian.Matrix
 public import ReasLib.Analysis.Matrix.Positive
+
+/-!
+# Smoothness and the largest Hessian eigenvalue
+
+For a convex twice continuously differentiable function on a
+positive-dimensional real Euclidean space, the gradient is globally
+`L`-Lipschitz exactly when the largest eigenvalue of the Hessian matrix is
+at most `L` at every point. Convexity makes the Hessian positive
+semidefinite, so its Euclidean operator norm equals its largest eigenvalue.
+-/
 
 @[expose] public section
 

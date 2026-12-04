@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,16 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeQuadraticTransport
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondQuadraticGerm
+
+/-!
+# Physical amplitude from the recovered radius factor
+
+A physical amplitude continuous at zero inherits the quadratic germ of
+the recovered radius factor if the two agree near zero. The factor is the
+ratio of the low spectral and gradient product to the high product. Its
+explicit mixed-parameter coefficients give a cubic remainder after
+subtracting the quadratic amplitude model.
+-/
 
 public section
 

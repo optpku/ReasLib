@@ -8,6 +8,15 @@ module
 
 public import ReasLib.RingTheory.Flatness.LocallyFree
 
+/-!
+# Finite locally free ring homomorphisms of constant rank
+
+For a homomorphism `f : A →+* B` of commutative rings,
+`RingHom.FiniteLocallyFreeOfRank f r` uses the `A`-module structure on `B` induced by
+`f`. It requires a cover of `Spec A` by standard opens on each of which the localized
+module is isomorphic to the free module of rank `r`.
+-/
+
 @[expose] public section
 
 universe u v

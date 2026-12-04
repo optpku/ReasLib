@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -9,6 +10,17 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet.RecoveredRadius
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusQuadraticGermTransport
+
+/-!
+# Uniform cubic remainder for the recovered amplitude
+
+The recovered amplitude has constant term one and explicit linear and quadratic
+coefficients in the independent radius. Joint `C³` regularity and agreement
+with the spectral–gradient quotient near zero on each parameter slice identify
+these Taylor coefficients. On compact sets of parameter triples the error after
+subtracting the quadratic polynomial is bounded uniformly by a constant times
+the cube of the absolute radius.
+-/
 
 public section
 

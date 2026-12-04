@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +11,27 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Quadratic identities in real inner product spaces
+
+The squared norm of an affine combination differs from the affine combination of
+the squared norms by a weighted squared distance. The module defines
+`standardQuadratic`, half the squared norm, and expands translated
+and scaled squared distances into a constant, an inner-product term, and a
+quadratic term. These identities also give an expansion for a forward step.
+
+A linear endomorphism `P` induces the quadratic form
+`u ↦ ⟪u, P u⟫_ℝ`, whose value scales by the square of the input scalar.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 2.
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 10 and 15.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 @[expose] public section
 

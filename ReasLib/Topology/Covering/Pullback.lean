@@ -1,6 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Topology.Covering.Component
+
+/-!
+# Pullbacks of covering maps
+
+Pulling back a path-connected covering `p : E → B` along a continuous map
+`f : A → B` gives a surjective covering of `A`. The inverse image under `f`
+of an evenly covered open neighborhood inherits a trivialization with the
+same discrete model fiber.
+
+If `A` is locally path connected, the pullback has path-connected evenly
+covered neighborhoods. If `A` is also connected, the projection from each
+connected component of the pullback is again a path-connected covering map.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 1.
+-/
 
 public section
 

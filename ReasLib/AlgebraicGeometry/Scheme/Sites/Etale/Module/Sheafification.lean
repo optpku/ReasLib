@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.CategoryTheory.Sites.Sheafification
 
+/-!
+# Sheafification of presheaves of modules on the small étale site
+
+For coefficients in a fixed ring, this module supplies the weak
+sheafification instance from the existence of sheafification. The inclusion
+of sheaves into presheaves of modules is then a right adjoint, with
+sheafification as its left adjoint.
+-/
+
 @[expose] public section
 
 open CategoryTheory

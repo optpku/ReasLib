@@ -10,6 +10,15 @@ public import ReasLib.CategoryTheory.Adjunction.ReflectiveColimits
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 
+/-!
+# Colimits and tensor products of module sheaves
+
+This module re-exports the tensor product of sheaves of modules over a sheaf of commutative
+rings, together with the colimit theory for sheaves of modules. It also re-exports constructions
+that use an adjunction to show that the image of a colimit cocone under a left adjoint is a
+colimit cocone, and that transport colimit witnesses through a reflective presentation.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 noncomputable section

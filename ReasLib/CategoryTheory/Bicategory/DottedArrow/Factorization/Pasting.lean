@@ -11,6 +11,17 @@ public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Groupoid
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor
 public import ReasLib.CategoryTheory.Functor.MappingPath.InGroupoids
 
+/-!
+# Squares for factoring a dotted-arrow problem
+
+In a locally groupoidal bicategory, `DottedArrowPasting.outerSquare` packages a
+2-commutative rectangle whose right edge is a composite `f ≫ g`.
+`DottedArrowPasting.middleSquare` composes the top edge with `f` and uses `g` as
+the right edge, transporting the outer comparison along the inverse associator.
+A diagonal filler of the middle square then determines `DottedArrowPasting.leftSquare`,
+with that diagonal as its bottom edge and the filler's upper triangle as its comparison.
+-/
+
 @[expose] public section
 
 open scoped CategoryTheory.Bicategory

@@ -15,6 +15,16 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.FieldTheory.IsSepClosed
 
+/-!
+# Étale cohomology under extension of separably closed fields
+
+This module re-exports field-extension base change and the bounded-below
+étale derived functors used to compare cohomology under extension of
+separably closed fields. It also exposes the conditions that geometric
+stalks be torsion of orders invertible on the base or prime to the
+residue characteristic.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

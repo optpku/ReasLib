@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion.PseudoCoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion.OpenSections
 
+/-!
+# Cohomological concentration on formal completions
+
+This module collects pseudo-coherence and derived sections on opens of a
+formal completion. These interfaces provide the setting for studying which
+degrees of cohomology can occur in complexes on the completion and in their
+derived sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -11,6 +12,20 @@ public import ReasLib.Analysis.Calculus.Gradient.Euclidean
 public import ReasLib.Optimization.Algorithms.RichardsonLucy
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.Ring
+
+/-!
+# Gradient of the Poisson negative log-likelihood
+
+When every predicted count `(K f)ᵢ` is positive, the Fréchet derivative is a sum of the
+forward coordinate maps weighted by `1 - dᵢ / (K f)ᵢ`. Each gradient coordinate is the
+corresponding column sum of `K` minus the sum weighted by the observed-to-predicted count
+ratios. On the likelihood constraint set, equality of the predicted and observed totals
+makes the inner product of the gradient with `f` vanish.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

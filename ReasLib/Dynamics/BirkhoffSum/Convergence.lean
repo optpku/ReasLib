@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.BirkhoffSum.Average
@@ -14,6 +20,22 @@ import Mathlib.Tactic.Measurability
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Dynamics.BirkhoffSum.Maximal
+
+/-!
+# Convergence of Birkhoff averages
+
+For an integrable real observable and a measure-preserving self-map of a
+probability space, the Birkhoff averages converge almost surely to the
+conditional expectation given the invariant σ-algebra. Under ergodicity,
+this limit is the integral of the observable.
+
+For observables in `L^p` with `1 ≤ p < ∞`, the averages are uniformly
+`L^p`-integrable and converge in `L^p` to the same limit.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

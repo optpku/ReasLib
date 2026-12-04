@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.GomoryMixedInteger
@@ -7,6 +13,21 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Split intersection cuts from tableau rows
+
+A tableau row with fractional right-hand side determines a split slab and rays
+from the basic point along the nonbasic coordinates. The intersection coefficients
+are the reciprocals of the ray exit parameters. When the basic row coefficient
+is zero, these coefficients agree with the normalized Gomory mixed-integer
+coefficients on the nonbasic coordinates, giving equality of the two cuts.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.2.
+-/
 
 open scoped BigOperators
 

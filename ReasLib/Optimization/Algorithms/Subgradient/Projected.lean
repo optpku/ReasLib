@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+
+/-!
+# Projected subgradient method
+
+Starting from a feasible point, each iteration subtracts a step-size multiple
+of the chosen direction and takes the metric projection onto the nonempty
+closed convex feasible set. The iterates are available both as points of the
+feasible set and as vectors in the ambient Hilbert space. An admissible run
+uses positive step sizes and a subgradient of the objective at every iterate.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 universe u

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,19 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Operations
+
+/-!
+# Coefficient and evaluation bounds for finite Taylor jet composition
+
+Evaluating the outer jet on the inner jet with its constant term removed differs
+from evaluating the truncated composition by the sum of terms of degree above
+the truncation order. Uniform bounds on the input coefficients control each
+coefficient of the composition and bound the discarded tail at order one higher
+than the truncation on the unit ball.
+
+On any bounded ball, the coefficient norms also give a Lipschitz bound for the
+evaluation of a single jet.
+-/
 
 public section
 

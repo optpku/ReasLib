@@ -12,6 +12,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham.Wedge
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationMonoidal
 
+/-!
+# Commutative squares for absolute and relative differential forms
+
+`absoluteSquare` expresses the compatibility of a scheme morphism with the
+canonical maps to the terminal scheme. For `g : X ⟶ S`,
+`absoluteToRelativeSquare` compares the two bases using the identity of `X` and
+the terminal map from `S`. These squares give the base diagrams for comparing
+absolute and relative forms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

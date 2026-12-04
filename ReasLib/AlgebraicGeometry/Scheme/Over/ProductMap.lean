@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+/-!
+# Imports for maps between fiber products of schemes
+
+This module re-exports Mathlib's finite limits of schemes, including the
+pullbacks that give products over a fixed base scheme. It also re-exports
+lemmas for pullback and pushout squares, including pasting lemmas.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical
 
+/-!
+# Classical cohomology and the diagonal
+
+This module sets the context for the diagonal of an object in its
+self-product. It imports the classical scheme cohomology framework,
+including external Tate twists and their exterior products, and fixes
+notation for products, graded cohomology and Chow rings, and cycle maps.
+-/
+
 @[expose] public section
 
 noncomputable section

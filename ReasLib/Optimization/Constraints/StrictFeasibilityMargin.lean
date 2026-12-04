@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Basic
+
+/-!
+# Strict feasibility margin
+
+For a nonempty finite family of inequalities `g i x ≤ 0`, the strict feasibility
+margin at `x` is the minimum of the slacks `-g i x`. Strict feasibility makes this
+minimum positive, and the margin gives a common lower bound on the individual slacks.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 noncomputable section
 

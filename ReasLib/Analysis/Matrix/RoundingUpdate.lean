@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
@@ -7,6 +13,20 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Rank-one interpolation for centrally symmetric rounding
+
+The interpolated matrix `(1 - α) G + α ggᵀ` stays positive definite for
+`0 ≤ α < 1` when `G` is positive definite. Its squared primal norm is the
+same convex combination of the old squared norm and the squared inner
+product with `g`. The module also evaluates the scalar correction in
+the matrix determinant lemma using the inverse quadratic form of `G`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 public section
 

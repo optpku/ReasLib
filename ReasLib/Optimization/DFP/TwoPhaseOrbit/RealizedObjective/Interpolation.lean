@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,17 @@ public import ReasLib.Optimization.DFP.Iteration
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointBump.Interpolation
 import ReasLib.Analysis.Convex.HessianPerturbation.Interpolation
 import Mathlib.Tactic.Abel
+
+/-!
+# Values and gradients of the realized DFP objective at endpoints
+
+With positive radii and pairwise disjoint closed interpolation balls, the
+bump correction vanishes in value at each endpoint and adds the prescribed
+correction to the centered quadratic gradient. Thus the realized objective
+takes the quadratic values and has exactly the orbit gradients at the
+endpoints. Its successive gradient differences agree with the orbit's
+secant gradient differences.
+-/
 
 public section
 

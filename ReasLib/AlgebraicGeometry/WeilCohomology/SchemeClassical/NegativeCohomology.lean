@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.SeparatingClosedPoints
 
+/-!
+# Negative degrees in classical scheme cohomology
+
+The classical cohomology grading in this setting is indexed by integers,
+so the homogeneous pieces include those in negative degrees. The module
+imports the action of degree-zero cohomology on each piece, which
+preserves its degree.
+-/
+
 @[expose] public section
 
 noncomputable section

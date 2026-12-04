@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Ring
+
+/-!
+# Monomials on nonnegative coordinates
+
+Substituting monomials times units into a monomial gives weighted sums
+of the exponent vectors. A coordinate pinned to zero forces the resulting
+product to vanish when its weight is nonzero.
+
+A coordinatewise lower exponent vector gives a common monomial factor
+and residual exponents. The factorization extends to regular expansions
+even where the common factor vanishes. At the origin a residual monomial
+equals one exactly when its exponent vector is zero, and otherwise vanishes.
+-/
 
 public section
 

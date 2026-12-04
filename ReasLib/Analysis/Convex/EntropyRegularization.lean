@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Entropy
@@ -8,6 +14,25 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Entropy regularization on the simplex
+
+Adding positive multiples of Shannon entropy to a linear score on the
+standard simplex gives a unique maximizer, the softmax of the scores divided
+by the smoothing parameter. The optimum is the scaled log-sum-exp, and the
+gap at any simplex point is the smoothing parameter times its
+Kullback–Leibler divergence from the softmax distribution.
+
+These formulas also apply to scores obtained by evaluating affine models
+at a common point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+* Yurii Nesterov, “Smooth minimization of non-smooth functions”, Section 4.
+-/
 
 public section
 

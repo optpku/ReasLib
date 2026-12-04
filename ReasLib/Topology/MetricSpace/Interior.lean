@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Open balls and nonempty interior
+
+A subset of a pseudometric space has nonempty interior exactly when it
+contains an open ball of positive radius. The interior ball condition at a
+specified radius requires that radius to be positive and that some open ball
+of that radius be contained in the set.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 3.
+-/
 
 public section
 

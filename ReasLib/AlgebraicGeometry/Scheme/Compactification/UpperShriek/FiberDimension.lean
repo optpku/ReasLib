@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Loca
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.ProjectionFormula
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 
+/-!
+# Upper shriek and local fiber dimension
+
+This module gathers the affine upper-shriek and projection-formula interfaces, along
+with stalks of cohomology sheaves and local dimensions of scheme-theoretic fibers.
+The fiber dimension at a source point is the local Krull dimension at the
+corresponding point of the fiber.
+-/
+
 @[expose] public section
 
 open CategoryTheory

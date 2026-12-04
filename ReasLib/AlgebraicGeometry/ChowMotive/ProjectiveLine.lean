@@ -19,6 +19,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import ReasLib.CategoryTheory.Idempotents.Karoubi.Monoidal
 public import Mathlib.CategoryTheory.Idempotents.Biproducts
 
+/-!
+# Imports for the Chow motive of the projective line
+
+This module re-exports the standard projective line, correspondences on its
+self-product, and graph and transposed-graph constructions. It brings these
+together with graded correspondences, the duality and Tate imports, and
+Karoubi-envelope constructions for linearity, tensor products, and biproducts.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Idempotents CategoryTheory.Limits

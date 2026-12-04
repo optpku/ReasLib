@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Tools for genus bounds on curves
+
+This module reexports the dimension-one variety interface and basic properties
+of curves over fields, including smoothness, properness and geometric
+irreducibility. It also brings in nonconstant morphisms and module structures
+on sheaf cohomology for studying genus bounds.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

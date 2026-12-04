@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow
@@ -14,6 +20,25 @@ import Mathlib.Data.List.Rotate
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.Linarith
+
+/-!
+# Circulations and simple circuits
+
+The characteristic vector of a simple directed circuit is a nonzero circulation.
+Any circulation supported on that circuit is a nonnegative multiple of its
+characteristic vector. Every nonzero circulation on a finite arc set contains a
+simple circuit in its positive support, and subtracting the minimum flow along
+that circuit leaves a circulation with smaller support.
+
+These facts reduce nonnegativity of a linear functional on the circulation cone
+to nonnegativity on simple circuit vectors. The module also proves that balance
+at all but one vertex implies balance at the remaining vertex.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.3.1.
+-/
 
 noncomputable section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,18 @@ public import ReasLib.Topology.MetricSpace.SupportDistance
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointDistance
 import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleAsymptotics
 import Mathlib.Tactic.NormNum
+
+/-!
+# Shrinking interpolation balls along a slow curve
+
+For sufficiently small invariant slow-curve orbits, the cycle scales tend to
+zero. If the centers converge and the amplitude has a positive limit, the
+interpolation radii are positive, are bounded above by a constant times the
+squared cycle scale, and tend to zero. The interpolation balls eventually lie
+in every positive closed thickening of the limiting circle and contain the
+topological supports of the corresponding scaled linear bumps for cutoffs
+supported in the open unit ball.
+-/
 
 public section
 

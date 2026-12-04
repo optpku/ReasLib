@@ -10,6 +10,19 @@ public import ReasLib.CategoryTheory.Graded
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# The shifted-Hom category
+
+For a preadditive category with integer shifts, `ShiftedHomCategory` wraps the
+original objects and defines the total Hom space as the direct sum of maps
+`X ⟶ Y⟦n⟧` over all integers `n`. The identity lies in degree zero, and
+composing homogeneous maps adds their degrees. Shifting an object uses the
+shift of its underlying object.
+
+The construction follows the graded-category construction in the Stacks
+Project, [Section 22.25](https://stacks.math.columbia.edu/tag/09P3).
+-/
+
 @[expose] public section
 
 open scoped DirectSum

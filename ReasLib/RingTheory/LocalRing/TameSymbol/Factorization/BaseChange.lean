@@ -9,6 +9,14 @@ module
 public import ReasLib.RingTheory.LocalRing.TameSymbol.Factorization.Independence
 public import ReasLib.RingTheory.Norm.FiniteLengthBaseChange
 
+/-!
+# Tame-symbol factorization and base change of norms
+
+This module brings together the theory of tame-symbol factorization over
+Noetherian local rings and the theory of norms on finite-length modules. The
+norm imports cover products and compatibility with extension of scalars.
+-/
+
 @[expose] public section
 
 open IsLocalRing

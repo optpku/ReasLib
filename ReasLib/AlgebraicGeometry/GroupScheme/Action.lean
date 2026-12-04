@@ -10,6 +10,17 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import ReasLib.AlgebraicGeometry.GroupScheme
 
+/-!
+# Actions of group schemes
+
+For a group scheme `G` over `S`, `Action G` is the category of schemes over `S` with a
+`G`-action, with equivariant morphisms. These actions are modules over the underlying
+monoid object in the cartesian monoidal category of schemes over `S`.
+
+The module also defines the trivial action on the terminal object, the base scheme `S`
+viewed over itself.
+-/
+
 @[expose] public section
 
 universe u

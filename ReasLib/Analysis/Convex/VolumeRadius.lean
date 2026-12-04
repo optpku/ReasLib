@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
@@ -10,6 +16,20 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Set
+
+/-!
+# Radius bounds from convex-set volumes
+
+A homothety toward a point of a convex set fits a scaled copy of the set inside
+its intersection with a smaller concentric ball. Haar measure scaling then
+bounds the inner radius by the outer radius times the dimension-th root of a
+volume ratio. With an interior ball and a geometric volume decay hypothesis,
+the module also bounds the volume ratio root by an explicit exponential.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, Chapter 3.
+-/
 
 public section
 noncomputable section

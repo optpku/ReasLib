@@ -18,6 +18,20 @@ public import ReasLib.RingTheory.Kaehler.DeRham
 public import ReasLib.RingTheory.DividedPowers.PadicPolynomial
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 
+/-!
+# De Rham forms on polynomial rings over the p-adic integers
+
+For a prime `p`, this file defines the degreewise `p`-adic completions of the
+relative de Rham forms of a polynomial ring over `ℤ_[p]`. On the affine line it
+defines the monomial forms `x^k` and `x^k dx` and the direct sum of the modules
+`ℤ_[p] / nℤ_[p]` over positive integers `n`.
+
+The file also defines the coefficients and polynomial partial sums of the one-form
+series with terms `p^e x^(p^(2*e)-1) dx` and `p^e x^(p^e-1) dx` for positive
+`e`. For the second series it gives finite tails divided by powers of `p` and
+the partial sums of a formal primitive.
+-/
+
 @[expose] public section
 
 noncomputable section

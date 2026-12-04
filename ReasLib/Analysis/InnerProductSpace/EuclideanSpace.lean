@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -9,6 +15,32 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import ReasLib.Analysis.Seminorm.PiLp
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+
+/-!
+# Coordinate geometry of real Euclidean spaces
+
+The standard Euclidean norm, distance, and inner product are expressed as finite
+coordinate sums. Coordinate `ℓ¹`, finite `ℓᵖ`, and `ℓ∞` norms are available
+on the same Euclidean model, with formulas for norm balls and comparisons with
+the Euclidean norm. The `ℓ¹` norm is convex and tends to infinity along the
+cocompact filter.
+
+The results also transfer sets and subspaces from coordinate functions to
+Euclidean space. They relate Euclidean orthogonality and duality to the dot
+product, describe affine-span directions and basis pairings, and characterize
+filter convergence by coordinatewise convergence.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 1, 3, and 6.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapters 1–4 and 6.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapters 10 and 13.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 13 and 15.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Chapters 3 and 9.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 7.1.
+* Terence Tao, *Analysis II*, Section 6.3.
+-/
 
 open Matrix
 open scoped BigOperators RealInnerProductSpace

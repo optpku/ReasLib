@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.FairCoin
@@ -6,6 +12,20 @@ public import ReasLib.Probability.JointPMF.Expectation
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.Distributions.Binomial
 import Mathlib.Tactic.NormNum
+
+/-!
+# The first outcome and total heads in two fair tosses
+
+For two independent fair coins, this module gives the joint mass function of
+the first result and the total number of heads. The total is binomial with
+two trials and mean one. Given the first result, the conditional law is the
+law of the second fair coin shifted by that result, with conditional means
+`1 / 2` and `3 / 2`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

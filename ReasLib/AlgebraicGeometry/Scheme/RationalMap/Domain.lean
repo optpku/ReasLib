@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
+/-!
+# Domains of rational maps
+
+This module re-exports Mathlib's theory of partial maps on dense open subschemes
+and rational maps, which identify partial maps that agree on a common dense
+open. When the source is reduced and the target is separated, a rational map
+has a representative on its largest domain of definition.
+-/
+
 @[expose] public section
 
 open CategoryTheory

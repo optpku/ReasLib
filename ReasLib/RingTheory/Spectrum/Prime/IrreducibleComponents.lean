@@ -8,6 +8,14 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# Irreducible components and minimal primes
+
+The irreducible components of the prime spectrum of a commutative semiring
+correspond bijectively to its minimal prime ideals. The equivalence sends a
+component to its vanishing ideal and a minimal prime to its zero locus.
+-/
+
 @[expose] public section
 
 universe u

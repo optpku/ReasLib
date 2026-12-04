@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -7,6 +13,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Optimization.QuasiNewton.IterationBounds
+
+/-!
+# Absolute accuracy from mixed-accuracy iteration bounds
+
+For positive `L`, `R`, and target error `ε`, choosing the mixed-accuracy
+parameter `δ = ε / (ε + 2 L R)` makes the first term in the objective-gap
+bound equal to `ε / 2`. The logarithmic iteration threshold bounds the
+remaining term by `ε / 2`. The module gives a closed form for the threshold
+and compares it with the dimension-independent bound
+`(1 + 2 L R / ε)² / 2`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 @[expose] public section
 

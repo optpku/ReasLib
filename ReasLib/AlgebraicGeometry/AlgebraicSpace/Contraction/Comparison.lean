@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Contraction.Functor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints.LocallyNoetherian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.ComplementMap
 
+/-!
+# Functors of points in contraction comparisons
+
+This module reexports contraction solution and functor modules, open complements
+of closed subsets, and the restriction of the functor of points to locally
+Noetherian test schemes. On a test scheme `V` over `S`, the restricted functor of
+points of `X` takes the set of morphisms from `V` to `X` over `S`, with
+precomposition along morphisms of test schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace TypeCat

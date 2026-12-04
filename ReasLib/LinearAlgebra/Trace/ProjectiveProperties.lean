@@ -10,6 +10,15 @@ public import ReasLib.LinearAlgebra.Trace.Projective
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.TensorProduct.Finite
 
+/-!
+# Finite-projective traces and tensor products
+
+This module re-exports the finite-projective trace interface together with results
+on tensor products in scalar towers and on finite generation of tensor products.
+These imports provide the setting for studying traces of endomorphisms over a
+commutative base ring.
+-/
+
 @[expose] public section
 
 universe u v w

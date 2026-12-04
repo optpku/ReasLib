@@ -9,6 +9,15 @@ module
 public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Order.Lattice.Nat
 
+/-!
+# Numerical bound for semistable reduction
+
+For a natural number `g`, `semistableReductionPrime g` selects the
+second prime strictly larger than `768 * g`. Writing this prime as
+`ℓ`, the module defines the bound `(2 * g - 2) * (ℓ ^ (2 * g))!`
+in the natural numbers.
+-/
+
 @[expose] public section
 
 /-- The second prime strictly larger than `768 * g`. -/

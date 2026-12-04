@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Extrema
 public import ReasLib.Analysis.Convex.Quasiconvex
+
+/-!
+# Minima of convex functions
+
+The set of feasible global minimizers of a convex objective is convex.
+A strictly convex objective has a unique feasible minimizer whenever
+it attains its minimum. For a strictly convex real-valued objective
+on a subset of a topological real module, a feasible local minimizer
+has strictly smaller value than every other feasible point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapters 1 and 8.
+-/
 
 public section
 

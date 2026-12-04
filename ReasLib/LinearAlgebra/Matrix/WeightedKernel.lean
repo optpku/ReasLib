@@ -10,6 +10,14 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
+/-!
+# Matrix representations of linear maps and symmetry
+
+This module re-exports Mathlib's correspondence between matrices and linear maps
+in chosen finite bases, together with the basic theory of symmetric matrices.
+It also makes the real numbers available as a coefficient type.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

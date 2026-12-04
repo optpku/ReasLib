@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Pushout.StructureSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.SurjectivePullback
 public import ReasLib.RingTheory.Pullback.LocalizationAway
 
+/-!
+# Tools for pushouts along thickenings
+
+This module collects affine thickenings, surjective pullback squares, and the criterion
+that a scheme square gives pullbacks of section rings on every open. It also reexports
+the fpqc-local approach to colimits and the behavior of ring pullbacks under localization
+away from an element.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

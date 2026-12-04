@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -14,6 +15,20 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Data.Finset.BlockPrefixes
+
+/-!
+# SPIDER moment recursion for finite stopped attempts
+
+`FiniteStoppedSPIDERRecursion` records integrability of the active raw errors,
+a refresh bound given by the batch noise scale, and an update bound that adds a
+weighted squared displacement to the preceding error moment. Iterating within
+a refresh block bounds the error by the noise scale and the accumulated
+displacement moments since that refresh.
+
+Summing over the horizon and using the contraction from clipping bounds the
+total estimator error energy by the refresh contribution plus the stopped
+base-step energy times the refresh period and the update coefficient.
+-/
 
 public section
 

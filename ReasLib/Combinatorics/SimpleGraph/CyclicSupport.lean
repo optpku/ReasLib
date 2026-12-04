@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.GroupTheory.Perm.Fin
+
+/-!
+# Cyclic supports in simple graphs
+
+A cyclic support is an injectively labeled list of vertices indexed by a
+finite cyclic order. Forward offsets modulo the length describe the required
+adjacencies for cycles, antiholes, and webs.
+
+Cycle edges join consecutive labels. Antihole edges join distinct,
+nonconsecutive labels. The chordless cycle and induced antihole predicates
+require exactly the corresponding edges on the support. A web of width `k`
+requires edges between distinct labels at cyclic distance at most `k`.
+-/
 
 @[expose] public section
 

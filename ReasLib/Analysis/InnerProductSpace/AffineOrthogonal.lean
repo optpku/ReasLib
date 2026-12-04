@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+
+/-!
+# Orthogonality to the direction of an affine subspace
+
+Fix a point of an affine subspace and a displacement from that point. If the
+displacement has nonpositive inner product with every displacement to another
+point of the subspace, it is orthogonal to the direction subspace. This follows
+because the direction subspace contains each vector and its negative. Conversely,
+orthogonality forces all these inner products to vanish.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 1.
+-/
 
 public section
 

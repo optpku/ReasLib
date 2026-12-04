@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CutCoordinates
@@ -11,6 +17,20 @@ import Mathlib.Analysis.Convex.Strict.Extreme
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# The cut polytope of a complete graph
+
+The convex hull of the cut-incidence vectors has full affine span in the unordered
+edge coordinates, and each cut-incidence vector is an extreme point. A supporting
+functional for any two distinct cut vectors exposes the segment joining them, so the
+polytope skeleton has an edge between every pair of distinct cut vertices.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 3.
+-/
 
 open scoped BigOperators
 

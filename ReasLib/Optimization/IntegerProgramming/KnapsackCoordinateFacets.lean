@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace.Facet
@@ -6,6 +12,20 @@ import ReasLib.LinearAlgebra.Matrix.DotProduct
 import ReasLib.Optimization.IntegerProgramming.KnapsackCover
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Coordinate facets of the binary knapsack polytope
+
+If each item fits individually, every coordinate lower bound `x j ≥ 0`
+defines a facet. The upper bound `x j ≤ 1` defines a facet exactly when item
+`j` fits together with every other item. When a pair is infeasible, the face
+`x j = 1` is contained in the zero-coordinate face for the other item.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 open scoped Matrix
 

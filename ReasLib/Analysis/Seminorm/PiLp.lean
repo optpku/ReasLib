@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import ReasLib.Analysis.Seminorm.Separated
+
+/-!
+# The coordinate ℓ₁ seminorm via PiLp
+
+The coordinate ℓ₁ seminorm on `Fin n → ℝ` is the pullback of the
+`WithLp 1` norm along the coordinate equivalence. Its value is the sum
+of the absolute values of the coordinates, and the injectivity of the
+equivalence makes it a norm.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 2.
+-/
 
 public section
 

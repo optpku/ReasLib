@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.PathEnergy
 public import ReasLib.Analysis.Convex.SeminormSmooth.Hessian
 
 import Mathlib.Tactic.NormNum
+
+/-!
+# Smoothness from a path-energy Hessian
+
+A `C²` function on Euclidean space whose Hessian quadratic form is `L / 4`
+times a prefix path energy is convex and has an `L`-Lipschitz gradient.
+The Hessian is positive semidefinite because the path energy is nonnegative,
+and the upper bound of four times the squared Euclidean norm gives the
+smoothness constant.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 public section
 

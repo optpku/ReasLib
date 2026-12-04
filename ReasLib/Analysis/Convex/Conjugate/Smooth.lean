@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvexity
@@ -12,6 +18,24 @@ public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Analysis.Asymptotics.Lemmas
 import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 import ReasLib.Analysis.Normed.Dual
+
+/-!
+# Smoothness and strong convexity of Fenchel conjugates
+
+In finite dimensions, a proper lower semicontinuous function that is strongly convex
+with positive modulus `σ` has an everywhere finite Fenchel conjugate on the continuous
+dual, with a `1 / σ`-Lipschitz derivative. The derivative evaluates dual perturbations
+at the unique maximizer of the defining pairing difference. Conversely, the conjugate
+of a real convex function with a globally `1 / σ`-Lipschitz derivative is
+`σ`-strongly convex on its effective domain.
+
+The module also treats the primal conjugate on inner product spaces and uses conjugate
+strong convexity to prove smoothness of a finite infimal convolution.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+-/
 
 @[expose] public section
 

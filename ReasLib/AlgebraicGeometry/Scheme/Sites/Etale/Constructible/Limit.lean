@@ -12,6 +12,16 @@ public import ReasLib.CategoryTheory.InverseSystem.Preorder
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+/-!
+# Filtered descent for étale sheaves along inverse systems
+
+Given a cone over an inverse system of schemes, `stagePullbackIso` compares pullback
+along one cone projection with pullback through a later stage. `HasFilteredDescent`
+asks that objects with a prescribed sheaf property come from some stage, that
+morphisms between their pullbacks come from a later stage, and that equality of
+parallel morphisms after pullback already holds at a later stage.
+-/
+
 @[expose] public section
 
 open CategoryTheory

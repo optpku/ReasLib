@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix
 public import Mathlib.Probability.Kernel.Invariance
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Detailed balance for matrix kernels
+
+`MatrixDetailedBalance` says that the flow from `x` to `y`, weighted by the
+measure of `{x}`, equals the flow in the reverse direction. `IsReversibleMatrix`
+asserts that some measure satisfies this identity and permits the zero measure as
+a witness. On countable discrete spaces, singleton detailed balance is equivalent
+to setwise reversibility of the associated kernel.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 public section
 

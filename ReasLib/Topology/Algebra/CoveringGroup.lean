@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Homotopy.Lifting
 public import ReasLib.AlgebraicTopology.FundamentalGroup
 public import ReasLib.Topology.Connected.LocallyPathConnected
+
+/-!
+# Group structures on covering spaces
+
+Let a connected, locally path-connected space cover a topological group, and
+choose a point over the identity. Multiplication and inversion on the base
+have unique continuous lifts that take the chosen basepoint inputs to that
+point. Uniqueness of lifts gives the group laws, so the covering space becomes
+a topological group and the covering map a continuous homomorphism.
+
+If the base group is commutative, the lifted group is commutative as well.
+-/
 
 @[expose] public section
 

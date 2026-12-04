@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.PseudoCohe
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.TorAmplitude
 
+/-!
+# Imports for representability of pseudo-coherent complexes
+
+This module re-exports schemes over an algebraic space and the imports for derived
+global sections. It also re-exports pseudo-coherence, perfectness, and the
+Tor-amplitude framework for cohomological bounds under derived pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

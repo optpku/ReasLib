@@ -18,6 +18,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Point
 public import ReasLib.LinearAlgebra.BilinearMap
 
+/-!
+# Products and pullbacks for Chow correspondences
+
+For schemes `X`, `Y`, and `Z` over a field, the space used to compose
+correspondences is the pullback of `X × Y` and `Y × Z` over `Y`. This module
+constructs its projection to `X × Z` and proves that the defining square stays
+cartesian on underlying schemes. It also gives properness and finite-type
+facts for product projections, pullback comparisons involving the field point,
+and the degree identity for the action on homological Chow groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

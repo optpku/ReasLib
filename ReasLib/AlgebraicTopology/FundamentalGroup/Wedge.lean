@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -15,6 +16,24 @@ public import ReasLib.AlgebraicTopology.FundamentalGroup
 public import ReasLib.AlgebraicTopology.FundamentalGroupFunctor
 import ReasLib.AlgebraicTopology.FundamentalGroup.VanKampen
 public import ReasLib.Topology.Homotopy.Relative
+
+/-!
+# The fundamental group of a wedge sum
+
+The wedge of a family of based spaces is their coproduct in `Under (⊤_ TopCat)`.
+The summand inclusions induce a map from the free product of the summands'
+fundamental groups to the fundamental group of the wedge.
+
+`wedge_fundamental_group_is_free_product` proves that this map is an isomorphism
+for path-connected summands whose basepoints have contractible open neighborhoods
+that contract while fixing the basepoint. The proof applies van Kampen to a cover
+whose members consist of the common neighborhood of the wedge point and the
+unions of that neighborhood with individual summands.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology* (1999), Section 2.8.
+-/
 
 universe u v
 

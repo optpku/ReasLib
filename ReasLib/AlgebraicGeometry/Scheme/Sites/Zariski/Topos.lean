@@ -9,6 +9,14 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
 
+/-!
+# The small Zariski topos of a scheme
+
+For a scheme `S`, `Scheme.SmallZariskiTopos` is the category of sheaves of types on
+the opens of `S` with the Zariski topology. The universe of the values of the
+sheaves is a separate parameter from the universe of `S`.
+-/
+
 @[expose] public section
 
 universe u w

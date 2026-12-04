@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical
 
+/-!
+# Imports for nontriviality in classical Weil cohomology
+
+This module re-exports `SchemeClassical`, including its fixed external Tate
+twists of graded cohomology and the exterior product between such twists.
+-/
+
 @[expose] public section
 
 noncomputable section

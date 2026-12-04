@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -5,6 +11,21 @@ public import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Iteration bounds for mixed and relative accuracy
+
+This module defines logarithmic iteration thresholds that depend on the
+dimension and compares them with dimension-independent bounds using
+`log (1 + x) < x` for `x > 0`. When the reference value `fStar` is positive
+and `0 < δ < 1 / 2`, reaching the relative-scale threshold converts the
+assumed mixed scalar estimate into the upper relative guarantee
+`f x ≤ (1 + δ) fStar`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

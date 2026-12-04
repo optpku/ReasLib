@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTA
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
+
+/-!
+# Monotone FISTA trajectories
+
+Each monotone FISTA step forms a proximal-gradient trial point at the extrapolated
+point. The next accepted iterate has objective value at most the smaller of the
+previous accepted value and the trial value. The next extrapolation uses momentum
+corrections involving both the trial point and the accepted iterates.
+
+The residual relative to an optimizer and its recurrence provide the algebra used
+to estimate the objective gap.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

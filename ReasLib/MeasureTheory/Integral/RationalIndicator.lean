@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Dirichlet
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# The Lebesgue integral of the rational indicator
+
+The rational points of the real line form a countable Lebesgue
+null set. Their indicator is therefore zero almost everywhere
+for every restriction of Lebesgue measure, and it has integral
+zero on every set. In particular, the Dirichlet function is
+Lebesgue integrable on the closed unit interval with integral zero.
+-/
 
 public section
 

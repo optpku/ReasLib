@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Analytic.MonomialNormalization.Comparison
@@ -12,6 +18,21 @@ public import Mathlib.Analysis.Calculus.Deriv.Pi
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.Order.WellFoundedSet
 public import Mathlib.Topology.Algebra.MvPolynomial
+
+/-!
+# Extracting least exponents from mixed Taylor series
+
+After substituting monomial features into a Taylor series, terms are grouped
+by their real generalized exponent vector and their ordinary multiindex.
+For a nonzero germ on the mixed orthant, finitely many square monomial changes
+of variables cover the generalized unit cube and give a coordinatewise least
+generalized exponent on each chart.
+
+Factoring out that exponent leaves a quotient analytic in finitely many
+monomial features. The ordinary series at the least exponent is recovered by a
+diagonal limit in the generalized variables. Its nonzero coefficients give a
+line in the ordinary variables on which the quotient has finite analytic order.
+-/
 
 public section
 

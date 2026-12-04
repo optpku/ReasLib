@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Affine
 public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Domain
 
+/-!
+# Integrality of blowups
+
+This module re-exports the affine description of blowups and the domain
+property of Rees algebra charts over a domain. The chart description gives
+the local algebra for studying integrality of a blowup.
+-/
+
 @[expose] public section
 
 universe u

@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import ReasLib.RingTheory.AdicCompletion.LocalMap
 
+/-!
+# Scheme pullbacks and completions of local rings
+
+This module re-exports results about the points of scheme pullbacks and the
+construction of maps on maximal-ideal completions induced by local ring
+homomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

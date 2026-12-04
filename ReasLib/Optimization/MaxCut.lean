@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Ziyu Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.Order
@@ -10,6 +16,21 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Tactic.Ring
 public import ReasLib.Combinatorics.SimpleGraph.CutWeight
+
+/-!
+# Max-cut and its semidefinite relaxations
+
+For a finite weighted graph, binary node labels encode the two sides of a cut.
+The rank-one lift of a binary labeling preserves its cut objective. The lifted
+semidefinite relaxation and the unit-diagonal Goemans–Williamson relaxation
+have the same attainable objective values by explicit matrix transformations.
+For bipartite graphs with nonnegative weights, cutting every edge achieves
+the common integer and semidefinite optimum.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Chapter 10.
+-/
 
 public section
 

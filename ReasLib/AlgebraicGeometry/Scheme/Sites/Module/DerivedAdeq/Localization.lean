@@ -13,6 +13,16 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Closure
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.DerivedAdeq.Adjunction
 
+/-!
+# Localization and parasitic cohomology for derived adequate modules
+
+This module re-exports the derived association–restriction adjunction,
+parasitic sheaves, and closure properties of complexes defined by conditions
+on their cohomology. It also supplies the Verdier quotient construction,
+which localizes at morphisms whose cones belong to the given triangulated
+subcategory.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+/-!
+# Taylor remainders for the complex exponential
+
+The Taylor truncations of `exp (i t)` for real `t` have a remainder of norm
+at most `|t|^n / n!` after `n` terms. Integrating the derivative of the
+successor remainder over a rescaled unit interval gives the recursion used for
+this estimate. A separate limit theorem shows that if `a n → w` in `ℂ`,
+then `n * (exp (a n / n) - 1) → w`.
+-/
 
 public section
 

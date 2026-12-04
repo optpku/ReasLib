@@ -9,6 +9,15 @@ module
 public import Mathlib.AlgebraicGeometry.SpreadingOut
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
 
+/-!
+# Geometric reducedness and spreading out
+
+This module reexports the API for spreading out schemes of finite presentation
+and for geometric reducedness over a field. At a point, geometric reducedness
+requires the local rings at all points above it after any field extension to
+be reduced.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -5,6 +11,24 @@ public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Data.Fin.Rearrangement
 public import ReasLib.Analysis.Convex.ProperFunction
+
+/-!
+# Absolute symmetry of functions on real coordinate spaces
+
+An extended-real-valued function is absolutely symmetric exactly when it factors
+through the continuous map taking coordinatewise absolute values into the
+nonnegative orthant.
+
+On a finite coordinate space, absolute permutation symmetry combines properness
+with invariance under sorting the absolute values in decreasing order. For a
+set with an absolutely permutation symmetric indicator, the sorted absolute values
+of every member also belong to the set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 12.
+-/
 
 @[expose] public section
 

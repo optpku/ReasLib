@@ -34,6 +34,23 @@ public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 
+/-!
+# Directional derivatives of extended-real functions
+
+Directional derivatives are right limits of difference quotients along a
+ray. A finite derivative predicate also requires finite values at the base
+point and on sufficiently short positive steps, and uses the right
+derivative of the real representative. The module relates ray derivatives
+to line and Fréchet derivatives at interior finite-domain points and gives
+rules for affine precomposition and nonnegative scaling of directions.
+
+For a finite nonempty family with finite directional derivatives at a
+common interior finite-domain point, the derivative of the pointwise
+maximum is the maximum of the derivatives of the functions that attain
+it at the base point. In finite-dimensional real inner product spaces,
+differentiable branches give a formula using their gradient pairings.
+-/
+
 @[expose] public section
 
 universe u v

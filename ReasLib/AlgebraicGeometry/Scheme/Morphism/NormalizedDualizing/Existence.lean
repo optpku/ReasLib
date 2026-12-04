@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Gluing.TwoOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.Uniqueness
 
+/-!
+# Gluing tools for normalized dualizing complexes
+
+This module re-exports the normalized dualizing complex API through the
+uniqueness module and the derived-module gluing imports for a cover by two
+open subsets. The gluing setup concerns compatibility of the restrictions
+to the overlap.
+-/
+
 @[expose] public section
 
 open CategoryTheory

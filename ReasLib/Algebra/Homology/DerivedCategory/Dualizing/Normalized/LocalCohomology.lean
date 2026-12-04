@@ -15,6 +15,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.RHom
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Torsion
 public import ReasLib.Algebra.Module.Injective.Hull
 
+/-!
+# Imports for local cohomology of normalized dualizing complexes
+
+This module brings together local cohomology, normalized dualizing complexes,
+and derived Hom. It also exports the APIs for complexes with ideal-power-torsion
+cohomology, residue fields, and injective hulls.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Strong
@@ -10,6 +16,26 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Maximizers of regularized linear objectives
+
+Subtracting a convex penalty and a positive multiple of a strongly convex prox
+function from a linear objective gives uniqueness of the maximizer on the
+feasible set. In finite dimension, continuity of the penalties gives
+attainment on a nonempty closed bounded feasible set.
+
+For a bilinear coupling defined by an operator `A`, the negated dual slice is
+`μ`-strongly convex when the prox function has unit modulus. Comparing the
+quadratic growth inequalities for two slices gives the Lipschitz bound
+`‖A‖ / μ` for the maximizer as a function of the primal variable.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+* Yurii Nesterov, *Smooth Minimization of Non-Smooth Functions* (2005), Section 2.
+-/
 
 public section
 

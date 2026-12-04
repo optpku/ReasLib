@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Linearly constrained trust-region problems
+
+`LinearTrustRegionProblem` pairs a real objective on Euclidean space with
+matrix data for equalities and inequalities. The feasible points satisfy
+`Aeqᵀ x = beq` and the componentwise lower bounds `bineq ≤ Aineqᵀ x`.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

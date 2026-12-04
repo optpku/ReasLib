@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup.Presentation
 public import ReasLib.GroupTheory.PresentedGroup.KleinBottle
+
+/-!
+# The Klein bottle group from a two-open cover
+
+Suppose `U` and `V` cover a based space, with `U` and `U ∩ V` path connected
+and `V` simply connected. If the fundamental group of `U` is free on `a` and `b`
+and the group of `U ∩ V` is free on one generator whose image in `U` is
+`aba⁻¹b`, van Kampen gives the presentation `⟨a, b | aba⁻¹ = b⁻¹⟩` for the
+ambient fundamental group. `KleinBottle.fundamentalGroupEquiv` gives this
+identification, and `KleinBottle.fundamentalGroupEquiv_apply_map` computes it on
+loop classes included from `U`.
+-/
 
 public section
 

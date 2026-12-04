@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent.Closu
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.Restriction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
 
+/-!
+# Restriction and coherent derived modules
+
+This module collects the closure properties of coherent module sheaves and
+their restriction along open immersions. It also exports the categorical
+constructions that restrict the derived functor of an exact functor to
+bounded-below, bounded-above, and bounded derived categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory ExactFunctor.Derived.Bounded

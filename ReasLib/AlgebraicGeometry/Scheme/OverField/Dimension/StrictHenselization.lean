@@ -14,6 +14,15 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.FieldTheory.SeparableClosure
 public import Mathlib.RingTheory.RingHom.PurelyInseparable
 
+/-!
+# Imports for local dimension and strict henselization
+
+This module gathers dimension theory for locally algebraic schemes over a field
+and strict henselizations of local rings. It also re-exports commutative
+algebras, filtered categories and colimit presentations, separable closures,
+and purely inseparable ring maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

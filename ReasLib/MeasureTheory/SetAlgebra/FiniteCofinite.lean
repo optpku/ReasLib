@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.SetAlgebra
 public import ReasLib.MeasureTheory.MeasurableSpace.Generate
 public import Mathlib.Data.Set.Finite.Lattice
+
+/-!
+# The finite–cofinite algebra
+
+The finite and cofinite subsets of a nonempty type form a set algebra.
+On an infinite type, one can choose a countably infinite set whose complement
+is infinite. The set lies in the generated σ-algebra as a countable union
+of singletons and shows that the original algebra is strictly smaller.
+-/
 
 @[expose] public section
 

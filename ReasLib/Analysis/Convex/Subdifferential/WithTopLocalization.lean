@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
@@ -8,6 +14,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Restricting and scaling vector subdifferentials
+
+For a function with values in `WithTop ℝ`, extending a restriction by `+∞` outside
+the constraint set converts the constrained subdifferential into a whole-space
+subdifferential. For a closed convex function, the constrained and whole-space
+subdifferentials agree at points interior to both the constraint set and the
+effective domain. The constrained subdifferential of the zero function at an
+interior point is the singleton zero, and positive scaling of a function scales
+its whole-space subdifferential by the same factor.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

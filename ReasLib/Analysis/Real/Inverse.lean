@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Notation.Support
@@ -5,6 +11,16 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Real inverses that fix the tails
+
+If a real bijection fixes every point with absolute value at least
+`R`, its selected inverse fixes the same points. This also applies
+to strictly increasing surjections. For nonnegative `R`, the support
+of the difference between the inverse and the identity is contained
+in `[-R, R]`.
+-/
 
 public section
 

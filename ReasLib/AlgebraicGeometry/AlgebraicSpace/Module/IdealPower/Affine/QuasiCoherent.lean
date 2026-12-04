@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.IdealPower.Affine
 
+/-!
+# Affine ideal powers for modules on algebraic spaces
+
+This module re-exports the affine ideal-power framework for modules on algebraic spaces
+over `Spec A`. It includes the construction of the closed immersion
+`Spec (A ⧸ I) ⟶ Spec A` associated to an ideal `I` of `A`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -24,6 +24,16 @@ public import ReasLib.RingTheory.Normal.Local
 public import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.Topology.Sheaf.Cohomology.Restriction
 
+/-!
+# Cohomological tools for modifications
+
+This module re-exports the definition of a modification as a proper birational
+morphism between integral schemes, together with tools for studying its fibers
+and cohomology. The imports cover higher direct images, global sections and their
+derived functors, and comparison for quasicoherent complexes. They also cover
+coherent modules with zero-dimensional support, normality, and punctured spectra.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AffineSpace.ElementaryShear
 public import Mathlib.Topology.JacobsonSpace
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Coordinates in residue fields of affine space
+
+For a point of affine space over a field, `residueCoordinate` evaluates a standard
+coordinate in the point's residue field. It pulls the coordinate back along the
+canonical map from the spectrum of that field and identifies the resulting global
+section with an element of the field.
+-/
+
 @[expose] public section
 
 open CategoryTheory

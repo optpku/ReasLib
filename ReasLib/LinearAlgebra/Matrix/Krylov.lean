@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Krylov
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+
+/-!
+# Krylov subspaces of real matrices
+
+The order-`k` Krylov subspace of a real matrix `A` and vector `x` is the span
+of the iterates `x, A x, …, A^(k-1) x`, with the matrix acting on Euclidean
+space. Its elements are exactly the vectors obtained by evaluating a polynomial
+of degree less than `k` at this action and applying the result to `x`.
+
+For conjugate gradients, the affine Krylov subspace through the initial point
+`f₀` uses the initial gradient `A f₀ + b` as its generating vector. Membership
+is determined by the displacement from `f₀`.
+-/
 
 @[expose] public section
 

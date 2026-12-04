@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.BoundedBel
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.BoundedBelow.Basic
 public import Mathlib.Algebra.Homology.ExactSequence
 
+/-!
+# Étale hypercohomology for blowups
+
+This module re-exports bounded-below étale hypercohomology and the restriction
+framework on the small étale site. Hypercohomology is obtained by taking the
+cohomology of derived global sections of a complex of abelian sheaves. The
+imports also provide the derived-category framework for étale blowup comparisons
+and exact sequences.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive

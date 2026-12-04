@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteComplexQuotient
 
+/-!
+# Finite cochain complexes and open normal quotients
+
+This module reexports the finite curve complex and completed group ring
+setup used to study quotients by open normal subgroups. The setup concerns
+complexes of discrete modules with a continuous group action, including
+complexes with finite terms in degrees zero through two.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

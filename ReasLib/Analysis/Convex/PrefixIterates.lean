@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.BoundedHull
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Convex hulls of iterate prefixes
+
+Starting at `x₀ = v₀`, update `xₖ` toward `vₖ₊₁` with weight `2 / (k + 2)`.
+Then `xₖ` and the interpolation `yₖ` between `xₖ` and `vₖ` with the same weight
+lie in the convex hull of `v₀, …, vₖ`. A uniform squared-distance bound on the
+`vₖ` gives boundedness of the union of all three sequences' ranges.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+-/
 
 public section
 

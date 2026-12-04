@@ -18,6 +18,24 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 
+/-!
+# Tate twists and cohomological traces
+
+An external Tate twist tensors a cohomology space with a power of the
+Tate line. Nonnegative indices use tensor powers of the line and negative
+indices use tensor powers of its dual. Coordinates on a one-dimensional
+line let us transport linear maps and exterior products to twisted spaces.
+Scalar extension of the twists is induced by the supplied comparisons
+on the cohomology space and the Tate line.
+
+For an internal cohomological grading, `extendTopTrace` projects to degree
+`2 * d` before applying the trace in twist `d`. The module also
+constructs contraction against a functional and transports tensor products
+of traces across a Künneth isomorphism. In a tensor product of two pairs
+of graded factors, interchanging the middle factors of degrees `j` and
+`k` contributes the Koszul sign `(-1)^(j * k)`.
+-/
+
 @[expose] public section
 
 noncomputable section

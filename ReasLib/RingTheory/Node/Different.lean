@@ -13,6 +13,15 @@ public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.RingTheory.RingHom.Flat
 
+/-!
+# Module dual for a power map of a node
+
+For a nodal coordinate ring over a field, the power map with positive
+exponents `n` and `m` makes the target ring a module over the source ring.
+`NodeCoordinateRing.PowerDual` abbreviates the dual of this module, the
+module of source-linear maps from the target ring to the source ring.
+-/
+
 @[expose] public section
 
 universe u

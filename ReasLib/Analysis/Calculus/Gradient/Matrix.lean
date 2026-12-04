@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosDef
 public import ReasLib.Analysis.Matrix.DualNorm
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Gradients for a positive-definite matrix pairing
+
+A positive-definite real matrix `Q` defines an inner product on finite coordinate vectors.
+`Matrix.HasQGradientAt` expresses the Fréchet derivative as pairing with a gradient in
+this inner product. If the derivative is represented by `D` in the standard dot product,
+then the gradient for the new pairing is `Q⁻¹` applied to `D`. The totalized
+`Matrix.qGradient` uses the same inverse matrix on the standard coordinate gradient.
+-/
 
 @[expose] public section
 

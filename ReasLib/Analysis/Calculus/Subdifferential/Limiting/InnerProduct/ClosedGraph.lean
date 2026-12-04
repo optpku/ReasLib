@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Sequences
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.Basic
+
+/-!
+# Graph closure for limiting subgradients
+
+In a real inner-product space, a vector belongs to the limiting
+subdifferential at a point exactly when the triple consisting of the
+point, its function value, and the vector lies in the closure of the
+corresponding Fréchet subgradient triples. The function value coordinate
+enforces convergence of objective values even when the objective is
+discontinuous.
+-/
 
 @[expose] public section
 

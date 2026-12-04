@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Symmetric
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Conormal sheaves and quasi-coherent modules
+
+This module re-exports the conormal sheaf of a scheme morphism and its comparison maps,
+together with the symmetric algebra construction for quasi-coherent module sheaves.
+It also exposes the immersion API and the general notion of quasi-coherence for
+module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

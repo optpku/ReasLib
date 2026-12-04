@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -10,6 +16,21 @@ import Mathlib.Logic.Equiv.Set
 import Mathlib.Tactic.Convert
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring.RingNF
+
+/-!
+# Energy dissipation of electrical flows
+
+Energy is half the sum of resistance times squared current over ordered
+vertex pairs. Antisymmetry converts the sum of potential differences times
+flow into a sum over the boundary of the network. Under the hypotheses of
+Thomson's principle, the energy excess of a competing unit flow is the
+energy of its difference from the Ohmic unit flow. This proves minimality
+and uniqueness of the Ohmic unit flow.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

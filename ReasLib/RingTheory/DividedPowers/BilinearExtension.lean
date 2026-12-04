@@ -10,6 +10,18 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Algebra.Ring.MinimalAxioms
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 
+/-!
+# Bilinear second-order extensions
+
+For a commutative ring `A`, two `A`-modules `M` and `N`, and a bilinear map
+`q : M → M → N`, this module defines operations on triples in `A × M × N`.
+The product combines the scalar product and the scalar actions with the contribution
+`q m m' + q m' m` in the third component.
+
+The module also defines the divided powers with indices shifted down by one or two,
+setting the value to zero when the shifted index would be negative.
+-/
+
 @[expose] public section
 
 universe u v w

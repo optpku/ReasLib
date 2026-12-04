@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -7,6 +13,20 @@ public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.EReal
 public import ReasLib.Analysis.Convex.ProperFunction
 import Mathlib.Topology.NhdsWithin
+
+/-!
+# Liminf criterion for Fréchet subgradients
+
+In a real inner-product space, a vector is a Fréchet subgradient of an
+extended-real function at a finite base value exactly when the following
+liminf is nonnegative. Subtract the base value and the inner product with
+the displacement, divide by the norm of the displacement, and take the
+liminf in the punctured neighborhood of the base point.
+
+For a proper lower semicontinuous objective on Euclidean space, properness
+excludes negative infinity, so the base-value condition is membership in
+the effective domain.
+-/
 
 open Filter
 open scoped RealInnerProductSpace Topology

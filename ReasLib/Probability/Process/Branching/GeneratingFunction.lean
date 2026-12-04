@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Branching
@@ -5,6 +11,19 @@ public import ReasLib.Probability.GeneratingFunction.Geometric
 public import ReasLib.Probability.GeneratingFunction.RandomSum
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic.Positivity
+
+/-!
+# Generating functions of Galton–Watson processes
+
+For a process started with `N` particles, the generation-`n` probability generating
+function is the `N`th power of the `n`-fold iterate of the offspring generating
+function. Evaluating at zero gives the extinction probability by generation `n`.
+For the critical geometric offspring law this probability is `(n / (n + 1))^N`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 21 and 26.
+-/
 
 public section
 

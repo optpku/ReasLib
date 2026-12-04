@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Constructible
 
+/-!
+# Constructible sets and base change for studying surjectivity
+
+This module re-exports base change of morphisms between quasi-compact,
+quasi-separated schemes to stages of an inverse system with affine
+transition maps and to its limit. It also exports the topology of locally
+constructible subsets of schemes and the constructible topology on
+spectral spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

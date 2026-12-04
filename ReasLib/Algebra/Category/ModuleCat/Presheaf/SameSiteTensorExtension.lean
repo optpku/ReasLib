@@ -8,6 +8,19 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
 
+/-!
+# Restriction maps for extension of scalars on a fixed site
+
+Let `α : R ⟶ S` be a morphism of presheaves of commutative rings on a category `C`.
+For a presheaf of `R`-modules `M`, objectwise extension of scalars gives the
+`S.obj U`-module `S.obj U ⊗[R.obj U] M.obj U` at each object `U` of `Cᵒᵖ`.
+This file constructs the restriction maps between these modules. For
+`i : U ⟶ V` in `Cᵒᵖ`, naturality of `α` identifies the two scalar maps from
+`R.obj U` to `S.obj V`. The extension–restriction of scalars adjunction then
+gives the map from the extended module at `U` to the extended module at `V`
+viewed as an `S.obj U`-module via `S.map i`.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

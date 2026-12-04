@@ -11,6 +11,14 @@ public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Preservation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.Boundedness
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.Exact
 
+/-!
+# Sequential homotopy limits and the derived coherator
+
+This module brings together the bounded derived subcategories, the Milnor
+triangle framework for sequential homotopy limits, and the interfaces for
+studying boundedness and triangulated structure of the derived coherator.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -16,6 +22,26 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Weak convergence in real inner product spaces
+
+Weak convergence of sequences can be tested by continuous linear functionals,
+and in a Hilbert space by inner products with fixed vectors. For nets in a
+Hilbert space it is also equivalent to vanishing distance to every hyperplane
+through the limit. Norm convergence is equivalent to weak convergence together
+with convergence of the norms. In finite dimension, weak convergence alone
+implies norm convergence.
+
+Weakly convergent sequences are norm bounded. Orthonormal sequences converge
+weakly to zero while their norms stay equal to one. Every weakly null sequence
+of unit vectors has a subsequence asymptotic in norm to an orthonormal sequence.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces* (2017), Chapter 2.
+-/
 
 open Filter
 open scoped Topology

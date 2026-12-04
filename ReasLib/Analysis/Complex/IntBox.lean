@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Real.IntInterval
 public import ReasLib.Analysis.Complex.RatBox
+
+/-!
+# Complex rectangles on an integer grid
+
+An `IntBox` stores real and imaginary interval endpoints as integers. Dividing
+by a common positive denominator gives a rational rectangle. The decidable
+predicate `IntBox.MulCheck` compares four scaled integer bounds and certifies
+that the decoded output rectangle encloses the rational product rectangle.
+-/
 
 @[expose] public section
 

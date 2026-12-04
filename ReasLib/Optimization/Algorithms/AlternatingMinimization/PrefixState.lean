@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
@@ -6,6 +12,24 @@ public import Mathlib.Topology.Inseparable
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Order.LiminfLimsup
+
+/-!
+# Intermediate states of an alternating-minimization sweep
+
+A prefix state takes the blocks already updated in a cyclic sweep from the
+next iterate and the remaining blocks from the current iterate. Along an
+exact trajectory, the objective is nonincreasing both within each sweep and
+between successive iterates.
+
+When the initial sublevel set is compact, sequences of prefix states admit
+convergent refinements. The limit lemmas relate successive stages by a
+single-block update and transfer the block minimization inequalities to
+competitors recovered along the convergent sequence.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

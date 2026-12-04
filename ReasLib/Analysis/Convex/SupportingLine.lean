@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Deriv
 import Mathlib.Topology.Semicontinuity.Lindelof
+
+/-!
+# Supporting lines of a real convex function
+
+An interior supporting line is an affine minorant on the domain that touches the
+graph at an interior point. The right derivative gives the slope of one such
+line at each interior point. On the interior, the convex function is the
+pointwise supremum of its supporting lines. When the interior is nonempty,
+a sequence of supporting lines suffices.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 8.
+-/
 
 public section
 

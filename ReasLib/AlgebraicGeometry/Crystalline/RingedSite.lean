@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Base
 public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.UniverseLift
 
+/-!
+# Ringed crystalline site imports
+
+This module brings together prime-local divided-power bases and their relative
+crystalline sites. It also exposes the universe-lift machinery for associated
+module sheaves on scheme sites.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite

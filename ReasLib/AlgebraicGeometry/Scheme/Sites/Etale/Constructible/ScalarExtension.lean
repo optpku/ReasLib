@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.CategoryTheory.Sites.Sheafification
 
+/-!
+# Extension of scalars for étale module sheaves
+
+`scalarExtensionSheaf` extends coefficients along a homomorphism of commutative
+rings. It tensors the sections over each étale object with the new coefficient
+ring and sheafifies the resulting presheaf of modules. The module also re-exports
+constructibility for étale module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

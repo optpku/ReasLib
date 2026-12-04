@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.GeneratingFunction
@@ -11,6 +17,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Nonuniqueness from samples of a generating function
+
+Two distinct mass functions on the natural numbers can have generating
+functions that agree at every point of an injective sequence in `(0, 1)`.
+The construction uses a sequence tending to one along zeros of the real
+part of `(1 - z) ^ (2 + i)`. The positive and negative parts of its real
+coefficient sequence have the same finite mass and normalize to the two
+probability mass functions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 open scoped BigOperators
 open Filter

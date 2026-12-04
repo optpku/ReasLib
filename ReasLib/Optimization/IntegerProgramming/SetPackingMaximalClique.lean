@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SetPackingStableSet
 public import ReasLib.Optimization.IntegerProgramming.MaximalCliqueConstraints
+
+/-!
+# Set packing and maximal clique constraints
+
+For the intersection graph of a Boolean matrix, the stable-set family is described by
+the maximal clique constraints. Consequently, the matrix's set-packing family equals
+the stable-set family exactly when it equals the maximal clique constraint family.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.2.
+-/
 
 public section
 

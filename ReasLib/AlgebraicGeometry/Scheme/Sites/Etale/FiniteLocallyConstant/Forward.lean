@@ -28,6 +28,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant
 
 import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 
+/-!
+# Forgetful functors for finite locally constant étale sheaves
+
+The small étale topology is subcanonical, so its representable presheaves
+are sheaves. This module gives the functor from finite étale schemes over
+`X` to its small étale site and the forgetful functors from finite locally
+constant abelian sheaves and finite-type locally constant module sheaves
+over a finite ring to finite locally constant sheaves of sets.
+
+For discrete continuous group actions on modules, the module also
+distinguishes finiteness of the underlying set from finite generation
+over the coefficient ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

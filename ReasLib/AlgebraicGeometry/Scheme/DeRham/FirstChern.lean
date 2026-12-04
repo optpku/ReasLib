@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.ClassRepresentative
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.LogarithmicForms.ChernClass
 public import Mathlib.Algebra.Homology.Embedding.Extend
 
+/-!
+# Imports for the first de Rham Chern class
+
+This module re-exports the logarithmic-forms approach to the first Chern class of a
+line bundle, including the Picard and sheaf-cohomological imports. It also brings in
+the derived-category model of the constant integer sheaf placed in degree zero.
+-/
+
 @[expose] public section
 
 open CategoryTheory ComplexShape

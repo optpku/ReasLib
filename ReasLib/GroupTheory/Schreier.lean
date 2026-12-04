@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.Schreier
+
+/-!
+# Schreier's rank bound
+
+If a finitely generated group has rank at most `n`, a subgroup of finite
+index `d` has rank at most `d * (n - 1) + 1`. The proof chooses right
+coset representatives so that at least `d - 1` pairs of a representative
+and a generator give a product that is itself a chosen representative.
+The corresponding Schreier generators are trivial and can be omitted
+from the count.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 3.
+-/
 
 open scoped Pointwise
 

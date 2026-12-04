@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 
+/-!
+# Imports for fppf site comparisons
+
+This module re-exports the fppf and fpqc topologies, the syntomic comparison
+imports, and the flatness and finite-presentation results for syntomic morphisms.
+It also provides the standard-cover criteria for sheaf extensions and the
+categorical machinery for morphisms of sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory

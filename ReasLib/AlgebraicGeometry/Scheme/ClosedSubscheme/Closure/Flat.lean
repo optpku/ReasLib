@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+/-!
+# Scheme-theoretic closure and flat morphisms
+
+This module re-exports scheme-theoretic closures of open subschemes, including
+their defining ideal sheaves and the notion of scheme-theoretic density. It also
+re-exports Mathlib's theory of flat and quasi-finite morphisms and morphisms
+locally of finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Cutoff.Basic
 public import ReasLib.AlgebraicGeometry.BivariantClass.FiniteSum
 public import ReasLib.AlgebraicGeometry.BivariantClass.Intersection
 
+/-!
+# Imports for localized Newton classes
+
+This module re-exports the localized Chern setup and bivariant cutoff
+interfaces. It also brings in bivariant additivity, finite sums, and the
+closed immersion instance for morphisms in the slice over the base scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

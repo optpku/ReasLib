@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Integer
@@ -5,6 +11,24 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import ReasLib.LinearAlgebra.Matrix.ColumnHermite
 import ReasLib.LinearAlgebra.Matrix.IntegerRowNormalForm
 import ReasLib.NumberTheory.CoefficientGcd
+
+/-!
+# Existence of column Hermite normal form
+
+A rational matrix of full row rank can be put in column Hermite normal form
+by right multiplication by a unimodular integer matrix. The construction
+first treats the integer case, adding positive pivots by induction on the
+row count and reducing the entries below them by integer column operations.
+
+For rational inputs, clearing denominators preserves rank. After applying
+the integer result, scaling back by the positive reciprocal denominator
+preserves the normal form.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 1.5.
+-/
 
 public section
 

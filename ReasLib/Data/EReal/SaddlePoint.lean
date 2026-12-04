@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.CompleteLattice.Basic
+
+/-!
+# Minimax values and saddle points
+
+For an extended-real payoff of two variables, the maximin value is the
+supremum of the row infima and the minimax value is the infimum of the
+column suprema. The maximin value is bounded above by the minimax value.
+
+At a saddle point the first coordinate maximizes the payoff with the
+second fixed, and the second minimizes it with the first fixed. The
+characterization in this file equates these inequalities with attainment
+of the maximin and minimax at the two coordinates and equality of both
+values with the payoff at the pair.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 36.
+-/
 
 @[expose] public section
 

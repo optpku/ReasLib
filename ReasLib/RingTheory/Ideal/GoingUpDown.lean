@@ -9,6 +9,16 @@ module
 public import Mathlib.Topology.Inseparable
 public import Mathlib.RingTheory.Ideal.GoingDown
 
+/-!
+# Going up and going down for ring homomorphisms
+
+For a ring homomorphism `R →+* S`, both properties concern lifting an
+inclusion `p ≤ p'` of primes of `R` to an inclusion of primes of `S`.
+`RingHom.HasGoingUp` starts with a prime over `p` and lifts the specialization
+to `p'`. `RingHom.HasGoingDown` starts with a prime over `p'` and lifts
+the generalization to `p`, using the algebra structure induced by the ring map.
+-/
+
 @[expose] public section
 
 universe u v

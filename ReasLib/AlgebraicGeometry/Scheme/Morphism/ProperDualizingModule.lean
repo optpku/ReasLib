@@ -19,6 +19,17 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor
 public import ReasLib.Algebra.Category.ModuleCat.Graded.Colimits
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ExceptionalInverseImage
 
+/-!
+# Tools for dualizing modules of proper schemes
+
+This module brings together normalized dualizing complexes, support and
+depth for scheme modules, and the derived pushforward on complexes with
+quasi-coherent cohomology. In proper duality, the right adjoint to this
+pushforward sends the structure sheaf of the base to the dualizing complex.
+The local graded tensor instances supply the associativity and
+four-factor extensionality needed for the derived tensor structures.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

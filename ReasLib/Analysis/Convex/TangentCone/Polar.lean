@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Data.List.TFAE
@@ -9,6 +15,21 @@ import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Tactic.TFAE
 import ReasLib.Analysis.Convex.InnerPolarCone.Bipolar
 import ReasLib.Analysis.Convex.TangentCone.Interior
+
+/-!
+# Polarity of tangent and normal cones
+
+At a point of a convex set in a real Hilbert space, the tangent and normal
+cones are negative polars of each other. For a convex set with nonempty
+interior, the point is interior exactly when the tangent cone is the whole
+space, or equivalently when the normal cone is the singleton containing zero.
+In finite dimension these equivalences hold for any convex set at its points.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 public section
 

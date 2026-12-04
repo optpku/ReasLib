@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.FlowCover
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Shipment aggregation in capacitated facility location
+
+Feasible nonnegative shipments meet every customer's demand and obey
+facility capacities scaled by binary opening decisions. Summing the
+shipments over customers gives a load at each facility. The opening
+vector and these loads form a feasible single-node flow with the
+original facility capacities and total customer demand as the flow
+budget.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 public section
 

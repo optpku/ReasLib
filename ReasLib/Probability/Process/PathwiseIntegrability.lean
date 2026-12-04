@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.Adapted
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# Locally square-integrable processes
+
+A real-valued process on nonnegative time is locally square-integrable if it is
+progressively measurable and, for each finite horizon, its squared sample paths
+are almost surely Lebesgue-integrable up to that horizon. This module defines the
+subtype of such processes and gives lemmas for using the two conditions separately.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 public section
 

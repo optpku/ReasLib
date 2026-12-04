@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Norm
@@ -5,6 +11,15 @@ import Mathlib.Analysis.Complex.AbelLimit
 import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+
+/-!
+# The complex logarithm series on the unit circle
+
+For `‖q‖ = 1` and `q ≠ 1`, the ordered partial sums of
+`∑_{n ≥ 1} q^n / n` converge to the negative principal logarithm of `1 - q`.
+Bounded geometric partial sums give convergence, and Abel's limit theorem
+identifies the sum by approaching radially from inside the disk.
+-/
 
 open scoped Topology
 

@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -10,6 +11,17 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Interval.Set.Defs
 public import ReasLib.Analysis.Order.PositiveOrthant.Euclidean
 public import ReasLib.Optimization.InteriorPoint.PrimalDual
+
+/-!
+# Primal–dual interior-point runs for linear programming
+
+A strictly feasible state satisfies the primal and dual affine equations and
+has positive primal coordinates and dual slacks. The primal–dual Newton system
+preserves the affine equations to first order and corrects each complementarity
+product toward the centering parameter times the mean complementarity.
+`PrimalDualRun` records strictly feasible initialization, Newton directions,
+and affine updates with positive primal coordinates and slacks.
+-/
 
 public section
 

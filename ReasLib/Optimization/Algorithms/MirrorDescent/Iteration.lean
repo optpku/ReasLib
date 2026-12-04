@@ -12,6 +12,22 @@ public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
 
+/-!
+# Composite mirror-descent iteration
+
+The Mirror-C step minimizes an extended-real objective formed by adding the
+mirror potential and the scaled composite penalty to a continuous linear
+functional. The linear term is the scaled chosen subgradient of `f` minus the
+derivative of the real part of the mirror potential at the current iterate.
+
+`is_mirror_c_trajectory` records the domain conditions, subgradient membership,
+positive step size, and global minimization condition at every iteration.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
@@ -6,6 +12,22 @@ public import Mathlib.Probability.ProbabilityMassFunction.Binomial
 public import ReasLib.Probability.Distributions.Multinomial
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Poisson splitting and conditional binomial laws
+
+A Poisson number of independent categorical draws gives independent
+Poisson cell counts. A cell of probability `q` has Poisson parameter
+`α * q` when the total has parameter `α` and is independent of the
+draws. Conversely, for two independent Poisson counts, the first count
+conditioned on a total of `n` has a binomial law with `n` trials and
+success probability equal to its share of the total rate, whenever the
+conditioning event has positive probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 5 and 8.
+-/
 
 public section
 

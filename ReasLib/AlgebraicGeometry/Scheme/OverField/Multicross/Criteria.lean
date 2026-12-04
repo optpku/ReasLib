@@ -15,6 +15,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Multicross
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
+/-!
+# Criteria for multicross singularities
+
+This module collects the imports for studying multicross singularities on schemes
+over a field. Its exports include branch counts, normalization invariants,
+regularity, smoothness, and the list-based formulation of equivalent conditions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

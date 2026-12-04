@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Logic.Godel.GodelBetaFunction
 public import Mathlib.NumberTheory.Dioph
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCodeAlgebra
+
+/-!
+# Diophantine encodings of pairs and finite lists
+
+Complementary natural-number selectors express the two branches of `Nat.pair` by
+polynomial equations. This gives Diophantine graphs for pairing and for both unpairing
+projections.
+
+The module also proves that Gödel's beta lookup is Diophantine in the code and index.
+Every finite list of natural numbers admits a code that recovers all its entries, and
+equality between a lookup and another Diophantine function is a Diophantine condition.
+-/
 
 @[expose] public section
 

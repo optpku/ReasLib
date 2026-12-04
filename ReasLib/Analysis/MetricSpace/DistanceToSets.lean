@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
@@ -5,6 +11,25 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Data.Fintype.Basic
 public import ReasLib.Analysis.Real.Sqrt
+
+/-!
+# Infimum distances to sets
+
+Convergence to a point is equivalent to convergence of the distance to
+its singleton to zero. If a sequence converges and its distances to a
+nonempty closed set tend to zero, its limit belongs to the set.
+
+The maximum of the distance functions of a finite nonempty family of
+sets is 1-Lipschitz. The module also rewrites a distance-based
+square-root error bound as an iteration threshold for a given positive
+tolerance.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces* (2017), Chapters 2 and 5.
+-/
 
 universe u v
 

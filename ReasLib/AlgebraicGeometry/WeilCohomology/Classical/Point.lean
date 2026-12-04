@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Algebra.Equiv
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical
 
+/-!
+# The point in classical Weil cohomology
+
+This module collects the classical setting with a distinguished point and
+graded cohomology algebras over a characteristic-zero field `F`. It also
+exports algebra equivalences, which give the language for identifying the
+cohomology algebra of the point with `F`.
+-/
+
 @[expose] public section
 
 noncomputable section

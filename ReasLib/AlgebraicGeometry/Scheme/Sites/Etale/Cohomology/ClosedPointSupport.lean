@@ -14,6 +14,16 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.Topology.JacobsonSpace
 
+/-!
+# Global generation and closed-point support in étale cohomology
+
+This module re-exports sheaf cohomology, geometric-stalk support and section
+support for abelian étale sheaves. It also exposes global generation as the
+condition that the counit from the constant sheaf of global sections is an
+epimorphism. The scheme-theoretic setting comes from the imports on schemes
+of finite type over a field, Jacobson spaces, and separably closed fields.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

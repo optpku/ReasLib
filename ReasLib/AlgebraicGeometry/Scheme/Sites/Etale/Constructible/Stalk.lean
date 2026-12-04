@@ -13,6 +13,16 @@ public import ReasLib.RingTheory.Finiteness.Projective
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.Flat.EquationalCriterion
 
+/-!
+# Constructible étale modules and stalks
+
+For a commutative Noetherian coefficient ring, `IsConstructibleModule` uses the
+canonical inverse images to the strata of a finite constructible locally closed
+partition on each affine open. Each restricted sheaf must be locally constant of
+finite type. The module also re-exports étale module stalks and algebraic tools for
+finite presentation, flatness, projectivity, and perfect complexes.
+-/
+
 @[expose] public section
 
 noncomputable section

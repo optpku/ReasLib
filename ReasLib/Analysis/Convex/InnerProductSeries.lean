@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import ReasLib.Analysis.Convex.GammaZero
+
+/-!
+# Convex series of inner-product coordinates
+
+Given vectors `e i` in a real Hilbert space and scalar functions `φ i`
+minimized at zero with value zero, `ERealFunction.innerProductSeriesFunction`
+sums the values of `φ i` at the inner products with `e i`. For an infinite
+index type the sum is the supremum of the finite partial sums. If each scalar
+function is proper, lower semicontinuous, and convex, the resulting function
+has those properties and takes value zero at the origin.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.NumericalType
 
+/-!
+# Intersection data of numerical types
+
+This module re-exports the definition of a numerical type. Its integral
+intersection matrix is symmetric, has nonnegative off-diagonal entries,
+and annihilates the multiplicity vector. Each component's weight divides
+the entries of its row.
+-/
+
 @[expose] public section
 
 namespace NumericalType

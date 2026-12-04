@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.MultiplicativeGroup.TameBoundary
 public import Mathlib.CategoryTheory.Galois.Topology
 public import Mathlib.CategoryTheory.Conj
 
+/-!
+# Geometric points over the base of the multiplicative group
+
+For a field `k`, the multiplicative group is presented as the projective line
+with zero and infinity removed. The definition `constantPoint` sends a geometric
+point of this open subscheme to a geometric point of `Spec k` by composing with
+the structure morphism.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
 open AlgebraicGeometry.Scheme CategoryTheory.PreGaloisCategory

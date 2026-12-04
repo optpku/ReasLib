@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
 
+/-!
+# Underlying schemes of elementary étale neighbourhoods
+
+The functor `EtaleNeighborhood.Elementary.toScheme` sends an elementary étale
+neighbourhood to its underlying scheme and a pointed morphism to its underlying
+scheme morphism. Composing its opposite with the global sections functor gives
+restriction maps on global sections along refinements.
+-/
+
 @[expose] public section
 
 open CategoryTheory

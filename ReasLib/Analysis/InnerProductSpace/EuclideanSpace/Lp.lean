@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Coordinate ℓᵖ norms and unit balls
+
+`EuclideanSpace.lpNorm` evaluates the norm of a real Euclidean vector's
+coordinates in the `WithLp p` model. The corresponding closed unit ball
+`Set.lpClosedUnitBall` consists of the vectors for which this value is at most
+one.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 7.
+-/
 
 public section
 

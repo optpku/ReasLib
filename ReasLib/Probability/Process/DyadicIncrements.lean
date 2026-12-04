@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.DyadicPartition
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Increment bounds on clipped dyadic grids
+
+For a real process on a finite time interval, the dyadic exceedance event
+at level `n` occurs when an adjacent increment on the clipped grid exceeds
+`2^(-q n)`. Outside this event, the threshold also bounds the difference
+between rounded-up samples of times within one mesh width. Avoiding the
+event on the finer grid bounds the difference between successive
+approximations of the same time.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 @[expose] public section
 

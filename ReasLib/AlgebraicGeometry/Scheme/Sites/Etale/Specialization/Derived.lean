@@ -15,6 +15,15 @@ public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
 public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import Mathlib.Algebra.Category.Grp.AB
 
+/-!
+# The geometric étale stalk as an exact functor
+
+A geometric point of a scheme determines a stalk functor from abelian sheaves
+on the small étale site to abelian groups. The module bundles this functor as
+an exact functor by exhibiting preservation of finite limits and finite
+colimits, so it can be used with the derived-category API for exact functors.
+-/
+
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
 open AlgebraicGeometry
 

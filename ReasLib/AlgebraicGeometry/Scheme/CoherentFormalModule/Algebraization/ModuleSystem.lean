@@ -13,6 +13,18 @@ public import ReasLib.Algebra.Module.IdealPower.Predicate
 public import ReasLib.CategoryTheory.InverseSystem.Sequential.FGModuleCat
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
+/-!
+# Finite module systems for affine algebraization
+
+An `AffineAlgebraizationSetup.ModuleSystem` is an inverse system of finite
+modules in which stage `Mₙ` is annihilated by `I ^ n`. The successor map then
+factors through `Mₙ₊₁ / I^n Mₙ₊₁`. The system requires the kernel and cokernel
+of this induced map to be torsion for powers of the auxiliary ideal `S.a`.
+
+The module also defines the associated sheaf on `Spec A` of a finite
+`A`-module and the sheaf morphism associated to a linear map.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

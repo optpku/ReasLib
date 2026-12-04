@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualCharacterPairing
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteHigherEquivariance
 
+/-!
+# Small étale site hypotheses for the residual pairing
+
+This module sets up the residual pairing for a smooth, geometrically connected
+curve over a field with finite commutative coefficients `Λ`. The hypotheses
+cover sheafification and left Kan extension for small étale pullback, as well
+as injectives on the curve and its geometric base change. On the geometric
+base change they also provide Ext for sheaves of abelian groups and ensure
+that forgetting the `Λ`-module structure preserves sheaves.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

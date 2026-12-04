@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.RingTheory.Henselian.StrictHenselian
 
+/-!
+# Schemes with strictly henselian stalks
+
+The class `HasStrictlyHenselianStalks S` requires every local ring of the scheme `S`
+to be henselian with separably closed residue field. The theorem
+`HasStrictlyHenselianStalks.spec` gives this condition at any point of `S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

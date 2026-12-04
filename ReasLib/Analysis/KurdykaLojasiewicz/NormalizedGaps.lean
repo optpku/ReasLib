@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Limiting
@@ -6,6 +12,18 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Basic.ENNReal.Real
 import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Summability of normalized objective-gap decrements
+
+Suppose positive objective gaps decrease strictly to zero along a sequence,
+and each point has a limiting subgradient with a prescribed positive norm
+bound. The local Kurdyka–Łojasiewicz inequality gives a neighborhood of the
+base point in which consecutive gap decrements, divided by the current
+norm bound, form a summable series over the visits to that neighborhood.
+Concavity bounds each normalized decrement by a telescoping difference
+of desingularized gaps.
+-/
 
 open Filter Set
 open scoped Topology BigOperators

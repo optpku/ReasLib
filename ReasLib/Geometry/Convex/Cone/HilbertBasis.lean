@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Pointed
+
+/-!
+# Hilbert bases of rational cones
+
+A rational family is a Hilbert basis if every integral vector in its rational
+pointed cone is a finitely supported sum of family members with natural-number
+coefficients. An integral family has this property when its rational realization
+does.
+
+`PointedCone.IsHilbertBasisRangeOf` records the range of a finite integral Hilbert
+basis whose real pointed cone is a specified set. This set-level predicate lets
+one compare the ranges of different Hilbert bases by inclusion.
+-/
 
 @[expose] public section
 

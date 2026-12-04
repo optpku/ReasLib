@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Series.Kronecker
@@ -14,6 +20,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Rademacher–Menshov bounds for normalized partial sums
+
+For centered, pairwise uncorrelated, square-integrable real random variables,
+let `a n` be nonnegative, nondecreasing weights tending to infinity. If the
+series of variances weighted by `(log (n + 1))² / (a n)²` is summable, the
+absolute partial sums through index `n`, divided by `a n`, tend to zero almost
+surely. The module also gives the limit superior formulation. The weights
+may vanish at initial indices.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

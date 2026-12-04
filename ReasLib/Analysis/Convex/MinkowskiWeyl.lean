@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ConeLift
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.LinearAlgebra.Matrix.RatCast
 import ReasLib.Optimization.Farkas
+
+/-!
+# Minkowski–Weyl theorem for cones
+
+A cone in finite real coordinates is finitely generated exactly when it is the
+solution set of finitely many homogeneous linear inequalities. Fourier–Motzkin
+elimination gives an inequality presentation by eliminating the nonnegative
+weights from a lifted system for the generators.
+
+The same equivalence holds with rational data. A rational generating matrix
+admits a rational inequality presentation, and a rational inequality matrix
+admits a rational generating matrix.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 3.5.1.
+-/
 
 open scoped Matrix
 

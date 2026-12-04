@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.LConvolution
@@ -5,6 +11,21 @@ public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.MeasureTheory.Measure.DiracProba
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 import Mathlib.MeasureTheory.Measure.WithDensity
+
+/-!
+# Additive convolution of measures
+
+Convolution pushes a product measure forward along addition. It gives a
+monoid of probability measures with the Dirac measure at zero as its unit
+and is jointly continuous for weak convergence under the stated topological
+hypotheses. The module also develops convolution powers for general measures
+and multiplication formulas for total mass and for the integral of a
+convolution of nonnegative functions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 2 and 14.
+-/
 
 @[expose] public section
 

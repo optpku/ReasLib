@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Continuity of real polynomials in several variables
+
+A bivariate polynomial given by a finite rectangular sum of monomials is continuous
+on the real plane. Substituting two continuous real-valued functions on a metric
+space gives a continuous function there. More generally, a finite sum of coordinate
+monomials indexed by multi-indices is continuous on positive-dimensional Euclidean space.
+-/
 
 /-- A finite rectangular sum of real bivariate monomials is continuous, as is its
 composition with any pair of continuous real-valued maps from a metric space. -/

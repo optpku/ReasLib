@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,18 @@ public import ReasLib.Analysis.Asymptotics.UniformRemainder.ModulusScale
 public import ReasLib.Analysis.Asymptotics.UniformRemainder.ModulusOrderDrop
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 import all ReasLib.Analysis.Asymptotics.UniformRemainder
+
+/-!
+# Uniform remainders from explicit power bounds
+
+A bound by `C * |ε| ^ (n + 1)` on a common neighborhood of zero gives a uniform
+remainder estimate of order `n + 1` with real exponent. A bound on nonzero
+increments suffices when the remainder vanishes at zero.
+
+For a nonnegative coefficient, the order-`n` canonical modulus is bounded
+by `C * η` at sufficiently small positive scales `η`, and the remainder
+is little-o of `|ε| ^ n` uniformly over the same parameter set.
+-/
 
 public section
 

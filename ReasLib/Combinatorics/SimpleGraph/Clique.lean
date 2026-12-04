@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Nonredundancy of maximal clique inequalities
+
+For a finite maximal clique `K` with at least two vertices, its clique inequality
+is independent of the inequalities for all other finite cliques, even with
+vertex weights constrained to the unit interval. Assigning weight
+`1 / (|K| - 1)` to each vertex of `K` and zero elsewhere violates the
+inequality for `K`. Every other clique meets `K` in at most `|K| - 1` vertices,
+so its weight is at most one.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.2.
+-/
 
 public section
 

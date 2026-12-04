@@ -10,6 +10,13 @@ public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.PrincipalQuotient
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.FiniteEtaleNeighborhood
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
+/-!
+# Finite étale covers and Noetherian punctured spectra
+
+This module re-exports the modules for principal quotients of local rings and finite étale
+neighborhoods of punctured spectra. It also exposes the Noetherian topology of prime spectra.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

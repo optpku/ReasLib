@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Order.Filter.EventuallyConst
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Convergent sequences of natural numbers in the reals
+
+A convergent real sequence whose terms are natural numbers is eventually
+constant. All sufficiently late terms lie within distance `1 / 2` of the
+limit, so any two of them are less than one unit apart. Distinct natural
+numbers have distance at least one.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 11,
+  for the application to the voter model.
+-/
 
 public section
 

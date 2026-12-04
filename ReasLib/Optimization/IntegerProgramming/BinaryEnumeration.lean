@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Fintype.BigOperators
@@ -5,6 +11,20 @@ public import Mathlib.Data.List.Count
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Tactic
+
+/-!
+# Branching and symmetry in binary enumeration
+
+For the binary program that minimizes `z` subject to
+`2 * ∑ i, x i + z = n` and `z ≥ 0`, the unpruned variable-branching model
+keeps both children of each partial assignment whose relaxation is open.
+When `n` is odd, every partial assignment through depth `n / 2` occurs,
+giving at least `2 ^ (n / 2)` nodes.
+
+The symmetry-reduced node set records only the counts of fixed ones and
+zeros, including boundary nodes. Its cardinality is
+`(n / 2 + 1) * (n / 2 + 3)`, with division in the natural numbers.
+-/
 
 namespace ReasLib.Optimization.IntegerProgramming.BinaryEnumeration
 public section

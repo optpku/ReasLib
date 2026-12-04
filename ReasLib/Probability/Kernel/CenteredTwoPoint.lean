@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -6,6 +12,19 @@ public import Mathlib.Probability.Kernel.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Ring
+
+/-!
+# Centered two-point kernels
+
+`negativeNonnegativeTwoPointKernel` sends a pair `u < 0 ≤ v` to the law
+with mass `v / (v - u)` at `u` and mass `-u / (v - u)` at `v`.
+The weights center the law at zero, including the Dirac law when `v = 0`.
+This family is a Markov kernel whose row at `(u, v)` has second moment `-u * v`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 22.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompactTensor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedRing
 
+/-!
+# Underlying additive group for the completed group ring action
+
+For a compact representation over a finite ring, `Carrier` names the
+underlying type and equips it with the representation's additive group
+structure. This gives a separate carrier on which to put scalars from the
+completed group ring.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Annihilator.Quotient
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 
+/-!
+# Finite local freeness on formal stages
+
+This module reexports coherent completion and finite local freeness for
+sheaves of modules. It also gathers ideal subobjects and annihilation
+results for quotients, which give the setting for studying modules on
+infinitesimal thickenings.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.Compo
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenImmersion
 
+/-!
+# The open factor of an immersion over a base
+
+Given an immersion of schemes over `S`, `coborderOpen` expresses the open
+inclusion of its coborder range as a morphism over `S`. This is the open leg
+of the factorization of an immersion through a closed immersion into an open
+subscheme of its target.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

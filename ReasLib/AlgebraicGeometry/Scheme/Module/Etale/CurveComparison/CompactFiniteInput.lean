@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactHomologyPairing
 
+/-!
+# Compact homology pairing inputs over finite coefficients
+
+This module re-exports the compact homology pairing interface for continuous
+representations of a topological group over a finite commutative ring.
+The imported interface brings in derived completed tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Action.ModuleCat

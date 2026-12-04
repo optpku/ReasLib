@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.CDF
@@ -16,6 +22,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# The standard Lévy distribution
+
+The standard Lévy law is the law of the reciprocal square of a standard
+Gaussian. Its cumulative distribution function vanishes on the nonpositive
+half-line. At `x > 0`, it equals twice the standard Gaussian upper tail at
+`1 / √x`. The identity function is not integrable under this law.
+
+On the nonnegative reals the law has Laplace transform `exp (-√(2t))`.
+Uniqueness of the transform gives strict stability of index `1/2`, so its
+`n`-fold convolution for positive `n` is the law scaled by `n^2`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 16.
+-/
 
 public section
 

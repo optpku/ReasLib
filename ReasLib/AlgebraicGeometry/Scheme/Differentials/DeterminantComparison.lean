@@ -19,6 +19,19 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 
+/-!
+# Iterated pullbacks and determinant comparisons
+
+The two paths around a commutative square of schemes give canonically isomorphic
+iterated pullbacks of a module on the common target. The isomorphism
+`iteratedPullbackIso` combines the comparison isomorphisms for composition with
+the equality of the two composites.
+
+The module also makes available the base change constructions for exterior powers
+of relative differentials and the pullback theory for determinants of perfect
+complexes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

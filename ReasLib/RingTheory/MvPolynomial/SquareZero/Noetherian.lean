@@ -11,6 +11,15 @@ public import Mathlib.Topology.NoetherianSpace
 public import ReasLib.RingTheory.MvPolynomial.SquareZero
 public import ReasLib.Topology.Artinian
 
+/-!
+# Square-zero polynomial quotients and finiteness conditions
+
+This module re-exports the quotient of a multivariate polynomial ring by
+the squares of its variables and the corresponding universal lift for algebra
+maps. It also brings together zero-dimensional ring theory and the
+Noetherian and Artinian conditions on topological spaces.
+-/
+
 @[expose] public section
 
 universe u v

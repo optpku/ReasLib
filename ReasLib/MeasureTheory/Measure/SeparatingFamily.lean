@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+/-!
+# Separating families of test functions
+
+`IsSeparatingFamilyFor` describes a family of measurable functions, valued
+in a real normed space, that determines measures in a prescribed set. Two
+measures in that set are equal if their Bochner integrals agree for every
+test function that is integrable against both.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 @[expose] public section
 

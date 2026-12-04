@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomMeasure.Poisson
@@ -10,6 +16,24 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Tactic
+
+/-!
+# The Laplace functional of a Poisson point process
+
+For a nonnegative measurable test function `g`, the expectation of the extended
+exponential of `-∫ g dX` is the exponential of `-∫ (1 - exp (-g)) dν`, where `ν`
+is the intensity. The exponential of the negative integral is zero when the integral is
+infinite.
+
+On the nonnegative half-line, the point integral is finite with positive probability
+if and only if it is almost surely finite, equivalently when `min 1 x` is integrable
+against the intensity. The module also gives the Laplace formula for deterministic
+nonnegative kernels whose truncation at one is integrable against Lebesgue intensity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

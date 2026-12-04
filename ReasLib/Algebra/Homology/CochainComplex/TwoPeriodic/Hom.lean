@@ -8,6 +8,14 @@ module
 
 public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic
 
+/-!
+# Morphisms of two-periodic endomorphism complexes
+
+A two-periodic endomorphism complex uses the same underlying object in both degrees.
+A morphism between two such complexes is a single map of the underlying objects
+that intertwines the degree-zero differentials and the degree-one differentials.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

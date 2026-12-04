@@ -9,6 +9,16 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Complex.Exponential
 
+/-!
+# Subset expansion of a product of exponentials
+
+For a finite family of complex numbers, the product of the factors
+`1 + Complex.exp (a i)` expands into a sum indexed by subsets of the family.
+The term for each subset is the complex exponential of the sum of its entries.
+The proof combines the finite product expansion with the addition law for the
+complex exponential.
+-/
+
 @[expose] public section
 
 namespace LindemannWeierstrass

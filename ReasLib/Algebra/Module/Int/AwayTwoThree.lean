@@ -15,6 +15,15 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+/-!
+# The product of the integer localizations away from 2 and 3
+
+Let `S = ℤ[1/2] × ℤ[1/3]`. The structure map `ℤ → S` and the projection onto
+its cokernel form a short complex of integer modules. This file defines its
+scalar extension to `S` and constructs a retraction of the extended structure
+map using multiplication `S ⊗[ℤ] S → S`.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -13,6 +13,15 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import ReasLib.RingTheory.Henselian.StrictHenselian
 
+/-!
+# Étale sites and henselian local rings
+
+This module re-exports the étale site, covering families, and sheaf
+cohomology, together with the definition of a strictly henselian local
+ring, a henselian local ring with separably closed residue field. It also
+re-exports the basic libraries for complex numbers and formal power series.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

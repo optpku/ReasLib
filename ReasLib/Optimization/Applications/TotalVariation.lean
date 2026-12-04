@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Yifan Bai
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.LeastSquares
@@ -5,6 +11,21 @@ public import ReasLib.Algebra.BigOperators.FiniteSum
 public import ReasLib.Data.Real.Positive
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Data.EReal.Basic
+
+/-!
+# One-dimensional total variation
+
+The first-difference matrix sends a finite real signal to its adjacent
+differences. The total variation is the sum of their absolute values
+and can be used as a penalty alongside quadratic data fidelity.
+Partitioning the adjacent edges by parity expresses the scaled penalty
+as a sum of two blocks, each involving disjoint pairs of coordinates.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 1.
+-/
 
 @[expose] public section
 

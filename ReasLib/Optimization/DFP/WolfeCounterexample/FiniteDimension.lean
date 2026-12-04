@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.WolfeCounterexample.Planar
 public import ReasLib.Optimization.DFP.WolfeCounterexample.Transport
 import Mathlib.Tactic.NormNum
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Weak Wolfe DFP counterexamples in finite dimension
+
+In every Euclidean dimension at least two, there is a globally `C²` objective
+whose Hessian lies between `(1 / 2)I` and `(3 / 2)I` and an inverse DFP run
+whose gradient norms tend to a positive limit despite satisfying the weak Wolfe
+conditions with coefficients `(1 / 4, 3 / 4)`. The construction extends the
+planar example by an orthogonal quadratic factor and identifies the resulting
+coordinates with `Fin n` by a linear isometry.
+-/
 
 public section
 

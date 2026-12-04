@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.StochasticOrder
@@ -14,6 +20,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.GCongr
+
+/-!
+# Stochastic order and ordered couplings of real vectors
+
+Strassen's theorem for the coordinatewise order on finite-dimensional real vectors
+identifies stochastic domination with the existence of a coupling supported on
+pairs `(x, y)` with `x ≤ y`. The construction discretizes the two laws with monotone
+finite quantizers, couples the discretized laws, and uses weak compactness and
+the closedness of the order relation to obtain an ordered coupling.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

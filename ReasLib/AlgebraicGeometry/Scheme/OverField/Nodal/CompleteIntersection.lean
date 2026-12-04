@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Differentials.FittingIdeal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 public import ReasLib.Topology.KrullDimension.Equidimensional
 
+/-!
+# Complete intersection methods for nodal curves
+
+This module re-exports material on nodal and complete intersection schemes over
+a field. It also brings together Fitting ideals of differentials, unramified
+morphisms, and equidimensionality of irreducible components.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

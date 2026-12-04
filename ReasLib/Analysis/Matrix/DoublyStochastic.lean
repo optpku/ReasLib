@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Order.Rearrangement
@@ -7,6 +13,25 @@ public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Doubly stochastic matrices and rearrangement
+
+Squaring the entries of a real orthogonal matrix gives a doubly
+stochastic matrix. By the Birkhoff decomposition and the rearrangement
+inequality, applying a doubly stochastic matrix to one of two
+monovarying vectors cannot increase their dot product. Equality forces
+each positively weighted permutation to preserve monovariation.
+
+For ordered vectors, strict cuts preserve equality for the associated
+prefix indicator and force zero entries on certain rectangles of the
+Birkhoff matrix. Simultaneous reindexing of rows and columns carries the
+decomposition to the corresponding orthostochastic matrix.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 7.
+-/
 
 section
 

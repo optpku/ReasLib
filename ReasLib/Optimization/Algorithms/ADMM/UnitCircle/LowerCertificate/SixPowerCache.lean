@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Integer powers of six for determinant certificates
+
+The lookup tree tabulates `6 ^ m` from exponent zero through 512 for
+exact affine coefficient calculations. The initial value and recurrence
+certify the table. The evaluator agrees with integer exponentiation at
+every natural exponent, using direct powers beyond the table.
+-/
 
 @[expose] public section
 

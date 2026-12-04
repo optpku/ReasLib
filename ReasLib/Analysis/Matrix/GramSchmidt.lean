@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import ReasLib.Analysis.InnerProductSpace.GramSchmidt
 import Mathlib.Tactic.Ring
+
+/-!
+# Gram determinants and Gram–Schmidt orthogonalization
+
+The Gram matrix of the columns of a real square matrix `A` is `Aᵀ * A`.
+For a finite ordered family in a real inner product space, the triangular
+change-of-coordinates matrix from the Gram–Schmidt family back to the original
+family has unit diagonal. The determinant of the Gram matrix is therefore the
+product of the squared norms of the Gram–Schmidt vectors. This also gives
+the Gram determinant formula for initial segments of a basis.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 9.1.
+-/
 
 @[expose] public section
 

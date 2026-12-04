@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -19,6 +20,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Hessian criteria for strong convexity
+
+On an open convex subset of a real Hilbert space, a twice continuously
+differentiable function is strongly convex relative to a seminorm precisely
+when its Hessian quadratic form dominates the modulus times the squared
+seminorm in every direction. Continuity extends the ambient-norm criterion
+to convex domains with nonempty interior using Hessian bounds in the
+interior. The module also gives the Loewner-order form and relates uniform
+positivity of the second Fréchet derivative to strong monotonicity of the gradient.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 2.
+-/
 
 public section
 

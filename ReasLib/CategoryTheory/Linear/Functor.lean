@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 
+/-!
+# Module-linear functors
+
+For preadditive categories linear over a semiring `R`, a functor is
+`CategoryTheory.Functor.ModuleLinear` if it preserves addition and scalar
+multiplication of morphisms. Equivalently, its action on each hom-set is an
+`R`-module homomorphism.
+-/
+
 @[expose] public section
 
 universe uR uC vC uD vD

@@ -11,6 +11,14 @@ public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Sequential
 public import ReasLib.Algebra.Module.IdealPower.Submodule.Sequential
 public import ReasLib.CategoryTheory.Pro.Representative
 
+/-!
+# Adic cohomology in algebraization situations
+
+This module brings together depth conditions for algebraization, sequential inverse systems
+of modules with support, and the adic towers with terms `I ^ n M`. It also exposes the
+criterion for a map from a stage to represent the Hom-colimit of a pro-system.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ModuleCat.SupportedOn

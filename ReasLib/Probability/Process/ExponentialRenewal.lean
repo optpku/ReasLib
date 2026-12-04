@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Renewal
@@ -18,6 +24,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Exponential renewal processes
+
+For independent, identically distributed interarrival times with positive
+exponential rate, arrival times almost surely increase strictly and tend
+to infinity. The increments of the renewal count on a finite time grid
+have a product of Poisson laws, with each mean equal to the rate times
+the corresponding interval length. This gives independent increments
+and identifies the renewal process as a Poisson process.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 5.
+-/
 
 public section
 

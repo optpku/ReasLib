@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+/-!
+# Bounded Lipschitz graphs through the origin
+
+`SmallLipschitzGraph` consists of bounded continuous maps from the real line
+to a normed additive group that vanish at zero and satisfy prescribed
+supremum-norm and Lipschitz bounds. Each condition is closed in the supremum
+metric. The graph space contains the zero map and is complete whenever the
+target group is complete.
+-/
 
 public section
 

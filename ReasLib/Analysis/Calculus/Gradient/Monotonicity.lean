@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Monotonicity of gradients on a set
+
+For a real-valued function on a real Hilbert space, `GradientMonotoneOn`
+requires the difference of the ambient gradients at two points of a set to have
+nonnegative inner product with their displacement. `GradientStrictMonotoneOn`
+requires strict positivity at distinct points. `GradientWithinMonotoneOn`
+formulates the nonnegative pairing using gradients taken within the set.
+-/
 
 @[expose] public section
 

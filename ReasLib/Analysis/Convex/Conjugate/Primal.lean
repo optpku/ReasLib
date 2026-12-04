@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Fenchel dual and bidual on real inner-product spaces
+
+The inner product identifies the slope in Fenchel conjugation with a vector
+in the primal space. For functions with values in `ℝ ∪ {+∞}`, the module
+expresses the dual and bidual as suprema over their relevant finite domains.
+A maximizing primal point gives the dual value, and boundedness of the
+affine objective characterizes finite dual values when the primal domain
+is nonempty. The primal conjugate is lower semicontinuous and convex.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapters 3 and 5.
+-/
 
 @[expose] public section
 

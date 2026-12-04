@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper.Over
 
+/-!
+# Cartesian squares for bivariant proper pushforward
+
+`properPushforwardSquare` pastes the pullback square of `f : X ⟶ Y` along
+`Y' ⟶ Y` with a given cartesian square for `g : Y ⟶ T`. The resulting
+cartesian square for `f ≫ g` gives the base change used to evaluate a bivariant
+class in the proper pushforward construction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.RingHomProperties
 public import ReasLib.RingTheory.RingHom.IndZariski
 
+/-!
+# Ind-Zariski ring maps and base change
+
+This module re-exports Mathlib's framework for properties of commutative ring
+homomorphisms and the theory of ind-Zariski ring maps. An ind-Zariski ring map
+is a filtered colimit of local isomorphisms.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

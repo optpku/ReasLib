@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,16 @@ module
 public import ReasLib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import ReasLib.Analysis.Calculus.ContDiff.DerivativeChain
 public import ReasLib.Analysis.Calculus.IteratedDeriv
+
+/-!
+# Smooth limits from uniform derivative bounds
+
+For maps into a proper real normed space, pointwise convergence on a closed
+interval and uniform bounds on the derivatives of orders zero through `m + 1`
+give a `Cᵐ` limit on the interior. Arzelà–Ascoli gives a subsequence for which
+the derivatives through order `m` converge uniformly together. The uniform
+derivative limit theorem then identifies consecutive derivatives of the limit.
+-/
 
 public section
 

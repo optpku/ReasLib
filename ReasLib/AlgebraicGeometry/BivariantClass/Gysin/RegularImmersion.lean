@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Dual
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
 
+/-!
+# The open factor of an immersion over a base
+
+For an immersion `s : X ⟶ P` of schemes over `S`, `sectionCoborderOpen`
+takes the open subscheme given by the coborder of the range of `s.left`.
+Its inclusion into `P` is a morphism over `S` when the open subscheme is
+given the structure map induced by `P ⟶ S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

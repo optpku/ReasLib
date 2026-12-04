@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.Order.Group.PosPart
+
+/-!
+# Greedy row corrections for linear feasibility
+
+The normalized row residual is the absolute affine violation divided by
+the row's supremum norm. An admissible selector maximizes this residual
+at every iterate. If the selected residual exceeds the supremum-norm
+displacement to the coordinatewise positive part, the iteration subtracts
+the selected row scaled by the signed residual over its squared supremum
+norm. Otherwise it takes the coordinatewise positive part.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 namespace GreedyLinearFeasibility
 

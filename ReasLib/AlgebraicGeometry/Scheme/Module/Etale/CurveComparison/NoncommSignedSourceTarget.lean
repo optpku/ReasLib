@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommSourceTarget
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualDualComplex
 
+/-!
+# Imports for the signed curve comparison
+
+This module gathers the source and target interfaces for the curve comparison
+over the completed group ring of the absolute Galois group. It also re-exports
+the residual dual complex interface, including the sign convention for the
+degree-two Hom target.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

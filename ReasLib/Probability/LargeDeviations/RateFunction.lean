@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Topology.Semicontinuity.Basic
+
+/-!
+# Good rate functions
+
+An extended nonnegative rate function on a topological space is good if it is
+lower semicontinuous and every sublevel set at a finite threshold is compact.
+The module provides the compactness statement for thresholds expressed directly
+in `ℝ≥0∞` and shows that constant functions on compact spaces are good rates.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

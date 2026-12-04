@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
+
+/-!
+# Matrix rank and homogeneous systems
+
+Over a field, full column rank is equivalent to injectivity of matrix-vector
+multiplication and to linear independence of the columns. The dimension of the
+homogeneous solution space is the number of columns minus the rank, and deleting
+zero rows preserves rank. For real matrices, independent rows allow a choice of
+columns forming an invertible square submatrix. In the square case, independent
+rows annihilate only the zero vector.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 3 and 4.
+-/
 
 public section
 

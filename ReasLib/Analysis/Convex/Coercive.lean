@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -9,6 +15,22 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Algebra.Order.Field
 import ReasLib.Analysis.Convex.RecessionCone.Bounded
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Coercivity from a bounded sublevel set
+
+A proper lower semicontinuous convex function on a finite-dimensional
+real normed space is coercive if and only if it has a nonempty bounded
+real sublevel set. A nonzero recession direction in a higher sublevel
+set would also be a recession direction in the bounded sublevel set.
+Thus boundedness at one nonempty level forces boundedness at every
+real level.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, second edition (2017), Chapter 11.
+-/
 
 universe u
 

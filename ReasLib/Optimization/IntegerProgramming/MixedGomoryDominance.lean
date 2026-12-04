@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ConformalKernel
@@ -6,6 +12,22 @@ public import ReasLib.Optimization.IntegerProgramming.MixedGomoryCut
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Dominance of mixed Gomory cuts
+
+For an integral mixed constraint system, cut dominance is defined by comparing
+the cuts as functions of the nonnegative slack variables. Subtracting a
+nonzero conformal integral kernel step gives a strictly dominating cut. For
+an undominated cut, the resulting bound on each row multiplier is the maximum
+of one and the absolute values of the square subdeterminants of the continuous
+constraint block.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 5.1.2.
+-/
 
 open scoped Matrix
 

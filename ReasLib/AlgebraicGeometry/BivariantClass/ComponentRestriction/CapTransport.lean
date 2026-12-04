@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.ComponentRestriction
 public import ReasLib.AlgebraicGeometry.ChowGroup.FlatPullback.Identity
 
+/-!
+# Transport across equal gradings for component restrictions
+
+For an integer-graded family of additive commutative groups, an equality of
+degrees induces an additive equivalence between the corresponding groups.
+This module shows that the transported element is heterogeneously equal to
+the original element. It also re-exports the open subscheme and base-change
+constructions for component restrictions and the flat pullback modules for
+Chow groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

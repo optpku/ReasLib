@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Strong
@@ -10,6 +16,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Bounded sublevel sets of strongly convex functions
+
+In a finite-dimensional real normed space, every constrained sublevel set
+of a real-valued function with positive strong-convexity modulus is bounded.
+The proof reflects points about a relative interior point of a nonempty
+sublevel set to obtain a local lower bound. Strong convexity along segments
+from that point then gives a uniform bound on the distance to it.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 3.
+-/
 
 universe u
 

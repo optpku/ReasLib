@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
@@ -5,6 +11,23 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Kernel.Composition.MapComap
 public import ReasLib.MeasureTheory.Function.TestFunction
+
+/-!
+# Laplace and characteristic functionals of kernels
+
+These functionals integrate a test against each fiber of a kernel and average the
+resulting exponential under a probability measure on the base. The Laplace functional
+uses nonnegative measurable tests and converts a fiber integral of infinity to zero
+before exponentiating. The characteristic functional uses the complex exponential of
+the real integral of a bounded measurable test multiplied by the imaginary unit.
+
+Pushing the kernel forward along a measurable map corresponds to precomposing the
+Laplace test with that map.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 24.
+-/
 
 public section
 

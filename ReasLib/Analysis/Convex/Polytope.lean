@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -11,6 +17,23 @@ public import Mathlib.Topology.Defs.Filter
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Analysis.Convex.Topology
+
+/-!
+# Polytopes
+
+A polytope is the convex hull of a finite set. Over the reals these hulls are
+compact in topological vector spaces and bounded in finite coordinate spaces.
+The module relates finite hulls to the compact convex polytope predicate and
+proves preservation under continuous linear equivalences, Minkowski addition,
+and convex hulls of finite unions.
+
+For a nonempty subset of a coordinate polytope, the translation vectors that
+carry the subset onto the entire polytope form a possibly empty polytope.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 19.
+-/
 
 @[expose] public section
 

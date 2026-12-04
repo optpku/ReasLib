@@ -12,6 +12,20 @@ public import Mathlib.Data.Nat.Pairing
 public import ReasLib.Computability.RegisterMachinePair
 public import ReasLib.Computability.RegisterMachineUnpair
 
+/-!
+# Primitive recursion on register machines
+
+The partial recurrence `precSem` starts at the base value for a fixed
+parameter. Each successor stage applies the step function to the paired
+parameter, stage index, and previous accumulator. This is the evaluation
+rule for `Nat.Partrec.Code.prec` on a paired input.
+
+Given machines that cleanly compute the base and step functions, the
+controller unpairs the input, initializes the accumulator, and iterates
+the step for the requested number of stages. It halts exactly when the
+recurrence is defined and returns its value with the scratch registers zero.
+-/
+
 @[expose] public section
 
 namespace Hilbert10.RegisterMachine

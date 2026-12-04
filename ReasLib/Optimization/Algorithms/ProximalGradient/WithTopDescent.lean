@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
@@ -9,6 +15,20 @@ public import ReasLib.Optimization.Proximal.WithTopIndicator
 import Mathlib.Tactic.Abel
 import Mathlib.Topology.Semicontinuity.Basic
 import ReasLib.Analysis.InnerProductSpace.Quadratic
+
+/-!
+# Proximal-gradient descent for WithTop penalties
+
+A proximal minimizer for a `WithTop ℝ` penalty bounds the linear-quadratic model
+at the new point by its value at the current point. With inverse stepsize `t` and
+gradient Lipschitz constant `L`, this bounds the composite objective decrease
+below by `(t - L) / 2` times the squared step norm. For a convex penalty, the
+coefficient improves to `t - L / 2`.
+
+For the indicator of a nonempty closed nonconvex set, the proximal update is a
+metric projection of the gradient step. The decrease estimate then applies to
+the smooth objective on the feasible set.
+-/
 
 public section
 

@@ -10,6 +10,18 @@ public import Mathlib.Algebra.Module.GradedModule
 public import Mathlib.GroupTheory.GroupAction.Hom
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Transport of homogeneous scalar actions
+
+An equivariant map of module degrees pulls back the homogeneous pieces of a graded module.
+`DirectSum.Gmodule.reindexSmul` transports the scalar action to this family: a scalar of degree
+`i` acting on a vector of reindexed degree `j` produces a vector of degree `i +ᵥ j`.
+
+`DirectSum.Gmodule.ofAddEquivSmul` transports the action along an additive equivalence in each
+module degree. Both constructions also give scalar operations on the corresponding sigma types
+of homogeneous elements, where each element carries its degree.
+-/
+
 @[expose] public section
 
 universe u v w x y z

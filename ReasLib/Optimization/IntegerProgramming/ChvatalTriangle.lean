@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ChvatalClosure
@@ -11,6 +17,21 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A triangle fixed by mixed-integer Chvátal closure
+
+The triangle with vertices `(0, 0)`, `(1, 0)`, and `(1 / 2, 1)` is considered
+with integrality imposed on the first coordinate only. Its mixed-integer
+points lie on the horizontal axis, so their convex hull excludes the
+fractional vertex. Every admissible Chvátal multiplier yields a cut valid
+on the entire triangle, so one closure step leaves the triangle unchanged.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 5.
+-/
 
 public section
 

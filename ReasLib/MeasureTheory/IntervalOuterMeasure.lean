@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -10,6 +11,16 @@ public import Mathlib.MeasureTheory.OuterMeasure.OfFunction
 public import Mathlib.Tactic.Continuity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Outer measure from open intervals
+
+The interval cost on the real line assigns an open interval its length and
+assigns infinite cost to sets outside that family. Its outer-measure envelope
+dominates Lebesgue outer measure and gives closed intervals their length.
+Countable sets are null, so deleting the rationals leaves outer measure one in
+the closed unit interval and infinite outer measure on the whole real line.
+-/
 
 @[expose] public section
 

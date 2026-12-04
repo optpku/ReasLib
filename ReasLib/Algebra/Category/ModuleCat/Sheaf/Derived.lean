@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 
+/-!
+# The derived category of sheaves of modules
+
+For a sheaf of rings on a Grothendieck site, this file equips the category of
+sheaves of modules with its standard unbounded derived category under the stated
+sheafification and Grothendieck abelian hypotheses. This derived category is
+obtained by inverting quasi-isomorphisms of cochain complexes of module sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory

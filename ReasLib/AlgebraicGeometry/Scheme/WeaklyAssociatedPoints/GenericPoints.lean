@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Support
 public import ReasLib.AlgebraicGeometry.Scheme.WeaklyAssociatedPoints
 
+/-!
+# Generic points and weakly associated points
+
+This module brings together generic points of one-dimensional irreducible components
+and weakly associated points of the structure sheaf. It also re-exports the interface
+relating associated and weakly associated points of scheme modules to their support.
+-/
+
 @[expose] public section
 
 universe u

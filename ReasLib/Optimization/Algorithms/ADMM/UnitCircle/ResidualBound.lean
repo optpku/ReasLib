@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Initialization
@@ -6,6 +12,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.DiscountedCoercivi
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Initialized residual and merit bounds
+
+A spectral lower bound for the discounted supply controls an auxiliary history
+whose supply and residual agree with the actual ones after a finite prefix.
+The prefix contributes a discount-independent bound on the actual weighted
+supply plus residual energy. Subgradient inequalities then bound the residual
+energy alone and also together with the origin merit.
+
+If the shifted histories are square summable for discounts sufficiently close
+to one, the uniform bound implies summability of the undiscounted squared
+forward differences of the multiplier.
+-/
 
 public section
 

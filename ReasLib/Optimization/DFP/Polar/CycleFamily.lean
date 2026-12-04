@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+/-!
+# Rational coordinates of the limiting DFP two-cycle
+
+The limiting two-cycle family uses the base angle `a = 2π / 9` and a real
+parameter `ν`. Its two coordinates `cycleZ ν` and `cycleW ν` are rational
+functions with common denominator `2ν - a`. The module also defines their
+associated rational normalization factor `cycleK ν`.
+-/
 
 public section
 

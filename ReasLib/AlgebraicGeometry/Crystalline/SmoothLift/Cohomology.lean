@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.AffineBase
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DerivedSections
 public import Mathlib.CategoryTheory.IsomorphismClasses
 
+/-!
+# Cohomology imports for crystalline smooth lifts
+
+This module collects the smooth-lift de Rham constructions and the derived
+global sections of scheme module sheaves. It also exports the affine-base
+crystalline cohomology imports, which supply restriction of scalars from the
+global functions of the base spectrum to its defining ring.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Scheme.Crystalline

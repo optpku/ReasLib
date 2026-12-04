@@ -10,6 +10,16 @@ public import Mathlib.CategoryTheory.Sigma.Basic
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.CategoryTheory.Sites.Continuous
 
+/-!
+# Covering sieves and restriction on a disjoint union of sites
+
+For a family of categories `C i` with Grothendieck topologies `J i`,
+`coveringSieves` selects the sieves on `(i, X)` whose pullback along the inclusion
+of `C i` covers `X` in `J i`. Given a sheaf on each component, `glueMap` gives the
+restriction maps for gluing the underlying presheaves. Each arrow lies in a
+single component, so the restriction is the map of that component's sheaf.
+-/
+
 @[expose] public section
 
 universe w v u v' u'

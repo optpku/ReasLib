@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -9,6 +15,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.InnerProductSpace.ClosedBall
+
+/-!
+# Fenchel conjugacy for the radial Huber penalty
+
+For a positive parameter `ε`, the radial Huber penalty is the attained
+supremum of the inner product minus `(ε / 2) * ‖y‖²` over the closed unit
+ball. The whole-space conjugate of the penalty is that quadratic on the
+closed unit ball and positive infinity outside it, so the ball is precisely
+the effective domain of the conjugate.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 13.
+-/
 
 public section
 

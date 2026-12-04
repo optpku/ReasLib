@@ -10,6 +10,16 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Contraction.RimSchlessinger
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian.TangentSpace
 
+/-!
+# Tangent spaces in algebraic-space contraction
+
+This module reexports the Rim–Schlessinger comparison setup, tangent-space
+constructions for functors on locally Noetherian schemes, and the
+finite-dimensional vector space predicate. At a field-valued point, the
+tangent construction restricts the functor to spectra of local Artinian
+algebras and considers lifts of that point to the dual numbers.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite

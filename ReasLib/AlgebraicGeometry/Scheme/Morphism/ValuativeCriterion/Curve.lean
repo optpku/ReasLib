@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
+/-!
+# Valuative criteria for curves
+
+This module re-exports the valuative criterion for scheme morphisms and the
+basic theory of schemes and curves over a field. It also exports the theory
+of function fields of integral schemes and of discrete valuation rings,
+whose spectra provide the test schemes for the discrete valuation case.
+-/
+
 public section
 
 open CategoryTheory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseOrbit.Interpolation.SmoothExtensi
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointIsolation.ShrinkingSupport
 import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumWeightedBounds
 import ReasLib.Analysis.Calculus.Gradient.HessianNorm
+
+/-!
+# Global Hessian bound for the interpolation correction
+
+The endpoint bump correction of an invariant slow-curve orbit has Hessian
+norm at most `K * ε₀` everywhere in the plane. A single constant `K`
+works for all sufficiently small positive initial scales `ε₀` for which
+the orbit centers converge and the amplitudes converge to a positive limit.
+-/
+
 public section
 
 noncomputable section

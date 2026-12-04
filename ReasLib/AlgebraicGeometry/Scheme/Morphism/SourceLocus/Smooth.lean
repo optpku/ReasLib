@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
 
+/-!
+# Smoothness at source points and the smooth site
+
+This module re-exports smoothness at a point via compatible affine neighbourhoods,
+along with the framework for source loci and for checking morphism properties
+étale locally. It also re-exports the big smooth site, whose topology is generated
+by jointly surjective families of smooth morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

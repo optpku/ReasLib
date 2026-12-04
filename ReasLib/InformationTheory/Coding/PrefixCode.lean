@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.InformationTheory.Entropy
 public import Mathlib.Data.List.Infix
 public import Mathlib.InformationTheory.Coding.UniquelyDecodable
 import Mathlib.Tactic.Ring
+
+/-!
+# Prefix codes and expected code length
+
+A prefix code assigns a word to each source symbol such that a symbol's
+word is never a prefix of a different symbol's word. This implies that
+the encoding is injective and, when every codeword is nonempty, that a
+concatenation of codewords can be decoded uniquely.
+
+For a finite source alphabet, the expected length is the average of the
+codeword lengths weighted by the source probabilities. Relabeling the
+code alphabet preserves these lengths. The module expresses binary
+expected length as a logarithmic sum of code weights and proves the
+base-`b` entropy lower bound under Kraft's inequality.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 @[expose] public section
 

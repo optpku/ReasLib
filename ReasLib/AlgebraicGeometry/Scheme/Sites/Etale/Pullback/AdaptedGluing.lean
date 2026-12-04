@@ -10,6 +10,20 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback.BoundedGeometry
 
+/-!
+# Affine charts for small étale base change
+
+Given an arrow from an étale object over `T` to the base change of an
+étale object `U` over `S`, a chart family models an affine open of `U`
+around the image of each source point. Each chart model is identified
+with its open over `S`.
+
+The union of the chosen opens contains the image in `U` and is covered
+by those opens. The module constructs the chart maps into this union,
+describes pairwise overlaps as open preimages, and forms triple
+overlaps by pullback.
+-/
+
 @[expose] public section
 
 noncomputable section

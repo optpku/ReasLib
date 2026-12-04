@@ -10,6 +10,18 @@ public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 public import Mathlib.CategoryTheory.Sites.Equivalence
 
+/-!
+# Atlas charts for the small étale site
+
+For an algebraic space `X` over a scheme `S`, the stored atlas witness gives a scheme
+over `S` and a map from its representable presheaf to the functor of points of `X`.
+The atlas map is representable étale and locally surjective for the étale topology
+on schemes over `S`.
+
+The affine schemes étale over the atlas form the category `AffineEtale` of the atlas.
+Its small model `AtlasCharts.Index` provides a small category of affine étale charts.
+-/
+
 @[expose] public section
 open CategoryTheory AlgebraicGeometry Opposite
 open AlgebraicGeometry.AlgebraicSpace

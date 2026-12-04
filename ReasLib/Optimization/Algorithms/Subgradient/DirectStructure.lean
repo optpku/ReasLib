@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -7,6 +13,20 @@ public import ReasLib.Optimization.Algorithms.MethodRadiusBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Relative accuracy for the direct-structure method
+
+Given an inverse-linear objective gap estimate at the a priori radius
+`f x₀ / γ₀`, the iterate at `⌊2 / (α² δ)⌋` has objective value at most
+`(1 + δ) * fStar`. The stage estimate and the lower bound by the infimum
+imply that `fStar` is nonnegative, so the bound on the gap coefficient
+gives the stated relative accuracy.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 7.
+-/
 
 public section
 

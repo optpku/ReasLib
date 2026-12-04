@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Data.PNat.Defs
 public import ReasLib.Optimization.Algorithms.OracleIteration
 
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Dense oracle work for simplex matrix games
+
+The original first-order oracle scans the affine payoffs and uses a
+maximizing row to assemble a subgradient. The entropy-smoothed oracle
+normalizes the payoffs with softmax and assembles a weighted gradient.
+Under the stated unit-cost convention, the smoothed work bound is at
+most eight times the original bound.
+
+The same factor bounds per-iteration work, work over a fixed number of
+iterations, and arithmetic complexity at halting when all work is
+charged to the oracle.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2018), Chapter 6.
+-/
 
 @[expose] public section
 

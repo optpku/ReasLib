@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.Normed.Operator.NNNorm
@@ -10,6 +16,24 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum.RealSqrt
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Convex.StrongSet
+
+/-!
+# Strong convexity of sublevel sets
+
+A nonempty positive sublevel of a nonnegative, globally `L`-smooth,
+`σ`-strongly convex function has set modulus `σ / √(2 α L)` at
+level `α` when `L > 0`. The chord inequality gives a quadratic
+deficit in the function value. A bound on the derivative in terms of
+the function value then turns this deficit into a ball contained in
+the sublevel set.
+
+The set inequality also covers empty sublevels and the degenerate
+cases where the displayed modulus is zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,18 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleAsymptoti
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleSummability
 public import ReasLib.Topology.Real.VanishingStepModulo
 public import ReasLib.Analysis.Asymptotics.PartialSumDivergence.Eventual
+
+/-!
+# The limiting circle of a two-phase DFP orbit
+
+On a sufficiently small invariant slow-curve orbit, suppose that the centers
+converge to `Clim` and the amplitudes converge to `Glim > 0`. The endpoint
+radii about `Clim` converge to `Glim`, while the lifted angles decrease without
+bound in steps tending to zero. The lower angle-gap bound and divergence of
+the series of squared scales give the unbounded total rotation. The vanishing
+steps then yield a subsequence approaching each direction modulo `2 * π`,
+so the cluster set is the entire circle of radius `Glim` centered at `Clim`.
+-/
 
 public section
 

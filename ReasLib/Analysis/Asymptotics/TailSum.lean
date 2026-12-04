@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,19 @@ public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+
+/-!
+# Asymptotic equivalence and bounds for shifted tails
+
+Asymptotically equivalent real sequences have asymptotically equivalent
+shifted tail sums when the comparison sequence is summable and eventually
+positive. The proof sums the pointwise little-o remainder over each tail.
+
+For a sequence in a normed additive group with summable norms, a
+summable pointwise majorant bounds the norm of each shifted tail by
+the corresponding majorant tail. The module also gives the bounds
+for a constant multiple of a comparison sequence or of its powers.
+-/
 
 public section
 

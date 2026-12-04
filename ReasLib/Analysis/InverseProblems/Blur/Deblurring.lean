@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.Blur.Discrete
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
 public import ReasLib.Optimization.Applications.Tikhonov
+
+/-!
+# Tikhonov residuals for discrete image deblurring
+
+For a discrete point-spread function, the signed residual is the blurred
+Tikhonov reconstruction minus the vectorized observed image. Composing the
+blur matrix with the reconstruction operator gives the influence matrix.
+Applying the influence matrix minus the identity to the data gives the same
+residual, which can then be used in parameter-selection criteria.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

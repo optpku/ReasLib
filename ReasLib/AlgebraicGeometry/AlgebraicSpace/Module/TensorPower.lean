@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.TensorPower.Gr
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.StructureModule
 public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 
+/-!
+# Tensor powers of module sheaves on algebraic spaces
+
+This module re-exports functorial tensor powers in a monoidal category and the
+graded tensor algebra of a module sheaf on a ringed site, whose multiplication
+concatenates tensor factors. It also brings together the structure module as
+tensor unit and the pullback theory for sections and tensor products.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry

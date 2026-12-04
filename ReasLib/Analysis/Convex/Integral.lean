@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Deriv
@@ -12,6 +18,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.Deriv
 import ReasLib.Topology.Order.Connected
+
+/-!
+# Integrating convex functions and their right derivatives
+
+Between two interior points of an interval, the increment of a real
+convex function is the interval integral of its right derivative.
+For an integrable random variable taking values in an interval, a
+convex transform has integrable negative part, and Jensen's inequality
+holds with an extended-real expectation. For a globally convex
+transform, integrability of its positive part therefore suffices for
+integrability of the transform.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 24 (right-derivative integral formula).
+-/
 
 public section
 

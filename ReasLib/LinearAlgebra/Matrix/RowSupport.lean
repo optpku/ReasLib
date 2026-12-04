@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Incidence
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Preorder.Finite
+
+/-!
+# Row supports of zero-one matrices
+
+A row of a zero-one matrix acts on a vector by summing its coordinates over the
+support of that row. The distinct supports form a finite family ordered by
+inclusion. Each row support contains a minimal member of the family and is
+contained in a maximal member. The incidence matrices of these two subfamilies
+are used in the reduction of covering and packing constraints.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.14.
+-/
 
 open scoped BigOperators Matrix
 

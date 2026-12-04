@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
+
+/-!
+# The generalized Tikhonov functional
+
+Given a continuous linear forward map `K` and datum `g`, the generalized
+Tikhonov functional combines a discrepancy `ρ (K f, g)` with the penalty
+`J f` weighted by a real parameter `α`. The discrepancy and penalty are
+real-valued functions supplied independently of the forward map.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+-/
 
 public section
 

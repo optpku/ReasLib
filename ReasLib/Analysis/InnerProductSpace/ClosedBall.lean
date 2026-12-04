@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -7,6 +13,20 @@ public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.Analysis.Normed.ClosedBall
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+
+/-!
+# Linear functionals and projection on closed balls
+
+The supremum of the functional `y ↦ inner ℝ x y` on the closed unit ball
+is `‖x‖` and is attained by `NormedSpace.normalize x`. The nearest point
+in a closed ball of nonnegative radius is obtained by radial truncation
+toward its center. For a positive-radius ball centered at zero, the radial
+clipping map is firmly nonexpansive and `1`-Lipschitz.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 public section
 

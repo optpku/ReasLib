@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.Groupoid.Covering.Morphisms
 public import ReasLib.Topology.Covering.UniversalMorphism
 public import ReasLib.Algebra.Group.Action.WeylGroup
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# Automorphisms of covering spaces
+
+For a path-connected covering, restriction to a fiber identifies the deck group
+with the automorphism group of that fiber equipped with its monodromy action.
+If `H` is the image of the total space's fundamental group in the base
+fundamental group, the resulting deck group is isomorphic to the Weyl group
+`N(H) / H`.
+
+For a regular covering, `H` is normal, so this is the quotient of the base
+fundamental group by `H`. For a universal covering, `H` is trivial and the
+deck group identifies with the base fundamental group itself.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Sections 3.5 and 3.7.
+-/
 
 @[expose] public section
 

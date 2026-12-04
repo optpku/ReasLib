@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.DividedPowers.Scheme.Morphism
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Scheme pullbacks and divided power morphisms
+
+This module re-exports scheme-theoretic pullbacks and closed immersions alongside
+morphisms of divided power schemes. These morphisms induce maps on the closed
+subschemes cut out by the divided power ideals, and the induced maps commute
+with the canonical closed immersions.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 @[expose] public section

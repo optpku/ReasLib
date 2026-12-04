@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -6,6 +12,21 @@ public import Mathlib.Order.WellFoundedSet
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Bounded derivatives of generalized monomial series
+
+For an absolutely convergent series of real powers at radius `R`, exponents
+equal to zero or at least one allow termwise differentiation with a uniform
+derivative bound on each interval `(0, r)` with `r < R`. The smaller radius
+absorbs the exponent factor in the derivative and supplies a summable
+majorant.
+
+A well-founded set of nonnegative exponents admits a single positive integer
+ramification `t ↦ t^k` that makes every positive exponent at least one.
+The same bound then applies on smaller intervals inside the transformed
+radius `R^(1/k)`.
+-/
 
 public section
 

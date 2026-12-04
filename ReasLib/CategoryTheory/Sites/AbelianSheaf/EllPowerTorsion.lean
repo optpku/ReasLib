@@ -8,6 +8,17 @@ module
 
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion.Primary
 
+/-!
+# Local prime-power torsion in abelian sheaves
+
+This module re-exports `Sheaf.IsLocallyPPowerTorsion`. Every section of a
+locally `p`-power torsion sheaf admits a cover on which each restriction is
+annihilated by a power of `p`, with the exponent allowed to vary across the
+cover. The module also exports local prime-to-characteristic torsion, where
+each restriction is annihilated by a nonzero natural number that maps to a
+unit in the coefficient field.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

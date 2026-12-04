@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch.DescentDirection
@@ -7,6 +13,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Alternating descent for a scalar quadratic
+
+For the objective `J(x) = x ^ 2`, the prescribed directions give strict local
+descent and the chosen steps strictly decrease the objective values. The iterates
+alternate in sign with magnitude `1 + 1 / 2 ^ v`, so they stay away from the
+minimizer at zero.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 3.
+-/
 
 public section
 

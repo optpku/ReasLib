@@ -9,6 +9,15 @@ module
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.BaseChange
 public import Mathlib.Data.Fin.Tuple.Basic
 
+/-!
+# Base-change preliminaries for adic Taylor constructions
+
+This module re-exports scalar extension and its principal-adic completion for
+modules and their homomorphisms, together with basic operations on finite tuples.
+The Taylor setting uses a smooth algebra surjecting onto a quotient in which
+`p` is nilpotent, and the divided-power envelope of the kernel.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import ReasLib.Dynamics.Ergodic.Function
+
+/-!
+# Conditional expectation onto the invariant σ-algebra
+
+Conditioning on the invariant σ-algebra of a transformation gives a pointwise
+invariant function. Under ergodicity on a probability space, the conditional
+expectation of an integrable observable is almost surely its integral.
+Subtracting the invariant conditional expectation gives an observable whose
+conditional expectation vanishes and whose integral over every invariant
+measurable event is zero.
+-/
 
 public section
 

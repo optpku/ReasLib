@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 
+/-!
+# Affine schemes and groupoids over schemes
+
+This module re-exports affine schemes, including their description as spectra of
+commutative rings, and the basic theory of categories fibred in groupoids over
+a base scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

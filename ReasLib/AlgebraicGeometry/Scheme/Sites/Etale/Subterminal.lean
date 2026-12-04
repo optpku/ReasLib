@@ -9,6 +9,13 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable
 
+/-!
+# Étale sites and sheafified representables
+
+This module re-exports Mathlib's étale site of a scheme and the sheafified Yoneda functor.
+The latter sends an object of a site to the sheafification of its representable presheaf.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

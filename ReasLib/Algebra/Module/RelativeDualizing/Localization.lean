@@ -18,6 +18,16 @@ public import ReasLib.RingTheory.Localization.Away.Relative
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+/-!
+# Localization of a finite model over the base
+
+For a tower of commutative algebras `A → B' → B` and an element `f : A`,
+`Algebra.RelativeDualizingModule.awayFactorMap` factors the map from `B'`
+to `B` through the localization of `B'` at the image of `f`. A compatible
+algebra structure over `Localization.Away f` makes that image a unit in
+`B`, so the factorization follows from the universal property of localization.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

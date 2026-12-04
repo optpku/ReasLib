@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,19 @@ module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.UniformRemainder
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+/-!
+# Uniform Taylor jets over compact parameter sets
+
+The iterated derivative of a fixed-parameter slice is the joint derivative with
+each argument restricted to the variable factor. If the joint map is Cᵐ at each
+point of a compact parameter set times a fixed base point, the norm of each
+factorial-normalized slice coefficient is bounded uniformly over the parameters.
+
+The coefficient bounds are paired with a uniform Peano remainder. For any
+positive tolerance, a common radius bounds the slice remainder by that tolerance
+times the increment norm to the power m.
+-/
 
 public section
 

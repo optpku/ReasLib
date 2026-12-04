@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import ReasLib.Optimization.DFP.Polar.Recurrence
+
+/-!
+# Regularizing the polar DFP scale and angles
+
+The analytic cube root of `1 + t³` near zero gives the next-scale map and a
+canceled formula for each stage angle. Factoring out `t²` from the angles and
+using `sinc` extends the normalized sine and cotangent expressions analytically
+through zero. The module gives a quartic expansion with seventh-order remainder
+for the scale update and quadratic expansions with fifth-order remainders for
+the angles.
+-/
 
 public section
 

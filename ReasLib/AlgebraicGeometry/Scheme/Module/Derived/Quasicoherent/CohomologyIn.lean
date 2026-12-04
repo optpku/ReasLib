@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
+/-!
+# Derived modules with quasicoherent cohomology
+
+For a scheme `X`, this module defines `Scheme.DerivedQCoh X` as the full
+subcategory of the derived category of module sheaves on `X` whose objects
+have quasicoherent cohomology sheaves in every degree. It specializes the
+general construction `DerivedCategory.CohomologyIn` to the quasicoherence
+property on the underlying ringed space and provides the inclusion functor
+`Scheme.DerivedQCoh.inclusion`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

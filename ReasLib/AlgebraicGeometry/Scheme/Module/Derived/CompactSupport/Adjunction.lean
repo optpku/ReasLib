@@ -16,6 +16,17 @@ public import ReasLib.CategoryTheory.Pro.Presentation
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 
+/-!
+# Pro-objects and the compact-support Hom bifunctor
+
+A sequential inverse system can be mapped termwise along a functor and then
+viewed as a pro-object via `mapSequentialPro`. For finite-type separated
+schemes over a Noetherian base, `compactSupportHom` takes the Hom from the
+compact-support pushforward of a bounded coherent complex to a bounded-below
+coherent complex embedded in the pro-category. This is the Hom bifunctor used
+to formulate the compact-support adjunction.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.Decision
@@ -6,6 +12,24 @@ public import ReasLib.InformationTheory.EncodingSize
 public import Mathlib.Data.Nat.Bits
 public import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Data.List.Basic
+
+/-!
+# Quadratic integer feasibility
+
+A code records the number of integer variables and a finite list of
+polynomials of degree at most two, represented by constant, linear,
+and quadratic terms. A well-formed code is feasible when an integer
+assignment makes every polynomial nonpositive.
+
+The module defines the decision problem and its input size, and shows
+that an equation can be encoded by imposing both signs of its polynomial
+as inequalities.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 1.3.3.
+-/
 
 @[expose] public section
 

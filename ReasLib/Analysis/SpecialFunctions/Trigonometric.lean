@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen, Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -5,6 +11,29 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.Algebra.Order.Archimedean
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Zeros, oscillation, and special values of sine and cosine
+
+The least positive zero of sine is `π`, and cosine vanishes exactly at
+half-integer multiples of `π`. At every phase, one of the two odd
+quarter-turn shifts changes the cosine by at least one in absolute value.
+The module also evaluates the cosine at angles used in the five-cycle
+vector representation.
+
+The function `x ↦ sin (π * x)` has no limit at positive infinity,
+although its values at the natural numbers are zero. For phases whose
+ratio to `2 * π` is irrational, the sine of the natural multiples of
+the phase fails to converge. Such phases occur in every nondegenerate
+closed real interval.
+
+## References
+
+* Terence Tao, *Analysis II*, Sections 3.7 and 4.7.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Sections 3.5 and 6.1.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Sections 10.3 and 10.6.
+-/
 
 @[expose] public section
 

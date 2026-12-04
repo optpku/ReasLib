@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -11,6 +12,19 @@ import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Co
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunConstruction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Localized pre-batch states for corrected LALM
+
+The pre-batch state carries the current and previous points, multiplier, and raw
+gradient estimate while the run stays in the localization set. It takes an
+absorbing inactive value after exit. A finite-history recursion from the
+prescribed initial state recovers this state when evaluated on the run's samples.
+
+For a measurable localization set, the finite-history map is measurable.
+Measurable versions of the sample coordinates show that the actual pre-batch
+state is almost everywhere measurable and independent of its fresh oracle batch.
+-/
 
 public section
 

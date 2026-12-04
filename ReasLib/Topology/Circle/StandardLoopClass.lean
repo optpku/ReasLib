@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Circle.Covering
@@ -10,6 +16,19 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Tactic
+
+/-!
+# Standard loop classes and the fundamental group of the circle
+
+The standard loop of winding number `n` is the image of the real segment from
+`0` to `n` under the normalized Fourier character. Concatenation adds
+winding numbers up to based homotopy, and the integer endpoint of a lifted
+loop determines its class. This identifies the fundamental group based at
+`1` with the additive integers, expressed as `Multiplicative ℤ`.
+
+The integer power map `z ↦ z ^ n` sends the positive once-around generator
+to the class of winding number `n`.
+-/
 
 public section
 

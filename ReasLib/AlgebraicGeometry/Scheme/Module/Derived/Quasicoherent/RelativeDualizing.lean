@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Righ
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Relative
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
 
+/-!
+# Tools for relative dualizing complexes
+
+This module reexports the right-adjoint and base change interfaces for
+derived pushforward, including those for proper flat morphisms. It also
+collects relative perfectness for derived modules on schemes and the
+cohomology functors for derived modules on ringed spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

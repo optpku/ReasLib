@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Bundled divided power rings
+
+`DividedPowerRing` packages a commutative ring, a distinguished ideal, and a divided
+power structure on that ideal. A bundled divided power ring coerces to its underlying
+type, on which it carries the original commutative ring structure. The constructor
+`DividedPowerRing.of` bundles these data from an unbundled ring and ideal.
+-/
+
 @[expose] public section
 
 open CategoryTheory

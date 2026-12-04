@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.OrbitRecurrence
 public import ReasLib.Analysis.Normed.FiniteSum
+
+/-!
+# Residual bounds for orbit recurrences
+
+The residual combines the principal error of a bounded or finite orbit
+recurrence with a finite sum over all branches except a distinguished one.
+The principal error and the branch sum each receive half of the total
+bound. The branch estimate multiplies a uniform bound by the number of
+included branches. The finite recurrence also gives the residual estimate
+when its initial error is written as a defect minus its filtered value.
+-/
 
 public section
 

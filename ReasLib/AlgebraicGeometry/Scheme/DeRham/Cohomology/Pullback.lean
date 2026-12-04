@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.DerivedPushforward
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 
+/-!
+# Imports for pullback in relative de Rham cohomology
+
+This module brings together relative de Rham cohomology over affine bases, the de Rham
+cup product imports, and derived direct images. It also re-exports naturality for
+derived global sections and the homology comparison for exact functors.
+-/
+
 -- Public linear maps retain private proof laws in their exposed implementations.
 set_option backward.privateInPublic true
 

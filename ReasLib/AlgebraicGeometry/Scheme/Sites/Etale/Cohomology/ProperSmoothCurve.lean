@@ -19,6 +19,15 @@ public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 
+/-!
+# Étale coefficients for proper smooth curves
+
+This module re-exports the geometric conditions of properness, smoothness,
+and geometric connectedness. It brings together finite locally constant
+and constructible sheaves with the direct image of étale module sheaves
+and the condition of locally torsion cohomology sheaves on a complex.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

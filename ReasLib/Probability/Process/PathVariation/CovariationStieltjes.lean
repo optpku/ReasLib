@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathVariation.Covariation
@@ -7,6 +13,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Signed Stieltjes integration against quadratic covariation
+
+For two continuous real paths with continuous dyadic self- and mixed
+covariations, suppose a signed measure represents the mixed bracket by its
+masses on closed initial intervals. Then the dyadic sums of increment
+products weighted by a continuous function converge to the signed
+Lebesgue–Stieltjes integral of that weight. The proof uses polarization
+to reduce to weighted sums against the quadratic variations of the
+sum and difference paths.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25
+  (the covariation term in the multidimensional Itô formula).
+-/
 
 @[expose] public section
 

@@ -1,9 +1,35 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Real.Support
 public import Mathlib.Analysis.Convolution
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+
+/-!
+# Convolution and approximation to the identity on the real line
+
+Real convolution is expressed as the Lebesgue integral of
+`t ↦ f (x - t) * g t` and agrees with Mathlib's bilinear convolution.
+For continuous compactly supported functions the convolution is continuous
+and compactly supported, commutes with exchange of the factors, and
+satisfies the additivity and scalar multiplication identities.
+
+On `[0, 1]`, convolution with an interval-supported function preserves the
+degree bound of a polynomial profile under the stated support conditions.
+A nonnegative kernel of mass one gives a uniform approximation estimate
+on the interval from a modulus of continuity and a bound on the kernel's
+tail mass.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 3.8.
+-/
 
 public section
 

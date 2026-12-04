@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.GroupTheory.PushoutI.TwoFactor
 public import Mathlib.GroupTheory.OrderOfElement
+
+/-!
+# Torsion in amalgamated free products
+
+In the amalgamated free product of a nonempty family of groups along
+injective maps, every finite-order element is conjugate to the image of a
+finite-order element of a factor. The proof chooses a shortest word among
+representatives of the conjugacy class and shows that, if it has more than
+one letter, repeating it produces a nonempty reduced word. The module
+also specializes the result to the amalgamated free product of two groups.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 4.
+-/
 
 public section
 

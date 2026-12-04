@@ -10,6 +10,15 @@ import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.Construction
 public import ReasLib.CategoryTheory.Functor.Embedding
 
+/-!
+# Embeddings of bicategories
+
+A strict pseudofunctor is an embedding if it is injective on objects and each induced functor on
+hom categories is a categorical embedding. The latter condition gives injectivity on
+1-morphisms and faithfulness on 2-morphisms. For strict 2-categories, this describes a
+sub-2-category by its inclusion, as in the Stacks Project's section on 2-categories.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory

@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Square.Exact
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 
+/-!
+# Étale base change and bounded-below derived categories
+
+This module re-exports inverse and direct images of abelian sheaves on small
+étale sites and their underived base-change map. It also re-exports exact-functor
+comparisons for squares of right-derived functors on bounded-below derived
+categories.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

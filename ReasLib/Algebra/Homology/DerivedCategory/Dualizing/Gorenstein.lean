@@ -13,6 +13,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Invertible
 public import ReasLib.RingTheory.Gorenstein.Ring
 public import Mathlib.Topology.Basic
 
+/-!
+# Imports for dualizing complexes over Gorenstein rings
+
+This module brings together the localization and uniqueness APIs for dualizing
+complexes, invertibility under derived tensor product, and the Gorenstein
+condition on a Noetherian ring.
+-/
+
 @[expose] public section
 
 open CategoryTheory

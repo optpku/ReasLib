@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
@@ -10,6 +16,19 @@ import all ReasLib.Optimization.DFP.InverseUpdate
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Raw amplitude and relative-frame observables
+
+The raw two-step evaluator expresses the amplitude as the final gradient's low
+coordinate in the second oriented eigenframe. The signed frame-angle increment
+is the arctangent of the lower-left entry divided by the upper-left entry of
+the product of the two oriented frames. These formulas agree with the amplitude
+and frame-angle projections of the mixed observable map.
+
+The step identities also relate the two raw evaluators' metric and gradient
+projections and describe the base values at radius zero.
+-/
 
 public section
 

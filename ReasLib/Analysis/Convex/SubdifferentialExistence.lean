@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
@@ -12,6 +18,25 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.Baire.Lemmas
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Existence of subgradients
+
+A convex extended-real function on a finite-dimensional real normed space
+has an algebraic subgradient at every relative interior point of its
+effective domain. In particular, a nonempty effective domain contains
+a subdifferentiability point. The module also gives continuous-dual
+versions at interior points and existence for finite convex functions
+on the whole space.
+
+On a real Banach space, a proper lower semicontinuous convex function
+has a continuous linear support at each interior point of its effective
+domain. The proof uses the Baire category theorem and epigraph separation.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

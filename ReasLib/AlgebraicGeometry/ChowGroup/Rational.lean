@@ -9,6 +9,14 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import ReasLib.AlgebraicGeometry.ChowGroup.Total
 
+/-!
+# Total Chow groups and rational coefficients
+
+This module re-exports total relative Chow groups, which collect Chow groups
+in all integer degrees, and the tensor product API used to extend
+coefficients from the integers to the rationals.
+-/
+
 @[expose] public section
 
 open CategoryTheory

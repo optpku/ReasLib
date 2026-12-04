@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
+
+/-!
+# Graphs of real-valued functions
+
+`graphOfFunction` represents the graph of a function on real tuples by
+appending the function value as the last coordinate. The vertical line test
+characterizes graphs of functions defined on all of ℝ as subsets of the
+plane that meet every vertical line in exactly one point.
+-/
 
 @[expose] public section
 namespace ReasLib

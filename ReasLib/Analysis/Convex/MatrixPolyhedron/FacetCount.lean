@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -18,6 +19,25 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Counting facets and exposed faces by matrix rows
+
+Every facet of a nonempty real matrix polyhedron is the equality face
+of a single defining row, so the number of facets is bounded by the
+number of rows. If every row that is not an implicit equality is
+irredundant, the number of such rows also gives a lower bound on the
+number of facets.
+
+A nonempty exposed face is determined by the nonimplicit rows tight
+throughout the face. With `k` such rows in the system, this yields
+at most `2 ^ k` nonempty exposed faces.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.9.
+-/
 
 open scoped BigOperators Matrix
 

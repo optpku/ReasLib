@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+/-!
+# Densities of multivariate distribution functions
+
+`IsDensityOfCDF F f` requires that `f` be integrable with respect to Lebesgue
+measure and pointwise nonnegative on finite-dimensional real coordinate space.
+It identifies `F x` with the integral of `f` over the closed lower orthant
+ending at `x`. An instance makes integrability available as a `Fact`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

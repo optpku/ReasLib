@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
+/-!
+# Imports for valuative tests in tame normalization
+
+This module re-exports the tame-normalization imports and the affine-neighborhood
+criterion for étaleness at a point. It also brings in discrete valuation rings
+and local residue fields for working with the generic and closed points of the
+spectrum of a discrete valuation ring.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open scoped AlgebraicGeometry
 

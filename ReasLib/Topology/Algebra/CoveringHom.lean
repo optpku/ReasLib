@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Defs
@@ -13,6 +19,18 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Tactic
+
+/-!
+# Covering homomorphisms of topological groups
+
+The kernel of a covering homomorphism is discrete and normal. More generally,
+every discrete normal subgroup of a connected topological group lies in its center.
+
+Kernel elements act by left translation as automorphisms over the base. When the
+total group is connected, `CoveringHom.kernelMulEquivCoveringSpaceAut` identifies
+the kernel with the group of these automorphisms, with inverse given by evaluation
+at the identity.
+-/
 
 namespace CoveringHom
 

@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
+/-!
+# Abelian sheaves on small étale sites
+
+Base change on small étale sites induces direct and inverse image functors on
+abelian sheaves. The inverse image is left adjoint to the direct image and preserves
+finite colimits. The composition isomorphisms identify the direct and inverse images
+of a composite with the corresponding composites of functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

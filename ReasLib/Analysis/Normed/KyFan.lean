@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.List.Sort
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Ky Fan functionals on finite vectors
+
+The Ky Fan vector functional sums the `k` largest absolute coordinates,
+counted with multiplicity. If the entries are already nonnegative and
+nonincreasing, the functional is the sum over the coordinates with index
+less than `k`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 7.
+-/
 
 @[expose] public section
 

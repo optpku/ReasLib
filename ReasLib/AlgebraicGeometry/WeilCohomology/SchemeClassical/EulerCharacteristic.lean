@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Degree
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Diagonal
 
+/-!
+# Imports for Euler characteristics in classical Weil cohomology
+
+This module re-exports the zero-cycle degree and diagonal modules for classical
+Weil cohomology. These imports supply the setting for expressing the
+cohomological Euler characteristic, the alternating sum of cohomology
+dimensions, as the degree of the self-intersection of the diagonal.
+-/
+
 @[expose] public section
 noncomputable section
 

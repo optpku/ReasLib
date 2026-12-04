@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Modification
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 
+/-!
+# Proper morphisms and divisor chart modifications
+
+This module re-exports proper morphisms of schemes, the blowup and pullback interface
+for divisor complex chart modifications, and open complements of ideal-sheaf supports.
+These imports provide the setting for studying a modification over the open complement
+of its center.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

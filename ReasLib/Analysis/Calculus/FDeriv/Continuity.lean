@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Topology.ContinuousOn
+
+/-!
+# Ambient continuity from a within-set derivative
+
+A map between real normed spaces with a Fréchet derivative within a neighborhood
+of a point is continuous at that point in the ambient space. The within-set
+derivative gives continuity along the set, and the neighborhood hypothesis
+upgrades it to ordinary continuity.
+-/
 
 public section
 

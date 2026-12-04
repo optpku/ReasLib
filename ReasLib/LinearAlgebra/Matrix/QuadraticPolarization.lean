@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Algebra.CharP.Invertible
@@ -5,6 +11,16 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Tactic.Ring
+
+/-!
+# Matrix recovery by quadratic polarization
+
+`Matrix.ofQuadraticEvaluation` constructs a symmetric matrix from values of a real
+function on standard basis vectors and their pairwise sums. The construction is
+linear in the function. For a quadratic form it agrees with the matrix of the
+associated bilinear form, so the resulting matrix evaluates back to the original
+quadratic form.
+-/
 
 @[expose] public section
 

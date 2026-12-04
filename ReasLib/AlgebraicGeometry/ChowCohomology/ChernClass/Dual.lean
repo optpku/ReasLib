@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Theory
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Dual
 
+/-!
+# Chow Chern class theory and dual bundles
+
+This module brings together Chow cohomology and Chern class theory with the
+internal-Hom dual of a finite locally free scheme module.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -7,6 +7,19 @@ Authors: Wanyi He, Chenyi Li
 module
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
 
+/-!
+# Basic properties of subdifferentials within a set
+
+The continuous-dual subdifferential within a set consists of the affine
+minorants based at a fixed point. It is closed and convex, enlarges when
+the test set shrinks, and is invariant under changes to the function away
+from the test set and base point.
+
+Zero is a subgradient exactly when the base point minimizes the function
+over the test set. The module also gives monotonicity for base points in
+the set and the rule for positive rescaling of the function.
+-/
+
 @[expose] public section
 
 open Set

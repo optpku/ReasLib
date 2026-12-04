@@ -1,5 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Binary points on selected coordinates
+
+The prefix unit box bounds the first coordinates between zero and one.
+For a given set of real vectors, binary point restrictions require entries
+to be zero or one on an initial segment or on a selected subset of the prefix.
+Selecting the whole prefix gives the same binary point set in both
+formulations. The affine map `x ↦ (1 + x) / 2` converts sign coordinates to
+binary coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 5.4.1 and 5.6.
+-/
 
 public section
 

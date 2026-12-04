@@ -13,6 +13,15 @@ public import Mathlib.FieldTheory.Galois.Profinite
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.StalkGaloisAction
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 
+/-!
+# The geometric point of the spectrum of a field
+
+For a field `k`, `FieldModuleDescent.pointHom` is the map from the spectrum of
+an algebraic closure of `k` to `Spec k`. The abbreviation
+`FieldModuleDescent.point` presents it as a point of the small étale site,
+which gives the geometric fibre functor used for Galois descent.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

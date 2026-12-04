@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.ChebyshevTree
@@ -17,6 +23,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.C
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees465To480
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees481To496
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.ChebyshevRows.Degrees497To512
+
+/-!
+# First-kind Chebyshev coefficient lookup through degree 512
+
+`extraTree` stores the integer coefficient lists for degrees 257 through 512 in a
+balanced lookup tree. The coefficients are ordered by ascending powers of the variable.
+The extended `tree` puts the original table for degrees 0 through 256 on its left,
+and `tree_get_initial` shows that lookup at every index in that range agrees with
+the original tree.
+-/
 
 @[expose] public section
 

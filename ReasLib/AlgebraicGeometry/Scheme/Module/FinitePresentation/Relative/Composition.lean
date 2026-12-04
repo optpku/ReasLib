@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.FinitePresentation.Relativ
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 import ReasLib.Algebra.Module.FinitePresentation.Relative.BaseChange
 
+/-!
+# Relative finite presentation and composition of scheme morphisms
+
+This module re-exports relative finite presentation for scheme modules, which
+is tested on sections over compatible affine opens. It also exposes the
+finite-presentation condition for scheme morphisms, combining local finite
+presentation with quasi-compactness and quasi-separatedness.
+-/
+
 @[expose] public section
 
 open CategoryTheory

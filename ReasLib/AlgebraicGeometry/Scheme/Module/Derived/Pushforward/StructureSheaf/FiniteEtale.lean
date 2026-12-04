@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Underlying
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Pushforward
 
+/-!
+# Structure sheaves and pushforward for finite étale morphisms
+
+This module combines the derived pushforward framework for structure sheaves with
+étale morphisms, geometrically reduced fibers, and relative dimension. It also
+reexports the underlying modules of quasi-coherent algebras and the canonical map
+from a scheme to the relative spectrum of its pushed-forward structure sheaf.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

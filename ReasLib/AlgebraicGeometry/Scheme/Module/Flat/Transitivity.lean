@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 
+/-!
+# Flatness of modules and scheme morphisms
+
+This module re-exports relative flatness of scheme modules and flatness of
+scheme morphisms for use with composites. At a point, these interfaces
+concern flatness of the module stalk over the base local ring and flatness
+of the induced map on local rings, respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory

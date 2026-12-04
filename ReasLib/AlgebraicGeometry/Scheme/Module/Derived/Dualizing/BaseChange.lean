@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Gorenstein
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.BaseChange
 
+/-!
+# Base-change interfaces for dualizing complexes
+
+This module gathers locality for dualizing complexes and derived pullback
+of complexes with quasicoherent cohomology. It also re-exports the
+ring-theoretic base-change interface and scheme morphism interfaces for
+finite type, syntomic, local complete intersection, and Gorenstein morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

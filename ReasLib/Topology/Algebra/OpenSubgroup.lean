@@ -9,6 +9,14 @@ module
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Algebra.MulAction
 
+/-!
+# Open stabilizers of discrete actions
+
+For a continuous group action on a discrete space, the stabilizer of a point is
+open. It is the preimage of the open singleton containing that point under its
+orbit map. `OpenSubgroup.stabilizer` bundles this stabilizer as an open subgroup.
+-/
+
 @[expose] public section
 
 namespace OpenSubgroup

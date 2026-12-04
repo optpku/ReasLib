@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen, Siyuan Shao, Yunxi Duan
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel conjugation under affine changes
+
+An affine change of primal variables transports the dual argument by the inverse
+dual map and adds a real correction. The coordinate formulas cover translations,
+linear tilts, constants, and normalization by the value at a base point. The
+conjugate of a real affine function is a shifted indicator of the singleton
+containing its slope.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 12, 13, 21, and 23.
+-/
 
 @[expose] public section
 

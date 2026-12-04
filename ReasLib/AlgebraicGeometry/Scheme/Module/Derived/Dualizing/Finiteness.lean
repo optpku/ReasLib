@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Depth
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 
+/-!
+# Stalkwise depth and locality of dualizing complexes
+
+This module re-exports the depth conditions for coherent modules on locally
+Noetherian schemes, including Serre's condition `(S_k)` expressed in terms of
+stalks. It also exposes the locality imports for dualizing complexes, which connect
+derived pullback and the Koszul construction on principal opens with the intrinsic
+theory of dualizing complexes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

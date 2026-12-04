@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Homology.CochainComplex.Nat.Derived
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Presentation
 
+/-!
+# Čech complexes for finite families on ringed sites
+
+This module collects the extended Čech complex of a finite family of sections,
+the derived-category construction for nonnegative cochain complexes, and
+restriction to localized ringed sites. It also imports presentations of
+sheaves of modules by free sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

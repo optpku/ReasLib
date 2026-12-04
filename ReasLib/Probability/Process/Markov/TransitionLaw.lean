@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov
@@ -9,6 +15,24 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.Probability.Kernel.Integral
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Transition kernels and finite-dimensional Markov laws
+
+A prescribed transition law gives the one-time marginals and the
+conditional probabilities of future state events given the natural
+history. It implies the natural Markov property and gives a composition
+formula for the future marginal restricted to a history event.
+
+For nonnegative real times, the two-time joint law is the composition
+product of the present marginal and the lag kernel. For an ordered
+tuple of times, the same construction extends the prefix law using
+the gap from its last time, allowing consecutive times to coincide.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17 and 21.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
@@ -9,6 +15,20 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Topology.Semicontinuity.WithTop
+
+/-!
+# Two-block objectives for PALM
+
+The objective `Ψ(x, y) = f(x) + g(y) + H(x, y)` combines two penalties that
+can take the value `+∞` with a finite coupling. The standing assumptions
+require the penalties to be proper and lower semicontinuous and the coupling
+to be continuously differentiable. Under these assumptions the sum is proper
+and lower semicontinuous.
+
+The module also gives a pointwise characterization of global minimizers and
+evaluation formulas for the zero-dimensional second block and for the lift
+to `EReal`.
+-/
 
 public section
 

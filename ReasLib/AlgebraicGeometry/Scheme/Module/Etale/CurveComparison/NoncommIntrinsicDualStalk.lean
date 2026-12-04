@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommFiniteCoefficient
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.RootsStalkEvaluation
 
+/-!
+# The field map at a geometric point for dual stalks
+
+For a scheme over an algebraically closed field `K`, the geometric point gives
+a composite from its spectrum to `Spec K`. Applying global sections and the
+affine global-sections isomorphisms yields `fieldMap`, the homomorphism from
+`K` to the field of the point used for the roots-of-unity coefficients.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.GeometricPoint

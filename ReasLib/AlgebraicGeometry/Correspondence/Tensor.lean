@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.Correspondence.Category
 
+/-!
+# Correspondence category imports
+
+This module re-exports the correspondence category imports. They bring together Chow
+correspondences and the use of graphs of morphisms in correspondence geometry.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

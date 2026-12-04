@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.WeakDual
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Basic
+
+/-!
+# Weak-star sequential limiting subgradients
+
+For a real-valued function on a real normed space, this construction takes
+weak-star limits of sequences of continuous linear Fréchet subgradients
+along points converging to the base point with matching objective-value
+convergence. The norm-sequential limiting subdifferential is contained in
+the weak-star-sequential one by continuity of the map to the weak dual.
+-/
 
 @[expose] public section
 

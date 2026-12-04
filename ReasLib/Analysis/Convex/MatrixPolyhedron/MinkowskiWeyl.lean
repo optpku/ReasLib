@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.Homogenization
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.Convex.Polytope
 import ReasLib.Analysis.Convex.Cone.Bounded
 import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
 import ReasLib.Analysis.Normed.BoundedSet
+
+/-!
+# The Minkowski–Weyl theorem for matrix polyhedra
+
+A polyhedron is a Minkowski sum of a polytope and a finitely generated cone.
+The bounded polyhedra are precisely the polytopes. Rational polyhedra admit
+presentations with rational points and rays. For a nonempty polyhedron, any
+prescribed finite family generating its recession cone can serve as the cone
+generators in the sum.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 3.5.2, 4.8, and 4.9.
+-/
 
 @[expose] public section
 

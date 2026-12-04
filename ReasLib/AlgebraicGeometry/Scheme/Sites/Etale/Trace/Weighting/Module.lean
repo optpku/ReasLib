@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Trace.Weighting.Prope
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Forget
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pullback
 
+/-!
+# Weighted trace and module pullback imports
+
+This module collects imports for weighted traces along locally quasi-finite morphisms
+and for sheaves of modules on small étale sites. The module pullback results describe
+the inverse-image square for a cartesian square of schemes and compare inverse image
+with forgetting the module structure.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

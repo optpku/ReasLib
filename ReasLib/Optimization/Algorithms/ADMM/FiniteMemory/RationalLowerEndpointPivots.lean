@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixArithmetic
@@ -7,6 +13,15 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateStor
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMoments
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalInterpolationWeights
 import Mathlib.Tactic.SimpRw
+
+/-!
+# Positive pivots for lower-endpoint certificate matrices
+
+At the four lower endpoints, the reconstructed matrices agree with their rational
+candidates. These identities transfer positivity of every pivot in the exact
+unpivoted LDL recurrence from the candidates to the reconstructed matrices. The
+four certificates have memory lengths two, six, eight, and eight, respectively.
+-/
 
 public section
 

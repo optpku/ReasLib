@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.TwoBlock
 public import ReasLib.Optimization.Problems.AlternatingMinimization
+
+/-!
+# Two-block convex objectives for alternating minimization
+
+The model combines a jointly convex coupling with uniform smoothness
+bounds in each block and two proper lower semicontinuous convex penalties.
+It records an attained real optimal value and a uniform radius bounding
+the distance from each positive sublevel to every minimizer.
+
+The radius also bounds the distance to the optimal set and applies to
+an initial sublevel contained in a positive sublevel. With a separate
+global smoothness bound on the coupling, the two-block model induces the
+finite-block model on vectors indexed by Fin 2.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

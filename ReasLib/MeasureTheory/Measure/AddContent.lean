@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
@@ -7,6 +13,24 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Additive contents and extension to measures
+
+Finiteness and sigma-finiteness for additive contents are defined on the family
+of sets where the content is specified. On a ring of sets, contents satisfy
+inclusion–exclusion and give a lower bound on the content of a disjoint union
+by the sum of the contents of its pieces.
+
+A sigma-subadditive content on a semiring with a countable cover by finite-content
+sets extends uniquely to a sigma-finite measure on the generated sigma-algebra.
+The module also gives finite inclusion–exclusion formulas for real-valued contents
+obtained from finite extended nonnegative values.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 public section
 

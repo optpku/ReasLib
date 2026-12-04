@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Affine
+
+/-!
+# Gradients of continuous affine functionals
+
+A continuous affine functional on a real Hilbert space has constant gradient,
+given by the Riesz representative of its continuous linear part. It follows that
+the functional is continuously differentiable and its gradient is globally
+`0`-Lipschitz. The same conclusions are recorded for `x ↦ α + ⟪a, x⟫`.
+-/
 
 public section
 

@@ -16,6 +16,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Numerical data of special fibers
+
+This module brings together the genus of a numerical type and the
+scheme-theoretic data of a special fiber, including its reduced irreducible
+components, their multiplicities and their intersection pairing. It also
+re-exports tools for global sections and the arithmetic genus of curves.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

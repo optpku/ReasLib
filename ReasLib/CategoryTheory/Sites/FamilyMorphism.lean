@@ -8,6 +8,18 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Hypercover.Zero
 
+/-!
+# Morphisms and refinements of indexed arrow families
+
+`PreZeroHypercover.HomOver` describes morphisms between indexed arrow families over a
+fixed base arrow `U ⟶ V`. After postcomposing the source family with the base arrow,
+such a morphism assigns each source index a target index and a component arrow that
+commutes with the structure maps to `V`.
+
+For families over the same object, `PreZeroHypercover.Refines` asserts the existence
+of a family morphism.
+-/
+
 @[expose] public section
 
 universe w₂ w₁ v u

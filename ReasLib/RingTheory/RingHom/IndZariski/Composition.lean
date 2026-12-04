@@ -9,6 +9,16 @@ module
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.RingHom.IndZariski
 
+/-!
+# Ind-Zariski ring homomorphisms and composition
+
+This module re-exports the ind-Zariski property for commutative ring maps,
+which are presented as filtered colimits of local isomorphisms, along with
+its universe-polymorphic version `RingHom.IndZariski.Raw`. It also re-exports
+Mathlib's cross-reference attributes. The sections set up the ring and algebra
+contexts for composition and scalar towers.
+-/
+
 @[expose] public section
 
 universe u v w uA uB uC

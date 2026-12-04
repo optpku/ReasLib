@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Poisson
@@ -12,6 +18,22 @@ import Mathlib.Topology.Order.ProjIcc
 import ReasLib.Probability.Independence.Blocks
 import ReasLib.Probability.Independence.Measurable
 import ReasLib.Probability.RandomSum
+
+/-!
+# A Poisson process from uniform marks in unit blocks
+
+In each block `(n, n + 1]`, an independent Poisson count selects a
+finite prefix of uniform marks. The process counts all selected marks
+at or before the observation time, using complete counts from preceding
+blocks and a partial count in the current block. If all marks are
+jointly independent and the mark array is independent of the counts,
+the resulting process has independent Poisson increments at the given
+intensity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

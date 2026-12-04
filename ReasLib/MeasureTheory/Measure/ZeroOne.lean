@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+
+/-!
+# Trivial σ-algebras for a probability measure
+
+`Measure.IsTrivialOn` expresses that each event measurable in a specified
+σ-algebra has probability zero or one. The characterization lemma exposes
+this condition directly for individual events.
+-/
 
 @[expose] public section
 

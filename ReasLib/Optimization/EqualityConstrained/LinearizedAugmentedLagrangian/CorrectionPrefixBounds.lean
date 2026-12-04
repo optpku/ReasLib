@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionRun
@@ -8,6 +14,17 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Step and multiplier bounds on corrected LALM prefixes
+
+On an admissible deterministic prefix, every base step before the horizon
+satisfies the step-radius bound, and every multiplier through the horizon
+satisfies the prescribed multiplier bound. The induction uses the previous
+multiplier bounds to control the effective multiplier and hence the next
+base step. Admissibility and the base-step bound then give the new
+multiplier bound.
+-/
 
 public section
 

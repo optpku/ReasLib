@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.LowerDescentEntries
@@ -8,6 +14,16 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerDescentPiv
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Memory-eight descent at the lower endpoints
+
+At `187/100` and `47/25`, subtracting the current padded storage form and
+the supply form from the previous padded storage form gives the tabulated
+descent matrix, provided the reconstructed storage matrix agrees with
+its table. Both constant modes lie in the kernel, and the leading
+principal block has LDL pivots greater than `1 / 10000000`.
+-/
 
 public section
 

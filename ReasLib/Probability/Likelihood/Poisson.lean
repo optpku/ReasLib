@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -12,6 +13,20 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.Duality.FeasibleSet
 import Mathlib.Tactic.Linarith
+
+/-!
+# Poisson likelihoods for linear inverse problems
+
+This module defines the Poisson negative log-likelihood for predictions
+`K f` and the data-weighted log sum used on the fixed-mass constraint set.
+Admissible vectors are nonnegative with strictly positive predictions.
+The fixed-mass constraint set is convex, and an admissible exact fit to
+strictly positive data minimizes the negative log-likelihood.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 9.
+-/
 
 public section
 

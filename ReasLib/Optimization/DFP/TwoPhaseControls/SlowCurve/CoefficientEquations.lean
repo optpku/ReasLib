@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -15,6 +16,19 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Coefficient equations for invariant slow graphs
+
+Local invariance under the two-leg DFP state map forces the cubic and quartic
+coefficients of the shape and height functions. The theorem assumes fifth-order
+remainders relative to polynomial models based at shape two and height one.
+
+Comparing the degree-three and degree-four terms of the transverse invariance
+defects with these remainders yields four linear equations. They determine the
+cubic shape and height coefficients as `198 / 5` and `8`, and the quartic
+coefficients as `-9 / 5` and `0`.
+-/
 
 public section
 

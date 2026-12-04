@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor.Instances
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.KFlat
 
+/-!
+# Localization for the K-flat model of the projection formula
+
+For a scheme `X`, this file identifies the localization used to construct the
+derived tensor functor with a fixed right argument. It is the canonical functor
+from the homotopy category of cochain complexes of `X`-modules to the derived
+category, localized at quasi-isomorphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.FormalSpectrum.StructureSheaf
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Topology.Algebra.Ring.Ideal
 
+/-!
+# A neighborhood basis for formal spectrum global sections
+
+In an admissible topological ring, the ideals of definition form a neighborhood basis
+at zero. To refine an open ideal, intersect it with a fixed ideal of definition. The
+intersection is open, and its powers lie in the corresponding powers of the fixed ideal.
+-/
+
 @[expose] public section
 
 universe u

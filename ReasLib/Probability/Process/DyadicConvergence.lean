@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Kolmogorov
 public import ReasLib.Probability.Process.DyadicPartition
+
+/-!
+# Convergence in measure of right dyadic samples
+
+For a real process satisfying the Kolmogorov increment condition on `[0, T]`,
+round a fixed time `t ≤ T` up to the dyadic mesh and cap the result at `T`.
+As the mesh tends to zero, the process evaluated at these times converges in
+measure to `X t`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.HomogeneousHull
@@ -6,6 +12,22 @@ import ReasLib.Analysis.Convex.FunctionOnOperations
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The right-scalar perspective in real coordinates
+
+The first coordinate of a lifted vector serves as the scale for the right
+scalar multiple of `f` evaluated on the remaining coordinates. Negative
+scales give `⊤`. For proper convex `f`, this perspective is proper convex
+and positively homogeneous. It is the positively homogeneous convex hull
+of the function supported on the scale-one slice with values given by `f`.
+Fixing a point in the effective domain also gives a proper convex function
+of the nonnegative scale.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 5.
+-/
 
 @[expose] public section
 

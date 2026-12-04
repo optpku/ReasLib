@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathSpace.Borel
@@ -15,6 +21,24 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.Topology.UniformSpace.Ascoli
+
+/-!
+# Tightness and weak compactness of continuous path laws
+
+A family of continuous path laws has compact weak closure exactly
+when the time-zero laws are tight and the probabilities of large
+oscillations on each compact time interval become uniformly small
+as the mesh shrinks. The proof uses Arzelà–Ascoli to obtain compact
+sets of paths and Prokhorov's theorem to obtain compactness of laws.
+
+For a sequence of path laws, tightness together with weak convergence
+of every finite-dimensional marginal to its counterpart under a
+given law is equivalent to weak convergence to that law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

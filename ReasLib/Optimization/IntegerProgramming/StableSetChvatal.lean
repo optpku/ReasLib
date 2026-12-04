@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.StableSetCycleBounds
 public import ReasLib.Optimization.IntegerProgramming.StableSetPolytope
 public import Mathlib.GroupTheory.Perm.Fin
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+/-!
+# Chvátal cuts for stable-set relaxations
+
+A Chvátal certificate combines relaxation rows with nonnegative multipliers
+to obtain integral coefficients, then rounds the right-hand side down. The
+module constructs an odd-cycle certificate from edge inequalities and an
+odd-antihole certificate from clique inequalities. It also constructs a
+clique certificate for a web when its length is not divisible by its block size.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.7.
+-/
 
 @[expose] public section
 

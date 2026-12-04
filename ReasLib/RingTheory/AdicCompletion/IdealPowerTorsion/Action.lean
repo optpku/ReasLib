@@ -9,6 +9,22 @@ module
 public import ReasLib.Algebra.Module.IdealPower.Predicate
 public import ReasLib.RingTheory.AdicCompletion.Evaluation
 
+/-!
+# The adic completion action on ideal-power-torsion modules
+
+Let `I` be an ideal of a commutative ring `R` and let `M` be an `R`-module in
+which each element is annihilated by some power of `I`. The submodule
+annihilated by `I ^ n` carries an action of `R ⧸ I ^ n`. A scalar in the
+`I`-adic completion acts on an element of this submodule through its image in
+that quotient. Compatibility of the quotient maps makes the action independent
+of the choice of annihilating power.
+
+`Module.IsIdealPowerTorsion.completionToEnd` packages this action as a ring
+homomorphism into the ring of `R`-linear endomorphisms of `M`. Precomposing
+with the canonical map from `R` to its completion recovers the original scalar
+action.
+-/
+
 @[expose] public section
 
 noncomputable section

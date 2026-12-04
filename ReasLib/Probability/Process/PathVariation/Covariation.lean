@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathVariation.Weighted
 import Mathlib.Tactic.Ring
+
+/-!
+# Dyadic integration against quadratic covariation
+
+The pathwise integral against quadratic covariation uses dyadic
+sums of products of increments, weighted by the integrand at the
+left endpoints. Polarization expresses each weighted mixed sum as
+one quarter of the difference of the weighted square sums for the
+sum and difference of the paths.
+
+The sums converge at each horizon for continuous weights when both
+paths have continuous square variation and their mixed covariation
+is continuous. A constant weight of one recovers the covariation
+whenever the unweighted sums converge.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 @[expose] public section
 

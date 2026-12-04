@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -12,6 +18,31 @@ import Mathlib.Tactic.TFAE
 import ReasLib.Analysis.InnerProductSpace.NormAlongLine
 import ReasLib.Analysis.InnerProductSpace.NormSquare
 import Mathlib.Analysis.InnerProductSpace.Continuous
+
+/-!
+# Monotone maps and set-valued operators
+
+Monotonicity on a subset of a real inner product space means that the inner
+product of an input difference with the corresponding output difference is
+nonnegative. Strict monotonicity requires positivity for distinct inputs.
+Strong monotonicity bounds the pairing below by a positive multiple of the
+squared input distance, which is equivalent to monotonicity after subtracting
+that multiple of the identity.
+
+For a set-valued operator, the pairing is tested on all pairs of graph points.
+Equivalent tests use an accretive norm inequality or compare the crossed and
+uncrossed sums of four squared distances. The latter shows that the set-valued
+nearest-point projector onto any set is monotone. Maximality is characterized
+by membership of every point monotonically related to the graph, and the
+values of a maximal monotone operator are closed and convex.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 @[expose] public section
 

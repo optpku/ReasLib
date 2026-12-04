@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Inva
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.DerivedInvariants
 
+/-!
+# Global sections and germs on the small étale site
+
+The functor `sections` evaluates a sheaf of modules on the identity étale
+object of a scheme. A geometric point gives a pointing of this object via
+`globalPoint`. The map `sectionGerm` then sends each global section to its
+germ in the stalk at that point.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.GeometricPoint

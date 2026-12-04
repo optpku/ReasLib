@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Analysis.Calculus.Taylor
+
+/-!
+# Taylor expansions with vanishing lower-order terms
+
+For a function from the real line to a real normed space that is `C^m`
+at the expansion point, vanishing of the iterated derivatives of orders
+below `q` lets the Taylor polynomial start in degree `q`. The theorem
+gives the sum of terms from degree `q` through degree `m` with a
+little-o remainder relative to `h ^ m` as the increment `h` tends to zero.
+-/
 
 public section
 

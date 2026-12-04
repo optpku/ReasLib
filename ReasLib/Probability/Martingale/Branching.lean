@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# The normalized branching martingale
+
+If an integrable generation-size process has conditional mean `m * Z n`
+for the next generation given its history, with `m > 0`, then
+`Z n / m^n` is a martingale for the natural filtration. Starting with
+one ancestor, the martingale identity gives expected population `m^n`
+at generation `n`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 11.
+-/
 
 open MeasureTheory ProbabilityTheory
 open scoped MeasureTheory ProbabilityTheory

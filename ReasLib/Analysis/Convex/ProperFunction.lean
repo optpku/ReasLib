@@ -10,6 +10,23 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Set.Indicator
 
+/-!
+# Proper extended-real functions
+
+An `EReal`-valued function is proper when it avoids negative infinity
+and has a nonempty effective domain. For functions valued in
+`WithTop ℝ`, properness requires a finite value somewhere. A
+zero-or-infinity indicator is proper exactly when its set is nonempty.
+
+The module also relates boundedness below to real lower bounds for
+proper `WithTop ℝ` objectives and gives a criterion for preserving
+properness by precomposition.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 2.
+-/
+
 @[expose] public section
 
 universe u v

@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Descent.Fpqc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Descent.GaloisCover
 
+/-!
+# FPQC descent inputs for Galois covers
+
+This module re-exports FPQC descent for quasicoherent modules and the
+Galois-cover interface, together with finiteness and étaleness for
+scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

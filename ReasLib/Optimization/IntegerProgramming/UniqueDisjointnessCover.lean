@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.UniqueDisjointness
 public import ReasLib.Optimization.IntegerProgramming.RectangleCover
 import ReasLib.Combinatorics.DisjointPairs
+
+/-!
+# Rectangle covers of the unique disjointness matrix
+
+Rows and columns are indexed by subsets of an `n`-element ground set. The
+support excludes pairs whose intersection has size one and contains all
+`3^n` disjoint pairs. Each rectangle contained in the support covers at most
+`2^n` disjoint pairs, so covering the support requires at least `(3 / 2)^n`
+rectangles.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.10.1.
+-/
 
 open scoped UniqueDisjointnessMatrixNotation BigOperators
 

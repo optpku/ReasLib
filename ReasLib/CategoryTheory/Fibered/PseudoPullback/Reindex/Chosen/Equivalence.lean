@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Reindex.Explicit.Equ
 public import ReasLib.CategoryTheory.Fibered.PseudoPullback.ChosenCleavage
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Reindexing comparisons for a chosen pseudo-pullback cleavage
+
+This module reexports the chosen reindexing functors on categorical pullbacks of fibers,
+with their identity and composition comparisons. It also exports the explicit framework
+for comparing reindexing in a fibred pseudo-pullback with componentwise reindexing in its
+fiber model, together with the interface for the selected cleavage.
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

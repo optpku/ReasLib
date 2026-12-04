@@ -9,6 +9,15 @@ module
 public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.ScalarChange
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 
+/-!
+# Scalar extension for determinant constructions
+
+For a ring homomorphism `R →+* S` and an `R`-module `M`, this module identifies the
+extension of scalars of `M` in `ModuleCat` with the tensor product `S ⊗[R] M` by an
+`S`-linear equivalence that is the identity on tensor representatives. This
+identification makes the scalar actions explicit before applying exterior algebras.
+-/
+
 @[expose] public section
 
 open CategoryTheory

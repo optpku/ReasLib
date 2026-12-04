@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+
+/-!
+# Couplings of probability measures
+
+A coupling is a probability measure on a product space with two prescribed
+marginals. The marginal conditions are equivalent to pushforward
+identities for the two coordinate projections. The product probability
+measure supplies a coupling for any pair of marginals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 @[expose] public section
 

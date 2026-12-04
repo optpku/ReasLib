@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -9,6 +10,20 @@ module
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower bounds for quasi-Newton estimating values
+
+The optimal values of the estimating functions satisfy a scalar recurrence. When
+each quadratic gradient loss is a fraction `δ` of the weighted transformed
+objective value, the value after `k` steps is bounded below by `1 - δ` times
+the sum of the first `k` weighted values, provided the initial value is nonnegative.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 7.
+-/
 
 public section
 

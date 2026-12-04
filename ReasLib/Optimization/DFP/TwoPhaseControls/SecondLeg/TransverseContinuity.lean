@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.ProdSlice
@@ -5,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseCubi
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseDerivativeConcrete
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseFactorization
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseSourceCertificate
+
+/-!
+# Continuous cubic coefficients for the transverse low-gradient derivative
+
+A local quotient formula for the low second-leg gradient factor gives a signed
+cubic factorization of its transverse derivative when the numerator and denominator
+derivatives each have that factor. The certificate records continuity of their
+coefficient maps at `(0, 2, 1)`. The quotient rule then gives a continuous
+coefficient for the resulting factorization, yielding a uniform bound by a
+constant times the absolute cube of the signed scale.
+-/
 
 public section
 

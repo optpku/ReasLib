@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Topology.Order.LeftRightNhds
+
+/-!
+# Feasible directions and tangent cones
+
+A feasible direction is a nonzero vector whose ray stays in the feasible set
+for all step sizes in some closed interval starting at zero. For a convex set,
+the displacement from one feasible point to a distinct feasible point is a
+feasible direction. With continuous scalar multiplication, feasible directions
+belong to both the real tangent cone and the positive tangent cone.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 8.2.1.
+-/
 
 public section
 

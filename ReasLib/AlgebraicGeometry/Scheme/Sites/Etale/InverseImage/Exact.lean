@@ -11,6 +11,15 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.Pullback
 
+/-!
+# Étale inverse image and exactness
+
+This module re-exports base change on small étale sites and the induced
+adjunction between inverse and direct image of sheaves. It brings those
+constructions together with abelian-group coefficients and the categorical
+notions of left and right exact functors.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

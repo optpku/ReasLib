@@ -17,6 +17,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
+/-!
+# Ingredients for Matlis duality on schemes over a field
+
+This module gathers injective hulls and coherent sheaves with prescribed support
+with the local algebra of schemes over a field. It also re-exports derived global
+sections, derived tensor products, and perfect complexes for use with these
+support conditions.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry.SchemeOverField

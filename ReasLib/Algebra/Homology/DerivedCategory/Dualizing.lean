@@ -14,6 +14,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.RHom
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Dualizing complexes
+
+For a commutative Noetherian ring `A`, `IsDualizingComplex` defines dualizing complexes
+in the derived category of `A`-modules relative to a chosen closed monoidal structure.
+It requires finite injective dimension, finitely generated cohomology in every degree,
+and an isomorphism from the monoidal unit to the internal endomorphism object of the
+complex given by currying its identity morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

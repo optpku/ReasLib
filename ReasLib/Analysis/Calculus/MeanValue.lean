@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+/-!
+# Mean value theorems on real intervals
+
+This module proves Rolle's theorem and the ordinary and Cauchy mean value
+theorems for functions continuous on a closed real interval and differentiable
+on its interior. It uses the sign of the derivative to compare endpoint
+values. A change from a nonpositive to a nonnegative derivative gives a
+minimum, and the reversed sign pattern gives a maximum.
+-/
 
 open Set Filter
 open scoped Topology

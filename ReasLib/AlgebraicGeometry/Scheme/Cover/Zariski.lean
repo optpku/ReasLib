@@ -8,6 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Cover.Open
 
+/-!
+# Zariski covers of schemes
+
+This module reexports Mathlib's open covers, whose maps are jointly surjective
+open immersions. It also exposes affine refinements of open covers, covers by
+basic opens, and finite subcovers for quasi-compact schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

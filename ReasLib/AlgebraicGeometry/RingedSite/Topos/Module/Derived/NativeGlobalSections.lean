@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.KInjectiveModel.Hom
 public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
+/-!
+# Imports for derived global sections on ringed topoi
+
+This module re-exports the global sections and derived module pushforward
+interfaces for ringed topoi, together with the homotopy-category model for
+deriving additive functors via K-injective complexes. It also brings into scope
+the derived category of abelian groups and the preadditive Yoneda construction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

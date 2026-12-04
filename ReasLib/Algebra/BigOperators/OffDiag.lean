@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xuran Sun, Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -6,6 +12,27 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
+
+/-!
+# Sums over off-diagonal pairs
+
+Swapping the coordinates of every ordered pair of distinct elements of a
+finset preserves the sum of a function over those pairs. For a symmetric
+real-valued function on a linearly ordered finset, the full off-diagonal sum
+is twice the sum over strictly increasing pairs.
+
+For a finite real vector, summing products of coordinates over ordered
+distinct indices gives the square of the sum minus the sum of the squares.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6. The swap and increasing-pair identities are used in the
+  ReasBook formalization of the maximum-cut problem on a complete graph.
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 4. The identity
+  for products of coordinates is used in the ReasBook formalization of this
+  section.
+-/
 
 public section
 

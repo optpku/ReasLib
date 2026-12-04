@@ -7,6 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHom
 
+/-!
+# Coefficient restriction for local Hom
+
+Re-exports restriction of scalars for modules and étale sheaves along a central
+map from a commutative ring `A` to a ring `R`. The same map induces a central
+map to the opposite ring, and multiplication on an `R`-module gives
+`A`-linear endomorphisms that act by precomposition on local Hom.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

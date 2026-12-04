@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Circulant
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Tactic.Ring
+
+/-!
+# The period-48 block-circulant matrix
+
+The integer matrix `integerMatrix` has two blocks of 48 phases. Its diagonal
+blocks are symmetric circulants, and its off-diagonal blocks are transposes
+of each other. The matrix `j0` gives the same entries with indices in `Fin 96`.
+
+The real Gram matrix scales the integer matrix by two, subtracts the identity,
+and adds a rank-one term from the alternating phase vector. The support
+formulas for that alternating component distinguish odd and even cyclic
+displacements and give the contribution against the origin.
+-/
 
 @[expose] public section
 

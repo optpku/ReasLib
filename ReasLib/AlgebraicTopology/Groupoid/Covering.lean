@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import ReasLib.AlgebraicTopology.FundamentalGroupoid
@@ -6,6 +12,25 @@ public import ReasLib.CategoryTheory.Groupoid.FiberTranslation
 public import ReasLib.Topology.Covering.PathConnected
 public import ReasLib.Topology.Homotopy.Lifting
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+
+/-!
+# Covering maps and fundamental groupoids
+
+A path-connected covering map induces a covering functor between fundamental
+groupoids. The functor's fiber over a base point identifies with the ordinary
+fiber of the covering map. Translation along a path class sends a point of the
+source fiber to the endpoint of the lifted path, and the fibers over a
+path-connected base all have the same cardinality.
+
+With a path-connected, locally path-connected total space, the fundamental
+group of the base acts transitively on a fiber by monodromy. The stabilizer of
+a point in the fiber is the image of the fundamental group of the total space
+based at that point.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology* (1999), Sections 3.3 and 3.7.
+-/
 
 public section
 

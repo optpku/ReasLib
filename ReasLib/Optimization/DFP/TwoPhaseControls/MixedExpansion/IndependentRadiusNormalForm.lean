@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,20 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
 public import ReasLib.Analysis.Calculus.Analytic.RecoveryFactors
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
 import all ReasLib.Analysis.Calculus.Analytic.RecoveryFactors
+
+/-!
+# Normalized two-step DFP formulas at independent radius
+
+This module keeps the signed control and the input radius independent. It gives
+normalized metric and gradient formulas for both planar DFP steps, factoring
+out powers of the radius before computing the spectral and oriented gradient
+factors.
+
+Along the canonical mixed input path, the recovered radius is the input radius
+times a normalized factor. The recovered shape and high spectral factor
+complete the state. The normal form takes the value `(0, 2, 1)` at zero radius
+and is jointly smooth to every finite order there in the radius and parameters.
+-/
 
 public section
 

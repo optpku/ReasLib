@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PolarSet
 import ReasLib.Analysis.Convex.Separation
+
+/-!
+# The one-sided bipolar theorem
+
+In a complete real inner product space, the one-sided bipolar of a set is
+the norm closure of the convex hull of the set together with the origin.
+The proof rescales a strict separating functional so that its inner products
+are bounded by one on the original set.
+
+The fixed points of bipolarization are exactly the closed convex sets
+containing the origin.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 7.
+-/
 
 open scoped InnerProductSpace
 

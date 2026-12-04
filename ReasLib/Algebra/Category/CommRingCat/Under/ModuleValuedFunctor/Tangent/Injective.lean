@@ -10,6 +10,16 @@ public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Cat
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Tangent
 public import ReasLib.CategoryTheory.Functor.Exactness.ShortExact
 
+/-!
+# Tangent constructions and injectivity
+
+This module re-exports the categorical imports for module-valued functors,
+their semilinear tensor maps, and results on preservation of short exact
+sequences. The source note records a gap in the free-module equalizer argument
+for tangent exactness of injective functors in
+[Stacks Project, Tag 06ZA](https://stacks.math.columbia.edu/tag/06ZA).
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -9,6 +9,16 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
+/-!
+# Cosimplicial homotopies of module presheaves
+
+For a presheaf of modules over a cosimplicial ring, `PresheafOfModules.CosimplicialHomotopy`
+assigns an endomorphism of the degree-`n` module to each `n`-simplex of the standard simplicial
+interval `Δ[1]`. The constant zero and one simplices recover the two prescribed presheaf
+endomorphisms. The indexed maps commute with the presheaf structure maps after restriction of
+scalars, with the interval simplex pulled back along the corresponding simplex-category morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

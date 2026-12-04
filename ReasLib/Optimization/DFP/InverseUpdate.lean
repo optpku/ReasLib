@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,21 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# The inverse DFP matrix update
+
+The inverse DFP update subtracts the rank-one term formed from the
+image of the gradient change under the current matrix, then adds a
+rank-one displacement term. For a positive-definite current matrix
+and positive secant curvature, both denominators are positive and the
+updated matrix is positive definite.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Section 5.1.
+-/
 
 public section
 

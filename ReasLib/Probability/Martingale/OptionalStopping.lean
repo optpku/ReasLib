@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Stopping
 public import ReasLib.Probability.Martingale.DoobDecomposition
 public import Mathlib.Probability.Martingale.OptionalSampling
 public import Mathlib.Probability.Martingale.OptionalStopping
+
+/-!
+# Optional sampling in discrete time
+
+Sampling a real martingale, submartingale, or supermartingale along an
+increasing family of bounded stopping times preserves its corresponding
+conditional expectation property in the stopped filtration. Preservation of
+the initial expectation at every bounded stop characterizes martingales among
+adapted integrable processes.
+
+For a nonnegative supermartingale, an almost surely finite later stopping time
+still gives an integrable stopped value. Its conditional expectation given the
+earlier stopping-time sigma-algebra is bounded above by the earlier stopped value.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 10.
+-/
 
 public section
 

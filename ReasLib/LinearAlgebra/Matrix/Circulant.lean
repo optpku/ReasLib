@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Module.Submodule.Range
@@ -12,6 +18,19 @@ public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+/-!
+# Circulant matrices and Toeplitz embeddings
+
+Circulant matrices form the range of the linear map from their coefficient vectors.
+Their entries depend on the row minus column index modulo the dimension, and they
+can be expanded as linear combinations of powers of the cyclic right shift.
+
+Periodic Toeplitz data give circulant matrices, and periodic data in two coordinates
+give block-circulant matrices with circulant blocks. A finite Toeplitz matrix also
+embeds into a circulant matrix of twice the size. Multiplying the larger matrix
+by a zero-padded vector recovers the Toeplitz product in the first block.
+-/
 
 public section
 

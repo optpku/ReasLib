@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.Analytic.OfScalars
@@ -5,6 +11,22 @@ public import Mathlib.Analysis.Analytic.IteratedFDeriv
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
+
+/-!
+# Iterated derivatives of scalar formal power series
+
+For a real scalar formal power series with coefficients `c`, evaluating the
+degree-`n` coefficient of its `k`th derivative series at unit directions gives
+`c (n + k)` times `(n + k)! / n!`. Evaluating the corresponding diagonal term
+at `y` contributes the factor `y ^ n`. The first derivative series evaluated
+at the unit direction is itself a scalar series with coefficients
+`c (n + 1) * (n + 1)`.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 4.2.
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 3.
+-/
 
 @[expose] public section
 

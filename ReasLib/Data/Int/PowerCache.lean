@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Int.Defs
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.SplitIfs
+
+/-!
+# Certified caches for integer powers
+
+A finite prefix of a power table is certified by its initial value of one and
+the recurrence that multiplies each entry by the base. Validity is decidable,
+and a valid table agrees with exponentiation through the inclusive cache bound.
+`Int.cachedPower` reads the table within that bound and uses exponentiation
+beyond it.
+-/
 
 @[expose] public section
 

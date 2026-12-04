@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
+/-
 Shared quantitative identity-initialization results for DFP Wolfe counterexamples.
 -/
 
@@ -6,6 +12,18 @@ module
 
 public import ReasLib.Optimization.DFP.Polar.IdentityInitialization
 public import ReasLib.Optimization.DFP.PlanarConvergence.SecantDegeneration
+
+/-!
+# Quantitative bounds for identity-initialized DFP counterexamples
+
+Pulling back a planar strong-Wolfe counterexample by the positive square root
+of its initial inverse Hessian makes the initial matrix the identity. The
+extreme eigenvalues of the original matrix control the new Hessian bounds
+and give a positive lower bound on the limit inferior of the gradient norms.
+Adjoining an identity block extends the example to every dimension at least
+two, preserving the normalized planar gradient norms and the elliptical
+cluster set in the embedded plane.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,22 @@ public import ReasLib.Optimization.DFP.Polar.PhysicalRealization
 public import ReasLib.Optimization.DFP.Polar.HolderSharpness
 public import ReasLib.Optimization.DFP.Polar.WolfeRatios
 public import ReasLib.Optimization.DFP.StrongWolfeCounterexample
+
+/-!
+# Planar strong Wolfe counterexample for inverse DFP
+
+The polar interpolation objective realizes the prescribed points, gradients,
+step lengths, and inverse Hessian approximations as an actual inverse DFP
+iteration. At the prescribed points its values are half the squared radii,
+so the radial values and endpoint slopes certify the strong Wolfe conditions.
+
+For `0 < c₁ < 2/3 ≤ c₂ < 1`, the construction gives nonconvergent orbits
+whose cluster set is the unit circle and whose gradient norms tend to one.
+The objective is twice continuously differentiable with Hessian between
+one half and three halves times the identity. Its Hessian is one-half
+Hölder, and higher Hölder exponents up to one fail on the initial
+sublevel set.
+-/
 
 public section
 

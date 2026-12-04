@@ -1,9 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.LineSearch.Profile
 public import ReasLib.Optimization.Optimality.FeasibleDirection
+
+/-!
+# Exact and Armijo steps along feasible directions
+
+An exact feasible step minimizes the ray profile over the positive parameters
+that stay in the constraint set. A feasible direction with negative initial
+slope yields a strictly improving feasible step. For a differentiable convex
+objective on a convex feasible set, such directions exist precisely at
+nonminimizing feasible points.
+
+The feasible-point Armijo rule requires a feasible trial that satisfies
+sufficient decrease and a doubled trial that fails the combined test.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 11.
+-/
 
 @[expose] public section
 

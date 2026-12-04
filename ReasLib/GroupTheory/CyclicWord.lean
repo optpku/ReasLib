@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 public import Mathlib.Data.List.Cycle
 public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Tactic
+
+/-!
+# Cyclic words and conjugacy in free groups
+
+A cyclic word is a rotation class of cyclically reduced lists of signed
+generators. These words encode the conjugacy classes of the free group
+bijectively. The equivalence transports the action of free-group
+automorphisms to cyclic words. The module also defines their length and
+unsigned support, and the total length of a finite family.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 public section
 

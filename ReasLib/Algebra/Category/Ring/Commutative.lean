@@ -8,6 +8,14 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Basic
 
+/-!
+# Commutativity in the category of rings
+
+A bundled ring in `RingCat` acquires a `CommRing` instance when a
+`Fact` asserts that its multiplication is commutative. The instance uses
+the original ring operations.
+-/
+
 @[expose] public section
 
 universe u

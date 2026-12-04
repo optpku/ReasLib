@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import Mathlib.Analysis.Analytic.Binomial
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+/-!
+# Analytic square roots and a signed branch
+
+The real square root of an analytic function is analytic at a point where the
+function has nonzero value. A positive value allows a local binomial expansion,
+and a negative value makes the square root locally constant.
+
+For analytic `q` with `q 0 = 1`, the signed expression
+`ε ↦ ε * √(q ε)` is analytic at zero with derivative one. On the positive
+side it agrees with the square root of `ε ^ 2 * q ε`.
+-/
 
 public section
 

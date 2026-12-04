@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Quotient
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Dimension
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Topology
 
+/-!
+# Distinguished points for the scaling quotient of the affine line
+
+For a field `k`, this module defines two scheme points of the affine line over `k`.
+The origin is fixed by the multiplicative group's scaling action, and the point with
+coordinate one represents the orbit of nonzero points.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

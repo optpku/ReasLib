@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.DirectionalDerivative
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import Mathlib.Analysis.Convex.Cone.Extension
+
+/-!
+# Subgradients and directional derivatives
+
+At an interior point of the finite domain of a convex extended-real
+function, algebraic subgradients are exactly the linear functionals
+dominated by the directional derivative. For proper convex functions,
+the Hahn–Banach theorem gives a dominated functional attaining the
+derivative in any nonzero direction, and it yields subgradient existence
+at interior points of the effective domain.
+
+In finite dimensions, the directional derivative in each direction is
+the maximum of the subgradient pairings in that direction.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

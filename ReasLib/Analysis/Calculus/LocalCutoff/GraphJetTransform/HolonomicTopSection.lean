@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.UpdateTop
+
+/-!
+# Smoothness from a holonomic top Taylor section
+
+For a real curve of class $C^{r-1}$ with $r ≥ 1$, a continuous field of
+order-$r$ multilinear maps supplies the next Taylor coefficient if its left
+currying gives the Fréchet derivative of the canonical order-$(r - 1)$
+coefficient at every point. The resulting Taylor series proves that the
+curve is of class $C^r$.
+-/
+
 public section
 
 namespace LocalCutoff.GraphTransform

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -10,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.SupplyLaurent
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LagData
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LagNormalization
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.QuotientCoefficients
+
+/-!
+# Delay factorization of the endpoint supply entries
+
+Exact rational Laurent normalization verifies the factorization of the
+second diagonal and cross entries at the start and lower relaxation
+endpoints. On the unit circle, each of these discount-one supply entries
+is the squared modulus of the undamped delay times the evaluation of its
+corresponding Laurent quotient.
+-/
 
 public section
 

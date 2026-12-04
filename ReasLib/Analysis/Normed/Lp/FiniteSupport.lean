@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -8,6 +9,19 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Tactic.NormNum
+
+/-!
+# Finitely supported sequences in ℓ²
+
+The finitely supported real sequences form a dense subspace of ℓ², with squared
+norm given by the sum of the squared entries on the support. Truncation to the
+first `N` entries takes values in this subspace, and the truncations converge in
+ℓ² to the original sequence as `N` tends to infinity.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 public section
 

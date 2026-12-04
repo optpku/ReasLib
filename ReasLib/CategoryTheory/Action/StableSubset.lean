@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.Action.Concrete
 
+/-!
+# Restricting group actions to stable subsets
+
+If every element of `G` sends a subset of a bundled `G`-set into itself,
+`Action.ofStableSubset` equips the subset with the restricted action.
+The action on an element is its ambient translate, viewed in the subset
+using the stability hypothesis. `Action.stableSubsetInclusion` bundles
+the subtype inclusion as an equivariant map into the ambient action.
+-/
+
 @[expose] public section
 
 universe u

@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology
 public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Cycle
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Section
 
+/-!
+# Sections in bivariant Gysin theory
+
+This module brings together the regular immersion and Gysin factorization
+interfaces for sections. It also re-exports Chow cohomology and the relative
+Chow group interface for fundamental and associated cycles.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

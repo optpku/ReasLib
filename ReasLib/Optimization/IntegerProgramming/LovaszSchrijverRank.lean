@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Logic.Function.Iterate
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Semidefinite Lovász–Schrijver rank of the vertex-cut cube
+
+The vertex-cut region cuts off every binary vertex of the unit cube,
+so its binary hull is empty. A point with all coordinates in
+`{0, 1/2, 1}` survives any number of semidefinite Lovász–Schrijver
+rounds strictly smaller than its number of half coordinates. The
+proof uses a Bernoulli moment matrix to certify each round. In
+dimension `n ≥ 2`, the cube center therefore survives `n - 1` rounds.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 10.6.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
+/-!
+# Intrinsic dualizing complexes and residue fields
+
+This module re-exports the intrinsic predicate for dualizing complexes, the
+derived coextension functor, and the degree-zero embedding of modules. It also
+exposes residue fields of local rings, so the residue field can be used as a
+degree-zero object when formulating normalization.
+-/
+
 @[expose] public section
 
 noncomputable section

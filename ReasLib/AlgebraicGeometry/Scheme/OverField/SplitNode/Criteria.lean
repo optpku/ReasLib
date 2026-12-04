@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.SplitNode
 public import ReasLib.AlgebraicGeometry.Scheme.NodalLocalRing.TrivialQuadraticExtension
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.GenericPoints
 
+/-!
+# Imports for split-node criteria
+
+This module gathers the imports for nodal schemes and trivial quadratic
+extensions of nodal local rings. It also re-exports results on generic points
+used in normalization over a field and the list-based framework for stating
+equivalent conditions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry IsLocalRing

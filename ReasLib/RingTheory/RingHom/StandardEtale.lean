@@ -8,6 +8,15 @@ module
 
 public import Mathlib.RingTheory.Etale.StandardEtale
 
+/-!
+# Standard étale ring homomorphisms
+
+`RingHom.IsStandardEtale` expresses standard étaleness for a homomorphism `R →+* S` of
+commutative rings using the `R`-algebra structure on `S` induced by the map. The target then
+admits an `R`-algebra presentation as a localization of `R[X] / (f)` at the image of a
+polynomial `g`, where `f` is monic and its formal derivative becomes a unit in the localization.
+-/
+
 @[expose] public section
 
 universe u v

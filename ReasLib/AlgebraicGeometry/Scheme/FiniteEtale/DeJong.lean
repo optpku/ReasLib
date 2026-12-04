@@ -21,6 +21,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Fundamental groups of varieties over a field and matrix representations
+
+This module re-exports étale fundamental-group maps for schemes over a field,
+along with smoothness, geometric irreducibility, projective morphisms, and
+curves. It also brings together the general linear group, topologies on
+matrices and power series, and continuous monoid homomorphisms for formulating
+continuous representations.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme Matrix

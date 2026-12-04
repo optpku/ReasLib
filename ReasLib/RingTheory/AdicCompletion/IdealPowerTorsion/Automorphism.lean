@@ -10,6 +10,16 @@ public import ReasLib.RingTheory.AdicCompletion.IdealPowerTorsion.Action
 public import ReasLib.Algebra.Module.Injective.MaximalIdeal
 public import ReasLib.Algebra.Module.MatlisDuality.Completion
 
+/-!
+# Completion units acting on ideal-power torsion
+
+If each element of an `R`-module `M` is annihilated by some power of `I`,
+then the `I`-adic completion of `R` acts by `R`-linear endomorphisms of `M`.
+`Module.IsIdealPowerTorsion.completionUnitsToAut` sends a unit of the
+completion to the automorphism given by its action, with inverse given by
+the action of the inverse unit.
+-/
+
 @[expose] public section
 
 noncomputable section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.LatticeBox
@@ -6,6 +12,23 @@ public import ReasLib.Probability.Percolation.Bond
 public import ReasLib.Probability.Percolation.Cluster
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
+
+/-!
+# Erasing bonds inside a lattice box
+
+An open connection from inside a box to its exterior reaches a shell vertex
+whose connection to the exterior survives deleting the internal bonds. If
+an infinite cluster meets the inner box, some reachable shell vertex still
+has an infinite cluster after the deletion.
+
+Deleting a fixed edge set and restricting to that set are measurable maps on
+configurations. Under the lattice Bernoulli law, prescribing the pattern on
+the deleted set is independent of any measurable event evaluated after deletion.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 2.
+-/
 
 public section
 

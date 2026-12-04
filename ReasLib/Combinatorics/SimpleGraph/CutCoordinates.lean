@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Coordinates of graph cuts
+
+The real indicator of a cut is one on edges whose endpoints lie on opposite
+sides and zero elsewhere. In a complete graph the cut vector is unchanged when
+the sides are exchanged. Its coordinates on edges incident to a fixed vertex
+determine the full vector.
+
+The file describes boundary edges and edges induced by a vertex set in
+complete-graph coordinates. The subtour-elimination expression is the sum
+of the edge weights over the boundary, equivalently the dot product with
+the cut vector.
+-/
 
 open Classical SimpleGraph
 open scoped BigOperators Matrix

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumDecay
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumExtension
+
+/-!
+# Twice differentiable extensions of disjoint sums
+
+Consider twice continuously differentiable summands supported in pairwise
+disjoint closed balls with radii tending to zero. The centers can cluster
+only in a prescribed closed set. The pointwise sum extended by zero on that
+set is twice continuously differentiable if, uniformly on the supports,
+the values divided by squared distance to the set, the first derivative
+norms divided by distance, and the second derivative norms all tend to zero
+as the distance tends to zero.
+-/
 
 public section
 

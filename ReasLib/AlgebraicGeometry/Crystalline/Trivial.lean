@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Object
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+/-!
+# Trivial divided powers in crystalline geometry
+
+If a scheme morphism kills the base ideal, its pullback on affine
+sections preserves divided powers when the target ideal has the
+zero divided-power structure. The module also proves that a morphism
+of crystalline objects is determined by its two component maps, on
+the sources and on the thickenings.
+-/
+
 open AlgebraicGeometry CategoryTheory
 
 @[expose] public section

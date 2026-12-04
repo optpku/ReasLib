@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Etale
 
+/-!
+# Étale components of descent data
+
+This module re-exports the interface for descent data whose scheme over
+the covering base is étale. For an étale scheme over the original base,
+the component of the canonical descent datum is its base change and is
+therefore étale.
+-/
+
 @[expose] public section
 
 noncomputable section

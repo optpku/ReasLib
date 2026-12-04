@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoher
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import Mathlib.CategoryTheory.IsomorphismClasses
 
+/-!
+# Derived pushforward of quasi-coherent modules on algebraic spaces
+
+This module re-exports K-injective right-derived pushforward for all modules
+and for quasi-coherent modules, together with the derived coherator. It also
+re-exports flatness of morphisms of algebraic spaces as tested on étale scheme
+squares and the categorical API for isomorphism classes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

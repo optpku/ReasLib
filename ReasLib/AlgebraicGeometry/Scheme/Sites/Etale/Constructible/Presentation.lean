@@ -12,6 +12,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.RingTheory.Noetherian.Basic
 
+/-!
+# Presentation tools for constructible étale modules
+
+This module re-exports constructible étale module sheaves and the setup for finite
+sums of extensions by zero of constant sheaves. It also provides affine morphisms,
+Noetherian coefficient rings, and categorical kernels and cokernels for formulating
+presentations.
+-/
+
 @[expose] public section
 
 open CategoryTheory

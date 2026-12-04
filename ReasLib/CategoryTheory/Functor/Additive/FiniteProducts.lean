@@ -8,6 +8,14 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+/-!
+# Finite products and zero objects under additive functors
+
+An additive functor between preadditive categories preserves finite products and
+sends every zero object to a zero object. This module packages the two Mathlib
+results into a single theorem.
+-/
+
 @[expose] public section
 
 universe uC vC uD vD

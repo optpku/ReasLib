@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fin.Embedding
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Cubic chain objective
+
+For a prefix of length `k`, the objective combines absolute cubes of adjacent
+differences and of the final prefix coordinate, a negative linear term in the
+first coordinate, and a separable absolute-cube sum on the tail. When `k = 0`,
+the objective is one third of the absolute-cube sum over all coordinates.
+The evaluation lemma exposes these formulas in the original coordinate space.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004),
+  Section 4.3.
+-/
 
 @[expose] public section
 

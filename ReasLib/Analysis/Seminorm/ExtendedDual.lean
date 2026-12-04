@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 public import ReasLib.Analysis.Seminorm.DualNorm
+
+/-!
+# Extended-real duals and support of seminorm balls
+
+The extended dual of a real seminorm is the support function of its closed
+unit ball. It may be infinite when the pairing is unbounded. In finite
+dimension, a separated seminorm has finite extended dual values, equal
+to the real dual norm after coercion to `EReal`.
+
+For a centered ball of nonnegative radius, the support value scales by the
+radius. If a set lies between two such balls, their radii times the dual
+norm give lower and upper bounds for its real support value. The same
+bounds apply in directions obtained from a linear map.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 7.
+-/
 
 @[expose] public section
 

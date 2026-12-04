@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvex.Seminorm
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 import ReasLib.Analysis.Convex.StrongConvex
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Tactic.Linarith
+
+/-!
+# Quadratic support from a subgradient
+
+A subgradient of a strongly convex function relative to a feasible set gives
+an affine lower bound strengthened by `(μ / 2) * ‖y - x‖²`. Subtracting the
+linear subgradient term makes the base point a minimizer on the set and
+preserves the strong convexity modulus, so the strengthened inequality
+follows from quadratic growth at that minimizer.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 3.
+-/
 
 public section
 

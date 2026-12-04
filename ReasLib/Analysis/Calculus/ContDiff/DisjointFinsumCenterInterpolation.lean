@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumInterpolation
 public import ReasLib.Analysis.Calculus.ContDiff.SupportBounds
+
+/-!
+# Derivatives at the centers of disjoint sums
+
+Suppose the summands are supported in pairwise disjoint closed balls whose
+radii tend to zero. At a center outside the closed set containing the
+cluster points, the pointwise sum has the same value and iterated Fréchet
+derivatives as the corresponding summand, even if its support omits the
+center. The module also gives the first derivative and, in a complete real
+inner product space, the gradient at such centers.
+-/
 
 public section
 

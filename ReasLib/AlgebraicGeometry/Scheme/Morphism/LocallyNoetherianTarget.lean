@@ -10,6 +10,14 @@ public import Mathlib.CategoryTheory.MorphismProperty.OfObjectProperty
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Fppf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Comparison
 
+/-!
+# Scheme morphisms with locally Noetherian target
+
+`AlgebraicGeometry.LocallyNoetherianTarget` packages local Noetherianity of the
+target as a morphism property on schemes. It applies to every morphism into a
+scheme that admits an affine open cover by spectra of Noetherian rings.
+-/
+
 @[expose] public section
 
 universe u

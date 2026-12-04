@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficients for degrees 192–207
+
+The lists `chebyshevRow192` through `chebyshevRow207` give the exact integer
+coefficients of the first-kind Chebyshev polynomials `T₁₉₂` through `T₂₀₇`.
+Each list starts at the constant coefficient and keeps the zero entries, so the
+entry at index `k` is the coefficient of `X ^ k`. These are the polynomials
+defined by `T₀ = 1`, `T₁ = X` and `Tₙ₊₂ = 2 * X * Tₙ₊₁ - Tₙ`.
+-/
 
 @[expose] public section
 

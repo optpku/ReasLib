@@ -12,6 +12,18 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.CategoryTheory.Sites.Continuous
 
+/-!
+# Direct image and tensor products on the small étale site
+
+For sheaves of modules over a fixed commutative ring, this file identifies
+inverse image as the left adjoint of direct image and records additivity of
+continuous direct image. When sheafification is compatible with tensor products,
+the sheaf tensor is the sheafification of the pointwise tensor and inherits
+its symmetry. The sectionwise tensor map induces a comparison from the tensor
+of direct images to the direct image of the tensor. The adjunction gives the
+corresponding comparison for inverse image in the opposite direction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
@@ -9,6 +15,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Mean-square bounds for the SPIDER gradient estimator
+
+The state entering a batch is determined by past samples and is independent
+of the fresh batch. In a refresh iteration the raw gradient error has mean
+square bounded by the oracle variance divided by the refresh batch size. Each
+recursive update adds an error term bounded by the preceding squared step
+times the squared mean-square Lipschitz constant divided by the update batch
+size.
+
+Radial clipping can only reduce the error to the true gradient in the
+regularity region. Summing over a prefix with integrable squared steps counts
+each step at most `Q` times, where `Q` is the refresh period. The resulting
+bound also holds for almost-surely admissible prefixes.
+-/
 
 public section
 

@@ -8,6 +8,15 @@ module
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import Mathlib.Algebra.Homology.QuasiIso
 
+/-!
+# Resolving an injective target
+
+If `T` is injective, the augmentation from `T` in degree zero to any
+injective resolution of `T` is the forward map of a homotopy equivalence.
+Every additive functor preserves this homotopy equivalence, so the mapped
+augmentation is a quasi-isomorphism under the additivity hypothesis alone.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

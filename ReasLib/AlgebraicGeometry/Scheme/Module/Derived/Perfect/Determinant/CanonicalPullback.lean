@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Sections.AffineBas
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Basis.SectionFamilies
 
+/-!
+# Affine basis opens for determinant pullback
+
+`ActualDeterminantPullback.affineOfBasis` turns an object of the affine
+open basis of a scheme into an affine open of that scheme. The conversion
+uses the same underlying open and its proof of affineness. The surrounding
+imports provide determinant pullback, affine base change for sections, and
+section families on a basis.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace

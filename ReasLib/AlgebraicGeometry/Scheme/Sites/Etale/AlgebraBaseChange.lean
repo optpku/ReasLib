@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
+/-!
+# Étale sheaves over directed algebra base changes
+
+For a scheme over `Spec A` and a directed diagram of `A`-algebras, this module
+constructs the inverse image of an abelian sheaf on the small étale site at each
+stage and at the colimit algebra. Both constructions use pullback along the
+projection from the corresponding base-changed scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

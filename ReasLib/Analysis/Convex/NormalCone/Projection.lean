@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.NormalCone.InnerProduct
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
+
+/-!
+# Normal cones and metric projection
+
+For a convex set `C` in a real inner product space, `p` is a best approximation
+to `x` exactly when the residual `x - p` belongs to the normal cone to `C` at `p`.
+For a nonempty closed convex set in a Hilbert space, this condition characterizes
+its metric projection.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 6.
+-/
 
 universe u
 

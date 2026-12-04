@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ValidInequality
@@ -5,6 +11,23 @@ public import ReasLib.Optimization.IntegerProgramming.Knapsack
 public import Mathlib.Data.Finset.Piecewise
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Sequence-independent lifting for binary knapsack inequalities
+
+The lifting profile measures the slack of the base inequality when the capacity
+available to its supported variables is reduced by a given weight. Evaluating a
+superadditive function bounded above by this profile gives valid coefficients for
+the remaining variables under the stated weight bounds.
+
+When the profile itself is superadditive, its coefficients give a valid lifting
+that dominates every other lifting coordinatewise.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.2.
+-/
 
 open scoped BigOperators Matrix
 

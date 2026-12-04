@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.LinearProgramming
@@ -6,6 +12,18 @@ import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+
+/-!
+# Facet certificates for linear extended formulations
+
+A mixed linear system in original and auxiliary variables can be written
+as an inequality system by stacking each equality with its negation.
+For a set given by the projection of such a lift, every facet inequality
+has an exact row-multiplier certificate. The inequality multipliers are
+nonnegative and the equality multipliers are unrestricted. Their
+combination cancels the auxiliary coefficients and recovers both the
+facet coefficients and its right-hand side.
+-/
 
 public section
 

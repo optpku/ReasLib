@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.BoundedComparison
 
+/-!
+# Derived comparison and Krull dimension imports
+
+This module re-exports the bounded-below derived comparison imports for modules
+with prescribed support together with the basic theory of Krull dimension, which
+measures the lengths of chains of prime ideals.
+-/
+
 @[expose] public section
 
 open CategoryTheory

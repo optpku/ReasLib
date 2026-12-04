@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -10,6 +16,24 @@ import ReasLib.Analysis.Convex.Segment
 import ReasLib.Data.EReal.Supremum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Jensen convexity for extended-real-valued functions
+
+This module defines Jensen convexity for functions with values in `EReal`
+and defines `ERealFunction.gamma` by adjoining lower semicontinuity. It
+gives a sequential liminf characterization and closure results for linear
+precomposition, nonnegative scaling, pointwise suprema, and sums under
+the appropriate sign and finiteness conditions.
+
+On a real normed space, a member of this class that takes the value `⊥`
+at any point is identically `⊥`. Jensen convexity also gives convex real
+sublevel sets and equality of suprema over a set and its convex hull.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 @[expose] public section
 

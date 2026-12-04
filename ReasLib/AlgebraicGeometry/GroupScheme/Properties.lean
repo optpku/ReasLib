@@ -11,6 +11,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
+/-!
+# Properties of group schemes
+
+A group scheme over a scheme `S` is a group object in the category of schemes over
+`S`. This module defines smoothness, flatness, and separatedness of such a group
+scheme as the corresponding properties of its structure morphism to `S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

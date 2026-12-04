@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -14,6 +15,19 @@ import all ReasLib.Geometry.Euclidean.Plane.Rotation
 import all ReasLib.Optimization.DFP.TwoPhaseOrbit
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+
+/-!
+# Accumulated frame angle of a two-phase DFP orbit
+
+Each cycle multiplies the incoming frame by the product of the two leg
+frames. The arctangent on the local rotation chart gives a signed real
+increment for this relative update. Summing these increments from zero
+lifts the direction of the low eigenvector when the initial frame is the
+identity and the updates stay in the chart.
+
+Sufficiently small invariant slow-curve orbits satisfy these conditions,
+and their increments agree with the frame angles of the complete cycles.
+-/
 
 public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Analysis.Real.Sqrt
+
+/-!
+# Square-root regularization of the norm
+
+`smooth_norm_penalty` sends `x` to `√(‖x‖² + β²)`. It dominates the original
+norm and is strictly positive when `β > 0`. For positive `β`, it is convex
+on the whole real normed space, as follows from the triangle inequality in
+the product equipped with the ℓ² norm.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.CategoryTheory.Triangulated.Generators
 
+/-!
+# Strong generators for perfect derived categories
+
+This module combines Mathlib's triangulated generator API with perfect
+derived categories over a field and the APIs for smooth and proper
+morphisms. A strong generator yields every object using a uniform bound on
+the number of extensions needed, allowing shifts, finite sums, and direct
+summands.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

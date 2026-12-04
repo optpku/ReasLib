@@ -8,6 +8,13 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RelativeDualizing
 
+/-!
+# Relative dualizing complexes on algebraic spaces
+
+This module re-exports the framework for relative dualizing complexes of
+proper flat morphisms of algebraic spaces.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

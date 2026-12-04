@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Independence.InfinitePi
@@ -10,6 +16,21 @@ import Mathlib.Probability.BorelCantelli
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Fair dice
+
+Uniform product laws model two, three, and infinitely many fair die rolls.
+For two rolls, odd sum is independent of the event that the first roll is
+at most three. For three rolls, the three pairwise equality events are
+pairwise independent but fail joint independence. The module also computes
+a one-roll conditional probability and compares the Borel–Cantelli
+behavior of independent sixes with repeated use of the same six event.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 2 and 8.
+-/
 
 @[expose] public section
 

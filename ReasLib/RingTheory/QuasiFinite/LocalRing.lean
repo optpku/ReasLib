@@ -11,6 +11,15 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.Localization.Basic
 public import ReasLib.RingTheory.QuasiFinite.FiniteType
 
+/-!
+# Quasi-finiteness and local rings
+
+This module re-exports essentially finite type ring homomorphisms and their induced
+maps on residue fields, along with ring localization and the Zariski topology on
+prime spectra. It also exports the finite-type quasi-finiteness predicates for
+algebras and at individual primes.
+-/
+
 open IsLocalRing
 
 universe u v

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseParameters
@@ -8,6 +14,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Parameter bounds for LALM with a second-order correction
+
+The corrected model, primal comparison, multiplier increment, and
+stationarity estimates use constants that account for the displacement and
+constraint error of the correction. Admissible parameters bound these
+constants through inequalities on the step radius, proximal and penalty
+parameters, and multiplier bound. Initialized parameters also bound the
+initial multiplier and the scaled constraint residual.
+
+In positive constraint dimension, the admissibility bounds for the base
+method imply the corrected bounds with the same numerical parameters.
+-/
 
 public section
 

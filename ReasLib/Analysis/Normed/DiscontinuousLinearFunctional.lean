@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -5,6 +11,20 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+/-!
+# Discontinuous linear functionals
+
+An infinite-dimensional real Hilbert space admits a discontinuous linear
+functional and a linear functional with nonclosed kernel. A real linear
+functional that is discontinuous at every point has sublevel sets with empty
+interior.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapters 2 and 17.
+-/
 
 public section
 

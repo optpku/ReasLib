@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Path
 import Mathlib.Tactic
+
+/-!
+# Standard loops on the unit circle
+
+For an integer `n`, `standardLoop n` is the loop at `1` parametrized by
+`t ↦ Circle.exp (2 * Real.pi * n * t)` on the unit interval. The straight-line
+path from `0` to `n` lifts this loop through the normalized exponential
+`Real.fourierChar`.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 1, Section 5.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeOver.Base
 
+/-!
+# Forgetting separatedness over a Noetherian base
+
+`toFiniteTypeOver` regards a separated finite-type scheme over a Noetherian
+scheme as an object of the full subcategory of finite-type schemes over that
+base. `homToFiniteTypeOver` gives the same map over the base between the
+resulting objects.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

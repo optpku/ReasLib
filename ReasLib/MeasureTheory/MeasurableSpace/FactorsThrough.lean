@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.FactorsThrough
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+
+/-!
+# Measurability and factorization
+
+An extended-real-valued function on a nonempty space is measurable for the
+sigma-algebra pulled back along a map exactly when it factors through that map
+by a measurable function on the codomain.
+
+For a finite observation space, with measurable singletons in both codomains,
+measurability for the pullback is equivalent to being constant on the fibers.
+For real-valued functions, finite range of the observation map suffices for
+fiberwise constancy to imply pullback measurability when singletons are measurable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 1.
+-/
 
 open scoped MeasureTheory
 

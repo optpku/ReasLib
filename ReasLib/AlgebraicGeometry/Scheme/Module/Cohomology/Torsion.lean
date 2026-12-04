@@ -16,6 +16,15 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
 
+/-!
+# Torsion and cohomology for zero schemes
+
+This module re-exports module torsion, scheme cohomology, and the closed zero
+scheme cut out by a global section of an invertible sheaf. It also brings in
+normal schemes, normal local and Nagata rings, and modifications, which are
+proper birational morphisms between integral schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace

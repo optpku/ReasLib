@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PartialSum.Hitting
@@ -8,6 +14,20 @@ import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Probability.IdentDistribIndep
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Reflection principle for random walks with symmetric increments
+
+For independent, identically distributed symmetric real increments, the probability
+that a partial sum reaches or exceeds a positive level `a` by time `n` is at most
+`2 P(Sₙ ≥ a) - P(Sₙ = a)`. Reflecting the increments after the first crossing
+preserves their law. If the increments lie in `{-1, 0, 1}` almost surely and `a` is a
+positive integer, the first crossing lands exactly at `a` and the bound is an equality.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

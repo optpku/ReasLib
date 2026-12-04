@@ -10,6 +10,18 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Five-vertex fork configurations
+
+The predicate `IsForkedFiveConfiguration` selects five distinct vertices of a numerical
+type with a common weight `w`. The edges are `0–1`, `1–2`, `2–3`, and `2–4`.
+The restricted intersection matrix has diagonal entries `-2w`, entry `w` along
+each edge, and zero at the remaining off-diagonal positions.
+
+At each selected vertex, the predicate requires the sum of its neighbors' multiplicities
+in the fork to be at most twice its own multiplicity.
+-/
+
 @[expose] public section
 
 namespace NumericalType

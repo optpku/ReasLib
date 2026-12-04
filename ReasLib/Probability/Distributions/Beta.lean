@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Beta
@@ -8,6 +14,21 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Moments of the beta distribution
+
+The beta measure is concentrated on the unit interval. For positive shape
+parameters `r` and `s`, every absolute natural power is integrable, and the
+`n`th raw moment is the beta function ratio `beta (r + n) s / beta r s`.
+Equivalently it is the product of `(r + k) / (r + s + k)` over `k < n`.
+The product formula also holds for the expectation of the corresponding power of
+any random variable with this law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

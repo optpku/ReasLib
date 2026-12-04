@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Support
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
 
+/-!
+# Perfect complexes, cohomology and support
+
+This module re-exports the perfectness, cohomology sheaf and quasi-coherence
+interfaces used in perfect approximation on schemes. It also exposes the
+support condition for a derived module, which requires each cohomology sheaf
+to be supported on the specified subset.
+-/
+
 @[expose] public section
 
 open CategoryTheory

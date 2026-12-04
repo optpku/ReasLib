@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Depth
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 
+/-!
+# The pushforward algebra for finite étale extension
+
+For composable maps `V ⟶ U ⟶ X`, `finiteEtaleExtensionAlgebra_obj` equips
+the direct image of the structure sheaf of `V` with its natural
+`𝒪_X`-algebra structure. The construction uses the structure sheaf map
+of the composite and is defined for arbitrary composable scheme morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

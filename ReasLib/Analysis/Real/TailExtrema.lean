@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
@@ -7,6 +13,24 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.LiminfLimsup
 public import Mathlib.Topology.Bases
 public import Mathlib.Order.LiminfLimsup
+
+/-!
+# Tail extrema of real sequences
+
+The limit superior is the infimum of the tail suprema, and the limit inferior
+is the supremum of the tail infima. For bounded real sequences, the two tail
+sequences converge monotonically to these values. The extended-real versions
+give the corresponding limits without a boundedness assumption. Both versions
+are related to Mathlib's filter limit superior and limit inferior.
+
+For a bounded sequence, each extremal limit is attained as a subsequential
+limit, and the bounds also control the limit inferior and superior of each
+subsequence. The sequence converges exactly when its two extremal limits agree.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 2.3.
+-/
 
 @[expose] public section
 

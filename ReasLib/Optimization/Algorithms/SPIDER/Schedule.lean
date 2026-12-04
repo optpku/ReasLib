@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.PNat.Notation
 public import ReasLib.Optimization.Algorithms.SPIDER
+
+/-!
+# Refresh periods and batch sizes for SPIDER
+
+For a horizon `K ≥ 2`, the schedule uses refresh period `Q = ⌈√K⌉` and
+refresh batch size `K`. The inner batch size rounds the sufficient-batch
+threshold up to a natural number and is at least one.
+
+The rounding guarantees sufficiency and, for a nonnegative error weight,
+costs at most one above the real threshold. The square of the refresh period
+covers the horizon, so the ceiling of `K / Q` is at most `Q`.
+-/
 
 public section
 

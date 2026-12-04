@@ -10,6 +10,16 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.Topology.KrullDimension
 public import ReasLib.AlgebraicGeometry.Scheme.AffineStratification
 
+/-!
+# Affine stratifications and Krull dimension
+
+This module re-exports finite affine stratifications, whose reduced strata and canonical
+immersions are affine. Their length is the Krull dimension of the finite index order, and
+the affine stratification number is the least attainable length for a nonempty quasi-compact,
+quasi-separated scheme. The module also exposes the theory of Noetherian schemes and
+topological Krull dimension.
+-/
+
 @[expose] public section
 
 universe u

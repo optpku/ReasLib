@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Fourier.Inversion
@@ -9,6 +15,20 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Set.Function
+
+/-!
+# The Fourier transform of a box and its power spectrum
+
+The indicator of `[-1, 1]` has Fourier transform `2 * sinc (2 * π * ξ)`.
+Its convolution with itself is the triangular profile `max (2 - |x|) 0`,
+obtained by measuring the overlap of two intervals. The squared modulus of
+the inverse transform of the box is integrable, and its Fourier transform
+is the same triangular profile.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 5.
+-/
 
 public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.OpenCover.FiniteIntersections
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.ContinuousMap.Basic
+
+/-!
+# Compact images and finite open covers
+
+The range of a continuous map from a compact space is contained in a finite union
+of members of any open cover of its codomain. When the domain is nonempty and the
+cover is closed under nonempty finite intersections, the finite subfamily can be
+chosen nonempty and closed under those intersections.
+
+## References
+
+* J. P. May, *A Concise Course in Algebraic Topology*, Chapter 2, Section 7.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
 public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
 
+/-!
+# Čech charts and p-adic divided power thickenings
+
+This module brings together the affine crystalline setup, reindexing of Čech
+charts along simplex maps and the divided power envelope imports. It also re-exports
+maps between quotients by powers of `p` at different depths in the completion
+tower.
+-/
+
 @[expose] public section
 
 noncomputable section

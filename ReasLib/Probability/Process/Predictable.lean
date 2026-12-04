@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Process.Predictable
+
+/-!
+# Discrete predictability with constant start
+
+A process starts at a constant and is predictable in this sense if its value
+at time `n + 1` is measurable for the filtration at time `n`. For a
+second-countable metrizable Borel codomain, this implies strong predictability.
+The constant real-valued process one is strongly predictable for every discrete
+filtration.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

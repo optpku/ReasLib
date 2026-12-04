@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil
 
+/-!
+# Scheme imports for pre-Weil pushforward
+
+This module re-exports the pre-Weil theory of graded cohomology, including
+the diagonal and trace data used to define cohomological pushforward.
+Its scheme context uses graded Chow rings with pullbacks and additive
+cycle pushforwards.
+-/
+
 @[expose] public section
 
 noncomputable section

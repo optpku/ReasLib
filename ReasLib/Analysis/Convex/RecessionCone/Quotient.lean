@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Quotient.Coordinates
 public import ReasLib.Analysis.Convex.RecessionCone.Set
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone
 public import Mathlib.Tactic.Abel
+
+/-!
+# Quotient coordinates modulo lineality
+
+The quotient-coordinate map has the lineality submodule as its kernel and
+sends the recession cone to a pointed cone. If the recession cone is
+finitely generated, the images of its generators generate the image cone.
+Convex and conic combinations in quotient coordinates lift to the
+corresponding combinations in the original space up to a lineality vector.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Bimod.EilenbergWatts.Linear
 public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation
 
+/-!
+# Admissible functors and finitely presented modules
+
+This module re-exports linear, right-exact functors between right-module categories that
+preserve small coproducts, together with the finite-presentation API for bundled modules.
+The latter identifies algebraic finite presentation with categorical finite presentability
+and expresses every module as a filtered colimit of finitely presented modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

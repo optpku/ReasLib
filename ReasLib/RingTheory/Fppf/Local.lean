@@ -9,6 +9,14 @@ module
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.FinitePresentation
 
+/-!
+# Fppf-local rings
+
+`IsFppfLocalRing` requires a commutative ring `B` to be local and every faithfully flat,
+finitely presented map `B → B'` to admit a ring retraction. Geometrically, this says
+that every such affine cover of `Spec B` admits a section.
+-/
+
 @[expose] public section
 
 universe u

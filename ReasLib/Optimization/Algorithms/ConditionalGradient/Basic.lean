@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
@@ -9,6 +15,21 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Order.Minimizer
+
+/-!
+# Conditional-gradient problems and gaps
+
+A conditional-gradient problem minimizes a convex extended-real objective over a
+nonempty compact convex set contained in its open effective domain, where the real
+restriction of the objective is differentiable. For a composite objective, the
+generalized gap compares the linearization of the smooth term plus the nonsmooth term
+at the current point and at a trial point. The supremum of these gaps is attained at
+any minimizer of the linearized composite subproblem.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

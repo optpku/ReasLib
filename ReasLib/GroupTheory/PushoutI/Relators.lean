@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import ReasLib.GroupTheory.PushoutI.Conjugacy
+
+/-!
+# Symmetrized relators in an amalgamated product
+
+For a set of relators in a two-factor free product with amalgamation,
+`symmetrizedRelatorFamily` consists of weakly cyclically reduced words whose
+values are conjugate to a relator or its inverse. Membership lemmas give
+the reducedness condition and the corresponding relator and conjugacy.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 5.
+-/
 
 universe u
 

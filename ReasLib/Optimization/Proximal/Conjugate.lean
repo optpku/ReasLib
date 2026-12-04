@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Envelope
@@ -10,6 +16,22 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Fenchel conjugates of Moreau envelopes
+
+The Fenchel conjugate of the quadratic kernel `‖x‖² / (2 * μ)` on a real normed
+space is `μ * ‖y‖² / 2` on the continuous dual. The proof uses the operator
+norm bound and approximates that norm using unit vectors. Conjugacy of infimal
+convolution then gives the conjugate of the Moreau envelope as the conjugate of
+the original function plus this dual quadratic, provided the function never
+takes the value `⊥`. In an inner product space the same formula holds on the
+primal space via the canonical map to the dual.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

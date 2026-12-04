@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Monoidal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent
 public import ReasLib.CategoryTheory.Monoidal.Invertible
 
+/-!
+# Tensor products and quasi-coherent modules on algebraic spaces
+
+This module collects the monoidal structure on module sheaves and the category
+of quasi-coherent modules on the small étale ringed site of an algebraic space.
+It also re-exports the characterization of tensor-invertible objects as those
+for which tensoring is an equivalence.
+-/
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry

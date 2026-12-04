@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.VectorBundle.Bipro
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Pullback
 
+/-!
+# Whitney sum imports for closed covers
+
+This module re-exports bivariant intersection, localized extension, and cutoff
+products, together with the derived Chern class and vector bundle interfaces for
+biproducts. It also exports pullback interfaces for derived Chern classes and
+perfect complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.GammaZero
@@ -6,6 +12,21 @@ public import ReasLib.Analysis.InnerProductSpace.ProdL2
 import ReasLib.Analysis.Convex.Function
 import all ReasLib.Analysis.InnerProductSpace.ProdL2
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Metric projection onto an epigraph
+
+The real-height epigraph of a proper lower semicontinuous convex function on a real Hilbert
+space admits a unique nearest point in the product ℓ² metric. A height bound and a
+variational inequality over the effective domain characterize this projection. Projecting
+a point strictly below the graph at a base point in the domain gives graph contact and an
+affine minorant whose slope comes from the horizontal displacement and the height gap.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 public section
 

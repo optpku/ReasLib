@@ -22,3 +22,13 @@ public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Convex
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.FiniteDimensional
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Representation
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.WeakStar
+
+/-!
+# Fréchet and limiting subdifferentials
+
+This module collects Fréchet and limiting subdifferentials for real- and
+extended-real-valued functions. It exports strong and weak-star limiting
+versions in the continuous dual and vector representations in inner-product
+spaces. The exports also cover convex and smooth functions, finite-dimensional
+comparisons, and closed graph results.
+-/

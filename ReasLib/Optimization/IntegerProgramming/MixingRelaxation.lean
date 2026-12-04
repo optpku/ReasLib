@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
@@ -5,6 +11,20 @@ import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The linear relaxation of the mixing set
+
+The real relaxation has a nonnegative head coordinate `x₀` and inequalities
+`x₀ + xₜ ≥ bₜ` for all tail coordinates. Its unique extreme point is
+`(0, b₁, …, bₙ)`. The recession cone is pointed and its extreme rays are generated
+by `(1, -1, …, -1)` and the tail coordinate unit vectors.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 3.18.
+-/
 
 public section
 

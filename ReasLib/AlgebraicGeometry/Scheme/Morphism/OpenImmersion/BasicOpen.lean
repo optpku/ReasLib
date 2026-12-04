@@ -11,6 +11,19 @@ public import Mathlib.RingTheory.LocalProperties.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.AlgebraicGeometry.Pullbacks
 
+/-!
+# Basic open neighborhoods for open immersions
+
+For an open immersion into an affine scheme, each source point has an affine
+open neighborhood whose image is a basic open defined by a global section of
+the target. A basic open cut out inside such a neighborhood still maps to a
+basic open of the target.
+
+Given two open immersions from the same scheme into affine schemes, each
+source point has a single affine open neighborhood whose images under both
+immersions are basic opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory

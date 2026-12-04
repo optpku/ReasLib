@@ -9,6 +9,13 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Etale.QCSeparated
 
+/-!
+# Imports for étale descent along integral morphisms
+
+This module brings together Mathlib's integral morphism interface and the
+étale descent imports for quasi-compact separated morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

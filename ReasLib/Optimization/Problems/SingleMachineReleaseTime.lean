@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.MixedZeroOne
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Single-machine scheduling with release times
+
+The model minimizes total weighted completion time. A job starts at or after
+its release time and completes after its processing duration. Binary ordering
+variables and big-M inequalities enforce pairwise non-overlap.
+
+The mixed-integer linear encoding puts the ordering variables in the integer
+block and the start and completion times in the continuous block. Its feasible
+integer coordinates are binary, and its set of attained objective values
+agrees with that of the scheduling formulation.
+-/
 
 @[expose] public section
 

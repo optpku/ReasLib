@@ -9,6 +9,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.EquivariantTopTrace
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
 
+/-!
+# Completed group-ring actions on cochain inputs
+
+Re-exports the pointwise action of the completed group ring on discrete
+representations, defined through a finite quotient fixing the vector in question.
+It also exposes the natural homology comparison for homology-preserving additive
+functors and the map from cohomology into the first term of a lower truncation.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 noncomputable section

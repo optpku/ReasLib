@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.GroupoidScheme
 
+/-!
+# The saturation morphism of a groupoid scheme
+
+For a morphism `g : U' ⟶ G.U` over the base scheme, the pullback of the target map
+along `g` parametrizes arrows whose targets are specified by points of `U'`.
+The saturation map sends such an arrow to its source. It is the composite of the
+second pullback projection with the source map.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry.Scheme

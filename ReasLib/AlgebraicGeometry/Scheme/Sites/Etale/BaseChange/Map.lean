@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Set
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+/-!
+# Base-change maps for étale sheaves
+
+This module re-exports the base-change map for set-valued sheaves on small
+étale sites and the adjunction mate construction that compares inverse
+image after direct image with direct image after inverse image. It also
+brings in the derived étale functor setup and kernels.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

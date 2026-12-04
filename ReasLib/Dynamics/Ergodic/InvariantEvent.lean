@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
 public import Mathlib.MeasureTheory.Measure.Restrict
+
+/-!
+# Invariant and quasi-invariant events
+
+An invariant event is a measurable set equal to its preimage under the
+transformation. Quasi-invariance requires this equality almost everywhere and
+can also be expressed as almost-everywhere equality of the real indicator
+functions. For an ergodic probability measure, a positive-probability
+invariant event occurs almost surely.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 @[expose] public section
 

@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalChebyshev
+
+/-!
+# Checks for the diagonal Chebyshev transform
+
+These exact integer checks compare monomial coefficients computed by the diagonal
+Chebyshev transform with the stored diagonal numerator. The checks group
+coefficients into blocks of eight and handle the degree-256 coefficient on its own.
+-/
 
 public section
 

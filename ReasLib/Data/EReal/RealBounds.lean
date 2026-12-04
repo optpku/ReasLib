@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen, Zichen Wang, Wanli Ma, Xuran Sun, Yifan Bai, Xinyi Guo, Zhiyan Wang, Siyuan Shao, Yunxi Duan, Yijie Wang
+-/
+
 module
 
 public import Mathlib.Data.EReal.Operations
@@ -6,6 +12,27 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.Bounds.Image
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 import Mathlib.Data.EReal.Inv
+
+/-!
+# Real bounds in the extended real line
+
+Coercion from the reals preserves least and greatest elements, as well as infima
+and suprema of nonempty real sets bounded on the appropriate side. Unbounded
+real sets have the corresponding infinite extremum after coercion. The order
+embedding from `WithBot ℝ` also preserves suprema of nonempty bounded-above sets.
+
+The module shows that real upper bounds determine an extended real uniquely and
+provides lemmas for splitting a real upper bound on a sum and transporting
+inequalities under positive scaling.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 3.3 and 8.1.
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 8.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Sections 4, 5, 7, 12, 13, 15, and 19.
+-/
 
 public section
 

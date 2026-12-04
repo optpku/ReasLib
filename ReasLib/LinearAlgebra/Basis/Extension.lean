@@ -10,6 +10,21 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Data.Fintype.EquivFin
 
+/-!
+# Extending linearly independent families to bases
+
+The basis produced by `Module.Basis.sumExtend` agrees with the original linearly
+independent family on the left summand of its index type. In two finite-dimensional
+spaces of equal dimension over a division ring, independent families on a common
+finite index type therefore extend to bases with equally many additional vectors.
+Matching the two bases gives a linear equivalence sending each vector of the first
+family to the corresponding vector of the second.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 1.
+-/
+
 public section
 
 /-- `sumExtend` agrees with the original family on the left summand. -/

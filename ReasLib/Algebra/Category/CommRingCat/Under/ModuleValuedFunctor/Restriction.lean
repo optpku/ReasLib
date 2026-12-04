@@ -9,6 +9,22 @@ module
 public import ReasLib.Algebra.Category.CommRingCat.Under.FinitePresentation
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.FilteredColimit
 
+/-!
+# Module-valued functors on finitely presented algebras
+
+A restricted module-valued functor over `A` assigns a `B`-module to each
+finitely presented commutative `A`-algebra `B`, with semilinear transition
+maps along algebra homomorphisms. Its morphisms are families of linear maps
+that commute with the transitions. This module bundles their category and
+defines restriction of a functor, and of a morphism, from all `A`-algebras
+to the finitely presented ones.
+
+## References
+
+* Johan de Jong and the Stacks Project contributors, *The Stacks Project*,
+  Adequate Modules, [Adequate functors](https://stacks.math.columbia.edu/tag/06US).
+-/
+
 @[expose] public section
 
 open CategoryTheory CommRingCat

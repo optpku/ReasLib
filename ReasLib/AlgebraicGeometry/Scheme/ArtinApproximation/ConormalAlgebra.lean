@@ -15,6 +15,15 @@ public import ReasLib.RingTheory.Algebra.TensorProduct.PolynomialResolution
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.Cokernel.ArtinRees
 public import ReasLib.RingTheory.MvPolynomial.RelationParameter.TensorProduct
 
+/-!
+# Conormal algebra imports for Artin approximation
+
+This module re-exports imports for the associated graded algebra of the kernel
+of a structure sheaf map and for pullback of graded algebra sheaves. It also
+collects tools for polynomial presentations under tensor product and for
+comparing associated graded cokernels via Artin–Rees.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits IsLocalRing

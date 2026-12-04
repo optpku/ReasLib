@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.CausalResolvent
@@ -6,6 +12,16 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Causal feedback on two-block sequences
+
+The zero-state feedback operator combines a one-step delay and the causal
+resolvent of the difference between two input blocks. The module identifies
+the output blocks and the stored multiplier sequence. For a discount
+`0 ≤ α < 1`, it bounds the feedback gain on each finite prefix and on all
+of ℓ², proving square summability of the output and the zero-state sequence.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,14 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Finite type, flatness, and localization
+
+This module re-exports finite generation and finite presentation of algebras, flatness of
+modules, and localization at a prime ideal or at the powers of a single element. It also
+re-exports Mathlib's cross-reference attribute.
+-/
+
 @[expose] public section
 
 universe u

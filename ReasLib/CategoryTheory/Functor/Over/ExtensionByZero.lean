@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
+/-!
+# Extension-by-zero maps for presheaves on a slice
+
+For an abelian-group-valued presheaf on the slice over `U`, every arrow `V ⟶ U`
+gives a map from the corresponding slice value to the left Kan extension evaluated
+at `V`. This map is a component of the left Kan extension unit. The module assembles
+these maps into a comparison from the coproduct indexed by all arrows `V ⟶ U`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

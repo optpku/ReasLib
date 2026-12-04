@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -7,6 +8,14 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Prod
+
+/-!
+# Null horizontal slices for planar Lebesgue measure
+
+Every set of the form `s × {0}` in `ℝ × ℝ` has Lebesgue outer measure zero,
+since planar Lebesgue measure is a product and the singleton factor has measure
+zero. This applies to the horizontal unit segment and the full horizontal axis.
+-/
 
 public section
 

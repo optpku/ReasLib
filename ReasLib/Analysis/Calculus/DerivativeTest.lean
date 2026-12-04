@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import ReasLib.Analysis.Real.Interval
+
+/-!
+# The second derivative test for a strict local minimum
+
+A twice continuously differentiable real function on an open interval
+has a strict local minimum at any point of the interval where its first
+derivative vanishes and its second derivative is positive. The theorem
+gives a positive radius within which every other point of the interval
+has a strictly larger function value.
+-/
 
 @[expose] public section
 

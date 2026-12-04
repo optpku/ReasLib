@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.CompositeDescent
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Recovery
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import ReasLib.Data.EReal.FiniteSum
+
+/-!
+# Cluster points of composite alternating minimization
+
+For a smooth term plus a block-separable penalty, an exact cyclic sweep
+minimizes each block with the other blocks fixed at their current values.
+The product structure of the effective domain lets a fixed feasible block
+competitor be used along a sequence of intermediate sweep states.
+
+Under the composite model assumptions, bounded real sublevel sets and
+uniqueness of the block minimizers imply that each cluster point of a
+trajectory from a feasible point is a coordinatewise minimum.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 public section
 

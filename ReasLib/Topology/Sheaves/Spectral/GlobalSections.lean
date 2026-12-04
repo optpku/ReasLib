@@ -10,6 +10,13 @@ public import Mathlib.Topology.Spectral.Basic
 public import Mathlib.Topology.Sheaves.Functors
 public import ReasLib.Topology.Category.TopCat.Subset
 
+/-!
+# Global sections on spectral spaces
+
+This module re-exports the basic theory of spectral spaces, functors on sheaves, and
+the canonical inclusion of a subset with the subspace topology into its ambient space.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite TopCat TopologicalSpace

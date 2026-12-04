@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
 public import ReasLib.RingTheory.Module.Support.FiniteLength
 public import ReasLib.RingTheory.Depth
 
+/-!
+# Primary components, module support, and depth
+
+This module re-exports primary components, which collect the elements
+annihilated by powers of a given ideal. It also brings together the
+interfaces for module support and length and for depth with respect to an
+ideal, including depth at the maximal ideal of a local ring.
+-/
+
 @[expose] public section
 
 universe u v

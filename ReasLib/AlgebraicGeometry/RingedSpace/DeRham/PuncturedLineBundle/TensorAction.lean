@@ -8,6 +8,17 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.PuncturedLineBundle.Geometry
 
+/-!
+# Iterating a tensor action by an invertible object
+
+In a monoidal category, an invertible object `L` and an isomorphism
+`E ⊗ L ≅ E` give an isomorphism from every integer iterate of right
+tensoring `E` by `L` to `E`. The nonnegative iterates compose the given
+isomorphism, and the negative iterates use full faithfulness of right
+tensoring by `L` to undo each step. The identifications at degrees zero
+and one recover the unit identification and the given action, respectively.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory

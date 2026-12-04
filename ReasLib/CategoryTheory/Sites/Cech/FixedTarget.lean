@@ -9,6 +9,15 @@ module
 public import ReasLib.CategoryTheory.Sites.Cech.Basic
 public import ReasLib.CategoryTheory.Sites.Cech.FreeAbelian
 
+/-!
+# Čech constructions for a fixed target
+
+This module re-exports presheaf restriction to a slice and the associated additive Čech
+cochain complexes for indexed families of arrows into a fixed object. It also re-exports
+Čech nerves built from the iterated fibre products of such a family and their free-abelian
+Yoneda chain complexes.
+-/
+
 @[expose] public section
 
 noncomputable section

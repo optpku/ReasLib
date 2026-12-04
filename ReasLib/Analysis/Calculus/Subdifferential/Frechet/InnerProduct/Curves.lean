@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.WithTop
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Topology.Instances.EReal.Lemmas
+
+/-!
+# Fréchet subgradients along differentiable curves
+
+For a function that can take the value positive infinity, Fréchet
+subgradient membership at a finite base value can be tested by a real
+support inequality on nearby points with finite values.
+
+If an extended-real objective agrees along a differentiable curve near
+a parameter with a differentiable real function, every Fréchet subgradient
+at the corresponding point pairs with the curve velocity to give the real
+function's derivative at that parameter.
+-/
 
 public section
 

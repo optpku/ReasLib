@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Measure.Lebesgue.Dyadic
@@ -6,6 +12,16 @@ public import Mathlib.MeasureTheory.Integral.Average
 import ReasLib.MeasureTheory.Function.ConditionalExpectation.Partition
 import Mathlib.MeasureTheory.Covering.DensityTheorem
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+/-!
+# Dyadic conditional expectations on the unit interval
+
+The dyadic filtration is generated at each level by the half-open dyadic cells
+of `[0,1)`. For Lebesgue measure restricted to `[0,1]`, the conditional
+expectation of an integrable real function at that level agrees almost
+everywhere with the function of cell averages. Lebesgue differentiation gives
+almost-everywhere convergence of these averages to the original function.
+-/
 
 public section
 

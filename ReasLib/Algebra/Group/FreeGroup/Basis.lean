@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
+
+/-!
+# Bases of free groups
+
+`IsFreeGroupBasis` expresses the universal property of a basis subset: every
+map from the subset into a group in the same universe has a unique extension
+to a homomorphism from the ambient group. A subset with this property makes
+its ambient group free. Conversely, an indexed free-group basis can be
+reindexed by its image, which has the subset universal property.
+
+Any two bases of the same free group have equal cardinality. Two groups
+equipped with free bases are isomorphic exactly when the bases have the same
+cardinality.
+-/
 
 @[expose] public section
 

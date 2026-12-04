@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteCoextensi
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Polynomial
 public import Mathlib.RingTheory.Localization.Submodule
 
+/-!
+# Dualizing complexes and essentially finite type algebras
+
+This module re-exports the definition of a dualizing complex along with the modules
+for localization, polynomial rings, and finite coextension. It also exposes the
+localization of submodules, providing the ingredients for working with algebras
+that are localizations of finitely generated algebras.
+-/
+
 @[expose] public section
 
 open CategoryTheory

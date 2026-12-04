@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Data.ZMod.Basic
@@ -16,6 +22,20 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ReasLib.Probability.Independence.InfinitePi
 import ReasLib.Topology.Sequences.NatCast
+
+/-!
+# The voter model on a finite torus
+
+At each step a site and a coordinate direction are chosen uniformly, and the
+site copies the opinion of its neighbor in that direction. The number of sites
+holding opinion `true` is a bounded martingale. Repeated occurrence of every
+update choice forces eventual consensus almost surely. The probability of
+consensus on either opinion is its initial fraction of the sites.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 11.
+-/
 
 public section
 

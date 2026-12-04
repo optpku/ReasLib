@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -11,6 +17,21 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import ReasLib.Analysis.Calculus.Gradient.ProdL2
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.Compact
+
+/-!
+# Lipschitz gradient bounds on slices and bounded sets
+
+This module formulates Lipschitz gradient conditions for families of slices
+and for individual functions on bounded sets. Twice continuously
+differentiable functions on proper real Hilbert spaces satisfy the
+bounded-set condition.
+
+On a product, bounds for the joint gradient on ℓ² boxes give the same bounds
+for gradients of slices obtained by fixing a coordinate. For a bounded
+sequence of sample points of a twice continuously differentiable Euclidean
+coupling, one constant controls both families of sampled slices on the
+closures of the respective coordinate ranges.
+-/
 
 public section
 

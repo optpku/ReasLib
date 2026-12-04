@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -10,6 +16,22 @@ public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.InformationTheory.EncodingSize
+
+/-!
+# Small rational solutions of linear systems
+
+A real-feasible system of rational linear equations has a rational
+solution of polynomially bounded encoding size when it has no variables
+or at least one equation. The proof solves a nonsingular subsystem on
+independent rows and columns and extends the solution by zero. Bounds on
+the determinants in Cramer's rule give a uniform size bound, including
+for the unique solution of a nonsingular square system.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapter 1.
+-/
 
 @[expose] public section
 

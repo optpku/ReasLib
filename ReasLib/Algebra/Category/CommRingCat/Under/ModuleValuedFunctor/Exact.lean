@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
 public import Mathlib.Algebra.Exact.Basic
 
+/-!
+# Pointwise short exactness of module-valued functors
+
+Two composable morphisms are pointwise short exact if, over every algebra,
+the first component is injective, its image equals the kernel of the second
+component, and the second component is surjective.
+-/
+
 @[expose] public section
 
 universe u v

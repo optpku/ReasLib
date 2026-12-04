@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Relative
 public import ReasLib.AlgebraicGeometry.CycleGroup.Fundamental
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
 
+/-!
+# Cycle imports for relative Chow groups
+
+This module brings together Chow groups modulo rational equivalence, dimension
+functions for scheme morphisms, and fundamental cycles in a fixed dimension.
+It also re-exports associated cycles of closed subschemes, whose components are
+weighted by lengths at their generic points.
+-/
+
 @[expose] public section
 
 open CategoryTheory

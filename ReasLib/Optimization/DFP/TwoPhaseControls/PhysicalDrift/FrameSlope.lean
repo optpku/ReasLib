@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -8,6 +9,17 @@ Upstream source: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930b
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet.Converse
+
+/-!
+# Quadratic germ of the relative-frame slope
+
+The ratio of the lower-left and upper-left entries of the product frame
+has a quadratic germ determined by the four input entry germs. Its linear
+coefficient is `-3` when the two off-diagonal linear coefficients sum to
+three. Twice continuously differentiable entries give a twice
+continuously differentiable slope at zero when the denominator is
+nonzero there.
+-/
 
 public section
 

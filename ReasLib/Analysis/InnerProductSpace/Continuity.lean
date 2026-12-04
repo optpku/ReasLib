@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Continuous
+
+/-!
+# Continuity of semidefinite inner products
+
+A positive semidefinite inner product over the real or complex scalars induces
+the seminorm `x ↦ √(RCLike.re (c.inner x x))`. The associated topology makes
+the inner product jointly continuous on the product of two copies of the space.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 7.
+-/
 
 public section
 

@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Operator.BoundedLinearMap
 public import Mathlib.Analysis.RCLike.Basic
+
+/-!
+# Regularization families and convergence on the range
+
+Range-relative convergence requires each reconstruction map to be continuous.
+For every sequence of data converging to a point in the forward operator's range,
+there must be a sequence of parameter choices whose reconstructions converge to
+the prescribed target at that point.
+
+A linear regularization family consists of bounded linear reconstruction maps.
+The module relates this pointwise condition to a family of bundled continuous
+linear maps.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+-/
 
 public section
 

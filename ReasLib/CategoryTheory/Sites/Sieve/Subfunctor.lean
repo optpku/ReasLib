@@ -12,6 +12,16 @@ public import Mathlib.CategoryTheory.Sites.Sieves.Presheaf
 public import Mathlib.CategoryTheory.Sites.Sieves.Presieve
 public import Mathlib.CategoryTheory.Sites.Sieves.Shrink
 
+/-!
+# Sieves as subfunctors of representable presheaves
+
+A sieve on an object `U` determines a subfunctor of `yoneda.obj U` by taking, at each
+object `T`, the arrows from `T` to `U` that lie in the sieve. Closure under precomposition
+gives the restriction maps. Conversely, the component subsets of any subfunctor of
+`yoneda.obj U` define a sieve because the subfunctor is closed under restriction.
+This module gives both constructions and simp lemmas for membership.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ReasLib.Analysis.Convex.RecessionCone.Set
+
+/-!
+# Dimension of the recession cone
+
+For a set in a finite-dimensional real vector space, `recessionConeDim` is
+the dimension of the linear span of its recession directions.
+-/
 
 @[expose] public section
 

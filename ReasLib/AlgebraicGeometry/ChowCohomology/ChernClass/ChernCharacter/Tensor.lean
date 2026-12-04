@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.ChernCharacter
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton.Tensor
 public import ReasLib.AlgebraicGeometry.ChowCohomology.Rational
 
+/-!
+# Imports for the Chow Chern character of tensor products
+
+This module re-exports the Chow cohomology Chern character module,
+the Newton polynomial module for tensor products of finite locally
+free bundles, and the rational Chow cohomology module.
+-/
+
 @[expose] public section
 
 open CategoryTheory

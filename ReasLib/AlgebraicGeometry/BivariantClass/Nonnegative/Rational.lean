@@ -9,6 +9,14 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import ReasLib.AlgebraicGeometry.BivariantClass.Additive
 
+/-!
+# Imports for rational nonnegative bivariant classes
+
+This module re-exports the bivariant additivity module and Mathlib's basic
+tensor product theory for modules. Tensoring over the integers with the
+rationals is the scalar extension underlying rational coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -10,6 +10,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 
+/-!
+# Composition of change of scalars for sheaves of modules
+
+For morphisms of sheaves of commutative rings on a fixed site, restriction of
+scalars along a composite is naturally isomorphic to successive restriction
+in reverse order. When the restriction functors admit left adjoints, uniqueness
+of left adjoints gives the corresponding isomorphism for successive extension
+of scalars in forward order. In particular, extending along a section and then
+along its retraction gives a functor naturally isomorphic to the identity.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -10,6 +10,18 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import ReasLib.Topology.Catenary
 
+/-!
+# Universally catenary schemes
+
+A locally Noetherian scheme is universally catenary if the underlying space of
+every scheme locally of finite type over it is catenary. In such a space, each
+interval between comparable irreducible closed subsets has finite relative
+codimension, and all maximal chains in that interval have the same length.
+
+Applying the defining condition to the identity morphism gives catenarity of the
+base scheme itself.
+-/
+
 @[expose] public section
 
 namespace AlgebraicGeometry

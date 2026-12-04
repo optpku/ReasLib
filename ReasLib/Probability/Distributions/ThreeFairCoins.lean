@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -10,6 +11,21 @@ public import ReasLib.Probability.Distributions.FairCoin
 public import ReasLib.Probability.JointPMF
 public import Mathlib.Probability.Distributions.Binomial
 import Mathlib.Tactic.NormNum
+
+/-!
+# The first toss and total heads in three fair tosses
+
+This module gives the joint mass function of the first toss and the total
+number of heads in three independent fair tosses. The total has the
+binomial law with three trials and success probability one half. The module
+computes its conditional mass function for each outcome of the first toss.
+Given tails on the first toss the total has the two-trial binomial law,
+and given heads its mass function is shifted up by one.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

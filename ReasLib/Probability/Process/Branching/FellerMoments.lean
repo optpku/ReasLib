@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Branching.Feller
@@ -14,6 +20,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Moments of Feller branching diffusions
+
+Analyticity of the Feller branching Laplace transform at zero identifies the
+raw moments with its signed derivatives. The mean equals the starting value,
+and the module computes raw and central moments through order six. Applying
+the fourth central moment to the transition kernel gives the fourth moment
+of an increment between two times.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 21.
+-/
 
 public section
 

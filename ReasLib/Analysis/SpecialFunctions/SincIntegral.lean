@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Integral.Improper
@@ -14,6 +20,19 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.Continuity
 public import Mathlib.Tactic.GCongr
+
+/-!
+# The improper sinc integral
+
+The improper integral of `Real.sinc` over the real line converges conditionally
+to `π`. A tail estimate proves convergence, and the value follows from the
+exponentially damped half-line integral, which equals `arctan (1 / a)` for
+positive damping parameter `a`. The absolute integral diverges.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 5.5.
+-/
 
 public section
 

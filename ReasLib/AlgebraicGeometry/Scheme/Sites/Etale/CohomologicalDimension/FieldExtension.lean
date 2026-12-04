@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import Mathlib.SetTheory.Cardinal.ENat
 
+/-!
+# Étale cohomological dimension and field extensions
+
+This module re-exports the definition of étale cohomological dimension, which
+can be applied to the spectra of a field and an extension field. It also exports
+affine schemes and the cardinal-valued transcendence degree from the theory of
+algebraic independence.
+-/
+
 @[expose] public section
 
 open CategoryTheory

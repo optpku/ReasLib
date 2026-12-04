@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
@@ -13,6 +14,19 @@ import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.St
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Tactic.Positivity
+
+/-!
+# Lyapunov estimates for finite stopped LALM paths
+
+A stopped path witness identifies the pathwise sums of squared steps and clipped
+estimator errors with the corresponding sums over the active prefix. A Lyapunov
+telescope bounds the step sum by an initial budget plus a multiple of the error
+sum, and integration gives the same bound for the expected energies.
+
+If an exit forces the pathwise error energy above a positive threshold, Markov's
+inequality bounds the failure probability by the expected error energy divided by
+that threshold.
+-/
 
 public section
 

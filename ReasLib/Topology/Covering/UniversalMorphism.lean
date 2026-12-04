@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Topology.Covering.Universal
 public import ReasLib.Topology.Covering.Regular
 public import ReasLib.Topology.Covering.Morphism
+
+/-!
+# Morphisms from universal covers
+
+The fundamental group of a simply connected total space has trivial image in the fundamental
+group of the base. This makes every universal covering regular at each choice of point.
+
+Given points over the same basepoint, a universal cover with locally path-connected total
+space admits a unique morphism to a path-connected covering carrying the chosen point to the
+chosen point. If both covers are universal and have locally path-connected total spaces,
+there is a unique isomorphism carrying one chosen point to the other.
+
+## References
+
+* J. P. May, *A Concise Course in Algebraic Topology* (1999), Chapter 3.
+-/
 
 public section
 

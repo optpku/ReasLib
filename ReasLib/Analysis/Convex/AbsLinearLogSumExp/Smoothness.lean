@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.AbsLinearLogSumExp
 public import ReasLib.Analysis.Convex.SeminormSmooth.Hessian
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
 import Mathlib.Tactic.Positivity
+
+/-!
+# Smoothness of symmetric log-sum-exp in matrix norms
+
+Symmetric log-sum-exp smooths the maximum of the absolute values of finitely many linear
+forms. If the representing vectors have dual matrix norm at most `ν √n`, its Hessian
+quadratic form is bounded by `ν² n / μ` times the squared primal matrix norm of the
+direction. The smoothing is convex and its gradient is Lipschitz from the primal norm
+to the dual norm with the same constant.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, second edition (2018), Chapter 7.
+-/
 
 public section
 

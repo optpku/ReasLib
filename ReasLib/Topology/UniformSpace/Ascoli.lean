@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.UniformSpace.Ascoli
+
+/-!
+# Uniform convergence on compact sets
+
+A uniformly equicontinuous family of maps between uniform spaces that converges
+pointwise along a filter converges uniformly on each compact subset of the domain.
+The proof applies Mathlib's Ascoli comparison of pointwise convergence and uniform
+convergence to the family consisting of a single compact set.
+-/
 
 public section
 

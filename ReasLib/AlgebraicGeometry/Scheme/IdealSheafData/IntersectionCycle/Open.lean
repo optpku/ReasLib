@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionCycle
 
+/-!
+# Intersection cycles
+
+This module re-exports the intersection cycle interface for closed subschemes. It
+provides the expected dimension of the intersection of two integral closed subschemes
+of a variety and exposes the Serre intersection multiplicity API.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Function Set Topology

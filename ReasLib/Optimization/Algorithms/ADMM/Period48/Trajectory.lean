@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
@@ -5,6 +11,16 @@ public import ReasLib.Optimization.Algorithms.ADMM.Period48.Quadratic
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycleTrajectory
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# The period-48 consensus ADMM trajectory
+
+A factor `S` with `Sᵀ S = gramMatrix` realizes the cyclic data in Euclidean
+space. At or above the critical relaxation factor, the two extended indicators
+give a consensus ADMM trajectory. The post-update state is injective as a
+function of the phase, so its least positive period is 48. The squared residual
+norm is a positive value of the Gram quadratic form, invariant under phase shifts.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ze Yuan, Zichen Wang
+-/
+
 module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup
 public import ReasLib.Topology.Covering.PathConnected
 public import ReasLib.Topology.Covering.PathLifting
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
+/-!
+# Universal covering maps and their fibers
+
+A universal covering map is a path-connected covering map with simply connected
+total space. Fixing a point upstairs identifies the fiber over its image with
+the fundamental group of the base at that image. The bijection sends a loop
+class to the endpoint of its lift from the chosen point.
+
+For a path-connected covering with path-connected total space, triviality of
+the induced fundamental-group image at one point suffices for universality.
+Local path connectedness of the total space descends to the base.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Sections 2 and 8.
+-/
 
 @[expose] public section
 

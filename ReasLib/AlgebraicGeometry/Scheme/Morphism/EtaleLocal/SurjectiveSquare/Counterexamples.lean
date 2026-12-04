@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.SurjectiveSqu
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocallyNoetherianTarget.Counterexample
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NoetherianAtSpecializations.Counterexample
 
+/-!
+# Surjective étale squares and Noetherian counterexample constructions
+
+This module re-exports the predicate for invariance of a morphism property between
+the horizontal arrows of a commutative square with surjective étale vertical arrows.
+It brings this together with the counterexample modules for locally Noetherian targets
+and Noetherianity at specializations. The latter supplies a coordinate ring over
+`ℂ` in which the product of any two distinct variables vanishes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Combination
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.InnerProductSpace.WeightedSums
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Enclosing-ball primal and dual objectives
+
+A primal candidate records a center and squared radius. Feasibility requires
+the squared radius to dominate every squared distance to the center, which
+expresses containment in the corresponding closed ball.
+
+For a finite family in a real inner product space, the dual objective on
+simplex weights is the weighted sum of squared norms minus the squared norm
+of the barycenter. The weighted squared-distance identity bounds this dual
+value by the squared radius of every feasible enclosing ball.
+-/
 
 public section
 

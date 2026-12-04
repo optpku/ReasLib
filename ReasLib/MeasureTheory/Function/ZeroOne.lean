@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+
+/-!
+# Almost-sure constancy from zero–one sublevel probabilities
+
+An extended real random variable is almost surely constant if every
+closed sublevel event has probability zero or one. The constant is the
+infimum of the thresholds at which the sublevel probability is one.
+The module also gives the real-valued version of this criterion.
+-/
 
 public section
 

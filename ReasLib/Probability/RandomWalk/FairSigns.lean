@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.PartialSum
@@ -10,6 +16,20 @@ public import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Partial sums of independent fair signs
+
+Independent integer-valued increments with probability one half at each of
+`-1` and `1` are almost surely unit steps, and their real casts are integrable
+with mean zero. The real partial sums are almost surely unbounded above.
+Consequently, the integer partial sums cross each integer level infinitely
+often and have limit superior `⊤` in the extended reals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

@@ -10,6 +10,18 @@ public import ReasLib.Analysis.Calculus.Curve
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic
+
+/-!
+# Constraint qualification and feasible curves
+
+Suppose the equality gradients and the gradients of the active inequalities are
+linearly independent at a feasible point. Under strict differentiability of these
+constraints and continuity of the inactive inequalities at the point, every
+linearized feasible direction is the initial derivative of a curve that is feasible
+for sufficiently small positive times. The base point must lie in the interior of
+the ambient domain.
+-/
+
 public section
 noncomputable section
 open Set Filter InnerProductSpace Topology

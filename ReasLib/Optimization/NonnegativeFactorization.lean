@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Basic.NNReal.Defs
@@ -7,6 +13,17 @@ public import Mathlib.Order.WithBot
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Semicontinuity.Defs
+
+/-!
+# Constrained nonnegative matrix factorization
+
+A feasible factor pair has nonnegative entries and satisfies a separate sublevel
+constraint on each factor. The factor width is fixed, and the objective measures
+the loss between the target matrix and the product of the two factors.
+
+A pair belongs to the minimizer set exactly when it is feasible and its loss is
+at most that of every other feasible pair.
+-/
 
 @[expose] public section
 

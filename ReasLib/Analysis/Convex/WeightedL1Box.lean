@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Order.CoordinateBox
@@ -8,6 +14,21 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.GCongr
+
+/-!
+# Weighted ℓ¹ constraints with coordinate bounds
+
+The intersection of a nonnegatively weighted ℓ¹ sublevel set with a
+symmetric coordinate box is closed and convex and contains the origin
+when the threshold is nonnegative. It is the corresponding sublevel set
+of a penalty formed by adding the extended-real indicator of the box to
+the weighted absolute-value sum. The penalty is proper, lower
+semicontinuous, and convex, with the box as its effective domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

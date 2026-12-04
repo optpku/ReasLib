@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Pi
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Set partitioning
+
+A binary vector selects columns of an integer matrix. Its matrix-vector
+product must be the all-ones vector. For an incidence matrix, the equalities
+say that each row belongs to exactly one selected set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.4.
+-/
 
 open scoped Matrix
 

@@ -9,6 +9,20 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.Points
 public import ReasLib.AlgebraicGeometry.Scheme.Squishing.TangentVector
 
+/-!
+# Elementary modifications of schemes
+
+`GlueingPoints` packages the conditions for a finite morphism of algebraic
+schemes over an algebraically closed field to identify two distinct rational
+points. The morphism is an isomorphism off their common image. The target
+structure sheaf, the pushforward of the source structure sheaf, and the
+skyscraper sheaf at the common image form a short exact sequence of additive
+sheaves, with the last map given by the difference of the two evaluations.
+
+`GlueingPoints.ofConditions` assembles these geometric and sheaf conditions.
+The module also reexports the tangent-vector squishing material.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopCat TopologicalSpace

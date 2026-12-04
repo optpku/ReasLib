@@ -9,6 +9,21 @@ module
 public import ReasLib.CategoryTheory.Semigroupal.Basic
 public import Mathlib.CategoryTheory.Equivalence
 
+/-!
+# Units for semigroupal categories
+
+A `SemigroupalCategory.Unit` consists of an object and natural left and right
+unitors satisfying the triangle identity. A `SemigroupalCategory.UnitSeed` is a
+cancellable idempotent, meaning an object isomorphic to its tensor square for
+which tensoring on either side is an equivalence.
+
+A unit yields a cancellable idempotent by evaluating its right unitor at the
+unit object. Conversely, this file constructs the components of the left and
+right unitors of a cancellable idempotent using full faithfulness of the
+tensoring functors. The unit of a monoidal category supplies both structures
+for its underlying semigroupal category.
+-/
+
 @[expose] public section
 
 universe v u

@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Tactic.NormNum
+
+/-!
+# The quadratic-over-linear function
+
+The extended-real quadratic perspective is `s² / t` for `t > 0`,
+zero at the origin, and positive infinity elsewhere. In the coordinate
+normalization `ξ₁² / (2 ξ₀)` it is the support function of the hypograph
+`η₀ + η₁² / 2 ≤ 0`. This representation gives convexity.
+
+The function is continuous at its nonzero finite points and lower
+semicontinuous at the origin. At the origin, limits along rays with
+positive denominator are zero, while parabolic approaches can give any
+strictly positive limit and thus show discontinuity.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 10.
+-/
 
 @[expose] public section
 

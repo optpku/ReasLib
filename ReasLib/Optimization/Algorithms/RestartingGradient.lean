@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -13,6 +14,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Gradient-norm accuracy in a restart scheme
+
+The restart estimate bounds the gradient norm at an auxiliary point by an
+exponentially decaying term plus half of the target tolerance. With
+`a = L3 * D ^ 2` and `x = a / ε`, the logarithmic threshold
+`(3 / 2) * log (2 * √(x ^ 2 + x))` bounds the decaying term by `ε / 2`.
+The gradient norm is therefore at most `ε` at every index meeting the threshold
+when the auxiliary estimate holds.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 4.
+-/
 
 public section
 

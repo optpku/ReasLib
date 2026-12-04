@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Finset.Basic
@@ -5,6 +11,19 @@ public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Order.Antichain
+
+/-!
+# Clutters
+
+A clutter is a family of sets that is an antichain under inclusion.
+`Clutter.IsClutterOn` includes the requirement that every member lie in a
+specified finite ground set. For finite families over a finite type,
+`Clutter.IsClutter` agrees with the version on the full ground set.
+
+For a finite family with decidable equality on the elements, the antichain
+condition is equivalent to both set differences being nonempty for each
+pair of distinct members.
+-/
 
 public section
 

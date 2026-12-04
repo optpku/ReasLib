@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RegularizedMax
 public import ReasLib.Analysis.Convex.ProxRegularizer
 import Mathlib.Tactic.Linarith
+
+/-!
+# Approximation by prox-regularized maxima
+
+Subtracting a nonnegative prox penalty with weight `μ ≥ 0` lowers the
+supremum over the dual feasible set. If the prox function has a normalized
+feasible minimizer and is bounded above by `D₂`, the gap is at most
+`μ * D₂` uniformly over primal points. The module also gives bounds in terms
+of the supremum of the prox values on the dual set.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic
+  Course* (2004), Chapter 6.
+* Yurii Nesterov, *Smooth minimization of non-smooth functions* (2005),
+  Section 2.
+-/
 
 public section
 

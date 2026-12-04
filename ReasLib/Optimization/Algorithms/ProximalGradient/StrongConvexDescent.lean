@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
 public import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
 public import ReasLib.Analysis.Convex.StrongConvex
+
+/-!
+# One-step descent for strongly convex proximal gradient
+
+Strong convexity bounds the first-order linearization error from below by
+`σ / 2` times the squared displacement. Combining this bound with the accepted
+upper model gives a comparison inequality for one proximal-gradient step.
+
+At an optimizer, the successor objective gap is bounded by the difference of
+weighted squared distances before and after the step, with weights
+`(L - σ) / 2` and `L / 2`, respectively. The module gives real and extended-real
+versions for fixed curvature and for trajectories using the B2 backtracking test.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 public section
 

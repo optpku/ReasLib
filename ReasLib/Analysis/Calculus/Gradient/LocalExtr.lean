@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Convex.Basic
+
+/-!
+# First-order conditions at local minima
+
+At an unconstrained local minimum on a real Hilbert space, the gradient is zero
+under Mathlib's totalized convention. At a differentiable local minimum on a convex
+set, the gradient has nonnegative inner product with every displacement to another
+feasible point. The same inequality holds for a vector representing a within-set
+Fréchet derivative at a minimizer, since feasible displacements lie in the positive
+tangent cone.
+-/
 
 public section
 

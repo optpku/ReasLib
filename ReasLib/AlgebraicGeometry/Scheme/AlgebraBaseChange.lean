@@ -10,6 +10,15 @@ public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 
+/-!
+# Base change along a directed diagram of algebras
+
+For a scheme over the spectrum of a commutative ring and a directed diagram of algebras
+over that ring, this module defines base change to the spectrum of each stage and to
+the spectrum of the colimit algebra. It constructs the structure maps to the base spectrum
+and the two pullback projections for each base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

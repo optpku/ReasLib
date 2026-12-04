@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Basic
+
+/-!
+# Cofinal reindexing of nets
+
+A monotone reindexing preserves the limit of a convergent net when its values
+eventually lie above each original index. The subnet criterion
+`Net.isSubnetOfVia_iff` expresses this eventual bound as convergence of
+the index map from `atTop` to `atTop`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 1.
+-/
 
 public section
 

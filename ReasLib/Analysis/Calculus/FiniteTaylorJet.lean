@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,21 @@ module
 public import Mathlib.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
+/-!
+# Finite Taylor jets
+
+A jet of order `m` stores continuous multilinear coefficients in degrees zero
+through `m`. The jet of a function uses its iterated Fréchet derivatives divided
+by the corresponding factorials. Diagonal evaluation sums those coefficients at
+an increment, and the remainder subtracts that sum from the shifted function value.
+
+For scalar input, evaluation is an ordinary polynomial in the increment with
+factorial-normalized one-variable derivatives as coefficients for a function jet.
+Extending a finite jet by zero gives a formal multilinear series. When a function
+has a convergent series at the base point, its jet evaluates to the corresponding
+partial sum of that series.
+-/
 
 public section
 

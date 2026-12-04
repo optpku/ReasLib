@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
+
+/-!
+# Jensen defects with values in a prescribed set
+
+For a map between modules, `Function.IsConvexWithRespectTo` requires the difference
+between the value at a strict convex combination and the corresponding combination
+of values to lie in a given set. In an ordered codomain, taking this set to be the
+nonnegative elements gives precisely concavity on the whole domain.
+-/
 
 public section
 

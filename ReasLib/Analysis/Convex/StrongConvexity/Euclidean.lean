@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.StrongConvexity
@@ -23,6 +29,22 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Euclidean characterizations of strong convexity
+
+For a proper lower semicontinuous convex function on a finite-dimensional
+real inner-product space, the module proves three equivalent conditions at
+a fixed positive modulus. These are strong convexity, quadratic lower support
+from each Euclidean subgradient, and strong monotonicity of the Euclidean
+subdifferential. It also gives the pairwise equivalences. The proof uses
+line restrictions through the intrinsic interior and extends the estimates
+to the boundary by lower semicontinuity and convexity.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+-/
 
 universe u
 

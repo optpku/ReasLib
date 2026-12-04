@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.Projected
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+
+/-!
+# Incremental projected subgradient method
+
+Each outer iteration visits the summands of a finite-sum objective in order and
+uses a common step size throughout the cycle. At each inner stage the method
+takes a step along the negative of the current summand's chosen subgradient and
+projects back onto the closed convex feasible set. The module defines the inner
+and outer iterates and characterizes admissible choices of step sizes and
+component subgradients.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

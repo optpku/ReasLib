@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.StrongDual
@@ -5,6 +11,21 @@ public import ReasLib.Optimization.Algorithms.ProximalGradient.Backtracking
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.ProximalGradient
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Descent
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
+
+/-!
+# Backtracking for non-Euclidean gradient methods
+
+The smooth gradient rule takes the first geometric curvature trial whose
+step decreases the objective by at least `(γ / L) ‖f'(x)‖_*²`. Global
+smoothness bounds the accepted curvature and gives a uniform decrease
+coefficient. The composite proximal-gradient rule starts its geometric
+trials at the previous curvature and accepts when an admissible proximal
+step satisfies the quadratic upper-model inequality for the smooth term.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10
+-/
 
 @[expose] public section
 

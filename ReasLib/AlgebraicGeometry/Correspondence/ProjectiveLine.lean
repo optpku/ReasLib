@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist.Invertible
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Variety
 public import Mathlib.Algebra.Ring.MinimalAxioms
 
+/-!
+# The product of the projective line with itself
+
+This module names the self-product of the projective line over a field `k`,
+the space on which its self-correspondences are defined. A rational point
+`x` defines a constant endomorphism by composing the projection to
+`Spec k` with the point `x`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
+/-
 Reusable stationarity results for partial Fréchet derivatives under analytic jet hypotheses.
 -/
 
@@ -6,6 +12,18 @@ module
 
 public import Mathlib.Analysis.Analytic.IteratedFDeriv
 public import ReasLib.Analysis.Calculus.ContDiff.ThirdMixedJet
+
+/-!
+# Stationarity of partial Fréchet derivatives
+
+For a real analytic function of a real scale and a normed-space parameter,
+differentiate in a fixed parameter direction and view the result as a
+function of scale. Its second scale derivative at zero vanishes if the
+third Fréchet derivative vanishes on two scale directions and the chosen
+parameter direction. A second criterion obtains this mixed vanishing in
+every parameter direction when the pure second scale derivative vanishes
+at scale zero for all nearby parameters.
+-/
 
 public section
 

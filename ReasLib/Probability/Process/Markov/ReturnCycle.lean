@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Recurrence
@@ -9,6 +15,26 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Probability.Kernel.Composition.MeasureComp
 import ReasLib.Probability.Kernel.InvariantDistributions
+
+/-!
+# Return-cycle occupation measures
+
+The occupation measure of a return cycle assigns each state the
+expected number of visits from time zero up to the first positive
+return to the starting state, excluding that return. For a recurrent
+state the measure is invariant, and its total mass is the expected
+return time. Positive recurrence therefore gives an invariant
+probability by normalization, with mass at the starting state equal
+to the reciprocal of the expected return time.
+
+The module also proves uniqueness up to scaling for invariant measures
+under irreducibility and recurrence, and rules out invariant
+probabilities for irreducible transient chains.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17.
+-/
 
 public section
 

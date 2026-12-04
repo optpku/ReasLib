@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Gaussian
@@ -11,6 +17,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Tight families of real Gaussian laws
+
+A family of real Gaussian laws is tight exactly when its set of mean and
+variance pairs is bounded. Bounded parameters give a uniform second moment
+bound and hence uniform tail control. Conversely, a common centered interval
+carrying more than half the mass of each law bounds the means and, by the
+Gaussian density bound, the variances.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 13.
+-/
 
 public section
 

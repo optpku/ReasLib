@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Real
+
+/-!
+# Right directional derivatives
+
+The right directional derivative along `h` is the derivative at zero of
+`t ↦ F (x + t • h)` on the nonnegative half-line. Line derivatives and
+Fréchet derivatives supply such right derivatives.
+
+For a real-valued function restricted to a set, the module takes the
+derivative along admissible times and requires the forward ray to remain
+in the set for sufficiently small positive times. For functions defined on
+a subtype, it also gives a right difference quotient and characterizes its
+unique limit at an interior point.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood.Cofiltered
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Fiber
 
+/-!
+# Projective modules and étale covers
+
+This module brings together the imports for relative flatness of scheme
+modules, sections, projective modules, and refinement of étale neighborhoods.
+It also re-exports scheme fibres and finite presentation for scheme morphisms,
+including the pointwise criterion using affine neighborhoods.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,15 @@ public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Bounded constructible flat complexes of étale sheaves
+
+For a quasi-compact, quasi-separated scheme with coefficients in a
+commutative Noetherian ring, `constructibleFlatComplex` is the condition on
+a cochain complex of small étale module sheaves that it is supported in a
+finite interval of degrees and that every term is constructible and flat.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.DerivedCategory

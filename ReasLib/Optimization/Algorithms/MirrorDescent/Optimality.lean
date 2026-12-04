@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.MirrorDescent.BregmanForm
@@ -5,6 +11,24 @@ public import ReasLib.Analysis.Convex.Conjugate.Primal
 import ReasLib.Analysis.Convex.Conjugate.Smooth
 import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 import ReasLib.Optimization.Proximal.Optimality
+
+/-!
+# Optimality conditions for a mirror descent step
+
+Adding the indicator of the feasible set to the Bregman potential encodes
+the constraint in an extended-real function. A feasible step minimizes the
+update objective exactly when the current potential gradient minus the
+scaled objective gradient belongs to the subdifferential of that function
+at the step.
+
+For a closed feasible set in a finite-dimensional real inner product space,
+the step is the gradient of the constrained potential's primal Fenchel
+conjugate at the same shifted gradient.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9.
+-/
 
 public section
 

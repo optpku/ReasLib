@@ -22,6 +22,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Affi
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 
+/-!
+# Local data for comparison in cohomology base change
+
+For ring maps `R → A` and `R → R'`, this module defines the coefficient ring
+`A ⊗[R] R'` and its two structure maps. It also gives restriction of scalars
+for derived target sections over `R'`.
+
+In a cartesian square of schemes, the base-change stalk map uses commutativity
+of the square to identify the two images of a point over the original base.
+`AffineBaseChangeChart` records compatible affine opens on the four schemes,
+with the open on the pullback given by the intersection of the two inverse
+images.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

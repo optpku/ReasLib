@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
+
+/-!
+# Assumptions for incremental projected subgradient methods
+
+The data consist of finitely many proper, lower semicontinuous, convex
+extended-real component objectives on a real normed space. A single positive
+constant `L` bounds the norm of every continuous-dual subgradient of every
+component at each point of the feasible set. The common bound can be
+retrieved with `IncrementalProjectedSubgradientAssumptions.bound`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

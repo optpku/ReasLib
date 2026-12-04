@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DiagonalBernstein.PolynomialData
@@ -6,6 +12,15 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.F
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
 import Mathlib.Tactic.Linarith
+
+/-!
+# Diagonal positivity on `[-3/4, -1/2]`
+
+Under the substitution `x = (-3 + t) / 4`, the degree-256 diagonal numerator has a
+Bernstein expansion with strictly positive weights. The certificate checks the
+expansion in blocks using integer coefficients after clearing denominators and
+transfers positivity to the rational diagonal polynomial on the closed interval.
+-/
 
 @[expose] public section
 

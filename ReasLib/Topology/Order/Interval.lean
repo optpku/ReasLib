@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.DenseEmbedding
@@ -11,6 +17,33 @@ public import Mathlib.Data.Set.Countable
 import Mathlib.Data.Rat.Encodable
 public import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Intervals in the order topology
+
+Open intervals form a basis in linear orders without endpoints. In densely
+ordered spaces, the file computes the interior of the complement of a
+half-open interval and gives the dense inclusion of an open interval into
+its closure.
+
+For real intervals, the file develops continuous extension by zero, local
+invertibility and monotone inverse branches, and one-sided approximation.
+It also constructs a countable subset of each real interval that approaches
+every point from at or above it, and gives lemmas for passing inequalities
+to endpoints. Opposite one-sided limits force the corresponding endpoints
+of nested pointwise bands to agree on an open interval.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 1, Section 2, Chapter 3, Section 8,
+  and Chapter 6, Section 7.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 1.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 3, Sections 4 and 6,
+  and Chapter 4, Section 4.
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+* Yurii Nesterov, *Smooth minimization of non-smooth functions*, Section 2.
+-/
 
 public section
 

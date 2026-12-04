@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public import ReasLib.Order.FiniteFamily
+
+/-!
+# A common initial scale for the DFP construction
+
+A finite family of positive thresholds admits a single positive initial scale
+below every threshold and at most `(2 * K)⁻¹`, where `K` is a positive Hessian
+constant. This lets the construction impose all its smallness conditions at once.
+-/
+
 public section
 
 universe u

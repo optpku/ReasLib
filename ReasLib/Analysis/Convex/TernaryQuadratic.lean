@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Mul
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# A convex ternary quadratic
+
+The module defines a quadratic on real Euclidean three-space and writes it as
+the square of `x₀ - x₁ + x₂` plus twice the square of `x₁ + 2x₂`.
+Each summand is a nonnegative multiple of the square of a linear form, so the
+quadratic is convex on the whole space.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 1.
+-/
 
 namespace ReasLib.Analysis.Convex
 

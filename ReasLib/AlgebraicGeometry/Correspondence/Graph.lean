@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
 public import ReasLib.RingTheory.Catenary.Field
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 
+/-!
+# Imports for graph correspondences
+
+This module re-exports the graph map of a morphism of schemes over a field
+into the product over that field. It collects the proper pushforward,
+rational coefficients, and operational Chow cohomology imports used to
+pass from graph maps to Chow correspondences.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

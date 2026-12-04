@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Data.Rat.BigOperators
 import Mathlib.Tactic.NormNum
+
+/-!
+# Rational interval enclosures
+
+A pair of rational endpoints encloses a real number when it lies between their
+real casts. The enclosure rules cover sums, differences, negation, products,
+and rational scaling. Products take the minimum and maximum of the four
+endpoint products, and sums can be taken over lists or finite sets.
+
+A decidable test compares the squares of proposed square-root endpoints
+with the input interval's endpoints. The soundness lemma turns a successful
+test into an enclosure of the square root of every enclosed real value.
+-/
 
 @[expose] public section
 

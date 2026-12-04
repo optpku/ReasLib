@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Changyu Zou, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+
+/-!
+# Exposed faces and points
+
+The maximizers of a real linear functional on a convex set form a face.
+A nonempty proper exposed face is the intersection of the set with a
+supporting hyperplane, and an exposed singleton is an extreme point.
+
+A nonempty exposed face stays exposed on any smaller convex set containing
+it. The module also proves that preimages under continuous linear maps
+preserve exposure by composing the exposing functional with the map.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 18.
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.12.
+-/
 
 /-- The preimage of an exposed subset under a continuous linear map is exposed in the
 preimage of the ambient set. If the exposed preimage is nonempty, composing an exposing

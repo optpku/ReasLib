@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionFunction
 public import ReasLib.Analysis.Convex.RecessionCone.Translation
 public import ReasLib.Analysis.Convex.Jensen
+
+/-!
+# Epigraph of a recession function
+
+For an extended-real function avoiding `-∞` with nonempty effective domain,
+the real-height epigraph of its recession function equals the translation
+recession cone of its real-height epigraph. A pair consisting of a direction
+and a height belongs to this cone precisely when the height bounds all
+translated increments in that direction over the effective domain.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 9.
+-/
 
 public section
 

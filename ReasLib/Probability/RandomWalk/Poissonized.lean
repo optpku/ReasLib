@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.PoissonDifference.Asymptotics
@@ -5,6 +11,21 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# First-coordinate returns of a Poissonized lattice walk
+
+For the rate-one Poissonized simple walk in positive dimension `D), the
+first coordinate at time `t` has the law of the difference of two independent
+Poisson counts with mean `t / (2 * D)`. Its probability of being zero is
+`exp (-t / D) * I₀ (t / D)`, where `I₀` is the modified Bessel function
+of order zero. Multiplying this probability by the square root of time
+gives a limit of `sqrt (D / (2 * π))`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

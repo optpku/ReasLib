@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,21 @@ public import ReasLib.Optimization.DFP.Polar.StageFeasibility
 public import ReasLib.Optimization.DFP.Polar.SlowCoupling
 public import ReasLib.Optimization.DFP.Polar.Continuation
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+/-!
+# Radius expansions for the polar DFP orbit
+
+In each phase the radius multiplier has leading correction
+`(a * Q - a² / 2) * t⁴`, where `a` is the phase's limiting angle
+coefficient and `Q` is its reference slope. The trigonometric expansion
+has a seventh-order remainder at fixed slope. An error of order `t`
+in the slope gives a fifth-order remainder along the prescribed orbit.
+
+The continuation estimates control the slopes in both phases uniformly
+for sufficiently large starting indices. The positive fourth-order
+coefficients then give two-sided bounds for the increase of the radius
+multiplier above one.
+-/
 
 public section
 

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Defs
 public import ReasLib.Set.Graph
+
+/-!
+# Translation and reversal of set-valued operators
+
+For a set-valued operator on an additive group, translation by `y` evaluates
+the operator at `x - y`, and reversal evaluates it at `-x`. The corresponding
+simplification lemmas express membership in the resulting sets as membership
+in the original operator's value at the transformed input.
+-/
 
 @[expose] public section
 

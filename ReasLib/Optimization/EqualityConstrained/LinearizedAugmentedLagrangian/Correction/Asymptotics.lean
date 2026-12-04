@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.KKT
@@ -9,6 +15,20 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import ReasLib.Analysis.Calculus.FDeriv.Estimates
 import ReasLib.Analysis.InnerProductSpace.OperatorBounds
+
+/-!
+# Local asymptotics of the second-order correction
+
+For twice continuously differentiable data near a Karush–Kuhn–Tucker pair,
+the minimizing base step is bounded in norm by a constant times the
+distance to the pair. The constraint linearization error is quadratic in
+the base step, and local linear independence of the constraint gradients
+bounds the correction by this error.
+
+The corrected primal and multiplier update differs from the base update
+by a term quadratic in the distance to the pair. The Fréchet derivative
+of the difference vanishes there, and the two `fderiv` values agree.
+-/
 
 public section
 

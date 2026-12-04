@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.PartialDeriv
@@ -6,6 +12,20 @@ public import ReasLib.Probability.Process.PathwiseIntegral
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Choose
 import Mathlib.Topology.Algebra.Monoid
+
+/-!
+# Dyadic pathwise Itô integrals in Euclidean space
+
+For a continuous Euclidean path and a real-valued function, the dyadic sums pair
+the gradient at each left endpoint with the corresponding vector increment.
+Their limit defines the multidimensional pathwise integral when the sums converge.
+If each coordinate integral exists, the multidimensional integral equals the
+sum of those scalar integrals.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 25.
+-/
 
 @[expose] public section
 

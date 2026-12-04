@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Subcanonical
 
+/-!
+# Representable sheaves on a subcanonical site
+
+For an object `U` of a subcanonical site, the presheaf sending `X` to
+`X ⟶ U` satisfies the sheaf condition. The definition `representableSheaf`
+packages this Yoneda presheaf as a sheaf, and `representableSheaf_obj`
+identifies its underlying presheaf.
+-/
+
 @[expose] public section
 
 universe u v

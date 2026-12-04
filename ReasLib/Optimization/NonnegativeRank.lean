@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# Nonnegative matrix rank
+
+The nonnegative rank of a finite nonnegative matrix is the least inner dimension
+of a factorization into two entrywise nonnegative matrices. Equivalently, it is
+the least number of outer products of nonnegative vectors whose sum is the matrix.
+
+Row and column permutations and positive row and column scalings preserve
+nonnegative rank.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.10.
+-/
 
 public section
 

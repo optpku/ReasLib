@@ -10,6 +10,15 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+/-!
+# Affine cyclic-cover algebras
+
+Over the tensor product `A ⊗ₖ k[[π]]`, with `A` a commutative algebra over a
+field `k`, the ramified cyclic-cover algebra adjoins a root of
+`X^n - π f` for a unit `f` of `A`. The module defines this quotient of the
+polynomial ring and its distinguished element satisfying `x^n = π f`.
+-/
+
 @[expose] public section
 
 noncomputable section

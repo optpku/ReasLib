@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.InfinitesimalNeighbourho
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.Topology.KrullDimension.Local
 
+/-!
+# Infinitesimal neighbourhoods and sheaf cohomology
+
+This module re-exports the infinitesimal neighbourhoods of an immersion, obtained
+by taking powers of the defining ideal sheaf of its canonical closed factor.
+It also brings together the APIs for scheme-module cohomology, zero schemes of
+sections, and sequential inverse systems indexed by the opposite of the natural numbers.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

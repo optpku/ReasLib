@@ -15,6 +15,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Fun
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Section
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 
+/-!
+# Projective-line maps from units on open subschemes
+
+A unit in the ring of sections over an open subscheme of a scheme over `S` gives a morphism
+into the affine line over the integers. Composing with the standard affine chart gives a
+morphism into the projective line over the integers. Together with the structure morphism
+to `S`, this defines `RationalFunctionGraph.sectionMap` into the relative projective line
+`ProjectiveSpace 1 S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

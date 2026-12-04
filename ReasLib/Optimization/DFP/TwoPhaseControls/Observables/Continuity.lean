@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,16 @@ import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Continuity
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 public import ReasLib.Geometry.Euclidean.Angle.AbsToReal
+
+/-!
+# Continuity at the zero-scale DFP state
+
+The initial, intermediate, and final gradients are continuous and nonzero
+at `(0, 2, 1)`, so the two oriented endpoint-angle increments are
+continuous there. Their margins from `π / 2` in absolute principal angle
+are continuous as well, as is each entry of the product of the two
+canonical eigenframes.
+-/
 
 public section
 

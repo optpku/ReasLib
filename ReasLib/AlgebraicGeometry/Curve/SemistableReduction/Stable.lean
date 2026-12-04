@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Curve.SemistableReduction.Characterizati
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Stable
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 
+/-!
+# Stable families and semistable reduction
+
+This module brings together the model-theoretic setting for semistable reduction,
+the fibrewise conditions for a stable family of curves, and the properness
+results for locally projective morphisms.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

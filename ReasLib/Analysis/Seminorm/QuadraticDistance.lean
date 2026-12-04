@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 import Mathlib.Tactic.Ring
+
+/-!
+# Quadratic distance from a seminorm
+
+A real seminorm `p` gives the centered quadratic prox function
+`x ↦ (1 / 2) * p (x - x₀)^2`. For the ambient norm, twice its value
+is the squared distance from `x₀`. Consequently, a squared-distance
+bound of twice the prox value at a reference point yields a radius
+equal to the distance from `x₀` to that point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 6, Section 6.1.
+-/
 
 public section
 

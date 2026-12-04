@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Determinant.Construction
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+/-!
+# Scalar extension on exterior algebra generators
+
+For a commutative `R`-algebra `S`, the scalar extension map on a module `M`
+sends `m` to `1 ⊗ₜ[R] m`. Composing it with the degree-one inclusion into
+the exterior algebra over `S` gives an `R`-linear map whose values square to zero.
+The universal property of the exterior algebra extends it to an `R`-algebra
+homomorphism from the exterior algebra of `M` to that of the scalar-extended module.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct Module.Determinant

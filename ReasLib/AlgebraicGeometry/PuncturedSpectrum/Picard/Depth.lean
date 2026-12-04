@@ -16,6 +16,15 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.Algebra.Regular.Defs
 
+/-!
+# Picard groups and depth on punctured spectra
+
+This module brings together punctured spectra and pullback on Picard groups,
+which sends a line bundle to its pullback along a scheme morphism. The algebraic
+imports provide dualizing complexes, module depth, regular elements and regular
+local rings, and Krull dimension and localization at primes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory

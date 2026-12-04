@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Basic
 public import ReasLib.Probability.HasLaw
 public import ReasLib.Probability.Kernel.RegularCondDistrib
+
+/-!
+# Laws and conditional laws of stochastic process paths
+
+The sample-path map is measurable for the product σ-algebra on path space,
+and its pushforward gives the process law. On a standard Borel sample space
+with a finite measure, pushing the conditional expectation kernel through
+the same map gives a regular conditional distribution of the path. Its
+evaluation on a measurable path event agrees almost surely with the
+conditional probability of that event.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 9.
+-/
 
 public section
 

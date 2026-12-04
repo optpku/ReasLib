@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
+/-!
+# Right derived functors and exact functor squares
+
+This module re-exports the construction of right derived functors via injective
+resolutions and the comparison machinery for mapping injective resolutions along
+exact functors. It also exposes the short-complex tools for expressing homology
+of homological complexes and comparing it under functors that preserve homology.
+-/
+
 @[expose] public section
 
 noncomputable section

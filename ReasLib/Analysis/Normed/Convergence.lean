@@ -10,6 +10,20 @@ public import Mathlib.Topology.MetricSpace.Antilipschitz
 import Mathlib.Analysis.Real.Sqrt
 import ReasLib.Analysis.Series.Dissipation
 import Mathlib.Tactic
+
+/-!
+# Convergence from relative error and squared norm bounds
+
+If approximants are eventually nonzero and the error divided by the
+approximant norm tends to zero, the approximants converge to the target.
+The same conclusion holds when the numerator is the distance between the
+images under an antilipschitz map.
+
+A sequence also tends to zero if its squared norms tend to zero, or if
+a scalar sequence tending to zero bounds a fixed positive multiple of
+those squared norms.
+-/
+
 public section
 noncomputable section
 open Filter Topology

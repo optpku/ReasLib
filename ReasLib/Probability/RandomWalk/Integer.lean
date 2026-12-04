@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
@@ -6,6 +12,22 @@ public import ReasLib.Probability.Kernel.Translation
 public import ReasLib.Probability.RandomWalk.ConductanceTransition
 
 import Mathlib.Tactic.NormNum
+
+/-!
+# Nearest-neighbor random walks on the integers
+
+The step law jumps right with probability `p` and left with probability `1 - p`.
+The translated step kernel has these masses at the two neighbors. At bias one,
+its `n`-step row from `x` is the point mass at `x + n`.
+
+For the symmetric walk, normalizing unit conductances on consecutive integers
+gives the same transition probabilities. The series and parallel resistance
+expression for the two unit-resistance rays from the origin is infinite.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

@@ -12,6 +12,15 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 
+/-!
+# The constant rank-one étale module sheaf
+
+`etaleConstantModule` is the sheafification of the constant presheaf with value the
+coefficient ring viewed as a module over itself. The module also gives the canonical
+isomorphism identifying the identity étale object of `U`, postcomposed with its
+structural morphism to the base, with `U` as an object over that base.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

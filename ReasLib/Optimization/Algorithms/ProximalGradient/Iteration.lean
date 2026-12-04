@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Basic
@@ -6,6 +12,24 @@ public import ReasLib.Optimization.Proximal.Existence
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.FunctionScaling
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+
+/-!
+# Proximal-gradient steps and trajectories
+
+For positive curvature `L`, the step from an interior point of the
+effective domain of the smooth term takes a gradient step of length
+`1 / L` and then the proximal set of the penalty scaled by `1 / L`.
+A trajectory selects one admissible successor at every iteration.
+
+For a proper lower semicontinuous convex penalty, the proximal step
+is a singleton in a proper inner product space. The resulting operator
+defines the gradient mapping as `L` times the displacement from the
+update back to the input.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

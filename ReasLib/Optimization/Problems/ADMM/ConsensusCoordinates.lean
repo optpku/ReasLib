@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.MatrixProblem
 public import ReasLib.Analysis.Convex.ClosedProperFunction
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+
+/-!
+# Matrix coordinates for consensus ADMM
+
+The Euclidean constraint `x = y` becomes `I x - I y = 0` in the two-block
+matrix model. At unit penalty each block objective adds the multiplier pairing
+and half the squared norm of the consensus residual to its own objective.
+For indicators of sets containing zero, the zero primal blocks and multiplier
+satisfy the KKT conditions. Closed convex indicator sets also give closed proper
+convex coordinate objectives.
+-/
 
 @[expose] public section
 

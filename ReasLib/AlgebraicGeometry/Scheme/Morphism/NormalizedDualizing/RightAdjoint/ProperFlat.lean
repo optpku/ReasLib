@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.RightAdjoint
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RelativeDualizing
 
+/-!
+# Relative duality for proper flat morphisms
+
+This module re-exports relative normalization of dualizing complexes together
+with the right-adjoint and base change interfaces for derived pushforward of
+quasicoherent complexes along proper flat morphisms. The imports also supply
+relative perfectness and cohomology of derived modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Ellipsoid.RoundingDeterminant
@@ -6,6 +12,22 @@ public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# One-sided ellipsoid rounding
+
+A run records centers and positive-definite shape matrices for a convex set with nonempty
+interior. At each step a point maximizing the dual distance from the current center
+determines the radius. If the radius exceeds `γ n`, the algorithm shifts the center along
+the maximizing displacement and applies a rank-one correction to the rescaled shape matrix.
+
+The run lemmas identify the normalized radius excess used by the update and give the
+boundary case of the stopping test in dimension one.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 7.
+-/
 
 public section
 

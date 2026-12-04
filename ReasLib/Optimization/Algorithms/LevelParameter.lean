@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -7,6 +13,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Choosing the level-method parameter
+
+The iteration bound contains the denominator factor `α (1 - α)² (2 - α)`,
+which is positive for `0 < α < 1`. Completing the square in `(1 - α)²`
+shows that the factor is at most `1 / 4`. The admissible choice
+`α = 1 / (2 + √2)` attains that maximum.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 3.
+-/
 
 @[expose] public section
 

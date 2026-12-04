@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.HessianAssembly
+
+/-!
+# Fourth-order jets from Hessian evaluations on a basis
+
+For the normalized radius and the two transverse coordinates of the DFP state
+map, this module gives fourth-order jets along graphs whose transverse variation
+starts at cubic order. The hypotheses supply the scale-axis jet and vanishing
+mixed Hessian evaluations between the scale direction and each transverse basis
+vector at `(0, 2, 1)`. Bilinearity gives the vanishing in any transverse
+direction needed for the graph calculation.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Coordinate
@@ -5,6 +11,17 @@ public import ReasLib.Optimization.Problems.ADMM.SubgradientGraph
 public import ReasLib.Optimization.Problems.ADMM.SubgradientInterpolation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Subgradient interpolation data from scaled proximal points
+
+Suppose the origin minimizes a closed proper convex objective. Given proximal
+points `xₖ` at centers `zₖ` and a scale `τ ∈ [0, 1]`, the construction uses
+sample points `τ • xₖ` and subgradient candidates `zₖ - τ • xₖ`. The assigned
+heights are the centered objective values at `xₖ` multiplied by `τ`, plus
+the correction `τ (1 - τ) ‖xₖ‖² / 2`. These data satisfy the convex
+support inequalities between samples and the bounds from the origin.
+-/
 
 @[expose] public section
 

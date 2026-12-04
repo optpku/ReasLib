@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.ClassAction
 
+/-!
+# Differential graded imports for de Rham class actions
+
+This module re-exports the de Rham class-action imports, including hypercohomology
+and shifts of differential graded modules. The unit section and shifted morphisms
+provide the setting for the action of a cohomology class on a complex.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory
 open RingedSite.Hom

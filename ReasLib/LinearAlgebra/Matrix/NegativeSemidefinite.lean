@@ -9,6 +9,14 @@ module
 public import ReasLib.LinearAlgebra.Matrix.WeightedKernel
 public import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 
+/-!
+# Matrix kernels and matrix-vector inequalities
+
+This module re-exports `Matrix.WeightedKernel` and `Matrix.MulVecOrder`, bringing
+together real matrix linear maps and symmetry with componentwise matrix-vector
+inequalities and their restriction to selected rows.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

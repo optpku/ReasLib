@@ -13,6 +13,18 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 
+/-!
+# Compactification setup for étale cohomology with compact support
+
+This module sets up the étale module sheaf categories for a chosen compactification
+of a separated finite-type morphism. The compactification gives two stages for
+derived direct image with proper support: extension by zero along the open immersion
+and right-derived direct image along the proper map.
+
+For a scheme over a field, the setup also includes the right-derived global sections
+functor on the base, which produces a complex of coefficient modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

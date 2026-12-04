@@ -10,6 +10,23 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.ComparisonEulerCh
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.PuncturedSpectrum
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
+/-!
+# Euler characteristics of coherent triples
+
+Let `A` be a Noetherian local ring and `f` an element of its maximal ideal.
+The input consists of a coherent module on the punctured spectrum of `A`,
+a coherent module on `Spec (A ⧸ (f))`, and an isomorphism comparing them
+on the punctured hypersurface. Multiplication by `f` is assumed to be
+injective on sections of the first module.
+
+`IsEulerValue` realizes an integer as the section-length defect of a
+comparison map on the hypersurface. The map comes from a coherent
+extension to `Spec A` on which multiplication by `f` is also injective,
+and it must agree with the given isomorphism over the punctured locus.
+`eulerCharacteristic` chooses a represented integer if one exists and
+returns zero otherwise.
+-/
+
 @[expose] public section
 
 open CategoryTheory

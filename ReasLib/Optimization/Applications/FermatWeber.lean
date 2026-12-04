@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Field.Basic
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.EuclideanSubdifferentialAffineNorm
 public import ReasLib.Analysis.Convex.Subdifferential.Composition
 public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.Analysis.Convex.Subdifferential.Optimality
+
+/-!
+# The Fermat–Weber problem
+
+The objective is a finite weighted sum of distances to given sites. In
+Euclidean space with nonnegative weights, its subdifferential is the
+Minkowski sum of weighted balls at coincident sites and singleton
+normalized displacements at the other sites. A minimizer away from the
+sites has zero total displacement, and for distinct sites a site minimizes
+exactly when its residual balance has norm at most its weight.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 open scoped BigOperators Pointwise
 open InnerProductSpace

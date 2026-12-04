@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -23,6 +24,23 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Varadhan's lemma
+
+For a family of probability measures satisfying a large deviations principle with a good rate
+function `I`, Varadhan's lemma identifies the limit of the scaled logarithm of
+`∫ exp (φ / ε) dμ_ε` as the supremum of `φ - I`. The potential is continuous, and the
+upper tail of the integral becomes negligible on the exponential scale.
+
+This module defines the full and upper-tail Laplace functionals and derives the tail condition
+from an exponential moment bound for a multiple of the potential. It also proves a lower bound
+for integrals over open sets and an upper bound for integrals over closed sets.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 23.
+-/
 
 public section
 

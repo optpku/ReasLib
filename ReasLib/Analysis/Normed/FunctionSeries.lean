@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.BoundedFunction
@@ -5,6 +11,19 @@ public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Pointwise and uniform convergence of function series
+
+The convergence predicates use partial sums starting at index one.
+Uniform convergence implies pointwise convergence. Summability of the
+supremum norms gives uniform convergence to the pointwise infinite sum,
+and the sum is continuous when the terms are continuous.
+
+## References
+
+* Terence Tao, *Analysis II*, Chapter 3, Section 3.5.
+-/
 
 @[expose] public section
 

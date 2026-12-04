@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -10,6 +11,19 @@ public import ReasLib.Topology.Covering.PathConnected
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.Topology.Category.TopCat.Basic
+
+/-!
+# The category of connected covering spaces
+
+`ConnectedCoveringSpace B` is the full subcategory of topological spaces over
+`B` whose structure maps are path-connected covering maps and whose total
+spaces are path connected. Morphisms are continuous maps between total spaces
+commuting with the projections to `B`.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 8.
+-/
 
 @[expose] public section
 

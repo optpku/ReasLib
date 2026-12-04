@@ -9,6 +9,21 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Bounded-below right derived functors on injective complexes
+
+Let `F` be an additive functor between abelian categories, and suppose its source has
+enough injectives. On a bounded-below complex of injectives, the canonical comparison
+from applying `F` degreewise to applying its total right derived functor is an isomorphism
+in the target derived category. This is the component of `F.rightDerivedFunctorPlusUnit`
+at the image of the complex in the bounded-below homotopy category of the source.
+
+## References
+
+* The Stacks Project Authors, *The Stacks Project*, chapter "The Trace Formula",
+  section "Derived categories".
+-/
+
 @[expose] public section
 
 open CategoryTheory

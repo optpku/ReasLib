@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.GroupTheory.CoprodI
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import ReasLib.GroupTheory.PushoutI.Subgroup
 public import ReasLib.GroupTheory.GroupExtension.Splitting
+
+/-!
+# Kurosh free product decompositions
+
+This file defines a witness that a subgroup is a free product of one free
+subgroup and an indexed family of other subgroups. The factors are indexed by
+`Option`, with `none` selecting the free factor.
+
+`IsKuroshFactorDecomposition` records that the chosen free product equivalence
+takes each canonical factor map to the corresponding subgroup inclusion.
+-/
 
 universe u v w x y
 

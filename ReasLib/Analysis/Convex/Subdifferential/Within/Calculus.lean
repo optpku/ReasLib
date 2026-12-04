@@ -12,6 +12,19 @@ public import ReasLib.Analysis.Convex.FirstOrder
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
+/-!
+# Fréchet derivatives and subdifferentials within a set
+
+At an interior point of a convexity set where a real-valued function has a
+Fréchet derivative, the continuous-dual subdifferential within the set is the
+singleton containing that derivative. In particular, the derivative of a
+globally convex function at a differentiability point is a subgradient.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+-/
+
 @[expose] public section
 
 open Set

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ValidInequality
@@ -9,6 +15,21 @@ public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.StdBasis
+
+/-!
+# The stable-set polytope
+
+The stable-set polytope of a graph is the convex hull of the indicator vectors
+of its finite independent sets. For a finite graph it is full-dimensional, since
+it contains the origin and every coordinate vector. The inequality bounding
+the sum on a vertex set by one is valid exactly when the set is a clique.
+The sum over all vertices is bounded by the graph's independence number.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.
+-/
 
 open scoped BigOperators
 

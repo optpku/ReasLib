@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.ProperPus
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LocallyQuasiFinite
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
 
+/-!
+# Proper direct image and étale pushforward with compact support
+
+This file sets up a commutative square with proper vertical morphisms and
+separated, locally quasi-finite, locally finite-type horizontal morphisms.
+The comparison concerns derived direct image along the proper sides and
+pushforward with compact support along the horizontal sides. The setup
+records the sheafification and derived category hypotheses on all four
+small étale sites.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

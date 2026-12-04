@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.MetricSpace.Bounded
 public import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
 import ReasLib.Analysis.InnerProductSpace.WeakTopology
 import Mathlib.Tactic.Ring
+
+/-!
+# Opial's lemma for weak convergence
+
+If the distances from a sequence to two points converge, its inner products
+with the difference of those points converge. This implies uniqueness of
+weak subsequential limits in a set to whose points all distances converge.
+
+In a real Hilbert space, Opial's lemma gives weak convergence to a point of a
+nonempty set when all distances to points of the set converge and every weak
+subsequential limit belongs to the set.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Affine
@@ -23,6 +29,19 @@ public import ReasLib.Optimization.Proximal.Scalar.Linear
 public import ReasLib.Optimization.Proximal.Scalar.LogBarrier
 public import ReasLib.Optimization.Proximal.Separable
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
+
+/-!
+# Proximal mappings and metric projection
+
+This module collects the proximal mapping API, including existence and optimality
+results, Moreau identities, nonexpansiveness, and formulas for common penalties.
+In a real Hilbert space, the proximal mapping of the extended indicator of a
+nonempty closed convex set is the singleton containing the metric projection.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 noncomputable section

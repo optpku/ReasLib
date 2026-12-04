@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
@@ -6,6 +12,15 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Geometrically weighted counting measure
+
+`MeasureTheory.Measure.geometricCount` weights counting measure on `ℤ` by
+`(r / (1 - r)) ^ x` at each integer `x`, with the real weight interpreted in
+`ℝ≥0∞`. For `0 < r < 1`, the weighted measure equals counting measure exactly
+when `r = 1 / 2`. Evaluating the mass of `{1}` determines this parameter.
+-/
 
 public section
 

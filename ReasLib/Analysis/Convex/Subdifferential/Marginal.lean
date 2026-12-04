@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.PartialInfimum
 public import ReasLib.Analysis.Convex.Subdifferential.AffineSupport
 public import ReasLib.Analysis.InnerProductSpace.ProdL2
 import all ReasLib.Analysis.InnerProductSpace.ProdL2
+
+/-!
+# Subgradients of an attained partial infimum
+
+Let the marginal function of `F` be its infimum over the second variable.
+If the infimum at `x` is attained at `(x, y)`, a vector `u` supports the
+marginal at `x` exactly when `(u, 0)` supports `F` at `(x, y)` for the
+product inner product. The zero second component lets the product support
+inequality pass to the infimum over each fiber.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 16.
+-/
 
 public section
 

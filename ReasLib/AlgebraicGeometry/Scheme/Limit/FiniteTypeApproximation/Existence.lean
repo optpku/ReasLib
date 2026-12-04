@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Dia
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.FiniteType
 
+/-!
+# Ingredients for finite-type approximation of schemes
+
+This module re-exports finite-type approximation diagrams, which bundle a
+factorization of a composite of scheme morphisms through an intermediate
+scheme and give a cone over the stagewise base changes. The other imports
+provide the Noetherian scheme theory, the finite-presentation limit interface,
+and the material on factorizations and finite type used in this setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

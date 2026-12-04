@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
@@ -5,6 +11,21 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
+
+/-!
+# Signed-unit descriptions of binary feasible sets
+
+Every real linear inequality system has a description with exactly the same
+feasible binary vectors and coefficients in `{-1, 0, 1}`. The construction
+uses one inequality per excluded binary pattern, with that pattern as the
+unique violating binary vector. A redundant zero row gives a description
+with at least one inequality even when every binary vector is feasible.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.14.
+-/
 
 open scoped BigOperators
 

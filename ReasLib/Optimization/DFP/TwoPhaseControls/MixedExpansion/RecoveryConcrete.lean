@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RecoveryDerivative
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RecoveryDerivative
+
+/-!
+# Derivatives of the independent-radius recovery factors
+
+The concrete recovery triple agrees pointwise with the analytic quotient
+formula applied to the second-leg spectral and gradient pairs. Their base
+values at zero radius and their first derivatives determine the derivative
+of the whole triple, including the shape term with its squared gradient
+factor. Substitution of the specified component jets gives explicit
+coefficients in the mixed parameters.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.BaseScalarComparison
 
+/-!
+# Base change for modules on ringed topoi
+
+This module re-exports the comparison infrastructure for changing base rings in derived
+categories of modules on ringed topoi. It also exposes the composition isomorphism that
+identifies restriction of scalars along a composite ring map with successive restrictions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

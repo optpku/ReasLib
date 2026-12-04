@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Topology.Defs.Filter
+
+/-!
+# Null sets and almost-everywhere statements
+
+Every null set is contained in a measurable null set. Two measures have
+the same almost-everywhere filter exactly when they are mutually
+absolutely continuous. On a countable space, absolute continuity can
+be checked on singletons.
+
+The module also characterizes almost-everywhere pointwise convergence
+by a measurable null exceptional set and shows that it can be checked
+on the restrictions of the measure to a countable cover.
+-/
 
 @[expose] public section
 

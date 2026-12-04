@@ -11,6 +11,17 @@ public import ReasLib.Algebra.Category.ModuleCat.ProductPower
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Ring.Prod
 
+/-!
+# An additive functor that swaps scalar factors
+
+The automorphism of `ℤ × ℤ` interchanging the factors gives a restriction-of-scalars
+endofunctor on modules. The functor preserves addition of morphisms. On the regular
+module, it sends multiplication by `(1, 0)` to the same underlying map, while
+`(1, 0)` acts on the new module by multiplication by `(0, 1)`. This illustrates
+the distinction between additivity and linearity over the base ring in the
+Eilenberg–Watts comparison.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Defs
@@ -9,6 +15,20 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Proximal fixed points and minimizers
+
+For a proper convex extended-real-valued function on a real normed space,
+a point `x` globally minimizes `f` exactly when `prox[f] x = {x}`. The squared
+distance term makes `x` the unique proximal point at a global minimizer.
+Conversely, convexity along segments from a proximal fixed point rules out
+a lower function value elsewhere.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

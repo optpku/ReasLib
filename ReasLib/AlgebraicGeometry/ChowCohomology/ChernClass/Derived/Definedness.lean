@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Envelo
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.LocallyFree
 import ReasLib.AlgebraicGeometry.LocalizedChern.DerivedEnvelopeCaps.BaseChange
 
+/-!
+# Imports for definedness of derived Chern classes
+
+This module publicly imports envelope descent for derived Chern classes
+and bounded complexes of finite locally free module sheaves. Such
+complexes provide local models for perfect complexes. The module also
+imports base change for Chern operations on envelope models.
+-/
+
 @[expose] public section
 
 open CategoryTheory

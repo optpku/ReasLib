@@ -18,6 +18,17 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.OpennessOfVersality
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.FiniteDimensionalPredeformations
 public import ReasLib.RingTheory.Regular.GRing
 
+/-!
+# Ingredients for Artin's algebraicity criterion
+
+This module re-exports the theory of algebraic stacks and the conditions on
+categories fibred in groupoids used in Artin's criterion. These include
+preservation of limits, boundedness of finite-type field fibres, the
+Rim-Schlessinger condition, finite-dimensional tangent and infinitesimal
+automorphism spaces, effectiveness of formal objects, and openness of versality.
+It also re-exports background on the etale site, finite-type points, and G-rings.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

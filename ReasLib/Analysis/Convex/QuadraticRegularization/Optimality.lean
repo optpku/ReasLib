@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.QuadraticRegularization
@@ -7,6 +13,24 @@ import ReasLib.Analysis.Calculus.Gradient.Quadratic
 import ReasLib.Analysis.Calculus.Gradient.Optimality
 import ReasLib.Analysis.Convex.StrongConvex
 import ReasLib.Analysis.Convex.StrongConvex.Seminorm
+
+/-!
+# Optimality for quadratic regularization
+
+Adding `(δ / 2) ‖x - x₀‖²` to an objective adds `δ • (x - x₀)`
+to its gradient. At a differentiable global minimizer of the regularized
+objective the resulting gradient vanishes.
+
+For a convex objective and positive regularization parameter, the sum
+of the squared distances from a regularized minimizer to the center
+and to an original minimizer is at most the squared distance between
+the center and the original minimizer.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 public section
 

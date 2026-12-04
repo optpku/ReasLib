@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Imports for models of scheme-theoretic images
+
+This module re-exports ideal sheaves and flat base change for scheme
+morphisms, which enter the study of scheme-theoretic images. It also
+re-exports finite-type morphisms, discrete valuation rings, and the
+slice-category description of schemes over a field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

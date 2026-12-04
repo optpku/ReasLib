@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
 
+/-!
+# Imports for reconstruction from quasi-coherent modules
+
+This module re-exports categorical equivalences, the pullback and
+Fourier–Mukai setup for quasi-coherent modules, and the basic theory of
+scheme modules that are invertible under tensor product. The pullback
+import supplies quasi-coherence as an object property on the fibers of
+the module-sheaf pseudofunctor.
+-/
+
 @[expose] public section
 
 open CategoryTheory

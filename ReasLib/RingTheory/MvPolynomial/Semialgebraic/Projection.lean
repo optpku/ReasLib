@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic
@@ -8,6 +14,21 @@ public import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Algebra.MvPolynomial.Monad
+
+/-!
+# Projections of semialgebraic sets
+
+Projecting away one real coordinate preserves semialgebraicity. The proof
+treats the defining polynomials as univariate in that coordinate and uses
+polynomial sign tests on the retained coordinates to control the sign
+patterns realizable in each fiber.
+
+Iterating this result gives closure under projection along a finite block
+of coordinates, or equivalently under existential quantification over that
+block. Taking complements gives universal quantification. The module also
+gives closure under polynomial preimages and semialgebraicity of polynomial
+equality and order comparisons.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
@@ -6,6 +12,22 @@ public import Mathlib.Tactic.Convert
 public import ReasLib.Analysis.Convex.FiniteCombination
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone
 public import ReasLib.Optimization.LinearProgramming
+
+/-!
+# Homogenizing matrix polyhedra
+
+Adding a height coordinate gives the homogeneous inequalities `Ax ≤ τ • b` and
+`0 ≤ τ`. The height-one slice recovers the original feasible region, and the
+real construction commutes with casting the rational matrix to real coefficients.
+For a vertex–ray presentation, the lifted vertex columns have height one and
+the lifted ray columns height zero. The height-one slice of their conic hull
+is the sum of the vertex convex hull and the ray cone.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Sections 3.12, 3.13, and 4.8.
+-/
 
 @[expose] public section
 

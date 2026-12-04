@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Optimality
+
+/-!
+# Gradient orthogonality in affine searches
+
+At a differentiable minimum on an affine subspace the gradient is
+orthogonal to its direction. If every earlier gradient belongs to the
+direction of each later search space, exact minimization on those spaces
+therefore gives pairwise orthogonal gradients. This applies in particular
+to the affine spaces through the initial iterate directed by the spans
+of the preceding gradients.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*
+  (2018), Chapter 1.
+-/
 
 open scoped Gradient
 

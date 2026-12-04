@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Algebra.Ring.Real
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.ExactStep
 import Mathlib.Order.Filter.AtTopBot.Tendsto
 import Mathlib.Topology.Constructions.SumProd
+
+/-!
+# Cycling in exact alternating minimization
+
+For the objective `(x, y) ↦ x ^ 2`, exact minimization sets the first block
+to zero and leaves every value of the second block optimal. Choosing zero
+and one on alternate sweeps yields an exact trajectory whose two parity
+subsequences have different limits.
+-/
 
 public section
 

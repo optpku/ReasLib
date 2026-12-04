@@ -21,6 +21,18 @@ public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.DerivedInva
 public import ReasLib.RepresentationTheory.Homological.ContCohomology.DiscreteCochains
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 
+/-!
+# Degree-zero étale cohomology over a field
+
+For an abelian sheaf on the small étale site of the spectrum of a field, the
+degree-zero cohomology functor gives an abelian group canonically isomorphic to the
+group of global sections. The construction uses the identity morphism of the spectrum
+as the terminal object of the site.
+
+The imports bring together the Galois action on geometric stalks, Galois invariants,
+and continuous cochains with discrete coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory

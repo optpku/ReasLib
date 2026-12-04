@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Extreme
@@ -12,6 +18,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convex.Segment
+
+/-!
+# Edges and the midpoint criterion
+
+`IsEdgeOf` identifies the convex extreme subsets whose affine span has dimension one. For a
+segment with distinct endpoints, the edge condition reduces to extremality. In a convex subset
+of a finite-dimensional real coordinate space, the segment between two distinct extreme points
+is extreme exactly when its midpoint lies on no chord with both endpoints outside the segment.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 3.18.
+-/
 
 public section
 

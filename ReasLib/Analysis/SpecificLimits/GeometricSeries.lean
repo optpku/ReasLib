@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.FunctionSeries
@@ -9,6 +15,25 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 public import Mathlib.Data.Nat.Choose.Cast
 public import Mathlib.Tactic.FieldSimp
+
+/-!
+# Real geometric series
+
+The series of positive powers of `x` converges pointwise to `x / (1 - x)` on
+`(-1, 1)`. Its errors near the right endpoint prevent uniform convergence on
+the whole interval, while the bounds `r ^ n` give uniform convergence on
+`[-r, r]` for `0 < r < 1`.
+
+The module also evaluates rescaled and recentered geometric series and
+binomially weighted series for higher powers of the geometric denominator.
+The first-order weighted sums specialize to `x / (1 - x) ^ 2` and, with
+alternating coefficients, `x / (1 + x) ^ 2`.
+
+## References
+
+* Terence Tao, *Analysis II*, Sections 3.5 and 4.2.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Sections 2.6 and 6.2.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang, Wanli Ma, Qiming Dai, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -9,6 +10,17 @@ public import ReasLib.MeasureTheory.BoxOuterMeasure
 public import Mathlib.Tactic.Continuity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+
+/-!
+# Box outer measure of coordinate intervals
+
+In positive dimension, the box outer measure of a closed coordinate box with
+coordinatewise ordered endpoints is the product of its side lengths. The upper bound
+comes from open boxes obtained by thickening each side. The same formula holds for the
+open interval in the pointwise partial order, which differs from imposing strict
+inequalities in every coordinate. In dimension zero this open interval is empty, while
+the empty product is one.
+-/
 
 @[expose] public section
 

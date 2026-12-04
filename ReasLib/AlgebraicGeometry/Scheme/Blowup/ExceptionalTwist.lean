@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Rees
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 
+/-!
+# Twists along the exceptional divisor of a blowup
+
+This module collects the ingredients for studying powers of the exceptional
+ideal and their derived direct images along the blowup. It re-exports the Rees
+construction, the ideal sheaf of an effective Cartier divisor, multiplication
+of tensor powers, and derived functors for sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory TopologicalSpace

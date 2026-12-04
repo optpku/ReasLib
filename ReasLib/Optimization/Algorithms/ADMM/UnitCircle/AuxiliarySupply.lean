@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.StateSignals
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagSupplyInner
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.SupplySeparation
 import Mathlib.Tactic.Linarith
+
+/-!
+# Fourier representation of the auxiliary ADMM supply
+
+For discounted square-summable auxiliary histories, the real supply of each
+block equals the sum of complex pairings between the normal coordinates and
+the lag-filtered position coordinates. The squared norms of the scalar
+differences also sum to the weighted real residual energy.
+
+A positive-semidefinite lower bound for the unit-circle symbol makes the
+discounted auxiliary supply plus the weighted residual-energy term nonpositive.
+-/
 
 @[expose] public section
 

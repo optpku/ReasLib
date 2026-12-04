@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Pivot selection for a negative-curvature direction
+
+A pivot minimizes the difference between the corresponding diagonal entries
+of the factorization and its diagonal correction. A nonnegative minimum
+score records a stop. A negative score carries a candidate direction solving
+`Lᵀ d = eₜ`, where `eₜ` is the coordinate vector at the selected pivot.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear
+  Programming* (2006), Chapter 3
+-/
 
 @[expose] public section
 

@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomDirectImage
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 
+/-!
+# The site projection for étale restriction along an open immersion
+
+For an open immersion `j : X ⟶ Y` and an étale object `V` over `Y`,
+`siteProjection` is the projection `V ×[Y] X ⟶ V`, viewed as a morphism
+in the small étale site of `Y`. The module sets up this map for comparisons
+involving local Hom and extension by zero for sheaves of modules.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

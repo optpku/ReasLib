@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Function
@@ -12,6 +18,22 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Composition of convex functions
+
+A convex nondecreasing outer function composed with a convex inner function
+is convex when the inner image lies in the outer convexity domain. In the
+real-valued case, monotonicity on the image itself suffices. For functions
+with extended-real values above negative infinity, the module also proves
+convexity of the composed real-height epigraph when the outer function is
+finite and nondecreasing on the convex hull of the inner function's finite
+range and is extended to send positive infinity to positive infinity.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization* (2nd ed., 2018), Chapter 3.
+-/
 
 namespace ConvexOn
 

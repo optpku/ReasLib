@@ -8,6 +8,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineSpace
 
+/-!
+# Elementary shears of affine space
+
+An elementary shear of affine space over a field adds the monomial `x_j ^ d` to
+the `i`th coordinate and fixes every other coordinate. The module also defines
+the endomorphism that subtracts the same monomial. When the two indices are
+distinct, the shear fixes the coordinate used in the monomial, so subtraction
+gives its inverse.
+-/
+
 @[expose] public section
 
 open CategoryTheory

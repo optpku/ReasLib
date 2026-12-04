@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,15 @@ public import ReasLib.Analysis.Seminorm.Equivalence
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Pi
+
+/-!
+# A contracting matrix for DFP
+
+The matrix acts on a real coordinate pair by sending it to
+`(-(1 / 9) * x₀ + (2 / 3) * x₁, 0)`. The weighted sum of absolute values
+`|x₀| + 2 * |x₁|` lies between the sup norm and three times the sup norm.
+In this weighted norm the matrix contracts by a factor of at most `1 / 3`.
+-/
 
 public section
 

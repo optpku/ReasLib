@@ -9,6 +9,18 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearSheafHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ModuleRestrictionIso
 
+/-!
+# Central scalar restriction and local Hom
+
+A central ring map from a commutative ring `A` to `R` induces a central map
+to the opposite ring. Restriction along the original map makes multiplication
+by each element of `R` an `A`-linear endomorphism. Precomposing with these
+endomorphisms gives the local Hom operators on `A`-linear maps.
+
+Restriction of scalars for sheaves applies the module restriction to each
+object of the small étale site, keeping the same sections and restriction maps.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

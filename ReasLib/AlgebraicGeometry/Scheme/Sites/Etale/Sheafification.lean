@@ -13,6 +13,19 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 
+/-!
+# Local sheafification on étale test sites
+
+For a presheaf of sets on schemes over a base, each test scheme gives a local
+sheaf by restriction to its small étale site and sheafification there. Evaluating
+at the identity object gives sections with restriction maps along morphisms of
+test schemes. A presheaf map into a big étale sheaf induces maps from these
+local sections that agree with the original map on presheaf sections.
+
+The module also proves continuity of the small étale test functors and the
+inclusion of the étale slice topology in the fppf slice topology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

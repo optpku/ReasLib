@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.InfinitePi
+
+/-!
+# Independence under measure-preserving pullback
+
+Composing random variables with a measure-preserving map preserves their
+independence. The module proves this for a pair and for a jointly independent
+indexed family. The measure-preserving property identifies the probabilities
+of the original events and their pullbacks, including finite intersections.
+-/
 
 public section
 

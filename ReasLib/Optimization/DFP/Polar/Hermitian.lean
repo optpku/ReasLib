@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.Polar.Recurrence
+
+/-!
+# Symmetry of the polar matrix recurrence
+
+The factored matrix correction preserves symmetry. Its multiplicative
+part is a congruence by the rank-one factor, and its additive part is a
+symmetric outer product. The rotation into the next polar frame also
+acts by congruence. Starting from the symmetric initial matrix, the two
+stages of each cycle therefore preserve symmetry at every even index.
+-/
 
 public section
 

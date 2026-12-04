@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeHom.Presheaf
 
+/-!
+# The terminal finite étale scheme over a base
+
+For a scheme `X`, `finiteEtaleTerminal X` is the identity of `X` viewed as a finite
+étale scheme over `X`. It is terminal in that category because every object has a
+unique morphism to it over `X`, given by its structure morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

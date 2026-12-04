@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 
+/-!
+# Scalar actions on scheme cohomology
+
+This module re-exports the global-sections approach to scheme cohomology,
+including the canonical action of the ring of global functions. A morphism
+`X ⟶ Spec R` gives an `R`-module structure by restriction of scalars along
+the induced map from `R` to the ring of global functions on `X`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

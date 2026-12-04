@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.Module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 
+/-!
+# Module categories for spaces-étale augmentations
+
+This module re-exports the module framework for an augmentation of a simplicial algebraic space
+on the spaces-étale sites. It also re-exports the abelian category structure for sheaves of
+modules on ringed sites and the Grothendieck abelian structure for commutative ring-sheaf
+presentations under the sheafification hypotheses.
+-/
+
 @[expose] public section
 
 open CategoryTheory

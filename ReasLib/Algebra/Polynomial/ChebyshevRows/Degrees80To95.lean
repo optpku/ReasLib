@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -7,6 +8,14 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Data.Int.Notation
+
+/-!
+# First-kind Chebyshev coefficients in degrees 80 to 95
+
+This module tabulates the integer coefficients of the first-kind Chebyshev
+polynomials `T_80` through `T_95`. Each row lists coefficients in
+ascending powers, including zeros at powers of parity opposite to the degree.
+-/
 
 @[expose] public section
 

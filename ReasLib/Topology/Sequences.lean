@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,19 @@ module
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Data.Fintype.Pigeonhole
+
+/-!
+# Subsequences and sequential continuity
+
+A subsequential limit gives a filter cluster point, and a unique subsequential
+limit implies convergence for sequences in a sequentially compact set.
+For a sequence of real-valued functions bounded pointwise on a countable set,
+a single subsequence converges at every point of that set.
+
+The module also characterizes sequential spaces through continuity of maps
+and gives sequence tests for continuity on subspaces, including tests using
+coordinatewise convergence on subspaces of products.
+-/
 
 public section
 

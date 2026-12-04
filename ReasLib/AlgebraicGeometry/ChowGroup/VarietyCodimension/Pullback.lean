@@ -24,6 +24,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.ProjectiveProper
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 
+/-!
+# Graphs for pullback on codimension Chow groups
+
+For a morphism of schemes over a field, `graph` identifies its graph with a
+morphism from the source scheme to the underlying scheme of the product.
+The imports bring together the cycle intersections, exterior products, and
+Chow group operations used in the graph construction of pullback.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

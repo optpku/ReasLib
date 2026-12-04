@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.InformationTheory.Coding.PrefixCode
@@ -7,6 +13,21 @@ import Mathlib.InformationTheory.Coding.KraftMcMillan
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.NthRewrite
 import Mathlib.Tactic.Positivity
+
+/-!
+# Kraft's inequality and its converse
+
+For a finite prefix code over an alphabet of size `b ≥ 2`, the sum of
+`b⁻ˡ` over codewords of length `l` is at most one. Conversely, any
+finite family of natural-number lengths satisfying this bound can be
+realized by a prefix code with exactly those lengths. The construction
+packs disjoint intervals whose sizes are powers of the radix and reads
+their positions in base `b`. Both results are specialized to binary codes.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
+-/
 
 public section
 

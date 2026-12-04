@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionMultiplierBounds
@@ -9,6 +15,18 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Energy descent for corrected LALM
+
+On an admissible corrected prefix, Taylor bounds along the base and correction
+segments control the objective and nonlinear constraint remainders. These bounds
+give fixed-multiplier augmented Lagrangian descent by half the proximal coefficient
+times the squared base step. The multiplier update adds its squared increment divided
+by the penalty. With the prescribed parameters, the positive-index Lyapunov values
+decrease by a quarter of the proximal coefficient times the squared base step and
+have a uniform lower bound.
+-/
 
 public section
 

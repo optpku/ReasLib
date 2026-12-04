@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.NoncommRing
+
+/-!
+# Finite summation by parts
+
+The forward difference of a product of two ring-valued sequences splits into two
+terms with the factors in their original order. Summing this identity over
+`Finset.range N` telescopes to the difference of the endpoint products.
+Rearranging gives summation by parts, transferring the forward difference from
+the first factor to the second and shifting the first factor by one index.
+-/
 
 open scoped BigOperators
 

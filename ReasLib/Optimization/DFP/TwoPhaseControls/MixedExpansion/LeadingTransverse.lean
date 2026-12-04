@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion
@@ -7,6 +13,17 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Leading transverse increment on the weighted mixed path
+
+On the path with control `b = ε` and radius `r = ε ^ 2`, the recovered
+shape and high-scale increments divided by `ε ^ 3` converge to
+`((6 * J - P + 348) / 9, 8)` for fixed input coefficients `(P, J)`.
+The uniform quadratic radius remainders control the error under this
+substitution. The limiting affine map fixes `(198 / 5, 8)` and its
+derivative has rows `(-1 / 9, 2 / 3)` and `(0, 0)`.
+-/
 
 public section
 

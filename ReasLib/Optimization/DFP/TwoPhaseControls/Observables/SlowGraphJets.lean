@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CoordinateSmoothness
@@ -9,6 +15,16 @@ import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.SlowGraphRemainder
 import ReasLib.Optimization.DFP.TwoPhaseControls.FrameAngleJet
 import ReasLib.Optimization.DFP.TwoPhaseControls.EndpointAngleJet
 import ReasLib.Optimization.DFP.TwoPhaseControls.NormJet
+
+/-!
+# Observable Taylor jets along the polynomial slow graph
+
+For each of the thirteen real observable coordinates, this module gives a
+polynomial model and a certified truncation order at zero. The orders
+range from three to eight. Coordinatewise asymptotic remainder estimates
+and smoothness identify the finite Taylor jets of the observables with
+those of the corresponding models.
+-/
 
 public section
 

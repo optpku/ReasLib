@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Cover.Family
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Smooth
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.EtaleNeighborhood
 
+/-!
+# Smooth covering families and the étale site
+
+This module reexports the étale precoverage and topologies, along with the
+smooth covering predicate and the construction that presents a scheme cover
+as a family of arrows with a common target. Its smoothness imports also expose
+étale neighborhoods, slicing by separable points, and closed points on smooth
+schemes over fields.
+-/
+
 @[expose] public section
 
 universe u v

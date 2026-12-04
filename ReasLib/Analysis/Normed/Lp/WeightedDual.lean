@@ -16,6 +16,21 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+/-!
+# Dual norms on weighted ℓ² products
+
+On a finite product of real normed spaces with positive weights, rescaling
+each factor functional by the inverse square root of its weight realizes
+the weighted pairing on the ordinary ℓ² product. Its dual norm is the
+supremum of the absolute pairing on the weighted unit ball. For continuous
+factor functionals, the squared dual norm is the sum of their squared dual
+norms divided by the corresponding weights.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 1.
+-/
+
 open scoped BigOperators
 
 @[expose] public section

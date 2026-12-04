@@ -11,6 +11,17 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+/-!
+# Inverse images of constant abelian sheaves
+
+For a continuous functor of sites that sends a chosen terminal object to a terminal object,
+`CategoryTheory.Functor.constantSheafPullbackIso` identifies the inverse image of the
+constant sheaf associated to an abelian group with the constant sheaf associated to the
+same group on the target site. The comparison uses uniqueness of left adjoints: the
+composite of the constant sheaf and inverse image functors is left adjoint to evaluation
+at the image terminal object, as is the constant sheaf functor on the target site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian

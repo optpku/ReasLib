@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.Total
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 public import ReasLib.RingTheory.Catenary.Field
 
+/-!
+# Imports for Gysin theory of smooth schemes
+
+This module re-exports the bivariant and scheme-over-a-field modules for smooth
+morphisms. It also brings together relative cycles, total Chow groups, and the
+imports for exterior products and cap products over a Dedekind base.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

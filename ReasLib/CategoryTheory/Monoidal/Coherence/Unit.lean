@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+/-!
+# Braiding and multiplication of the tensor unit
+
+In a braided monoidal category, the left unitor at the tensor unit gives a canonical
+multiplication from the tensor square of the unit to the unit. The theorem
+`braiding_unit_mul` shows that swapping the two tensor factors by the braiding before
+applying this multiplication gives the same morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,17 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
 public import ReasLib.Optimization.DFP.Iteration
 public import ReasLib.Optimization.DFP.Polar.CycleFamily
+
+/-!
+# The prescribed polar DFP recurrence
+
+A starting index and a parameter of the limiting two-cycle determine the
+inverse cube-root scales, unreduced angles, and alternating Hessian matrices
+in rotating planar coordinates. The even gradient multiplier is one, and
+the odd multiplier uses exponential feedback with a cubic scale factor and
+the current even amplitude. The recurrence defines the corresponding chord
+and gradient-difference directions, radial ratios, and secant pairings.
+-/
 
 public section
 

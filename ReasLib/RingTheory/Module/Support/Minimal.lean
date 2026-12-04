@@ -11,6 +11,15 @@ public import ReasLib.RingTheory.Ideal.AssociatedPrime.Regular
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Support
 public import ReasLib.RingTheory.Module.Support.PrimeSpan
 
+/-!
+# Minimal points of module support
+
+This module reexports the comparison of minimal support points with associated
+primes, the prime-avoidance criterion for an ideal to contain an element acting
+regularly on a module, and results bounding depth by support dimension. It also
+reexports the prime-span module for localized modules.
+-/
+
 @[expose] public section
 
 universe u v

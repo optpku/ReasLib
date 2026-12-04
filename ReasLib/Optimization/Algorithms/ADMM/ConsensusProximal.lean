@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Coordinate
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+
+/-!
+# Proximal updates for consensus ADMM
+
+For the unit-penalty consensus constraint `x = y`, the proximal centers for
+the first and second blocks are `y - dual` and `x + dual`, respectively.
+Completing the square shows that a proximal point at either center minimizes
+the corresponding block of the augmented objective. The term canceled in
+this comparison is finite, so the inequalities apply to extended-real costs.
+-/
 
 public section
 

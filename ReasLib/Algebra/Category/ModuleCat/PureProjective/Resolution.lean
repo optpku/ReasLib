@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.PureProjective.Presentation
 public import ReasLib.Algebra.Homology.ChainComplex.UniversallyExactResolution
 
+/-!
+# Pure projective resolutions
+
+A pure projective resolution of a module is a universally exact augmented chain
+complex whose terms are all pure projective. The constructor builds such a resolution
+from an augmented complex when the augmentation stays surjective and the augmented
+complex stays exact after tensoring with any module in the specified universe.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.RootGrowth
@@ -11,6 +17,23 @@ import Mathlib.Probability.Moments.ComplexMGF
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Taylor
 public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+
+/-!
+# Determining real probability laws from their moments
+
+A real probability law is moment determinate if it has finite absolute moments
+of every order and its sequence of raw moments uniquely identifies the law. An exponential moment of the absolute value yields
+both moment determinacy and a real-analytic characteristic function. The
+module derives determinacy from growth bounds on absolute moments and for
+bounded random variables.
+
+If conditioning on an event of positive probability preserves every moment of
+a moment-determinate variable, it also preserves the variable's law.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

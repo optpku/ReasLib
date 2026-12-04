@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -5,6 +11,18 @@ public import ReasLib.Data.EReal.Function
 public import ReasLib.Data.EReal.Operations
 public import ReasLib.Data.EReal.Reflection
 public import ReasLib.Analysis.Convex.Conjugate.InnerProduct
+
+/-!
+# Fenchel duality in minimization form
+
+For extended-real functions that exclude `−∞` from their range, the primal
+objective is `f + g` and the minimizing dual objective is
+`u ↦ f*(-u) + g*(u)`. For the composite objective `x ↦ f(x) + g(Lx)`, the
+dual uses the adjoint of the continuous linear map `L` and has objective
+`v ↦ f*(-L*v) + g*(v)`, where `L*` denotes the adjoint. In both formulations
+the optimal values are infima. Their sum gives the duality gap, with a
+separate zero convention when the infima are opposite infinities.
+-/
 
 @[expose] public section
 

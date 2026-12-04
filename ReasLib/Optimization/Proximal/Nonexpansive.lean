@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import Mathlib.Topology.Semicontinuity.Defs
 import Mathlib.Tactic.Linarith
+
+/-!
+# Firm nonexpansiveness of proximal points
+
+For a proper lower semicontinuous convex function on a real inner-product
+space, singleton proximal points `u` and `v` at inputs `x` and `y` satisfy
+`⟪x - y, u - v⟫ ≥ ‖u - v‖²`. The inequality follows from monotonicity of
+the convex subdifferential and implies `‖u - v‖ ≤ ‖x - y‖`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

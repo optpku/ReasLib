@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommIntrinsicDual
 public import ReasLib.CategoryTheory.Sites.Point.MorphismOfSites
 
+/-!
+# Transport of scalar restriction isomorphisms
+
+Given a ring homomorphism `h : A →+* B`, `restrictionIso` promotes an additive
+equivalence from a `B`-module to an `A`-module to a module isomorphism after
+restriction along `h`. The required compatibility says that the equivalence
+takes multiplication by `h a` to multiplication by `a`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.GeometricPoint

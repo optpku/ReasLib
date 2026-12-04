@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.AcceleratedDual
@@ -7,6 +13,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Rates for accelerated dual proximal gradient
+
+The Lagrange dual maximization gap equals the gap for the split minimization
+objective. A decreasing FISTA energy, combining a squared residual with
+the momentum-weighted gap, gives a bound of
+`2 L ‖y₀ - y⋆‖² / (k + 1)²` at positive indices. Strong convexity of the
+primal term transfers the dual gap bound to the squared distance from
+primal points recovered by argmax to a primal minimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 12.
+-/
 
 public section
 

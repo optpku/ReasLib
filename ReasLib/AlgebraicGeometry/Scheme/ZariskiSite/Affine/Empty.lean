@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover.Small
 
+/-!
+# The empty affine open in the small Zariski site
+
+For a scheme `X`, the empty open is affine, since it is the spectrum of the zero
+ring. `AffineZariski.empty X` packages the bottom open and its affineness as the
+canonical empty object of the small affine Zariski site of `X`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

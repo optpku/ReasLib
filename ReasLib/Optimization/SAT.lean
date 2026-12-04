@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -7,6 +13,23 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Basic.Real.Basic
 public import ReasLib.Optimization.Problems.Decision
+
+/-!
+# Boolean satisfiability and linear clause inequalities
+
+A satisfiability instance is a finite family of clauses of positive and
+negative literals. A Boolean assignment satisfies a clause when at
+least one literal is true. For its binary integer encoding, the number
+of true literals is the signed clause objective plus the number of
+negative literals. Thus the clause is satisfied exactly when the signed
+objective is at least one minus that count. The module packages SAT as
+a decision problem whose size counts variables, clauses, and literal
+occurrences.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 2.5.
+-/
 
 open scoped BigOperators
 

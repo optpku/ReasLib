@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.ResidualDataChartGerm
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeQuadraticTransport
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
+
+/-!
+# Independent-radius bridge for the low gradient factor
+
+After the substitution `r = ε ^ 2`, equality of the first-leg spectral and
+gradient factors in the two normal forms identifies the removable second-leg
+low gradient factor with the independent-radius low gradient coordinate. If
+the first-factor equalities hold near zero and the removable factor is continuous
+there, it inherits the quadratic germ of the substituted path.
+-/
 
 public section
 

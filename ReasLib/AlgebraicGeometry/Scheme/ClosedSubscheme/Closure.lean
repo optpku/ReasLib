@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Restrict
 public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+/-!
+# Scheme-theoretic closure of an open subscheme
+
+The scheme-theoretic closure of an open subscheme `U` of `X` is cut out by the
+kernel ideal sheaf of the open immersion `U ⟶ X`. For another open subscheme
+`V`, the same construction applied to `U ∩ V ⟶ V` gives the closure inside `V`.
+
+The predicate `schemeTheoreticallyDense U` requires that the defining ideal
+of this relative closure vanish for every open `V`.
+-/
+
 @[expose] public section
 
 namespace AlgebraicGeometry

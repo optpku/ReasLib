@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Category.Grp.Ulift
 public import Mathlib.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import ReasLib.RepresentationTheory.Continuous.TopRep
 
+/-!
+# Continuous cohomology as an abelian group
+
+`ContinuousCohomology.abelian` packages the degree-`n` continuous cohomology
+of a topological integral representation as an additive commutative group in
+a larger universe. For a fixed topological group, a morphism of coefficient
+representations induces an additive homomorphism between these groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

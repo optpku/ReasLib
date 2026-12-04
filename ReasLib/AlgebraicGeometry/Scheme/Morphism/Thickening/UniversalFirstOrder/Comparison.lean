@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.Rebase
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.UniversalFirstOrder
 
+/-!
+# Imports for comparing first-order thickenings over different bases
+
+This module re-exports the functor that rebases thickenings by postcomposition
+and the lifting property of universal first-order thickenings. Together they
+express the comparison of a first-order thickening over one base with a
+universal one over another, given a map between the bases and a compatible map
+of the closed subschemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

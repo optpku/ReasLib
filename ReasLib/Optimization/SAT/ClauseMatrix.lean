@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.SAT
@@ -5,6 +11,21 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Mul
 import all ReasLib.Optimization.SAT
+
+/-!
+# Signed clause matrices for SAT
+
+Each row of a signed integer matrix encodes a clause, with entries `1` and
+`-1` marking positive and negative literals. The inequality bound for a row
+is one minus its negative-entry count. In the other direction a SAT instance
+gives a signed occurrence matrix whose product with an integer vector
+evaluates the clause objectives.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 2.5.
+-/
 
 public section
 

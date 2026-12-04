@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+
+/-!
+# Bundling bounded linear maps
+
+Turning a function with an `IsBoundedLinearMap` witness into a
+`ContinuousLinearMap` preserves its values. Bundling the underlying function
+of an existing continuous linear map with its bounded-linearity witness
+recovers that map.
+-/
 
 public section
 

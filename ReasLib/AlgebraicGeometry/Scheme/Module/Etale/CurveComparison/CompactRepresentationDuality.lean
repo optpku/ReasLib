@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactModuleDuality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AmbientDiscreteCohomology
 
+/-!
+# Duality for compact representations
+
+This module re-exports compact module duality over finite commutative coefficient
+rings and ambient cohomology for discrete representations of topological groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Action.ModuleCat Opposite

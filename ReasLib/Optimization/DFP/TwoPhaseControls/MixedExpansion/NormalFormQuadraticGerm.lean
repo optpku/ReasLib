@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Upstream attribution: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930bdd002f0c0e42b9d112ad821cb/README.md (formalization author).
@@ -11,6 +12,18 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet
 import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondQuadraticGerm
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
+
+/-!
+# Quadratic germs of the independent-radius DFP normal form
+
+The recovered shape is the ratio of the high spectral factor times the
+squared high gradient factor to the corresponding low product. The four
+component germs determine its linear and quadratic coefficients at zero,
+where the shape has value two.
+
+Substituting the second-leg factor germs gives explicit quadratic germs for
+the recovered radius, shape, and high scale for every mixed parameter triple.
+-/
 
 public section
 

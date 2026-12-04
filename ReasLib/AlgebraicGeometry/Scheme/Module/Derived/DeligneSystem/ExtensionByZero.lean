@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Comp
 public import ReasLib.CategoryTheory.Pro.HomColimit
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
+/-!
+# Morphisms from a Deligne pro-object
+
+For a positive sequential system of bounded coherent complexes,
+`proHomColimitEquiv` identifies maps from its pro-object to a constant
+bounded coherent complex with the filtered colimit of maps from the
+individual stages. This gives the Hom calculation for pro-objects
+used to model extension by zero along an open immersion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite

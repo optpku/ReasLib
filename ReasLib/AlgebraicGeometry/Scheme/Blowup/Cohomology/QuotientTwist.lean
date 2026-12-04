@@ -21,6 +21,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection.Tensor
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.CartierTwist
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject.Pullback
 
+/-!
+# Ideal powers and Cartier twists on blowups
+
+This module re-exports Cartier twists on blowups, the graded algebra of tensor
+powers of an invertible sheaf, and canonical sections for differences of effective
+Cartier divisors. Its module-theoretic imports include multiplication from a
+tensor product with an ideal power onto the corresponding ideal-power submodule.
+The cohomology imports provide global sections and derived affine base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory

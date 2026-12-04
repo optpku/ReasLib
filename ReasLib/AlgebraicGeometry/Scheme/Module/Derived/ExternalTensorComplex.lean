@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Homology.HomologicalComplex
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Kunneth
 
+/-!
+# External tensor products of complexes
+
+This module collects homological complexes, perfect complexes, and the scheme
+Künneth interface for two schemes over a common base. An external derived
+tensor product on the fiber product is formed by pulling the two complexes
+back along the projections and tensoring them there.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

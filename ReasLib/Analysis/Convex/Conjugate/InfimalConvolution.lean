@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -8,6 +14,21 @@ public import ReasLib.Analysis.Convex.Conjugate.FenchelMoreau
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Topology.Instances.EReal.Function
 public import ReasLib.Data.EReal.Infimum
+
+/-!
+# Fenchel conjugation and infimal convolution
+
+The conjugate of an infimal convolution is the sum of the conjugates for
+functions that never take negative infinity. For a proper convex
+extended-real function and an everywhere finite convex summand, the
+conjugate of the sum is the infimal convolution of the conjugates. The module
+also uses biconjugation to recover an everywhere finite convex infimal
+convolution from the sum of the conjugates via the bidual evaluation map.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

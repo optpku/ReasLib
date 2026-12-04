@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ClosedSubset
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 
+/-!
+# Derived modules with quasi-coherent cohomology supported on a closed subset
+
+For a scheme `X` and a closed subset `T`, `DerivedQCoh.SupportedOn X T` is the full
+subcategory of derived modules supported on `T` whose cohomology sheaves are quasi-coherent.
+The defining property `quasiCoherentOnSupport` tests quasi-coherence after applying the
+inclusion into the ambient derived category of `𝒪_X`-modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Normal equations for nonlinear least squares
+
+The Gauss–Newton step solves the normal equation with matrix `Jᵀ J` and
+right-hand side `-Jᵀ r`. The Levenberg–Marquardt equation adds `μ I` to
+the matrix, so positive damping yields a step given by the inverse
+regularized matrix applied to the negative gradient.
+
+The Gauss–Newton linear error coefficient is the product of the Euclidean
+operator norms of the inverse Gram matrix and the residual-weighted Hessian
+correction at the reference point. It vanishes when the residual is zero
+there.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Sections 7.2 and 7.3.
+-/
 
 @[expose] public section
 

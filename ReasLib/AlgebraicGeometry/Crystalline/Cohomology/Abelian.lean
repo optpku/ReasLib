@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality.Abelian
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 
+/-!
+# Abelian sheaves and derived sections for crystalline cohomology
+
+This module reexports the functoriality interface for abelian sheaves on
+crystalline sites along with derived sections on a site. The latter sends an
+abelian sheaf to its bounded-below derived sections at a chosen object.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

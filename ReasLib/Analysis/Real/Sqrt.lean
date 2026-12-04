@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen, Wanli Ma, Zhiyan Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -11,6 +17,27 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+
+/-!
+# Square-root estimates and scalar identities
+
+On the nonnegative reals, the square-root map satisfies
+`|√x - √y| ≤ √|x - y|`, giving uniform continuity. It is Lipschitz on
+`[1, ∞)` and fails to be Lipschitz on `[0, ∞)` or `[0, 1]`.
+
+The module also gives attained upper bounds for a scalar barrier objective
+and its semicircle variant, verifies radical formulas for roots of scalar
+equations, and converts square-root rate bounds to iteration bounds.
+Product and quotient identities simplify expressions involving square roots
+of nonnegative or positive reals.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 4, 6, 8, and 10.
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Sections 3.4 and 7.5.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 6.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 12.
+-/
 
 @[expose] public section
 

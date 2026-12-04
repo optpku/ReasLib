@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
 public import ReasLib.RingTheory.AdicCompletion.CompleteModule
 public import ReasLib.RingTheory.Topology.Adic.InverseLimit
 
+/-!
+# The completed scalar action on the limit of sections
+
+The global sections of the stages of a coherent formal module form an inverse
+system of `A`-modules. If its limit is `I`-adically complete,
+`sectionsLimitCompletedModule` equips that limit with its canonical module
+structure over the `I`-adic completion of `A`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.Subgradient.FiniteSum
@@ -6,6 +12,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Real.Sqrt
+
+/-!
+# Rates for finite-sum stochastic projected subgradient
+
+For the sampled finite-sum method with the diameter-based step-size rule, a
+bound on the stochastic oracle gives an expected running-best objective gap
+of at most `δ B √(2 Θ) / √(k + 2)` for `k ≥ 2`. Here `Θ` bounds half
+the squared diameter of the feasible set and `B = √m · √(∑ i, (L i)²)`
+combines the component bounds.
+
+Solving this estimate for the iteration index gives a sufficient iteration
+count for any positive target gap `ε`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 namespace FiniteSumStochasticSubgradient
 

@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+
+/-!
+# Unique decompositions in pointwise sums of sets
+
+For nonempty subsets `C` and `D` of an additive commutative group, every element
+of `C + D` has a unique expression as a sum of one element from each set if and
+only if `(C - C) ∩ (D - D) = {0}`. The criterion follows by rearranging an
+equality between two sums as an equality between a difference from each set.
+-/
 
 public section
 

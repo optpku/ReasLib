@@ -12,6 +12,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Effectivity.Local
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PointsOver
 
+/-!
+# Imports for effective descent and finite locally free morphisms
+
+This module collects local criteria for effectivity of scheme descent data
+and operations on finite locally free morphisms. It also reexports points
+lying over a given base point, affine schemes, and algebraically closed fields.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

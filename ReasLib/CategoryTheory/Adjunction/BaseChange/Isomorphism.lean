@@ -8,6 +8,16 @@ module
 
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
+/-!
+# Invertibility of the mate of a right-adjoint square
+
+For adjunctions `L ⊣ R` and `L' ⊣ R'`, the mate of a comparison
+`R ⋙ G ⟶ H ⋙ R'` is a comparison `G ⋙ L' ⟶ L ⋙ H`.
+The theorem `CategoryTheory.DerivedBaseChange.mapOfRight_isIso` shows that
+the mate is invertible when the original comparison, the unit of `L ⊣ R`,
+and the counit of `L' ⊣ R'` are invertible.
+-/
+
 @[expose] public section
 
 open CategoryTheory

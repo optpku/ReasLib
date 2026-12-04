@@ -10,6 +10,14 @@ public import Mathlib.Algebra.Algebra.Prod
 public import Mathlib.RingTheory.LocalRing.Pullback
 public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Section
 
+/-!
+# Imports for operations with dual numbers
+
+This module re-exports algebra structures on products and results about pullbacks of local
+rings. It also exposes the section of the dual-number projection in Artinian local algebras,
+given by the inclusion of constant coefficients.
+-/
+
 @[expose] public section
 
 open CategoryTheory Functor

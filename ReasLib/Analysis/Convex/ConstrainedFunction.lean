@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
@@ -5,6 +11,23 @@ public import ReasLib.Order.Minimizer
 public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Data.Set.Piecewise
 public import Mathlib.Order.Filter.Extr
+
+/-!
+# Extended-real objectives for constrained minimization
+
+The constrained objective agrees with the original function on the feasible set
+and takes the value `⊤` outside it. When the function avoids `⊥` off the feasible
+set, this construction agrees with adding the extended indicator.
+
+The module identifies the effective domain and real epigraph of the resulting
+function and proves convexity for a convex function and feasible set. If the
+feasible set meets the effective domain, the global minimizers of the extension
+are precisely the feasible minimizers of the original objective.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 3.
+-/
 
 @[expose] public section
 

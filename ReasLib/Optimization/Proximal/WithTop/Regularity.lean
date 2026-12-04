@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 import Mathlib.Analysis.Normed.Group.Bounded
@@ -9,6 +15,18 @@ public import ReasLib.Optimization.Proximal.WithTop
 public import ReasLib.Topology.Semicontinuity.WithTop
 import Mathlib.Topology.Maps.Proper.Basic
 import ReasLib.Topology.Semicontinuity.CompactMinimizers
+
+/-!
+# Regularity of proximal sets and Moreau envelopes
+
+For a proper lower-semicontinuous function bounded below on a proper normed
+group, a positive quadratic coefficient gives compact finite sublevels and
+a nonempty compact proximal set. In Euclidean space the Moreau envelope is
+finite and jointly continuous in the center and positive time. The module
+also proves convergence of the original function values along convergent
+proximal minimizers when the centers and nonnegative penalty coefficients
+are uniformly bounded.
+-/
 
 public section
 

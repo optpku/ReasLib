@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagSupplyPairing
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.DiscountedLagSupply
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LagOperator
+
+/-!
+# Inner-product identities for discounted lag supplies
+
+For discounted square-summable point and normal sequences, the real supply
+summed over time equals a complex inner product on bilateral square-summable
+sequences. For one coordinate and one lag, the inner product pairs the normal
+with the weighted backward and forward differences of the point. Summing
+over coordinates gives the vector lag identity, and including the zero-lag
+pairing and all weighted differences gives the identity for the full block
+lag operator.
+-/
 
 public section
 

@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Logic.Equiv.Sum
+
+/-!
+# Subset reducibility of square matrices
+
+A finite square matrix is subset reducible when a nonempty proper subset of
+indices has zero entries in its rows at every column outside the subset.
+This is equivalent to block upper triangularity after ordering the complement
+first and applying the same reindexing to rows and columns. Subset
+irreducibility is the negation of this condition.
+-/
 
 @[expose] public section
 

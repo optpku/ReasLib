@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
 
+/-!
+# Morphisms of étale neighbourhoods
+
+This module re-exports the category of étale neighbourhoods of a point and its
+elementary full subcategory. The imported morphism API expresses a refinement
+as a morphism over the base taking the chosen point of the refining neighbourhood
+to the chosen point of the target.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

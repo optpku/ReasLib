@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.IsoOverOpen.PuncturedStalk.FiniteFamily
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.FiniteNormalizedSequenceSupport
 
+/-!
+# Finite families of punctured stalks and normalized blowups
+
+This module re-exports base change at the punctured stalks of a finite family of closed points
+for morphisms of finite presentation that are isomorphisms over a fixed open. It also re-exports
+support for finite sequences of normalized blowups.
+-/
+
 @[expose] public section
 
 open CategoryTheory

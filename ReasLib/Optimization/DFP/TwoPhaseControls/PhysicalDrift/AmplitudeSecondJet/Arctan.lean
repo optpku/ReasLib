@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
@@ -8,6 +9,15 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeSecondJet.Converse
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+
+/-!
+# Quadratic germs under arctangent
+
+If a real path is three times continuously differentiable at zero and its
+quadratic germ has zero constant term, composing it with arctangent
+preserves the linear and quadratic coefficients. The result applies to
+local angle coordinates that vanish at the base point.
+-/
 
 public section
 

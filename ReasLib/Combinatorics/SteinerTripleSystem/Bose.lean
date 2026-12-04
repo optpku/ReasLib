@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Tactic
 public import Mathlib.Data.ZMod.Basic
 public import ReasLib.Combinatorics.SteinerTripleSystem
+
+/-!
+# The Bose construction of Steiner triple systems
+
+The point set is `ZMod (2 * k + 1) × Fin 3`. A vertical block uses all three
+colors at one cyclic coordinate. A slanted block uses two distinct points of the
+same color and their cyclic midpoint in the next color. The midpoint is unique
+because two is invertible modulo `2 * k + 1`.
+
+Each block has three points and each pair of distinct points belongs to exactly
+one block. This gives a Steiner triple system of order `6 * k + 3`.
+-/
 
 public section
 

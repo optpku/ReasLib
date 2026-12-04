@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
+/-!
+# Ample invertible sheaves and separated morphisms
+
+This module re-exports the framework for ampleness of invertible module sheaves, which uses
+nonvanishing opens and affine neighborhoods. It also re-exports separated morphisms of schemes,
+characterized by their diagonals being closed immersions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -19,6 +19,17 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Types
 
+/-!
+# Strictly henselized fibers and étale cohomology
+
+At a geometric point of the base, the strictly henselized fiber is obtained by
+pulling back the scheme morphism along the spectrum of a chosen strict
+henselization of the local ring. This module defines the projection back to the
+source, inverse image along that projection for abelian étale sheaves and
+derived objects, and derived étale global sections on the fiber. These are the
+constructions on the fiber used in the study of higher direct image stalks.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -6,6 +12,20 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Cocoercivity of sums of adjoint composites
+
+`ContinuousLinearMap.adjointCompSum` forms the finite sum of the composites
+`Lᵢ* ∘ Tᵢ ∘ Lᵢ` on a real Hilbert space. For a nonempty family with nonzero
+continuous linear maps `Lᵢ` into real Hilbert spaces and globally `βᵢ`-cocoercive
+maps `Tᵢ`, the sum is cocoercive with constant `1 / (∑ i, ‖Lᵢ‖² / βᵢ)`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 public section
 

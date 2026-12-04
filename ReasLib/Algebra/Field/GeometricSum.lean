@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Field.GeomSum
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Finite geometric sums over the reals
+
+For a real ratio `c ≠ 1`, `ReasLib.geometric_sum_closed_form` sums the powers
+of `c` from exponent `0) through `n` and gives the quotient
+`(1 - c ^ (n + 1)) / (1 - c)`.
+-/
 
 @[expose] public section
 

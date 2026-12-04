@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Constraints.LinearProblem
+
+/-!
+# Trust-region method with linear constraints
+
+The subproblem minimizes a quadratic model over steps whose trial points
+satisfy the linear constraints and whose coordinate infinity norms are at
+most the radius. The trajectory stops when the Euclidean norm of the selected
+step is within tolerance. At continuing stages, the ratio of actual to
+predicted reduction controls acceptance and the radius update, and a supplied
+relation governs the Hessian approximation.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 13.
+-/
 
 @[expose] public section
 

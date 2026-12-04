@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Coherent.Quasicoherent
 
+/-!
+# Upper shriek and coherent cohomology
+
+This module re-exports the compactification and derived functor interfaces used for
+upper shriek. It also exposes the inclusion of bounded-below derived objects with
+coherent cohomology into those with quasicoherent cohomology on a locally Noetherian
+scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

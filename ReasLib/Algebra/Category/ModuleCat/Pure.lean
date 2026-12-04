@@ -9,6 +9,14 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact
 
+/-!
+# Pure projective and pure injective modules
+
+Over a commutative ring, pure projective modules are those for which `Hom(P, -)` takes
+universally exact short complexes to short exact complexes. Pure injective modules satisfy
+the dual condition: `Hom(-, I)` gives a short exact complex with the arrows reversed.
+-/
+
 @[expose] public section
 
 open CategoryTheory

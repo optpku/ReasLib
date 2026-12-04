@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.Antisymmetric
 public import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.Linarith
+
+/-!
+# Ohm's law and electrical potentials
+
+A potential determines current by dividing voltage differences by
+resistance at distinct vertices, with zero current on the diagonal. The
+module also defines current by multiplying voltage differences by
+conductance. An electrical potential satisfies the flow conditions for
+its induced current, including conservation at vertices outside the
+boundary.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

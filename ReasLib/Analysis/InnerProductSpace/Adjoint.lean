@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
+
+/-!
+# Adjoint identities and norm estimates
+
+The operator norm of a real Hilbert space operator `T` is the square root
+of the norm of `T†T`, and `TT†` has the same range closure as `T`.
+In the Hilbert direct sum, the orthogonal complement of the graph of `T`
+consists of the pairs `(x, y)` satisfying `x + T† y = 0`.
+
+A positive lower bound for an operator transfers to its adjoint on the
+operator's range. A lower bound `c` for the adjoint also gives a preimage
+of each `b` in the adjoint range with norm at most `‖b‖ / c`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 2, for the norm, range closure,
+  and graph identities.
+-/
 
 public section
 

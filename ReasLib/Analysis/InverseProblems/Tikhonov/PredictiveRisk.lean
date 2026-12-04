@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -13,6 +14,24 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Scalar Tikhonov predictive risk
+
+The nonsaturated predictive-risk profile combines a bias term proportional to
+`α ^ ((q - 1) / p)` and a variance term proportional to
+`(σ² / n) * α ^ (-(1 / p))`. Kernel moments give the two coefficients.
+The source-condition profile instead has bias linear in `α`, with the squared
+source norm as its coefficient.
+
+`TikhonovPredictiveRisk.betaPred` scales as `(σ² / n) ^ (p / q)`. The
+module proves that it solves the predictive-risk root equation under the
+positivity assumptions on the coefficients, exponents, noise and sample size.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

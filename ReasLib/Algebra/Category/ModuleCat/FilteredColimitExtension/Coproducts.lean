@@ -13,6 +13,16 @@ public import Mathlib.Algebra.Module.Opposite
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+/-!
+# Coproduct-preserving right-exact functors on right modules
+
+For a ring `A` and a category `B` with coproducts, this module defines the
+full subcategory of right-exact functors from right `A`-modules to `B` that
+preserve coproducts. Right modules are viewed as left modules over the opposite
+ring, and coproduct preservation is expressed as preservation of colimits of
+discrete diagrams indexed by types in the module universe.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

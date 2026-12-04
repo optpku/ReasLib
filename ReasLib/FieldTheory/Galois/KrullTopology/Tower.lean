@@ -11,6 +11,20 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.FieldTheory.Galois.KrullTopology
 
+/-!
+# Short exact sequences of Galois groups in the Krull topology
+
+For a Galois extension `L/K` and a normal intermediate field `M`,
+`FieldExtension.galoisTowerIsShortExact` gives the short exact sequence
+`1 → Gal(L / M) → Gal(L / K) → Gal(M / K) → 1` of profinite groups.
+Inclusion is a closed embedding, and restriction to `M` is an open quotient map
+whose kernel is the subgroup fixing `M` pointwise.
+
+## References
+
+- [The Stacks Project, Fields, Infinite Galois theory (Tag 0BMM)](https://stacks.math.columbia.edu/tag/0BMM)
+-/
+
 @[expose] public section
 
 universe u v

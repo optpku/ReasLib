@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Distribution.AdmissibleTestField
 public import ReasLib.MeasureTheory.Measure.EuclideanDomain
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+
+/-!
+# Divergence of admissible test fields
+
+The divergence of a compactly supported `C¹` test field on an open
+Euclidean domain is the sum of the diagonal coordinate derivatives.
+Each summand is continuous and compactly supported, so the divergence
+has both properties and belongs to `L∞` for volume restricted to the
+domain. This allows it to be paired by integration with `L¹` functions
+in the definition of total variation.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 8.
+-/
 
 public section
 

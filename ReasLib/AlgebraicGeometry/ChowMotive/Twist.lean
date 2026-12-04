@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.ChowMotive
 public import ReasLib.AlgebraicGeometry.Correspondence.GradedCategory.Linear
 
+/-!
+# Degree invariance under a Tate twist
+
+In graded correspondences, the Hom degree uses the target Tate index
+minus the source Tate index. The lemma `twistDegree` shows that adding
+the same integer to both indices preserves this difference.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

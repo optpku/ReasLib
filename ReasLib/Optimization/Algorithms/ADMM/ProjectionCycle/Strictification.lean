@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.CoordinateStrictification
@@ -6,6 +12,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycleCompression
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+/-!
+# Making a projection cycle strict in both blocks
+
+At relaxation `0 < γ < 2`, a projection cycle with at least two phases,
+a nonzero phase residual, and one strict block admits a strict cycle at the
+same relaxation. A small orthogonal auxiliary component makes the other
+block strict while preserving the original strict inequalities.
+
+The joint span of the two perturbed phase families gives Euclidean
+coordinates of dimension at most twice the number of phases. The
+construction preserves a nonzero phase residual and any common orthogonal
+cyclic symmetry of the original data.
+-/
 
 public section
 

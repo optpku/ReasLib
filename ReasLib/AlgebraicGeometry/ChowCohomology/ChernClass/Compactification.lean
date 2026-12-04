@@ -20,6 +20,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Koszul
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 
+/-!
+# Imports for projective compactification and Chern classes
+
+This module re-exports material on vector bundles associated to finite
+locally free modules and their projective compactifications. It brings
+together pushforward and pullback for bivariant cospans, the Chow group
+projective-bundle formula, and the integral completion of nonnegative
+Chow cohomology. It also re-exports exterior powers, Koszul complexes,
+and derived categories of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

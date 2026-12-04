@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.ComparisonConstants
@@ -7,6 +13,17 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Multiplier increments in fixed-penalty LALM
+
+Subtracting adjacent perturbed stationarity identities expresses the
+constraint-gradient image of the multiplier increment in terms of the two steps,
+constraint linearization errors, and gradient changes. When both step segments
+lie in the regularity region and the step norms and current multiplier are
+bounded, the constraint-gradient lower bound controls the squared multiplier
+increment by the sum of the two squared step norms times an explicit constant.
+-/
 
 public section
 

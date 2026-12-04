@@ -11,6 +11,19 @@ public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.BaseChange
 
+/-!
+# Factorization diagrams for finite-type approximation
+
+Given morphisms `f : X ⟶ S` and `π : S ⟶ Si`, a
+`FiniteTypeApproximationDiagram f π` packages a factorization of `f ≫ π`
+through a scheme `W`. It is defined in the under-category of `X ⟶ Si`
+in the category of schemes over `Si`.
+
+When `π` is a projection from the vertex of a cone to a stage of an
+inverse system, `baseChangeCone` makes `X` the vertex of a cone over
+the diagram of pullbacks of `W` to the stages over `Si`.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

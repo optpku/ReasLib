@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.NumericalType
 
+/-!
+# Numerical type data
+
+This module re-exports `NumericalType`, which packages component multiplicities,
+weights and genera with a symmetric integral intersection matrix. Off-diagonal
+intersections are nonnegative and connect the components, and the matrix
+annihilates the multiplicity vector.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

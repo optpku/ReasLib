@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 
+/-!
+# The small étale topos of a scheme
+
+The small étale site of a scheme has étale schemes over it as objects and jointly
+surjective étale families as covers. The abbreviation `SmallEtaleTopos S`
+denotes the category of set-valued sheaves on this site for `S`, with the
+universe of the values left as a parameter.
+-/
+
 @[expose] public section
 
 universe u w

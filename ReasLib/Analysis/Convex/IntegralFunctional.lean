@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
@@ -11,6 +17,23 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import ReasLib.Analysis.Convex.EpigraphProjection
 import ReasLib.Topology.Semicontinuity.EReal
+
+/-!
+# Integral functionals on Hilbert-valued L² spaces
+
+A proper lower semicontinuous convex integrand on a separable real Hilbert
+space induces a proper lower semicontinuous convex functional on the
+space of square-integrable fields, provided the measure is finite or the
+integrand has minimum value zero at the origin.
+
+For finite measures, a continuous affine minorant provides an integrable
+lower bound along each field. Subtracting the minorant reduces the lower
+semicontinuity argument to Fatou's lemma for a nonnegative integrand.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 9.
+-/
 
 public section
 

@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Group.Defs
 import Lean.Elab.Tactic.Omega
+
+/-!
+# Repeated squaring in a monoid
+
+Starting from `(A, 1)`, each step squares the first component and multiplies
+the second component on the right by the old first component. After `k` steps,
+the two components are `A ^ (2 ^ k)` and `A ^ (2 ^ k - 1)`. The module gives
+the recursion equations and these power formulas both for the pair and for
+its individual components.
+-/
 
 @[expose] public section
 

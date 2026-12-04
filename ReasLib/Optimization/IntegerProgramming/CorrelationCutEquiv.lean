@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.CorrelationPolytope
 public import ReasLib.Optimization.IntegerProgramming.CutPolytope
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Linear equivalence of correlation and cut polytopes
+
+A symmetric `n × n` matrix determines edge coordinates on the complete graph with
+`n + 1` vertices. Edges to the extra vertex record the diagonal. Each other edge
+records the sum of its endpoint diagonal entries minus twice the corresponding
+off-diagonal entry. The resulting linear equivalence maps binary rank-one matrices
+to cut-incidence vectors and carries their convex hull to the cut polytope.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.10.2.
+-/
 
 @[expose] public section
 

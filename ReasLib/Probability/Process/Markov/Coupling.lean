@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Markov.Realization
 public import ReasLib.Probability.Kernel.Matrix
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+/-!
+# Markov couplings
+
+A coupling of a transition matrix realizes the associated chain in both
+coordinates under each starting pair. Success means that the probability
+of any disagreement at or after time `n` tends to zero, which also forces
+the disagreement probability at time `n` to vanish in the limit. Swapping
+the coordinates and their starting states preserves success. For an
+observable bounded in absolute value by `R`, its expected absolute
+difference across the two coordinates is bounded by `2 * R` times their
+disagreement probability.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 18.
+-/
 
 public section
 

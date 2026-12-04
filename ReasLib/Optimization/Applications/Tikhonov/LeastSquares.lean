@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Applications.Tikhonov.Quadratic
@@ -5,6 +11,19 @@ public import ReasLib.Analysis.Matrix.QuadraticAffine
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Tactic.Ring
+
+/-!
+# Tikhonov-regularized least squares
+
+For a real matrix `K`, data vector `d`, and real weight `α`, this module
+expresses `‖Kf - d‖² / 2 + α ‖f‖² / 2` as a quadratic-affine function
+of `f`. Its symmetric quadratic coefficient is `Kᵀ K + α I`, its
+linear coefficient is `-Kᵀ d`, and its constant is `‖d‖² / 2`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

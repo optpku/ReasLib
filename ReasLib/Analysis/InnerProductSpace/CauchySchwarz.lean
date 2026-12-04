@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+/-!
+# Equality in Cauchy–Schwarz
+
+In a real or complex inner product space, the norm of the inner product
+of two vectors equals the product of their norms exactly when the indexed
+pair of vectors is linearly dependent.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 universe u v
 

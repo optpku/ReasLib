@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.IntrinsicDualStalk
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CharacterRootsCoefficient
 
+/-!
+# The geometric curve for finite dual comparisons
+
+The base change of a scheme over a field to its algebraic closure carries a canonical
+structure as a scheme over the algebraic closure. The structure morphism is the base
+change of the original one. The resulting scheme is connected whenever the geometric
+base change is connected.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

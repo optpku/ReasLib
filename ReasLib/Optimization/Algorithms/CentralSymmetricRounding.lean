@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Body
@@ -9,6 +15,23 @@ public import ReasLib.Analysis.Matrix.RoundingUpdate
 public import ReasLib.Analysis.Matrix.WeightedGram
 import Mathlib.Order.Nat
 import Mathlib.Tactic.Linarith
+
+/-!
+# Centrally symmetric rounding
+
+A rounding run starts with a positive-definite matrix and chooses a point of the balanced
+convex body that maximizes the current matrix dual norm. While the maximum exceeds
+`γ √n`, the run moves the matrix toward the outer product of the chosen point using a
+coefficient determined by the maximum. The module characterizes the first iterate that
+passes the stopping test and shows that the updates preserve the representation as a
+convex combination of a fixed finite family of outer products when the chosen points
+come from that family.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004),
+  Chapter 7.
+-/
 
 public section
 

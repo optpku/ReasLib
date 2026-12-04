@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.InnerProductSpace.Quadratic
+
+/-!
+# Convexity of the norm in real inner product spaces
+
+A strict convex combination of distinct vectors of equal norm has smaller
+norm than either endpoint. In particular, a convex set lying on a sphere
+has at most one point. The squared norm is uniformly convex with modulus
+`r ↦ r ^ 2`, strictly convex, and strongly convex with constant `2`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapters 2, 3, 8, and 10.
+-/
 
 public section
 

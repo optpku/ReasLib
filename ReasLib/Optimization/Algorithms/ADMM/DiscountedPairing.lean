@@ -7,7 +7,20 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Discounted square summability and pairings for ADMM
+
+Discounted square summability of two real vector sequences implies
+absolute summability of their weighted dot products and coordinate
+products. Delaying both sequences by `j` with zero padding multiplies
+the weighted coordinate pairing by the squared lag discount.
+
+Discounted square summability is preserved by linear combinations,
+zero-padded delays, and changes at the initial time.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Morphism
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 
+/-!
+# Injective abelian sheaves on sites associated to fibred groupoids
+
+This module brings together the theory of injective abelian sheaves on sites and
+the Grothendieck topologies associated to categories fibred in groupoids over a
+scheme. It also re-exports morphisms of fibred groupoids, the theory of morphisms
+for inherited topologies, and cover lifting.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry FiberedCategoryOver.Groupoids

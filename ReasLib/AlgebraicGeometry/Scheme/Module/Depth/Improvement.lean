@@ -17,6 +17,14 @@ public import ReasLib.RingTheory.FormalFiber.PRing
 public import ReasLib.RingTheory.FormalFiber.Serre
 public import ReasLib.Topology.Specialization.Dimension
 
+/-!
+# Background for depth improvement on schemes
+
+This module collects results on associated points of scheme modules and coherence
+under pullback. It also re-exports the theory of depth, Cohen–Macaulay morphisms,
+universal catenarity, formal fibers, and dimension via specialization.
+-/
+
 @[expose] public section
 
 open CategoryTheory

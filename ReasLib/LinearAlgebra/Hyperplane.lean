@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Hyperplanes as level sets
+
+For a real linear functional, `LinearMap.levelSet` consists of the points where the
+functional takes a prescribed value. The predicate `is_hyperplane` characterizes
+sets that arise this way from a nonzero functional.
+-/
 
 @[expose] public section
 

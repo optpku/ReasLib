@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 public import Mathlib.Algebra.Regular.Defs
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 
+/-!
+# Imports for coherent Euler characteristic comparisons
+
+This module brings together lengths of module sections, affine
+algebraization, and coherence on ringed sites. It also reexports the
+comparison between pulling back a restricted module and restricting its
+pullback, together with regularity and maximal-ideal definitions.
+-/
+
 @[expose] public section
 
 open CategoryTheory

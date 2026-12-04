@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -12,6 +18,22 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 public import ReasLib.Optimization.Algorithms.Stepsize.LineSearch
+
+/-!
+# Exact gradient descent in the planar Wolfe example
+
+The objective is an ellipsoidal norm on a cone and has a linear
+expression in the first coordinate and the absolute second coordinate
+outside it. Starting from `(γ, 1)` with `γ > 1`, exact line search
+keeps the iterates on the two rays `x₁ = γ |x₂|`. Each update scales
+both coordinate magnitudes by `(γ - 1) / (γ + 1)` and flips the
+second coordinate's sign. The closed form also shows differentiability
+at every iterate.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 @[expose] public section
 

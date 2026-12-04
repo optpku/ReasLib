@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.Data.Nat.Prime.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
+/-!
+# Generic and closed points of the spectrum of the integers
+
+This module defines the maps to `Spec ℤ` from `Spec ℚ` and from `Spec (ZMod p)`.
+The rational point gives the generic base change, while for prime `p` the finite field
+gives the base change at the closed point `(p)`. The spectra of the prime fields are
+assembled into a coproduct equipped with its induced map to `Spec ℤ`.
+-/
+
 @[expose] public section
 
 noncomputable section

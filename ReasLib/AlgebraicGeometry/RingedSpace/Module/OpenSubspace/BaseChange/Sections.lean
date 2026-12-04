@@ -9,6 +9,18 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.BaseChange.Restriction
 public import Mathlib.CategoryTheory.Adjunction.Mates
 
+/-!
+# Section maps for open-subspace base change
+
+A morphism of ringed spaces induces a morphism from the inverse image of a
+target open subspace to that subspace. This file proves that the induced
+morphism commutes with the two open inclusions. For each open of the target
+subspace, it identifies the two ambient source opens used to evaluate sections
+when pushing a module forward before restriction or after restriction to the
+inverse image. Restriction along this equality in each direction defines the
+two additive section maps.
+-/
+
 @[expose] public section
 open CategoryTheory TopologicalSpace Topology Opposite
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace

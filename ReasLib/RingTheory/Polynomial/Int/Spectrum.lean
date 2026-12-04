@@ -10,6 +10,17 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
+/-!
+# Ideal forms in the spectrum of `ℤ[X]`
+
+This module defines two forms of ideals used to describe the prime spectrum of
+the integer polynomial ring. `IntPolynomial.IrreduciblePrincipalIdealForm`
+asks for a single irreducible generator.
+`IntPolynomial.IrreduciblePairIdealForm` asks for a prime integer and a
+polynomial that is irreducible both over the integers and after reduction
+modulo that prime.
+-/
+
 @[expose] public section
 
 open Polynomial PrimeSpectrum

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -7,6 +13,22 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+
+/-!
+# Local error estimates for quasi-Newton steps
+
+The assumptions describe a continuously differentiable map on an open convex
+Euclidean domain, with an invertible derivative at a root and a bound on how
+fast the derivative can deviate from its value there. This bound controls the
+linearization remainder between any two domain points. The one-step error
+estimate combines the remainder at the current iterate with the Jacobian
+approximation error and scales their sum by the norm of the inverse approximation.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*,
+  Chapter 5.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil.SchemePushforward
 public import ReasLib.AlgebraicGeometry.Grassmannian.BaseChange
 
+/-!
+# Grassmannian projections in the scheme pre-Weil setting
+
+This module collects the scheme pre-Weil pushforward setting and the
+base-change setup for Grassmannians. Pulling the integral Grassmannian
+model back to a scheme gives the relative Grassmannian with its projection
+to that scheme.
+-/
+
 @[expose] public section
 
 noncomputable section

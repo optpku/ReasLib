@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,17 @@ module
 
 public import ReasLib.Topology.ContinuousMap.SmallLipschitzGraph.Transform
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+
+/-!
+# Metric inversion of the center projection
+
+Along a graph of Lipschitz constant at most one, the center coordinate is
+the identity plus a perturbation of Lipschitz constant at most `ε`.
+For `ε < 1`, the center coordinate is a global homeomorphism with an inverse
+of Lipschitz constant at most `1 / (1 - ε)`. At a fixed target coordinate,
+the inverse parameters for two graphs differ by at most
+`ε / (1 - ε)` times the uniform distance between the graphs.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Harmonic
@@ -10,6 +16,22 @@ import ReasLib.Probability.Process.Markov.OneStep
 import ReasLib.Probability.Martingale.OptionalStopping
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.MeasureTheory.Measure.Support
+
+/-!
+# Harmonic functions at first entrance
+
+A bounded function harmonic outside a set equals the expected value
+of that function at first entrance when the chain starts outside
+the set and entrance occurs almost surely. The module also proves a
+maximum principle for transition matrices. If a harmonic function
+attains its greatest value at the starting state on the set of states
+reachable with positive probability before or at entrance, it is
+constant on that reachable set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 19.
+-/
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal ProbabilityTheory

@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.BivariantClass.Cutoff.SumProduct
 public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Biproduct
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.VectorBundle.Biproduct
 
+/-!
+# Whitney sum imports for localized Chern compactifications
+
+This module re-exports the localized Chern compactification setup and the
+derived Chern class and vector bundle interfaces for biproducts. It also
+exports the cutoff product interface, where input cutoffs `p` and `q` give
+output cutoff `p + q`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

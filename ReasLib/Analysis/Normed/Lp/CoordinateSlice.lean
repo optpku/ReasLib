@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Data.Fin.Tuple.Basic
+
+/-!
+# Coordinate slices in finite ℓᵖ products
+
+`PALM.blockSlice` restricts a function on a finite dependent `PiLp` product to one
+block by freezing the complementary blocks. In a finite ℓ² direct sum,
+`lp.coordinateSlice` replaces one entry of a base family. Its coordinate formulas
+show that the resulting map of the active coordinate preserves affine combinations.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 9, for the ℓ² coordinate slice.
+-/
 
 public section
 

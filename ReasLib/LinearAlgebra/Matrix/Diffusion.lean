@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.LinearAlgebra.Matrix.PathDifference
@@ -5,6 +11,22 @@ public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 import ReasLib.Data.Fin.SuccPred
+
+/-!
+# The one-dimensional diffusion stiffness matrix
+
+`Matrix.pathStiffness` is the Gram matrix of the discrete first-difference
+operator weighted by the conductivity samples and scaled by the inverse mesh
+spacing. Its tridiagonal stencil sums the two incident edge weights on the
+diagonal and uses the negative shared edge weight for neighboring nodes.
+
+Strictly positive conductivity samples make the stiffness matrix positive
+definite because the first-difference operator is injective.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 6.
+-/
 
 public section
 

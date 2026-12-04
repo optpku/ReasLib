@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Normed.Group.Bounded
+
+/-!
+# Finite domains of support functions
+
+A nonempty bounded set has finite primal support in every direction. In a real
+Hilbert space, inclusion in a nonempty closed convex set follows by comparing
+support functions on the finite domain of that set's support function. Thus two
+closed convex sets are equal if their support functions have the same finite
+domain and agree there.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 3.
+-/
 
 public section
 

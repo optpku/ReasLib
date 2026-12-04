@@ -35,3 +35,14 @@ public import ReasLib.RingTheory.Localization.PrimeAvoidance
 public import ReasLib.RingTheory.Localization.StandardOpenCover
 public import ReasLib.RingTheory.Localization.TensorProduct
 public import ReasLib.RingTheory.Localization.TotalQuotient
+
+/-!
+# Localization of rings and modules
+
+This module re-exports localization away from an element and at a prime ideal,
+including maps between localizations, comparisons for residue fields, and
+restriction maps for finite principal-open covers. It includes localization
+results for ideals, quotients, modules, base change, and tensor products.
+The fraction ring and total quotient ring imports cover field extensions,
+integral closures, and maps induced by homomorphisms preserving nonzerodivisors.
+-/

@@ -7,6 +7,16 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Hull
+
+/-!
+# Signed combinations in a symmetric convex hull
+
+A finite signed combination lies in the convex hull of the given
+vectors and their negatives when the sum of the absolute coefficients
+is at most one. For a nonempty family the hull contains the origin,
+which can carry the unused weight in the convex combination.
+-/
+
 public section
 open Set BigOperators
 open scoped Pointwise

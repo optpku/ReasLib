@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.CompositeProblem
@@ -7,6 +13,21 @@ public import ReasLib.Analysis.Calculus.LinearizationDefect
 import ReasLib.Analysis.Convex.FirstOrder
 import ReasLib.Optimization.Optimality.CompositeObjective
 import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
+
+/-!
+# Smooth convex composite minimization
+
+This module packages minimization of a sum of two convex extended-real functions,
+where the smooth summand has a Lipschitz gradient on the interior of its domain.
+It also treats the fast proximal-gradient setting with a globally smooth,
+real-valued summand. The results relate these problem classes, identify objective
+values on the optimal set, and give quadratic upper-model and gradient-mapping
+estimates for constant and backtracking curvature schedules.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

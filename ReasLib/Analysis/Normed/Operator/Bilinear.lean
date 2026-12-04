@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import ReasLib.Analysis.Normed.Dual
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import Mathlib.Analysis.Normed.Operator.NNNorm
+
+/-!
+# Bilinear operator norms and transposes
+
+For a continuous linear map into a strong dual, evaluating its transpose
+is bounded by the operator norm times the norm of the input. Over the
+reals, the bilinear operator norm is the supremum of signed evaluations
+on the two unit spheres. The module also defines this supremum for algebraic
+pairings, identifies it with the operator norm in finite dimensions, and
+uses it to bound evaluations of the pairing and its transpose.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 6.
+-/
 
 public section
 

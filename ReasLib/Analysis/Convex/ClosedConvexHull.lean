@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.Basic
+
+/-!
+# Closed convex hulls and weighted sequence averages
+
+The closed convex hull is the intersection of all closed convex
+supersets. In a real normed space it is the closure of the convex hull,
+and in a locally convex space continuous linear functionals describe
+that closure by intersecting their lower sets.
+
+For a bounded sequence, triangular convex averages approach the
+closed convex hull of each fixed tail when the weight of every fixed
+index tends to zero. The proof normalizes the weights in the tail
+and bounds the distance using the total weight of the discarded prefix.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, second edition (2017), Chapters 3 and 5.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.Basic.IsEmpty.Basic
 
+/-!
+# Lifts in commutative squares
+
+This module re-exports Mathlib's API for diagonal lifts in commutative squares.
+`CommSq.LiftStruct` records a diagonal morphism and its two factorization equations,
+while `CommSq.HasLift` expresses existence of such a diagonal. The module also
+re-exports basic lemmas relating emptiness and nonemptiness of types.
+-/
+
 @[expose] public section
 
 namespace CategoryTheory.CommSq

@@ -17,6 +17,16 @@ public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import ReasLib.RingTheory.Sequence.Koszul.Family
 
+/-!
+# The augmented Koszul sequence on two polynomial variables
+
+For a field `k` and `R = k[x, y]`, this module defines the terms and maps of the
+augmented Koszul sequence `R ⟶ R² ⟶ R ⟶ R ⧸ (x, y)` in degrees three through zero.
+The first map sends `r` to `(r * y, -r * x)`, and the second sends `(a, b)` to
+`a * x + b * y`. The augmentation is the quotient by `(x, y)`, which realizes
+evaluation at the origin.
+-/
+
 @[expose] public section
 
 noncomputable section

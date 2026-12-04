@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Base
 public import ReasLib.AlgebraicGeometry.Crystalline.Site
 public import ReasLib.AlgebraicGeometry.DividedPowers.Scheme.Morphism
 
+/-!
+# The divided-power scheme of a crystalline base
+
+A prime-local crystalline base determines a divided-power scheme.
+`Base.dividedPowerScheme` packages the underlying scheme with its
+quasi-coherent ideal sheaf and the compatible divided powers on sections
+over affine opens.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

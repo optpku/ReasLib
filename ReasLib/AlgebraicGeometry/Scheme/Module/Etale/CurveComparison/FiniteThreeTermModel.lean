@@ -10,6 +10,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Fini
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.Single
 
+/-!
+# Finite invariant spans in a three-term complex
+
+For a short complex of discrete modules with a continuous action of a compact group,
+degree-zero cohomology is the kernel of the first differential and degree-two
+cohomology is the cokernel of the second. Over a finite ring, if the degree-two
+cohomology is finite, the chosen representatives of its classes span a finite
+invariant submodule in the top term. Each vector in that submodule that is a boundary
+admits a chosen lift to the middle term.
+
+The module also places the three terms in degrees zero through two and extends them
+by zero in higher degrees.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open scoped ZeroObject

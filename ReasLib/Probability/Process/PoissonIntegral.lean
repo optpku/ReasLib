@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomMeasure.Poisson.TimeStrips
@@ -9,6 +15,22 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Topology.Order.AtTopBotIxx
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Ring
+
+/-!
+# Poisson integrals for subordinators
+
+A Poisson random measure on jump sizes and times defines a cumulative process by
+integrating jump sizes over `(0, t]` in the time coordinate. With product intensity
+formed from a subordinator Lévy measure and Lebesgue time measure, the integral
+is almost surely finite on finite horizons. Its increments are stationary and
+independent, and the increment over `(s, t]` has a zero-drift Lévy–Khinchin
+representation with Lévy measure `(t - s) • ν`. The paths are almost surely
+nondecreasing and right-continuous.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 24.
+-/
 
 public section
 

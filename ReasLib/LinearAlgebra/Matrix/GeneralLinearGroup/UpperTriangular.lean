@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+/-!
+# Upper triangular two-by-two invertible matrices
+
+Over a commutative ring, the invertible two-by-two matrices whose entries
+below the diagonal vanish form a subgroup. The construction uses
+`Matrix.BlockTriangular` to establish closure under multiplication and
+inversion. Subgroup membership is equivalent to the lower-left entry
+being zero.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter
+  III, for the subgroup used in Nagao's theorem.
+-/
 
 public section
 

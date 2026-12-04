@@ -1,7 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Cone
 public import ReasLib.Analysis.Order.PositiveOrthant
+
+/-!
+# Convexity and separation for coordinate orthants
+
+The nonnegative and strictly positive orthants are nonempty convex cones.
+On the positive orthant, a coordinatewise monotone function is bounded
+above on bounded subsets. The module also describes the intrinsic interior
+of the nonnegative orthant in Euclidean coordinates and proves local
+simpliciality.
+
+Bounds on a linear functional over the open negative orthant force
+nonnegative coefficients. Separating this orthant from a nonempty convex
+coordinatewise upper set that excludes the origin yields a nonzero
+nonnegative supporting normal.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 2, 10, and 21.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 1.
+-/
 
 @[expose] public section
 

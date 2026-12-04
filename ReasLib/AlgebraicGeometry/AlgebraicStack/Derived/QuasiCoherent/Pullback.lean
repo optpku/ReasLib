@@ -12,6 +12,17 @@ public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.Sa
 public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
+/-!
+# Derived pullback for quasi-coherent cohomology
+
+This module gathers the imports for restricting derived pullback on fppf
+modules to complexes with quasi-coherent cohomology. It re-exports criteria
+for a derived functor to be defined at an object, saturation of morphisms
+specified by their cones, and the construction of triangulated total derived
+functors from pointwise values. It also re-exports functor restriction to
+full subcategories defined by object properties.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack CategoryTheory

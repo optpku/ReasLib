@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
+
+/-!
+# Coordinate maximum on the Euclidean unit ball
+
+The feasible vectors have sum of squared coordinates at most one. The objective is
+the supremum of the coordinates, which is their maximum when the index type is
+nonempty. The accompanying lemmas unfold feasibility and objective evaluation.
+-/
 
 @[expose] public section
 

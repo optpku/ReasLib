@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.DeRham.GaussManin.SpectralSequenc
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGraded.Module
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.PageOneRow
 
+/-!
+# Imports for the Gauss–Manin connection
+
+This module re-exports the differential graded and spectral sequence setting
+for relative de Rham theory. It brings in differential graded modules and
+the construction of a cochain complex from a fixed row of the first page of a
+cohomological spectral sequence, whose first differential preserves that row.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape

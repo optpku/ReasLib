@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Abs
@@ -5,6 +11,18 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+/-!
+# Uniform limits and differentiation
+
+Two scaled sine sequences converge uniformly to zero while exhibiting different
+failures of convergence of their derivatives. The positive-index functions
+`sqrt(1/n^2 + x^2)` are differentiable and converge uniformly to absolute value,
+which is nondifferentiable at zero. The quadratic reciprocal sequence
+`1 / (1 + (n + 1) * x^2)` converges pointwise to a spike at zero. Its derivatives
+converge pointwise to zero and fail to converge uniformly on any nondegenerate
+closed interval containing zero.
+-/
 
 @[expose] public section
 

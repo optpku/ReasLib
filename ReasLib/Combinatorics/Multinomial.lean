@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -8,6 +14,18 @@ public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.Perm.DomMulAct
 import Mathlib.SetTheory.Cardinal.NatCard
+
+/-!
+# Word histograms and multinomial coefficients
+
+The histogram of a finite word counts occurrences of each symbol, and its entries
+sum to the word length. The histogram also gives the exponents when regrouping
+a product over word positions into a product over symbols.
+
+Words with a fixed histogram form an orbit under permutations of positions.
+The size of the orbit is the corresponding multinomial coefficient. For words
+of length `n` on `m` symbols, there are at most `(n + 1)^m` histograms.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,16 @@ module
 public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 public import ReasLib.RingTheory.DividedPowers.Quotient
 
+/-!
+# Quotient ideals for divided-power envelopes
+
+Given an envelope over an algebra `B'` and an ideal `K` of `B'`,
+`DividedPowerEnvelope.kernelIdeal` defines the ideal in the envelope generated
+by the positive divided powers of the images of elements of `K`. Quotienting
+by this ideal kills those divided powers, including the images themselves in
+degree one for elements mapped into the distinguished divided-power ideal.
+-/
+
 @[expose] public section
 
 universe u

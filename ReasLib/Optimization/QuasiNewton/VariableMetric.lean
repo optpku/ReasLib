@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+/-!
+# Variable-metric gradient iterations
+
+Starting from `x₀` and the identity inverse metric, the recursion
+subtracts `hₖ Hₖ ∇f(xₖ)` from the current iterate. A supplied
+quasi-Newton rule computes the next inverse metric from the step index,
+the two iterates, their gradients, and the current inverse metric.
+`VariableMetricMethod` records the gradient, positivity of the step
+sizes, and positive definiteness of the inverse metrics. Inverting
+those matrices gives the metric form of the unit-step iteration.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 1.
+-/
 
 @[expose] public section
 

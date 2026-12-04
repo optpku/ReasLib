@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Determinant
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.GradedProjection
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 
+/-!
+# Projection from the determinant to an exterior power
+
+For a module over a commutative ring, `ModuleCat.Determinant.topHom` maps
+the determinant submodule to the exterior power of a chosen degree. It
+composes the inclusion into the exterior algebra with the homogeneous
+projection to that degree.
+-/
+
 @[expose] public section
 
 open scoped Module.Determinant

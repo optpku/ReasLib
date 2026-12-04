@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Integration
@@ -6,6 +12,24 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.MeasureTheory.Order.Group.Lattice
 import ReasLib.Combinatorics.Choose
 import ReasLib.Combinatorics.Multinomial.Support
+
+/-!
+# Moments of sums of centered independent identically distributed variables
+
+For centered independent identically distributed real variables with all
+absolute moments finite, the magnitude of the raw moment of order `2k - 1` of
+a sum of `n` terms is bounded by a constant times `n^(k - 1)` for `k ≥ 1`.
+In the even moment of order `2k`, the pairings give the leading term
+`(2k)! / (2^k k!)` times the common second moment to the `k`-th power times
+`n^k`. The error is bounded by a constant times `n^(k - 1)`.
+
+Independence factors the mixed moments, and centering eliminates every term
+in which an index occurs exactly once.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

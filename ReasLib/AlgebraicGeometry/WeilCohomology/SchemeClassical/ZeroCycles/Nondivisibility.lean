@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.RingTheory.Trace.AlgHom
 
+/-!
+# Imports for nondivisibility of zero-cycles
+
+This module brings together the classical cohomology imports for
+zero-cycles and zero-dimensional schemes with extension of the base
+field and algebra traces. The setting includes graded Chow rings
+and additive pushforward of cycles.
+-/
+
 @[expose] public section
 
 noncomputable section

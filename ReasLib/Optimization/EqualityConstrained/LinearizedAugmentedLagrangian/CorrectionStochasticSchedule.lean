@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.SPIDER.Schedule
@@ -6,6 +12,17 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# SPIDER scheduling for stochastic correction runs
+
+The inner batch size rounds up twice the error-step coefficient times the refresh
+period, the squared mean-square Lipschitz coefficient, and the squared corrected
+displacement factor, with a minimum of one. This choice makes the scheduled
+error-step coefficient at most one half. A scheduled run uses this inner batch
+size together with the horizon-dependent SPIDER refresh period and refresh batch
+size.
+-/
 
 public section
 

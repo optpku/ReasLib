@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Simplicial.FiberCartesian
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Flat
 
+/-!
+# Cartesian modules on simplicial ringed sites and flat morphisms
+
+This module brings together the public imports for cartesian module restriction on fiberwise
+simplicial ringed sites and for flat morphisms of ringed topoi. They provide access to derived
+module pullback, change of rings for sheaves of modules, and the theory of exact functors used
+to express flatness via extension of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory

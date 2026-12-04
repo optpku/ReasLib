@@ -11,6 +11,18 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Local
 
+/-!
+# Affine sections for relative dualizing sheaves
+
+This file sets up affine-section constructions for the study of relative dualizing sheaves.
+For nested affine opens, restriction of sections is semilinear over the restriction map of
+the structure sheaf. Restricting scalars on the smaller section module lets us view the same
+map as linear over the larger section ring. This applies in particular to sections on a
+principal open of an affine open.
+
+An isomorphism of module sheaves induces an isomorphism of modules on each affine open.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

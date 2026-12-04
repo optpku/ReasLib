@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Optimization.Constraints.ExposedFace
 public import ReasLib.Optimization.IntegerProgramming.ZeroOneKnapsackPolytope
+
+/-!
+# Lifted cover inequalities for binary knapsack
+
+A lifted cover inequality gives coefficient `1` to the variables in a cover, assigns
+lifting coefficients to the remaining variables, and keeps the cover right-hand side.
+The module describes its tight face and the sets of valid and facet-defining liftings.
+These descriptions are invariant under permutations of the knapsack coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Sections 7.1 and 7.2.
+-/
 
 @[expose] public section
 

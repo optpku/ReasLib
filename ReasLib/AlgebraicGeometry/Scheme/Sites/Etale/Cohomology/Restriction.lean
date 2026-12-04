@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactSquare
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
+/-!
+# Restriction on small étale sites
+
+Base change along a scheme morphism carries the chosen terminal object of the
+target's small étale site to a terminal object on the source. This module
+also shows that restriction of abelian étale sheaves preserves finite
+colimits when the continuous direct image is a right adjoint. The proof
+identifies the two inverse image constructions by uniqueness of left adjoints.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

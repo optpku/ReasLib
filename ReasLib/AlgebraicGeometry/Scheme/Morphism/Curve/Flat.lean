@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Curve.Nonconstant
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 
+/-!
+# Flatness and nonconstant morphisms of curves
+
+This module re-exports flatness for scheme morphisms, which can be checked on
+stalk maps, and normality for schemes, which is defined on local rings. It also
+re-exports the theory of curves and nonconstant morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

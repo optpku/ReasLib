@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Invertible.Torsor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CycleGroup.FlatPullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
+/-!
+# Invertible module torsors and cycles on algebraic spaces
+
+This module brings together the imports for multiplicative torsors attached to
+invertible modules and flat pullback of cycles. It also re-exports the theory relating
+absolute and relative separation properties of algebraic spaces.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

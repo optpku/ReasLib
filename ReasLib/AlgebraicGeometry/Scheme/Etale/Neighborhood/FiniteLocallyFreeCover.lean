@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.FiniteLocallyFreeC
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.CommSq
 
+/-!
+# Étale neighborhoods and finite locally free covers
+
+This module brings together pointed étale neighborhoods and the imports for
+finite locally free covers in the étale setting. It also re-exports scheme
+restrictions to open subsets and the category-theoretic API for commutative squares.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

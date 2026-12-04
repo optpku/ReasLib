@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Ring.WithTop
@@ -14,6 +20,19 @@ public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.Matrix.Frobenius
 public import ReasLib.Optimization.Problems.TwoBlockObjective
 public import ReasLib.Set.Indicator
+
+/-!
+# Nonnegative matrix factorization
+
+This module expresses approximation of a real matrix by a product of two entrywise
+nonnegative factors with separate bounds on their regularizers. It gives
+characterizations of minimizers for a general discrepancy and for the half-squared
+Frobenius residual, with block penalties and constraints represented by
+extended-real functions and indicators.
+
+The factor entries can be assembled into a single coordinate vector. The module
+also defines the squared-residual loss and its two block gradient formulas.
+-/
 
 public section
 

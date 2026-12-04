@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointPolarAngle
 public import ReasLib.Topology.Circle.AngleLift
+
+/-!
+# Real lifts of endpoint polar angles
+
+The lift starts at the principal real representative of the first endpoint
+polar angle and successively adds the principal representatives of the
+angle gaps. Reducing the lift modulo `2π` recovers the original polar
+angles. Any real representative of a gap in `(-π / 2, π / 2)` is equal to
+the corresponding increment of the lift.
+-/
 
 public section
 

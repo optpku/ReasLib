@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.LocallyQuasiFinite.Semicontinuity
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalAtTarget.Finite
 
+/-!
+# Fiber component counts and finiteness on the target
+
+This module re-exports the semicontinuity module for component counts of fibers
+of locally quasi-finite morphisms. It also re-exports the target locality module
+for finite morphisms, which brings together finiteness, integrality, and local
+finite type.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.BFGS.PlanarGradient.Recurrence
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+
+/-!
+# Angular separation along the planar gradient recurrence
+
+At each nondegenerate step, angular separation is bounded below by the
+previous separation divided by one plus the consecutive gradient norm
+ratio. Iterating gives a finite-product bound.
+
+When the norm ratios are summable, the initial separation times the
+exponential of the negative sum gives a uniform lower bound for both
+angular separation and the absolute tangent coefficient. This bound is
+positive when the initial gradients have positive angular separation.
+-/
 
 public section
 

@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 public import ReasLib.Analysis.Calculus.Gradient.ProdSlice
+
+/-!
+# Second derivative blocks of Hilbert space and scalar slices
+
+For a real-valued function on a product `E × ℝ`, the first diagonal block is the
+operator Hessian of the Hilbert space slice with the scalar coordinate fixed.
+The mixed block differentiates the gradient of that slice in the scalar coordinate.
+The scalar diagonal block is the second ordinary derivative with the first coordinate
+held fixed. The `SecondOrderDerivativeBlocks` scope provides notation for all three.
+-/
 
 universe u
 

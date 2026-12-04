@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.ClosedBox
@@ -7,6 +13,25 @@ public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.Analysis.Order.CoordinateBox
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Order.Interval.Set.ProjIcc
+
+/-!
+# Projection onto coordinate boxes
+
+The nearest point in a finite real Euclidean box with ordered bounds is obtained by
+clamping each coordinate to its interval. `EuclideanSpace.projectBox` implements this
+formula, and the metric projection set is the singleton containing the clamped point.
+
+For a box with extended-real bounds, projection onto a hyperplane intersection can
+be computed by shifting the input along the hyperplane normal and projecting onto
+the box, provided the shifted projection lies in the hyperplane. Intersecting a box
+with a half-space preserves its projection set when the projected points already
+lie in that half-space.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 11.
+-/
 
 @[expose] public section
 

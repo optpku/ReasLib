@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Cone
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Dual.Defs
+
+/-!
+# Barrier cones and support functions
+
+The barrier cone of a set consists of the real linear functionals
+that are bounded above on the set. In finite real coordinates,
+these functionals are represented by dot products. The coordinate
+barrier cone is closed under addition and positive scaling and
+coincides with the effective domain of the coordinate support function.
+-/
 
 @[expose] public section
 

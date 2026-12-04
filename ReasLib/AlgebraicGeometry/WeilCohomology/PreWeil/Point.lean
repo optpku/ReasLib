@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.PreWeil
 
+/-!
+# The base point in pre-Weil cohomology
+
+This module re-exports the pre-Weil theory interface, including its axiom
+identifying the cohomology of the spectrum of the base field with the
+coefficient field. The scalar map realizes this identification in degree zero.
+-/
+
 @[expose] public section
 
 universe u v w x y z

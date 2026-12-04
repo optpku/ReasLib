@@ -12,6 +12,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Multiplication
 public import ReasLib.Algebra.Homology.Embedding.UpNatMonoidal
 
+/-!
+# Exterior multiplication for the logarithmic de Rham setup
+
+This module re-exports the logarithmic residue sequence prerequisites and the
+differential graded algebra framework for relative de Rham complexes. It also
+provides access to the identification of the first exterior power with the original
+module sheaf, multiplication of exterior powers, and the monoidal embedding of
+nonnegatively graded cochain complexes into integer-graded complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory ComplexShape

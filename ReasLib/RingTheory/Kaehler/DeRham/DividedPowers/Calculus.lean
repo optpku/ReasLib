@@ -11,6 +11,18 @@ public import ReasLib.LinearAlgebra.ExteriorPower.Wedge
 public import ReasLib.RingTheory.DividedPowers.Polynomial
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection
 
+/-!
+# Divided power forms over a tower of algebras
+
+The relative divided power one-forms of `B` over `A` are the Kähler differentials
+modulo the divided power relations. This file names the submodule of relations,
+the quotient, and its universal divided power derivation.
+
+A divided power polynomial algebra over `B` inherits an `A`-algebra structure.
+Its relative Kähler differentials admit restriction of scalars to `B` and `A`.
+The exterior form modules over `B` also inherit an `A`-action along a scalar tower.
+-/
+
 public section
 
 open CategoryTheory

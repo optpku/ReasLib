@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
@@ -20,6 +21,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Size of traveling salesman polytope descriptions
+
+Any exact linear inequality description of the traveling salesman polytope
+in its original edge coordinates must have at least as many rows as the
+polytope has facets. Subtour facets give a lower bound that grows faster than
+every polynomial in the number of vertices, ruling out a polynomial-size
+family of such systems.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.7.
+-/
 
 open Filter Asymptotics
 open scoped BigOperators Matrix

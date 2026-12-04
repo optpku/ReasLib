@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Lift-and-project cutting-plane executions
+
+A stage records an optimal basic solution of the current relaxation for a
+mixed binary problem. The execution stops with an original optimum when
+the designated coordinates are binary. Otherwise it selects the largest
+index with a value strictly between zero and one, forms a restricted system
+and uses an optimal auxiliary LP solution with two families of multipliers
+to generate a cut. The next relaxation adjoins that cut.
+-/
 
 open scoped BigOperators Matrix
 

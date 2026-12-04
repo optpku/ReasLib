@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.DimensionOne
 
+/-!
+# Flat base change and higher direct images of the structure sheaf
+
+This module re-exports the underived base-change map for module sheaves on ringed spaces,
+relative flatness of module sheaves, and flat morphisms of schemes. It also exports the
+cohomology and vanishing APIs for higher direct images in the setting of proper morphisms
+with fibers of dimension at most one.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

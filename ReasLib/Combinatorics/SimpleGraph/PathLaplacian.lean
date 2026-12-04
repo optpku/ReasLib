@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.GridGraph
@@ -7,6 +13,16 @@ public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+
+/-!
+# The path-graph Neumann Laplacian
+
+The real Laplacian of a finite path acts by one-sided differences at the
+endpoints and by the negative centered second difference at interior vertices.
+The Neumann Laplacian on a path factors as the path difference matrix times its
+transpose. After scaling by the number of vertices, it is positive semidefinite
+and its kernel consists exactly of the constant vectors.
+-/
 
 public section
 

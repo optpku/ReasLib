@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
@@ -5,6 +11,24 @@ public import ReasLib.Analysis.Convex.Subdifferential
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Data.EReal.Operations
+
+/-!
+# Strong convexity of extended-real functions
+
+`is_strongly_convex_function` requires a positive modulus, excludes the value
+`-∞`, and imposes a quadratic Jensen inequality on the effective domain.
+The module relates this condition to ordinary `StrongConvexOn` for the
+real-valued restriction and proves that reducing the positive modulus or
+adding a convex function preserves strong convexity.
+
+An algebraic subgradient at a domain point gives a quadratic lower support
+estimate. In finite dimensions the existence of such a subgradient implies
+that every real sublevel set is bounded.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 5.
+-/
 
 @[expose] public section
 

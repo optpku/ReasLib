@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Integral.EReal
@@ -5,6 +11,16 @@ public import Mathlib.MeasureTheory.Measure.Prod
 import ReasLib.MeasureTheory.BorelSpace.EReal
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+
+/-!
+# Fubini's theorem for signed extended real integrals
+
+An integrable extended real function on a product has integrable
+sections almost everywhere when the second measure is s-finite.
+The section integrals are measurable, and the signed integral over
+the product agrees with the iterated integral. If both measures are
+s-finite, the order of integration can be reversed.
+-/
 
 public section
 

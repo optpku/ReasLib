@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import ReasLib.FunctionalAnalysis.SequenceSpace.L1.Transpose
 public import ReasLib.MeasureTheory.UnitL2.IntervalCoordinateOperator
+
+/-!
+# Adjoint of the interval-coordinate operator
+
+The real Riesz identification of `UnitL2` with its strong dual turns the
+transpose of the interval-coordinate operator into a map from `UnitL2` to
+the strong dual of ℓ¹. Evaluating the resulting functional on a sequence
+gives the inner product with its synthesized vector. On a coordinate unit
+vector, this reduces to the inner product with the corresponding rational
+interval indicator.
+-/
 
 public section
 

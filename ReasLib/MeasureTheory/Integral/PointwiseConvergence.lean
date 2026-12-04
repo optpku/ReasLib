@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -5,6 +11,16 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+
+/-!
+# Counterexamples to integration under pointwise convergence
+
+Shrinking spikes on the unit interval and translating unit bumps on the real
+line converge pointwise to zero while every term has integral one. The module
+also gives a telescoping series of differences of consecutive interval
+indicators. Its pointwise sum has integral one, while the series of its
+termwise integrals is zero.
+-/
 
 @[expose] public section
 

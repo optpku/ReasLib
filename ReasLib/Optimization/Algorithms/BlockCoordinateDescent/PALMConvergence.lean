@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.KurdykaLojasiewicz.Limiting
@@ -8,6 +14,17 @@ import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
 import ReasLib.Analysis.KurdykaLojasiewicz.LocalConvergence
 import ReasLib.Analysis.Series.SummationByParts
 import ReasLib.Optimization.Problems.TwoBlockObjective
+
+/-!
+# Finite length and convergence of PALM
+
+For a bounded two-block PALM run whose objective satisfies the
+Kurdyka–Łojasiewicz property, the sufficient-decrease and
+subgradient bounds yield summability of the step lengths in the
+Euclidean product norm. The finite-length estimate makes the iterates
+Cauchy, and the limit belongs to the critical set defined by the
+limiting subdifferential.
+-/
 
 public section
 

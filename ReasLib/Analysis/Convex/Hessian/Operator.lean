@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
@@ -11,6 +17,24 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Hessian criteria for convexity
+
+A twice continuously differentiable real function on an open convex
+set is convex there precisely when its second Fréchet derivative
+within that set is positive semidefinite. In a real Hilbert space,
+this is equivalent to positivity of the Hessian operator or
+nonnegativity of its quadratic form in every direction. Hessian
+positivity also gives monotonicity of the gradient on the set.
+
+`ConvexAnalysis.HasPositiveDefiniteHessianOn` additionally requires
+strict positivity of the quadratic form in every nonzero direction.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapters 2 and 5.
+-/
 
 @[expose] public section
 

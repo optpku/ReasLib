@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Extreme
@@ -10,6 +16,20 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Convex.MatrixPolyhedron.ActiveRows
 import ReasLib.LinearAlgebra.Matrix.Incidence
+
+/-!
+# Tight inequalities at vertices of submodular polyhedra
+
+At an extreme point of a submodular polyhedron on a finite ground set, the
+tight subset inequalities include a family whose indicator vectors form a
+basis. The module proves that this family can be chosen laminar, so any two
+of its subsets are nested or disjoint. The construction uses an exposing
+linear objective and the chain of prefixes in the associated greedy order.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 4.12.
+-/
 
 open scoped BigOperators Matrix
 

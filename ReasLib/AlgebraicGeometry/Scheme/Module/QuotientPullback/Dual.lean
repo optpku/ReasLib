@@ -18,6 +18,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.Monoidal
 public import ReasLib.CategoryTheory.Monoidal.Closed.LaxMonoidal
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Pullback of modules over a quotient ring
+
+Let `p` be a morphism from a scheme `X` to the spectrum of a commutative ring
+`A`. For an ideal `I` and a natural number `n`, `QuotientPullback.functor`
+sends an `A ⧸ I ^ n`-module to a module sheaf on `X`. It restricts scalars
+along the quotient map, takes the associated sheaf on `Spec A`, and
+pulls that sheaf back along `p`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopologicalSpace

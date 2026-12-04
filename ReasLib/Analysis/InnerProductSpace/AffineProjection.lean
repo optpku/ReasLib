@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.LinearAlgebra.Matrix.AffineCorrection
 public import ReasLib.LinearAlgebra.Matrix.ConstraintSet
+
+/-!
+# Projection onto affine linear constraints
+
+When `A Aᵀ` is invertible, the set of nearest points to `x` in the
+Euclidean fiber `A y = b` is the singleton with coordinate vector
+`x - Aᵀ (A Aᵀ)⁻¹ (A x - b)`. The correction enforces the constraint
+and is orthogonal to every feasible displacement.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 public section
 

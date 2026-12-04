@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
 
+/-!
+# Imports for injectivity and relative associated points
+
+This module gathers relative associated-point imports and the flatness
+APIs for morphisms and module sheaves. It also re-exports the constructions
+that pull a module and a family of opens back along the projection from
+a base-changed scheme.
+-/
+
 @[expose] public section
 
 open CategoryTheory

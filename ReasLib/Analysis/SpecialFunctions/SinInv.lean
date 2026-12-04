@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -7,6 +13,20 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+
+/-!
+# Sine of the reciprocal
+
+`Real.sinInv` extends `x ↦ sin (1 / x)` by zero at the origin. It is odd,
+bounded by one in absolute value, and continuous away from zero. It takes
+both extreme values arbitrarily close to zero, so it fails to have a
+punctured limit there while still satisfying the intermediate value property.
+Multiplying by `x` gives a function with limit zero at the origin.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Sections 3.1 and 3.3.
+-/
 
 @[expose] public section
 

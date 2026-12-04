@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Martingale.Exponential
@@ -12,6 +18,21 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Strict ruin probabilities for random walks
+
+`ruinProbability` is the probability that the initial capital plus the partial sum
+of the increments ever falls below zero. For i.i.d. increments of positive mean,
+a nonzero root `θ` of the cumulant-generating function in the interval of exponential
+integrability gives the bound `exp (θ * k)` for initial capital `k`. For steps in
+`{-1, 1}` and natural initial capital, optional stopping gives the exact probability
+`exp (θ * (k + 1))`, since the first negative capital is `-1`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 10.
+-/
 
 public section
 

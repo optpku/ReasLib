@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -7,6 +13,20 @@ public import ReasLib.LinearAlgebra.Matrix.FinBlocks
 public import ReasLib.LinearAlgebra.Matrix.IntegerUnimodular
 public import ReasLib.NumberTheory.CoefficientGcd
 public import ReasLib.NumberTheory.IntGCD
+
+/-!
+# Coefficient-gcd normal form for integer rows
+
+Successive two-coordinate Bézout steps give a unimodular right multiplier
+sending an integer row of positive length to its coefficient gcd followed by
+zeros. A row with coefficient gcd one can therefore be completed to a
+unimodular matrix as its first row.
+
+An integer target occurs as the dot product with a given integer row exactly
+when the row's coefficient gcd divides the target. For a nonzero row and a
+divisible target, the normal form parametrizes the solutions by fixing the
+first transformed coordinate to the quotient and leaving the others free.
+-/
 
 public section
 

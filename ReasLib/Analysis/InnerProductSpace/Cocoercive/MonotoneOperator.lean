@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Cocoercive
 public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
 import ReasLib.Analysis.InnerProductSpace.Cocoercive.Residual
 import Mathlib.Analysis.Normed.MulAction
+
+/-!
+# Monotone operators from cocoercive maps
+
+A cocoercive map on a subset of a real inner product space defines a
+monotone singleton-valued operator. In particular, when `T` is nonexpansive
+and `|α| ≤ 1`, the map `x ↦ x + α • T x` defines a monotone operator
+because it is the cocoercive residual of `-α • T`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 20.
+-/
 
 public section
 

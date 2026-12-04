@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LowerDeterminantBernstein
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.StartDeterminantBernstein
 import Mathlib.Tactic.Linarith
+
+/-!
+# Lower determinant numerator positivity on $[-7/8,-3/4]$
+
+For $x=(-7+t)/8$ with $t\in[0,1]$, equality of the homogeneous
+Horner encodings and explicit coefficient bounds verify the Bernstein
+representation after clearing denominators. The 513 stored integer
+weights are all positive, so the lower determinant numerator is strictly
+positive on the closed interval.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Order.Interval.Set.ProjIcc
+
+/-!
+# Sobolev functions on a compact interval
+
+`SobolevW12 H T` pairs a continuous map on `[0,T]` with an
+`L²` derivative class. A representative of that class must reconstruct
+the map from its left endpoint value by interval integration.
+
+For a real inner product target, the scalar product is the sum of the
+`L²` pairings of the continuous maps and their derivative classes.
+The integral formulas express it as the sum of the integrals of the
+corresponding pointwise inner products.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+-/
 
 @[expose] public section
 

@@ -9,6 +9,14 @@ module
 public import ReasLib.Algebra.Module.IdealPower.Hom
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
+/-!
+# Ideal-power Hom systems and local-cohomological dimension
+
+This module re-exports local-cohomological dimension and two direct systems
+of module homomorphisms. Their stages are `Hom_R(I^n, M)` and
+`Hom_R(I^n, M / M_n)`, where `M_n` is the submodule annihilated by `I^n`.
+-/
+
 @[expose] public section
 
 open scoped BigOperators

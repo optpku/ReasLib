@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Hyperplane
@@ -7,6 +13,21 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Proximal mapping of an absolute inner product
+
+For a nonzero normal vector `a`, minimizing the proximal objective for
+`u ↦ |⟪a, u⟫|` reduces to a scalar absolute-value proximal problem. At
+a fixed value of the inner product, the closest point to the input lies
+on the line through the input parallel to `a`. The resulting proximal
+set is a singleton given by soft thresholding at threshold `‖a‖²` and
+lifting the scalar correction along `a`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 @[expose] public section
 

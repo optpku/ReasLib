@@ -9,6 +9,14 @@ module
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Topology.Algebra.Group.Basic
 
+/-!
+# Topological finite generation
+
+`TopologicalGroup.IsFinitelyGenerated` means that the group has a dense
+finitely generated subgroup. Equivalently, some finite set of elements
+generates a subgroup whose closure is the whole group.
+-/
+
 @[expose] public section
 
 universe u

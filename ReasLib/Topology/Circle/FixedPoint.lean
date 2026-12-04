@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Circle.Degree
@@ -7,6 +13,16 @@ import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Fixed points of circle maps of degree different from one
+
+Let `F` be a real lift of a continuous circle map `f` composed with the
+normalized Fourier character. Any integer value of `F t - t` gives a fixed
+point of `f`. Over one turn the displacement changes by the degree of `f`
+minus one. If that change is nonzero, continuity forces the displacement to
+take an integer value.
+-/
 
 public section
 

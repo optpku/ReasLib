@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Coordinates
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialAffineNorm
 import ReasLib.Analysis.Convex.Subdifferential.Optimality
+
+/-!
+# Subgradients and minimizers of maxima of affine functions
+
+For a nonempty finite family of affine functions, the subdifferential of their
+pointwise maximum consists of convex combinations of the slopes of the active
+functions. The module gives the formula in Euclidean coordinates and in the
+continuous dual. A point minimizes the maximum exactly when active simplex
+weights give zero weighted slope, equivalently when the weights lie in the
+kernel of the transpose of the slope matrix.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Accumulated weights and normalized coefficients
+
+For a real sequence `a`, this module defines the partial sums `Aₖ = ∑ᵢ₌₀ᵏ aᵢ`
+and the coefficients `τₖ = aₖ₊₁ / Aₖ₊₁`. For positive weights satisfying
+`aₖ₊₁² ≤ Aₖ₊₁`, the coefficient belongs to `[0, 1]` and its square is bounded
+by `1 / Aₖ₊₁`.
+
+The schedule `aₖ = (k + 1) / 2` satisfies the square bound and has
+`Aₖ = (k + 1) (k + 2) / 4` and `τₖ = 2 / (k + 3)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 6.
+* Yurii Nesterov, *Smooth minimization of non-smooth functions*, Section 3.
+-/
 
 @[expose] public section
 

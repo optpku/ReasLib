@@ -10,6 +10,13 @@ import Mathlib.RingTheory.Ideal.Prod
 public import ReasLib.RingTheory.Algebra.TensorProduct.Prod
 public import ReasLib.RingTheory.Kaehler.NoetherDifferent
 
+/-!
+# Tensor squares of products and the Noether different
+
+This module re-exports the Noether different and the canonical decomposition of
+the tensor square of a product of two algebras into four pairwise tensor products.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct

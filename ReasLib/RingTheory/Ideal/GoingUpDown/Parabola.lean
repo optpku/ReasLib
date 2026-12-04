@@ -12,6 +12,15 @@ public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+/-!
+# The parabola with an adjoined square root
+
+Over a field `k`, the relation `x² = y` cuts out a parabola in the affine plane.
+`GoingUpDown.Parabola.parabolaAdjoin` is the coordinate algebra obtained by
+adjoining a variable `z` with `z² = x`. The map from `k[x,y]` sends the two
+coordinate variables to their classes in `k[x,y,z]/(x² - y, z² - x)`.
+-/
+
 @[expose] public section
 
 noncomputable section

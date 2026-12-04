@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero.Const
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Curve.Extension
 public import Mathlib.AlgebraicGeometry.Properties
 
+/-!
+# Extension by zero for reduced curves
+
+This module re-exports the étale extension-by-zero setup for constant
+coefficients and the vanishing and finiteness predicates for étale cohomology
+of curves. It also makes the scheme properties used to formulate reducedness
+available.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

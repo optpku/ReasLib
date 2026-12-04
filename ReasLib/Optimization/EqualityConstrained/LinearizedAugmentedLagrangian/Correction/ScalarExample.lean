@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction
@@ -7,6 +13,21 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# A scalar example of increased infeasibility after correction
+
+For the zero objective with constraint `c(y) = y + y² / 2`, a suitable
+multiplier makes `-1 / 4` the minimizing base step at `1 / 4`. The trial
+point is feasible at zero, but the linearization residual is `1 / 32`.
+The minimum-norm correction moves the point to `-1 / 32`, where the
+constraint value is `-63 / 2048`.
+
+Both update segments stay in an interval where the constraint derivative
+has a uniform positive lower bound. Thus even for an admissible step
+the correction can strictly increase the true constraint norm from
+its value at the trial point.
+-/
 
 public section
 

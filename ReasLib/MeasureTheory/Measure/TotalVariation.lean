@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.VectorMeasure.TotalVariation
@@ -8,6 +14,17 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Total variation distance for probability measures
+
+The total variation distance is half the signed-measure total variation norm
+of the difference. A Hahn decomposition identifies the distance with the mass
+difference on a positive set. Equivalently, it is half the supremum of integral
+differences over measurable real tests bounded in absolute value by one. The
+file also bounds event and integral differences by the distance and derives a
+distance bound from singleton masses on a finite discrete space.
+-/
 
 open MeasureTheory
 open scoped ENNReal

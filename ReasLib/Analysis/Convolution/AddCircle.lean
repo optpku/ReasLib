@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Convolution
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+
+/-!
+# Periodic convolution on the unit additive circle
+
+For continuous complex-valued functions, convolution on the unit additive
+circle can be computed by integrating `f(y) * g(x - y)` over one period.
+The result is continuous, and the convolution operation is commutative
+and complex bilinear. The module also defines periodic approximations
+to the identity by positivity, integral one, and a uniform smallness
+condition away from the origin.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 5.4.
+-/
 
 public section
 

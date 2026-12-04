@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Algebra.Polynomial.RatCoefficients
 public import ReasLib.Data.Tree.Lookup
+
+/-!
+# Exact coefficients of the start determinant polynomial
+
+The power coefficients of the start determinant test polynomial are recorded
+as a rational list in ascending degree order. A lookup tree also stores the
+513 integer numerators. Dividing them by the verified positive common
+denominator recovers the rational list, allowing the Bernstein certificates
+to use integer arithmetic.
+-/
 
 @[expose] public section
 

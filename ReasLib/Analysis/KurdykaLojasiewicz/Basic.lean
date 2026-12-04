@@ -8,6 +8,21 @@ module
 public import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Data.EReal.Basic
+
+/-!
+# The Kurdyka–Łojasiewicz inequality at a point
+
+`HasKLAt` expresses a local inequality for a real-valued objective and a
+supplied extended nonnegative slope. In a strict upper level band, the
+derivative of a desingularizing function at the objective gap times the
+slope is at least one.
+
+`HasKLAtEReal` formulates the same bound for finite values of an extended-real
+objective near a finite-valued base point. The module shows that the two
+formulations agree under coercion and gives conditions for transferring the
+extended-real bound to a real representative on the relevant level band.
+-/
+
 public section
 open Set Filter Topology
 /-- Kurdyka-Lojasiewicz inequality for a scalar objective and an extended-real slope.

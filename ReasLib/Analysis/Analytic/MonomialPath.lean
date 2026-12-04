@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Analytic.Basic
@@ -9,6 +15,20 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.SpecialFunctions.PowerSeriesAsymptotics
+
+/-!
+# Leading powers of analytic germs along monomial paths
+
+Along the path with coordinates `t ^ (-w i)` for positive weights `w i`,
+a real analytic germ at the origin either vanishes for all sufficiently
+large `t` or has a leading power. In the latter case, multiplying its
+value along the path by a suitable real power of `t` gives a nonzero limit.
+
+The proof expands the multilinear coefficients on coordinate unit vectors
+and groups the absolutely convergent expansion by total weight. Positivity
+of the weights makes each bounded range contain only finitely many
+contributing coordinate tuples.
+-/
 
 public section
 

@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.ADMM.SubgradientGraph
 public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.Module
+
+/-!
+# Limits of reduced ADMM orbits
+
+For convergent reduced iterates, the multiplier recurrence with nonzero relaxation forces
+primal feasibility at the limit. Closedness of the subgradient graphs gives stationarity for
+both blocks of the extended-real convex objective.
+
+The individual objective values converge along the orbit, including at domain boundary points.
+At a KKT limit the residual vanishes and each objective's gap above its supporting affine
+function tends to zero.
+-/
 
 public section
 

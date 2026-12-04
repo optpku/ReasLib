@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Martingale.SquareVariation
@@ -13,6 +19,24 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Probability.Martingale.Basic
+
+/-!
+# The Petersburg martingale on a geometric waiting-time space
+
+The sample space records the geometric waiting time for the first success of a
+fair coin. The gain martingale doubles the stake on each successive trial and
+has value one after the first success. Stopping at that success changes the
+expectation from zero to one, and the stopped predictable square variation has
+infinite expectation.
+
+The gain and its complement also give martingales that converge almost surely
+while failing to converge in `L²` and `L¹`, respectively. The gain has
+square-integrable stages, and its complement has constant `L¹` norm.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 10 and 11.
+-/
 
 public section
 

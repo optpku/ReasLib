@@ -9,6 +9,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 
+/-!
+# A degree-two target for local Hom
+
+A sheaf of modules on the small étale site determines a cochain complex
+concentrated in degree two. This gives a local Hom target whose only term
+is the given sheaf, with zero differentials.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme

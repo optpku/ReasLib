@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace.Facet
@@ -13,6 +19,22 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Facets and active rows of matrix polyhedra
+
+Facets of a matrix polyhedron are the nonempty exposed faces of codimension one
+in its affine hull. In a minimal inequality representation each facet is the
+equality face of a unique row among those that are not implicit equalities.
+The module describes how rows exposing the same facet agree up to positive
+rescaling on the affine hull and identifies the affine hull of a facet by its
+active equation.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 3.9.
+-/
 
 open scoped BigOperators Matrix
 

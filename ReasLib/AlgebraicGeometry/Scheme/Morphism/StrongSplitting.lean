@@ -9,6 +9,16 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Fiber
 
+/-!
+# Strong splitting hypotheses for parallel morphisms
+
+For two parallel scheme morphisms and a point of their common target,
+`commonFiberPoints` is the intersection of the two set-theoretic fibres.
+`StrongSplittingAt` requires both morphisms to be separated and locally of finite
+type. It also requires that the intersection be finite and that the first morphism
+be quasi-finite at every point of the intersection.
+-/
+
 @[expose] public section
 
 open CategoryTheory

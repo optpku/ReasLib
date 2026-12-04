@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.TwoBlock
@@ -9,6 +15,23 @@ public import ReasLib.Analysis.Calculus.ERealDifferentiability
 public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Stepsize
+
+/-!
+# Objective gap bounds for two-block alternating minimization
+
+For a convex smooth coupling with proper lower semicontinuous convex block
+penalties, exact block minimization keeps the iterates and their half-steps
+in the initial sublevel set. Minimizing over the inactive block gives a
+marginal objective with an affine lower bound at the comparison point.
+
+The gap after each block update is at most the norm of the proximal
+gradient mapping for the corresponding frozen slice times the distance
+from the state before that update to a global minimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 set_option maxHeartbeats 2000000
 

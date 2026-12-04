@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Optimization.DFP.Polar.RadiusProducts
 public import ReasLib.Optimization.DFP.Polar.AngularGeometry
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+/-!
+# Point geometry of the polar DFP orbit
+
+The polar chord identity splits squared distance into radial and angular
+terms. Angle growth gives separation for nearby indices, and radial drop
+gives separation for farther ones. The resulting estimates bound each step
+above and below by constants times the squared cycle scale. The cluster set
+is the whole unit circle, and at consecutive full-turn endpoints the point
+distance equals the radial drop.
+-/
 
 public section
 

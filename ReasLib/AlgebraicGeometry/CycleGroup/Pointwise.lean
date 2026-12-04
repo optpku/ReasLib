@@ -10,6 +10,15 @@ public import Mathlib.Algebra.Group.Equiv.Basic
 public import ReasLib.AlgebraicGeometry.CycleGroup
 public import ReasLib.Algebra.KTheory.Milnor.DegreeZero
 
+/-!
+# Pointwise coefficients for cycle groups
+
+For a weight function on a scheme and a fixed weight, `Coefficients` is the
+product of the degree-zero Milnor K-groups of the residue fields at points of
+that weight. The families with only finitely many nonzero coefficients on
+each quasicompact open form the additive subgroup `locallyFinite`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry Function Set

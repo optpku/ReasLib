@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Cohomology.AdicSections
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Cohomology.AssociatedGraded
 public import ReasLib.Algebra.Module.ProjectiveFactorIdeal
 
+/-!
+# Adic and graded tools for blowup cohomology
+
+This module re-exports the transition maps on tensor products of ideal powers
+with quotient-ring modules, along with the associated graded constructions
+for blowups. It also supplies projective-factor ideals, which record the
+scalars whose action on a module factors through a projective module.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Sequences
+
+/-!
+# Sequential semicontinuity on subspaces
+
+For an extended-real-valued function on a subtype, sequential lower and upper
+semicontinuity compare the value at a point with the liminf and limsup,
+respectively, along every sequence converging to that point in the ambient space.
+Ordinary semicontinuity on the subtype implies these inequalities. On a
+Fréchet–Urysohn subtype, each sequential condition also implies the corresponding
+ordinary semicontinuity condition.
+-/
 
 @[expose] public section
 

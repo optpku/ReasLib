@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Restriction
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
 
+/-!
+# Completion and restriction in generator bounds
+
+This module gathers the completion and restriction tools used in the study of
+coherent formal modules with few generators. It groups completion inequalities and
+stagewise restriction on opens with intrinsic dualizing complexes.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite

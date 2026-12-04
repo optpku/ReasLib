@@ -13,6 +13,15 @@ public import ReasLib.Algebra.Module.ContentIdeal.ValuationRing
 public import ReasLib.RingTheory.Valuation.Localization
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Proper and flat morphisms over valuation rings
+
+This module brings together scheme fibers, flat and proper morphisms, and
+the algebra of valuation rings. Its algebra imports cover content ideals
+of modules over valuation rings and the valuation-ring structures associated
+with localization at a prime and quotient by a prime.
+-/
+
 @[expose] public section
 
 open CategoryTheory

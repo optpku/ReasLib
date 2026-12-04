@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction
 public import Mathlib.AlgebraicGeometry.FunctionField
 
+/-!
+# Meromorphic stalks and function fields
+
+This module re-exports the sheaf of meromorphic functions, obtained by
+sheafifying the total-quotient presheaf, and the maps from regular functions
+to its stalks. It also re-exports the function field of an integral scheme,
+defined by the stalk of the structure sheaf at the generic point.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

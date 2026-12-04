@@ -13,6 +13,15 @@ public import Mathlib.CategoryTheory.Galois.Equivalence
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
+/-!
+# The induced homomorphism of fiber functor automorphism groups
+
+Let `H : C ⥤ C'` be a functor between Galois categories with fiber functors
+`F` and `F'`. An isomorphism `H ⋙ F' ≅ F` gives a homomorphism
+`Aut F' →* Aut F`. It first restricts an automorphism along `H` by whiskering
+and then transports it to an automorphism of `F` by conjugation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,9 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Order.Interval.Set.Defs
 public import ReasLib.Analysis.InverseProblems.ExpectedEstimationError
 public import ReasLib.Analysis.InverseProblems.FilterSeries
 public import ReasLib.Analysis.InverseProblems.Nullspace
+
+/-!
+# The Tikhonov estimation objective
+
+A family of reconstruction operators has the Tikhonov representation when
+each operator agrees with the filter series for the corresponding singular
+system and parameter. The estimation objective is the expected squared
+reconstruction error at each sample size and parameter. The module defines
+the nonnegative admissible parameter set and evaluates the objective along
+a parameter sequence. It also defines the nullspace error floor as the
+squared norm of the projection of the true input onto the forward
+operator's kernel.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+/-!
+# Independence in infinite products of a finite experiment
+
+The coordinate sigma-algebras of the countable product of a finite
+experiment's law are jointly independent. When singletons in the
+experiment space are measurable, arbitrary choices of coordinate events
+are independent. A finite intersection of those events has probability
+equal to the product of the corresponding single-coordinate probabilities.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

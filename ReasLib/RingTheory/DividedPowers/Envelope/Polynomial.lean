@@ -9,6 +9,17 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import ReasLib.RingTheory.DividedPowers.Polynomial
 public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
+
+/-!
+# Polynomial rings over divided-power envelopes
+
+For an ideal `J` of `B`, `DividedPowerEnvelope.polynomialIdeal` generates an ideal
+in the ordinary polynomial ring over `B` from the image of `J` and all the variables.
+Given an envelope with ring `D`, `DividedPowerEnvelope.polynomialMap` sends this
+polynomial ring to the divided-power polynomial ring over `D`. It maps coefficients
+along `B → D` and sends each variable to the corresponding divided-power variable.
+-/
+
 @[expose] public section
 
 open CategoryTheory

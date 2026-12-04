@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib
 public import ReasLib.Analysis.SpecialFunctions.Dirichlet
+
+/-!
+# The popcorn function
+
+`Real.popcorn` takes a rational real number to the reciprocal of its reduced
+denominator and takes irrational numbers to zero. On `(0, 1)`, it is continuous
+at irrational points because only finitely many rationals have denominator
+below any fixed bound. Irrational points approaching a rational point witness
+discontinuity there.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 3.2.
+-/
 
 public section
 open Filter

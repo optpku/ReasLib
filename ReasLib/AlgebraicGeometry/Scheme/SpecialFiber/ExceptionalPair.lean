@@ -12,6 +12,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.Intersection
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.Genus
 
+/-!
+# Intersecting components of a special fibre
+
+This module re-exports the intersection and genus APIs for special-fibre
+components over a discrete valuation ring, together with the exceptional-curve
+and relative projective-space APIs. The local setup considers a flat proper
+regular model of a smooth curve and two distinct irreducible components of its
+closed fibre with nonempty intersection.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

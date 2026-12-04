@@ -10,6 +10,17 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Linear configurations on three indices
+
+`NumericalType.IsLinearThreeConfiguration` describes three weighted chains on
+three selected components. The endpoints have zero intersection with each other
+and each diagonal entry is minus twice the corresponding weight. The three
+cases give the weights, adjacent intersections and multiplicity inequalities
+for a uniform chain and for a chain whose last component has double or half
+the weight of the first two.
+-/
+
 @[expose] public section
 
 namespace NumericalType

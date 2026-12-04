@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactificationChange
 
+/-!
+# Base-change inputs for extension by zero
+
+This module re-exports the change-of-compactification interface for étale
+cohomology with compact support. Its local setup is a Cartesian square of
+open immersions, with sheafification and left Kan extensions for extension
+by zero and pullback on the small étale sites.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

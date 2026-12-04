@@ -1,8 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.PosSemidefCone
 public import ReasLib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
+
+/-!
+# Semidefinite bounds for eigenvalues and the spectral radius
+
+An interval contains every eigenvalue of a real symmetric matrix exactly when
+the matrix lies between the corresponding scalar multiples of the identity
+in semidefinite order. For a Hermitian matrix the real spectral radius is at
+most a nonnegative scalar `τ` exactly when the matrix lies between `-τ I`
+and `τ I`. In particular, the spectral radius of a real symmetric matrix is
+the least nonnegative `τ` for which both `τ I - X` and `τ I + X` are
+positive semidefinite.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 public section
 

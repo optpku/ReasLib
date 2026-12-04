@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Site
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactRightComposition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.GeometricCohomology
 
+/-!
+# Geometric étale cohomology and comparison functors
+
+This module re-exports small étale pullback and geometric sections, module
+sheaf cohomology and its comparison with additive sheaf cohomology, and
+the derived composition setup for exact functors. It also re-exports
+module-valued geometric étale cohomology, which is formed by restricting
+a sheaf to the geometric fibre before taking cohomology.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField

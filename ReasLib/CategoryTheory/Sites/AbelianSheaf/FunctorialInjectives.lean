@@ -11,6 +11,19 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Category.Grp.Zero
 public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives
 
+/-!
+# Restriction to objects for abelian presheaves
+
+Restricting an abelian presheaf to the discrete category of objects gives its
+family of values. Right Kan extension along the inclusion sends a family of
+abelian groups back to a presheaf. These are the functors used in the Stacks
+Project's construction of functorial injective embeddings for abelian presheaves.
+
+## References
+
+* The Stacks Project, [Abelian presheaves on a category](https://stacks.math.columbia.edu/tag/01DJ).
+-/
+
 @[expose] public section
 
 open CategoryTheory.Limits

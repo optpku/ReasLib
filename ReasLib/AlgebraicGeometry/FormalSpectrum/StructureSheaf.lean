@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.LocallyTopologicallyRingedSpace
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.OpenPrime
 public import ReasLib.RingTheory.Topology.Adic.Complete
 
+/-!
+# Imports for the formal spectrum structure sheaf
+
+This module re-exports the affine scheme structure sheaf, open prime ideals,
+and the theory of complete admissible and adic rings. It also exports locally
+topologically ringed spaces, whose sheaves take values in topological
+commutative rings and whose underlying ring stalks are local.
+-/
+
 @[expose] public section
 
 universe u

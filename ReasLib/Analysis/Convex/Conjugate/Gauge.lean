@@ -9,6 +9,21 @@ module
 public import ReasLib.Analysis.Convex.Polar
 public import ReasLib.Analysis.Convex.Gauge
 
+/-!
+# Fenchel conjugates of Minkowski gauges
+
+Under the evaluation pairing, the conjugate of the extended-real Minkowski
+gauge of a nonempty set is the indicator of its polar. An analogous formula
+holds for the real-valued gauge of an absorbent set. For a closed convex set
+containing the origin in a locally convex space, the bipolar identity
+identifies the gauge of each polar partner with the support function of the
+other.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 15.
+-/
+
 @[expose] public section
 
 open scoped Pointwise

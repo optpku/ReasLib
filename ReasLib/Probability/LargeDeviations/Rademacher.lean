@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -17,6 +18,20 @@ import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Upper-tail large deviations for Rademacher sums
+
+For a sum `Sₙ` of `n` independent symmetric signs and a threshold `x ≥ 0`,
+the normalized logarithm of the probability of `Sₙ ≥ n * x` converges to
+the negative Cramér rate. The rate equals the binary-entropy expression
+on `[-1, 1]` and is infinite outside it. The proof estimates the binomial
+tail by its leading term and uses Stirling's formula.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 23.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Projection
@@ -5,6 +11,17 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Data.Fintype.Sum
+
+/-!
+# Semialgebraic loci of real matrices
+
+The positive semidefinite cone, the Stiefel locus of matrices with orthonormal
+columns, and the loci of bounded or fixed rank are semialgebraic in the matrix
+entries. Positive semidefiniteness is expressed by symmetry and nonnegativity
+of the quadratic form on every vector. Orthonormality is expressed by the
+entries of the column Gram matrix, and rank bounds use factorizations through
+finite coordinate spaces.
+-/
 
 public section
 

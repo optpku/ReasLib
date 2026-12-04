@@ -12,6 +12,15 @@ public import ReasLib.CategoryTheory.Fibered.Stack.Basic
 public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import Mathlib.SetTheory.Cardinal.Defs
 
+/-!
+# Stack prerequisites for cardinal-bounded quasi-coherent modules
+
+This module re-exports fpqc descent and pullback infrastructure for
+quasi-coherent modules together with cardinal bounds on local generating
+families. It also exports the stack condition for fibered categories, expressed
+through descent for the associated fiber pseudofunctor.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

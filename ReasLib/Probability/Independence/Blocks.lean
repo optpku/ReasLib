@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+
+/-!
+# Independence of disjoint coordinate blocks
+
+Pairwise disjoint blocks of an independent family generate independent
+cylinder classes and independent sigma-algebras. For a measurable
+independent family of random variables, the tuples formed from disjoint
+blocks are therefore independent. In particular, disjoint adjacent
+pairs from an independent sequence are independent, and for real-valued
+coordinates their pairwise differences are independent as well.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 2.
+-/
 
 public section
 

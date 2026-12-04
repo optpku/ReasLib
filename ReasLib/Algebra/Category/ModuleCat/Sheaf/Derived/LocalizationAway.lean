@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
 
+/-!
+# Imports for derived localization of sheaves of modules
+
+This module re-exports pushforward and abelian category theory for sheaves of modules,
+together with the action of local sections and the passage from exact functors to
+functors on derived categories. It also re-exports inverse systems indexed by
+`ℕᵒᵖ` and their homotopy limits via distinguished Milnor triangles.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

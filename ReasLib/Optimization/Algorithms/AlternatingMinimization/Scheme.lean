@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Order.Minimizer
@@ -8,6 +14,23 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Data.EReal.Basic
+
+/-!
+# Cyclic alternating minimization
+
+An exact cyclic trajectory starts in the effective domain. Each block
+minimizes the objective with earlier blocks fixed at their new values and
+later blocks fixed at their previous values.
+
+The fixed-base block argmin holds all other coordinates at one point.
+For a lower semicontinuous objective with bounded real sublevel sets,
+this argmin is nonempty at an effective-domain point when the active
+block space is proper.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 14.
+-/
 
 @[expose] public section
 

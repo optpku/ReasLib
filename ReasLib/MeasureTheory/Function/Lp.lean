@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
@@ -12,6 +18,18 @@ import Mathlib.Tactic.Ring
 import ReasLib.MeasureTheory.Measure.Exhaustion
 import ReasLib.MeasureTheory.MeasurableSpace.CountableCover
 import ReasLib.MeasureTheory.Integral.Countable
+
+/-!
+# Comparing `Lᵖ` spaces at different exponents
+
+For finite measures, the module bounds lower-exponent norms by higher-exponent
+norms using a power of the total mass and constructs the continuous linear
+inclusion of the corresponding real `Lᵖ` spaces. If all nonnull measurable
+sets have measure bounded below by a fixed positive number, real `Lᵖ` functions
+are essentially bounded and also belong to the higher-exponent spaces.
+For an infinite σ-finite measure, the module constructs functions in a
+higher-exponent space that fail to belong to a lower-exponent space.
+-/
 
 public section
 

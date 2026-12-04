@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
 public import ReasLib.Optimization.Algorithms.Newton.LocalConvergence
+
+/-!
+# Local quadratic convergence of Euclidean Newton iteration
+
+For a critical point `xStar` with Hessian matrix bounded below by `μ I` and
+an `M`-Lipschitz Hessian, a Newton orbit starting within distance
+`2 μ / (3 M)` stays in that closed ball and has a nonsingular Hessian at
+every iterate. At distance `r` from `xStar`, the next error is at most
+`M r² / (2 (μ - M r))`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 5
+-/
 
 public section
 

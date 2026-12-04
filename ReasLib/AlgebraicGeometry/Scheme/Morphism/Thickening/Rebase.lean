@@ -8,6 +8,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+/-!
+# Rebase functor for thickenings over a scheme
+
+A morphism `g : X ⟶ Y` induces a functor from thickenings over `X` to
+thickenings over `Y`. The functor postcomposes the structure maps of the
+closed subscheme and the ambient scheme with `g`. It sends a morphism of
+thickenings to the same commutative square viewed over `Y`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

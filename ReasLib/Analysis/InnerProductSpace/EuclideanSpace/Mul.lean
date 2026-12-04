@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Pointwise multiplication in Euclidean space
+
+Multiplication on `EuclideanSpace 𝕜 ι` is transported from pointwise
+multiplication on the coordinate functions. On a finite index type,
+multiplication by a fixed real vector can be moved from one argument
+of the Euclidean inner product to the other.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 9.
+-/
 
 @[expose] public section
 

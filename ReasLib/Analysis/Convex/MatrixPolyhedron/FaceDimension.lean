@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.MinimalFace
 import ReasLib.Analysis.Convex.MatrixPolyhedron.FacetCharacterization
 import ReasLib.Optimization.Constraints.ExposedFace.Facet
 import Mathlib.Tactic.Push
+
+/-!
+# Dimensions of exposed faces of matrix polyhedra
+
+In a nonempty exposed face of a real matrix polyhedron, every dimension
+between the ambient lineality dimension and the affine dimension of
+the face occurs as the dimension of a nonempty exposed subface.
+Above the lineality dimension one can descend through a codimension-one
+exposed subface. At the lineality dimension one obtains a minimal face,
+so every nonempty exposed face contains a minimal face of the polyhedron.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli,
+  *Integer Programming* (2014), Section 3.10.
+-/
 
 open scoped Matrix
 

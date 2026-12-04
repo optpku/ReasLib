@@ -15,6 +15,14 @@ public import ReasLib.RingTheory.Normal.Local
 public import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.RingTheory.Normal.RegularLocal
 
+/-!
+# Imports for rational singularities
+
+This module re-exports scheme-module cohomology, proper birational modifications
+of integral schemes, and normal schemes. It also makes available local results on
+normality, Nagata rings, regular local rings, adic completion, and Krull dimension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

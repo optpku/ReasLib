@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.HalfSquaredDiameter
@@ -6,6 +12,21 @@ public import ReasLib.Optimization.BestValue
 import ReasLib.Analysis.SpecialFunctions.HarmonicTail
 import ReasLib.Optimization.Algorithms.Subgradient.Convergence
 import ReasLib.Optimization.Algorithms.Subgradient.FundamentalInequality
+
+/-!
+# Convergence of incremental projected subgradient
+
+Summing the distance inequality over an interval of outer iterations bounds
+the step-size-weighted objective gaps by an initial distance term and a
+quadratic step-size error. The resulting running-best objective values converge
+to the optimum when the ratio of cumulative squared step sizes to cumulative
+step sizes tends to zero. A half squared diameter bound on the feasible set
+also gives an explicit inverse-square-root rate for the prescribed schedule.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 public section
 

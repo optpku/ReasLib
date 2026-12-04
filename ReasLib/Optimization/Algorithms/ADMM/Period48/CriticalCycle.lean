@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.Threshold
@@ -10,6 +16,19 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# A strict period-48 projection cycle at the critical factor
+
+The cyclic shift on the coefficient vectors preserves the period-48
+Gram quadratic form. Conjugating the shift by a Gram factor gives an
+orthogonal symmetry that advances both phase families.
+
+At the critical multiplier factor, the Gram realization has a nonzero
+residual and strict support in the second block. Strictifying the first
+block and embedding the resulting cycle isometrically gives a strict
+cycle with nonzero residual and cyclic symmetry in dimension 96.
+-/
 
 public section
 

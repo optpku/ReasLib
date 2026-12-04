@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.Schreier
@@ -7,6 +13,19 @@ import ReasLib.GroupTheory.FreeGroup.SchreierRank.IndexFormula
 import Mathlib.LinearAlgebra.FreeModule.Int
 import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+
+/-!
+# The Schreier rank formula
+
+For a finite-index subgroup `H` of a finite-rank free group `F`, the
+Schreier formula gives `Group.rank H - 1 = H.index * (Group.rank F - 1)`.
+The module also shows that the cardinality of any free basis of a finitely
+generated group equals its intrinsic group rank.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 1.
+-/
 
 universe u
 

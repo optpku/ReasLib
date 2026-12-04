@@ -16,6 +16,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Tor.Notation
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 
+/-!
+# Imports for base change of divided-power envelopes
+
+This module re-exports relative divided-power envelope diagrams and the algebraic
+tools for studying their base change. The imports cover ideal quotients, flat ring
+maps, tensor products with the right-factor algebra action, and the module category
+with its projective objects and `Tor` notation.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

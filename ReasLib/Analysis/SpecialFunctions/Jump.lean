@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Tactic.NormNum
+
+/-!
+# A jump discontinuity at zero
+
+`Real.jumpDiscontinuity` is minus one on negative inputs and one
+on nonnegative inputs. Its values along sequences approaching zero
+from the left and right have distinct limits. Along the sequence
+`(-1)^n / (n + 1)`, the function values alternate and diverge.
+These sequences exhibit the failure of continuity at zero.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Chapter 3, Section 3.2.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 public import ReasLib.Analysis.SpecialFunctions.HarmonicTail
 public import ReasLib.Optimization.Algorithms.Subgradient.DualProjectedAverages
@@ -8,6 +14,22 @@ public import ReasLib.Optimization.Duality.StrongDuality
 public import ReasLib.Optimization.Duality.DualSuperlevelSet
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic
+
+/-!
+# Suffix-average rates for dual projected subgradient
+
+With step sizes `γ_k = 1 / √(k + 1)`, averaging the primal iterates over the
+suffix from `⌊k / 2⌋` through `k` gives an upper bound of `C / √(k + 2)`
+on the objective gap and on the constraint violation scaled by the Slater ratio.
+
+The numerator uses a uniform constraint-vector bound, a multiplier norm bound,
+the Slater ratio, and the harmonic-tail estimate `log 3`. When the Slater ratio
+is positive, the scaled estimate also gives a bound on the violation itself.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 8.
+-/
 
 namespace ReasLib.Optimization.Algorithms.Subgradient.PartialRate
 open ReasLib.Analysis.SpecialFunctions.HarmonicTail

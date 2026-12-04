@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Dynamics.BirkhoffSum.Average
@@ -15,6 +21,23 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Barrier events for Birkhoff sums
+
+A barrier event consists of points whose orbit sums at every positive time
+exceed a fixed threshold of the form `1 / (k + 1)`. The events are measurable for
+a measurable map and observable. If the orbit sums tend to positive infinity,
+some iterate belongs to a barrier event.
+
+When all partial sums have a common lower bound, each visit to a barrier event
+adds at least its threshold to that bound for the final sum. Dividing by elapsed
+time gives a lower bound for the Birkhoff average in terms of the visit frequency.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 20.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.Branching.Feller
@@ -14,6 +20,21 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite-dimensional convergence to Feller branching
+
+Floor-time rescaled Galton–Watson populations converge in finite-dimensional
+distributions to a Markov process with prescribed Feller branching transition
+rows under the stated one-time convergence and history-conditional Laplace
+identities. Conditioning successively gives convergence of joint Laplace
+transforms. Tightness and uniqueness of the Laplace transform then give weak
+convergence on each finite time set.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Yifan Bai, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Recession cone of a function
+
+`Function.recessionCone` takes the zero sublevel set of a supplied real-valued
+recession profile. If the profile is the recession function of a proper convex
+function, the cone consists of the directions with nonpositive recession slope.
+The definition accepts the profile as an argument and works on any domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 universe u
 

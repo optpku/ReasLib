@@ -10,6 +10,15 @@ public import ReasLib.Algebra.Module.CharacterModule.Evaluation
 public import Mathlib.Topology.Algebra.PontryaginDual
 public import Mathlib.Topology.Algebra.Module.Basic
 
+/-!
+# Character modules for compact duality
+
+`CompactCharacters.Roots` is the subgroup of `ℚ/ℤ` killed by `n`, equipped with
+the discrete topology. The module also gives the character group of a module
+over a finite commutative ring its coefficient-module structure, with evaluation
+at an element and the contravariant map given by precomposition with a linear map.
+-/
+
 @[expose] public section
 
 noncomputable section

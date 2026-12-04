@@ -8,6 +8,16 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 
+/-!
+# The Yoneda cup product on Ext
+
+In an abelian category with Ext groups, `cupProduct` takes a class from
+`Ext G H i` and a class from `Ext F G j`. It composes them in Yoneda order
+from `F` through `G` to `H` and places the result in `Ext F H (i + j)`.
+`cupProductHom` packages the same operation as a map additive in each
+variable.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Genus
 public import ReasLib.CategoryTheory.Limits.Over.Products
 
+/-!
+# Imports for surface rationality
+
+This module re-exports birational equivalence, smooth morphisms and algebraically
+closed fields, together with projective hypersurfaces and genus for smooth
+projective curves. It also exposes schemes over a field and products in over
+categories.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

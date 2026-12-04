@@ -10,6 +10,16 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Homology.Augment
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 
+/-!
+# Sequential colimits and cochain truncation
+
+For cochain complexes of modules over a commutative ring indexed by the natural numbers,
+truncation drops degree zero and reindexes the remaining terms. Evaluating a truncated
+complex in degree `p` is naturally isomorphic to evaluating the original complex in degree
+`p + 1`. Since colimits of cochain complexes are computed degreewise, this identification
+shows that truncation preserves sequential colimits.
+-/
+
 @[expose] public section
 
 noncomputable section

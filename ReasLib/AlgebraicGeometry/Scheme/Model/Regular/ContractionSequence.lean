@@ -9,6 +9,14 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Morphism
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Contraction
 
+/-!
+# Contraction sequences of regular models
+
+This module brings together the setup for morphisms of regular models and
+for contracting exceptional curves. These imports supply the setting for
+successive contractions toward a minimal model.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

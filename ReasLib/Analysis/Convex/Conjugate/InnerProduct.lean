@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -5,6 +11,19 @@ public import Mathlib.Data.EReal.Operations
 public import ReasLib.Analysis.Convex.EReal
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Tactic.Ring
+
+/-!
+# Extended-real Fenchel conjugates on inner product spaces
+
+The conjugate at a vector is the supremum of its inner products with primal
+vectors minus the corresponding function values. This gives a Jensen-convex,
+lower semicontinuous function for any extended-real input function, with no
+properness hypothesis.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2nd ed., 2017), Chapter 13.
+-/
 
 @[expose] public section
 

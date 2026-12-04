@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateActions
@@ -6,6 +12,16 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMemoryTwoLowerE
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+
+/-!
+# Verification of rational storage matrices
+
+The endpoint identities identify the reconstructed storage matrices with independently
+tabulated rational matrices. They verify the signed cumulative sums of the supply
+action, decode the packed principal blocks, and derive the off-diagonal and terminal
+blocks by subtracting the preceding blocks' actions on the constant modes. These
+calculations also establish symmetry of the terminal blocks.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.CompleteLocalAlgebra.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Artinian.ResidueFactorization
 
+/-!
+# Residue-field points of complete local algebras
+
+For a complete local algebra `A` over a scheme `S`, the residue homomorphism
+induces `residueToSpec` from the spectrum of the residue field to `Spec A`.
+Its composite with the structure morphism is locally of finite type over
+`S`. The map `residueOverHom` packages the residue morphism in `Over S`.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Functor IsLocalRing

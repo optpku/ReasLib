@@ -3,7 +3,17 @@ module
 public import ReasLib.Data.Nat.ZeroDelay
 public import Mathlib.Data.Int.Basic
 
+/-!
+# Zero extension to integer indices
+
+`ADMM.UnitCircle.Supply.extendZero` extends a sequence indexed by natural
+numbers to all integer times by assigning zero at negative indices.
+Evaluating the extended sequence at `k - j` for natural `k` and `j`
+agrees with the one-sided zero-filled delay.
+-/
+
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).

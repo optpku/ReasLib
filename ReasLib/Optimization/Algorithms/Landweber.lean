@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -12,6 +18,18 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Spectral filter for Landweber iteration
+
+The zero-start iteration for a square real matrix `K` applies
+`I - τ KᵀK` and adds `τ Kᵀd` at each step. The iterates admit
+both a finite matrix-power sum and a singular-value formula with
+coefficient `(1 - (1 - τ s²)^v) / s` in a singular direction.
+
+For `τ = 1 / Knorm²` and `0 < s ≤ Knorm`, the scalar filter tends
+to one and its quotient by `s` is bounded by `√v / Knorm`.
+-/
 
 public section
 

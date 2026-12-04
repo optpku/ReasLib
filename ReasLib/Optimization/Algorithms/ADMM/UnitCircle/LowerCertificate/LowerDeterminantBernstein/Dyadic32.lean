@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Denominator-32 normalization for the lower determinant
+
+Affine substitutions with denominator 32 use the integer scale `32 ^ 512` to
+clear denominators at degree 512. This module verifies that scale, the common
+positive Bernstein denominator, and the cached evaluator for powers of 32.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADPMM.Scheme
 public import ReasLib.Optimization.Algorithms.ADMM.LinearComposite
+
+/-!
+# Linear-composite AD-LPMM
+
+Splitting a composite term with the constraint `A x - z = 0` yields two
+proximal updates. The first uses the adjoint of `A` applied to the scaled
+constraint residual, and the second uses the same residual with the new
+primal iterate. The multiplier then adds the penalty parameter times the
+new constraint residual. Membership lemmas give these formulas for each
+step of a linear-composite trajectory.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 15.
+-/
 
 @[expose] public section
 

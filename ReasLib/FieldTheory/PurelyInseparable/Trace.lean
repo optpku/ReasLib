@@ -11,6 +11,16 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
 
+/-!
+# Kähler differentials for purely inseparable traces
+
+For `S = R[X]/(X ^ p - a)` with `R` a `ℤ/pℤ`-algebra, the module defines the
+`S`-linear map sending `s` to `s • dx`, where `x` is the adjoined root and
+`dx` is its relative Kähler differential over `R`. It also constructs the
+`R`-linear map on relative Kähler differentials induced by an arbitrary
+`R`-algebra homomorphism.
+-/
+
 @[expose] public section
 
 open Module Polynomial

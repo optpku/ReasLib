@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.OneVariable.Darboux
+
+/-!
+# Darboux sums for a step function
+
+`stepFunctionExample` equals one below one, one half at one, and zero
+above one. On `[0, 2]` the partition with points `0, 1 - ε, 1 + ε, 2`
+gives lower and upper Darboux sums `1 - ε` and `1 + ε` for `0 < ε < 1`.
+Taking arbitrarily small `ε` proves Riemann integrability with integral one.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 5.1.
+-/
 
 @[expose] public section
 

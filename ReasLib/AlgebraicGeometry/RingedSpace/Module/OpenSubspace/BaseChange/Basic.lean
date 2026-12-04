@@ -7,6 +7,19 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.BaseChange.Linear
 
+/-!
+# Base change for modules along an open inclusion
+
+For a morphism of ringed spaces `f : X ⟶ Y` and an open subset `V` of `Y`, the two routes
+around the open restriction square give naturally isomorphic pullback functors from modules on
+`V` to modules on its inverse image in `X`. The mate of this isomorphism under the
+pullback--pushforward adjunctions compares restricting the pushforward along `f` to `V` with
+first restricting to the inverse image and then pushing forward along the restricted morphism.
+
+The module also shows that two paths of section restrictions with the same endpoints induce
+the same map on sections.
+-/
+
 @[expose] public section
 open CategoryTheory TopologicalSpace Topology Opposite
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -6,6 +12,20 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
+
+/-!
+# Disaggregating a binary knapsack constraint
+
+For a binary family `y` of size `n` and a binary variable `z`, the single
+inequality `n * z + ∑ i, y i ≤ n` implies `z + y i ≤ 1` at every coordinate.
+With `z = 1 - x` for a binary variable `x`, these inequalities give the
+assignment bounds `y i ≤ x`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.10.1.
+-/
 
 open scoped BigOperators
 

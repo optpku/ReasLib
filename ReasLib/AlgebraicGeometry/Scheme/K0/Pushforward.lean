@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.K0
 
+/-!
+# Imports for proper pushforward on coherent Grothendieck groups
+
+This module brings together the Grothendieck group of coherent sheaves and the
+coherence theory for higher direct images under proper morphisms with locally
+Noetherian target. These are the ingredients for the pushforward that takes a
+coherent sheaf class to the alternating sum of its higher direct image classes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

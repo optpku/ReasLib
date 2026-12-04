@@ -8,6 +8,16 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Local
 
+/-!
+# Locality of morphism properties on a site
+
+This module reexports Mathlib's definitions and criteria for locality with respect to a
+precoverage. A property local at the source can be checked after precomposing with the maps
+in a cover of the source. A property local at the target can be checked on the pullbacks
+along the maps in a cover of the target, when those pullbacks exist. The reexport includes
+formulations of both criteria using zero hypercovers.
+-/
+
 public section
 
 universe v u

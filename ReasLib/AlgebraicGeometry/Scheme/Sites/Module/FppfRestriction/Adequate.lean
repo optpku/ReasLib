@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Cohomology
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+/-!
+# Restricting adequate modules from the big fppf site
+
+This module collects adequacy and descent with restriction from the big
+fppf site to the small Zariski and étale sites. The imports provide
+quasi-coherence for associated module sheaves and the framework for comparing
+objectwise sheaf cohomology with cohomology after restriction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

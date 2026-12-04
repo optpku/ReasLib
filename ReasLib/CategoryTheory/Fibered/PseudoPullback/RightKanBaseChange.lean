@@ -8,6 +8,17 @@ module
 public import ReasLib.CategoryTheory.Fibered.PseudoPullback.CostructuredArrow
 public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Symmetry.Swap.Construction
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
+
+/-!
+# The pointwise diagram for right Kan base change
+
+For functors `F : X ⥤ᵇ S` and `G : Y ⥤ᵇ S` over a common base and a functor
+`P : Y.objᵒᵖ ⥤ A`, `originalDiagram x` is the diagram whose limit computes the
+pointwise right Kan extension of `P` along `G.op` at `op (F.obj x)`, when the
+limit exists. Its indexing objects correspond to arrows `G.obj y ⟶ F.obj x` in
+`S.obj`. The diagram projects to `Y.objᵒᵖ` and then applies `P`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open scoped BasedFunctor

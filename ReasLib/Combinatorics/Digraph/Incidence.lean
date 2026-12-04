@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Combinatorics.Digraph.ArcSupport
@@ -8,6 +14,20 @@ public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Incidence matrices of digraphs
+
+The rational incidence matrix has one column per arc. Each column is the head
+indicator minus the tail indicator, so a loop has a zero column. When adjacency
+is asymmetric, the columns indexed by a finite set of arcs are linearly
+independent exactly when the set contains no undirected cycle.
+
+The kernel of the transpose consists of vertex functions that are constant on
+each connected component of the underlying undirected graph. On a finite vertex
+set the component indicators form a basis of this kernel, and the incidence
+rank is the number of vertices minus the number of components.
+-/
 
 open scoped BigOperators Matrix
 

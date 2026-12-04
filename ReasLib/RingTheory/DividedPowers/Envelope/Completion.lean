@@ -11,6 +11,21 @@ public import ReasLib.RingTheory.DividedPowers.AdicCompletion
 public import ReasLib.RingTheory.DividedPowers.Quotient
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+/-!
+# The p-adic completion of a divided-power envelope
+
+Let `D` be the ring of a relative divided-power envelope. When a power of `(p)` is
+contained in the distinguished ideal of `D`, the `p`-adic completion maps to the
+quotient by that ideal. A chosen divided-power structure on the kernel makes the
+completion a divided-power ring. If the canonical completion map preserves divided
+powers, it composes with the envelope's base morphism to give the base morphism into
+the completion.
+
+The envelope and its completion also give divided-power rings modulo powers of `(p)`
+when the intersections with their respective distinguished ideals are stable under
+divided powers.
+-/
+
 @[expose] public section
 
 noncomputable section

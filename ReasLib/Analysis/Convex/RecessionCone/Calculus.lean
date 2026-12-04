@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Topology
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+
+/-!
+# Recession cone calculus
+
+The recession cone of a closed convex set containing zero is the intersection
+of all its positive dilations. For a family of closed convex sets with nonempty
+intersection, taking the recession cone commutes with intersection. A nonempty
+linear preimage of a closed convex set has recession cone given by the same
+preimage of the target's recession cone. The module also gives transport rules
+for negation and linear equivalences.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Sections 8 and 11.
+-/
 
 public section
 

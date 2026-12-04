@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Data.PNat.Basic
+
+/-!
+# The discrepancy principle for Tikhonov regularization
+
+At each positive data size, the discrepancy equation sets the squared residual
+of the reconstructed data divided by the data size equal to the noise variance.
+A discrepancy parameter family chooses a nonnegative solution at every positive
+data size.
+
+The nonsaturated coefficient uses a ratio of kernel moments and the algebraic
+decay prefactors. The saturated coefficient uses a kernel-moment sum and the
+squared adjoint source norm.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 public section
 

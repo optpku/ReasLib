@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.DerivedTorsion.Comparison
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
 
+/-!
+# Quotients and derived torsion in local cohomology
+
+This module re-exports ideal-power torsion, its derived functor, and the
+comparison infrastructure for their cohomology. It also exposes the canonical
+embedding that views a module, such as a quotient by an ideal power, as a
+complex concentrated in degree zero.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

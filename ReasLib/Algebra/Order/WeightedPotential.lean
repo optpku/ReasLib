@@ -11,6 +11,20 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+
+/-!
+# Weighted potential estimates
+
+A weighted one-step inequality bounds the sum of the weighted gap and the
+current potential by the initial potential. For a nonincreasing real sequence,
+summing bounds by successive potential drops gives an upper bound with
+denominator `c * (k + 1)` when the terminal potential is nonnegative.
+
+The module also bounds an estimating function by its initial value plus the
+accumulated weight times a fixed comparison function, pointwise on the
+specified set.
+-/
+
 @[expose] public section
 
 /-- A weighted one-step potential estimate accumulates from a zero initial coefficient.

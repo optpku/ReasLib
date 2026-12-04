@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow.Circulation
@@ -7,6 +13,27 @@ import ReasLib.Set.FunctionLaws
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Subtour and Miller–Tucker–Zemlin relaxations
+
+On a loopless complete digraph, both relaxations impose nonnegative arc
+coordinates and unit incoming and outgoing degrees. The subtour
+polyhedron bounds the internal arc sum of each nonempty proper vertex
+subset. The Miller–Tucker–Zemlin polyhedron uses vertex potentials
+with constraints relative to a distinguished root.
+
+Every subtour-feasible arc vector extends to a feasible potential vector.
+The proof writes the potential constraints as a system of difference
+inequalities and uses Farkas' lemma. Nonnegative multipliers that
+annihilate the coefficient matrix are circulations, so the required
+inequality follows by checking simple directed circuits.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.3.1.
+-/
 
 open scoped BigOperators Matrix
 

@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import ReasLib.CategoryTheory.Sites.HigherDirectImage
 
+/-!
+# Étale direct image along a finite morphism
+
+For a finite morphism `f : X ⟶ Y`, the geometric fibre over a point of
+`Y` supplies the source points for the stalk formula for direct image.
+This module brings together geometric fibres and lifts, étale pullback
+and stalks, and higher direct images of abelian sheaves.
+-/
+
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 

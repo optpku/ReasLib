@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,21 @@ module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Uniform power remainders
+
+`IsUniformRemainderOn` bounds the norm of a parameterized remainder by
+`C * |ε| ^ q` on a single neighborhood of zero for all parameters in a
+given set. On the product of the principal filter of that set and the
+neighborhood filter at zero, these bounds characterize fixed-coefficient
+Big-O, ordinary Big-O, and little-o.
+
+A uniform little-o bound also yields a nonnegative, monotone modulus tending
+to zero from the right. The modulus takes the supremum of the normalized
+remainders over nonzero increments up to a given scale and supplies a common
+bound for families of iterates below that scale.
+-/
 
 public section
 

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSquare
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
+/-!
+# Morphisms of algebraic spaces locally of finite presentation
+
+The class `AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation` defines
+the property using étale maps from schemes to the source and target. In every
+commutative square with these vertical maps, the definition requires the top
+morphism of schemes to be locally of finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory

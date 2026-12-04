@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Module.RelativeDualizing.BaseChange
 
+/-!
+# Base change for relative dualizing modules and flatness
+
+This module re-exports the relative dualizing module construction and the
+canonical algebra map from the base change of a finite model to its open
+subalgebra. It also makes the basic theory of flat modules available for
+studying these constructions under base change.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

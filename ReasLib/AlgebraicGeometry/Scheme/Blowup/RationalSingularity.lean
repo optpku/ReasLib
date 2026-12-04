@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
 public import ReasLib.AlgebraicGeometry.RationalSingularity.SpecialFiberIdeal
 public import ReasLib.RingTheory.Normal.RationalSingularity
 
+/-!
+# Imports for blowups and rational singularities
+
+This module brings together the scheme blowup interface and the imports for
+rational singularities of normal local rings and for ideals of special fibers.
+It also re-exports the algebra of adic completion.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

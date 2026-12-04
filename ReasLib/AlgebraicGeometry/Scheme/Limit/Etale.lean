@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
+/-!
+# Étale morphisms and inverse limits of schemes
+
+This module brings together the base changes of a scheme morphism to later
+stages and to the inverse limit of a system with affine transition morphisms.
+It also re-exports the characterization of étale morphisms as smooth morphisms
+of relative dimension zero and their stability under base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

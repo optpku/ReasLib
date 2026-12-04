@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zichen Wang, Wanli Ma, Siyuan Shao, Yunxi Duan, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Ellipsoid
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
 import ReasLib.Analysis.Matrix.EuclideanAction
+
+/-!
+# Support of ellipsoids and quadratic sublevel sets
+
+A linear functional attains its maximum on a positive-definite centered ellipsoid, with value
+given by the square root of the shape quadratic form in the functional's direction. This
+formula yields a criterion for containment in an affine halfspace. Completing the square
+gives the support of a nonempty affine quadratic sublevel set as the sum of a translation
+term and the support of the corresponding centered ellipsoid.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization*, Section 5.4.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 13.
+-/
 
 public section
 

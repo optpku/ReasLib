@@ -9,6 +9,16 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CardinalGeneration
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 
+/-!
+# Cardinal-bounded quasi-coherent subobjects
+
+For a module sheaf `ℱ` on a scheme and a cardinal `κ`,
+`kappaGeneratedQuasiCoherentSubobjects κ ℱ` is the set of subobjects of
+`ℱ` whose underlying sheaves are quasi-coherent and admit local generating
+families of cardinality at most `κ` on each chart. The membership lemma
+expresses these two conditions as a conjunction.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.RectangleCover
 public import ReasLib.Optimization.NonnegativeRank
+
+/-!
+# Rectangle covers from nonnegative factorizations
+
+The support of a product of two nonnegative matrices is the union of
+rectangles formed by the corresponding column and row supports. Each
+nonempty rectangle contributes one member of a cover. Applying this
+construction to a minimal factorization bounds the rectangle covering
+number of a finite nonnegative matrix by its nonnegative rank.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.10.1.
+-/
 
 public section
 

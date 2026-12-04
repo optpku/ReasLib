@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -10,6 +11,20 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.Certificate
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLDL
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Data.List.GetD
+
+/-!
+# Reconstructing finite-memory ADMM certificates over the rationals
+
+A rational case encodes endpoint parameters, lag coefficients, packed
+interpolation weights and storage data. The reconstruction builds the
+supply, storage, descent and lower-bound matrices. The descent check
+uses the two constant modes in the kernel together with positive pivots
+on a leading principal block.
+
+The endpoint checks give real certificates after casting the data.
+Affine interpolation of the endpoint matrices preserves positive
+semidefiniteness throughout the parameter interval.
+-/
 
 @[expose] public section
 

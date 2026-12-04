@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Martingale.Centering
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.Linarith
+
+/-!
+# Doob decomposition in discrete time
+
+An adapted integrable real process decomposes into a martingale and a predictable process
+starting at zero. The components are unique up to almost-sure equality at each time, and
+taking the predictable part commutes with stopping in the same sense.
+
+The predictable part is almost surely increasing exactly when the process is a
+submartingale under a finite measure. For a supermartingale the predictable part is
+decreasing. If the supermartingale is uniformly integrable, its predictable part has
+an integrable dominating variable and its martingale part is uniformly integrable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 10.
+-/
 
 open MeasureTheory ProbabilityTheory
 open scoped ProbabilityTheory

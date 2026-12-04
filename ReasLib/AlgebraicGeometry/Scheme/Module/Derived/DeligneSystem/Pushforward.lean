@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Pushforward.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.ExtensionByZero
 public import ReasLib.CategoryTheory.Pro.Presentation
 
+/-!
+# Proper pushforward and Deligne systems
+
+This module re-exports derived pushforward along proper morphisms, Deligne
+systems for extension by zero, and presentations of pro-objects. The
+pushforward setting is a proper morphism between Noetherian schemes.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits

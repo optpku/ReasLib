@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Ellipsoid
@@ -11,6 +17,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Center cuts of ellipsoids
+
+A center cut intersects an ellipsoid with a half-space whose boundary passes
+through its center. In dimension at least two, a nonzero cutting direction
+gives an enclosing ellipsoid by shifting the center and applying a scaled
+rank-one update to the positive-definite shape matrix.
+
+The updated matrix remains positive definite, and the new ellipsoid's volume
+is bounded by the original volume times `(1 - 1 / (n + 1)^2)^(n / 2)`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 3.
+-/
 
 public section
 

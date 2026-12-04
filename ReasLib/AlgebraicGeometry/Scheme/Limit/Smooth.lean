@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+/-!
+# Inverse-limit tools for smooth morphisms
+
+This module re-exports the stage and limit pullbacks of a morphism over a fixed
+stage of an inverse system with affine transition maps. It brings these
+constructions together with Mathlib's theory of smooth morphisms, including
+their characterization by standard smooth ring maps on affine neighborhoods
+and their stability under base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

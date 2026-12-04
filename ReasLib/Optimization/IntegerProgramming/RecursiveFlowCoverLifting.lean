@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.OneStepFlow
 public import ReasLib.Optimization.IntegerProgramming.OrderedFlowCoverLifting
 import all ReasLib.Optimization.IntegerProgramming.Lifting
 import Mathlib.Tactic.Linarith
+
+/-!
+# Recursive lifting for flow covers
+
+Each stage updates the preceding lifting function by taking the infimum
+of its values at feasible flow shifts, after subtracting the affine cost
+of each shift. The recursion starts from the lifting function of the full
+flow cover. Valid one-step costs leave this initial function unchanged on
+`[0, b]`. For a superadditive reference function the same invariance follows
+from validity on the effective interval capped by the capacity and `b`.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 7.3.
+-/
 
 public section
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Hull
@@ -16,6 +22,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order.OrderClosed
 import ReasLib.Topology.Sequences
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# Quadratic optimization over a finite convex hull
+
+The feasible set is the convex hull of finitely many points. Minimizing
+the linearized objective over the vertices gives a minimizer on the hull,
+and clipping the quadratic step ratio gives exact line search on the
+segment under positive directional curvature. For feasible trajectories
+with the stated exact decrease law, cluster points admit a minimizing
+vertex with nonnegative directional derivative. The module also derives
+vertex separation and curvature lower bounds near a boundary optimizer.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 13.
+-/
 
 @[expose] public section
 

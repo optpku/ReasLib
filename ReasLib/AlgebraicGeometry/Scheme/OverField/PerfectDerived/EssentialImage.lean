@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.PerfectDerived.CoherentModule
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 
+/-!
+# Supports and triangulated functors for perfect complexes
+
+This module re-exports support of module sheaves, defined by the nonzero
+stalks, and the framework for coherent sheaves and perfect complexes on
+regular schemes. It also brings together proper morphisms, Krull dimension,
+and the existence of a triangulated structure on a functor.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

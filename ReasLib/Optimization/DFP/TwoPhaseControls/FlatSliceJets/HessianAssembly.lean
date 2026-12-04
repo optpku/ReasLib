@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,18 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.Assembly
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.MixedFlatPath
+
+/-!
+# Assembling weighted DFP jets from mixed Hessian entries
+
+Along a path with linear scale and cubic and quartic transverse terms, the
+mixed scale-transverse contribution through degree four is determined by the
+Hessian evaluated on the scale direction and the cubic transverse
+direction. When that entry vanishes, the mixed error is `O(ε ^ 5)`.
+The degree-four jets of the normalized radius, shape, and high spectral
+coordinate then follow from their scale-axis jets and flat transverse
+jets.
+-/
 
 public section
 

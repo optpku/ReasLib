@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -17,6 +18,22 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Analysis.Normed.Lp.Matrix
+
+/-!
+# Hessians on the Euclidean plane
+
+For real-valued functions on the Euclidean plane, this module represents the
+Hessian both as the derivative of the gradient and as a matrix in the
+canonical orthonormal basis. Pairing the operator with two directions recovers
+the second Fréchet derivative. At a `C²` point, the operator is self-adjoint
+and its matrix is symmetric.
+
+The determinant is independent of the representation, and Loewner bounds on
+the matrix are equivalent to quadratic-form bounds on the operator. The
+Hessian transforms by conjugation under an orthogonal change of coordinates.
+For half the squared distance plus a perturbation with Hessian norm at most
+`η`, the Hessian matrix lies between `(1 - η) I` and `(1 + η) I`.
+-/
 
 public section
 

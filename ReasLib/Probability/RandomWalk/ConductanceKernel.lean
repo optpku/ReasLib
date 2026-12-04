@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.RandomWalk.ConductanceTransition
 public import ReasLib.Probability.Kernel.Matrix
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+
+/-!
+# Reversibility and irreducibility of conductance walks
+
+The conductance measure assigns each vertex its total outgoing conductance. For
+symmetric edge weights, the corresponding transition kernel is reversible with
+respect to this measure.
+
+For a simple random walk, positive one-step probabilities correspond to edges, and
+a graph walk of a given length yields positive mass under that power of the kernel.
+On a preconnected graph this gives irreducibility with respect to counting measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 19.
+-/
 
 public section
 

@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Int.Notation
 import Mathlib.Tactic.Linter.Style
+
+/-!
+# First-kind Chebyshev coefficient rows for degrees 305–320
+
+The lists `chebyshevRow305` through `chebyshevRow320` record the exact
+integer coefficients of the first-kind Chebyshev polynomials of those degrees
+in ascending order of powers. Each row has one entry per power through its
+degree. Entries vanish when the power and the degree have opposite parity.
+-/
 
 @[expose] public section
 

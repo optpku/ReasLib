@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.LpOrder
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Analysis.Convex.Basic
+
+/-!
+# Order on Lᵖ spaces
+
+Monotonicity of multiplication by nonnegative scalars passes from the
+codomain to the almost-everywhere order on `Lp`. In real `L²`, the
+classes that are nonnegative almost everywhere form the upper interval
+at zero. This identifies the nonnegative cone as a closed, convex set.
+-/
 
 public section
 

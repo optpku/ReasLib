@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
+/-!
+# Flat morphisms of schemes
+
+A morphism of schemes is flat if, at each point of the source, the local ring of
+the source is a flat module over the local ring at its image via the induced
+map on stalks. The predicate `AlgebraicGeometry.isFlatMorphism` is defined
+using Mathlib's `Flat` predicate.
+-/
+
 universe u
 
 @[expose] public section

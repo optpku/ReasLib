@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Continuous
@@ -17,6 +23,18 @@ public import ReasLib.Optimization.Algorithms.ADMM.Scheme
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Context
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Estimates
 import all ReasLib.Optimization.Algorithms.ADMM.Internal.Energy
+
+/-!
+# Summability and boundedness along convex ADMM orbits
+
+Summing the descent inequalities proves square summability of the
+feasibility residual and of successive second-block differences after
+applying the constraint operator. Both sequences therefore tend to zero.
+
+The same potential bounds the multiplier error and the image of the
+second-block error. Boundedness of the residual then gives boundedness
+of the first-block error in the image of its constraint operator.
+-/
 
 noncomputable section
 

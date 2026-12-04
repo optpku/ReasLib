@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathVariation
@@ -5,6 +11,26 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Scalar pathwise Itô calculus
+
+Left-point sums along an admissible partition sequence define the
+totalized scalar pathwise Itô integral. For a twice continuously
+differentiable function of the path, the module writes the change in
+its value as the integral of its first derivative plus the residual
+defined by their difference.
+
+The dyadic product rule identifies the change in the product of two
+paths as the sum of the two cross-integrals and their quadratic
+covariation, assuming the left-point sums converge. Continuous
+quadratic variations of the sum and difference paths give the
+covariation by polarization.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 25.
+-/
 
 @[expose] public section
 

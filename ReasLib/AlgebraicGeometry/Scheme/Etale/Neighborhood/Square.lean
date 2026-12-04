@@ -8,6 +8,16 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
 
+/-!
+# Refinement squares for elementary étale neighborhoods
+
+Given a scheme morphism `f : Y ⟶ S` and a point `y` of `Y`, a
+`RefinementSquare` consists of elementary étale neighborhoods of `y` and
+`f y` and a morphism between their underlying schemes over `f`. The
+comparison morphism sends the selected source point to the selected target
+point.
+-/
+
 @[expose] public section
 
 open CategoryTheory

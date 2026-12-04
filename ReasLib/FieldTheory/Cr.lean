@@ -9,6 +9,14 @@ module
 public import ReasLib.RingTheory.MvPolynomial.NontrivialSolution
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+/-!
+# The `Cᵣ` property of fields
+
+`Field.IsCr K r` asserts that every homogeneous polynomial of positive degree
+`d` over `K` in more than `d ^ r` variables has a zero with at least one nonzero
+coordinate.
+-/
+
 universe u
 
 @[expose] public section

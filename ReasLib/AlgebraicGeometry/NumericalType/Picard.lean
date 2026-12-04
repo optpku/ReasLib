@@ -13,6 +13,18 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 public import ReasLib.AlgebraicGeometry.NumericalType
 
+/-!
+# The Picard group of a numerical type
+
+Dividing each row of the intersection matrix by the weight of its component
+gives the integral Picard matrix. The Picard group is the cokernel of the
+associated endomorphism of the free abelian group on the components.
+
+The module gives coordinate formulas for the endomorphism, including its
+values on standard basis vectors, and proves that its image is the kernel
+of the surjective quotient map.
+-/
+
 open scoped BigOperators
 
 namespace NumericalType

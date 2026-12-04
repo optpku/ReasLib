@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
+
+/-!
+# Principal representatives of angle differences
+
+Subtracting the principal real representatives of two angles and coercing back to
+`Real.Angle` gives their angle difference. If the difference of two real lifts is the
+principal representative in one order, its absolute value also gives the magnitude of
+the principal representative in the reverse order.
+-/
 
 public section
 

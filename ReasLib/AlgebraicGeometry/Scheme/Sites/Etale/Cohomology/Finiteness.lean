@@ -20,6 +20,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
 
+/-!
+# Constructible coefficients for étale cohomology finiteness
+
+This module re-exports cohomology of sheaves of modules, computed on the
+underlying abelian sheaf, and constructibility in terms of finite locally
+closed stratifications. It also provides the extension-by-zero, finite
+morphism, and finite-type setup for studying finiteness over algebraically
+closed fields.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory GrothendieckTopology

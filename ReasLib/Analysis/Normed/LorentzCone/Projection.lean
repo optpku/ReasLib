@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Constructions
@@ -9,6 +15,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Projection onto the Lorentz cone
+
+For a real inner product space paired with `ℝ` and equipped with the
+product max norm, the nearest point in the Lorentz cone to `(x, s)`
+is unique. A feasible point projects to itself, and a point with
+`s < -‖x‖` projects to the origin. In the remaining case the nearest
+point is on the cone boundary with last coordinate `(‖x‖ + s) / 2`
+and vector component along `x`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+-/
 
 public section
 

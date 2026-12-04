@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+
+/-!
+# Full-step Newton trajectories
+
+A Euclidean Newton trajectory records iterates, gradients, Hessian
+matrices, directions, and a positive stopping tolerance. When the gradient
+norm exceeds the tolerance, the Hessian system has the negative gradient
+as its right-hand side and the next iterate takes the full Newton step.
+
+The module characterizes termination by the gradient norm and constructs
+the tail trajectory starting at any recorded iterate.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming* (2006), Chapter 3.
+-/
 
 public section
 

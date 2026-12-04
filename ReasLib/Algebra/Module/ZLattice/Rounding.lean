@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Round
@@ -5,6 +11,15 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
+
+/-!
+# Approximating vectors by integer combinations of a basis
+
+Rounding each coordinate in a finite basis of a real normed space gives an
+integer combination at distance at most half the sum of the basis vector norms.
+If the integer span of a basis of size `n > 0` avoids a closed unit ball,
+some basis vector has norm greater than `2 / n`.
+-/
 
 public section
 

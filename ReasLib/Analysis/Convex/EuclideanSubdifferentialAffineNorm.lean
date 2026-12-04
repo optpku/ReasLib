@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialNorm
 public import ReasLib.Analysis.Convex.SubdifferentialAffine
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Affine
+
+/-!
+# Subdifferential of an affine Euclidean norm
+
+The subdifferential of `x ↦ ‖A x + b‖` is the transpose image of
+the norm subdifferential at `A x + b`. This is the image of the
+closed unit ball when the affine residual is zero. At a nonzero
+residual it is the singleton given by applying the transpose to the
+normalized residual. The transpose formula expresses pullback of
+linear functionals under the Riesz identification.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 3.
+-/
 
 @[expose] public section
 

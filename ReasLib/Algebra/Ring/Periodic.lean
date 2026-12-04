@@ -1,7 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Data.Int.ModEq
+
+/-!
+# Periodicity and integer congruence
+
+For a natural number `n`, an integer-indexed function has period `n` exactly when
+it is constant on each congruence class modulo `n`. Periodicity gives invariance
+under shifts by any integer multiple of `n`, and constancy on congruence classes
+gives invariance under the shift by `n` itself.
+-/
 
 public section
 

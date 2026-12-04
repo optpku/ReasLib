@@ -15,6 +15,16 @@ public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.PowerSeries.Ideal
 
+/-!
+# Truncated transitions for a formal line bundle
+
+The construction uses the power series ring `k[x, y][[t]]` with the adic ideal `(t)`
+and the ideal `(x, y, t)` of the closed point. On the overlap where `xy` is invertible,
+it defines finite truncations of a transition series with constant term `1`, linear term
+`t/(xy)`, and higher coefficients with prescribed powers of `xy` in their denominators.
+A finite geometric sum defines the inverse transition modulo `t ^ n`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

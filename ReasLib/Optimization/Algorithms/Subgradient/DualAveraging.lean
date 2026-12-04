@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.Ring
+
+/-!
+# Dual averaging with a prox penalty
+
+A dual-averaging trajectory selects each successor by maximizing the pairing
+with the average of the directions seen so far, minus a prox penalty with a
+square-root weight schedule. The maximization is over the prescribed feasible set.
+
+Adding an offset independent of the trial point expresses the same update as
+the maximization of average linearized gains from past iterates, with the prox
+penalty measured relative to the initial point.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization* (2004), Chapter 7.
+-/
 
 @[expose] public section
 

@@ -34,6 +34,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Stability
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Composition
 
+/-!
+# Composition of scheme morphisms
+
+This module re-exports the categorical framework for morphism properties under
+composition, including stability under composition and the two-out-of-three
+property. Its scheme-theoretic imports cover finiteness and presentation
+conditions, immersions, flatness and smoothness, proper and projective
+morphisms, and properties of the underlying maps that persist under base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -14,6 +14,16 @@ public import Mathlib.CategoryTheory.Monoidal.Limits.Colimits
 public import Mathlib.CategoryTheory.ObjectProperty.Ind
 public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation.Monoidal
 
+/-!
+# Filtered presentations for monoidal extensions
+
+`ModuleCat.FpFilteredPresentation` packages a small filtered diagram of finitely
+presented modules together with a colimit presentation of a given module. The construction
+`ModuleCat.fpFilteredPresentation` chooses such data over a commutative ring, and
+`ModuleCat.FpFilteredPresentation.asFp` views a stage as an object of the finitely
+presented full subcategory.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty

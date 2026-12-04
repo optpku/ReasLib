@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Specialization.Locall
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import Mathlib.RingTheory.Noetherian.Defs
 
+/-!
+# Stalks and locally constant étale module sheaves
+
+This module brings together geometric stalks of étale sheaves of modules
+and the definition of locally constant sheaves with finite-type module
+models. It also reexports the pointed neighborhood and stalk imports
+for specialization, along with the definition of a Noetherian ring.
+-/
+
 open CategoryTheory AlgebraicGeometry
 
 universe u

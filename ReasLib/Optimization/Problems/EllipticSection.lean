@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -13,6 +14,20 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+
+/-!
+# Nearest point on an elliptic section
+
+The feasible set is the intersection of the plane `x₀ + x₁ = 1` with the
+ellipsoid `x₀² + 2 x₁² + x₂² = 1`. The squared distance to the origin exceeds its
+value at `(1/3, 2/3, 0)` by `(x₀ - 1/3)² + (2/3) x₂²`. This identity proves
+that the displayed point is the unique nearest point.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapters 8 and 11.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.RectangleTrace
 public import ReasLib.Optimization.NonnegativeRank
+
+/-!
+# Rectangle trace bounds on nonnegative rank
+
+For a nonnegative matrix `S` and a real weight matrix `W`, the trace pairing
+is bounded above by the nonnegative rank of `S` times its entrywise sup norm
+and the maximum weight of a rectangle of entries of `W`. The proof bounds the
+contribution of each nonnegative outer product in a minimal decomposition.
+When the product of the rectangle maximum and the norm is positive, dividing
+the trace pairing by that product gives a lower bound on the rank.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 4.10.3.
+-/
 
 public section
 

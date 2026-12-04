@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Cocoercive
@@ -7,6 +13,23 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Cocoercivity, residuals, and averaged maps
+
+On a subset of a real inner product space, a map `T` is nonexpansive exactly when
+its residual `Id - T` is `1 / 2`-cocoercive. For `β > 0`, `β`-cocoercivity of
+`T` is equivalent to firm nonexpansiveness of `β • T`, or equivalently to that
+scaled map being `1 / 2`-averaged.
+
+For a step size `γ ∈ (0, 2β)`, the same cocoercivity condition is equivalent to
+the forward step `Id - γ • T` being averaged with parameter `γ / (2β)`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapter 4.
+-/
 
 namespace CocoerciveOn
 

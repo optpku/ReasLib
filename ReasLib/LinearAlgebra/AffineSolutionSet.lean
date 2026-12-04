@@ -1,10 +1,27 @@
 /-
 Copyright (c) 2026 ReasLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
 -/
 
 module
 
 public import Mathlib
+
+/-!
+# Affine subspaces and linear systems
+
+A subset of an affine space equals its affine span exactly when it is the carrier
+of an affine subspace. A nonempty affine subspace is a translate of its direction
+by any of its points. Over the reals, a nonempty set is affine exactly when it is
+closed under all affine combinations of two points.
+
+In a finite coordinate space over a field, affine subspaces are precisely the
+solution sets of finite matrix systems. An inconsistent system gives the empty
+affine subspace. If a solution exists, translating the matrix kernel by that
+solution recovers the whole solution set, and the nullity gives its affine
+dimension.
+-/
 
 open scoped Matrix Pointwise
 

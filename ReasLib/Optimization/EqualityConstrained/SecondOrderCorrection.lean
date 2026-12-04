@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.SQP
 public import Mathlib.Analysis.Asymptotics.Defs
+
+/-!
+# Second-order correction for SQP
+
+A second-order correction has norm of order at most the squared SQP step norm
+and yields strict penalty decrease at the corrected trial point for all
+sufficiently late iterates. The correction subproblem evaluates the quadratic
+model at the sum of the original step and the correction, with an adjoint
+constraint equation for the correction alone.
+
+The module records multiplier equations for the two steps and derives a
+projected equation by eliminating the constraint-gradient terms.
+-/
 
 public section
 

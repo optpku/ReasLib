@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.LogPole
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
+/-!
+# Logarithmic poles and étale morphisms
+
+This module re-exports the stalkwise spans of the relative differentials
+of local equations together with the theory of étale morphisms of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import ReasLib.MeasureTheory.Function.LpSeminorm
+
+/-!
+# Inner products and norms of square-integrable functions
+
+The real `L²` inner product is the integral of the pointwise product.
+The squared `L²` norm is the integral of the pointwise square for real
+functions and of the squared pointwise norm for complex functions.
+These identities give formulas for the distance between classes in terms
+of their representatives and for the seminorm of a representative.
+
+The integral of the pointwise product also defines a positive semidefinite
+bracket on the submodule of square-integrable real functions. For
+Hilbert-valued functions on `[0, T]`, the module gives the corresponding
+inner product formula using restricted Lebesgue measure.
+-/
 
 @[expose] public section
 

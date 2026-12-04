@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.RLinearEquivalence
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.SiteModels
 
+/-!
+# Derived module interfaces for comparing sites of a scheme
+
+This module collects the derived module models for the Zariski and affine
+sites of a scheme together with derived adjunction and K-flat pullback on
+ringed sites. It also re-exports categorical tools for preadditive induced
+functors, triangulated total derived functors, and linear equivalences.
+-/
+
 @[expose] public section
 
 open CategoryTheory

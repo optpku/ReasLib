@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -17,6 +23,25 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
+
+/-!
+# Convergence of non-Euclidean gradient descent
+
+A norming direction and an admissible stepsize give objective decrease
+proportional to the squared dual norm of the derivative. Summing the
+decreases bounds the best derivative norm through iteration `k` by a
+constant times `1 / √(k + 1)` when the objective has a finite infimum.
+The derivative norms tend to zero when the objective values along the
+trajectory are bounded below, and every cluster point is stationary.
+
+In the convex case, a uniform bound on the distance from the initial
+sublevel set to the minimizer set yields an objective gap of order
+`1 / k`. The module gives the corresponding constant for exact line search.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,20 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Data.Set.Pairwise.Basic
+
+/-!
+# Hölder bounds for polar interpolation
+
+The second derivative of a cutoff correction of radius `ρ` and coefficient
+`a` has a uniform bound of order `‖a‖ / ρ` and a Lipschitz bound of order
+`‖a‖ / ρ²`. Combining these estimates gives a one-half Hölder bound
+with constant proportional to `‖a‖ * ρ^(-3/2)`.
+
+For pairwise disjoint support balls, at most two corrections contribute
+to a Hessian difference between two points. A uniform bound on the
+scaled coefficients therefore gives a global Hölder estimate for the
+pointwise sum of correction Hessians.
+-/
 
 public section
 

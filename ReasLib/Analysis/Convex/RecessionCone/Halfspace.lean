@@ -1,9 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.RecessionCone.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Recession cones of linear inequality sets
+
+For a nonempty intersection of halfspaces, its recession directions satisfy
+the homogeneous versions of the defining inequalities. The module treats
+inner-product lower bounds and upper bounds given by linear functionals.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 8.
+-/
 
 public section
 

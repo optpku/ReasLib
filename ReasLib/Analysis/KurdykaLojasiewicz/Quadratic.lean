@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -6,6 +12,18 @@ public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.Smooth
 public import ReasLib.Analysis.KurdykaLojasiewicz.Basic
+
+/-!
+# The Kurdyka–Łojasiewicz inequality for the half squared norm
+
+On a real inner-product space, the Fréchet derivative of the half squared
+norm is the inner-product dual map and is Lipschitz with constant one.
+For the corresponding extended-real objective, the strong limiting
+subdifferential is a singleton and its distance from zero is the norm of
+the point. This gives the Kurdyka–Łojasiewicz inequality at zero with
+desingularizer `t ↦ 2 * Real.sqrt t` on the positive energy band below one.
+The results apply in incomplete and infinite-dimensional spaces.
+-/
 
 @[expose] public section
 

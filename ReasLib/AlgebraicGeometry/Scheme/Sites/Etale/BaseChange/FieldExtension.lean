@@ -13,6 +13,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+/-!
+# Field extension and torsion on small étale sites
+
+This module re-exports base change of scheme morphisms along field extensions
+and torsion conditions on the geometric stalks of étale sheaves. Its exports
+also include quasi-compact and quasi-separated morphisms and the bounded
+derived categories with a prescribed property on cohomology.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

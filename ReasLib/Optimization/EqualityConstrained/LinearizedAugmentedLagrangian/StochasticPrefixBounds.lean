@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
@@ -8,6 +14,19 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Bounds on admissible stochastic prefixes
+
+The constraint linearization error is the difference between the actual constraint
+increment and its first-order prediction. Along a segment in the regularity region,
+its norm is bounded by a constant times the squared step length. Model optimality
+and the multiplier update give a perturbed stationarity identity with this error.
+
+These estimates and gradient clipping propagate the prescribed step and multiplier
+bounds along an admissible prefix. The uniform step bound also gives integrability
+of each squared step.
+-/
 
 public section
 

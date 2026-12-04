@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -8,6 +14,21 @@ import Mathlib.Analysis.SpecialFunctions.Stirling
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+/-!
+# Growth of absolute moments
+
+This module formulates convergence and boundedness conditions for the
+normalized roots `E[|X|^n]^(1/n) / n` of finite absolute moments. On a
+probability space these conditions yield integrability of `exp (t * |X|)`
+for some positive `t`. The estimates compare the factorial-scaled moments
+with a geometric series.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15, for
+  the moment determinacy and independence results using the growth conditions.
+-/
 
 public section
 

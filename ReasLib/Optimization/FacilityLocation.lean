@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
+
+/-!
+# Uncapacitated facility location
+
+A feasible solution chooses which facilities to open and assigns each
+customer to exactly one facility. The binary opening and assignment
+variables are linked by bounding the assignment column sum by the
+number of customers times the facility's opening indicator. The objective
+adds demand-weighted service costs to fixed facility opening costs.
+The set of attainable objective values is the image of the feasible set.
+-/
 
 public section
 

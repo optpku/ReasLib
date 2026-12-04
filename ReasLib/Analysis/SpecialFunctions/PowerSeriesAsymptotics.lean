@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -5,6 +11,17 @@ public import Mathlib.Order.WellFoundedSet
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Topology.Algebra.Order.Field
+
+/-!
+# Leading terms of generalized power series
+
+Absolute summability permits regrouping terms with the same real exponent,
+including cancellation within each group. For nonnegative, well-founded
+weights, a series in inverse powers at infinity either vanishes eventually or
+has a leading power determined by the first nonzero grouped coefficient.
+In reciprocal coordinates, an eventually positive series tending to zero from
+the right has a strictly positive leading exponent and coefficient.
+-/
 
 public section
 

@@ -9,6 +9,19 @@ module
 public import Mathlib.FieldTheory.SeparableDegree
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Counting automorphisms of a finite field extension
+
+Composing a base-field automorphism with the canonical embedding into an algebraic
+closure gives an injection from automorphisms to embeddings. For a finite extension,
+the number of embeddings is its separable degree. The module proves that this degree
+bounds the number of automorphisms, with equality exactly when the extension is normal.
+
+## References
+
+- [The Stacks Project, Fields, Normal extensions (Tag 09HS)](https://stacks.math.columbia.edu/tag/09HS)
+-/
+
 @[expose] public section
 
 universe u v

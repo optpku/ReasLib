@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 public import ReasLib.RingTheory.Catenary.Field
 
+/-!
+# Imports for moving algebraic cycles
+
+This module collects prerequisites for moving cycles within their rational equivalence
+classes to meet other cycles properly. The public imports provide Chow groups, the
+proper-intersection condition for algebraic cycles, and scheme theory for regular
+schemes and varieties over a field, including dimension functions and catenarity.
+-/
+
 @[expose] public section
 
 universe u

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrices
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
+
+/-!
+# Descent matrix entries for the memory-six lower endpoint
+
+Exact rational rows define the sixteen-dimensional descent candidate. Entrywise
+identities give the coefficients of this candidate and of the storage matrix in
+the previous and current history windows. The two embeddings put zero rows and
+columns at opposite ends of the paired history coordinates.
+-/
 
 @[expose] public section
 

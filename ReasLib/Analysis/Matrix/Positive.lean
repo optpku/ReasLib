@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order
+
+/-!
+# Operator norms and quadratic forms of positive matrices
+
+For a positive semidefinite real matrix on a nontrivial Euclidean space, the
+Euclidean operator norm is the largest eigenvalue. This yields an operator-norm
+criterion for positive semidefinite Hessian matrices. Semidefinite comparisons
+with scalar multiples of the identity also give lower and upper bounds on the
+Euclidean quadratic form.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 6.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 2.
+-/
 
 @[expose] public section
 

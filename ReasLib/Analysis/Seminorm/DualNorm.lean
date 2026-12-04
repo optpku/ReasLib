@@ -1,8 +1,33 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Seminorm.Separated
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import ReasLib.Analysis.InnerProductSpace.ClosedBall
+
+/-!
+# Dual norms from separated seminorms
+
+The dual norm of a vector in a finite-dimensional real inner-product space
+is the supremum of its inner product pairing over the closed unit ball of
+a separated seminorm. This supremum is attained. The pairing obeys the
+primal–dual norm inequality, and the dual norm agrees with the ambient norm
+when the primal seminorm is induced by that norm.
+
+The module gives comparison and triangle inequalities and uses a maximizing
+vector to construct a displacement with a quadratic descent bound. The
+underlying real-valued supremum is also defined in arbitrary dimension,
+where an unbounded pairing image has supremum zero by convention.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapters 2 and 7.
+-/
 
 public section
 

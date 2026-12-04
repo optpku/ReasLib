@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.NetworkFlow
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.Bounds.Defs
+
+/-!
+# The asymmetric traveling salesman problem
+
+The problem data specify directed arc endpoints and real arc costs.
+A feasible tour is a simple directed circuit that visits every vertex,
+and its objective is the sum of the costs of its arcs. The module also
+defines the linear objective on real arc vectors and characterizes a
+least attained tour cost by a tour that minimizes the objective over
+the feasible set.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.7.
+-/
 
 public section
 

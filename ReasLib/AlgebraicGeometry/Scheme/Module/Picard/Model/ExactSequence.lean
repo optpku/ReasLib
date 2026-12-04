@@ -18,6 +18,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 
+/-!
+# Imports for the Picard sequence of a model
+
+This module re-exports Picard-group pullback, projective morphisms, sections over a field,
+and the theory of curves and special fibres. It also exports exact sequences, the theory
+of discrete valuation rings, and finitely supported linear combinations.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

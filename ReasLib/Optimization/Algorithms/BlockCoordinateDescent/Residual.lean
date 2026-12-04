@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -13,6 +19,17 @@ import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.Calculus.Gradient.ProdL2
 import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct.WithTop
 import ReasLib.Optimization.Proximal.WithTop.Optimality
+
+/-!
+# Limiting-subgradient residuals for PALM
+
+The residual of a two-block PALM step combines the scaled block
+displacements with changes in the partial gradients. It gives an
+explicit limiting subgradient of the composite objective at the new
+iterate in the Euclidean product geometry. Along a bounded run with
+the stated Lipschitz and modulus bounds, the norm of this subgradient
+is bounded by a uniform constant times the norm of the step.
+-/
 
 public section
 

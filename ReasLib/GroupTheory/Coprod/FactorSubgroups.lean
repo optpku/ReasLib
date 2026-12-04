@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.GroupTheory.Coprod.Basic
+
+/-!
+# The factor subgroups of a free product
+
+The images of the two canonical injections into a free product of groups
+intersect only in the identity. The module expresses this as disjointness
+of the two range subgroups.
+
+## References
+
+* Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory*, Chapter 4.
+-/
 
 public section
 

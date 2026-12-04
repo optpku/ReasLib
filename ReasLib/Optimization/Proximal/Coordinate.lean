@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ClosedProperFunction
@@ -20,6 +26,19 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Proximal maps in real coordinates
+
+For a closed proper convex function on finite real coordinate vectors, adding
+half the squared Euclidean distance to a center gives a unique minimizer.
+The center minus the minimizer is a subgradient there, and this subgradient
+condition also characterizes the minimizer.
+
+The selected map is firmly nonexpansive for the coordinate dot product. Its
+Euclidean form is nonexpansive and fixes zero when zero is a subgradient
+at the origin.
+-/
 
 @[expose] public section
 

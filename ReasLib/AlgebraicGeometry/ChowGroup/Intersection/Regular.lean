@@ -17,6 +17,14 @@ public import ReasLib.AlgebraicGeometry.ChowGroup.TotalFundamental
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
 
+/-!
+# A Chern-character degree bound for regular-scheme intersection theory
+
+The definition `chernDegreeBound` converts a finite topological Krull
+dimension to a natural number for truncating Chern-character degrees. It
+assigns the bound zero when the dimension is bottom, as for the empty space.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

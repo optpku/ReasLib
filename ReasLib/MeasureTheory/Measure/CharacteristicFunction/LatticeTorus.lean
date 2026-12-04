@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
@@ -6,6 +12,18 @@ public import ReasLib.Analysis.Fourier.LatticeTorus
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+
+/-!
+# Plancherel for lattice measures
+
+The characteristic function of a finite measure on `ℤ^d` is pulled back to the unit
+torus through the centered chart scaled by `2π`. Its Fourier series converges uniformly
+and has the singleton masses as coefficients.
+
+Parseval on the torus gives `latticeMeasure_plancherel`: the sum of the squared
+singleton masses equals the integral of the squared modulus of the characteristic
+function over `latticeFrequencyCube d`, divided by `(2π)^d`.
+-/
 
 @[expose] public section
 

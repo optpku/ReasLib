@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -13,6 +19,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# The finite-dimensional Fenchel–Moreau theorem
+
+A proper lower semicontinuous convex function with extended real values on a
+finite-dimensional real normed space equals its Fenchel biconjugate with respect
+to the algebraic dual. The proof combines Fenchel's inequality with separation
+of points below the epigraph, including points based outside the effective domain.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 4.
+-/
 
 @[expose] public section
 

@@ -14,6 +14,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Leray
 
+/-!
+# Étale cohomology and locally torsion sheaves on curves
+
+This module re-exports the finite-type and dimension setup for schemes over
+algebraically closed fields, the local torsion condition for abelian sheaves,
+and the étale Leray construction relating higher direct images to cohomology.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

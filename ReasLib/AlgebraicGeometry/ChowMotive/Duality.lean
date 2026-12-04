@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Correspondence.GraphEvaluation
 public import ReasLib.AlgebraicGeometry.Correspondence.Transpose
 public import ReasLib.CategoryTheory.Idempotents.Karoubi.Monoidal
 
+/-!
+# Degrees for Chow motive duality
+
+For a variety of dimension `d`, the degree formulas put the transpose of
+the fundamental correspondence in degree zero and the transpose of the
+diagonal graph in degree `d`. The evaluation and coevaluation lemmas
+identify the diagonal classes' degrees with the corresponding differences
+of Tate indices in the graded Hom groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Idempotents TopologicalSpace

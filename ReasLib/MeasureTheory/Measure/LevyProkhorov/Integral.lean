@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Integral bounds from the Lévy–Prokhorov distance
+
+For probability measures at Lévy–Prokhorov distance less than `δ`, the
+expectation of a nonnegative `1`-Lipschitz test function bounded by `M`
+under the first measure is at most its expectation under the second
+plus `(M + 1) * δ`. The Lipschitz condition controls the thickening of
+a superlevel set by shifting the function upward.
+-/
 
 open MeasureTheory
 open scoped ENNReal BoundedContinuousFunction

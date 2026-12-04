@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
@@ -6,6 +12,17 @@ import Mathlib.Order.Filter.Finite
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic.Linarith
+
+/-!
+# Stability of strict projection-cycle supports
+
+For finitely many phases, strict support against the origin and every
+distinct phase persists under continuous changes of the vertices and normals.
+With the cyclic data fixed, the supports vary continuously with the
+relaxation factor away from zero. A strict cycle at a positive factor with
+a nonzero residual therefore persists at a smaller positive factor with
+a nonzero residual.
+-/
 
 public section
 

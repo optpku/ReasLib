@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Order.Interval
@@ -8,6 +14,21 @@ public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Topology.Order.MonotoneContinuity
+
+/-!
+# Inverse functions on real intervals and coordinate spaces
+
+An inverse branch of an injective differentiable real function on an open
+interval is continuous at each image point in its domain. A nonzero
+derivative gives the reciprocal derivative formula. The module includes
+versions within order-connected sets and constructs a local `C¹` inverse
+when a `C¹` real function has nonzero derivative at the base point.
+
+For a `C¹` map on an open set in real coordinate space, an invertible
+Fréchet derivative gives a local bijection between open neighborhoods.
+The derivative of the inverse at the image point is the inverse linear
+map.
+-/
 
 open scoped Topology
 

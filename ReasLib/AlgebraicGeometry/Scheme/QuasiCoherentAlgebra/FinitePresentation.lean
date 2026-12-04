@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Ind
 
+/-!
+# Finitely presentable quasi-coherent algebra sheaves
+
+For a scheme `S`, a sheaf of commutative algebras over its structure sheaf is an
+object of the undercategory of that sheaf. The object property
+`finitelyPresentableProperty` asks that the algebra sheaf be quasi-coherent and
+finitely presentable in this undercategory. Categorical finite presentability means
+that morphisms out of the object commute with filtered colimits.
+-/
+
 @[expose] public section
 
 open CategoryTheory

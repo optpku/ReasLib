@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
+
+/-!
+# Diagonal majorants from absolute row sums
+
+For a real symmetric matrix `L`, let `D` be diagonal with entries given by the sums
+of the absolute values in the rows of `L`. The matrix `D - L` is positive semidefinite.
+Equivalently, `D` bounds the quadratic form of `L` from above.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 10.6.
+-/
 
 open scoped BigOperators Matrix
 

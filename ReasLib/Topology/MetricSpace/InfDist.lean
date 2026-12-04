@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Suwan Wu, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -6,6 +12,27 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Basic.ENNReal.Inv
+
+/-!
+# Infimum distance to a set
+
+The distance to a fixed set is 1-Lipschitz in the point, and for a nonempty set
+its square is the infimum of the squared distances. A one-step contraction of
+the distance along a sequence gives a geometric bound and implies convergence
+of the distances to zero when the contraction factor is less than one.
+
+In a seminormed additive commutative group, the extended distance to a set is
+the infimum of the extended norms of the differences. A scaled lower bound on
+the extended distance can be checked on every point of the set. For two
+nonempty sets, the infimum of the pairwise distances is positive exactly when
+zero lies outside the closure of their pointwise difference.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapters 1 and 5.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 11.
+-/
 
 public section
 

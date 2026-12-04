@@ -1,9 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Reachability
 public import ReasLib.Probability.Kernel.Singleton
 public import ReasLib.Probability.Process.GreenFunction
 public import ReasLib.Probability.Process.Markov.Realization
+
+/-!
+# Irreducibility, hitting probabilities, and Green functions
+
+For a discrete-time Markov realization with measurable singletons,
+positive probability of a visit after time zero is equivalent to
+positive singleton transition mass at some positive time.
+Irreducibility is characterized by positivity of the positive-time
+Green function between distinct states. For realizations of kernel
+powers, chain irreducibility agrees with kernel irreducibility for
+counting measure and implies countability of the state space.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17–19.
+-/
 
 public section
 

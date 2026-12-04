@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Cover.Syntomic.StandardRefinement
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
 
+/-!
+# Affine descent and refinements of covers
+
+This module reexports descent of morphism properties along surjective maps between
+affine schemes. It brings together fpqc and fppf refinements, étale covers, and
+standard smooth and standard syntomic refinements, along with the smooth and
+syntomic sites.
+-/
+
 @[expose] public section
 
 universe u

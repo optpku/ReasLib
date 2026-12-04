@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.DifferentialExter
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.Degree
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
+/-!
+# Imports for differentials on curves
+
+This module re-exports relative differentials for smooth morphisms and exterior
+powers of module sheaves, together with vector bundle degree on proper curves
+and the module structure on sheaf cohomology over global sections.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry TopologicalSpace

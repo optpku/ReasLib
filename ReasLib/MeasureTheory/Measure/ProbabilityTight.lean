@@ -1,6 +1,7 @@
 module
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
@@ -13,6 +14,16 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+
+/-!
+# Tightness on spaces of probability measures
+
+On a Polish space `E`, every weakly compact family of probability measures is
+tight. For a family of laws on `ProbabilityMeasure E`, tightness is equivalent to
+a uniform bound on escape probabilities in the base space. For each `ε > 0`,
+one compact set `K ⊆ E` works for the whole family: every law gives mass less
+than `ε` to the probability measures assigning more than `ε` to `Kᶜ`.
+-/
 
 public section
 

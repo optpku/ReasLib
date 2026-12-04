@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 
+/-!
+# Derived inverse image on small étale sites
+
+This module sets up étale inverse image for complexes of module sheaves. For a
+single morphism it collects the sheafification and left Kan extension
+hypotheses. For a cartesian square it gives the corresponding data for the
+four sides and the two composites, so that the two routes for inverse image
+from the base to the pullback can be compared.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

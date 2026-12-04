@@ -9,6 +9,20 @@ Authors: Zichen Wang, Wanli Ma, Pengfei Hao, Zaiwen Wen
 public import ReasLib.Analysis.AffineSpace.Basic
 import ReasLib.LinearAlgebra.AffineSolutionSet
 
+/-!
+# Affine sets as solutions of matrix equations
+
+The solutions of a finite real matrix equation form an affine set, and every
+affine subset of a finite-dimensional real coordinate space is the solution
+set of such an equation. The module identifies the solution set with the
+intersection of the individual row solution sets and treats the two cases
+of a zero row according to whether its right-hand side is zero.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 1.
+-/
+
 open scoped Matrix
 
 public section

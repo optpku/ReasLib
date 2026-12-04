@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStepBounds
@@ -8,6 +14,17 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
+
+/-!
+# Prefix bounds for stochastic correction runs
+
+A pathwise bound on past multipliers controls the effective multiplier. Together
+with clipping and regularity of the current point, it bounds the base-step norm by
+the correction radius. An admissible step within that radius propagates the
+multiplier bound, giving bounds on every base step before the horizon and on the
+multipliers through the horizon. These estimates also yield integrability of the
+squared base-step norm and squared clipped-gradient error before the horizon.
+-/
 
 public section
 

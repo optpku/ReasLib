@@ -11,6 +11,14 @@ public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Sites.Limits
 
+/-!
+# Sheaf-theoretic imports for the Kummer sequence
+
+This module reexports the sheaves of units of commutative ring sheaves,
+the preadditive structure on abelian groups, the theory of short exact
+complexes, and limits of sheaves on a site.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

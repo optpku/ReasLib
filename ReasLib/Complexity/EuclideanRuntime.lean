@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.NumberTheory.Nat.EuclideanAlgorithm
 public import Mathlib.Data.Nat.Size
 public import ReasLib.Analysis.Polynomial.BoundedByNat
+
+/-!
+# Arithmetic cost of the Euclidean algorithm
+
+Input size is the sum of the two binary lengths. The cost model charges two
+arithmetic operations per iteration and one final output step. The logarithmic
+iteration bound gives a uniform linear bound in the binary input size for
+this operation count.
+
+For natural inputs with `0 < a` and `b ≤ a`, the algorithm ends at
+`(Nat.gcd a b, 0)` after at most `1 + 2 * Nat.log2 a` iterations. The module
+packages this correctness statement together with the iteration and cost bounds.
+-/
 
 @[expose] public section
 

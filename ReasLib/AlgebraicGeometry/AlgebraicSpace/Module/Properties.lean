@@ -12,6 +12,15 @@ public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+/-!
+# Properties of module sheaves on algebraic spaces
+
+This module collects sheafification and restriction to schemes for modules on
+the small étale site of an algebraic space. It also re-exports the theory of
+module sheaves on schemes and the general theory of generators and
+quasi-coherence for sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

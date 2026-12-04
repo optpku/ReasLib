@@ -12,6 +12,19 @@ public import ReasLib.CategoryTheory.Action.Finite.Exact
 public import ReasLib.CategoryTheory.Galois.Equivalence
 public import ReasLib.CategoryTheory.Galois.InducedHom
 
+/-!
+# Functors of Galois categories from continuous homomorphisms
+
+For Galois categories `C` and `C'` with fiber functors `F` and `F'`, a continuous
+homomorphism `Aut F' → Aut F` induces a functor `C ⥤ C'`. The construction uses
+the equivalences with finite continuous actions of the respective automorphism
+groups and restricts the action along the homomorphism.
+
+Restriction of the action preserves the underlying finite set. The resulting
+comparison, `fiberIsoOfContinuousHom`, identifies the induced functor followed
+by `F'` with `F` by a natural isomorphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory

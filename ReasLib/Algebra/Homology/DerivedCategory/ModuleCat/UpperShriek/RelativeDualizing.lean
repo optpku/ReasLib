@@ -16,6 +16,17 @@ public import ReasLib.RingTheory.RingHom.Perfect.Flat
 public import ReasLib.RingTheory.RingHom.Fiber.FiniteType
 public import ReasLib.RingTheory.Algebra.TensorProduct.Noetherian
 
+/-!
+# Upper shriek and relative dualizing complexes
+
+This module gathers the upper shriek imports for base change and finite
+cohomology, together with relative perfect complexes and the ingredients for
+relative dualizing complexes, including derived internal Hom and the
+multiplication map from an algebra's tensor square. It also re-exports the
+Gorenstein condition, finite type fibers, and Noetherianity of tensor products
+in the finitely generated setting.
+-/
+
 @[expose] public section
 
 open CategoryTheory

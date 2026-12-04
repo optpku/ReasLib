@@ -16,6 +16,16 @@ public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Existence
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 
+/-!
+# Derived realization of logarithmic forms
+
+This module brings together the logarithmic Chern class interface and the
+cup product induced by wedge multiplication in relative de Rham cohomology.
+It also imports localization of coefficient complexes and the comparison
+between derived global sections of modules and of their underlying additive
+sheaves.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape RingedSite.Hom

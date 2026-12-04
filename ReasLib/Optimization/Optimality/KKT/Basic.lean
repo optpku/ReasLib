@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Data.Fintype.BigOperators
+
+/-!
+# Karush–Kuhn–Tucker multiplier certificates
+
+`KKT.IsMultiplier` records the gradient stationarity equation for
+inequalities written as `0 ≤ c i f`. It also records nonnegative
+multipliers, feasibility of the candidate point, and complementary
+slackness for each constraint. The certificate has a constructor and
+an equivalent formulation as a conjunction of these four conditions.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*
+  (2002), Chapter 9.
+-/
 
 public section
 

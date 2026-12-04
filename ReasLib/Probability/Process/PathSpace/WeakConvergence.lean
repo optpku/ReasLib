@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Process.PathSpace.Marginal
 public import ReasLib.MeasureTheory.Measure.ProbabilityTight
+
+/-!
+# Weak convergence on continuous path space
+
+A sequence of probability laws on continuous real paths converges
+weakly to a given path law exactly when the sequence is tight and
+every finite-dimensional marginal converges weakly to the corresponding
+marginal of that law. Tightness supplies cluster laws, and continuity
+of finite-time evaluation identifies their marginals and thus the laws
+themselves.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
+-/
 
 public section
 

@@ -8,6 +8,15 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
+/-!
+# Composition of affine morphisms
+
+The composite of two affine morphisms of schemes is affine. Over an affine open of
+the final target, the inverse image under the second morphism is affine, and so is
+its inverse image under the first morphism. The theorem `isAffineHom_comp` exposes
+Mathlib's composition instance as a named result.
+-/
+
 @[expose] public section
 
 open CategoryTheory

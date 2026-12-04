@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Constructions.Projective
@@ -5,6 +11,19 @@ public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 public import ReasLib.MeasureTheory.MeasurableSpace.Cylinders
 public import ReasLib.Probability.Kernel.Trajectory
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Kolmogorov extension for standard Borel spaces
+
+A compatible family of finite-dimensional probability laws on standard Borel
+coordinate spaces extends uniquely to the full dependent product, with no
+countability restriction on the index type.
+
+On countable supports, disintegrating successive prefix laws gives transition
+kernels whose trajectory law realizes the prescribed marginals. For an arbitrary
+index type, countable supports suffice to check the premeasure on cylinder sets
+before extending it to the product σ-algebra.
+-/
 
 public section
 

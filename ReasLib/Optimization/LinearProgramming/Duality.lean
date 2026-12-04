@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Data.EReal.RealBounds
@@ -8,6 +14,26 @@ import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 import ReasLib.Optimization.Farkas
 import all ReasLib.Optimization.FourierMotzkin.Iteration
 import all ReasLib.Optimization.LinearProgramming
+
+/-!
+# Duality for linear programs
+
+For the primal maximization problem with constraints `A *ᵥ x ≤ b`, a
+nonnegative dual vector satisfying `u ᵥ* A = c` gives an upper bound on
+every primal objective value. When both problems are feasible, they attain
+equal optimal values, and complementary slackness characterizes optimal
+feasible pairs.
+
+For a feasible primal problem, unboundedness is equivalent to dual
+infeasibility and to the existence of an improving recession direction.
+The module also compares the extended-real optimal values when just one
+side is feasible.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014),
+  Section 3.3.
+-/
 
 open scoped BigOperators Matrix
 

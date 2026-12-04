@@ -1,9 +1,36 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Optimality.Residual
 public import ReasLib.Analysis.Convex.Subdifferential.Optimality
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
 public import ReasLib.Analysis.Convex.Subdifferential.Composition
+
+/-!
+# Fritz–John and KKT multipliers for convex inequalities
+
+At a feasible minimizer of a convex inequality-constrained problem,
+Fritz–John multipliers give a nonzero nonnegative family of weights
+satisfying weighted subdifferential stationarity and complementary
+slackness. The existence proof uses the active branches of the
+maximum residual formed from the objective gap and the constraint
+values.
+
+Slater's condition makes the objective multiplier positive, so the
+weights can be normalized to give a KKT certificate. A feasible point
+with such a certificate minimizes the convex objective on the feasible
+set.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*
+  (2017), Chapter 3.
+-/
 
 @[expose] public section
 

@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Nonc
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ModuleRestrictionIso
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteFreeModuleResolution
 
+/-!
+# Group algebra scalars for linear group actions
+
+For a group acting by left `R`-linear maps, a finitely supported group
+algebra element acts by summing the translates of a vector with coefficients
+on the left. The coefficient homomorphism embeds scalars at the group
+identity. The group algebra is finite when the ring and group are finite.
+These constructions allow noncommutative coefficient rings.
+-/
+
 @[expose] public section
 open CategoryTheory
 noncomputable section

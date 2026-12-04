@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.ChosenFppf.Reduction
 
+/-!
+# Reduction of formal algebraic spaces on the chosen fppf site
+
+This module re-exports the theory of reduction on the chosen fppf site.
+The reduction is described as the sheaf coequalizer of the kernel pair of the
+coproduct of the reductions of the members of an étale affine atlas.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology

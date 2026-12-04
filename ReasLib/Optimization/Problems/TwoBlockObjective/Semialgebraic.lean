@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.TwoBlockObjective
@@ -6,6 +12,20 @@ public import ReasLib.Analysis.KurdykaLojasiewicz.Isometry
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 import ReasLib.Analysis.KurdykaLojasiewicz.SemialgebraicPower
 import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Operations
+
+/-!
+# Semialgebraic two-block objectives
+
+An isometry identifies the concatenated Euclidean coordinates with the
+ℓ² product of the two blocks. In these coordinates, semialgebraicity
+of the two block terms and their coupling gives a semialgebraic finite
+graph for their sum.
+
+For proper lower semicontinuous block terms and a continuously
+differentiable coupling, the module gives the Kurdyka–Łojasiewicz
+property and a power desingularizer at each point in the domain of the
+limiting subdifferential.
+-/
 
 public section
 

@@ -11,6 +11,14 @@ public import ReasLib.CategoryTheory.Sites.AbelianTensor
 public import ReasLib.CategoryTheory.Sites.Monoidal.Continuous
 public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
 
+/-!
+# Tensor products and adjunctions for simplicial sites
+
+This module gathers Cartesian comparisons for sheaves on simplicial sites, tensor
+products of abelian sheaves, and monoidal functors associated to continuous functors
+of sites. It also reexports adjunctions on derived categories.
+-/
+
 set_option backward.privateInPublic true
 
 @[expose] public section

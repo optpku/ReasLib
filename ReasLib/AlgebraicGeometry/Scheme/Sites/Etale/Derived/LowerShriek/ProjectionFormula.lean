@@ -12,6 +12,15 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
 
+/-!
+# Imports for the étale projection formula with proper support
+
+This module brings together the compactification setup for étale direct
+image with proper support, the monoidal structure on module sheaves and
+the fixed-factor derived tensor functors. It also reexports basic
+preservation of limits and colimits and group-theoretic torsion.
+-/
+
 @[expose] public section
 
 open CategoryTheory

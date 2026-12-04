@@ -19,6 +19,16 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.HomOfSite
 public import ReasLib.AlgebraicGeometry.Crystalline.Topos
 public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism
 
+/-!
+# Relative setup for crystalline ringed morphisms
+
+The setup considers two schemes over the closed subschemes of divided-power bases
+over `ℤ₍ₚ₎`, with `p` nilpotent on the affine opens of both schemes. It records the
+compatibility of a map of the schemes with the map of closed fibres, and of the
+base pullback on affine sections with the chosen divided powers. The imports
+provide ringed-topos morphisms and derived scalar extension for crystalline coefficients.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -1,7 +1,32 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import ReasLib.Optimization.LineSearch
+
+/-!
+# Nonlinear conjugate-gradient recurrences
+
+`NonlinearConjugateGradient.Method` generates iterates and directions from
+an initial point, stepsizes and coefficients. The recursion initializes the
+direction at the gradient and subtracts a multiple of the current direction
+from the iterate. Each stepsize minimizes the objective on the corresponding
+nonnegative ray.
+
+The module also gives predicates for sequences expressed with negative-gradient
+directions, including a Fletcher–Reeves ratio of consecutive squared gradient
+norms.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 1.
+-/
 
 public section
 

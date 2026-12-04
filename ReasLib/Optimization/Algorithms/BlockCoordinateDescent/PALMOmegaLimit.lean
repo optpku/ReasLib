@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Normed.Lp.ProdLp
@@ -8,6 +14,19 @@ import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Order.MonotoneConvergence
 import ReasLib.Analysis.Calculus.Gradient.ProdL2
 import ReasLib.Optimization.Proximal.WithTop.Regularity
+
+/-!
+# Limit set of a bounded PALM run
+
+Along a convergent subsequence of successor iterates with vanishing steps,
+the objective values converge to the value at the limit. This identifies
+the finite descent level with the common objective value on the limit set.
+
+Under the PALM regularity and step assumptions, a bounded run has a
+nonempty compact connected set of subsequential limits. Each limit is
+critical for the objective on the Hilbert product, and the distance from
+the iterates to the limit set tends to zero.
+-/
 
 public section
 

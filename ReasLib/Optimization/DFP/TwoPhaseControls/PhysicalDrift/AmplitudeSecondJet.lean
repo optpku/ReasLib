@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,19 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.Independe
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.GermCongruence
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondJetConcrete
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.GermCongruence
+
+/-!
+# Quadratic germs of the DFP amplitude components
+
+`HasQuadraticGerm` pairs continuity at zero with agreement with a quadratic
+polynomial modulo the third power of the radius. The calculus for these germs
+includes products and quotients, with a nonzero constant term for the denominator.
+For a `C³` path, the second derivative at zero is twice the quadratic coefficient.
+
+The formulas give the amplitude and recovered radius germs from their component
+germs and compute the first-leg metric and gradient residual germs along
+`p = 2 + P * b * r` and `h = 1 + J * b * r`.
+-/
 
 public section
 

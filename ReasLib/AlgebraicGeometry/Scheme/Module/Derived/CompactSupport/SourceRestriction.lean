@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CompactSupport.SourceNormalization
 
+/-!
+# Source normalization for compact support
+
+This module re-exports the source normalization for compactly supported
+cohomology. The setting for source restriction is a pair of nested open
+immersions, with the larger open in a proper scheme over a field.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalClosed
 open RingedSpace.ModuleDerived.KFlat

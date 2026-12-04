@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.MeasureTheory.Function.ConditionalExpectation.Lower
@@ -9,6 +15,21 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Conditional Jensen inequality for lower conditional expectation
+
+For an integrable real random variable taking values in an interval
+almost surely, a convex function of its conditional expectation is
+bounded above almost surely by the lower conditional expectation of the
+convex transform, provided the transform has integrable negative part.
+The inequality takes place in the extended reals.
+
+Affine minorants give the bound at interior points by a countable
+supporting-line argument. At an endpoint, the original random variable
+agrees almost surely with the conditional expectation on the endpoint
+event.
+-/
 
 public section
 

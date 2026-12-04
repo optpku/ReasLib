@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Fintype.Card
@@ -6,6 +12,20 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import ReasLib.Analysis.Matrix.EuclideanAction
+
+/-!
+# Discrete predictive risk
+
+Predictive risk is the squared Euclidean norm of a prediction error divided
+by the number of observations. It is unchanged by orthogonal changes of
+coordinates and scales quadratically under scalar multiplication. After a
+diagonal matrix acts on the error, the risk is the average of the squared
+error coordinates weighted by the squared diagonal entries.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 @[expose] public section
 

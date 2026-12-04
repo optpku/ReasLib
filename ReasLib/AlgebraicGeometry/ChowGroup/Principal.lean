@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
 public import ReasLib.RingTheory.Catenary.Field
 
+/-!
+# Principal cycles and rational equivalence over a field
+
+This module re-exports the Chow-group construction alongside dimension
+functions for schemes over a field, varieties, and catenarity results.
+Principal cycles give the relations in the Chow group, while dimension
+functions grade cycles by dimension.
+-/
+
 @[expose] public section
 
 open CategoryTheory Set

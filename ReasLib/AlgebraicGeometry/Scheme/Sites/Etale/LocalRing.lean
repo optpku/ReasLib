@@ -14,6 +14,16 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 
+/-!
+# Local rings on the small étale site
+
+`Etale.stalkRing` takes the stalk of the small étale structure sheaf at a
+point valued in a separably closed field, using the ring of global functions
+on each étale neighborhood. `etaleLocalRing` specializes this construction
+to a geometric point by using the separable closedness of its algebraically
+closed field.
+-/
+
 open CategoryTheory Limits Opposite
 open AlgebraicGeometry
 open TopologicalSpace

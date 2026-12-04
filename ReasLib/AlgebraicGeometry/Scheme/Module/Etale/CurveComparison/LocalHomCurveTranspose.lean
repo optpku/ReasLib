@@ -9,6 +9,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Loca
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomComplex
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactDegreePlacement
 
+/-!
+# Restriction of scalars along the double opposite ring
+
+The canonical ring equivalence from a ring to its double opposite induces
+a restriction-of-scalars functor on module sheaves on the small étale site.
+This functor regards a sheaf of modules over the double opposite as a
+sheaf of modules over the original ring in the local Hom transpose
+construction.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

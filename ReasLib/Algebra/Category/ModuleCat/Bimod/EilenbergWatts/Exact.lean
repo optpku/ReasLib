@@ -9,6 +9,15 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Bimod.EilenbergWatts.Linear
 public import ReasLib.CategoryTheory.Monoidal.Bimod.Module
 
+/-!
+# Admissible functors and flatness
+
+This module re-exports the category of `R`-linear, right-exact functors between right-module
+categories that preserve small coproducts. It also re-exports balanced tensoring for left and
+right modules over monoid objects in a monoidal category, where flatness means that the
+associated tensor functor is exact.
+-/
+
 @[expose] public section
 
 open CategoryTheory

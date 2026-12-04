@@ -10,6 +10,14 @@ public import Mathlib.Algebra.Category.ModuleCat.AB
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Abelian.Essential
 
+/-!
+# Essential subobjects and filtered colimits of modules
+
+This module re-exports the definitions of essential subobjects and essential epimorphisms
+alongside the exactness of filtered colimits in `ModuleCat`. An essential subobject meets
+every nonzero subobject of the same ambient object nontrivially.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

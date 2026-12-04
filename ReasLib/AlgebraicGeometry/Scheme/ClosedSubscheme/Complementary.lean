@@ -10,6 +10,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
 
+/-!
+# Complementary closures of closed subschemes
+
+The complementary closure of a closed subscheme is the scheme-theoretic closure
+of its open complement. This module defines its canonical closed immersion into
+the ambient scheme and describes its scheme-theoretic intersection with the original
+closed subscheme. The sum of the two defining ideals gives the intersection's
+structure module on the ambient scheme, and pulling back the ideals gives the
+intersection ideal on either closed subscheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

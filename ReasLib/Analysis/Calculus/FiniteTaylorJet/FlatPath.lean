@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,16 @@ module
 
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.PeanoComparison
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+
+/-!
+# Taylor jets along cubic and quartic paths
+
+For an analytic map `f` into a complete real normed space, the order-four
+Taylor jet of `f (a + ε³ • v₃ + ε⁴ • v₄)` at zero equals the jet obtained
+by using the affine approximation of `f` at `a`. The displacement is
+`O(ε³)`, so the quadratic error in the affine approximation is `O(ε⁶)`
+and has no effect on the coefficients through order four.
+-/
 
 public section
 

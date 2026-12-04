@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -26,6 +27,23 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Convergence of projected gradient on the nonnegative orthant
+
+With exact line search and a Lipschitz gradient, cluster points of the iterates
+are critical points under differentiability on the orthant. If the iterates
+converge to a strictly complementary local minimizer and the steps are positive,
+their zero coordinates eventually agree with those of the minimizer.
+
+For a coercive objective that is strictly convex on the orthant and
+differentiable at each feasible point, the exact line-search iterates with
+Lipschitz gradient converge to the unique feasible minimizer.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 9.
+-/
 
 public section
 

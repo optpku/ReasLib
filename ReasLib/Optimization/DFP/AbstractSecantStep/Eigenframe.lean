@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.AbstractSecantStep.ExactUpdate
+
+/-!
+# Two-dimensional inverse DFP in an eigenbasis
+
+When the inverse-Hessian approximation is diagonal, the preconditioned
+gradient is obtained by scaling each gradient coordinate by its
+eigenvalue. Applying the symmetric secant matrix then gives the
+coordinates used in the entrywise formula for the updated inverse Hessian
+and in the formula for the next gradient.
+-/
 
 public section
 

@@ -9,6 +9,16 @@ module
 public import ReasLib.NumberTheory.Diophantine.PartialRecursive
 import ReasLib.NumberTheory.Hilbert10.TupleCoding
 
+/-!
+# The Davis–Putnam–Robinson–Matiyasevich theorem for finite tuples
+
+Every recursively enumerable predicate on finite tuples of natural numbers is
+Diophantine. The proof codes each tuple by a single natural number and applies
+the unary theorem to the predicate obtained by decoding that number. The
+Diophantine graph of the coding map then allows the code to be existentially
+quantified out.
+-/
+
 public section
 
 namespace Hilbert10

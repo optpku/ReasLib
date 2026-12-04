@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Separation.Hausdorff
+
+/-!
+# Finite open covers of nearby fibers
+
+Let a map to a Hausdorff space be continuous on a compact set `K`. An open
+cover of the part of a fiber lying in `K` has a finite subfamily that covers
+every fiber in `K` over some neighborhood of the original value. The image of
+the uncovered part of `K` is compact and hence closed, so its complement gives
+the required neighborhood.
+-/
 
 public section
 

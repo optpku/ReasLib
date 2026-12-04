@@ -46,3 +46,12 @@ public import ReasLib.LinearAlgebra.UniversallyInjective.Localization.AtPrime
 public import ReasLib.LinearAlgebra.UniversallyInjective.Localization.Relative
 public import ReasLib.LinearAlgebra.UniversallyInjective.Operations
 public import ReasLib.LinearAlgebra.UniversallyInjective.Quotient
+
+/-!
+# Linear algebra
+
+This module re-exports results on dimension over fraction fields, exact sequences over division
+rings, and matrix theory, including determinantal ideals, Smith normal form, and unimodular
+rows. Its exports also cover exterior and symmetric powers, tensor products, reduction of modules
+modulo ideals, and the behavior of linear maps under restriction and extension of scalars.
+-/

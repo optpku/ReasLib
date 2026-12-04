@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -5,6 +11,24 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Notation
 public import Mathlib.Probability.Independence.Kernel.IndepFun
+
+/-!
+# Finite histories of independent block draws
+
+An iterate obtained by deterministic updates from a fixed initial state
+factors through the finite tuple of preceding draws. For independent block
+draws, this history is independent of the current draw, so their joint law
+is the product of their marginal laws. With uniform draws on a finite
+index set, the expectation of a history-dependent observable can be
+computed by first averaging over the current block.
+
+The module also supplies integrability of real observables of finite
+histories and an extension of a history and current draw to a full schedule.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 11 and 13.
+-/
 
 @[expose] public section
 

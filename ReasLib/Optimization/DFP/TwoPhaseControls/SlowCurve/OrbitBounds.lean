@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,15 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Positivity
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+
+/-!
+# Forward orbit bounds on an invariant slow graph
+
+Local invariance and the prescribed transverse Taylor expansions keep every
+forward iterate of a sufficiently small positive initial state on the graph.
+The scale remains in `(0, ε₀]` at every iterate, where `ε₀` is the initial
+scale.
+-/
 
 public section
 

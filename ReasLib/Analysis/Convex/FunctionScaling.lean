@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Data.Real.Positive
+
+/-!
+# Positive scaling of extended-real-valued functions
+
+Multiplying a function by a positive real scalar pulls its real epigraph
+back along division of the height by that scalar. Positive scaling
+preserves properness, lower semicontinuity, convexity, and effective-domain
+membership. On the effective domain of a proper function, it scales the
+real part by the same factor.
+
+The module also specializes these facts to scaling an optimization penalty
+by the reciprocal of a positive backtracking curvature.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapters 6 and 10.
+-/
 
 universe u
 

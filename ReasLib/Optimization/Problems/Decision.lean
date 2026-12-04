@@ -1,8 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.Computational
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Basic.Logic.Basic
+
+/-!
+# Decision problems specified by yes-instances
+
+A decision problem can be presented by an instance type, an encoding-size
+function, and a set of yes-instances. Classical decidability supplies the
+Boolean answer for this presentation. Extracting the set on which the answer
+is true recovers the original yes-instances, and rebuilding a decision problem
+from its encoding-size function and yes-instances recovers the problem.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming* (2014), Section 1.3.
+-/
 
 @[expose] public section
 

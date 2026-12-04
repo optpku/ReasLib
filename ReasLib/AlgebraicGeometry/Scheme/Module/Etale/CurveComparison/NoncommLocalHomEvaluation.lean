@@ -8,6 +8,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHom
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
+/-!
+# Inputs for local Hom evaluation
+
+Collects scalar restriction and the precomposition maps on local linear Hom
+together with tensor products over a commutative ring. These are the inputs for
+evaluating an `A`-linear map on sections of an `R)-module sheaf after restricting
+scalars along a central map from `A` to `R`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme

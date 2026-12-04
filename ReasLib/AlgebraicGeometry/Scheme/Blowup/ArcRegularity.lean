@@ -12,6 +12,16 @@ public import ReasLib.RingTheory.Completion.LocalRing
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
+/-!
+# Point blowups and regular loci for arcs
+
+This module re-exports the point blowup sequence and the regular and singular
+loci of a scheme, together with the ring theory of complete local rings,
+discrete valuation rings, and localization at prime ideals. These are the
+ingredients for studying lifts of arcs and the regular loci of the successive
+blowups.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

@@ -9,6 +9,16 @@ module
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
 
+/-!
+# Row restrictions of matrix inequalities
+
+Restricting a matrix and its right-hand side to a set of rows gives the subsystem
+of `A *ᵥ x ≤ b` indexed by those rows. Taking the complement gives the inequalities
+that remain after deleting a set of rows. For real matrices, casting the column
+dimension along an equality is equivalent to casting the test vector back along
+the inverse equality.
+-/
+
 open scoped BigOperators Matrix
 
 @[expose] public section

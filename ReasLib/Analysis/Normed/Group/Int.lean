@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Int
+
+/-!
+# Norms of integers in the reals
+
+A nonzero integer, viewed as a real number, has norm at least one. The bound
+follows by identifying the norm of the cast with the integer's natural
+absolute value.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*,
+  Section 9.5.
+-/
 
 public section
 

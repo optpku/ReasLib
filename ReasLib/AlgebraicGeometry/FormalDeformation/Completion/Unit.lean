@@ -14,6 +14,16 @@ public import ReasLib.AlgebraicGeometry.FormalDeformation.TypesCompletion
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Completion.Restriction
 public import ReasLib.CategoryTheory.Cofibered.Pushforward
 
+/-!
+# Imports for the unit of formal completion
+
+This module re-exports the formal completion and restriction constructions used for
+categories cofibered in groupoids over Artinian local algebras. Completion sends a
+formal object to its complete local base, and restriction uses the inclusion of
+Artinian local algebras into complete local algebras. The exports also include
+categorical pushforward and universe lifting.
+-/
+
 @[expose] public section
 
 set_option backward.privateInPublic true

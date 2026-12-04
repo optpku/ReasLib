@@ -15,6 +15,19 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Isomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
+/-!
+# Base change of compactifications
+
+Given a cartesian square of scheme morphisms and a compactification of the
+original morphism, this file forms the fibre product of the proper ambient
+scheme with the new base. It constructs the induced map from the new interior
+to that fibre product, verifies the cartesian square of interiors, and
+constructs the induced maps between pulled-back ambients.
+
+It also views the interior compactification of a composition diagram as a
+compactification of the underlying scheme morphism.
+-/
+
 @[expose] public section
 
 section

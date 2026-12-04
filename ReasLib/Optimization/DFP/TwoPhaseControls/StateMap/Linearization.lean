@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -10,6 +11,17 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Prod
+
+/-!
+# Linearization of the two-leg DFP state map
+
+At the fixed point `(0, 2, 1)`, the Fréchet derivative sends a tangent
+vector `(a, u, w)` to `(a, -u / 9 + 2 * w / 3, 0)`. The first- and
+second-leg factors are stationary in the signed-scale direction there,
+and the rational map on the zero-scale slice gives the transverse block.
+The center eigenvalue is `1` and the transverse eigenvalues are `-1 / 9`
+and `0`.
+-/
 
 public section
 

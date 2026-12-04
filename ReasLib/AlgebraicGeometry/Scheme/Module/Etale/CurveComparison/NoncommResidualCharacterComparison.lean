@@ -7,6 +7,16 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualInvariants
 
+/-!
+# Residual invariants for character comparison
+
+For continuous group maps `G → Γ → Q` with the second map surjective and
+its kernel equal to the image of the first, `inv` gives the discrete
+`Q`-representation of geometric invariants of a discrete `Γ`-representation.
+Its vectors are fixed by the image of `G`, and the action of `Γ` descends
+to `Q`.
+-/
+
 @[expose] public section
 open CategoryTheory CategoryTheory.Action.ModuleCat
 noncomputable section

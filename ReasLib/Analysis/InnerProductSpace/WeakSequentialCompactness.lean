@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -23,6 +24,26 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.TFAE
 public import Mathlib.Topology.Sequences
+
+/-!
+# Weak sequential compactness in real Hilbert spaces
+
+Every norm-bounded sequence has a weakly convergent subsequence. The
+Eberlein–Šmulian theorem identifies weak compactness with weak sequential
+compactness, and these conditions are equivalent to weak closedness together
+with norm boundedness. On bounded sets, weak closedness is equivalent to weak
+sequential closedness.
+
+A bounded sequence converges weakly if all its weak subsequential limits
+coincide. Weak convergence to a given point can also be tested by convergence
+of inner products against a family with norm-dense linear span, together with
+norm boundedness of the sequence.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, Chapter 2.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 open Filter
 open scoped Pointwise

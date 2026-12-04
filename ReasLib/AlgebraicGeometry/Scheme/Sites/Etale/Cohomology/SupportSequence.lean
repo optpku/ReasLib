@@ -10,6 +10,13 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.SupportTri
 public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 
+/-!
+# Exact-sequence tools for étale cohomology with support
+
+This module re-exports the derived-category setup for étale cohomology supported on a closed
+subscheme, together with exact-sequence and short-complex homology tools.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

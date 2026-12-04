@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.ContDiff
 public import ReasLib.Analysis.Convex.GradientMonotonicity
+
+/-!
+# Convexity and monotonicity of the gradient
+
+For a real-valued function that is continuously differentiable on a convex
+set in a real Hilbert space, convexity is equivalent to monotonicity of the
+within-set gradient. Monotonicity means that the inner product of a
+gradient difference with the corresponding point difference is nonnegative.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 2.
+-/
 
 public section
 

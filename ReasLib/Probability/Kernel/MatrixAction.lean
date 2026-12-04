@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Harmonic
@@ -6,6 +12,21 @@ public import ReasLib.Probability.TransitionMatrix
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+/-!
+# Actions of transition matrices on measures and functions
+
+A discrete transition matrix acts on measures by kernel composition and on
+real functions by weighted row sums. For stochastic rows, absolute weighted
+summability identifies the row sum with the Bochner integral. Invariant
+measures satisfy column balance, while harmonic functions satisfy the row
+averaging equation. For a chain killed on entering a set, harmonicity uses
+the row restricted to the complement.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 17 and 19.
+-/
 
 public section
 

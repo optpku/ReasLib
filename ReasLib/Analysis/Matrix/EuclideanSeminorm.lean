@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Seminorm.BilinearForm
@@ -9,6 +15,25 @@ import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.Matrix.Hermitian
+
+/-!
+# Matrix-induced Euclidean seminorms and their duals
+
+A real rectangular matrix `A` pulls back the Euclidean norm to the
+seminorm `x ↦ ‖A x‖`. The module gives both a row-pairing formula and
+a quadratic-form formula using the Gram matrix `Aᵀ A`. For full
+column rank, this is a norm and its dual is the square root of the
+quadratic form of `(Aᵀ A)⁻¹`.
+
+A positive-definite matrix `G` also defines a norm directly through
+its quadratic form. Its dual is the support function of the primal unit
+ball and has the corresponding inverse-matrix formula. The quadratic
+prox function is half the squared distance in the `G`-norm.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 7.
+-/
 
 public section
 

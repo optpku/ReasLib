@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Complete
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.CompletionMap
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
 
+/-!
+# Derived direct image and completion
+
+This module re-exports the derived completeness and completion map interfaces for module
+complexes on ringed sites and topoi. It brings these imports together with derived direct
+image and the theory of generators for sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.HigherDirectImage
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.Mates
 
+/-!
+# Étale inverse images for higher direct image base change
+
+The inverse image functor on abelian sheaves on the small étale site
+preserves finite colimits by its adjunction with direct image. The natural
+isomorphism `inverseImageCompIso` identifies successive inverse images with
+the inverse image along the composite morphism of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

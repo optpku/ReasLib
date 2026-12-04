@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Data.Set.Defs
+
+/-!
+# Trajectories of set-valued maps
+
+A set-valued map assigns each state the set of its allowed successors.
+`Function.IsTrajectory` expresses that a sequence indexed by the natural numbers
+follows this rule at every step. The accompanying lemmas characterize trajectories
+by successor membership and give the membership condition at a specified index.
+-/
 
 public section
 

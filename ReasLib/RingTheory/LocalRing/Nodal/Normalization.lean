@@ -13,6 +13,15 @@ public import ReasLib.RingTheory.Normal.Nagata
 public import ReasLib.RingTheory.Normalization.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
+/-!
+# Normalization and branches of nodal local rings
+
+This module re-exports the theory of nodal local rings and their quadratic residue-field
+algebras, along with branch counts defined using henselization and strict henselization.
+It also exports material on residue fields, Nagata finiteness, and the quotient of the
+normalization by the image of the original ring.
+-/
+
 @[expose] public section
 
 noncomputable section

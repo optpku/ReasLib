@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
+
+/-!
+# Stereographic projection and one-point compactification
+
+The one-point compactification of real Euclidean `n`-space is compact and
+Hausdorff. Stereographic projection gives a homeomorphism from the unit
+`n`-sphere to this compactification. It sends the north pole to infinity and
+sends a point with coordinates `(y, t)` away from the pole to `y / (1 - t)`.
+
+## References
+
+* Otto Forster, *Lectures on Riemann Surfaces*, Chapter 1.
+-/
 
 @[expose] public section
 

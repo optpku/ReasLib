@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.Topology.JacobsonSpace
 public import Mathlib.Topology.KrullDimension
 
+/-!
+# Proper morphisms and the topology of punctured opens
+
+This module re-exports proper morphisms of schemes, Jacobson spaces, and
+topological Krull dimension. These imports provide the closed-point density
+and specialization-chain tools used to study open subsets of schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory

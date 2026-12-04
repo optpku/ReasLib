@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Yunxi Duan
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Mul
@@ -8,6 +14,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+
+/-!
+# Convexity of norms and squared norms
+
+On a real normed space the squared norm is convex, its negative is concave,
+and the distance between two points is jointly convex. On a nontrivial space,
+the norm function is neither linear nor strictly convex, and it has no uniform
+convexity modulus positive at every nonzero argument.
+
+A global quadratic supporting bound at every point implies strong convexity.
+Pullback along a norm-preserving linear map retains the same strong convexity
+modulus.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 2 and 5.
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapters 8 and 10.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 6.
+-/
 
 @[expose] public section
 

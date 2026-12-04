@@ -12,6 +12,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Closed immersions and the étale fundamental group
+
+This module brings together affine schemes and closed immersions with the
+geometric fiber functors used in the étale fundamental group. It also
+re-exports schemes over a field and the prime fields `ZMod p`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

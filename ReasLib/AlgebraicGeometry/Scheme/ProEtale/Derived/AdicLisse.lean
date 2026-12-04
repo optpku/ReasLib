@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.DerivedAdicSheaf
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Monoidal
 
+/-!
+# Adic lisse complexes on the pro-étale site
+
+This module reexports the derived adic lisse and constructible predicates for complexes on the
+small pro-étale site. It also brings in local Tor-amplitude tests and the monoidal closure
+of locally constant sheaves of modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory

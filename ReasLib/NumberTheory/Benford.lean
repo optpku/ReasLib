@@ -1,9 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.NumberTheory.Nat.LeadingDigit
 public import ReasLib.NumberTheory.IrrationalLogarithm
 public import ReasLib.Dynamics.Ergodic.AddCircleEquidistribution
 import Mathlib.Tactic.Ring
+
+/-!
+# Benford's law for powers
+
+For a squarefree base `p` and an integer `q` with `2 ≤ q < p`, the proportion
+of the first `n` positive powers of `q` with leading base-`p` digit `d`
+tends to `(log (d + 1) - log d) / log p` for `1 ≤ d < p`.
+
+The leading-digit condition is equivalent to the fractional part of
+`i * logb p q` lying in the half-open interval from `logb p d` to
+`logb p (d + 1)`. The logarithm ratio is irrational under the stated
+hypotheses, so equidistribution gives the interval length as the limit.
+-/
 
 public section
 

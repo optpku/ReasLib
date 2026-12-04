@@ -19,6 +19,22 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import ReasLib.Algebra.Order.Archimedean
 import Mathlib.Tactic.Linarith
 
+/-!
+# Recession cones and domains of Fenchel conjugates
+
+For a proper convex function whose Fenchel conjugate is finite somewhere,
+the recession cone of the conjugate is the polar of the conic hull of the
+primal effective domain. For a proper lower semicontinuous convex function,
+the polar of the primal recession cone is the weak closure under the
+evaluation pairing of the conic hull of the conjugate effective domain.
+In Euclidean space, boundedness of all real sublevels is equivalent to
+the origin lying in the interior of the conjugate effective domain.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 14.
+-/
+
 public section
 
 namespace ERealFunction

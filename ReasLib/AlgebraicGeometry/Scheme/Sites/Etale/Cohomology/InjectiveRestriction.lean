@@ -15,6 +15,15 @@ public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Leray
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 
+/-!
+# Injective sheaf restriction on the small étale site
+
+This module re-exports the injective-object and module-sheaf frameworks
+alongside inverse image of abelian étale sheaves. It brings in affine
+morphisms and closed immersions for restriction, as well as local torsion
+and the étale Leray construction.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

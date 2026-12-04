@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Data.Int.PowerCache
+
+/-!
+# Cached powers of sixteen
+
+The integer lookup table stores powers of sixteen from exponent zero through
+512. Its recurrence verifies the cached evaluator, which uses direct
+exponentiation for larger exponents. The module also certifies that the
+constant used to clear denominators in degree-512 affine substitutions with
+denominator sixteen is exactly `16 ^ 512`.
+-/
 
 @[expose] public section
 

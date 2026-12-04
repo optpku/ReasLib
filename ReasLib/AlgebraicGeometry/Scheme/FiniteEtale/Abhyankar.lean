@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.RegularCartierExtensi
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+/-!
+# Tame ramification and étale neighborhoods
+
+This module gathers imports for the study of tame ramification along Cartier
+divisors. It re-exports the uniformizer-root construction, material on extending
+finite étale covers over regular schemes and on complements of effective Cartier
+divisors, and the category of pointed étale neighborhoods.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open scoped AlgebraicGeometry
 

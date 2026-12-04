@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
@@ -16,6 +17,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
+
+/-!
+# Quadratic affine-model remainder bounds
+
+A global bound of `(L / 2) * ‖y - x‖²` on the absolute error of
+the affine model with slope field `g` implies that `g` is
+`L`-Lipschitz. The proof controls directional pairings through
+translated differences and restrictions to lines.
+
+The module also bounds differences between centered second
+differences at offsets `a` and `b` by
+`L * ‖a + b‖ * ‖a - b‖`.
+-/
 
 public section
 

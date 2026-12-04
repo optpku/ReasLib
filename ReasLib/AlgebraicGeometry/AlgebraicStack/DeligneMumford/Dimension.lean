@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.Dimension
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Topology
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.QuasiSeparated
 
+/-!
+# Dimension of Deligne–Mumford stacks
+
+This module gathers the imports for studying the dimension of Deligne–Mumford
+stacks. It re-exports the extended-integer dimension arithmetic used for
+locally Noetherian algebraic stacks, the topology on stack points defined
+using smooth surjective atlases, and the theory of absolute quasi-separatedness
+for algebraic stacks.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

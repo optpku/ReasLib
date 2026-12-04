@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Matrix.EuclideanAction
@@ -10,6 +16,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Error bounds for truncated singular value decomposition
+
+For a square singular value decomposition with positive singular values,
+TSVD bounds the propagated noise by `δ / √α` at cutoff `α` and noise
+level `δ`. A Gramian source witness bounds the bias by `α ‖w‖`. A
+transpose source witness bounds it by `√α ‖z‖`. The corresponding a priori
+cutoffs give error rates of order `δ^(2/3)` and `δ^(1/2)`, respectively.
+For the transpose source condition the chosen cutoff minimizes the
+displayed bias-plus-noise bound.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 1.
+-/
 
 public section
 

@@ -11,6 +11,16 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import ReasLib.AlgebraicGeometry.NumericalType.Picard
 public import ReasLib.LinearAlgebra.Quotient.Map
 
+/-!
+# Cokernel of the intersection matrix
+
+The intersection matrix of a numerical type acts on the free abelian group of
+integral vectors indexed by the components. This module defines its cokernel
+as the quotient by the image of that action and gives the canonical quotient
+map. It also defines the diagonal endomorphism that multiplies each coordinate
+by the weight of its component.
+-/
+
 @[expose] public section
 
 namespace NumericalType

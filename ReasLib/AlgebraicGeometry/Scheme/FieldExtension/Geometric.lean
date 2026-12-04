@@ -10,6 +10,15 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
+/-!
+# Base change to an algebraic closure
+
+For a scheme `X` over a field `k`, `SchemeOverField.geometricBaseChange` is the
+pullback of `X` along `Spec (AlgebraicClosure k) ⟶ Spec k`.
+`SchemeOverField.geometricToArithmeticHom` is the projection from this pullback
+to the original scheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry

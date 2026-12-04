@@ -12,6 +12,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# Averaged maps
+
+An averaged map is a convex combination of the identity and a nonexpansive map
+with weight strictly between zero and one. The module characterizes averagedness
+by the nonexpansiveness of an affine transform and shows that a contraction with
+positive Lipschitz constant `ρ < 1` is averaged with parameter `(ρ + 1) / 2`.
+Relaxation rescales the averaging parameter, and a finite convex combination
+of averaged maps in a real inner product space averages their parameters with
+the same weights.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone
+  Operator Theory in Hilbert Spaces*, Chapter 4.
+-/
+
 universe u
 
 @[expose] public section
@@ -74,6 +91,7 @@ def Averaged (α : ℝ) (T : H → H) : Prop :=
   rfl
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).

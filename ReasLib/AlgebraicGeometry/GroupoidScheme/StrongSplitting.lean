@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.GroupoidScheme
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.StrongSplitting
 
+/-!
+# Strong splitting hypotheses for groupoid schemes
+
+`loopPoints` is the set of arrow points whose source and target both equal a chosen
+object point. `StrongSplitting` specializes the strong splitting condition for a pair
+of scheme morphisms to the source and target maps. It asks that both maps be separated
+and locally of finite type, that the loop-point set be finite, and that the source map
+be quasi-finite in the finite-type sense at every loop point.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

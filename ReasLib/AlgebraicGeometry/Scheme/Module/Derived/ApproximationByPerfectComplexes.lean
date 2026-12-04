@@ -9,6 +9,13 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.PseudoCoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PerfectApproximation
 
+/-!
+# Approximation by perfect complexes on schemes
+
+This module collects the scheme API for approximation by perfect complexes
+and the ringed-space API for pseudo-coherent derived modules.
+-/
+
 @[expose] public section
 
 open CategoryTheory TopologicalSpace

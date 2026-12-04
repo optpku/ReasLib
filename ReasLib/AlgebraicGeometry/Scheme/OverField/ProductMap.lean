@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Cartesian
 
+/-!
+# Products of schemes over a field
+
+This module re-exports the cartesian product API for schemes over a field. In
+particular, the projections from a product over `k` exhibit the underlying
+scheme as the pullback of the two structure morphisms to `Spec k`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

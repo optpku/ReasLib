@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Books/ComputationalMethodsInverseProblems_Vogel_2002/README.md (Contributors).
@@ -12,6 +13,23 @@ public import Mathlib.Algebra.Order.Group.PosPart
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.Geometry.Manifold.Instances.Real
 import ReasLib.Analysis.Order.NonnegativeOrthant
+
+/-!
+# Euclidean projection onto the nonnegative orthant
+
+The nearest point in the nonnegative orthant is the coordinatewise positive
+part. The scalar inequality for the truncation residual yields the
+set-valued projection as a singleton.
+
+For the nonnegative feasible set on `Fin n`, the module gives the corresponding
+single-valued projector, proves its continuity, and establishes a projected-step
+limit as the step size tends to zero.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapter 6.
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 9.
+-/
 
 public section
 

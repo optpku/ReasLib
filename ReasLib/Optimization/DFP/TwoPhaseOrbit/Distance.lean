@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -9,6 +10,17 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointSet
 public import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Tactic.Abel
+
+/-!
+# Distance to the limiting circle of a two-phase DFP orbit
+
+For a circle of positive radius `G` centered at `C`, the distance of
+`x` to the circle is `|‖x - C‖ - G|`. Any representative `C + G • u`
+with unit vector `u` also gives an upper bound. Consequently a little-o
+vector remainder relative to such representatives gives a little-o
+distance bound at the same scale, and the distance tends to zero when
+the comparison scale tends to zero.
+-/
 
 public section
 

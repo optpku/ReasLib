@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/OptimizationTheoryAndMethods_SunYuan_2006/README.md (Contributors).
@@ -7,6 +8,22 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# The L-BFGS two-loop recursion
+
+The limited-memory BFGS recursion applies an inverse Hessian approximation to a
+gradient using a list of displacement and gradient-difference pairs. It first
+visits the pairs from newest to oldest, then applies the initial linear
+approximation and visits the pairs from oldest to newest. The module gives the
+one-pair expansion and identifies reciprocal curvature with the inverse of a
+dot product in Euclidean coordinates.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 5.
+-/
 
 @[expose] public section
 

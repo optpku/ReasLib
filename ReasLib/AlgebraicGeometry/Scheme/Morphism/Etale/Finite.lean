@@ -12,6 +12,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.EtaleNeighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.OpenImmersion
 
+/-!
+# The rank-one locus of a finite étale morphism
+
+The rank of a finite étale morphism is locally constant, so the locus where
+it equals one is open in the target. The restriction over this open is an
+isomorphism, giving a canonical identification of the inverse image with
+the rank-one open itself.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits

@@ -9,6 +9,15 @@ module
 public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+/-!
+# Primary components with fixed support on a closed subset
+
+For ideals `I` and `J` of a commutative ring, `Ideal.supportColimit I J M`
+is the supremum of the `J'`-primary components of `M` over ideals
+`J' ≤ J` whose vanishing loci agree with that of `J` on the vanishing
+locus of `I`.
+-/
+
 @[expose] public section
 
 universe u

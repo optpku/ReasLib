@@ -9,6 +9,14 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Local
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fppf
 
+/-!
+# Source-locality imports for morphisms locally of finite presentation
+
+This module gathers the general framework for locality of morphism properties
+and the fppf precoverage on algebraic spaces. The fppf covering families are
+jointly surjective families of flat morphisms locally of finite presentation.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicSpace

@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero.Composition
 
+/-!
+# Composition setup for derived étale extension by zero
+
+For two composable étale morphisms, this module gives the hypotheses for comparing
+extension by zero along their composite with successive extensions by zero.
+The setup requires the presheaf left Kan extensions for both maps and their
+composite, as well as sheafification and derived categories of étale module
+sheaves on all three schemes.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

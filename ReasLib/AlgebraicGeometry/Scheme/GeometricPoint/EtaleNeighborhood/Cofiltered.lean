@@ -11,6 +11,15 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Limits.Elements
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+/-!
+# Étale neighborhoods of field-valued points
+
+For a morphism from the spectrum of a field to a scheme, `EtaleNeighborhoodOf`
+is the category of elements of the functor of lifts to étale schemes over the
+base. Its objects are étale schemes equipped with a lift of the given point,
+and its morphisms preserve those lifts.
+-/
+
 open CategoryTheory Opposite
 
 universe u

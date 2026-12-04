@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 import Mathlib.Data.Fin.Tuple.Basic
@@ -6,6 +12,17 @@ import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone
 import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 public import ReasLib.Optimization.FourierMotzkin.Iteration
+
+/-!
+# A homogeneous lift for finitely generated cones
+
+For a generator matrix `R`, the lift expresses cone membership as feasibility
+of `x = R μ` with `μ ≥ 0`. The block matrix encodes the equality by two opposite
+inequalities and places the coefficient coordinates last. Fourier–Motzkin
+elimination removes those coordinates in succession, leaving a system in `x`
+alone that is equivalent to cone membership. The lifted matrix has rational
+entries whenever the generator matrix does.
+-/
 
 open scoped Matrix
 

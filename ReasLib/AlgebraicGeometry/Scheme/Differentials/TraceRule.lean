@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Differentials.CanonicalComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Trace
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
 
+/-!
+# Trace and comparison for relative differentials
+
+This module collects the canonical comparison imports for relative differentials,
+the trace theory for syntomic morphisms, and the projection formula for monoidal
+adjunctions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

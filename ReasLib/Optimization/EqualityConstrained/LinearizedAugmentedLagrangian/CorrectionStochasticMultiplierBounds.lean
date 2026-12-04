@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticPrefixBounds
@@ -8,6 +14,20 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Multiplier increments in stochastic corrected LALM
+
+Subtracting the supplied-gradient optimality equations at adjacent
+transitions gives an identity for the image of a multiplier increment under
+the constraint gradient. Admissibility and the step and multiplier bounds
+control this image by the adjacent base steps and gradient errors.
+
+The regularity lower bound for the constraint gradient then controls the
+squared multiplier increment by weighted sums of the current and previous
+squared step and error norms. The estimate holds pathwise at positive
+indices of an admissible stochastic prefix.
+-/
 
 public section
 

@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
+
+/-!
+# Closed dual balls of seminorms
+
+For a real seminorm `p` and radius `γ`, the closed dual ball consists
+of continuous linear functionals `g` satisfying `|g x| ≤ γ * p x`
+for every vector `x`. For the ambient norm seminorm and a nonnegative
+radius, this is the ordinary operator-norm closed ball centered at zero.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*,
+  Chapter 7.
+-/
 
 @[expose] public section
 

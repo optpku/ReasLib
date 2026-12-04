@@ -11,6 +11,17 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 public import ReasLib.CategoryTheory.Adjunction.BaseChange.HorizontalComposition
 public import ReasLib.CategoryTheory.Adjunction.BaseChange.VerticalComposition
 
+/-!
+# Proper ambient maps for composition of compactifications
+
+For a compactification with fixed interior, `ambient` and `ambientMorphism`
+give its ambient scheme and its proper map to the base. Given composable
+maps of separated finite type schemes over a Noetherian base, one first
+compactifies the second map. One then compactifies the first source over
+that ambient scheme. The composite of the resulting ambient maps is proper
+over the final target.
+-/
+
 @[expose] public section
 
 open CategoryTheory

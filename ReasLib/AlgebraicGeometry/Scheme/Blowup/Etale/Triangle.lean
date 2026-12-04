@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Etale.Comparison
 
+/-!
+# Sheaf and derived-category tools for étale blowup triangles
+
+This module re-exports the composition comparison for direct images on the
+small étale site and the finite-type condition on ideal sheaves. It also
+supplies locally torsion abelian sheaves and the bounded derived-category
+constructions that impose a condition on each cohomology object.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

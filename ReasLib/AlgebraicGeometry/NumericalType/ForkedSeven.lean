@@ -10,6 +10,18 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 
+/-!
+# Seven-vertex fork configurations
+
+The predicate `IsForkedSevenConfiguration` selects seven distinct vertices of a numerical
+type with a common weight `w`. Vertices `0` through `5` form a chain, and vertex `6`
+is attached to vertex `3`. The restricted intersection matrix has diagonal entries
+`-2w`, entry `w` along each edge, and zero at the remaining off-diagonal positions.
+
+At each selected vertex, the sum of the multiplicities of its neighbors in the fork
+is at most twice its own multiplicity.
+-/
+
 @[expose] public section
 
 namespace NumericalType

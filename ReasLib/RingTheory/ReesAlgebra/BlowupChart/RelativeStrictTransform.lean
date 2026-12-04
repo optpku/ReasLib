@@ -9,6 +9,14 @@ module
 public import ReasLib.RingTheory.Flat.Fiber.GeometricallyIntegral
 public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.StrictTransform
 
+/-!
+# Relative strict transforms on affine blowup charts
+
+This module re-exports the machinery for geometrically integral fibers and the
+imports for strict transforms on affine blowup charts. The chart-side tools
+include localization, primary components of modules, and module quotients.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CommRingCat

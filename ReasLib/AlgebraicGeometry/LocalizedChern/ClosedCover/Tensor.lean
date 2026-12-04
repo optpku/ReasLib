@@ -15,6 +15,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Pullba
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Pullback
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Closed supports for tensor products
+
+Given two morphisms into a scheme, `tensorZeroLocus` takes the closed subscheme
+defined by the product of their kernel ideal sheaves, and `tensorZeroLocusι`
+is its canonical closed immersion. The underlying closed set is the union
+of the two kernel vanishing loci.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

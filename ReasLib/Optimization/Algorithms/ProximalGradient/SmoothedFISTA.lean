@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.Real.Sqrt
@@ -5,6 +11,23 @@ public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTA
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTARate
 public import ReasLib.Optimization.Problems.SFISTA
 import Mathlib.Data.EReal.Operations
+
+/-!
+# Smoothed FISTA
+
+Smoothed FISTA applies the accelerated proximal-gradient iteration to the smooth term
+`f + hμ` and the extended-real regularizer `g`, using the constant curvature bound
+`L_f + α / μ`. The module gives the primal, momentum, and extrapolation recurrences.
+
+For a target accuracy `ε`, the explicit smoothing parameter limits the approximation
+error to `ε / 2`. A sublevel radius bounds the initial distance to a smoothed minimizer.
+Combining the inverse-square FISTA rate with the smoothing error gives an iteration
+threshold with terms proportional to `1 / ε` and `1 / √ε` for the original objective gap.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 10.
+-/
 
 @[expose] public section
 

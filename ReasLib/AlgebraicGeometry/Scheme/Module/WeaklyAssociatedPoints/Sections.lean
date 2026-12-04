@@ -9,6 +9,14 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints
 
+/-!
+# Weakly associated points and quasi-coherent modules
+
+This module re-exports the weakly associated point interface for scheme modules
+and the theory of quasi-coherent sheaves of modules. The latter describes
+quasi-coherence in terms of local presentations by free sheaves of modules.
+-/
+
 @[expose] public section
 
 universe u

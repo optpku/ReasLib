@@ -8,6 +8,15 @@ module
 
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
 
+/-!
+# Chow motives as an idempotent completion
+
+`ChowMotive` models the category of Chow motives over a field as the Karoubi
+envelope of a supplied category of graded correspondences. Its objects are
+graded correspondence objects equipped with idempotents, and every idempotent
+splits in the resulting category.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Idempotents

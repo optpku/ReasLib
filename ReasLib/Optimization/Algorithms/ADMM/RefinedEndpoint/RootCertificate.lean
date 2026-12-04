@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Complex.HalfAngle
@@ -6,6 +12,17 @@ public import ReasLib.Data.Tree.Lookup
 public import ReasLib.Optimization.Algorithms.ADMM.RefinedEndpoint.RootsOfUnity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Certified rectangles for roots of unity of order 1024
+
+Eight checked half-angle steps from the angle `π / 2` enclose the primitive
+root in a rational rectangle. The table stores integer coordinate bounds on
+a common positive grid for all 1024 powers. Starting from the rectangle for
+one, each successive box is verified to enclose the product of the preceding
+box with the primitive-root box. These enclosures also bound the phase factor
+of each of the 75 Fourier modes at every cyclic phase.
+-/
 
 @[expose] public section
 

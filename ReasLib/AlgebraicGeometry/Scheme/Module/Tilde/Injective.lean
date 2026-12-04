@@ -11,6 +11,15 @@ public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.Topology.NoetherianSpace
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
 
+/-!
+# Affine module sheaves, injectivity, and Noetherian spaces
+
+This module re-exports the construction of the sheaf associated to a module on an affine
+scheme and the theory of injective modules, including Baer's criterion. It also brings
+together the theory of Noetherian topological spaces and the ringed-space module
+cohomology API.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

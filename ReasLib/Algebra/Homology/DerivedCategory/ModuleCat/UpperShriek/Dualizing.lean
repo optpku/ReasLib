@@ -11,6 +11,16 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Duality
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Polynomial
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteCoextension
 
+/-!
+# Upper shriek and dualizing complexes
+
+This module re-exports polynomial presentations for upper shriek together with dualizing
+complexes over Noetherian rings, the associated derived Hom and biduality maps, and the
+inclusions of bounded derived categories with cohomology conditions. It also gathers the
+ingredients for studying dualizing complexes under polynomial extension and finite
+coextension of scalars.
+-/
+
 @[expose] public section
 
 open CategoryTheory

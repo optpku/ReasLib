@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.MetricSpace.Lipschitz
+
+/-!
+# Limsup distances to a bounded sequence
+
+The limsup distance at a point is the limit superior of its distances to
+the terms of a sequence. For a sequence with bounded range in a real
+normed space, this function is convex and 1-Lipschitz. In particular,
+the absolute difference of its values at two points is bounded by the
+norm of their difference.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 8.
+-/
 
 namespace ReasLib.Analysis.Convex
 

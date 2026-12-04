@@ -14,6 +14,14 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.LinearAlgebra.Basis.Basic
 
+/-!
+# Imports for absolute de Rham Leray–Hirsch
+
+This module reexports de Rham cohomology pullback and iteration of a degree-two
+action in a category with shifts. It also brings together the scheme fiber,
+module direct sum, and basis interfaces used in Leray–Hirsch constructions.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory

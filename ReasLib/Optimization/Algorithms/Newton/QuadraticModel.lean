@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
+
+/-!
+# Newton's quadratic model in a real Hilbert space
+
+The model at a base point adds the objective value there to the gradient
+paired with the displacement and half the Hessian quadratic form on that
+displacement. `Newton.quadraticModel` takes the displacement as input.
+`secondOrderTaylorModelAt` evaluates the same model at a trial point by
+subtracting the base point.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*, 2nd ed. (2018), Chapter 1
+-/
 
 public section
 

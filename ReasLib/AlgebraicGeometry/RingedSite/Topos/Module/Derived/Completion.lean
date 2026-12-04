@@ -14,6 +14,15 @@ public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.ObjectProperty.Reflector
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for derived completion on ringed topoi
+
+This module brings together the derived completeness and completion interfaces
+for sheaves of modules and the derived pullback along morphisms of ringed topoi.
+It also re-exports finite-type conditions for sheaves of modules and categorical
+tools for restricting functors to full subcategories and reflecting into them.
+-/
+
 @[expose] public section
 
 open CategoryTheory

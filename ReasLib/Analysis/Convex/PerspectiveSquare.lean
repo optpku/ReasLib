@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Perspective
@@ -10,6 +16,23 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+
+/-!
+# The perspective of the scalar square
+
+The extension `PerspectiveSquare.extension` takes the value `y² / t`
+at positive scale `t`, zero at the origin, and positive infinity elsewhere.
+Its effective domain is the perspective cone, whose interior is the
+positive-scale half-plane.
+
+Writing `r = y / t`, the Euclidean gradient on that half-plane is
+`(-r², 2r)`. Its image is the parabola `g₁ = -g₂² / 4`.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapter 5.
+-/
 
 public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CutWeight
 public import ReasLib.Optimization.IntegerProgramming.MinimumSTCut
+
+/-!
+# Cut relaxation for the undirected shortest path problem
+
+The feasible region uses edge variables in `[0, 1]` and requires the sum of the
+variables crossing each cut separating `s` from `t` to be at least one. The module
+also defines the set of values attained by the linear edge-weight objective on this
+region.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 2.4.4.
+-/
 
 public section
 

@@ -1,7 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Analytic.Composition
 public import Mathlib.Analysis.Normed.Module.Basic
+
+/-!
+# Analytic composition and vanishing series terms
+
+Analyticity of a composite is checked pointwise when an analytic lift sends each
+inner base point to the corresponding outer base point. The same hypotheses
+identify the value of the composite there.
+
+For composition of formal multilinear series, a term indexed by a composition
+of the total degree vanishes if the inner coefficient of any block is zero or
+if the outer coefficient in the degree given by the number of blocks is zero.
+-/
 
 public section
 

@@ -9,6 +9,17 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ProjectionFormula.Ext
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Noetherian
 
+/-!
+# Ext comparisons over a Noetherian base
+
+This module re-exports degreewise cohomology comparisons on quasi-coherent
+coefficients, including compatibility with the connecting maps of short
+exact sequences, and the Noetherian pseudo-coherence interface. It sets up
+a locally finite type morphism to a Noetherian base, a bounded-above
+derived module with coherent cohomology, and a bounded complex of coherent
+sheaves whose cohomology has proper support over the base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

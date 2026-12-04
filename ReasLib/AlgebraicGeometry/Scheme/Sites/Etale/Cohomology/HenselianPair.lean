@@ -10,6 +10,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Restrictio
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import Mathlib.RingTheory.Henselian
 
+/-!
+# Étale cohomology background for Henselian pairs
+
+This module brings together Henselian pairs, restriction of abelian étale
+sheaves along a scheme morphism, and locally torsion coefficients. A sheaf is
+locally torsion when each section becomes torsion after restriction to a cover.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

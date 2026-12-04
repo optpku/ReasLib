@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.FrobeniusStalk
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback.ZMod
 
+/-!
+# Geometric fibers of compactifications
+
+For a compactification of a scheme over a field, `geometricFibre` is
+the base change of the compactifying scheme to an algebraic closure.
+`geometricGaloisMap` gives the self-map of that fiber induced by an
+automorphism of the algebraic closure over the base field.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

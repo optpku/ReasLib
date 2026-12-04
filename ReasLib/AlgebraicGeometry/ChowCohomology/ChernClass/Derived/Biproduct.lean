@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Derived.Envelo
 public import ReasLib.AlgebraicGeometry.BivariantClass.Additive
 public import ReasLib.AlgebraicGeometry.ChowCohomology.Completion.Integral
 
+/-!
+# Imports for derived Chern classes and biproducts
+
+This module re-exports the biproduct module for perfect complexes on
+ringed spaces, the envelope descent module for derived Chern classes,
+and the bivariant additivity module. It also re-exports integral
+completed Chow cohomology, whose multiplication is given degreewise
+by finite convolution.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

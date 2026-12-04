@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Cone.Closure
 public import ReasLib.Analysis.Convex.PositiveCone
+
+/-!
+# Conical and convex hulls
+
+For a convex set, the hull under strictly positive scaling is the carrier of its bundled
+convex cone hull. Convex hulls preserve closure under strictly positive scaling, and
+taking the conical hull commutes with taking the convex hull. The closed conical hull
+of a convex hull is the closure of the corresponding bundled convex cone hull.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 public section
 

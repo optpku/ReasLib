@@ -16,6 +16,24 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 
+/-!
+# Operations on convex functions
+
+A nondecreasing convex outer function preserves convexity under composition
+when it fixes positive infinity and both functions satisfy the stated
+exclusions of negative infinity. Applications include exponentials of
+convex functions and powers of nonnegative convex functions. The reciprocal
+of a concave function is convex on the set where the function is positive.
+
+The module also proves convexity of sums and finite nonnegative linear
+combinations of proper extended-real-valued convex functions, and properness
+for nonnegative scaling and constant shifts of real-valued convex functions.
+
+## References
+
+* R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 5.
+-/
+
 @[expose] public section
 
 /-- Multiplying a non-`⊥` value by a positive real does not yield `⊥` in `EReal`. -/

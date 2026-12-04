@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Crystalline.Module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+/-!
+# Affine compatibility for crystalline bases
+
+For a base of the form `Spec A`, this module relates its ideal sheaf and
+divided powers to a divided-power ideal of `A` via the global sections
+isomorphism. It also expresses when a map from `Spec C` into the closed
+subscheme induces the morphism to `Spec A` defined by the algebra map
+`A → C`.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,9 +1,34 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import ReasLib.Logic.Function.FixedPoints
 import Mathlib.Tactic.Linarith
+
+/-!
+# Firm, strict, and quasi-nonexpansive maps
+
+Firm nonexpansiveness bounds the squared change in a map and its residual by the
+squared change in the input. Quasi-nonexpansiveness compares distances to fixed
+points, with firm and strict variants. Common fixed-point sets of firmly
+quasi-nonexpansive maps on the whole space are closed.
+
+For two quasi-nonexpansive self-maps with a common fixed point, strict
+quasi-nonexpansiveness of either factor identifies the fixed-point set of the
+composition with the intersection. If both factors are strict, the composition
+is strictly quasi-nonexpansive.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator
+  Theory in Hilbert Spaces*, Chapters 4 and 5.
+-/
 
 @[expose] public section
 

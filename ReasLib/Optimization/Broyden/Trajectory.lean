@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import ReasLib.Optimization.LineSearch
 public import ReasLib.Optimization.QuasiNewton
+
+/-!
+# Exact-line-search trajectories for the convex Broyden family
+
+A trajectory consists of iterates, positive-definite Hessian approximations,
+and step sizes for a differentiable Euclidean objective. At each stage, the step
+size minimizes the objective along the quasi-Newton search line, and the Hessian
+approximation follows the Broyden update with a stage-dependent interpolation
+parameter in the unit interval. The module provides a constructor from these
+laws and a theorem collecting them for a single step.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen,
+  *The Minimum Q-Order of BFGS with Exact Line Search Is One* (2026).
+-/
 
 public section
 

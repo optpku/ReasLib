@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Analysis.Fourier.PeriodicTent
 public import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Mixture
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+
+/-!
+# A probability law on the odd integers
+
+The law `oddSquarePMF` assigns mass `4 / (π² k²)` to each odd integer
+`k`. Its characteristic function is the `2π`-periodic tent function.
+The file also computes singleton masses for the equally weighted mixture
+of a point mass at zero and the law obtained by doubling an odd-square
+variable.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapter 15.
+-/
 
 public section
 

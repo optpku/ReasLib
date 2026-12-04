@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 public import Mathlib.Tactic.Linarith
+
+/-!
+# Great-circle distance on a sphere
+
+On the unit sphere in three-dimensional Euclidean space, `greatCircleDist`
+is the arccosine of the inner product. It equals the unoriented angle between
+the radius vectors, so the triangle inequality for angles gives the triangle
+inequality for this distance. The file also proves nonnegativity, symmetry,
+and vanishing on the diagonal.
+
+`greatCircleDistOfRadius` gives the radius-scaled formula, dividing the inner
+product by the squared radius before taking the arccosine.
+-/
 
 open scoped RealInnerProductSpace
 

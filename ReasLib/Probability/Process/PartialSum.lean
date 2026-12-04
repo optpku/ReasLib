@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Basic.Real.Basic
+
+/-!
+# Real partial sums and the coordinate process
+
+The coordinate process evaluates a real sequence at each natural
+time. The partial sum at time `n` adds the first `n` terms, starting
+at index zero. Subtracting two nested partial sums gives the sum
+over the interval of indices between them.
+
+The module also records the one-based indexing convention and the
+successor identities for shifted partial sums.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 5 and 9.
+-/
 
 @[expose] public section
 

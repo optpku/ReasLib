@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace.ProjectiveEndomorphism.ProperIntersection
 
+/-!
+# Imports for moving projective-line families
+
+This module brings together varieties, schemes over fields, and families in
+`X ×ₛ ℙ¹ₛ` with their zero and infinity fibers. It also re-exports the imports
+for studying proper intersections under projective endomorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

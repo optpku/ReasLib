@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Order.Interval.Finset.Nat
@@ -10,6 +16,22 @@ import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Measure.WithDensity
 public import ReasLib.MeasureTheory.Measure.Measurability
+
+/-!
+# Path laws of Markov semigroups
+
+On a standard Borel state space, transition kernels at successive time
+gaps give a consistent family of finite-dimensional laws when the time
+set is closed under ordered differences. The resulting path kernel
+realizes the semigroup through the coordinate process, including its
+conditional transition law given the generated history. For
+nonnegative real times, these finite-dimensional laws determine a
+unique path kernel and a unique path measure for any initial measure.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 14 and 17.
+-/
 
 public section
 

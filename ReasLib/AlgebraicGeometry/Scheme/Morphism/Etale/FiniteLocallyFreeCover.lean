@@ -10,6 +10,14 @@ public import Mathlib.AlgebraicGeometry.Cover.Open
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
+/-!
+# Open covers, étale morphisms, and finite locally free morphisms
+
+This module re-exports open covers and étale morphisms of schemes together with
+finite locally free morphisms. A finite locally free morphism is affine and has
+finite locally free pushforward structure sheaf, whose rank can be specified.
+-/
+
 @[expose] public section
 
 open CategoryTheory

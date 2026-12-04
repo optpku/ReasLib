@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib
+
+/-!
+# The image and zero set of the scaled sine
+
+The function `ReasLib.sinPiFunction` sends `x` to `sin (π * x)`. It maps
+the interval `[0, 1/2]` onto `[0, 1]`, with a preimage of `y` given by
+`arcsin y / π`. Its zero set consists exactly of the integers viewed as
+real numbers.
+
+## References
+
+* Jiří Lebl, *Introduction to Real Analysis, Volume I*, Section 0.3.
+-/
 
 @[expose] public section
 

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+/-!
+# Perturbation bounds for the planar recurrence
+
+A power bound on the signed tangential perturbation gives two bounds after rescaling
+by the ratio of the next radius to the current one. If the auxiliary scale is
+nonnegative, less than one, and at most twice the next radius, the rescaled
+perturbation is bounded by both a power of the next radius and a linear allowance
+in that radius.
+
+## References
+
+* Benqi Liu, Chenyi Li, and Zaiwen Wen,
+  *The Minimum Q-Order of BFGS with Exact Line Search Is One* (2026).
+-/
 
 public section
 

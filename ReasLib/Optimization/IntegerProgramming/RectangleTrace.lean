@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.IntegerProgramming.RectangleCover
 import all ReasLib.Optimization.IntegerProgramming.RectangleCover
+
+/-!
+# Trace bounds for rectangles and outer products
+
+For a real matrix `W`, the trace pairing with a binary rectangle indicator
+sums the entries of `W` over that rectangle. The maximum is attained. An
+outer product with both factors in the unit box can be rounded one factor at
+a time to a rectangle indicator without decreasing the pairing. Scaling the
+factors gives a trace bound for arbitrary nonnegative outer products in terms
+of their sup norms.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 4.10.3.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
@@ -13,6 +14,17 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+
+/-!
+# Quadratic functions from linear gradient fields
+
+Suppose the Gâteaux derivative of a real-valued function on a real Hilbert space
+is represented at each point `x` by `L x` under the Riesz map, for a continuous
+linear operator `L`. The resulting Fréchet gradient is `L x). Integration along
+the segment from zero to `x` gives `f x = f 0 + (1 / 2) * ⟪L x, x⟫_ℝ`.
+The operator `L` is self-adjoint, and the quadratic formula gives twice continuous
+Fréchet differentiability.
+-/
 
 public section
 

@@ -8,6 +8,15 @@ module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.Flat
 
+/-!
+# Flatness and the reduced module in a first-order thickening
+
+This module re-exports the flatness comparison for a commutative square of
+first-order thickenings of sheaves of rings. Its local context fixes a module
+over the reduced source ring sheaf `O`, with restriction of scalars along
+`O' ⟶ O` and `OB ⟶ O`.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -14,6 +14,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Relative
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 
+/-!
+# Derived-category tools for relative dualizing complexes
+
+This module re-exports derived pullback and pushforward of modules on ringed
+spaces and relative perfectness for flat, locally finitely presented scheme
+morphisms. It also exposes closed immersions, categorical diagonals, monoid objects,
+and the two-variable functoriality of internal Hom.
+-/
+
 @[expose] public section
 
 open CategoryTheory

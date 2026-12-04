@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Cone.InnerDual
@@ -12,6 +18,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.InnerProductSpace.Orthogonal
+
+/-!
+# Polar and dual cones in real inner product spaces
+
+The polar cone consists of vectors whose inner products against the
+given set are nonpositive. The dual cone uses nonnegative inner products.
+Both are closed convex cones, and their intersection is the orthogonal
+set. Taking closure, the convex hull, or the convex cone hull preserves
+the polar cone. Polarity turns the sum of two nonempty positive cones
+into the intersection of their polars. For a positive cone the height-one
+polar set agrees with its polar cone, and for a linear subspace both are
+the orthogonal complement. In a real Hilbert space these constructions
+are expressed using `ProperCone.innerDual`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes, *Convex Analysis and Monotone Operator Theory in
+  Hilbert Spaces*, Chapters 6 and 7.
+-/
 
 @[expose] public section
 

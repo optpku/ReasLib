@@ -11,6 +11,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.ModuleE
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Forget
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LocallyQuasiFinite
 
+/-!
+# Extension by zero and exceptional direct image
+
+This module brings together finite-support extension by zero, change from
+module sheaves to their underlying abelian sheaves, and derived exceptional
+direct image for locally quasi-finite morphisms. For an étale, locally
+quasi-finite morphism it sets up the comparison using sheafification and
+left Kan extensions preserved by the forgetful functor.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

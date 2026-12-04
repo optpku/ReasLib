@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+
+/-!
+# Relative accuracy for positive objective values
+
+`IsRelativeAccuracy` bounds an attained value between a positive
+reference value and that reference value multiplied by `1 + δ`.
+The definition is stated for preordered semirings. With linear order,
+additive order cancellation, and strict monotonicity of multiplication
+by a positive factor, the bounds imply `δ ≥ 0`.
+
+## References
+
+* Yurii Nesterov, *Lectures on Convex Optimization*
+  (2018), Chapter 7.
+-/
 
 @[expose] public section
 

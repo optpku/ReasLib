@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -10,6 +16,22 @@ public import ReasLib.Analysis.SpecialFunctions.Pow
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Finite-dimensional spectral reconstruction
+
+A spectral reconstruction matrix acts in singular-vector coordinates with
+diagonal entries `w α (sᵢ²) / sᵢ`. For a square singular value decomposition
+with positive singular values, the bias is diagonal in the right singular
+coordinates with coefficients `w α (sᵢ²) - 1`. For TSVD and Tikhonov, the
+bias vanishes as the parameter decreases to zero, and data noise bounded by
+`δ` contributes at most `δ / √α`. This yields convergence to the true
+input under the parameter rule `α = δᵖ` for `0 < p < 2`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 1.
+-/
 
 public section
 

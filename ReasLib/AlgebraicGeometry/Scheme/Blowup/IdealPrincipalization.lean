@@ -11,6 +11,14 @@ public import ReasLib.AlgebraicGeometry.Scheme.Blowup.FinitePointSequenceSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 
+/-!
+# Imports for principalization by point blowups
+
+This module brings together the imports for finite sequences of point blowups,
+regular schemes, and effective Cartier divisors. Effective Cartier divisors
+provide the language for closed subschemes cut out by invertible ideals.
+-/
+
 @[expose] public section
 
 open TopologicalSpace

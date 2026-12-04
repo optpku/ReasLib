@@ -9,6 +9,14 @@ module
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import Mathlib.CategoryTheory.Sites.Point.Basic
 
+/-!
+# Finite locally constant sheaves and points of a site
+
+This module brings together points of a Grothendieck site and finite locally constant
+sheaves. The latter are described by local constant models with finite values for sets
+and groups, and by finite-type models for modules.
+-/
+
 @[expose] public section
 
 universe u v w

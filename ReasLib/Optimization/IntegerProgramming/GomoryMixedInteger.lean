@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -8,6 +14,26 @@ public import ReasLib.Optimization.LinearProgramming.StandardForm
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Gomory mixed-integer cuts
+
+An aggregated equation with a fractional right-hand side yields a normalized
+Gomory mixed-integer inequality. The coefficient formula uses fractional
+parts on integer coordinates and signed ratios on continuous coordinates.
+The associated split uses floor or ceiling rounding on integer coordinates
+and has threshold equal to the floor of the right-hand side.
+
+The cut is valid at nonnegative mixed-integer points satisfying the row,
+including rows aggregated from a standard-form system. In the prefix
+formulation the coefficients are expressed using scalar Gomory functions
+for the two kinds of coordinates.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Chapters 5 and 6.
+-/
 
 open scoped BigOperators Matrix
 

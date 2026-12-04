@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.Analytic.Multiindex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Factoring analytic series in power features
+
+Substituting generalized monomial features into a Taylor monomial combines
+their real exponents by a weighted sum. The ordinary coordinates retain
+their natural exponents and may have either sign.
+
+If the grouped coefficients vanish below a proposed generalized divisor
+and the admissible indices are covered by finitely many translated
+orthants with summable shifted series, the divisor factors out on the
+closed quadrant wherever the feature inputs lie in the open polydisc.
+The quotient is a finite sum of residual monomials times analytic
+functions of the feature inputs.
+-/
 
 public section
 

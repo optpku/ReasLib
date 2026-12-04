@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Basic.Real.ENatENNReal
@@ -13,6 +19,26 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.MeasureTheory.Measure.Count
+
+/-!
+# Recurrence and return times of Markov chains
+
+Recurrence means that the chain returns to its starting state almost
+surely at a strictly positive time. Positive recurrence requires a
+finite expected first return time, and null recurrence describes
+recurrent states with infinite expected return time. Transience of a
+state means that its return probability is strictly less than one.
+
+For a Markov realization, recurrence is equivalent to divergence of
+the diagonal Green function and implies almost-sure finiteness of every
+successive return time. The Green function is finite at a transient
+target, and the expected first return time is the sum of its tail
+probabilities.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17 and 19.
+-/
 
 public section
 

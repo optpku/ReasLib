@@ -10,6 +10,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pushforward.Co
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 
+/-!
+# Composition of derived étale direct images
+
+For composable scheme morphisms, this file records the hypotheses for
+comparing the derived direct image of the composite with the two successive
+derived direct images. It assumes additivity and existence of the right
+derived functors for each direct image, for their underived composite, and
+for direct image along the composite scheme morphism.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

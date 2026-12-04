@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -11,6 +12,16 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.Specializat
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleSummability
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.AmplitudeDrift
+
+/-!
+# Positive amplitude limit for two-phase DFP orbits
+
+On a sufficiently small positive orbit along the invariant slow curve,
+the successive amplitude ratio is `1 - (13 / 2) * ε ^ 4 + o(ε ^ 4)`.
+The fourth powers of the scales are summable, so the product of the
+positive successive ratios converges to a strictly positive limit.
+This gives a strictly positive limit for the physical amplitude.
+-/
 
 public section
 

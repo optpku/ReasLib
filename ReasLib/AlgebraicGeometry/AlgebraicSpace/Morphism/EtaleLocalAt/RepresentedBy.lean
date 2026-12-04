@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.RepresentedBy
 
+/-!
+# Étale-local morphism properties and immersions of algebraic spaces
+
+This module re-exports the tests for morphism properties on étale scheme squares,
+including tests on the induced morphisms of scheme germs through a chosen point.
+It also brings together immersions of algebraic spaces and the scheme-germ
+interface for representing étale-local properties.
+-/
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

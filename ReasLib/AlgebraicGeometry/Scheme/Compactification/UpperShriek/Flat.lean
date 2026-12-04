@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Homo
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver.Morphism
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Relative
 
+/-!
+# Upper shriek for flat morphisms
+
+This module re-exports upper shriek homothety maps, morphisms between
+separated finite type schemes over a base, and relatively perfect
+complexes. Relative perfectness concerns the finiteness and Tor amplitude
+of a complex with respect to the base.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -11,6 +11,15 @@ public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Monoi
 public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.RingTheory.RingHom.Perfect.CompleteIntersection
 
+/-!
+# Upper shriek for local complete intersection maps
+
+This module brings together the upper shriek presentation framework and the
+local complete intersection criterion for perfect ring maps. It also re-exports
+the comparison of fixed-right derived tensoring with monoidal tensoring and the
+characterization of invertible objects by two-sided tensor inverses.
+-/
+
 @[expose] public section
 
 noncomputable section

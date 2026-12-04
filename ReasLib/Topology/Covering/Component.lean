@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Covering.PathConnected
+
+/-!
+# Restricting a covering to a connected component
+
+A path-connected covering over a connected base remains a path-connected covering
+when restricted to a connected component of its total space. Each local sheet
+over a path-connected neighborhood lies in a single component. This makes the
+image of the chosen component nonempty and clopen, so the restriction is
+surjective. Its local trivializations retain exactly the sheets in that
+component.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 3.1.
+-/
 
 public section
 

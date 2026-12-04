@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Kernel.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+/-!
+# Harmonic functions for kernels
+
+A real-valued function is harmonic for a kernel when it is integrable against each
+row and equals its row integral pointwise. The two inequalities define subharmonicity
+and superharmonicity.
+
+Harmonicity off a boundary set is closed under real linear combinations. A solution
+to the Dirichlet problem is harmonic off the boundary and agrees with the prescribed
+data on the boundary.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 17 and 19.
+-/
 
 public section
 

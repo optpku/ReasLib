@@ -8,6 +8,15 @@ module
 
 public import ReasLib.Algebra.Module.Injective.FlatLocal
 
+/-!
+# Flat base change and injective modules
+
+This module reexports `ReasLib.Algebra.Module.Injective.FlatLocal`, bringing
+together flatness, local ring residue fields, and injective modules under
+change of rings. The exports also cover injective hulls and tensor products
+with right modules.
+-/
+
 @[expose] public section
 
 open scoped TensorProduct TensorProduct.Right

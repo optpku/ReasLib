@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Specialization
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 
+/-!
+# Specialization maps and geometrically reduced fibers
+
+This module brings together the finite étale construction of specialization
+maps on fundamental groups and the scheme-theoretic API for geometrically
+reduced fibers. The specialization maps compare the groups of the more
+general and special geometric fibers.
+-/
+
 @[expose] public section
 
 noncomputable section

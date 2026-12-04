@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Moments.Mellin.Uniqueness
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Integral.MeanInequalities
+
+/-!
+# Mellin transforms of independent products
+
+The Mellin transform of a product of independent nonnegative random variables
+factors into the transforms of their laws at every real order. Equality in law
+of `X * Z` and `Y * Z` then implies equality in law of `X` and `Y` when
+`Z` is independent of each, is positive with positive probability, and
+`X * Z` has a finite Mellin moment of some positive order.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 15.
+-/
 
 public section
 

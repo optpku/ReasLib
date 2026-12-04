@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.AdmissibleSpan.Existence
 
+/-!
+# Structure map imports for admissible pushouts
+
+This module re-exports the admissible-span existence module. It provides an
+import for working with scheme pushouts of a closed immersion and an integral
+morphism whose fibers map into affine opens on the closed-immersion side.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.FppfHypercover
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.Abutment
 public import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Imports for cohomological spectral sequences of simplicial modules
+
+This module brings together the module pullback and cohomology framework for
+simplicial algebraic spaces and the fppf hypercovering condition. It also re-exports
+the theory of abutments of first-quadrant cohomological spectral sequences, in which
+the limiting page describes the associated graded pieces of a filtered target.
+-/
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry

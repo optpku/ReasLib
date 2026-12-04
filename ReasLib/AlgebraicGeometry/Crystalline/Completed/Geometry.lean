@@ -16,6 +16,15 @@ public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.Algebra.Category.Grp.Abelian
 
+/-!
+# Maps between crystalline completion stages
+
+A ring map induces a map from the quotient modulo `p ^ n` to the target
+quotient modulo `p ^ m` whenever `m ≤ n`. The module also defines a
+monotone source index by adding the target tower's offset, so stages of
+completed crystalline objects can be compared when their offsets differ.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Kernel.Matrix.Moments
@@ -7,6 +13,22 @@ public import ReasLib.Probability.Martingale.SquareVariation
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.Tactic.Ring
+
+/-!
+# Drift compensation for matrix Markov chains
+
+For a stochastic matrix with at most three states in each row support,
+the conditional expectation of a next-state observable is its integral
+against the current row. From a deterministic starting state, subtracting
+the accumulated row drift from the real-valued chain gives a martingale.
+Its predictable square variation sums the row variances along the path.
+Requiring this representation under every deterministic start determines
+the variance density pointwise.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 17.
+-/
 
 public section
 

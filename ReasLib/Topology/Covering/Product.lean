@@ -1,6 +1,26 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Topology.Covering.PathConnected
+
+/-!
+# Products of covering maps
+
+The fiber of a product map over a pair of base points is homeomorphic to
+the product of the two factor fibers. Taking products of local
+trivializations gives an evenly covered product neighborhood, which is
+path-connected if both factor neighborhoods are path-connected. Thus
+products preserve both covering maps and path-connected covering maps.
+
+## References
+
+* J. Peter May, *A Concise Course in Algebraic Topology*, Chapter 3, Section 3.1.
+-/
 
 public section
 

@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -13,6 +14,18 @@ public import ReasLib.Analysis.Calculus.ShrinkingSupportFinsum
 public import ReasLib.Analysis.Calculus.ContDiff.ZeroExtensionJets.EqOn
 public import ReasLib.Analysis.Convex.HessianPerturbation.Interpolation
 public import ReasLib.Topology.MetricSpace.Sphere
+
+/-!
+# Interpolation by shrinking polar corrections
+
+The perturbation sums affine corrections with smooth cutoffs on disjoint
+balls outside the unit sphere. As the balls shrink towards the sphere,
+coefficient decay makes the sum twice continuously differentiable there,
+with zero value and first and second derivatives on the sphere. Adding the
+sum to the quadratic interpolates the prescribed gradients at the ball
+centers while leaving the values and Hessians of the quadratic unchanged
+there.
+-/
 
 public section
 

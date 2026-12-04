@@ -11,6 +11,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Push
 import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.Affine
 import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Characterization
 
+/-!
+# Acyclic objects and derived pushforward
+
+This module reexports the acyclic-object approach to unbounded right
+derived functors of finite cohomological dimension. It also exposes
+cohomological dimension bounds for derived pushforward of complexes with
+quasicoherent cohomology, including bounds uniform under base change.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

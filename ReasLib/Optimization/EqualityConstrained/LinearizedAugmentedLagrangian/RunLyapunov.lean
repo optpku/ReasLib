@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseParameters
@@ -10,6 +16,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Lyapunov descent for the linearized augmented Lagrangian run
+
+The base Lyapunov potential adds a weighted squared previous primal step to
+the augmented Lagrangian. The multiplier update increases the augmented
+Lagrangian at the new primal point by the squared multiplier increment divided
+by the penalty. On an admissible prefix the correction absorbs the
+previous-step contribution, giving a decrease of at least
+`(beta / 4) * ‖step k‖ ^ 2` at positive indices. The potential also has a uniform
+lower bound on that prefix.
+-/
 
 public section
 

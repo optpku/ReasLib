@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.PredictiveRisk
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
+
+/-!
+# The discrete discrepancy principle
+
+A regularization parameter satisfies the discrepancy principle when the
+squared norm of its residual, divided by the number of data coordinates,
+equals the noise variance. The residual can be computed from the influence
+matrix or as the forward image of the regularized reconstruction minus the
+observed data.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 7.
+-/
 
 @[expose] public section
 

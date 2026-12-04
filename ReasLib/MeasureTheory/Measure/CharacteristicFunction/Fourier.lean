@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Probability.Distributions.Gaussian.Smoothing
@@ -8,6 +14,19 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Characteristic functions and Fourier inversion
+
+The characteristic function of a measure with Lebesgue density on the real
+line is the Fourier transform of the complexified density evaluated at
+`-t / (2 * π)`. The module gives this identity for almost everywhere finite
+extended nonnegative densities and for integrable nonnegative real densities.
+
+For a probability measure, Gaussian damping at positive variance makes the
+rescaled characteristic function integrable. Fourier inversion then recovers
+the density of the Gaussian-smoothed law from the damped function.
+-/
 
 public section
 

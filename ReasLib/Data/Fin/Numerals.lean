@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+-/
+
 module
 
 public import Mathlib.Data.Fin.SuccPred
+
+/-!
+# Numerals in finite index types
+
+Numerals in `Fin n` agree exactly when their residues modulo `n` agree.
+For in-range numerals, the lemmas compute `Fin.succ` and `Fin.castSucc`
+and identify the index constructed with an explicit bound. The file also
+supplies simplification rules for small numerals written as repeated
+additions of one.
+-/
 
 public section
 

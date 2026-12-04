@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Exchangeability.ConditionalExpectation
 public import ReasLib.Probability.Martingale.Basic
+
+/-!
+# Backward martingales of exchangeable averages
+
+The sigma-algebras of events invariant under permutations of progressively
+longer prefixes form a filtration indexed by the reverse order on the
+natural numbers. The prefix averages of a measurable exchangeable real
+sequence with integrable first coordinate form a martingale in this reversed
+time, both for the exchangeable filtration and for the natural filtration
+of the averages.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

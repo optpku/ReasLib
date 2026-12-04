@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Analysis.Real.Sqrt
@@ -6,6 +12,23 @@ public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.Analysis.Convex.Mul
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Analysis.Convex.Strong
+
+/-!
+# Negative square-root functions on unit balls
+
+The closed-ball extension of `x ↦ -√(1 - ‖x‖²)` has value `+∞` off the
+closed unit ball. The profile is `1`-strongly convex on that ball in a real
+normed space. In the finite-dimensional setting, its Fenchel conjugate is
+`y ↦ √(1 + ‖y‖_*²)`, where `‖y‖_*` is the dual norm.
+
+The module also proves convexity on the open unit ball and convexity of the
+extension by `+∞` at and beyond the boundary in real coordinate space.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization*, Chapters 4 and 5.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Section 7.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Probability.JointPMF
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+
+/-!
+# Conditional expectation from a joint probability mass function
+
+Given a joint probability mass function and a first-coordinate value of positive
+mass, the conditional expectation of a function of the second coordinate is
+its Bochner integral against the conditional probability mass function.
+For an integrable function, this is the sum of its values weighted by the
+conditional masses.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 4.
+-/
 
 public section
 

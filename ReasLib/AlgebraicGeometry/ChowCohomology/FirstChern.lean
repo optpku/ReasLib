@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology
 public import ReasLib.AlgebraicGeometry.ChowGroup.FirstChern.FlatPullback
 public import ReasLib.AlgebraicGeometry.ChowGroup.Gysin.FirstChern.Relative
 
+/-!
+# First Chern class imports for operational Chow cohomology
+
+This module re-exports operational Chow cohomology and the Chow group
+interfaces for intersection by the first Chern class of an invertible
+module. The imports cover compatibility with flat pullback and with
+zero-scheme Gysin homomorphisms on relative Chow groups.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

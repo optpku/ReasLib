@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.Rela
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek
 
+/-!
+# Factorization and relative dualizing complexes
+
+This module collects interfaces for exceptional inverse image via compactification
+and for normalizing dualizing complexes along finite-type morphisms. Relative
+dimension and the Cohen–Macaulay case provide the setting for comparing the
+normalizations associated with a factorization.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

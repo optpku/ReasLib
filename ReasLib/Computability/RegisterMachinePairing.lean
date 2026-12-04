@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cameron Freer
+-/
+
 module
 
 public import ReasLib.Computability.RegisterMachineMacros
 public import ReasLib.Data.Nat.PairingEnumeration
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Tactic.FinCases
+
+/-!
+# A register machine for the pairing successor
+
+The five-register program `pairNextMachine` advances a pair of natural numbers by one
+place in the enumeration underlying `Nat.pair`. It compares the two coordinates and
+branches on their truncated differences. The correctness theorem identifies the two
+output registers with the components of `Nat.pairNext` and shows that the three scratch
+registers are zero at exit for every initial register file.
+-/
 
 @[expose] public section
 

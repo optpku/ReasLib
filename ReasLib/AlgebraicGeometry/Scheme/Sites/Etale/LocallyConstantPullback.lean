@@ -15,6 +15,17 @@ public import ReasLib.CategoryTheory.Sites.Pullback.SliceComparison
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
+/-!
+# Pullback of constant sheaves on the small étale site
+
+For a morphism of schemes `f : Y ⟶ X`, `constantSheafBaseChangeIso`
+identifies the inverse image of the constant sheaf with value `A` on
+`X` with the constant sheaf with value `A` on `Y`. Under the sheafification
+and left Kan extension assumptions, the isomorphism follows from the
+constant-sheaf and global-sections adjunctions and preservation of the
+terminal étale object by base change.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty CategoryTheory.Action.ModuleCat

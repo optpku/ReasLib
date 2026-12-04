@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Topology.Maps.WellPosed
@@ -6,6 +12,23 @@ public import ReasLib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+/-!
+# Well-posed linear operator equations
+
+A continuous linear operator between Banach spaces is well-posed exactly
+when it is bijective, equivalently when it has trivial kernel and full
+range. For a finite-dimensional real endomorphism, injectivity or
+surjectivity alone suffices.
+
+Compact operators between Hilbert spaces with infinite-dimensional range
+give ill-posed equations. A finite-dimensional range also gives ill-posedness
+when the domain is infinite-dimensional.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems*, Chapter 2.
+-/
 
 public section
 

@@ -9,6 +9,15 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import ReasLib.RingTheory.Gorenstein.Local
 
+/-!
+# Gorenstein rings
+
+The class `IsGorensteinRing` requires a commutative ring to be Noetherian
+and each of its prime localizations to be Gorenstein local, meaning that
+the localized ring has finite injective dimension as a module over itself.
+The class gives an `IsGorensteinLocalRing` instance at every prime ideal.
+-/
+
 @[expose] public section
 
 universe u

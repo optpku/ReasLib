@@ -8,6 +8,18 @@ module
 
 public import ReasLib.Algebra.Module.IdealPower.Submodule
 
+/-!
+# Fixed-width slices of the ideal-power filtration
+
+`Ideal.PowerSlice I M q n` represents `I^q M / I^(q + n) M` by taking the
+`n`th ideal-power submodule inside `I^q M`. The file identifies this internal
+denominator with the pullback of the ambient stage along the inclusion.
+
+For fixed width `n`, inclusion induces a map from the slice at `q` to the
+slice at `r` when `r ≤ q`. Multiplication by an element of `I^c` induces
+a map between the same slices whenever `r ≤ q + c`.
+-/
+
 @[expose] public section
 
 noncomputable section

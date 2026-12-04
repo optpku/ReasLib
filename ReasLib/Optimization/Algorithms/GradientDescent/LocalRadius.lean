@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+-/
+
 module
 
 public import ReasLib.Analysis.Convergence.GeometricRate
@@ -8,6 +14,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Local radius recurrence for gradient descent
+
+Below the radius threshold `2 μ / M`, the maximum of the two affine
+step factors is minimized at `2 / (L + μ)`. Using this choice in the
+one-step radius estimate gives a quadratic scalar recurrence and
+keeps all subsequent radii below the threshold. The ratio of the radius
+to the remaining gap contracts geometrically, yielding explicit bounds
+on the radius and its reciprocal gap.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course* (2004), Chapter 1.
+-/
 
 @[expose] public section
 

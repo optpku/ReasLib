@@ -13,6 +13,16 @@ public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Nagata
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero.Exactness
 public import Mathlib.AlgebraicGeometry.Noetherian
 
+/-!
+# Affine strata for compactly supported Euler factors
+
+For a scheme over a finite field with a finite affine stratification, this module
+forms the reduced scheme of each locally closed stratum and its immersion into
+the ambient scheme. It restricts an étale coefficient sheaf by inverse image
+along that immersion, giving the stratum and coefficient data used in studying
+Euler factors with compact support.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor

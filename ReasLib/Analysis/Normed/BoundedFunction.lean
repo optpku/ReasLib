@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
@@ -5,6 +11,20 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Tactic.Choose
+
+/-!
+# Bounded functions and the supremum norm
+
+Finite pointwise sums preserve boundedness for maps into normed additive groups
+and preserve continuity for maps between the spaces considered here. For a
+real-valued function, boundedness is equivalent to a uniform bound on its
+absolute values. The supremum norm is the supremum of those absolute values.
+It bounds each one and vanishes on the empty domain.
+
+## References
+
+* Terence Tao, *Analysis II*, Section 3.5.
+-/
 
 @[expose] public section
 

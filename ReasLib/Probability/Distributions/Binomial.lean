@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Probability.Distributions.Binomial
@@ -5,6 +11,20 @@ public import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 import Mathlib.Order.Interval.Set.Nat
 import ReasLib.MeasureTheory.Measure.NullSets
+
+/-!
+# Moments and absolute continuity of binomial laws
+
+The real-valued binomial law for `n` trials and success probability `p` has
+mean `n p`, second factorial moment `n (n - 1) p²`, and variance
+`n p (1 - p)`. The module also identifies the endpoint laws as Dirac
+measures and characterizes absolute continuity between natural-valued
+binomial laws with the same trial count by their supports.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course* (2020), Chapters 5 and 7.
+-/
 
 public section
 

@@ -8,6 +8,14 @@ module
 
 public import ReasLib.CategoryTheory.Semigroupal.Unit
 
+/-!
+# Pentagon coherence for semigroupal categories
+
+`SemigroupalCategory.pentagonIdentity` expresses the associator's pentagon law
+using the tensor functor on morphisms. The two composites from
+`(((W ⊗ X) ⊗ Y) ⊗ Z)` to `W ⊗ (X ⊗ (Y ⊗ Z))` agree.
+-/
+
 @[expose] public section
 
 universe v u

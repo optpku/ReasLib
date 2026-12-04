@@ -9,6 +9,14 @@ module
 public import Mathlib.AlgebraicGeometry.Limits
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 
+/-!
+# Scheme maps from an opposite-group action
+
+Given a morphism `p : X ⟶ Y` and an action of the opposite group of `G` by
+automorphisms of `X` over `Y`, `GaloisDescent.actionHom` extracts the underlying
+scheme morphism `X ⟶ X` for each element of `G`.
+-/
+
 @[expose] public section
 
 noncomputable section

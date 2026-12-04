@@ -13,6 +13,15 @@ import ReasLib.RingTheory.AdicCompletion.LocalMap.Flat
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.InfinitesimalLifting
 import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Smooth
 
+/-!
+# Two-stage étale Artin approximation
+
+This module re-exports the two-stage Artin approximation imports, which bring together
+étale approximation, completion of local rings, and points of scheme pullbacks. It also
+exports the Noetherianity results for adic completions and the comparison identifying the
+quotient by the extended defining ideal with the original quotient.
+-/
+
 @[expose] public section
 
 open CategoryTheory Limits IsLocalRing

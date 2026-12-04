@@ -12,6 +12,22 @@ public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Morphism
 public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsRing
 
+/-!
+# Small sections for morphisms of fibred groupoids
+
+A fibred groupoid over a scheme carries an associated Grothendieck topology for
+each standard topology on schemes. For a morphism of fibred groupoids, this
+module defines the smallness condition on the types of compatible sections used
+in pointwise pushforward. It requires that, for every type-valued sheaf on the
+source and every object of the opposite target category, the sheaf diagram
+indexed by the corresponding structured arrow category have a small type of
+sections in the coefficient universe.
+
+The condition follows if the opposite functor admits pointwise right Kan
+extensions of all type-valued presheaves. Each such pointwise limit gives
+smallness of the corresponding type of compatible sections.
+-/
+
 @[expose] public section
 open AlgebraicGeometry CategoryTheory Functor Opposite
 open FiberedCategoryOver.Groupoids

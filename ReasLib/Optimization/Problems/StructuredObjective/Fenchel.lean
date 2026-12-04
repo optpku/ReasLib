@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: the contributors to this file
+-/
+
 module
 
 public import ReasLib.Optimization.Problems.StructuredObjective
@@ -5,6 +11,21 @@ public import ReasLib.Analysis.Convex.Conjugate.StrongDual
 public import ReasLib.Data.EReal.Function
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Data.Set.Image
+
+/-!
+# Fenchel representations of structured objectives
+
+With zero smooth term, the continuous-dual pairing as the bilinear term,
+and the Fenchel conjugate as the dual penalty on its finite domain, the
+structured objective is the extended-real supremum of `s(x) - f*(s)`.
+When that supremum recovers `f(x)` at a primal point, the structured
+objective agrees with `f` there.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Section 6.1.2.
+-/
 
 public section
 

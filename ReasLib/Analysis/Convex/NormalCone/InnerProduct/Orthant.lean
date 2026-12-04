@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import ReasLib.Analysis.Convex.NormalCone.InnerProduct
+
+/-!
+# Normal cones to coordinate orthants
+
+At a point of the nonnegative orthant in real Euclidean space, an outward
+normal is nonpositive on zero coordinates and vanishes on strictly positive
+coordinates. For the nonpositive orthant the signs reverse. In real
+`ℓ²`, the nonnegative orthant has the corresponding description by a
+nonpositive normal and the coordinatewise relations `x i * v i = 0`.
+
+## References
+
+* Heinz H. Bauschke and Patrick L. Combettes,
+  *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017), Chapter 6.
+-/
 
 open scoped InnerProductSpace Pointwise
 

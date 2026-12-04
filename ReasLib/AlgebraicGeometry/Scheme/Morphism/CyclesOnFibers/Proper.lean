@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Proper
 
+/-!
+# Cycles on fibres and proper closed subsets
+
+This module brings together the cycle group and support API for scheme-theoretic
+fibres and the properness predicate for closed subsets. The dimension function on
+a fibre uses relative dimension over its residue field. Properness of a closed
+subset over the base is defined using its reduced induced closed subscheme.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

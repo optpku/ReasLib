@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
@@ -7,6 +13,21 @@ import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Tactic.NormNum
 public import ReasLib.Analysis.Convex.StandardSimplex
+
+/-!
+# The standard simplex in the ℓ¹ norm
+
+Points of the standard simplex have ℓ¹ norm one. The file computes the
+midpoint and ℓ¹ displacement of two distinct vertices. For arbitrary
+simplex points, it bounds the squared ℓ¹ displacement by the sum of squared
+coordinate displacements divided by the corresponding coordinates at an
+interior point of the segment. The sum runs over the union of the endpoint
+supports, where these denominators are positive.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 5.
+-/
 
 @[expose] public section
 

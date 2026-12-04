@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Optimization.Proximal.Envelope
@@ -5,6 +11,21 @@ public import ReasLib.Data.EReal.Infimum
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.SeparableSum
 public import Mathlib.Algebra.BigOperators.WithTop
+
+/-!
+# Moreau envelopes of separable sums
+
+On a finite ℓ² product of normed additive groups, the squared-distance
+penalty splits into coordinate penalties. If each coordinate function has
+nonempty effective domain, the Moreau envelope of the separable sum at a
+point is the sum of the coordinate envelopes at that point's coordinates.
+The proof handles a coordinate value of `⊥` directly and otherwise separates
+the infimum using finite sums and witnesses with values below `⊤`.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 6.
+-/
 
 @[expose] public section
 

@@ -12,6 +12,15 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Connected.Clopen
 import Mathlib.Tactic.CrossRefAttribute
 
+/-!
+# Connected components and ind-Zariski ring maps
+
+This module re-exports ind-Zariski ring maps, the Zariski topology on prime
+spectra, and the theory of clopen sets and connected components. It also
+re-exports the construction of pulling back the quotient map from a space to
+its space of connected components along a continuous map.
+-/
+
 @[expose] public section
 
 universe u v

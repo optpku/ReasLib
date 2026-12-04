@@ -8,6 +8,14 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.Smooth
 
+/-!
+# Étale locality and descent of smoothness
+
+This module re-exports the étale-local framework for properties of scheme
+morphisms. The smoothness material covers locality on the target and descent
+of smoothness along smooth covers of the source.
+-/
+
 @[expose] public section
 
 open CategoryTheory

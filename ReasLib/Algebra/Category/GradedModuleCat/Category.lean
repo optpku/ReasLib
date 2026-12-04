@@ -12,6 +12,18 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.RingTheory.Finiteness.Defs
 public import ReasLib.Algebra.Group.Action.NatInt
 
+/-!
+# Integer-graded modules
+
+For a nonnegatively graded commutative ring `A`, `GradedModuleCat` bundles an
+`A`-module with an internal direct sum decomposition of its underlying additive
+group indexed by `ℤ`. A homogeneous scalar of degree `i` sends a module element
+of degree `j` into degree `i + j`.
+
+Graded morphisms are `A`-linear maps that preserve each homogeneous piece. This
+file defines their identity and composition using the underlying linear maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

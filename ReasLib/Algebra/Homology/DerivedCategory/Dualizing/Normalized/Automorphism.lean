@@ -8,6 +8,15 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
 
+/-!
+# Scalar automorphisms of derived objects
+
+For an object `ω` of the derived category of modules over a commutative ring
+`A`, `scalarUnitsToAut` sends a unit of `A` to the automorphism of `ω`
+given by multiplication by that unit. The construction maps scalar units to
+units of the endomorphism ring and identifies those units with automorphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

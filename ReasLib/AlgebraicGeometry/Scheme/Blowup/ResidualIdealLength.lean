@@ -13,6 +13,15 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.TwistingSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
 
+/-!
+# Imports for residual ideal length on blowups
+
+This module gathers the imports for module length over local rings, stalks of
+quotient structure sheaves, and supports of module sheaves. It also brings
+in the exceptional ideal of a blowup and the module structure on scheme
+cohomology over the ring of global sections.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

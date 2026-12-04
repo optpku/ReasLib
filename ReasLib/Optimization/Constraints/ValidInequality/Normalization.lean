@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import ReasLib.Optimization.Constraints.ValidInequality
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Normalizing valid lower inequalities
+
+A valid lower inequality is nontrivial when it fails somewhere on the
+nonnegative orthant. On a nonempty set closed under positive steps along
+each coordinate, validity forces the coefficients to be nonnegative.
+Nontriviality then forces the bound to be positive, so division by that
+bound gives a valid unit lower bound with nonnegative coefficients.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*
+  (2014), Section 6.1.
+-/
 
 open scoped Matrix
 

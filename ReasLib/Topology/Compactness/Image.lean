@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# Images of subsets inside compact sets
+
+For a continuous map between Hausdorff spaces, taking the image commutes
+with taking the closure of a subset contained in a compact set.
+
+The module also proves that a map continuous on a compact set `K` has the same
+image on a subset `S` as on the fiberwise maximizers in `S` of a continuous
+real-valued function positive on `S` and zero on `K \ S`. Each fiber meeting
+`S` has a positive maximum on the corresponding compact fiber in `K`, so
+a maximizer belongs to `S`.
+-/
 
 public section
 

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.Algebra.Group.Action.Automorphism
 public import ReasLib.Algebra.Group.Subgroup.WeylGroup
 public import ReasLib.Algebra.Group.Action.QuotientStabilizer
+
+/-!
+# Weyl groups and automorphisms of transitive actions
+
+The normalizer `N_G(H)` acts on the left coset space `G ⧸ H` by inverse right
+translation. The resulting permutation homomorphism has kernel `H` and image
+the group of `G`-equivariant permutations. It therefore identifies the Weyl
+group `N_G(H) / H` with the `G)-set automorphism group of `G ⧸ H`.
+
+For a point in a transitive `G)-set, the quotient by its stabilizer is
+equivariantly equivalent to the original set. This identifies the Weyl group
+of the stabilizer with the automorphism group of the transitive action.
+-/
 
 @[expose] public section
 

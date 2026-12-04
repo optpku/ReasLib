@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Exchangeability.Limit
@@ -8,6 +14,20 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Tactic.Ring
+
+/-!
+# Tail events of exchangeable sequences
+
+Under a finite measure, every event in the exchangeable σ-algebra of
+an exchangeable sequence agrees almost everywhere with an event in the
+tail σ-algebra. The proof approximates events by finite-coordinate
+cylinders and uses the agreement of the two conditional expectations
+for finite-coordinate test functions.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

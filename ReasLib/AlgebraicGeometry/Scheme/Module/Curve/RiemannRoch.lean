@@ -16,6 +16,15 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.Dimensio
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 public import ReasLib.Topology.KrullDimension.Equidimensional
 
+/-!
+# Imports for Riemann–Roch on curves
+
+This module re-exports coherent and reflexive sheaves, vector bundle degree,
+and scalar actions on sheaf cohomology. It also brings together the modules
+for proper dualizing complexes, Gorenstein and Cohen–Macaulay schemes, and
+equidimensionality.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Topology.Instances.EReal.Function
+
+/-!
+# Mirror-descent iteration for real-valued objectives
+
+At a feasible point `x`, the update minimizes the real-valued function
+`y ↦ ⟪t • g - ∇ ω x, y⟫ + ω y` over the feasible set, where `g` is a
+chosen subgradient of the objective and `ω` is the mirror potential.
+The trajectory predicate records feasibility, membership in the mirror
+subdifferential domain, and the subgradient, positive step size, and
+minimization conditions for each step.
+
+## References
+
+* Amir Beck, *First-Order Methods in Optimization* (2017), Chapter 9
+-/
 
 @[expose] public section
 

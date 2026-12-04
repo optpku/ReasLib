@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+-/
+
 module
 
 public import ReasLib.CategoryTheory.Groupoid.Covering
@@ -8,6 +14,23 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.SetTheory.Cardinal.Defs
 import Mathlib.GroupTheory.QuotientGroup.Basic
+
+/-!
+# Fiber translation for groupoid coverings
+
+`CategoryTheory.Functor.IsCovering.fiberTranslationFunctor` sends a base object
+to its fiber and sends a base arrow to the map that takes each point to the
+endpoint of the unique lift starting there. Each such map is a bijection, so
+the fibers have the same cardinality over a connected base.
+
+The base vertex group acts on the fiber by translation along inverse loops.
+The stabilizer of a fiber point is the image of its vertex group upstairs,
+viewed as a subgroup of the base vertex group. When the total groupoid is
+connected, the action is transitive, and the fiber identifies with the left
+cosets of this image. Regularity at a chosen point is equivalent to normality
+of its stabilizer. With connected total groupoid, universality is equivalent
+to the action being free and transitive.
+-/
 
 @[expose] public section
 

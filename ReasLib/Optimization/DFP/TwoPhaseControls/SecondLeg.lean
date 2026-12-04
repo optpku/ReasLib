@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -8,6 +9,20 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
+
+/-!
+# Canceled formulas for the second DFP leg
+
+The second update is computed in the first output's oriented eigenframe. The
+entrywise metric and gradient formulas cancel common powers of the scale `ε`.
+In the fixed eigenframe of the second metric, the low eigenvalue has a removable
+factor `ε ^ 4` and the high gradient coordinate a factor `ε ^ 2`.
+
+The remaining spectral and gradient factors give the canonical radius factor
+and shape by quotient formulas. All six factors are jointly real analytic at
+`(ε, p, h) = (0, 2, 1)`, where their three pairs are `(2, 1)`, `(1, 2)`, and `(1, 2)`.
+-/
+
 public section
 
 noncomputable section

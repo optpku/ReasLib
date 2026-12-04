@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
@@ -7,6 +8,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+
+/-!
+# Equivalence of seminorms
+
+Two seminorms are equivalent when one lies between two strictly
+positive multiples of the other, with the same constants for every
+vector. Reciprocal constants reverse the comparison, and products of
+constants compose comparisons. Together with the unit comparison,
+these give reflexivity, symmetry, and transitivity.
+-/
 
 public section
 

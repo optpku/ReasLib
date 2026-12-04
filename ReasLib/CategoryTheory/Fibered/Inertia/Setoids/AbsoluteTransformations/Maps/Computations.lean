@@ -6,6 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.AbsoluteTransformations.Maps.Construction
+
+/-!
+# Inertia maps for categories fibred in setoids
+
+This module re-exports the constructions for forgetting the automorphism of an inertia object
+and for equipping an object with its identity automorphism. It also exposes the objectwise
+equivalence between a category fibred in setoids and its inertia.
+-/
+
 @[expose] public section
 universe u v vS w
 namespace CategoryTheory

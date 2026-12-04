@@ -12,6 +12,16 @@ public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.StrictHenselian
 
+/-!
+# The degree-one restriction condition for Gabber's criterion
+
+A principal open of `Spec R` is an object of its small étale site. For each
+pair `f, g : R`, this module bundles the two restrictions of degree-one
+étale cohomology from `D(f + g)` to `D(f(f + g))` and `D(g(f + g))` into
+a map to a biproduct. It defines the condition that this map have zero
+kernel for every pair, so a class vanishes if both of its restrictions do.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

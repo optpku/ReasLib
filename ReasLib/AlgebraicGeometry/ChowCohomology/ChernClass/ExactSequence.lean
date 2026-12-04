@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Theory
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
+/-!
+# Exact sequence imports for Chern classes
+
+This module brings together the Chern class setting and the short exact complex
+interface for sheaves of modules. The sequence considered here has the
+structure sheaf as its submodule, a finite locally free middle term of rank
+`r`, and a finite locally free quotient of rank `r - 1`.
+-/
+
 @[expose] public section
 
 open CategoryTheory

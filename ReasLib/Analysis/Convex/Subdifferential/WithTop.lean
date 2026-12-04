@@ -8,6 +8,26 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Vector subdifferentials for functions with values in ℝ ∪ {+∞}
+
+`IsSubgradientAt` expresses affine lower support on the effective domain using an
+inner-product pairing. The whole-space subdifferential collects these supporting
+vectors. The constrained subdifferential requires the base point to lie in the
+constraint set and tests the support inequality only on that set. Subgradients
+also give supporting half-spaces for sublevel sets.
+
+The common regular subdifferential is the intersection of the pointwise
+subdifferentials on a set. A common subgradient gives an exact affine increment
+between any two points of the set, so a real-valued function with a common
+subgradient on a convex set is affine on each segment in the set.
+
+## References
+
+* Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*
+  (2004), Chapters 3 and 7.
+-/
+
 @[expose] public section
 
 open scoped WithTopConvexAnalysis
@@ -87,6 +107,7 @@ theorem subgradient_nonneg_on_sublevelSet_of_mem_subdifferential
   (mem_subdifferential_iff.mp hg).nonneg_inner_sub_of_le hx
 
 /-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
 Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).

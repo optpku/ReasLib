@@ -10,6 +10,17 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.UpperShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.ModuleComparison
 
+/-!
+# Comparing exceptional inverse images for quasi-finite morphisms
+
+For a separated quasi-finite morphism, this file sets up a comparison of
+right adjoints induced by comparing compactification-based and sheaf-level
+pushforward with compact support. It records compatibility with forgetting
+from modules to abelian groups for sheafification and the Kan extension
+along the compactifying immersion. A separate case assumes that the
+compactification is finite over the base and that its direct image is exact.
+-/
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sheaf

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -7,6 +13,20 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationTh
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+/-!
+# Grönwall's integral inequality
+
+For interval-integrable functions on `[0, T]`, a pointwise bound of the form
+`f(t) ≤ g(t) + C ∫₀ᵗ f(s) ds`, with `C > 0`, bounds the primitive of `f` by
+the convolution of `g` with the exponential kernel `exp(C(t - s))`. Substituting
+the primitive estimate gives a bound on `f` itself. For constant forcing `G`,
+this simplifies to `f(t) ≤ G exp(Ct)`.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 26.
+-/
 
 public section
 

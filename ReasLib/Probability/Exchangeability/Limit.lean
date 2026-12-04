@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Xuanzhi Ren
+-/
+
 module
 
 public import ReasLib.Probability.Exchangeability.ConditionalExpectation
@@ -13,6 +19,23 @@ import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+
+/-!
+# Limits of exchangeable permutation averages
+
+For an exchangeable sequence under a finite measure, the prefix permutation
+averages of an integrable measurable functional converge almost surely and
+in `L¹` to its conditional expectation given the exchangeable σ-algebra.
+For a functional of finitely many initial coordinates, the limit also
+equals the conditional expectation given the tail σ-algebra.
+
+Specializing to the first coordinate of a real sequence gives convergence
+of the Cesàro means to this common conditional expectation.
+
+## References
+
+* Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
+-/
 
 public section
 

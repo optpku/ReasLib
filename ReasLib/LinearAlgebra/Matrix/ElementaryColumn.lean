@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 public import Mathlib.LinearAlgebra.Matrix.Swap
 public import Mathlib.LinearAlgebra.Matrix.Transvection
+
+/-!
+# Elementary column matrices
+
+Over a commutative ring, swapping two columns, negating a column, and adding
+a multiple of one column to a distinct column are realized by right
+multiplication by elementary matrices. The swap and sign changes are
+self-inverse, and the addition is a transvection. The determinants of
+these elementary matrices are units.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer
+  Programming*, Section 1.5.
+-/
 
 open scoped Matrix
 

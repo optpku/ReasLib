@@ -10,6 +10,15 @@ public import ReasLib.AlgebraicGeometry.Hilbert.Functor
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
+/-!
+# The Hilbert functor and directed affine limits
+
+This module re-exports the Hilbert functor of finite locally free closed subschemes of
+fixed rank. It also exports the condition that a set-valued presheaf sends directed
+inverse limits of affine schemes to colimits of sets, together with the finite
+presentation API for scheme morphisms.
+-/
+
 @[expose] public section
 
 open CategoryTheory

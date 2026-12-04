@@ -9,6 +9,16 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ProjectionFormula.ExtComparison
 public import ReasLib.CategoryTheory.Monoidal.Closed.Triangulated
 
+/-!
+# Cohomology transformations for the projection formula
+
+A derived-valued delta functor gives a cohomology functor in each integer
+degree on quasi-coherent coefficient modules. This module packages
+degreewise natural transformations between these cohomology functors that
+commute with the connecting maps of short exact sequences of
+quasi-coherent modules.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

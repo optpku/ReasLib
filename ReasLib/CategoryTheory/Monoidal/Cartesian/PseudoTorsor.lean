@@ -9,6 +9,18 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 
+/-!
+# Pseudo-torsors in a cartesian monoidal category
+
+Let `G` be a group object acting on an object `X` on the left. The action is a
+pseudo-torsor when the shear morphism `G × X ⟶ X × X`, given by
+`(g, x) ↦ (g • x, x)`, is an isomorphism. Thus for a pair `(y, x)` there is a
+unique `g` with `g • x = y`, interpreted on generalized elements.
+
+An action is trivial in the sense of this module if it is equivariantly
+isomorphic to the regular left action of `G` on itself by multiplication.
+-/
+
 @[expose] public section
 
 open CategoryTheory

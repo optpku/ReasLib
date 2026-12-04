@@ -9,6 +9,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.FieldChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Curve
 
+/-!
+# Curve duality and change of base field
+
+This module combines the imports for duality on proper curves with those for
+change of base field. They bring together proper dualizing complexes and
+derived pullback of quasi-coherent complexes, the operation used to pull
+such a complex back along a field extension.
+-/
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

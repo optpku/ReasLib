@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+-/
+
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -15,6 +21,25 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+/-!
+# Affine formulas on real intervals
+
+A real function bounded on bounded intervals is affine with a common slope
+on two nondegenerate closed intervals and their sum interval if it satisfies
+`f (a + b) = f a + f b` for every pair drawn from the two intervals.
+Boundedness on closed intervals is also equivalent to a uniform absolute-value
+bound on each such interval and gives a locally bounded map.
+
+Affine formulas on nested closed intervals combine into a single formula on
+the corresponding half-open interval. Agreement at two distinct points
+determines the slope, and agreement at one point determines the intercept
+once the slope is fixed.
+
+## References
+
+* Michele Conforti, Gérard Cornuéjols, and Giacomo Zambelli, *Integer Programming*, Section 6.3.1.
+-/
 
 @[expose] public section
 

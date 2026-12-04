@@ -12,6 +12,14 @@ public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.Fini
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteLength
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 
+/-!
+# Imports for dualizing complexes and finite-length quotients
+
+This module gathers the theory of quotients of Noetherian local rings,
+finite-length modules, and normalized dualizing complexes for finite local
+maps. It also exports derived coextension of scalars along ring maps.
+-/
+
 @[expose] public section
 
 open CategoryTheory

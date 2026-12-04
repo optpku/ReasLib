@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
 module
 
 public import ReasLib.Analysis.InverseProblems.ParameterChoice
@@ -9,6 +15,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+
+/-!
+# Asymptotics of optimal TSVD parameters
+
+For positive decay prefactors and noise level and exponents `p, q > 1`, the
+real-valued optimal truncation profile tends to infinity. Taking its floor
+preserves asymptotic equivalence. The integer index is asymptotically equivalent
+to the discrepancy benchmark scaled by `(p + q - 1) ^ (1 / (p + q))`.
+
+Applying the filter law `m ↦ c * m ^ (-p)` gives an optimal filter parameter
+asymptotic to a positive constant times `(σ ^ 2 / n) ^ (p / (p + q))`.
+
+## References
+
+* Curtis R. Vogel, *Computational Methods for Inverse Problems* (2002), Chapter 7.
+-/
 
 open scoped Asymptotics
 
