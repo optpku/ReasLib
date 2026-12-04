@@ -1,0 +1,64 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Reference values for nonmonotone Armijo search
+
+The reference value at an iterate is the maximum objective value over a
+finite window of recent iterates. The window includes the current iterate
+and truncates the requested memory at the available history, so the maximum
+is always defined. This is the reference level used in the nonmonotone
+Armijo sufficient-decrease test.
+
+## References
+
+* Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*
+  (2006), Chapter 2.
+-/
+
+public section
+
+variable {E : Type*}
+
+/-- The bounded recent-index window `0, 1, ..., min k mk` used by the nonmonotone Armijo
+reference value at stage `k`. -/
+@[expose] def nonmonotoneArmijoWindow (k mk : ℕ) : Finset ℕ :=
+  Finset.Icc 0 (Nat.min k mk)
+
+/-- Membership in `nonmonotoneArmijoWindow k mk` means exactly that the index offset lies between
+`0` and both bounds `k` and `mk`. -/
+theorem mem_nonmonotoneArmijoWindow {k mk j : ℕ} :
+    j ∈ nonmonotoneArmijoWindow k mk ↔ j ≤ k ∧ j ≤ mk := by
+  simp [nonmonotoneArmijoWindow]
+
+/-- The nonmonotone Armijo window is nonempty because it always contains `0`. -/
+theorem nonmonotoneArmijoWindow_nonempty (k mk : ℕ) :
+    (nonmonotoneArmijoWindow k mk).Nonempty :=
+  Finset.nonempty_Icc.mpr (Nat.zero_le (Nat.min k mk))
+
+/-- The reference value in the nonmonotone Armijo test: the maximum of the bounded recent-value
+window `f (x k), f (x (k - 1)), ..., f (x (k - min k mk))`. -/
+@[expose] def nonmonotoneArmijoReferenceValue
+    (f : E → ℝ) (x : ℕ → E) (k mk : ℕ) : ℝ :=
+  (nonmonotoneArmijoWindow k mk).sup'
+    (nonmonotoneArmijoWindow_nonempty k mk)
+    (fun j ↦ f (x (k - j)))
+
+/-- Unfolding `nonmonotoneArmijoReferenceValue` recovers the bounded-window maximum over the
+recent objective values. -/
+theorem nonmonotoneArmijoReferenceValue_eq
+    (f : E → ℝ) (x : ℕ → E) (k mk : ℕ) :
+    nonmonotoneArmijoReferenceValue f x k mk =
+      (nonmonotoneArmijoWindow k mk).sup'
+        (nonmonotoneArmijoWindow_nonempty k mk)
+        (fun j ↦ f (x (k - j))) :=
+  rfl
