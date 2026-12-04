@@ -41,6 +41,16 @@ theorem toEuclideanCLM_hessian {n : ℕ} (f : EuclideanSpace ℝ (Fin n) → ℝ
         (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)))
       (fderiv ℝ (gradient f) x))
 
+/-- If the Euclidean action of `A` is the Fréchet derivative of the gradient of `f`
+at `x`, then `A` is the Hessian matrix of `f` at `x`. -/
+theorem hessian_eq_of_hasFDerivAt_gradient {n : ℕ}
+    (f : EuclideanSpace ℝ (Fin n) → ℝ) (x : EuclideanSpace ℝ (Fin n))
+    (A : Matrix (Fin n) (Fin n) ℝ)
+    (hA : HasFDerivAt (gradient f) (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) A) x) :
+    hessian f x = A :=
+  (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).injective
+    ((toEuclideanCLM_hessian f x).trans hA.fderiv)
+
 /-- If the Hessian matrix of `f` at `x` minus `μ` times the identity is positive semidefinite,
 then the Hessian operator at `x` minus the same scalar multiple of the identity is positive. -/
 theorem isPositive_hessian_sub_smul_one_of_posSemidef
@@ -310,3 +320,102 @@ theorem HasLipschitzContinuousHessian.matrix_loewner_bounds
               simp
     rw [hbridge]
     exact hupper_pos.toLinearMap
+
+section
+
+open scoped Matrix.Norms.L2Operator
+
+/-- A matrix field `G` is a local Lipschitz Hessian matrix field for `f` at `xStar` when
+on some ball about `xStar`, `G x` represents the Hessian of `f` and varies Lipschitzly in
+operator norm. -/
+def HasLocalLipschitzHessianMatrixAt
+    (f : EuclideanSpace ℝ (Fin n) → ℝ)
+    (G : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ)
+    (xStar : EuclideanSpace ℝ (Fin n)) : Prop :=
+  ∃ ε > 0,
+    (∀ x, x ∈ Metric.ball xStar ε →
+      HasFDerivAt (gradient f)
+        (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (G x))
+        x) ∧
+      ∃ L, 0 ≤ L ∧ ∀ x y,
+        x ∈ Metric.ball xStar ε →
+        y ∈ Metric.ball xStar ε →
+        ‖G x - G y‖ ≤ L * ‖x - y‖
+
+/-- The local Hessian condition is equivalent to derivative representation and an
+operator-norm Lipschitz bound on a common open ball of positive radius. -/
+theorem hasLocalLipschitzHessianMatrixAt_iff
+    (f : EuclideanSpace ℝ (Fin n) → ℝ)
+    (G : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ)
+    (xStar : EuclideanSpace ℝ (Fin n)) :
+    HasLocalLipschitzHessianMatrixAt f G xStar ↔
+      ∃ ε > 0,
+        (∀ x, x ∈ Metric.ball xStar ε →
+          HasFDerivAt (gradient f)
+            (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (G x))
+            x) ∧
+          ∃ L, 0 ≤ L ∧ ∀ x y,
+            x ∈ Metric.ball xStar ε →
+            y ∈ Metric.ball xStar ε →
+            ‖G x - G y‖ ≤ L * ‖x - y‖ := Iff.rfl
+
+/-- A field representing the Fréchet derivative of the gradient everywhere satisfies the
+local Hessian condition wherever it has an operator-norm Lipschitz bound on a ball. -/
+theorem hasLocalLipschitzHessianMatrixAt_of_hasFDerivAt
+    {f : EuclideanSpace ℝ (Fin n) → ℝ}
+    {G : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ}
+    {xStar : EuclideanSpace ℝ (Fin n)}
+    (hHessian : ∀ x,
+      HasFDerivAt (gradient f)
+        (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (G x))
+        x)
+    (hLipschitz : ∃ ε > 0, ∃ L, 0 ≤ L ∧ ∀ x y,
+      x ∈ Metric.ball xStar ε →
+      y ∈ Metric.ball xStar ε →
+      ‖G x - G y‖ ≤ L * ‖x - y‖) :
+    HasLocalLipschitzHessianMatrixAt f G xStar := by
+  rcases hLipschitz with ⟨ε, hε, L, hL_nonneg, hL⟩
+  refine ⟨ε, hε, ?_, L, hL_nonneg, hL⟩
+  intro x _
+  exact hHessian x
+
+/-- A locally Lipschitz Hessian matrix field yields a ball on which the gradient is
+differentiable and its Fréchet derivative is represented by the field and is Lipschitz. -/
+theorem HasLocalLipschitzHessianMatrixAt.exists_ball_fderiv
+    (f : EuclideanSpace ℝ (Fin n) → ℝ)
+    (G : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ)
+    (xStar : EuclideanSpace ℝ (Fin n))
+    (hHessian : HasLocalLipschitzHessianMatrixAt f G xStar) :
+    ∃ ε > 0, ∃ γ : NNReal,
+      DifferentiableOn ℝ (gradient f) (Metric.ball xStar ε) ∧
+      (∀ x, x ∈ Metric.ball xStar ε →
+        fderiv ℝ (gradient f) x =
+          (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (G x))) ∧
+      LipschitzOnWith γ (fun x ↦ fderiv ℝ (gradient f) x) (Metric.ball xStar ε) := by
+  rcases hHessian with ⟨ε, hε, hDeriv, L, _hL_nonneg, hL⟩
+  refine ⟨ε, hε, Real.toNNReal L, ?_, ?_, ?_⟩
+  · -- Each pointwise Hessian witness gives differentiability of `gradient f` on the ball.
+    intro x hx
+    exact (hDeriv x hx).differentiableAt.differentiableWithinAt
+  · -- Keep the derivative spelling synchronized with the source Hessian matrix field.
+    intro x hx
+    exact (hDeriv x hx).fderiv
+  · -- Transport the matrix norm to the norm of the Fréchet derivative.
+    refine LipschitzOnWith.of_dist_le' ?_
+    intro x hx y hy
+    calc
+      dist (fderiv ℝ (gradient f) x) (fderiv ℝ (gradient f) y)
+          = ‖fderiv ℝ (gradient f) x - fderiv ℝ (gradient f) y‖ := by
+              simp [dist_eq_norm]
+      _ = ‖(Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (G x)) -
+            (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (G y))‖ := by
+            rw [(hDeriv x hx).fderiv, (hDeriv y hy).fderiv]
+      _ = ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (G x - G y)‖ := by
+            simp [map_sub]
+      _ = ‖G x - G y‖ := by
+            simpa using Matrix.l2_opNorm_toEuclideanCLM (G x - G y)
+      _ ≤ L * ‖x - y‖ := hL x y hx hy
+      _ = L * dist x y := by
+            simp [dist_eq_norm]
+
+end

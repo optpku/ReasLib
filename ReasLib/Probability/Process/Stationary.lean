@@ -6,6 +6,8 @@ public import ReasLib.Probability.Independence.IID
 
 public import ReasLib.Data.Stream.Iterate
 
+import ReasLib.MeasureTheory.MeasurableSpace.Pi
+
 import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import Mathlib.Data.Finset.Pi
 import Mathlib.Probability.IdentDistribIndep
@@ -113,6 +115,15 @@ private theorem identDistrib_shiftedPath_of_measurePreservingTail (P : Measure (
   have hn := hτ.iterate n
   exact ⟨hn.measurable.aemeasurable, measurable_id.aemeasurable,
     hn.map_eq.trans (Measure.map_id (μ := P)).symm⟩
+
+/-- If the one-sided shift pushes a path measure forward to itself, the path shifted by
+any number of coordinates has the same distribution as the original path. -/
+theorem identDistrib_shiftedPath_of_map_tail_eq_self
+    (P : Measure (ℕ → E))
+    (htail : Measure.map (fun (x : ℕ → E) t ↦ Stream'.tail x t) P = P) (s : ℕ) :
+    IdentDistrib (fun x t ↦ x (s + t)) (fun x t ↦ x t) P P :=
+  identDistrib_shiftedPath_of_measurePreservingTail P
+    ⟨Stream'.measurable_tail, htail⟩ s
 
 /-- On the canonical path space, the coordinate process is stationary exactly when the
 one-sided shift preserves the path measure. -/

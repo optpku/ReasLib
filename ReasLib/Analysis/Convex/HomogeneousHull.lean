@@ -473,3 +473,71 @@ theorem infimumRepresentation_posHomogeneousHull {n : Nat} {h : (Fin n → Real)
         simpa [S0] using h1 x
       simpa [Spos, hS0'] using hfirst
     simpa [Spos] using hmain'
+
+/-- The origin-adjoined epigraph cone lies in the real epigraph of the infimum of its
+vertical fibers. -/
+lemma convexConeGeneratedEpigraph_subset_epigraph_posHom {n : Nat}
+    {f : (Fin n → Real) → EReal} :
+    let k := positivelyHomogeneousConvexFunctionGenerated f
+    convexConeGeneratedEpigraph f ⊆ epigraph (Set.univ : Set (Fin n → Real)) k := by
+  classical
+  intro k p hp
+  rcases p with ⟨x, μ⟩
+  have hmem :
+      (μ : EReal) ∈
+        (fun t : ℝ => (t : EReal)) '' {t : ℝ | (x, t) ∈ convexConeGeneratedEpigraph f} := by
+    exact ⟨μ, hp, rfl⟩
+  have hle : k x ≤ (μ : EReal) := by
+    dsimp [k, positivelyHomogeneousConvexFunctionGenerated]
+    exact sInf_le hmem
+  exact (mem_epigraph_univ_iff (f := k)).2 hle
+
+/-- The positively homogeneous hull of a convex function is convex and has a nonempty
+real epigraph. -/
+lemma posHomGenerated_convex_and_nonempty {n : Nat} {f : (Fin n → Real) → EReal}
+    (hfconv : ConvexFunctionOn (Set.univ : Set (Fin n → Real)) f) :
+    let k := positivelyHomogeneousConvexFunctionGenerated f
+    ConvexFunctionOn (Set.univ : Set (Fin n → Real)) k ∧
+      Set.Nonempty (epigraph (Set.univ : Set (Fin n → Real)) k) := by
+  classical
+  intro k
+  have hmax :
+      (∃ C : ConvexCone ℝ ((Fin n → Real) × Real),
+        (C : Set ((Fin n → Real) × Real)) =
+          epigraph (Set.univ : Set (Fin n → Real)) k ∧
+        (0 : (Fin n → Real) × Real) ∈
+          epigraph (Set.univ : Set (Fin n → Real)) k) ∧
+      (ConvexFunctionOn (Set.univ : Set (Fin n → Real)) k ∧
+        PositivelyHomogeneous k ∧
+        k 0 ≤ 0 ∧
+        k ≤ f) ∧
+      (∀ u : (Fin n → Real) → EReal,
+        PositivelyHomogeneous u →
+        ConvexFunctionOn (Set.univ : Set (Fin n → Real)) u →
+        u 0 ≤ 0 → u ≤ f → u ≤ k) := by
+    simpa [k] using
+      (maximality_posHomogeneousHull (n := n) (h := f) hfconv)
+  have hk_conv : ConvexFunctionOn (Set.univ : Set (Fin n → Real)) k := hmax.2.1.1
+  have hk_nonempty : Set.Nonempty (epigraph (Set.univ : Set (Fin n → Real)) k) := by
+    rcases hmax.1 with ⟨C, hCeq, hmem⟩
+    exact ⟨0, by simpa [hCeq] using hmem⟩
+  exact ⟨hk_conv, hk_nonempty⟩
+
+/-- For a convex function with a value below `⊤` and with `0` in its effective domain, the
+positively homogeneous hull is the pointwise infimum of the positive right scalar multiples. -/
+lemma posHomGenerated_formula_pos {n : Nat} {f : (Fin n → Real) → EReal}
+    (hfconv : ConvexFunctionOn (Set.univ : Set (Fin n → Real)) f)
+    (hfinite : ∃ x, f x ≠ (⊤ : EReal))
+    (hdom0 : (0 : Fin n → Real) ∈ effectiveDomain (Set.univ : Set (Fin n → Real)) f) :
+    let k := positivelyHomogeneousConvexFunctionGenerated f
+    ∀ x : Fin n → Real,
+      k x = sInf { z : EReal | ∃ lam : Real, 0 < lam ∧ z = rightScalarMultiple f lam x } := by
+  classical
+  intro k x
+  have h0ne : f 0 ≠ (⊤ : EReal) :=
+    mem_effectiveDomain_imp_ne_top (x := (0 : Fin n → Real)) hdom0
+  have h0lt : f 0 < (⊤ : EReal) := (lt_top_iff_ne_top).2 h0ne
+  have hpos :=
+    (infimumRepresentation_posHomogeneousHull (h := f) hfconv hfinite).2
+  have hpos' := hpos x (Or.inr h0lt)
+  simpa [k] using hpos'

@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.Constraints.ExposedFace
+public import ReasLib.Analysis.Convex.Polyhedral
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
@@ -41,3 +42,63 @@ public theorem finrank_direction_face_set_add_one_of_affineIndependent
     simpa using (AffineIndependent.finrank_vectorSpan_add_one (k := ℝ) (p := p) hp_aff)
   have hupper := Submodule.finrank_mono hdir
   omega
+
+variable {n : ℕ} in
+/-- A nonempty equality section of `R ⊆ P` has strictly smaller affine dimension than `P`
+if its row has nonzero dot product with a direction of the affine span of `P`. -/
+public theorem polyhedronDim_face_set_lt_of_nonzero_direction
+    (P R : Set (Fin n → ℝ))
+    {c : Fin n → ℝ}
+    {d : ℝ}
+    (hR_subset : R ⊆ P)
+    (hFace_nonempty : (face_set R c d).Nonempty)
+    (hRow :
+      ∃ y : Fin n → ℝ,
+        y ∈ (affineSpan ℝ P).direction ∧ c ⬝ᵥ y ≠ 0) :
+    polyhedronDim (face_set R c d) < polyhedronDim P := by
+  rcases hFace_nonempty with ⟨xF, hxF⟩
+  rcases hRow with ⟨y, hy_dir, hy_ne⟩
+  have hFace_subset_P : face_set R c d ⊆ P := by
+    intro x hx
+    exact hR_subset (mem_face_set_iff.mp hx).1
+  have hAff_le : affineSpan ℝ (face_set R c d) ≤ affineSpan ℝ P :=
+    affineSpan_mono ℝ hFace_subset_P
+  have hFace_hyper :
+      face_set R c d ⊆ {x : Fin n → ℝ | c ⬝ᵥ x = d} := by
+    intro x hx
+    exact (mem_face_set_iff.mp hx).2
+  have hAffFace_hyper :
+      (affineSpan ℝ (face_set R c d) : Set (Fin n → ℝ)) ⊆
+        {x : Fin n → ℝ | c ⬝ᵥ x = d} :=
+    affineSpan_subset_hyperplane_of_subset hFace_hyper
+  have hxF_aff : xF ∈ (affineSpan ℝ P : Set (Fin n → ℝ)) :=
+    subset_affineSpan ℝ P (hFace_subset_P hxF)
+  have hxOut : y +ᵥ xF ∈ (affineSpan ℝ P : Set (Fin n → ℝ)) :=
+    AffineSubspace.vadd_mem_of_mem_direction hy_dir hxF_aff
+  have hxOut_not : y +ᵥ xF ∉ (affineSpan ℝ (face_set R c d) : Set (Fin n → ℝ)) := by
+    intro hxAffFace
+    have hxEq : c ⬝ᵥ (y +ᵥ xF) = d := hAffFace_hyper hxAffFace
+    have hxFaceEq : c ⬝ᵥ xF = d := (mem_face_set_iff.mp hxF).2
+    have : c ⬝ᵥ y = 0 := by
+      simpa [vadd_eq_add, dotProduct_add, hxFaceEq, add_comm, add_left_comm, add_assoc] using hxEq
+    exact hy_ne this
+  have hAff_ne : affineSpan ℝ (face_set R c d) ≠ affineSpan ℝ P := by
+    intro hEq
+    exact hxOut_not (hEq ▸ hxOut)
+  have hAff_lt : affineSpan ℝ (face_set R c d) < affineSpan ℝ P :=
+    lt_of_le_of_ne hAff_le hAff_ne
+  have hAff_nonempty :
+      ((affineSpan ℝ (face_set R c d) : AffineSubspace ℝ (Fin n → ℝ)) :
+        Set (Fin n → ℝ)).Nonempty := by
+    exact ⟨xF, subset_affineSpan ℝ (face_set R c d) hxF⟩
+  have hDir_lt :
+      (affineSpan ℝ (face_set R c d)).direction < (affineSpan ℝ P).direction :=
+    AffineSubspace.direction_lt_of_nonempty
+      (k := ℝ)
+      (V := Fin n → ℝ)
+      (P := Fin n → ℝ)
+      (s₁ := affineSpan ℝ (face_set R c d))
+      (s₂ := affineSpan ℝ P)
+      hAff_lt
+      hAff_nonempty
+  simpa only [polyhedronDim] using Submodule.finrank_lt_finrank_of_lt hDir_lt

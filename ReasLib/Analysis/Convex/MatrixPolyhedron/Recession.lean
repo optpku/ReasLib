@@ -403,3 +403,29 @@ lemma recessionCone_isPolyhedral_of_polyhedron_nonempty
   exact (is_polyhedral_cone_iff).2 ⟨m, A, rfl⟩
 
 end
+
+/-- For a polyhedron, natural-translate closure of one feasible base
+point already forces a recession direction. -/
+lemma mem_recessionCone_of_natTranslateMem
+    {k m : ℕ}
+    (A : Matrix (Fin m) (Fin k) ℝ)
+    (b : Fin m → ℝ)
+    {x₀ r : Fin k → ℝ}
+    (hx₀ : x₀ ∈ primal_feasible_region A b)
+    (htranslate : ∀ t : ℕ, x₀ + (t : ℝ) • r ∈ primal_feasible_region A b) :
+    r ∈ recessionCone ℝ (primal_feasible_region A b) := by
+  have h_nonempty : Set.Nonempty (primal_feasible_region A b) := ⟨x₀, hx₀⟩
+  change r ∈ recessionCone ℝ (primal_feasible_region A b)
+  rw [polyhedron_recessionCone_eq_homogeneous_solution_set A b h_nonempty]
+  intro i
+  by_contra hri
+  have hri_pos : 0 < (A *ᵥ r) i := lt_of_not_ge hri
+  obtain ⟨t, ht⟩ := exists_nat_gt ((b i - (A *ᵥ x₀) i + 1) / (A *ᵥ r) i)
+  have hxt : x₀ + (t : ℝ) • r ∈ primal_feasible_region A b := htranslate t
+  have hrow : (A *ᵥ x₀) i + (t : ℝ) * (A *ᵥ r) i ≤ b i := by
+    simpa [primal_feasible_region, Matrix.mulVec_add, Matrix.mulVec_smul] using hxt i
+  have hmul : b i - (A *ᵥ x₀) i + 1 < (t : ℝ) * (A *ᵥ r) i := by
+    have ht' : ((b i - (A *ᵥ x₀) i + 1) / (A *ᵥ r) i) < (t : ℝ) := by
+      exact_mod_cast ht
+    exact (div_lt_iff₀ hri_pos).1 ht'
+  linarith

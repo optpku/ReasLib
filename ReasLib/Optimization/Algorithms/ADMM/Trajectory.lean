@@ -111,6 +111,18 @@ lemma secondIncrement_apply {n₁ n₂ m : ℕ} {P : Problem n₁ n₂ m} {β γ
   -- Natural subtraction makes the definition meaningful independently of `hk`.
   rfl
 
+/-- The objective-value sequence along an exact ADMM trajectory. -/
+noncomputable def objectiveValue {n₁ n₂ m : ℕ} {P : Problem n₁ n₂ m} {β γ : ℝ}
+    (t : Trajectory P β γ) (k : ℕ) : EReal :=
+  P.objective (t.x k) (t.y k)
+
+/-- Evaluation of the objective-value sequence along an exact ADMM trajectory. -/
+theorem objectiveValue_apply {n₁ n₂ m : ℕ} {P : Problem n₁ n₂ m} {β γ : ℝ}
+    (t : Trajectory P β γ) (k : ℕ) :
+    t.objectiveValue k = P.objective (t.x k) (t.y k) := by
+  -- Unfolding the objective-value sequence exposes its value at the given iterate.
+  rfl
+
 end Trajectory
 
 end ADMM

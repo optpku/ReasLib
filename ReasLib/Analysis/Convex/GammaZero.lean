@@ -191,4 +191,54 @@ theorem comp_continuousLinearMap_mem_gammaZero
 
 end ContinuousLinear
 
+/-- The everywhere-finite lift of a continuous real function on `ℝ` belongs to `Γ₀(ℝ)`
+if the lift is strictly convex. -/
+theorem toERealIoi_mem_gammaZero_of_continuous
+    {f : ℝ → ℝ} (hcont : Continuous f) (hstrict : StrictlyConvex f.toERealIoi) :
+    f.toERealIoi ∈ Γ₀(ℝ) := by
+  rw [mem_gammaZero_iff]
+  constructor
+  · -- Continuous real formulas remain lower semicontinuous after coercion to `EReal`.
+    have hcoe : Continuous (fun x : ℝ ↦ (f.toERealIoi x : EReal)) := by
+      simpa only [Function.toERealIoi_apply, Function.comp_def] using
+        continuous_coe_real_ereal.comp hcont
+    intro x y hy
+    exact hcoe.continuousAt (Ioi_mem_nhds hy)
+  · refine ⟨?_, subset_rfl, ?_⟩
+    · rw [Function.effectiveDomain_toEReal]
+      exact Set.univ_nonempty
+    · intro x hx y hy a ha0 ha1
+      by_cases hxy : x = y
+      · -- For equal endpoints, Jensen's inequality is an equality after collapsing the barycenter.
+        subst y
+        have hcombo : a • x + (1 - a) • x = x := by
+          calc
+            a • x + (1 - a) • x = (a + (1 - a)) • x := by rw [add_smul]
+            _ = x := by simp
+        have ha_nonneg : 0 ≤ (a : EReal) := by
+          exact_mod_cast ha0.le
+        have hb_nonneg : 0 ≤ (1 - a : EReal) := by
+          rw [← EReal.coe_one, ← EReal.coe_sub]
+          exact_mod_cast (sub_nonneg.mpr ha1.le)
+        have hsum : (a : EReal) + (1 - a : EReal) = 1 := by
+          rw [← EReal.coe_one, ← EReal.coe_sub, ← EReal.coe_add]
+          congr 1
+          ring
+        have hweight :
+            (a : EReal) * (f.toERealIoi x : EReal) + (1 - a : EReal) * (f.toERealIoi x : EReal) =
+              (f.toERealIoi x : EReal) := by
+          calc
+            (a : EReal) * (f.toERealIoi x : EReal) + (1 - a : EReal) * (f.toERealIoi x : EReal)
+                = ((a : EReal) + (1 - a : EReal)) * (f.toERealIoi x : EReal) := by
+                    symm
+                    exact EReal.right_distrib_of_nonneg ha_nonneg hb_nonneg
+            _ = (f.toERealIoi x : EReal) := by rw [hsum, one_mul]
+        calc
+          (f.toERealIoi (a • x + (1 - a) • x) : EReal) = (f.toERealIoi x : EReal) := by
+            simpa [Function.toERealIoi_apply] using congrArg (fun t : ℝ ↦ (((f t : ℝ) : EReal))) hcombo
+          _ ≤ (a : EReal) * (f.toERealIoi x : EReal) + (1 - a : EReal) * (f.toERealIoi x : EReal) := by
+            rw [hweight]
+      · -- Distinct endpoints use the available strict Jensen inequality.
+        exact le_of_lt (hstrict hx hy hxy ha0 ha1)
+
 end ERealFunction

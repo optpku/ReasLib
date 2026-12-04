@@ -594,3 +594,21 @@ theorem ContinuousLinearMap.norm_eq_sSup_dualPairing_unitSpheres (A : E₁ →L[
       simpa [S] using hS_eq.symm
 
 end
+
+/-- A continuous linear functional on `E × ℝ` evaluates as `l (x, μ) = l (x, 0) + μ * l (0, 1)`. -/
+lemma strongDual_apply_prod {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (l : StrongDual ℝ (E × ℝ)) (x : E) (μ : ℝ) :
+    l (x, μ) = l (x, (0 : ℝ)) + μ * l ((0 : E), (1 : ℝ)) := by
+  have hdecomp : (x, μ) = (x, (0 : ℝ)) + ((0 : E), μ) := by
+    ext <;> simp
+  have hsmul : ((0 : E), μ) = μ • ((0 : E), (1 : ℝ)) := by
+    ext <;> simp
+  have hl0 : l ((0 : E), μ) = μ * l ((0 : E), (1 : ℝ)) := by
+    calc
+      l ((0 : E), μ) = l (μ • ((0 : E), (1 : ℝ))) := congrArg l hsmul
+      _ = μ • l ((0 : E), (1 : ℝ)) := l.map_smul μ ((0 : E), (1 : ℝ))
+      _ = μ * l ((0 : E), (1 : ℝ)) := by simp [smul_eq_mul]
+  calc
+    l (x, μ) = l ((x, (0 : ℝ)) + ((0 : E), μ)) := congrArg l hdecomp
+    _ = l (x, (0 : ℝ)) + l ((0 : E), μ) := l.map_add (x, (0 : ℝ)) ((0 : E), μ)
+    _ = l (x, (0 : ℝ)) + μ * l ((0 : E), (1 : ℝ)) := by simp [hl0]

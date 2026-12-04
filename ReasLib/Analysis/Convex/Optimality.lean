@@ -27,6 +27,17 @@ theorem ConvexOn.isMinOn_univ_iff_fderiv_eq_zero
     have h := hc.firstOrder_of_hasFDerivAt hd.hasFDerivAt (mem_univ x) (mem_univ y)
     simpa [hzero] using h
 
+/-- A point with zero Fréchet derivative is a global minimizer of a real-valued convex
+function on a real normed space. The first-order support inequality along each affine
+line through the point reduces to the comparison of function values. -/
+theorem ConvexOn.isMinOn_univ_of_hasFDerivAt_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → ℝ} {x : E} (hc : ConvexOn ℝ univ f)
+    (hd : HasFDerivAt f (0 : E →L[ℝ] ℝ) x) : IsMinOn f univ x := by
+  rw [isMinOn_univ_iff]
+  intro y
+  simpa using hc.firstOrder_of_hasFDerivAt hd (mem_univ x) (mem_univ y)
+
 open scoped Gradient
 
 /-- A real-valued convex function on a complete real inner product space attains a global
@@ -38,6 +49,21 @@ theorem ConvexOn.isMinOn_univ_of_gradient_eq_zero
     IsMinOn f Set.univ xStar := by
   apply (hf_conv.isMinOn_univ_iff_fderiv_eq_zero hf_diff).mpr
   rw [← toDual_gradient, hgrad, map_zero]
+
+/-- For a real-valued convex function on an entire complete real inner product space,
+a point of differentiability is a global minimizer exactly when its gradient vanishes. -/
+theorem ConvexOn.isMinOn_univ_iff_gradient_eq_zero
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {f : E → ℝ} {x : E} (hc : ConvexOn ℝ univ f) (hd : DifferentiableAt ℝ f x) :
+    IsMinOn f univ x ↔ ∇ f x = 0 := by
+  rw [hc.isMinOn_univ_iff_fderiv_eq_zero hd]
+  constructor
+  · intro hzero
+    apply (InnerProductSpace.toDual ℝ E).injective
+    rw [toDual_gradient, map_zero]
+    exact hzero
+  · intro hzero
+    rw [← toDual_gradient, hzero, map_zero]
 
 /-- A feasible point minimizes a real-valued convex function on `Q` exactly when its
 within-set derivative `D` is nonnegative on every feasible displacement. -/

@@ -4,6 +4,7 @@ public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Order.Filter.Extr
 
 /-!
@@ -55,3 +56,11 @@ public theorem sum_components_convex_combo {E : Type*} [AddCommMonoid E] [Module
       (1 - t) • Finset.univ.sum (fun i => x' i) +
         t • Finset.univ.sum (fun i => y' i) := by
   rw [Finset.sum_add_distrib, Finset.smul_sum, Finset.smul_sum]
+
+/-- Every element of an additive commutative monoid is the sum of a family indexed by a
+nonempty finite type. -/
+public theorem Fintype.exists_univ_sum_eq {ι α : Type*} [Fintype ι] [AddCommMonoid α]
+    (hι : Nonempty ι) (a : α) : ∃ f : ι → α, (∑ i, f i) = a := by
+  classical
+  obtain ⟨i⟩ := hι
+  exact ⟨Pi.single i a, Fintype.sum_pi_single' i a⟩

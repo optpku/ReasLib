@@ -280,6 +280,16 @@ function of one finite stopped output record. -/
       (fun _ ↦ 1) output,
     outputResidualIntegrand (h := h) K X output)
 
+/-- The success indicator and restricted residual form a measurable summary
+when the localization set is measurable. -/
+theorem measurable_stoppedOutputRecordSummary
+    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))) (hX : MeasurableSet X) :
+    Measurable (stoppedOutputRecordSummary
+      (Ξ := Ξ) (m := m) (h := h) K X) :=
+  (measurable_const.indicator
+      (measurableSet_successfulOutputRecord K X hX)).prodMk
+    (measurable_outputResidualIntegrand K X hX)
+
 /-- Evaluate the finite stopped primal record at its
 uniform output index. -/
 @[expose] def stoppedOutputRecordPoint

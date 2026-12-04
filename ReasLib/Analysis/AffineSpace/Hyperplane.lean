@@ -4,8 +4,10 @@ import ReasLib.Analysis.AffineSpace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import ReasLib.LinearAlgebra.AffineSubspace.Direction
 
 public section
 
@@ -36,6 +38,86 @@ public section
     map_smul' := by
       intro c x
       simp }
+
+/-- The pairing with `y` is constant on a nonempty set exactly when `y`
+is orthogonal to the direction of its affine span. -/
+theorem dotProduct_const_iff_mem_orthogonalComplement_affineSpan {n : Nat}
+    {C : Set (Fin n → Real)} (hCne : C.Nonempty) (y : Fin n → Real) :
+    (∃ μ : Real, ∀ x ∈ C, dotProduct x y = μ) ↔
+      y ∈ orthogonalComplement n ((affineSpan ℝ C).direction) := by
+  constructor
+  · rintro ⟨μ, hμ⟩ v hv
+    have hker := (dotProductLinear n y).affineSpan_direction_le_ker_of_eq_on
+      (S := C) (b := μ) (fun _ hx => hμ _ hx)
+    have hzero : dotProduct v y = 0 := LinearMap.mem_ker.1 (hker hv)
+    exact (dotProduct_comm y v).trans hzero
+  · intro hy
+    obtain ⟨x, hx⟩ := hCne
+    have hxA : x ∈ affineSpan ℝ C := subset_affineSpan ℝ C hx
+    have hker : (affineSpan ℝ C).direction ≤ LinearMap.ker (dotProductLinear n y) := by
+      intro v hv
+      exact LinearMap.mem_ker.2 ((dotProduct_comm v y).trans (hy v hv))
+    refine ⟨dotProduct x y, fun z hz => ?_⟩
+    exact affineSubspace_subset_setOf_apply_eq_of_le_ker_direction
+      (affineSpan ℝ C) hxA (dotProductLinear n y) hker (subset_affineSpan ℝ C hz)
+
+/-- The coordinate orthogonal complement of a submodule of `ℝ^n` has dimension
+`n` minus the dimension of the submodule. -/
+theorem Submodule.finrank_coordinate_orthogonalComplement {n : Nat} (L : Submodule ℝ (Fin n → Real)) :
+    Module.finrank ℝ (orthogonalComplement n L) = n - Module.finrank ℝ L := by
+  classical
+  -- Identify `orthogonalComplement` with the preimage of the dual annihilator under `piEquiv`.
+  let e : (Fin n → Real) ≃ₗ[ℝ] Module.Dual ℝ (Fin n → Real) :=
+    Module.piEquiv (Fin n) ℝ ℝ
+  have hortho :
+      orthogonalComplement n L =
+        (L.dualAnnihilator).comap (e : (Fin n → Real) →ₗ[ℝ] Module.Dual ℝ (Fin n → Real)) := by
+    ext x
+    constructor
+    · intro hx
+      -- `e x` vanishes on `L` because `⟪x,·⟫` does.
+      refine (Submodule.mem_dualAnnihilator (W := L) (φ := e x)).2 ?_
+      intro y hy
+      have : x ⬝ᵥ y = 0 := hx y hy
+      simpa [e, Module.piEquiv_apply_apply, dotProduct_comm, dotProduct, smul_eq_mul, mul_comm,
+        mul_left_comm, mul_assoc] using this
+    · intro hx y hy
+      -- Conversely, if `e x` vanishes on `L`, then `x` is orthogonal to `L`.
+      have hx' : ∀ w ∈ L, (e x) w = 0 :=
+        (Submodule.mem_dualAnnihilator (W := L) (φ := e x)).1 hx
+      have : (e x) y = 0 := hx' y hy
+      simpa [e, Module.piEquiv_apply_apply, dotProduct_comm, dotProduct, smul_eq_mul, mul_comm,
+        mul_left_comm, mul_assoc] using this
+  have hfinrank_comap :
+      Module.finrank ℝ
+          ((L.dualAnnihilator).comap
+              (e : (Fin n → Real) →ₗ[ℝ] Module.Dual ℝ (Fin n → Real))) =
+        Module.finrank ℝ (L.dualAnnihilator) := by
+    simpa using (e.ofSubmodule' (L.dualAnnihilator)).finrank_eq
+  have hsum :
+      Module.finrank ℝ L + Module.finrank ℝ (L.dualAnnihilator) =
+        Module.finrank ℝ (Fin n → Real) := by
+    simpa using (Subspace.finrank_add_finrank_dualAnnihilator_eq (K := ℝ) (V := Fin n → Real) L)
+  have hdual :
+      Module.finrank ℝ (L.dualAnnihilator) =
+        Module.finrank ℝ (Fin n → Real) - Module.finrank ℝ L := by
+    -- Solve for `finrank (dualAnnihilator)` from `finrank L + finrank Lᵃⁿⁿ = finrank V`.
+    calc
+      Module.finrank ℝ (L.dualAnnihilator) =
+          (Module.finrank ℝ L + Module.finrank ℝ (L.dualAnnihilator)) - Module.finrank ℝ L := by
+            simp
+      _ = Module.finrank ℝ (Fin n → Real) - Module.finrank ℝ L := by
+            simp [hsum]
+  calc
+    Module.finrank ℝ (orthogonalComplement n L) =
+        Module.finrank ℝ
+          ((L.dualAnnihilator).comap
+              (e : (Fin n → Real) →ₗ[ℝ] Module.Dual ℝ (Fin n → Real))) := by
+          simpa using
+            congrArg (fun S : Submodule ℝ (Fin n → Real) => Module.finrank ℝ S) hortho
+    _ = Module.finrank ℝ (L.dualAnnihilator) := hfinrank_comap
+    _ = Module.finrank ℝ (Fin n → Real) - Module.finrank ℝ L := hdual
+    _ = n - Module.finrank ℝ L := by simp
 
 /-- The kernel of `dotProductLinear` is the zero dot-product set. -/
 lemma LinearMap.coe_ker_dotProductLinear (n : Nat) (b : Fin n → Real) :
@@ -561,3 +643,63 @@ theorem IsAffineSet.exists_finset_hyperplanes (n : Nat) (M : Set (Fin n → Real
 end ReasLib
 
 end
+
+/-- In `Fin n → ℝ` with `0 < n`, one can choose an explicit nonzero vector. -/
+private lemma exists_nonzero_coordinate_normal {n : Nat} (hn : 0 < n) :
+    ∃ b : Fin n → Real, b ≠ 0 := by
+  classical
+  let j : Fin n := ⟨0, hn⟩
+  refine ⟨Pi.single j (1 : Real), ?_⟩
+  exact Function.ne_iff.2 ⟨j, by simp [j]⟩
+
+/-- If `C` is not `n`-dimensional (so that `affineSpan ℝ C ≠ ⊤`), then there exists
+a hyperplane containing (and hence extending) `affineSpan ℝ C`, and therefore containing all of
+`C`. -/
+public theorem exists_hyperplane_superset_affineSpan_of_affineSpan_ne_top (n : Nat) (hn : 0 < n)
+    (C : Set (Fin n → Real))
+    (hC : affineSpan ℝ C ≠ (⊤ : AffineSubspace ℝ (Fin n → Real))) :
+    ∃ (b : Fin n → Real) (β : Real),
+      b ≠ 0 ∧
+        C ⊆ {x : Fin n → Real | x ⬝ᵥ b = β} ∧
+          (affineSpan ℝ C : Set (Fin n → Real)) ⊆ {x : Fin n → Real | x ⬝ᵥ b = β} := by
+  classical
+  by_cases hCne : C.Nonempty
+  · rcases hCne with ⟨x0, hx0C⟩
+    have hx0A : x0 ∈ affineSpan ℝ C := subset_affineSpan ℝ C hx0C
+    have hAne : (affineSpan ℝ C : Set (Fin n → Real)).Nonempty := ⟨x0, hx0A⟩
+    have hdir_ne_top :
+        (affineSpan ℝ C).direction ≠ (⊤ : Submodule ℝ (Fin n → Real)) :=
+      fun hdir => hC ((AffineSubspace.direction_eq_top_iff_of_nonempty
+        (s := affineSpan ℝ C) hAne).1 hdir)
+    have hdir_lt_top : (affineSpan ℝ C).direction < (⊤ : Submodule ℝ (Fin n → Real)) :=
+      lt_top_iff_ne_top.2 hdir_ne_top
+    rcases
+        Submodule.exists_le_ker_of_lt_top (p := (affineSpan ℝ C).direction) hdir_lt_top with
+      ⟨f, hf0, hdir_le_ker⟩
+    rcases dual_eq_dotProductLinear n f hf0 with ⟨b, hb0, hfb⟩
+    subst hfb
+    refine ⟨b, x0 ⬝ᵥ b, hb0, ?_, ?_⟩
+    · have hAset :
+          (affineSpan ℝ C : Set (Fin n → Real)) ⊆
+            {x : Fin n → Real | x ⬝ᵥ b = x0 ⬝ᵥ b} := by
+        have hAset' :
+            (affineSpan ℝ C : Set (Fin n → Real)) ⊆
+              {x : Fin n → Real | (dotProductLinear n b) x = (dotProductLinear n b) x0} :=
+          affineSubspace_subset_setOf_apply_eq_of_le_ker_direction
+            (A := affineSpan ℝ C) hx0A (f := dotProductLinear n b) hdir_le_ker
+        simpa [dotProductLinear] using hAset'
+      exact Set.Subset.trans (subset_affineSpan ℝ C) (by simpa using hAset)
+    · have hAset :
+          (affineSpan ℝ C : Set (Fin n → Real)) ⊆
+            {x : Fin n → Real | x ⬝ᵥ b = x0 ⬝ᵥ b} := by
+        have hAset' :
+            (affineSpan ℝ C : Set (Fin n → Real)) ⊆
+              {x : Fin n → Real | (dotProductLinear n b) x = (dotProductLinear n b) x0} :=
+          affineSubspace_subset_setOf_apply_eq_of_le_ker_direction
+            (A := affineSpan ℝ C) hx0A (f := dotProductLinear n b) hdir_le_ker
+        simpa [dotProductLinear] using hAset'
+      simpa using hAset
+  · have hCempty : C = ∅ := Set.not_nonempty_iff_eq_empty.mp hCne
+    subst hCempty
+    rcases exists_nonzero_coordinate_normal (n := n) hn with ⟨b, hb0⟩
+    refine ⟨b, (0 : Real), hb0, ?_, ?_⟩ <;> simp

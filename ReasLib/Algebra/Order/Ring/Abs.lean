@@ -141,6 +141,22 @@ theorem sub_mul_sign_eq_abs_sub (f0 f1 : ℝ) :
   · simp [hzero]
   · rw [Real.sign_of_pos hpos, abs_of_pos hpos, mul_one]
 
+/-- One-sided signs agree with `Real.sign` away from zero (right derivative). -/
+lemma absRightSlope_eq_sign_of_ne_zero {z : ℝ} (hz : z ≠ 0) :
+    Real.absRightSlope z = Real.sign z := by
+  by_cases hzneg : z < 0
+  · simp [Real.absRightSlope, hzneg, Real.sign_of_neg hzneg]
+  · have hzpos : 0 < z := lt_of_le_of_ne (le_of_not_gt hzneg) (Ne.symm hz)
+    simp [Real.absRightSlope, hzneg, Real.sign_of_pos hzpos]
+
+/-- One-sided signs agree with `Real.sign` away from zero (left derivative). -/
+lemma absLeftSlope_eq_sign_of_ne_zero {z : ℝ} (hz : z ≠ 0) :
+    Real.absLeftSlope z = Real.sign z := by
+  by_cases hzpos : 0 < z
+  · simp [Real.absLeftSlope, hzpos, Real.sign_of_pos hzpos]
+  · have hzneg : z < 0 := lt_of_le_of_ne (le_of_not_gt hzpos) hz
+    simp [Real.absLeftSlope, hzpos, Real.sign_of_neg hzneg]
+
 end Real
 
 end

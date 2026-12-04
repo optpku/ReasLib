@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import ReasLib.Optimization.LineSearch.GoldenSection
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.Linarith
@@ -94,5 +96,83 @@ theorem exists_isMinOn_negSinPowTanExp :
       IsMinOn negSinPowTanExp (Icc (0 : ℝ) 1) x := by
   rcases exists_isMaxOn_sinPowTanExp with ⟨x, hx, hmax⟩
   exact ⟨x, hx, (isMaxOn_sinPowTanExp_iff_isMinOn_negSinPowTanExp).mp hmax⟩
+
+/-- The symmetric exponential objective `t ↦ Real.exp (-t) + Real.exp t`. -/
+@[expose]
+def expAddExpNeg (t : ℝ) : ℝ :=
+  Real.exp (-t) + Real.exp t
+
+/-- The derivative `t ↦ Real.exp t - Real.exp (-t)` of `expAddExpNeg`. -/
+@[expose]
+def expAddExpNegDeriv (t : ℝ) : ℝ :=
+  Real.exp t - Real.exp (-t)
+
+/-- The symmetric exponential sum has derivative `Real.exp t - Real.exp (-t)` at `t`. -/
+theorem hasDerivAt_expAddExpNeg (t : ℝ) :
+    HasDerivAt expAddExpNeg (expAddExpNegDeriv t) t := by
+  have hId : HasDerivAt (fun x : ℝ ↦ x) 1 t := hasDerivAt_id t
+  have hSum := hId.neg.exp.add (Real.hasDerivAt_exp t)
+  change HasDerivAt expAddExpNeg (Real.exp (-t) * (-1) + Real.exp t) t at hSum
+  simpa [expAddExpNegDeriv, sub_eq_add_neg, add_comm] using hSum
+
+/-- The first `0.618` comparison points on `[-1, 1]` give equal objective values for
+`expAddExpNeg`. -/
+theorem expAddExpNeg_goldenProbeValues_eq :
+    expAddExpNeg goldenLeftProbe =
+      expAddExpNeg goldenRightProbe := by
+  rw [goldenLeftProbe_eq_neg_rightProbe]
+  simp [expAddExpNeg, add_comm]
+
+/-- The first golden-section comparison for the symmetric exponential objective on
+`[-1, 1]` permits either closed candidate interval when equal values allow both branches. -/
+theorem expAddExpNeg_goldenRetainedInterval_iff (I : Set ℝ) :
+    ((expAddExpNeg goldenLeftProbe ≤
+          expAddExpNeg goldenRightProbe ∧
+        I = goldenLeftInterval) ∨
+      (expAddExpNeg goldenRightProbe ≤
+          expAddExpNeg goldenLeftProbe ∧
+        I = goldenRightInterval)) ↔
+      I = goldenLeftInterval ∨
+        I = goldenRightInterval := by
+  exact goldenRetainedInterval_iff_of_eq expAddExpNeg (-1) 1
+    goldenLeftProbe goldenRightProbe I expAddExpNeg_goldenProbeValues_eq
+
+/-- The symmetric exponential sum is bounded below by `2` on all real inputs. -/
+lemma two_le_expAddExpNeg (t : ℝ) :
+    2 ≤ expAddExpNeg t := by
+  -- Unfold the objective so the standard exponential lower bounds apply directly.
+  dsimp [expAddExpNeg]
+  -- Adding the estimates at `t` and `-t` cancels the linear terms and leaves `2`.
+  linarith [Real.add_one_le_exp t, Real.add_one_le_exp (-t)]
+
+/-- The symmetric exponential sum takes the value `2` at the origin. -/
+lemma expAddExpNeg_zero :
+    expAddExpNeg 0 = 2 := by
+  -- Evaluate both exponential terms at `0` to identify the minimum value candidate.
+  norm_num [expAddExpNeg]
+
+/-- `expAddExpNeg` attains its minimum on the initial interval `[-1, 1]` at `0`.
+-/
+theorem expAddExpNeg_isMinOn_Icc :
+    IsMinOn expAddExpNeg (Icc (-1 : ℝ) 1) 0 := by
+  -- Rewrite `IsMinOn` as the pointwise lower-bound property on the interval.
+  refine isMinOn_iff.mpr ?_
+  intro x hx
+  -- The interval hypothesis is unused because the lower bound holds globally on `ℝ`.
+  simpa [expAddExpNeg_zero] using two_le_expAddExpNeg x
+
+/-- `expAddExpNeg` attains its minimum on the left retained `0.618` interval at
+`0`. -/
+theorem expAddExpNeg_isMinOn_goldenLeftInterval :
+    IsMinOn expAddExpNeg goldenLeftInterval 0 := by
+  exact expAddExpNeg_isMinOn_Icc.on_subset
+    goldenLeftInterval_subset
+
+/-- `expAddExpNeg` attains its minimum on the right retained `0.618` interval at
+`0`. -/
+theorem expAddExpNeg_isMinOn_goldenRightInterval :
+    IsMinOn expAddExpNeg goldenRightInterval 0 := by
+  exact expAddExpNeg_isMinOn_Icc.on_subset
+    goldenRightInterval_subset
 
 end LineSearch

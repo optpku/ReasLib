@@ -4,6 +4,8 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.Trace
+public import ReasLib.Analysis.Matrix.Norm
+public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
 
 /-!
 # Frobenius inner product on matrices
@@ -113,7 +115,8 @@ end Matrix
 
 /-- The Frobenius pairing on real matrices is the trace formula `Tr(Aᵀ B)`, equivalently the sum
 of the entrywise products. -/
-public theorem trace_transpose_mul_eq_sum_entrywise_mul (A B : Matrix (Fin m) (Fin n) ℝ) :
+public theorem trace_transpose_mul_eq_sum_entrywise_mul
+    {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ] (A B : Matrix ι κ ℝ) :
     Matrix.trace (Aᵀ * B) = ∑ i, ∑ j, A i j * B i j := by
   rw [show Matrix.trace (Aᵀ * B) = ∑ j, ∑ i, A i j * B i j by
     simp [Matrix.trace, Matrix.mul_apply]]
@@ -121,7 +124,8 @@ public theorem trace_transpose_mul_eq_sum_entrywise_mul (A B : Matrix (Fin m) (F
 
 /-- The Frobenius norm of a real matrix is the square root of the trace of its transpose
 multiplied by itself. -/
-public theorem frobenius_norm_eq_sqrt_trace_transpose_mul (A : Matrix (Fin m) (Fin n) ℝ) :
+public theorem frobenius_norm_eq_sqrt_trace_transpose_mul
+    {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ] (A : Matrix ι κ ℝ) :
     ‖A‖ = √(Matrix.trace (Aᵀ * A)) := by
   rw [Matrix.frobenius_norm_def, trace_transpose_mul_eq_sum_entrywise_mul, Real.sqrt_eq_rpow]
   congr 1
@@ -527,3 +531,37 @@ public theorem frobenius_norm_sq_mul_le_gram (D : Matrix rows rank ℝ) (Y : Mat
 end
 
 end Matrix
+
+/-- The Frobenius norm is the square root of the sum of the
+squared entrywise absolute values. -/
+public theorem Matrix.frobenius_norm_eq_sqrt_sum_abs_sq
+    {m n : Type} [Fintype m] [Fintype n] (A : Matrix m n ℝ) :
+    ‖A‖ = Real.sqrt (∑ i, ∑ j, |A i j| ^ (2 : ℕ)) := by
+  simpa only [sq_abs] using Matrix.frobenius_norm_eq_sqrt_sum_sq A
+
+/-- The Frobenius norm is left orthogonally invariant. -/
+public theorem Matrix.frobeniusMatrixNorm_isLeftOrthogonallyInvariant {m n : Type}
+    [Fintype m] [Fintype n] [DecidableEq m] :
+    Matrix.IsLeftOrthogonallyInvariantMatrixNorm (fun A : Matrix m n ℝ ↦ ‖A‖) := by
+  intro U hU A
+  exact Matrix.frobenius_norm_mul_eq_of_mem_unitary hU A
+
+/-- The Frobenius norm on real matrices. -/
+public abbrev matrixFrobeniusNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
+  ‖A‖
+
+/-- The Euclidean norm of a real matrix applied to a coordinate vector is bounded by
+the Frobenius norm of the matrix times the Euclidean norm of the vector. -/
+public lemma matrixMulVecTwoNorm_le_matrixFrobeniusNorm_mul_vectorTwoNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) :
+    (l2Norm (A.mulVec x)) ≤ (matrixFrobeniusNorm A) * (l2Norm x) := by
+  unfold matrixFrobeniusNorm
+  have hMul := Matrix.frobenius_norm_mul A (Matrix.replicateCol (Fin 1) x)
+  -- Convert matrix multiplication against a single-column matrix back to `mulVec`.
+  rw [← Matrix.replicateCol_mulVec] at hMul
+  have hVector : ‖WithLp.toLp 2 (A.mulVec x)‖ ≤ ‖A‖ * ‖WithLp.toLp 2 x‖ := by
+    -- The Frobenius norm of a single-column matrix is the vector `ℓ₂` norm.
+    rw [← Matrix.frobenius_norm_replicateCol (ι := Fin 1) (A.mulVec x)]
+    rw [← Matrix.frobenius_norm_replicateCol (ι := Fin 1) x]
+    exact hMul
+  simpa [l2Norm, lpNorm] using hVector

@@ -8,6 +8,8 @@ module
 
 public import ReasLib.Geometry.Euclidean.Plane.SignedAngle
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -323,5 +325,27 @@ theorem frame_reconstructs_of_lowDenom_ne_zero
     (Matrix.mem_specialOrthogonalGroup_iff.mp
       (frame_mem_specialOrthogonalGroup_of_lowDenom_ne_zero
         a b d hdenom)).1
+
+/-- The lower-left to upper-left entry ratio of two canonical low-eigenvector frames has an
+explicit formula in the metric entries and low eigenvalues when both normalization
+denominators are nonzero. -/
+theorem lowFrameProduct_entryRatio
+    {a₁ b₁ d₁ a₂ b₂ d₂ : ℝ}
+    (h₁ : RealSymmetric2.lowDenom a₁ b₁ d₁ ≠ 0)
+    (h₂ : RealSymmetric2.lowDenom a₂ b₂ d₂ ≠ 0) :
+    (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁) *
+        EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂)) 1 0 /
+      (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁) *
+        EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂)) 0 0 =
+      (-(b₁ * (d₂ - RealSymmetric2.low a₂ b₂ d₂) +
+          (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) /
+        ((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
+            (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂)) := by
+  unfold EuclideanPlane.frame
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, EuclideanPlane.perp_apply,
+    RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
+  field_simp [h₁, h₂]
+  ring
 
 end RealSymmetric2

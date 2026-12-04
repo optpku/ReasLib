@@ -1,5 +1,7 @@
 module
 
+import Mathlib
+
 public import Mathlib.Data.Sign.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import ReasLib.Optimization.MixedInteger
@@ -253,3 +255,62 @@ theorem isUnit_det_iff_mulVec_mem_integerVectors (U : Matrix (Fin n) (Fin n) ℤ
 
 end
 end Matrix
+
+open scoped BigOperators Matrix
+
+section
+variable {m n : ℕ}
+
+/-- A bad square integral minor has a column in its rational inverse that
+is not the cast of an integer vector. -/
+lemma Matrix.exists_nonintegral_rat_inv_col
+    {k : ℕ}
+    (C : Matrix (Fin k) (Fin k) ℤ)
+    (hdet_ne_zero : C.det ≠ 0)
+    (hdet_not_sign : C.det ∉ Set.range (SignType.cast : SignType → ℤ)) :
+    ∃ j : Fin k,
+      (fun i ↦ ((C.map (Int.castRingHom ℚ))⁻¹ i j)) ∉
+        Set.range (fun z : Fin k → ℤ ↦ fun i ↦ (z i : ℚ)) := by
+  by_contra hfrac
+  push Not at hfrac
+  choose z hz using hfrac
+  let Z : Matrix (Fin k) (Fin k) ℤ := fun i j ↦ z j i
+  have hInv :
+      (C.map (Int.castRingHom ℚ))⁻¹ = Z.map (Int.castRingHom ℚ) := by
+    -- Columnwise integrality of the inverse rebuilds it as the cast of an integral matrix.
+    ext i j
+    simpa [Z] using (congrFun (hz j) i).symm
+  have hdetQ_unit : IsUnit ((C.map (Int.castRingHom ℚ)).det) := by
+    -- Over `ℚ`, a nonzero determinant is automatically a unit.
+    rw [show (C.map (Int.castRingHom ℚ)).det = (C.det : ℚ) by
+      simpa using (RingHom.map_det (Int.castRingHom ℚ) C).symm]
+    exact isUnit_iff_ne_zero.mpr (by exact_mod_cast hdet_ne_zero)
+  have hZdet_cast : (Z.map (Int.castRingHom ℚ)).det = (Z.det : ℚ) := by
+    -- Determinants commute with the integer-to-rational cast.
+    simpa using (RingHom.map_det (Int.castRingHom ℚ) Z).symm
+  have hCdet_cast : (C.map (Int.castRingHom ℚ)).det = (C.det : ℚ) := by
+    -- Determinants commute with the integer-to-rational cast.
+    simpa using (RingHom.map_det (Int.castRingHom ℚ) C).symm
+  have hprodQ :
+      ((Z.det : ℚ) * (C.det : ℚ)) = 1 := by
+    -- Taking determinants of the rebuilt inverse gives an integral determinant inverse.
+    calc
+      ((Z.det : ℚ) * (C.det : ℚ)) =
+          ((Z.map (Int.castRingHom ℚ)).det * (C.map (Int.castRingHom ℚ)).det) := by
+            rw [hZdet_cast, hCdet_cast]
+      _ = ((C.map (Int.castRingHom ℚ))⁻¹.det * (C.map (Int.castRingHom ℚ)).det) := by
+            rw [hInv]
+      _ = 1 := Matrix.det_nonsing_inv_mul_det (C.map (Int.castRingHom ℚ)) hdetQ_unit
+  have hprodZ : Z.det * C.det = 1 := by
+    -- Integer-cast injectivity transports the determinant identity back to `ℤ`.
+    apply Rat.intCast_injective
+    simpa using hprodQ
+  have hC_det_sign : C.det ∈ Set.range (SignType.cast : SignType → ℤ) := by
+    -- An integer with an integral reciprocal must be `1` or `-1`.
+    rcases (Int.mul_eq_one_iff_eq_one_or_neg_one.mp hprodZ) with
+      ⟨_, hCdet⟩ | ⟨_, hCdet⟩
+    · exact ⟨1, by simpa using hCdet.symm⟩
+    · exact ⟨-1, by simpa using hCdet.symm⟩
+  exact hdet_not_sign hC_det_sign
+
+end

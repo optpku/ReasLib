@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Run
+import Mathlib.Tactic.Positivity
 
 public section
 
@@ -51,6 +52,17 @@ theorem stochasticResidualConstant_def (h : EqualityConstrained.Regularity f c)
         (2 * Uncorrected.primalComparisonConstant h delta beta rho multiplierBound ^ 2 +
           Uncorrected.multiplierPrimalConstant h delta beta rho multiplierBound / rho ^ 2)
         (2 + LALM.multiplierErrorConstant h / rho ^ 2) := rfl
+
+/-- The stochastic KKT-residual comparison constant is nonnegative for any
+real step radius, proximal parameter, penalty and multiplier bound. -/
+theorem stochasticResidualConstant_nonneg (h : EqualityConstrained.Regularity f c)
+    (delta beta rho multiplierBound : ℝ) :
+    0 ≤ stochasticResidualConstant h delta beta rho multiplierBound := by
+  rw [stochasticResidualConstant_def]
+  have hsecond : 0 ≤ 2 + multiplierErrorConstant h / rho ^ 2 := by
+    rw [multiplierErrorConstant_def]
+    positivity
+  exact hsecond.trans (le_max_right _ _)
 
 end LALM
 

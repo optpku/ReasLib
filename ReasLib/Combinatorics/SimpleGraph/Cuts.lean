@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Algebra.BigOperators.Ring.Finset
+public import ReasLib.Order.Submodular
 
 public section
 
@@ -36,6 +39,253 @@ theorem mem_cutEdgeFinset_iff [Fintype V] {S : Set V} {e : G.edgeSet} :
     e ∈ G.cutEdgeFinset S ↔ ∃ u ∈ S, ∃ v ∉ S, s(u, v) = (e : Sym2 V) := by
   classical
   simp [cutEdgeFinset]
+
+open scoped Classical in
+/-- A singleton cut is the edge-coordinate incidence filter at its
+vertex. -/
+lemma cutEdgeFinset_singleton_eq_incidence_filter [Fintype V] (v : V) :
+    (G.cutEdgeFinset ({v} : Set V)) =
+      Finset.univ.filter fun e : G.edgeSet ↦ (e : Sym2 V) ∈ G.incidenceFinset v := by
+  ext e
+  have hmem : (∃ w : V, w ≠ v ∧ s(v, w) = (e : Sym2 V)) ↔ v ∈ (e : Sym2 V) := by
+    constructor
+    · rintro ⟨w, -, hEq⟩
+      rw [← hEq]
+      simp
+    · intro he
+      refine ⟨Sym2.Mem.other he, Sym2.other_ne (G.not_isDiag_of_mem_edgeSet e.2) he, ?_⟩
+      exact Sym2.other_spec he
+  -- Both descriptions say that the edge has `v` as exactly one of its endpoints.
+  simp [SimpleGraph.mem_cutEdgeFinset_iff, SimpleGraph.mem_incidenceFinset,
+    SimpleGraph.edge_mem_incidenceSet_iff, hmem]
+
+/-- A walk from a vertex in `S` to a vertex outside `S` contains an edge of the cut of `S`. -/
+lemma Walk.exists_mem_cutEdgeFinset_of_separated {G : SimpleGraph V} [Fintype V]
+    {S : Set V} {u v : V} (p : G.Walk u v)
+    (huS : u ∈ S) (hvS : v ∉ S) :
+    ∃ f : G.edgeSet, f ∈ G.cutEdgeFinset S ∧ (f : Sym2 V) ∈ p.edges := by
+  induction p with
+  | nil =>
+      exact (hvS huS).elim
+  | @cons u w v huw p ih =>
+      by_cases hwS : w ∈ S
+      · -- If the first step stays inside `S`, the crossing must occur later in the walk.
+        rcases ih hwS hvS with ⟨f, hfCut, hfEdges⟩
+        exact ⟨f, hfCut, by simp [hfEdges]⟩
+      · -- Otherwise the first edge already crosses the cut.
+        let f : G.edgeSet := ⟨s(u, w), huw⟩
+        refine ⟨f, ?_, ?_⟩
+        · exact (mem_cutEdgeFinset_iff G).2 ⟨u, huS, w, hwS, rfl⟩
+        · simp [f]
+
+/-- The unique edge crossing a singleton edge cut is a bridge. -/
+lemma isBridge_of_cutEdgeFinset_eq_singleton [Fintype V] {S : Set V} {e : G.edgeSet}
+    (hcut : G.cutEdgeFinset S = {e}) : G.IsBridge e.1 := by
+  have hbridge_oriented {u v : V}
+      (huS : u ∈ S) (hvS : v ∉ S) (huv : s(u, v) = e.1) : G.IsBridge e.1 := by
+    rw [← huv, SimpleGraph.isBridge_iff_forall_walk_mem_edges]
+    intro p
+    -- Any walk between the separated endpoints meets the cut, hence it uses the unique cut edge.
+    rcases p.exists_mem_cutEdgeFinset_of_separated huS hvS with ⟨f, hfCut, hfEdges⟩
+    have hfEq : f = e := by
+      simpa [hcut] using hfCut
+    simpa [huv] using hfEq ▸ hfEdges
+  have heCut : e ∈ G.cutEdgeFinset S := by simp [hcut]
+  obtain ⟨u, huS, v, hvS, huv⟩ := (mem_cutEdgeFinset_iff G).1 heCut
+  exact hbridge_oriented huS hvS huv
+
+section FiniteVertexCuts
+
+open scoped BigOperators Classical
+
+variable [Fintype V]
+
+/-- The edges of `G` with one endpoint in `A` and the other in `B`. -/
+@[expose] noncomputable def edgeFinsetBetween (A B : Set V) : Finset (Sym2 V) :=
+  G.edgeFinset.filter fun e ↦ ∃ u ∈ A, ∃ v ∈ B, s(u, v) = e
+
+/-- An edge lies in `edgeFinsetBetween G A B` exactly when it is an edge of `G` with one endpoint in
+`A` and the other in `B`. -/
+theorem mem_edgeFinsetBetween_iff {A B : Set V} {e : Sym2 V} :
+    e ∈ edgeFinsetBetween G A B ↔ e ∈ G.edgeSet ∧ ∃ u ∈ A, ∃ v ∈ B, s(u, v) = e := by
+  classical
+  -- Unfold the filtered finset and rewrite finset membership as edge-set membership.
+  unfold edgeFinsetBetween
+  simp
+
+/-- An edge of `G` lies in `edgeFinsetBetween G A B` exactly when its two endpoints are split between
+`A` and `B`. -/
+theorem mem_edgeFinsetBetween_edge_iff {A B : Set V} {e : G.edgeSet} :
+    (e : Sym2 V) ∈ edgeFinsetBetween G A B ↔
+      (e.1.out.1 ∈ A ∧ e.1.out.2 ∈ B) ∨ (e.1.out.2 ∈ A ∧ e.1.out.1 ∈ B) := by
+  constructor
+  · intro he
+    rcases (mem_edgeFinsetBetween_iff G).1 he with ⟨_, u, huA, v, hvB, huv⟩
+    have huv' : s(u, v) = s(e.1.out.1, e.1.out.2) := by
+      exact huv.trans e.1.out_eq.symm
+    rw [Sym2.eq_iff] at huv'
+    rcases huv' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact Or.inl ⟨huA, hvB⟩
+    · exact Or.inr ⟨huA, hvB⟩
+  · intro he
+    rcases he with ⟨huA, hvB⟩ | ⟨hvA, huB⟩
+    · exact (mem_edgeFinsetBetween_iff G).2 ⟨e.2, e.1.out.1, huA, e.1.out.2, hvB, e.1.out_eq⟩
+    · refine (mem_edgeFinsetBetween_iff G).2 ?_
+      refine ⟨e.2, e.1.out.2, hvA, e.1.out.1, huB, ?_⟩
+      exact Sym2.eq_swap.trans e.1.out_eq
+
+/-- The cut function of `G`, defined by the cardinality of the cut-edge finset `G.cutEdgeFinset S`. -/
+@[expose] noncomputable def cutCard : Set V → ℕ :=
+  fun S ↦ (G.cutEdgeFinset S).card
+
+/-- The value of `cutCard G` on `S` is the cardinality of `G.cutEdgeFinset S`. -/
+theorem cutCard_apply (S : Set V) :
+    cutCard G S = (G.cutEdgeFinset S).card := by
+  rfl
+
+/-- An edge-coordinate lies in `G.cutEdgeFinset S` exactly when its endpoints are separated by `S`. -/
+theorem mem_cutEdgeFinset_edge_iff {S : Set V} {e : G.edgeSet} :
+    e ∈ G.cutEdgeFinset S ↔
+      (e.1.out.1 ∈ S ∧ e.1.out.2 ∉ S) ∨ (e.1.out.2 ∈ S ∧ e.1.out.1 ∉ S) := by
+  constructor
+  · intro he
+    rcases (mem_cutEdgeFinset_iff G).1 he with ⟨u, huS, v, hvS, huv⟩
+    have huv' : s(u, v) = s(e.1.out.1, e.1.out.2) := by
+      exact huv.trans e.1.out_eq.symm
+    rw [Sym2.eq_iff] at huv'
+    rcases huv' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact Or.inl ⟨huS, hvS⟩
+    · exact Or.inr ⟨huS, hvS⟩
+  · intro he
+    rcases he with ⟨huS, hvS⟩ | ⟨hvS, huS⟩
+    · exact (mem_cutEdgeFinset_iff G).2 ⟨e.1.out.1, huS, e.1.out.2, hvS, e.1.out_eq⟩
+    · refine (mem_cutEdgeFinset_iff G).2 ?_
+      refine ⟨e.1.out.2, hvS, e.1.out.1, huS, ?_⟩
+      exact Sym2.eq_swap.trans e.1.out_eq
+
+/-- The cardinality of the between-edge finset is the sum of its indicator over all edges of `G`. -/
+theorem card_edgeFinsetBetween_eq_sum_ite (A B : Set V) :
+    (edgeFinsetBetween G A B).card =
+      ∑ e : G.edgeSet, if (e : Sym2 V) ∈ edgeFinsetBetween G A B then 1 else 0 := by
+  classical
+  let s : Finset G.edgeSet := Finset.univ.filter fun e ↦ (e : Sym2 V) ∈ edgeFinsetBetween G A B
+  have hs : s.map (Function.Embedding.subtype (· ∈ G.edgeSet)) = edgeFinsetBetween G A B := by
+    ext e
+    constructor
+    · intro he
+      rcases Finset.mem_map.1 he with ⟨x, hx, rfl⟩
+      simpa [s] using hx
+    · intro he
+      rcases (mem_edgeFinsetBetween_iff G).1 he with ⟨heG, _⟩
+      refine Finset.mem_map.2 ?_
+      refine ⟨⟨e, heG⟩, ?_, rfl⟩
+      simp [s, he]
+  calc
+    (edgeFinsetBetween G A B).card = (s.map (Function.Embedding.subtype (· ∈ G.edgeSet))).card := by rw [hs.symm]
+    _ = s.card := Finset.card_map _
+    _ = ∑ e : G.edgeSet, if (e : Sym2 V) ∈ edgeFinsetBetween G A B then 1 else 0 := by
+      simpa only [s, Finset.mem_filter, Finset.mem_univ, true_and] using
+        (Finset.card_eq_sum_ite (Finset.subset_univ s) :
+          s.card = ∑ e ∈ Finset.univ, if e ∈ s then 1 else 0)
+
+/-- The cut cardinality is the sum of the cut-edge indicator over the edge
+coordinates of `G`. -/
+theorem cutCard_eq_sum_ite (S : Set V) :
+    cutCard G S =
+      ∑ e : G.edgeSet, if e ∈ G.cutEdgeFinset S then 1 else 0 := by
+  classical
+  -- Rewrite the cut cardinality as a natural-valued indicator sum.
+  rw [cutCard_apply]
+  exact Finset.card_eq_sum_ite (Finset.subset_univ (G.cutEdgeFinset S))
+
+/-- The sum of the two cut indicators at an edge exceeds the intersection and union indicators
+by two exactly for edges joining the two set differences. -/
+private theorem edge_cut_contribution_identity {e : G.edgeSet} (S T : Set V) :
+    (if e ∈ G.cutEdgeFinset S then 1 else 0) + (if e ∈ G.cutEdgeFinset T then 1 else 0) =
+      (if e ∈ G.cutEdgeFinset (S ∩ T) then 1 else 0) + (if e ∈ G.cutEdgeFinset (S ∪ T) then 1 else 0) +
+        2 * (if (e : Sym2 V) ∈ edgeFinsetBetween G (T \ S) (S \ T) then 1 else 0) := by
+  -- Reduce every edge-membership test to endpoint membership and split on the four booleans.
+  have hS :
+      e ∈ G.cutEdgeFinset S ↔
+        (e.1.out.1 ∈ S ∧ e.1.out.2 ∉ S) ∨ (e.1.out.2 ∈ S ∧ e.1.out.1 ∉ S) :=
+    mem_cutEdgeFinset_edge_iff G
+  have hT :
+      e ∈ G.cutEdgeFinset T ↔
+        (e.1.out.1 ∈ T ∧ e.1.out.2 ∉ T) ∨ (e.1.out.2 ∈ T ∧ e.1.out.1 ∉ T) :=
+    mem_cutEdgeFinset_edge_iff G
+  have hInter :
+      e ∈ G.cutEdgeFinset (S ∩ T) ↔
+        (e.1.out.1 ∈ S ∩ T ∧ e.1.out.2 ∉ S ∩ T) ∨
+          (e.1.out.2 ∈ S ∩ T ∧ e.1.out.1 ∉ S ∩ T) :=
+    mem_cutEdgeFinset_edge_iff G
+  have hUnion :
+      e ∈ G.cutEdgeFinset (S ∪ T) ↔
+        (e.1.out.1 ∈ S ∪ T ∧ e.1.out.2 ∉ S ∪ T) ∨
+          (e.1.out.2 ∈ S ∪ T ∧ e.1.out.1 ∉ S ∪ T) :=
+    mem_cutEdgeFinset_edge_iff G
+  have hDiff :
+      (e : Sym2 V) ∈ edgeFinsetBetween G (T \ S) (S \ T) ↔
+        (e.1.out.1 ∈ T \ S ∧ e.1.out.2 ∈ S \ T) ∨
+          (e.1.out.2 ∈ T \ S ∧ e.1.out.1 ∈ S \ T) :=
+    mem_edgeFinsetBetween_edge_iff G
+  by_cases huS : e.1.out.1 ∈ S <;> by_cases hvS : e.1.out.2 ∈ S <;>
+      by_cases huT : e.1.out.1 ∈ T <;> by_cases hvT : e.1.out.2 ∈ T
+  all_goals simp [hS, hT, hInter, hUnion, hDiff, huS, hvS, huT, hvT]
+
+/-- For any vertex sets `S` and `T`, the cut function satisfies the counting
+identity
+`|δ(S)| + |δ(T)| = |δ(S ∩ T)| + |δ(S ∪ T)| + 2 |(T \ S : S \ T)|`. -/
+theorem cutCard_add_eq_inter_union_add_two_mul_card_between
+    (S T : Set V) :
+    cutCard G S + cutCard G T =
+      cutCard G (S ∩ T) + cutCard G (S ∪ T) +
+        2 * (edgeFinsetBetween G (T \ S) (S \ T)).card := by
+  -- Count every term by summing the corresponding indicator over the edge coordinates of `G`.
+  calc
+    cutCard G S + cutCard G T
+      = (∑ e : G.edgeSet, if e ∈ G.cutEdgeFinset S then 1 else 0) +
+          ∑ e : G.edgeSet, if e ∈ G.cutEdgeFinset T then 1 else 0 := by
+          rw [cutCard_eq_sum_ite G S]
+          rw [cutCard_eq_sum_ite G T]
+    _ = ∑ e : G.edgeSet, ((if e ∈ G.cutEdgeFinset S then 1 else 0) + (if e ∈ G.cutEdgeFinset T then 1 else 0)) := by
+          rw [← Finset.sum_add_distrib]
+    _ = ∑ e : G.edgeSet,
+          ((if e ∈ G.cutEdgeFinset (S ∩ T) then 1 else 0) + (if e ∈ G.cutEdgeFinset (S ∪ T) then 1 else 0) +
+            2 * (if (e : Sym2 V) ∈ edgeFinsetBetween G (T \ S) (S \ T) then 1 else 0)) := by
+          apply Finset.sum_congr rfl
+          intro e _
+          have hcontrib :
+              (if e ∈ G.cutEdgeFinset S then 1 else 0) + (if e ∈ G.cutEdgeFinset T then 1 else 0) =
+                (if e ∈ G.cutEdgeFinset (S ∩ T) then 1 else 0) + (if e ∈ G.cutEdgeFinset (S ∪ T) then 1 else 0) +
+                  2 * (if (e : Sym2 V) ∈ edgeFinsetBetween G (T \ S) (S \ T) then 1 else 0) :=
+            edge_cut_contribution_identity G S T
+          simpa using hcontrib
+    _ = (∑ e : G.edgeSet, if e ∈ G.cutEdgeFinset (S ∩ T) then 1 else 0) +
+          (∑ e : G.edgeSet, if e ∈ G.cutEdgeFinset (S ∪ T) then 1 else 0) +
+            2 * ∑ e : G.edgeSet,
+              (if (e : Sym2 V) ∈ edgeFinsetBetween G (T \ S) (S \ T) then 1 else 0) := by
+          rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+    _ = cutCard G (S ∩ T) + cutCard G (S ∪ T) +
+          2 * (edgeFinsetBetween G (T \ S) (S \ T)).card := by
+          rw [← cutCard_eq_sum_ite G (S ∩ T)]
+          rw [← cutCard_eq_sum_ite G (S ∪ T)]
+          rw [← card_edgeFinsetBetween_eq_sum_ite G (T \ S) (S \ T)]
+
+/-- The cut cardinality of a finite graph is submodular. -/
+theorem cutCard_submodular : Submodular (cutCard G) := by
+  intro S T
+  change cutCard G (S ∩ T) + cutCard G (S ∪ T) ≤ cutCard G S + cutCard G T
+  -- The counting identity has a nonnegative correction term, so dropping it gives submodularity.
+  have hEq := cutCard_add_eq_inter_union_add_two_mul_card_between G S T
+  have hle :
+      cutCard G (S ∩ T) + cutCard G (S ∪ T) ≤
+        cutCard G (S ∩ T) + cutCard G (S ∪ T) +
+          2 * (edgeFinsetBetween G (T \ S) (S \ T)).card := by
+    exact Nat.le_add_right _ _
+  rw [← hEq] at hle
+  exact hle
+
+end FiniteVertexCuts
 
 /-- The edge boundary `δ(S)` of a vertex set `S`, realized as the edge set of `G.between S Sᶜ`. -/
 def cutEdgeSet (S : Set V) : Set (Sym2 V) :=

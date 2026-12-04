@@ -4,6 +4,7 @@ public import Mathlib.Data.EReal.Operations
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.Bounds.Image
+public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 import Mathlib.Data.EReal.Inv
 
@@ -71,6 +72,209 @@ lemma sInf_image_coe_eq_bot_of_not_bddBelow
   have hxrE : (x : EReal) < (r : EReal) := by
     simpa using hxr
   exact hxrE.trans hr_lt_q
+
+/-- The canonical order embedding of reals with bottom into the extended reals sends each real
+and bottom to the corresponding extended real. -/
+@[expose] def withBotRealEmbedding : WithBot ℝ ↪o EReal :=
+  (WithTop.coeOrderHom : ℝ ↪o WithTop ℝ).withBotMap
+
+/-- The `WithBot`-to-`EReal` embedding sends real values to the same
+real point in `EReal`. -/
+@[simp] lemma withBotRealEmbedding_coe (r : ℝ) :
+    withBotRealEmbedding (((r : ℝ) : WithBot ℝ)) = ((r : ℝ) : EReal) :=
+  rfl
+
+/-- The `WithBot`-to-`EReal` embedding preserves the bottom element. -/
+@[simp] lemma withBotRealEmbedding_bot :
+    withBotRealEmbedding (⊥ : WithBot ℝ) = (⊥ : EReal) :=
+  rfl
+
+/-- The order embedding from `WithBot ℝ` into `EReal` preserves the supremum of every
+nonempty bounded-above set. -/
+lemma withBotRealEmbedding_csSup
+    {S : Set (WithBot ℝ)}
+    (hS : S.Nonempty)
+    (hBdd : BddAbove S) :
+    withBotRealEmbedding (sSup S) = sSup (withBotRealEmbedding '' S) :=
+by
+  let R : Set ℝ := {r | ((r : ℝ) : WithBot ℝ) ∈ S}
+  by_cases hR : R.Nonempty
+  · have hRbdd : BddAbove R := by
+      rcases hBdd with ⟨u, hu⟩
+      rcases hR with ⟨r, hr⟩
+      have hur : ((r : ℝ) : WithBot ℝ) ≤ u := hu <| by simpa [R] using hr
+      rcases eq_or_ne u ⊥ with rfl | hu_ne_bot
+      · exact (WithBot.not_coe_le_bot r hur).elim
+      · rcases WithBot.ne_bot_iff_exists.mp hu_ne_bot with ⟨u', rfl⟩
+        refine ⟨u', ?_⟩
+        intro r hr
+        simpa [R] using hu hr
+    let T : Set (WithBot ℝ) := ((↑) : ℝ → WithBot ℝ) '' R
+    have hTne : T.Nonempty := by
+      rcases hR with ⟨r, hr⟩
+      exact ⟨(r : WithBot ℝ), ⟨r, hr, rfl⟩⟩
+    have hTsub : T ⊆ S := by
+      rintro _ ⟨r, hr, rfl⟩
+      simpa [R] using hr
+    have hTbdd : BddAbove T := by
+      rcases hBdd with ⟨u, hu⟩
+      refine ⟨u, ?_⟩
+      intro x hx
+      exact hu (hTsub hx)
+    have hSsub : S ⊆ insert (⊥ : WithBot ℝ) T := by
+      intro x hx
+      rcases eq_or_ne x ⊥ with rfl | hxbot
+      · simp [T]
+      · rcases WithBot.ne_bot_iff_exists.mp hxbot with ⟨r, rfl⟩
+        right
+        refine ⟨r, ?_, rfl⟩
+        simpa [R] using hx
+    have hTsSup : (sSup T : WithBot ℝ) = ((sSup R : ℝ) : WithBot ℝ) := by
+      refine le_antisymm ?_ ?_
+      · refine csSup_le hTne ?_
+        rintro _ ⟨r, hr, rfl⟩
+        exact_mod_cast le_csSup hRbdd hr
+      · have hsSupT_ne_bot : (sSup T : WithBot ℝ) ≠ (⊥ : WithBot ℝ) := by
+          rcases hR with ⟨r, hr⟩
+          have hmem : ((r : ℝ) : WithBot ℝ) ∈ T := ⟨r, hr, rfl⟩
+          have hle : ((r : ℝ) : WithBot ℝ) ≤ (sSup T : WithBot ℝ) := le_csSup hTbdd hmem
+          exact fun hbot ↦ WithBot.not_coe_le_bot r (hbot ▸ hle)
+        have hsup_le : sSup R ≤ (sSup T : WithBot ℝ).unbot hsSupT_ne_bot := by
+          refine csSup_le hR ?_
+          intro r hr
+          have hmem : ((r : ℝ) : WithBot ℝ) ∈ T := ⟨r, hr, rfl⟩
+          have hle : ((r : ℝ) : WithBot ℝ) ≤ (sSup T : WithBot ℝ) := le_csSup hTbdd hmem
+          simpa using hle
+        simpa using hsup_le
+    have hSsSup : (sSup S : WithBot ℝ) = ((sSup R : ℝ) : WithBot ℝ) := by
+      refine le_antisymm ?_ ?_
+      · have hleST : (sSup S : WithBot ℝ) ≤ (sSup T : WithBot ℝ) := by
+          refine csSup_le hS ?_
+          intro x hx
+          rcases eq_or_ne x ⊥ with rfl | hxbot
+          · rcases hR with ⟨r, hr⟩
+            exact bot_le.trans <| le_csSup hTbdd ⟨r, hr, rfl⟩
+          · rcases WithBot.ne_bot_iff_exists.mp hxbot with ⟨r, rfl⟩
+            have hrT : ((r : ℝ) : WithBot ℝ) ∈ T := ⟨r, by simpa [R] using hx, rfl⟩
+            exact le_csSup hTbdd hrT
+        calc
+          (sSup S : WithBot ℝ) ≤ (sSup T : WithBot ℝ) := hleST
+          _ = ((sSup R : ℝ) : WithBot ℝ) := hTsSup
+      · calc
+          ((sSup R : ℝ) : WithBot ℝ) = (sSup T : WithBot ℝ) := hTsSup.symm
+          _ ≤ (sSup S : WithBot ℝ) := by
+            refine csSup_le hTne ?_
+            intro x hx
+            exact le_csSup hBdd (hTsub hx)
+    let U : Set EReal := ((↑) : ℝ → EReal) '' R
+    have hUsub : U ⊆ withBotRealEmbedding '' S := by
+      rintro _ ⟨r, hr, rfl⟩
+      refine ⟨((r : ℝ) : WithBot ℝ), ?_, ?_⟩
+      · simpa [R] using hr
+      · simp
+    have hImageSub : withBotRealEmbedding '' S ⊆ insert (⊥ : EReal) U := by
+      rintro _ ⟨x, hx, rfl⟩
+      rcases eq_or_ne x ⊥ with rfl | hxbot
+      · simp
+      · rcases WithBot.ne_bot_iff_exists.mp hxbot with ⟨r, rfl⟩
+        right
+        refine ⟨r, ?_, by simp⟩
+        simpa [R] using hx
+    have hUsSup : sSup (withBotRealEmbedding '' S) = ((sSup R : ℝ) : EReal) := by
+      have hUsSup' : sSup U = ((sSup R : ℝ) : EReal) := by
+        refine le_antisymm ?_ ?_
+        · refine sSup_le ?_
+          rintro _ ⟨r, hr, rfl⟩
+          exact_mod_cast le_csSup hRbdd hr
+        · have hUbdd : BddAbove U := by
+            rcases hRbdd with ⟨u, hu⟩
+            refine ⟨(u : EReal), ?_⟩
+            rintro _ ⟨r, hr, rfl⟩
+            exact_mod_cast hu hr
+          have hsSupU_ne_bot : sSup U ≠ (⊥ : EReal) := by
+            rcases hR with ⟨r, hr⟩
+            have hmem : ((r : ℝ) : EReal) ∈ U := ⟨r, hr, rfl⟩
+            have hle : ((r : ℝ) : EReal) ≤ sSup U := le_sSup hmem
+            exact fun hbot ↦ (not_le_of_gt (EReal.bot_lt_coe r)) (hbot ▸ hle)
+          have hsSupU_ne_top : sSup U ≠ (⊤ : EReal) := by
+            rcases hRbdd with ⟨u, hu⟩
+            have hsup_le : sSup U ≤ (u : EReal) := by
+              refine sSup_le ?_
+              rintro _ ⟨r, hr, rfl⟩
+              exact_mod_cast hu hr
+            exact fun htop ↦ (EReal.coe_lt_top u).not_ge (htop ▸ hsup_le)
+          have hsup_le : sSup R ≤ (sSup U).toReal := by
+            refine csSup_le hR ?_
+            intro r hr
+            have hmem : ((r : ℝ) : EReal) ∈ U := ⟨r, hr, rfl⟩
+            have hle : ((r : ℝ) : EReal) ≤ sSup U := le_sSup hmem
+            exact EReal.toReal_le_toReal hle (EReal.coe_ne_bot r) hsSupU_ne_top
+          calc
+            ((sSup R : ℝ) : EReal) ≤ (((sSup U).toReal : ℝ) : EReal) := by
+              exact_mod_cast hsup_le
+            _ ≤ sSup U := EReal.coe_toReal_le hsSupU_ne_bot
+      refine le_antisymm ?_ ?_
+      · calc
+          sSup (withBotRealEmbedding '' S) ≤ sSup U :=
+            sSup_le_sSup_of_subset_insert_bot (α := EReal) hImageSub
+          _ = ((sSup R : ℝ) : EReal) := hUsSup'
+      · calc
+          ((sSup R : ℝ) : EReal) = sSup U := hUsSup'.symm
+          _ ≤ sSup (withBotRealEmbedding '' S) := by
+            refine sSup_le ?_
+            intro x hx
+            exact le_sSup (hUsub hx)
+    rw [hSsSup, hUsSup]
+    simp
+  · have hbot : (⊥ : WithBot ℝ) ∈ S := by
+      rcases hS with ⟨x, hx⟩
+      rcases eq_or_ne x ⊥ with rfl | hxbot
+      · simpa using hx
+      · rcases WithBot.ne_bot_iff_exists.mp hxbot with ⟨r, rfl⟩
+        exfalso
+        apply hR
+        exact ⟨r, by simpa [R] using hx⟩
+    have hSeq : S = ({⊥} : Set (WithBot ℝ)) := by
+      refine Set.Subset.antisymm ?_ ?_
+      · intro x hx
+        rcases eq_or_ne x ⊥ with rfl | hxbot
+        · simp
+        · rcases WithBot.ne_bot_iff_exists.mp hxbot with ⟨r, rfl⟩
+          exfalso
+          apply hR
+          exact ⟨r, by simpa [R] using hx⟩
+      · intro x hx
+        simpa [Set.mem_singleton_iff.mp hx] using hbot
+    have hImageEq : withBotRealEmbedding '' S = ({(⊥ : EReal)} : Set EReal) := by
+      rw [hSeq]
+      ext z
+      simp
+    rw [hImageEq, hSeq]
+    simp
+
+/-- A real upper bound on the sum of two extended reals distinct from `⊥` splits
+into real upper bounds on the summands whose sum is the given bound. -/
+lemma exists_real_split_of_add_le_coe {a b : EReal} {μ : ℝ}
+    (ha_bot : a ≠ ⊥) (hb_bot : b ≠ ⊥) (hab : a + b ≤ (μ : EReal)) :
+    ∃ μ₁ μ₂ : ℝ, a ≤ (μ₁ : EReal) ∧ b ≤ (μ₂ : EReal) ∧ μ₁ + μ₂ = μ := by
+  have ha_top : a ≠ ⊤ := by
+    intro ha
+    rw [ha, EReal.top_add_of_ne_bot hb_bot] at hab
+    exact EReal.coe_ne_top μ (top_unique hab)
+  have hb_top : b ≠ ⊤ := by
+    intro hb
+    rw [hb, EReal.add_top_of_ne_bot ha_bot] at hab
+    exact EReal.coe_ne_top μ (top_unique hab)
+  have ha_coe := EReal.coe_toReal ha_top ha_bot
+  have hb_coe := EReal.coe_toReal hb_top hb_bot
+  have hab_real : b.toReal + a.toReal ≤ μ := by
+    apply EReal.coe_le_coe_iff.mp
+    rw [EReal.coe_add, ha_coe, hb_coe, add_comm]
+    exact hab
+  refine ⟨a.toReal, μ - a.toReal, ha_coe.ge, ?_,
+    (add_comm _ _).trans (_root_.sub_add_cancel μ a.toReal)⟩
+  rw [← hb_coe]
+  exact EReal.coe_le_coe_iff.mpr ((_root_.le_sub_iff_add_le).2 hab_real)
 
 end EReal
 
@@ -210,3 +414,52 @@ lemma sInf_coe_image_eq_sInf_real {A : Set ℝ} (hne : A.Nonempty) (hbdd : BddBe
       EReal.coe_toReal hnot_top hnot_bot
     simpa [hcoe_eq] using hcoe
   exact le_antisymm hge hle
+
+/-- Two `EReal` values are equal if they have the same real upper bounds. -/
+lemma EReal.eq_of_forall_le_coe_iff {a b : EReal}
+    (h : ∀ μ : Real, a ≤ (μ : EReal) ↔ b ≤ (μ : EReal)) : a = b := by
+  apply le_antisymm
+  · apply le_of_not_gt
+    intro hab
+    obtain ⟨μ, hbμ, hμa⟩ := EReal.exists_between_coe_real hab
+    exact hμa.not_ge ((h μ).2 hbμ.le)
+  · apply le_of_not_gt
+    intro hba
+    obtain ⟨μ, haμ, hμb⟩ := EReal.exists_between_coe_real hba
+    exact hμb.not_ge ((h μ).1 haμ.le)
+
+/-- Coercion commutes with `sSup` for a nonempty, bounded-above set of reals. -/
+lemma EReal.sSup_coe_image_eq_sSup_real (S : Set ℝ) (hne : S.Nonempty) (hbdd : BddAbove S) :
+    sSup ((fun r : ℝ => (r : EReal)) '' S) = ((sSup S : ℝ) : EReal) := by
+  refine EReal.eq_of_forall_le_coe_iff ?_
+  intro μ
+  have hSup_le :
+      sSup ((fun r : ℝ => (r : EReal)) '' S) ≤ (μ : EReal) ↔ ∀ r ∈ S, r ≤ μ := by
+    constructor
+    · intro h r hr
+      have hr' : ((r : ℝ) : EReal) ∈ ((fun r : ℝ => (r : EReal)) '' S) := ⟨r, hr, rfl⟩
+      have : ((r : ℝ) : EReal) ≤ (μ : EReal) := le_trans (le_sSup hr') h
+      exact (EReal.coe_le_coe_iff.1 this)
+    · intro h
+      refine sSup_le ?_
+      rintro y ⟨r, hr, rfl⟩
+      exact EReal.coe_le_coe_iff.2 (h r hr)
+  have hcsSup_le : (sSup S ≤ μ) ↔ (∀ r ∈ S, r ≤ μ) :=
+    (csSup_le_iff (s := S) (a := μ) hbdd hne)
+  calc
+    sSup ((fun r : ℝ => (r : EReal)) '' S) ≤ (μ : EReal) ↔ ∀ r ∈ S, r ≤ μ := hSup_le
+    _ ↔ sSup S ≤ μ := by simpa using hcsSup_le.symm
+    _ ↔ ((sSup S : ℝ) : EReal) ≤ (μ : EReal) := by
+      simp
+
+/-- The strictly positive real numbers have infimum zero in the extended reals. -/
+lemma sInf_pos_real_eq_zero :
+    let S : Set EReal := {μ | ∃ t : ℝ, 0 < t ∧ μ = (t : EReal)}
+    sInf S = (0 : EReal) := by
+  have hset : {μ : EReal | ∃ t : ℝ, 0 < t ∧ μ = (t : EReal)} =
+      (fun t : ℝ => (t : EReal)) '' Set.Ioi 0 := by
+    ext μ
+    exact exists_congr fun t => and_congr_right fun _ => eq_comm
+  dsimp only
+  rw [hset, sInf_coe_image_eq_sInf_real (Set.nonempty_Ioi) ⟨0, fun _ h => le_of_lt h⟩,
+    csInf_Ioi, EReal.coe_zero]

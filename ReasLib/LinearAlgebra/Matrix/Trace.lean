@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import ReasLib.Analysis.Matrix.Frobenius
 import Mathlib.Tactic.Ring
@@ -67,5 +69,15 @@ lemma trace_reindex
   classical
   rw [Fintype.sum_equiv e]
   simp [Matrix.reindex_apply]
+
+/-- After complexification, the trace equals the sum of the
+eigenvalues counted with multiplicity. -/
+theorem trace_ofReal_eq_sum_roots_charpoly_map {n : Type} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) :
+    ((Matrix.trace A : ℝ) : ℂ) =
+      (A.map (algebraMap ℝ ℂ)).charpoly.roots.sum := by
+  change algebraMap ℝ ℂ (Matrix.trace A) = _
+  rw [AddMonoidHom.map_trace]
+  exact Matrix.trace_eq_sum_roots_charpoly _
 
 end Matrix

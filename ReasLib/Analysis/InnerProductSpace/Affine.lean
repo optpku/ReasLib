@@ -34,6 +34,17 @@ theorem continuous_innerProd_sub (L : H →L[ℝ] K) (r : K) (u : H) (ρ : ℝ) 
   rw [← hA]
   exact (innerProdAffine L r u ρ).continuous
 
+/-- The shifted pair `(⟪x, u⟫_ℝ - ρ, L x - r)` splits into the product of the inner
+functional and `L` evaluated at `x -ᵥ 0`, translated by the value of the pair at zero. -/
+theorem innerProd_sub_eq_innerSL_vadd
+    (L : H →L[ℝ] K) (r : K) (u : H) (ρ : ℝ) :
+    ∀ x : H,
+      (fun y : H ↦ (⟪y, u⟫_ℝ - ρ, L y - r)) x =
+        (((innerSL ℝ u).toLinearMap.prod L.toLinearMap) (x -ᵥ (0 : H))) +ᵥ
+          (fun y : H ↦ (⟪y, u⟫_ℝ - ρ, L y - r)) 0 := by
+  intro x
+  simp [vsub_eq_sub, vadd_eq_add, LinearMap.prod_apply, sub_eq_add_neg, real_inner_comm x u]
+
 /-- The shifted inner-product and linear map splits into the product linear part, evaluated
 at `x -ᵥ 0`, and its value at the origin. -/
 theorem innerProd_sub_eq_linear_vadd [CompleteSpace H]

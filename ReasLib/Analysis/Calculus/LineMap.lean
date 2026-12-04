@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -17,7 +18,78 @@ noncomputable section
 
 universe u
 
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The second iterated derivative of an affine line map vanishes. -/
+lemma iteratedDerivTwoLineMap
+    {x y : E} (t : ℝ) :
+    iteratedDeriv 2 (AffineMap.lineMap x y : ℝ → E) t = 0 := by
+  -- The first derivative of the affine line map is constant, so its derivative vanishes.
+  rw [iteratedDeriv_succ, iteratedDeriv_one]
+  have hconst : deriv (AffineMap.lineMap x y : ℝ → E) = fun _ : ℝ ↦ y - x := by
+    funext s
+    exact (AffineMap.hasDerivAt_lineMap (a := x) (b := y) (x := s)).deriv
+  rw [hconst]
+  exact (hasDerivAt_const t (c := y - x)).deriv
+
+/-- At every parameter of the closed unit interval, the second within derivative of a scalar
+affine pullback equals the Hessian at the image evaluated twice on the segment direction, provided
+the function is twice continuously differentiable at that image. -/
+lemma AffineMap.iteratedDerivWithin_two_comp_lineMap
+    {f : E → ℝ} {a b : E} {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
+    (hf : ContDiffAt ℝ 2 f (AffineMap.lineMap a b t)) :
+    iteratedDerivWithin 2 (fun s : ℝ ↦ f (AffineMap.lineMap a b s)) (Set.Icc (0 : ℝ) 1) t =
+      iteratedFDeriv ℝ 2 f (AffineMap.lineMap a b t) ![b - a, b - a] := by
+  have hline : ContDiffAt ℝ 2 (AffineMap.lineMap a b : ℝ → E) t :=
+    (AffineMap.contDiff_lineMap a b).contDiffAt
+  change iteratedDerivWithin 2 (f ∘ AffineMap.lineMap a b) (Set.Icc (0 : ℝ) 1) t = _
+  rw [iteratedDerivWithin_eq_iteratedDeriv uniqueDiffOn_Icc_zero_one (hf.comp t hline) ht,
+    iteratedDeriv_vcomp_two (𝕜 := ℝ) hf hline, iteratedDerivTwoLineMap, map_zero, add_zero]
+  have hvec : (fun _ : Fin 2 ↦ deriv (AffineMap.lineMap a b : ℝ → E) t) =
+      ![b - a, b - a] := by
+    funext i
+    rw [(AffineMap.hasDerivAt_lineMap (a := a) (b := b) (x := t)).deriv]
+    fin_cases i <;> rfl
+  rw [hvec]
+
+end
+
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+omit [CompleteSpace E] in
+/-- The affine trace `s ↦ x + s • (α • d)` has constant derivative `α • d`. -/
+lemma AffineMap.hasDerivAt_add_smul (x d : E) (α t : ℝ) :
+    HasDerivAt (fun s : ℝ ↦ x + s • (α • d)) (α • d) t := by
+  have hline : (lineMap x (x + α • d) : ℝ → E) = fun s ↦ x + s • (α • d) := by
+    funext s
+    rw [lineMap_apply_module', add_sub_cancel_left, add_comm]
+  simpa only [hline, add_sub_cancel_left] using
+    (hasDerivAt_lineMap (𝕜 := ℝ) (a := x) (b := x + α • d) (x := t))
+
+omit [CompleteSpace E] in
+/-- The affine trace along a scaled direction is twice continuously differentiable. -/
+lemma AffineMap.contDiff_add_smul (x d : E) (α : ℝ) :
+    ContDiff ℝ 2 (fun t : ℝ ↦ x + t • (α • d)) := by
+  have hline : (lineMap x (x + α • d) : ℝ → E) = fun t ↦ x + t • (α • d) := by
+    funext t
+    rw [lineMap_apply_module', add_sub_cancel_left, add_comm]
+  simpa only [hline] using (contDiff_lineMap (𝕜 := ℝ) (n := 2) x (x + α • d))
+
+omit [CompleteSpace E] in
+/-- If the segment from `x` to `x + α • d` lies in `D`, the affine trace along the scaled
+direction maps the closed unit interval into `D`. -/
+lemma AffineMap.mapsTo_unitInterval_add_smul
+    {D : Set E} (x d : E) (α : ℝ)
+    (h_segment : segment ℝ x (x + α • d) ⊆ D) :
+    Set.MapsTo (fun t : ℝ ↦ x + t • (α • d)) (Set.uIcc (0 : ℝ) 1) D := by
+  intro t ht
+  apply h_segment
+  rw [segment_eq_image_lineMap]
+  refine ⟨t, ?_, ?_⟩
+  · simpa only [Set.uIcc_of_le zero_le_one] using ht
+  · rw [lineMap_apply_module', add_sub_cancel_left, add_comm]
 
 omit [CompleteSpace E] in
 /-- Composing a twice continuously differentiable function with the affine parametrization of a
@@ -64,19 +136,6 @@ lemma segmentPullbackDerivWithinZero
   -- Convert the Fréchet derivative into the gradient pairing.
   rw [hderiv.derivWithin hu, ← inner_gradient_left
     (𝕜 := ℝ) (f := f) (x := x) (y := y - x)]
-
-omit [CompleteSpace E] in
-/-- The second iterated derivative of an affine line map vanishes. -/
-lemma iteratedDerivTwoLineMap
-    {x y : E} (t : ℝ) :
-    iteratedDeriv 2 (AffineMap.lineMap x y : ℝ → E) t = 0 := by
-  -- The first derivative of the affine line map is constant, so its derivative vanishes.
-  rw [iteratedDeriv_succ, iteratedDeriv_one]
-  have hconst : deriv (AffineMap.lineMap x y : ℝ → E) = fun _ : ℝ ↦ y - x := by
-    funext s
-    exact (AffineMap.hasDerivAt_lineMap (a := x) (b := y) (x := s)).deriv
-  rw [hconst]
-  exact (hasDerivAt_const t (c := y - x)).deriv
 
 omit [CompleteSpace E] in
 /-- At an interior parameter of an affine segment, the second derivative of the pullback of a

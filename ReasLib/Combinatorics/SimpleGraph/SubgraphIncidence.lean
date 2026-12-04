@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -63,3 +64,136 @@ lemma sum_edgeIncidenceVector
     _ = Fintype.card M.edgeSet := hfilter
 
 end SimpleGraph.Subgraph
+
+namespace SimpleGraph
+
+open scoped BigOperators Classical
+
+variable {V : Type*}
+
+noncomputable section
+
+section
+variable (G : SimpleGraph V) [Fintype V]
+
+/-- The edge coordinates of the subgraph induced on `U`. -/
+@[expose] def inducedEdgeCoordFinset (U : Set V) : Finset G.edgeSet :=
+  Finset.univ.filter fun e ↦ (e : Sym2 V) ∈ ((⊤ : G.Subgraph).induce U).edgeSet
+
+/-- Membership in `G.inducedEdgeCoordFinset U` is induced-edge membership. -/
+theorem mem_inducedEdgeCoordFinset_iff {U : Set V} {e : G.edgeSet} :
+    e ∈ G.inducedEdgeCoordFinset U ↔ (e : Sym2 V) ∈ ((⊤ : G.Subgraph).induce U).edgeSet := by
+  simp [inducedEdgeCoordFinset]
+
+end
+
+variable {G : SimpleGraph V}
+
+/-- The edges of a subgraph `H` correspond bijectively to the edges of
+`G` that lie in `H`. -/
+lemma Subgraph.card_edgeSet_subtype_eq [Fintype V] (H : G.Subgraph) :
+    Fintype.card {e : G.edgeSet // e.1 ∈ H.edgeSet} = Fintype.card H.edgeSet := by
+  classical
+  refine Fintype.card_congr ?_
+  refine
+    { toFun := fun e ↦ ⟨e.1.1, e.2⟩
+      invFun := fun e ↦ ⟨⟨e.1, H.edgeSet_subset e.2⟩, e.2⟩
+      left_inv := ?_
+      right_inv := ?_ }
+  · intro e
+    cases e
+    rfl
+  · intro e
+    cases e
+    rfl
+
+/-- The edge set of `T.induce S` is exactly the intersection of the
+edges of `T` with the edges whose endpoints both lie in `S`. -/
+lemma Subgraph.induce_edgeSet_eq_inter_induce_top (T : G.Subgraph) (S : Set V) :
+    (T.induce S).edgeSet = T.edgeSet ∩ ((⊤ : G.Subgraph).induce S).edgeSet := by
+  -- On each edge, membership means being an edge of `T` whose endpoints both lie in `S`.
+  ext e
+  induction e using Sym2.ind with
+  | h u v =>
+      simp only [SimpleGraph.Subgraph.mem_edgeSet, Set.mem_inter_iff, SimpleGraph.Subgraph.induce]
+      constructor
+      · rintro ⟨hu, hv, huv⟩
+        exact ⟨huv, hu, hv, T.adj_sub huv⟩
+      · rintro ⟨huv, hu, hv, _⟩
+        exact ⟨hu, hv, huv⟩
+
+/-- Summing a subgraph incidence vector over the ambient edges induced by a vertex subset of
+a finite graph counts the induced edges of the subgraph. -/
+lemma Subgraph.sum_edgeIncidenceVector_induced [Fintype V]
+    (T : G.Subgraph) (S : Finset V) :
+    Finset.sum (G.inducedEdgeCoordFinset (S : Set V)) (fun e ↦ T.edgeIncidenceVector ℝ e) =
+      Fintype.card ((T.induce (S : Set V)).edgeSet) := by
+  classical
+  calc
+    Finset.sum (G.inducedEdgeCoordFinset (S : Set V)) (fun e ↦ T.edgeIncidenceVector ℝ e)
+        = ∑ e : G.edgeSet,
+            if e.1 ∈ ((⊤ : G.Subgraph).induce (S : Set V)).edgeSet then
+              T.edgeIncidenceVector ℝ e
+            else 0 := by
+              rw [SimpleGraph.inducedEdgeCoordFinset, Finset.sum_filter]
+    _ = ∑ e : G.edgeSet, if e.1 ∈ (T.induce (S : Set V)).edgeSet then (1 : ℝ) else 0 := by
+          refine Finset.sum_congr rfl ?_
+          intro e he
+          have hmem :
+              e.1 ∈ (T.induce (S : Set V)).edgeSet ↔
+                e.1 ∈ ((⊤ : G.Subgraph).induce (S : Set V)).edgeSet ∧ e.1 ∈ T.edgeSet := by
+            rw [T.induce_edgeSet_eq_inter_induce_top (S : Set V)]
+            simp [and_comm]
+          by_cases hS : e.1 ∈ ((⊤ : G.Subgraph).induce (S : Set V)).edgeSet
+          · by_cases hT : e.1 ∈ T.edgeSet
+            · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, hS, hT, hmem]
+            · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, hS, hT, hmem]
+          · simp [hS, hmem]
+    _ = Fintype.card ((T.induce (S : Set V)).edgeSet) := by
+          simpa only [Subgraph.edgeIncidenceVector_apply] using
+            (T.induce (S : Set V)).sum_edgeIncidenceVector
+
+/-- A real subgraph incidence vector is coordinatewise nonnegative. -/
+lemma Subgraph.edgeIncidenceVector_nonneg (T : G.Subgraph) :
+    ∀ e : G.edgeSet, 0 ≤ T.edgeIncidenceVector ℝ e := by
+  -- Each coordinate is either `0` or `1`.
+  intro e
+  by_cases h : e.1 ∈ T.edgeSet
+  · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, h]
+  · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, h]
+
+/-- An edge of a finite graph is induced by the complement of a connected component exactly
+when it is not induced by the component. -/
+lemma ConnectedComponent.induced_compl_mem_iff_not_mem [Fintype V]
+    (C : G.ConnectedComponent) {e : G.edgeSet} :
+    e ∈ G.inducedEdgeCoordFinset (((Finset.univ \ C.supp.toFinset : Finset V) : Set V)) ↔
+      e ∉ G.inducedEdgeCoordFinset (C.supp.toFinset : Set V) := by
+  classical
+  rcases e with ⟨e, he⟩
+  induction e using Sym2.ind with
+  | h u v =>
+      have hadj : G.Adj u v := by
+        simpa using he
+      have hiff := C.mem_supp_congr_adj hadj
+      by_cases hu : u ∈ C.supp
+      · have hv : v ∈ C.supp := hiff.mp hu
+        simp [SimpleGraph.inducedEdgeCoordFinset, hu, hv, hadj]
+      · have hv : v ∉ C.supp := by
+          intro hv
+          exact hu (hiff.mpr hv)
+        simp [SimpleGraph.inducedEdgeCoordFinset, hu, hv, hadj]
+
+/-- A real subgraph incidence vector is the coordinatewise cast of an integer vector. -/
+lemma Subgraph.edgeIncidenceVector_mem_integerRange (T : G.Subgraph) :
+    T.edgeIncidenceVector ℝ ∈
+      Set.range (fun z : G.edgeSet → ℤ ↦ Int.cast ∘ z) := by
+  refine ⟨fun e ↦ if e.1 ∈ T.edgeSet then 1 else 0, ?_⟩
+  -- Each incidence coordinate is exactly the cast of the corresponding `0/1` indicator.
+  funext e
+  by_cases he : e.1 ∈ T.edgeSet
+  · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, he]
+  · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, he]
+
+end
+
+end SimpleGraph

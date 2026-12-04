@@ -10,14 +10,17 @@ import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 public section
 
-open MeasureTheory
+open Filter MeasureTheory
 open scoped ENNReal Topology NNReal
 
 noncomputable section
@@ -668,5 +671,102 @@ lemma levyKhinchinExponentWithCentering_changeCentering
           (((b * t : ℝ) : ℂ) * Complex.I) +
           ∫ x : ℝ, kernel x ∂ν := by
             rw [hcancel]
+
+/-- Every Lévy--Khintchin exponent vanishes at the origin. -/
+lemma levyKhinchinExponent_zero (τ : LevyKhinchinTriple) :
+    levyKhinchinExponent τ 0 = 0 := by
+  -- Proof comment: the quadratic, linear, and jump terms all vanish at frequency `0`.
+  simp [levyKhinchinExponent, levyKhinchinExponentWithCentering]
+
+/-- For each jump size, the canonical jump kernel is continuous in frequency. -/
+private lemma continuous_levyKhinchinJumpKernel_freq (x : ℝ) :
+    Continuous (fun t : ℝ ↦ levyKhinchinJumpKernel t x) := by
+  -- Proof comment: for fixed `x`, the kernel is an explicit combination of continuous scalar and
+  -- exponential functions of `t`.
+  unfold levyKhinchinJumpKernel
+  fun_prop
+
+/-- The Lévy–Khintchine exponent of a canonical triple is continuous in frequency. -/
+lemma continuous_levyKhinchinExponent
+    {τ : LevyKhinchinTriple} (hτ : IsCanonicalTriple τ) :
+    Continuous (levyKhinchinExponent τ) := by
+  refine continuous_iff_continuousAt.2 ?_
+  intro t₀
+  let M : ℝ := max (3 * (|t₀| + 1) ^ (2 : ℕ)) 2
+  have hτMeasure : IsCanonicalMeasure τ.ν := hτ.isCanonicalMeasure
+  have hboundInt :
+      Integrable (fun x : ℝ ↦ M * min (x ^ (2 : ℕ)) 1) τ.ν := by
+    -- Proof comment: on a unit neighborhood of `t₀`, one fixed quadratic bound controls all
+    -- nearby jump kernels.
+    simpa [M, mul_comm, mul_left_comm, mul_assoc] using
+      hτMeasure.integrable_sq_min_one.const_mul M
+  have hkernel :
+      ContinuousAt (fun t : ℝ ↦ ∫ x : ℝ, levyKhinchinJumpKernel t x ∂τ.ν) t₀ := by
+    have hmeas :
+        ∀ᶠ t : ℝ in 𝓝 t₀,
+          AEStronglyMeasurable (levyKhinchinJumpKernel t) τ.ν := by
+      exact Filter.Eventually.of_forall fun t ↦
+        (measurable_levyKhinchinJumpKernel t).aestronglyMeasurable
+    have hbound :
+        ∀ᶠ t : ℝ in 𝓝 t₀, ∀ᵐ x ∂τ.ν,
+          ‖levyKhinchinJumpKernel t x‖ ≤ M * min (x ^ (2 : ℕ)) 1 := by
+      filter_upwards [Metric.ball_mem_nhds t₀ zero_lt_one] with t ht
+      have ht_dist : |t - t₀| < 1 := by
+        simpa [Metric.mem_ball, Real.dist_eq, abs_sub_comm] using ht
+      have ht_abs : |t| ≤ |t₀| + 1 := by
+        have htriangle : abs (|t| - |t₀|) ≤ |t - t₀| := abs_abs_sub_abs_le_abs_sub _ _
+        rcases abs_le.mp htriangle with ⟨hneg, hpos⟩
+        linarith
+      have hM :
+          max (3 * |t| ^ (2 : ℕ)) 2 ≤ M := by
+        dsimp [M]
+        have hsq : |t| ^ (2 : ℕ) ≤ (|t₀| + 1) ^ (2 : ℕ) := by
+          nlinarith [ht_abs, abs_nonneg t, show 0 ≤ |t₀| + 1 by positivity]
+        exact max_le_max (by gcongr) le_rfl
+      filter_upwards with x
+      exact (norm_levyKhinchinJumpKernel_le t x).trans <|
+        mul_le_mul_of_nonneg_right hM (by positivity)
+    have hlim :
+        ∀ᵐ x ∂τ.ν,
+          Tendsto (fun t : ℝ ↦ levyKhinchinJumpKernel t x) (𝓝 t₀)
+            (𝓝 (levyKhinchinJumpKernel t₀ x)) := by
+      filter_upwards with x
+      exact (continuous_levyKhinchinJumpKernel_freq x).continuousAt.tendsto
+    have htendsto :
+        Tendsto (fun t : ℝ ↦ ∫ x : ℝ, levyKhinchinJumpKernel t x ∂τ.ν)
+          (𝓝 t₀) (𝓝 (∫ x : ℝ, levyKhinchinJumpKernel t₀ x ∂τ.ν)) := by
+      exact
+        tendsto_integral_filter_of_dominated_convergence
+          (fun x ↦ M * min (x ^ (2 : ℕ)) 1) hmeas hbound hboundInt hlim
+    simpa [ContinuousAt] using htendsto
+  have hpoly :
+      ContinuousAt
+        (fun t : ℝ ↦
+          (((-(τ.sigma2 / 2) * t ^ (2 : ℕ) : ℝ) : ℂ)) +
+            (((τ.b * t : ℝ) : ℂ) * Complex.I)) t₀ := by
+    -- Proof comment: the Gaussian and drift contributions are explicit polynomial functions of
+    -- the frequency variable.
+    have hQuad :
+        Continuous
+          (fun t : ℝ ↦ (((-(τ.sigma2 / 2) * t ^ (2 : ℕ) : ℝ) : ℂ))) := by
+      continuity
+    have hDrift :
+        Continuous
+          (fun t : ℝ ↦ (((τ.b * t : ℝ) : ℂ) * Complex.I)) := by
+      continuity
+    exact hQuad.continuousAt.add hDrift.continuousAt
+  -- Proof comment: continuity of the full exponent is the sum of the explicit polynomial part and
+  -- the dominated-convergence continuity of the jump integral.
+  have hsum :
+      ContinuousAt
+        (fun t : ℝ ↦
+          (((-(τ.sigma2 / 2) * t ^ (2 : ℕ) : ℝ) : ℂ)) +
+            (((τ.b * t : ℝ) : ℂ) * Complex.I) +
+            ∫ x : ℝ, levyKhinchinJumpKernel t x ∂τ.ν) t₀ := by
+    exact hpoly.add hkernel
+  change ContinuousAt
+    (fun t : ℝ ↦ levyKhinchinExponentWithCentering
+      τ.sigma2 τ.b τ.ν levyKhinchinCanonicalCentering t) t₀
+  exact hsum
 
 end MeasureTheory.ProbabilityMeasure

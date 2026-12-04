@@ -1,6 +1,11 @@
 module
 
 public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.LinearAlgebra.Dimension.Constructions
 
 public section
 
@@ -45,5 +50,112 @@ theorem helly_theorem_empty_subfamily {h : ℕ}
   obtain ⟨s, _, hs_card, hs_empty⟩ :=
     exists_empty_subfamily_of_card_ge F Finset.univ h_card' (fun i _ ↦ h_convex i) h_empty'
   exact ⟨s, hs_card, hs_empty⟩
+
+private lemma singleton_intersection_nonempty
+    {ι : Type*} [DecidableEq ι] (J : ι → Set ℝ)
+    (hpair : ∀ i j : ι, (J i ∩ J j).Nonempty)
+    (i : ι) :
+    (⋂ j ∈ ({i} : Finset ι), J j).Nonempty := by
+  -- A singleton intersection is just `J i`, and `hpair i i` provides a point of `J i`.
+  simpa using hpair i i
+
+private lemma pair_intersection_nonempty
+    {ι : Type*} [DecidableEq ι] (J : ι → Set ℝ)
+    (hpair : ∀ i j : ι, (J i ∩ J j).Nonempty)
+    (i j : ι) :
+    (⋂ k ∈ ({i, j} : Finset ι), J k).Nonempty := by
+  -- Simplifying the finite intersection over `{i, j}` recovers `J i ∩ J j`.
+  simpa [Set.inter_assoc, Set.inter_left_comm, Set.inter_comm] using hpair i j
+
+private lemma small_intersection_nonempty
+    {ι : Type*} (J : ι → Set ℝ)
+    (hpair : ∀ i j : ι, (J i ∩ J j).Nonempty) :
+    ∀ s : Finset ι, s.card ≤ 2 → (⋂ i ∈ s, J i).Nonempty := by
+  classical
+  intro s hs
+  -- Split the cardinality bound into the only possible cases `0`, `1`, and `2`.
+  have hs_cases : s.card = 0 ∨ s.card = 1 ∨ s.card = 2 := by
+    omega
+  rcases hs_cases with hs_zero | hs_one | hs_two
+  · -- The empty subfamily intersects to `univ`.
+    simpa [Finset.card_eq_zero.mp hs_zero]
+  · -- Rewrite the singleton subfamily and invoke the dedicated helper.
+    rcases Finset.card_eq_one.mp hs_one with ⟨i, rfl⟩
+    exact singleton_intersection_nonempty J hpair i
+  · -- Rewrite the two-point subfamily and use pairwise intersection.
+    rcases Finset.card_eq_two.mp hs_two with ⟨i, j, hij, rfl⟩
+    exact pair_intersection_nonempty J hpair i j
+
+end ReasLib.Analysis.Convex
+
+/-- A finite family of order-connected real sets has nonempty total intersection if every
+pair has nonempty intersection, including each set paired with itself. -/
+theorem Set.OrdConnected.nonempty_iInter_of_inter_nonempty
+    {ι : Type*} [Finite ι] (J : ι → Set ℝ)
+    (hJ : ∀ i, Set.OrdConnected (J i))
+    (hpair : ∀ i j : ι, (J i ∩ J j).Nonempty) :
+    (⋂ i, J i).Nonempty := by
+  classical
+  have hConvex : ∀ i : ι, Convex ℝ (J i) := by
+    -- Order-connected subsets of `ℝ` are convex.
+    intro i
+    exact (hJ i).convex
+  let indices := (Set.finite_univ (α := ι)).toFinset
+  have hHelly :
+      (⋂ i ∈ indices, J i).Nonempty := by
+    -- Helly reduces the global intersection to intersections of subfamilies of size at most two.
+    refine Convex.helly_theorem' (𝕜 := ℝ) (E := ℝ)
+      (F := J) (s := indices) ?_ ?_
+    · intro i hi
+      exact hConvex i
+    · intro s hs_sub hs_card
+      exact ReasLib.Analysis.Convex.small_intersection_nonempty J hpair s (by simpa using hs_card)
+  -- The finite intersection over `Finset.univ` is the same as the total indexed intersection.
+  simpa [indices] using hHelly
+
+namespace ReasLib.Analysis.Convex
+
+/-- If the affine-feasible block is empty, Helly already extracts a
+subfamily of at most `n + 1` affine constraints with empty common nonpositive sublevel set. -/
+theorem exists_small_infeasible_affine_subfamily
+    {n : ℕ} {I : Type*}
+    (f : I → (Fin n → ℝ) → EReal)
+    (I0 : Finset I)
+    (hAffine :
+      ∀ i : I, i ∈ I0 →
+        ∃ a : AffineMap ℝ (Fin n → ℝ) ℝ, ∀ x : Fin n → ℝ, f i x = (a x : EReal))
+    (hAempty :
+      ({x : Fin n → ℝ | ∀ i : I, i ∈ I0 → f i x ≤ (0 : EReal)} : Set (Fin n → ℝ)) = ∅) :
+    ∃ m : ℕ, m ≤ n + 1 ∧
+      ∃ idx : Fin m → {i : I // i ∈ I0}, Function.Injective idx ∧
+        ¬ ∃ x : Fin n → ℝ, ∀ j : Fin m, f (idx j).1 x ≤ (0 : EReal) := by
+  classical
+  let C : I → Set (Fin n → ℝ) := fun i => {x | f i x ≤ (0 : EReal)}
+  have hConvex : ∀ i ∈ I0, Convex ℝ (C i) := by
+    intro i hi
+    obtain ⟨a, ha⟩ := hAffine i hi
+    simpa [C, Set.preimage, ha] using (convex_Iic (𝕜 := ℝ) (0 : ℝ)).affine_preimage a
+  have hEmpty : ¬ (⋂ i ∈ I0, C i).Nonempty := by
+    rintro ⟨x, hx⟩
+    have hx' : x ∈ {x : Fin n → ℝ | ∀ i : I, i ∈ I0 → f i x ≤ (0 : EReal)} := by
+      simpa [C] using hx
+    simp [hAempty] at hx'
+  have hSmall : ∃ s : Finset I, s ⊆ I0 ∧ s.card ≤ n + 1 ∧
+      ¬ (⋂ i ∈ s, C i).Nonempty := by
+    by_contra! h
+    apply hEmpty
+    refine Convex.helly_theorem' hConvex fun s hs hcard => h s hs ?_
+    simpa [Module.finrank_fin_fun] using hcard
+  obtain ⟨s, hs, hcard, hgap⟩ := hSmall
+  let e := s.equivFin.symm
+  refine ⟨s.card, hcard, fun j => ⟨(e j).val, hs (e j).property⟩, ?_, ?_⟩
+  · intro j k hjk
+    exact e.injective (Subtype.ext (congrArg (fun i : {i : I // i ∈ I0} => i.val) hjk))
+  · rintro ⟨x, hx⟩
+    apply hgap
+    refine ⟨x, ?_⟩
+    simp only [Set.mem_iInter]
+    intro i hi
+    simpa [C, e] using hx (s.equivFin ⟨i, hi⟩)
 
 end ReasLib.Analysis.Convex

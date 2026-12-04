@@ -2,13 +2,14 @@ module
 
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.UnitInterval
 
 @[expose] public section
 
 noncomputable section
 
 open Metric
-open scoped ContinuousMap
+open scoped ContinuousMap unitInterval
 
 namespace Circle
 
@@ -31,5 +32,13 @@ theorem retraction_apply_eq (z : Circle) (r : C(closedBall (0 : ℂ) 1, Circle))
     (hret : r.comp toClosedUnitDisk = ContinuousMap.id Circle) :
     r (toClosedUnitDisk z) = z :=
   ContinuousMap.congr_fun hret z
+
+/-- Scaling a point of the unit circle by a parameter in `[0, 1]` stays in the closed unit disk. -/
+theorem unitInterval_mul_mem_closedUnitDisk (t : I) (x : Circle) :
+    (((t : ℝ) : ℂ) * (x : ℂ)) ∈ closedBall (0 : ℂ) 1 := by
+  change dist (((t : ℝ) : ℂ) * (x : ℂ)) 0 ≤ 1
+  rw [dist_eq_norm]
+  simp only [sub_zero, norm_mul, Complex.norm_of_nonneg t.2.1, Circle.norm_coe, mul_one]
+  exact t.2.2
 
 end Circle

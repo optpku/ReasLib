@@ -156,6 +156,21 @@ theorem graphPoint_eq (M : GeneralizedEliminationMethod n m) (wN : EuclideanSpac
     M.graphPoint wN = M.point (M.phiBar wN) wN :=
   rfl
 
+/-- The reduced feasible set on nonbasic variables induced by `X` and a generalized-elimination
+owner `M`. -/
+abbrev reducedFeasibleSet
+    (M : GeneralizedEliminationMethod n m) (X : Set (EuclideanSpace ℝ (Fin n))) :
+    Set (EuclideanSpace ℝ (Fin (n - m))) :=
+  M.graphPoint ⁻¹' X
+
+/-- Membership in `M.reducedFeasibleSet X` means that the elimination-graph point stays in `X`.
+-/
+@[simp] theorem mem_reducedFeasibleSet_iff
+    (M : GeneralizedEliminationMethod n m) (X : Set (EuclideanSpace ℝ (Fin n)))
+    (wN : EuclideanSpace ℝ (Fin (n - m))) :
+    wN ∈ M.reducedFeasibleSet X ↔ M.graphPoint wN ∈ X :=
+  Iff.rfl
+
 /-- The reduced objective `bar f(w_N) = f (S_B (phiBar w_N) + S_N w_N)`. -/
 def reducedObjective (M : GeneralizedEliminationMethod n m)
     (f : EuclideanSpace ℝ (Fin n) → ℝ) (wN : EuclideanSpace ℝ (Fin (n - m))) : ℝ :=
@@ -722,5 +737,41 @@ theorem reducedGradient_eq_nonbasicStationarityResidual
             simp [x, J]
 
 end GeneralizedEliminationMethod
+
+/-- At the graph point over `wN`, the point lies in `feasibleSet`, the elimination map is
+differentiable at `wN`, and the objective and stage constraint are differentiable at the
+graph point. The basic constraint block `S_Bᵀ J_cᵀ` is nonsingular, and `lam` satisfies
+the multiplier equation. -/
+structure GeneralizedEliminationStageValid
+    (objective : EuclideanSpace ℝ (Fin n) → ℝ) (feasibleSet : Set (EuclideanSpace ℝ (Fin n)))
+    (M : GeneralizedEliminationMethod n m)
+    (wN : EuclideanSpace ℝ (Fin (n - m))) (lam : EuclideanSpace ℝ (Fin m)) : Prop where
+  mem_feasibleSet : M.graphPoint wN ∈ feasibleSet
+  phiBar_differentiable :
+    DifferentiableAt ℝ M.phiBar wN
+  objective_differentiable :
+    DifferentiableAt ℝ objective (M.graphPoint wN)
+  constraint_differentiable :
+    DifferentiableAt ℝ M.constraint (M.graphPoint wN)
+  basicConstraintBlock_nonsingular :
+    IsUnit
+      (M.basicBlock.transpose *
+        (constraintJacobian
+          M.constraint
+          (M.graphPoint wN)).transpose)
+  multiplierEquation :
+    M.multiplierEquation objective wN lam
+
+/-- A valid generalized-elimination stage remains valid when its ambient feasible set is enlarged
+from `X` to `Y` with `X ⊆ Y`. -/
+def GeneralizedEliminationStageValid.mono_feasibleSet
+    {objective : EuclideanSpace ℝ (Fin n) → ℝ}
+    {X Y : Set (EuclideanSpace ℝ (Fin n))}
+    {M : GeneralizedEliminationMethod n m}
+    {wN : EuclideanSpace ℝ (Fin (n - m))} {lam : EuclideanSpace ℝ (Fin m)}
+    (h : GeneralizedEliminationStageValid objective X M wN lam) (hXY : X ⊆ Y) :
+    GeneralizedEliminationStageValid objective Y M wN lam :=
+  ⟨hXY h.mem_feasibleSet, h.phiBar_differentiable, h.objective_differentiable,
+    h.constraint_differentiable, h.basicConstraintBlock_nonsingular, h.multiplierEquation⟩
 
 end EqualityConstrained

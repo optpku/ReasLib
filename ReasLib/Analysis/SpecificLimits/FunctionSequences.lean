@@ -379,3 +379,296 @@ theorem tendstoUniformly_nat_mul_add_sin_div_nat :
     (lt_of_le_of_lt hbound' (by simpa using hN))
 
 end Real
+
+section
+
+open Filter
+open scoped Topology BigOperators
+
+noncomputable section
+
+namespace Real
+
+/-- At stage `n`, the ramp equals `1 - (n + 1) * x` below `1 / (n + 1)` and zero at and above that cutoff. -/
+def rampCutoffSeq (n : ℕ) (x : ℝ) : ℝ :=
+  if x < (1 : ℝ) / (Nat.succ n) then 1 - (Nat.succ n : ℝ) * x else 0
+
+/-- The spike at zero is one at zero and zero at every other real point. -/
+def zeroSpike (x : ℝ) : ℝ :=
+  if x = 0 then 1 else 0
+
+/-- Each cutoff ramp is continuous on the real line. -/
+lemma continuous_rampCutoffSeq (n : ℕ) :
+    Continuous fun x : ℝ => rampCutoffSeq n x := by
+  classical
+  have h_boundary :
+      ∀ x ∈ frontier {x : ℝ | x < (1 : ℝ) / (Nat.succ n)},
+        (1 - (Nat.succ n : ℝ) * x) = 0 := by
+    intro x hx
+    have hx' : x = (1 : ℝ) / (Nat.succ n) := by
+      have hx' : x ∈ frontier (Set.Iio ((1 : ℝ) / (Nat.succ n))) := by
+        simpa [Set.Iio] using hx
+      simpa [frontier_Iio] using hx'
+    subst hx'
+    have hne : (↑n + 1 : ℝ) ≠ 0 := by
+      exact_mod_cast (Nat.succ_ne_zero n)
+    simp [hne]
+  have hf : Continuous fun x : ℝ => 1 - (Nat.succ n : ℝ) * x := by
+    fun_prop
+  have hg : Continuous fun _x : ℝ => (0 : ℝ) := continuous_const
+  simpa [rampCutoffSeq] using
+    (Continuous.if (p := fun x : ℝ => x < (1 : ℝ) / (Nat.succ n))
+      (f := fun x : ℝ => 1 - (Nat.succ n : ℝ) * x)
+      (g := fun _x : ℝ => (0 : ℝ))
+      h_boundary hf hg)
+
+/-- At each positive argument the cutoff ramps converge to zero. -/
+lemma tendsto_rampCutoffSeq_of_pos {x : ℝ} (hx : 0 < x) :
+    Tendsto (fun n : ℕ => rampCutoffSeq n x) atTop (𝓝 0) := by
+  obtain ⟨N, hN⟩ := exists_nat_one_div_lt hx
+  have h_eventually : ∀ᶠ n in atTop, rampCutoffSeq n x = 0 := by
+    refine (eventually_atTop.2 ?_)
+    refine ⟨N, ?_⟩
+    intro n hn
+    have hpos : (0 : ℝ) < (Nat.succ N : ℝ) := by
+      exact_mod_cast (Nat.succ_pos N)
+    have hle : (Nat.succ N : ℝ) ≤ (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.succ_le_succ hn)
+    have hdiv : 1 / (Nat.succ n : ℝ) ≤ 1 / (Nat.succ N : ℝ) :=
+      one_div_le_one_div_of_le hpos hle
+    have hxge : 1 / (Nat.succ n : ℝ) ≤ x := by
+      refine le_trans hdiv ?_
+      exact le_of_lt (by simpa using hN)
+    have hxlt : ¬ x < (1 : ℝ) / (Nat.succ n) := by
+      exact not_lt.mpr hxge
+    have hxlt' : ¬ x < (↑n + 1 : ℝ)⁻¹ := by
+      simpa using hxlt
+    have himp : x < (↑n + 1 : ℝ)⁻¹ → 1 - (↑n + 1 : ℝ) * x = 0 := by
+      intro hx
+      exact (hxlt' hx).elim
+    simpa [rampCutoffSeq] using himp
+  refine (tendsto_congr' h_eventually).2 ?_
+  simp
+
+/-- At zero the cutoff ramps converge to one. -/
+lemma tendsto_rampCutoffSeq_zero :
+    Tendsto (fun n : ℕ => rampCutoffSeq n 0) atTop (𝓝 1) := by
+  have h_eq : ∀ n : ℕ, rampCutoffSeq n 0 = (1 : ℝ) := by
+    intro n
+    have hpos : (0 : ℝ) < (1 : ℝ) / (Nat.succ n : ℝ) := by
+      have hpos' : (0 : ℝ) < (Nat.succ n : ℝ) := by
+        exact_mod_cast (Nat.succ_pos n)
+      exact one_div_pos.mpr hpos'
+    unfold rampCutoffSeq
+    split_ifs
+    · simp
+  refine (tendsto_congr h_eq).2 ?_
+  simp
+
+/-- The spike at zero is discontinuous at zero. -/
+theorem not_continuousAt_zeroSpike :
+    ¬ ContinuousAt zeroSpike 0 := by
+  intro hcont
+  have hseq :
+      Tendsto (fun n : ℕ => (1 : ℝ) / (Nat.succ n)) atTop (𝓝 (0 : ℝ)) := by
+    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  have hlim :
+      Tendsto (fun n : ℕ => zeroSpike ((1 : ℝ) / (Nat.succ n)))
+        atTop (𝓝 (zeroSpike 0)) :=
+    hcont.tendsto.comp hseq
+  have hlim0 :
+      Tendsto (fun n : ℕ => zeroSpike ((1 : ℝ) / (Nat.succ n)))
+        atTop (𝓝 (0 : ℝ)) := by
+    have h_eq :
+        ∀ n : ℕ, zeroSpike ((1 : ℝ) / (Nat.succ n)) = (0 : ℝ) := by
+      intro n
+      have hne' : (Nat.succ n : ℝ) ≠ 0 := by
+        exact_mod_cast (Nat.succ_ne_zero n)
+      have hne : (1 : ℝ) / (Nat.succ n : ℝ) ≠ 0 := by
+        exact one_div_ne_zero hne'
+      unfold zeroSpike
+      exact if_neg hne
+    refine (tendsto_congr h_eq).2 ?_
+    simp
+  have h_eq : zeroSpike 0 = (0 : ℝ) :=
+    tendsto_nhds_unique hlim hlim0
+  simp [zeroSpike] at h_eq
+
+/-- On the nonnegative real axis the cutoff ramps converge pointwise to the spike at zero, which is discontinuous there. -/
+theorem rampCutoffSeq_pointwise_discontinuous :
+    (Tendsto (fun n : ℕ => rampCutoffSeq n 0) atTop
+        (𝓝 (zeroSpike 0)))
+    ∧ (∀ x > 0,
+        Tendsto (fun n : ℕ => rampCutoffSeq n x) atTop
+      (𝓝 (zeroSpike x)))
+    ∧ ¬ ContinuousAt zeroSpike 0 := by
+  refine ⟨?_, ?_, not_continuousAt_zeroSpike⟩
+  · simpa [zeroSpike] using tendsto_rampCutoffSeq_zero
+  · intro x hx
+    simpa [zeroSpike, ne_of_gt hx] using tendsto_rampCutoffSeq_of_pos hx
+
+/-- The absolute error of the sine perturbation of the identity is bounded by the reciprocal of its positive frequency. -/
+lemma abs_sinePerturbation_sub_id_le (n : ℕ) (x : ℝ) :
+    |(((Nat.succ n : ℝ) * x + Real.sin ((Nat.succ n : ℝ) * x ^ 2)) /
+        (Nat.succ n : ℝ) - x)|
+      ≤ 1 / (Nat.succ n : ℝ) := by
+  have hnpos : 0 < (Nat.succ n : ℝ) := by
+    exact_mod_cast (Nat.succ_pos n)
+  have hnne : (Nat.succ n : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.succ_ne_zero n)
+  have hdiff :
+      (((Nat.succ n : ℝ) * x + Real.sin ((Nat.succ n : ℝ) * x ^ 2)) /
+          (Nat.succ n : ℝ) - x)
+        = Real.sin ((Nat.succ n : ℝ) * x ^ 2) / (Nat.succ n : ℝ) := by
+    field_simp [hnne]
+    ring
+  have hsinle :
+      |Real.sin ((Nat.succ n : ℝ) * x ^ 2)| ≤ (1 : ℝ) := by
+    simpa using
+      (Real.abs_sin_le_one ((Nat.succ n : ℝ) * x ^ 2))
+  have hinv_nonneg : 0 ≤ (Nat.succ n : ℝ)⁻¹ := by
+    exact inv_nonneg.mpr (le_of_lt hnpos)
+  have hmul :
+      |Real.sin ((Nat.succ n : ℝ) * x ^ 2)| * (Nat.succ n : ℝ)⁻¹ ≤
+        (1 : ℝ) * (Nat.succ n : ℝ)⁻¹ :=
+    mul_le_mul_of_nonneg_right hsinle hinv_nonneg
+  have hdiv :
+      |Real.sin ((Nat.succ n : ℝ) * x ^ 2)| / (Nat.succ n : ℝ) ≤
+        1 / (Nat.succ n : ℝ) := by
+    simpa [div_eq_mul_inv] using hmul
+  calc
+    |(((Nat.succ n : ℝ) * x + Real.sin ((Nat.succ n : ℝ) * x ^ 2)) /
+          (Nat.succ n : ℝ) - x)|
+        = |Real.sin ((Nat.succ n : ℝ) * x ^ 2) / (Nat.succ n : ℝ)| := by
+          simpa using congrArg abs hdiff
+    _ = |Real.sin ((Nat.succ n : ℝ) * x ^ 2)| / (Nat.succ n : ℝ) := by
+          have hnonneg : 0 ≤ (Nat.succ n : ℝ) := le_of_lt hnpos
+          rw [abs_div, abs_of_nonneg hnonneg]
+    _ ≤ 1 / (Nat.succ n : ℝ) := hdiv
+
+/-- The sine perturbations of the identity converge uniformly to the identity on the unit interval. -/
+lemma tendstoUniformlyOn_sinePerturbation_Icc_zero_one :
+    TendstoUniformlyOn
+      (fun n : ℕ => fun x : ℝ =>
+        ((Nat.succ n : ℝ) * x + Real.sin ((Nat.succ n : ℝ) * x ^ 2)) /
+          (Nat.succ n : ℝ))
+      (fun x : ℝ => x) atTop (Set.Icc (0 : ℝ) 1) := by
+  rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
+  exact Real.tendstoUniformly_nat_mul_add_sin_div_nat
+
+/-- The reciprocal cutoff equals `1 / x` at and above `1 / (n + 1)` and equals `n + 1` below that cutoff. -/
+def reciprocalCutoffSeq (n : ℕ) (x : ℝ) : ℝ :=
+  if x < (1 : ℝ) / (Nat.succ n) then 0 else 1 / x
+
+/-- The reciprocal cutoff limit is zero at zero and is `1 / x` at every other real point. -/
+def reciprocalCutoffLimit (x : ℝ) : ℝ :=
+  if x = 0 then 0 else 1 / x
+
+/-- On the unit interval the absolute value of each reciprocal cutoff is at most `n + 1`. -/
+lemma abs_reciprocalCutoffSeq_le (n : ℕ) :
+    ∀ x ∈ Set.Icc (0 : ℝ) 1, |reciprocalCutoffSeq n x| ≤ (Nat.succ n : ℝ) := by
+  intro x hx
+  by_cases hxlt : x < (1 : ℝ) / (Nat.succ n)
+  · have hxlt' : x < (↑n + 1 : ℝ)⁻¹ := by
+      simpa using hxlt
+    have hnonneg : (0 : ℝ) ≤ (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.zero_le (Nat.succ n))
+    simpa [reciprocalCutoffSeq, hxlt'] using hnonneg
+  · have hxge : (1 : ℝ) / (Nat.succ n) ≤ x := not_lt.mp hxlt
+    have hNpos : (0 : ℝ) < (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.succ_pos n)
+    have hpos : (0 : ℝ) < (1 : ℝ) / (Nat.succ n : ℝ) :=
+      one_div_pos.mpr hNpos
+    have hxpos : 0 < x := lt_of_lt_of_le hpos hxge
+    have hdiv :
+        1 / x ≤ (1 : ℝ) / ((1 : ℝ) / (Nat.succ n : ℝ)) :=
+      one_div_le_one_div_of_le hpos hxge
+    have hne : (Nat.succ n : ℝ) ≠ 0 := by
+      exact_mod_cast (Nat.succ_ne_zero n)
+    have hcalc :
+        (1 : ℝ) / ((1 : ℝ) / (Nat.succ n : ℝ)) = (Nat.succ n : ℝ) := by
+      field_simp [hne]
+    have hdiv' : 1 / x ≤ (Nat.succ n : ℝ) := by
+      simpa [hcalc] using hdiv
+    have habs : |x|⁻¹ ≤ (Nat.succ n : ℝ) := by
+      simpa [abs_of_pos hxpos] using hdiv'
+    have hxlt' : ¬ x < (↑n + 1 : ℝ)⁻¹ := by
+      simpa using hxlt
+    simpa [reciprocalCutoffSeq, hxlt'] using habs
+
+/-- The reciprocal cutoffs converge pointwise to the reciprocal cutoff limit on the unit interval. -/
+lemma tendsto_reciprocalCutoffSeq {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
+    Tendsto (fun n : ℕ => reciprocalCutoffSeq n x) atTop (𝓝 (reciprocalCutoffLimit x)) := by
+  by_cases hx0 : x = 0
+  · subst hx0
+    have h_eq : ∀ n : ℕ, reciprocalCutoffSeq n 0 = (0 : ℝ) := by
+      intro n
+      simp [reciprocalCutoffSeq]
+    refine (tendsto_congr h_eq).2 ?_
+    simp [reciprocalCutoffLimit]
+  · have hxpos : 0 < x := lt_of_le_of_ne hx.1 (Ne.symm hx0)
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt hxpos
+    have h_eventually : ∀ᶠ n in atTop, reciprocalCutoffSeq n x = 1 / x := by
+      refine (eventually_atTop.2 ?_)
+      refine ⟨N, ?_⟩
+      intro n hn
+      have hpos : (0 : ℝ) < (Nat.succ N : ℝ) := by
+        exact_mod_cast (Nat.succ_pos N)
+      have hle : (Nat.succ N : ℝ) ≤ (Nat.succ n : ℝ) := by
+        exact_mod_cast (Nat.succ_le_succ hn)
+      have hdiv : 1 / (Nat.succ n : ℝ) ≤ 1 / (Nat.succ N : ℝ) :=
+        one_div_le_one_div_of_le hpos hle
+      have hxge : 1 / (Nat.succ n : ℝ) ≤ x := by
+        refine le_trans hdiv ?_
+        exact le_of_lt (by simpa using hN)
+      have hxlt : ¬ x < (1 : ℝ) / (Nat.succ n) := not_lt.mpr hxge
+      have hxlt' : ¬ x < (↑n + 1 : ℝ)⁻¹ := by
+        simpa using hxlt
+      simp [reciprocalCutoffSeq, hxlt']
+    refine (tendsto_congr' h_eventually).2 ?_
+    simp [reciprocalCutoffLimit, hx0]
+
+/-- The reciprocal cutoff limit has no absolute bound on the unit interval. -/
+theorem reciprocalCutoffLimit_unbounded :
+    ¬ ∃ C : ℝ, ∀ x ∈ Set.Icc (0 : ℝ) 1, |reciprocalCutoffLimit x| ≤ C := by
+  intro hC
+  rcases hC with ⟨C, hC⟩
+  have hCnonneg : 0 ≤ C := by
+    have h0 := hC 0 (by simp)
+    simpa [reciprocalCutoffLimit] using h0
+  have hCpos : (0 : ℝ) < C + 1 := by linarith
+  set x : ℝ := (1 : ℝ) / (C + 1)
+  have hxIcc : x ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor
+    · have hCnonneg' : (0 : ℝ) ≤ C + 1 := by linarith
+      exact one_div_nonneg.mpr hCnonneg'
+    · have hle : (1 : ℝ) ≤ C + 1 := by linarith
+      have hpos : (0 : ℝ) < (1 : ℝ) := by norm_num
+      have hdiv : (1 : ℝ) / (C + 1) ≤ (1 : ℝ) / (1 : ℝ) :=
+        one_div_le_one_div_of_le hpos hle
+      simpa [x] using hdiv
+  have hCne : (C + 1 : ℝ) ≠ 0 := by
+    exact ne_of_gt hCpos
+  have hxne : x ≠ 0 := by
+    dsimp [x]
+    exact one_div_ne_zero hCne
+  have hcalc : (1 : ℝ) / x = C + 1 := by
+    dsimp [x]
+    field_simp [hCne]
+  have habs : |reciprocalCutoffLimit x| = C + 1 := by
+    have hxnonneg : (0 : ℝ) ≤ C + 1 := by linarith
+    calc
+      |reciprocalCutoffLimit x| = |1 / x| := by
+        simp [reciprocalCutoffLimit, hxne]
+      _ = |C + 1| := by simp [hcalc]
+      _ = C + 1 := by simp [abs_of_nonneg hxnonneg]
+  have hbound := hC x hxIcc
+  have hcontr : (C + 1 : ℝ) ≤ C := by
+    simpa [habs] using hbound
+  linarith
+
+end Real
+
+end
+
+end

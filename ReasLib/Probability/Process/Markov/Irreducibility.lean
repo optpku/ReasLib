@@ -158,6 +158,26 @@ theorem IsIrreducibleMarkovChain.isCountIrreducible
     existsPosStepMass_of_greenFunctionFrom_one_pos (κ := fun n ↦ κ ^ n) P X hgreen
   exact ⟨n, hn.trans_le (measure_mono (Set.singleton_subset_iff.mpr hy))⟩
 
+/-- Every realization of the powers of a counting-measure irreducible kernel is an irreducible
+Markov chain when the state space has measurable singletons. -/
+theorem IsMarkovProcessRealization.isIrreducibleMarkovChain
+    {κ : Kernel E E} {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E}
+    [IsMarkovProcessRealization (fun n : ℕ ↦ κ ^ n) P X]
+    (hirr : Kernel.IsIrreducible (Measure.count : Measure E) κ) :
+    IsIrreducibleMarkovChain P X := by
+  refine (isIrreducibleMarkovChain_iff_greenFunctionFrom_one_pos_offDiagonal
+    (κ := fun n : ℕ ↦ κ ^ n) P X).2 ?_
+  intro x y hxy
+  have hy : 0 < (Measure.count : Measure E) ({y} : Set E) := by simp
+  obtain ⟨n, hn⟩ := hirr.irreducible (MeasurableSet.singleton y) hy x
+  have hnpos : 0 < n := by
+    by_contra hnpos
+    have hnzero : n = 0 := Nat.eq_zero_of_not_pos hnpos
+    subst n
+    change 0 < Kernel.id x ({y} : Set E) at hn
+    simp [Kernel.id_apply, hxy] at hn
+  exact greenFunctionFrom_one_pos_of_posStepMass P X hnpos hn
+
 /-- An irreducible Markov chain that realizes the powers of a kernel on a space with measurable
 singletons has countable state space. -/
 theorem IsIrreducibleMarkovChain.countable
@@ -168,5 +188,26 @@ theorem IsIrreducibleMarkovChain.countable
     simpa only [pow_one] using hReal.semigroup.isMarkovKernel 1
   exact @Kernel.countable_of_count_irreducible E _ _ κ hMarkov
     (hirr.isCountIrreducible (κ := κ))
+
+/-- Positive probability of ever hitting `y` from `x` after time zero yields a strictly
+positive time at which the transition kernel from `x` assigns positive mass to `{y}`. -/
+theorem existsPosStepMass_of_everHitsProbability_pos
+    {κ : ℕ → Kernel E E} {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E}
+    [hReal : IsMarkovProcessRealization κ P X] {x y : E}
+    (hxy : 0 < everHitsProbability P X x y) :
+    ∃ n : ℕ, 0 < n ∧ 0 < (κ n) x ({y} : Set E) := by
+  exact existsPosStepMass_of_greenFunctionFrom_one_pos P X
+    ((greenFunctionFrom_one_pos_iff_everHitsProbability_pos
+      P X hReal.measurable_process x y).2 hxy)
+
+/-- Positive singleton transition mass at a strictly positive time gives positive
+probability of ever hitting the destination after time zero. -/
+theorem everHitsProbability_pos_of_positiveStepMass
+    {κ : ℕ → Kernel E E} {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E}
+    [hReal : IsMarkovProcessRealization κ P X] {x y : E} {n : ℕ}
+    (hn : 0 < n) (hmass : 0 < (κ n) x ({y} : Set E)) :
+    0 < everHitsProbability P X x y :=
+  (greenFunctionFrom_one_pos_iff_everHitsProbability_pos P X hReal.measurable_process x y).1
+    (greenFunctionFrom_one_pos_of_posStepMass P X hn hmass)
 
 end ProbabilityTheory

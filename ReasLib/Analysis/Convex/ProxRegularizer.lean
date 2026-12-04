@@ -147,3 +147,23 @@ theorem prox_center_lower_bound {E2 : Type*} [NormedAddCommGroup E2] [NormedSpac
   have hle'' : (1 / 2 : ℝ) * σ2 * ‖u - u0‖ ^ (2 : ℕ) ≤ d2 u := by
     simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc, norm_sub_rev] using hle'
   exact hle''
+
+/-- A normalized prox-center is a feasible minimizer at which the regularizer equals zero. -/
+theorem NesterovIsProxCenter.iff_isProxCenter_and_eq_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {Q : Set E} {d : E → ℝ} {x₀ : E} :
+    NesterovIsProxCenter Q d x₀ ↔ IsProxCenter Q d x₀ ∧ d x₀ = 0 := by
+  constructor
+  · intro h
+    exact ⟨⟨h.mem, h.isMinOn⟩, h.value_eq_zero⟩
+  · rintro ⟨⟨hx₀, hmin⟩, hzero⟩
+    exact ⟨hx₀, hmin, hzero⟩
+
+/-- Strong convexity with modulus `σ` gives the lower bound
+`(1 / 2) * σ * ‖x - x₀‖ ^ 2` at each feasible point when `x₀` is a normalized prox-center. -/
+theorem NesterovIsProxCenter.lower_bound
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {Q : Set E} {d : E → ℝ} {σ : ℝ} {x₀ : E}
+    (hx₀ : NesterovIsProxCenter Q d x₀) (hconv : StrongConvexOn Q σ d) :
+    ∀ x ∈ Q, d x ≥ (1 / 2 : ℝ) * σ * ‖x - x₀‖ ^ (2 : ℕ) :=
+  prox_center_lower_bound Q d σ x₀ hconv ⟨hx₀.mem, hx₀.isMinOn⟩ hx₀.value_eq_zero

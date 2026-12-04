@@ -284,3 +284,12 @@ lemma strictConvexOnSegmentLineMap
 
 
 end SegmentRestriction
+
+/-- Evaluating a real linear functional on the displacement from a fixed point
+gives a convex function on every convex domain. -/
+theorem LinearMap.convexOn_comp_sub_right {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {Q : Set E} (hQ_convex : Convex ℝ Q) (s : E →ₗ[ℝ] ℝ) (x₀ : E) :
+    ConvexOn ℝ Q (fun x => s (x - x₀)) := by
+  have h := (s.convexOn hQ_convex).add_const (-s x₀)
+  change ConvexOn ℝ Q (fun x => s x + -s x₀) at h
+  simpa only [map_sub, sub_eq_add_neg, map_add, map_neg] using h

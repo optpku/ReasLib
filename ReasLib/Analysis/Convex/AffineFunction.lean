@@ -1,11 +1,14 @@
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
+import ReasLib.Analysis.Convex.Affine
 public import ReasLib.LinearAlgebra.Pi
+public import ReasLib.Analysis.Convex.ProperFunctionOn
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 public section
 
-open scoped BigOperators
+open scoped BigOperators Matrix
 
 /-- The extended-real coercion of a real coordinate linear functional plus a
 constant preserves affine combinations with arbitrary weights `1 - t` and `t`. -/
@@ -272,3 +275,29 @@ lemma affineFunctionOn_univ_exists_inner_add_const {n : Nat}
     f x = ((f x).toReal : EReal) := (EReal.coe_toReal hfin.2 hfin.1).symm
     _ = ((A x + (f 0).toReal : ℝ) : EReal) := congrArg (fun r : ℝ => (r : EReal)) (hA x)
     _ = _ := by rw [A.pi_apply_eq_sum_mul_univ x]
+
+/-- The real affine function `x ↦ x ⬝ᵥ v + α`, coerced to `EReal`, is proper convex
+on the whole coordinate space. -/
+lemma properConvexFunctionOn_affine_dotProduct {n : Nat} (v : Fin n → Real) (α : Real) :
+    ProperConvexFunctionOn (Set.univ : Set (Fin n → Real))
+      (fun x => ((x ⬝ᵥ v + α : Real) : EReal)) := by
+  refine ⟨(affineFunctionOn_univ_inner_add_const v α).2.1, ?_, ?_⟩
+  · exact ⟨(0, α), mem_epigraph_univ_iff.mpr (by simp)⟩
+  · intro x _
+    exact EReal.coe_ne_bot _
+
+/-- The affine functional `x ↦ x ⬝ᵥ b - μ`, coerced to `EReal`, is convex on the whole
+real coordinate space. -/
+lemma convexFunctionOn_dotProduct_sub_const {n : ℕ} (b : Fin n → ℝ) (μ : ℝ) :
+    ConvexFunctionOn (Set.univ : Set (Fin n → ℝ))
+      (fun x => ((x ⬝ᵥ b - μ : ℝ) : EReal)) := by
+  simpa only [sub_eq_add_neg] using (properConvexFunctionOn_affine_dotProduct b (-μ)).1
+
+/-- The extended-real coercion of a real-valued affine map on coordinate space is
+proper convex on the whole space. -/
+theorem AffineMap.properConvexFunctionOn_coe {n : ℕ} (g : (Fin n → ℝ) →ᵃ[ℝ] ℝ) :
+    ProperConvexFunctionOn Set.univ (fun x => (g x : EReal)) := by
+  refine ⟨convexFunctionOn_of_convexOn_real (g.convexOn convex_univ), ?_, ?_⟩
+  · exact ⟨(0, g 0), mem_epigraph_univ_iff.mpr le_rfl⟩
+  · intro x _
+    exact EReal.coe_ne_bot _

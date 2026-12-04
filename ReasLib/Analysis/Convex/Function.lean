@@ -437,7 +437,7 @@ variable [AddCommGroup H] [Module ℝ H]
 
 /-- If the real epigraph is convex, the function value at a finite barycenter is at most the
 weighted sum of the real epigraph heights, for nonnegative weights summing to one. -/
-private lemma weighted_sum_mem_epigraph_of_convex_epigraph (f : H → EReal)
+lemma weighted_sum_mem_epigraph_of_convex_epigraph (f : H → EReal)
     (hconv : Convex ℝ (realEpigraph f)) {ι : Type v} (t : Finset ι) (w : ι → ℝ) (x : ι → H)
     (ξ : ι → ℝ) (hw₀ : ∀ i ∈ t, 0 ≤ w i) (hw₁ : ∑ i ∈ t, w i = 1)
     (hξ : ∀ i ∈ t, f (x i) ≤ (ξ i : EReal)) :

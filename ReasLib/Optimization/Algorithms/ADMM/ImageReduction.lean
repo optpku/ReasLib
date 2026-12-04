@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Optimization.Problems.ADMM.ImageReduction
 public import ReasLib.Optimization.Algorithms.ADMM.Trajectory
+public import ReasLib.Optimization.Algorithms.ADMM.ReducedTrajectory
 public import ReasLib.Optimization.Proximal.Coordinate
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
@@ -318,3 +319,47 @@ theorem scaledMultiplier_imageUpdate {n₁ n₂ m : ℕ} (P : Problem n₁ n₂ 
   ring
 
 end ADMM.Trajectory
+
+namespace ADMM
+
+/-- For an exact trajectory with closed proper convex objectives, a KKT point,
+and positive penalty and relaxation, each reduced image update has the
+supporting subgradient given by its proximal center minus its new image. -/
+theorem reducedTrajectorySubgradientLaws {n₁ n₂ m : ℕ} (P : Problem n₁ n₂ m)
+    (hf : IsClosedProperConvex P.f) (hg : IsClosedProperConvex P.g)
+    (hKKT : ∃ x y multiplier, P.IsKKT x y multiplier) {β γ : ℝ}
+    (hβ : 0 < β) (hγ : 0 < γ) (z : Trajectory P β γ) :
+    ∀ k,
+      IsSubgradientAt (P.reduced β).f
+        (-(P.B.mulVec (z.y k) - P.b) - β⁻¹ • z.multiplier k -
+          P.A.mulVec (z.x (k + 1)))
+        (P.A.mulVec (z.x (k + 1))) ∧
+      IsSubgradientAt (P.reduced β).g
+        (-P.A.mulVec (z.x (k + 1)) - β⁻¹ • z.multiplier k -
+          (P.B.mulVec (z.y (k + 1)) - P.b))
+        (P.B.mulVec (z.y (k + 1)) - P.b) := by
+  intro k
+  exact ⟨(Trajectory.firstImageSupport P hf hβ z k).2.2,
+    (Trajectory.secondImageSupport P hg hβ z k).2.2⟩
+
+end ADMM
+
+namespace ADMM.FiniteMemory.ReducedTrajectory
+
+/-- An exact matrix ADMM trajectory with closed proper convex objectives,
+a KKT point, and positive penalty and relaxation induces a reduced trajectory
+with images `q k = A (x k)` and `v k = B (y k) - b` and scaled multiplier
+`u k = β⁻¹ • multiplier k`, where `A` and `B` act by matrix-vector multiplication. -/
+noncomputable def ofOriginal {n₁ n₂ m : ℕ} (P : Problem n₁ n₂ m)
+    (hf : IsClosedProperConvex P.f) (hg : IsClosedProperConvex P.g)
+    (hKKT : ∃ x y multiplier, P.IsKKT x y multiplier)
+    {β γ : ℝ} (hβ : 0 < β) (hγ : 0 < γ) (z : Trajectory P β γ) :
+    ReducedTrajectory (P.reduced β).f (P.reduced β).g γ where
+  q := fun k ↦ P.A.mulVec (z.x k)
+  v := fun k ↦ P.B.mulVec (z.y k) - P.b
+  u := fun k ↦ β⁻¹ • z.multiplier k
+  first := fun k ↦ (ADMM.reducedTrajectorySubgradientLaws P hf hg hKKT hβ hγ z k).1
+  second := fun k ↦ (ADMM.reducedTrajectorySubgradientLaws P hf hg hKKT hβ hγ z k).2
+  recurrence := Trajectory.scaledMultiplier_imageUpdate P hf hg hKKT hβ hγ z
+
+end ADMM.FiniteMemory.ReducedTrajectory

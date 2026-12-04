@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Tactic
 public import ReasLib.Analysis.KurdykaLojasiewicz.Convergence
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Algorithms.ProximalGradient.NonconvexDescent
 public import ReasLib.Optimization.Algorithms.ProximalGradient.NonconvexConvergence
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Stationarity

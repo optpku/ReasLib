@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import ReasLib.Combinatorics.SimpleGraph.LexProd
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Data.Int.SuccPred
 
@@ -57,5 +58,28 @@ abbrev ladderUpper : LadderVertex := (0, ⟨1, by decide⟩)
 
 /-- The lower endpoint of the ladder rung in column zero, at row zero. -/
 abbrev ladderLower : LadderVertex := (0, ⟨0, by decide⟩)
+
+/-- The vertices of a seven-column, two-row ladder, with column as the first coordinate. -/
+abbrev Ladder7Vertex := Fin 7 × Fin 2
+
+/-- The seven-column ladder, given by the box product of the seven-vertex path and the
+two-vertex path. -/
+def ladderGraph7 : SimpleGraph Ladder7Vertex :=
+  pathGraph 7 □ pathGraph 2
+
+/-- The seven-column crossed ladder, given by the lexicographic product of the seven-vertex
+path and the two-vertex path. Consecutive columns are completely joined, and each column has
+a vertical rung. -/
+def crossedLadderGraph7 : SimpleGraph Ladder7Vertex :=
+  lexProd (pathGraph 7) (pathGraph 2)
+
+/-- The upper endpoint of the central rung, in column three and row one. -/
+abbrev ladder7Upper : Ladder7Vertex := (⟨3, by decide⟩, ⟨1, by decide⟩)
+
+/-- The lower endpoint of the central rung, in column three and row zero. -/
+abbrev ladder7Lower : Ladder7Vertex := (⟨3, by decide⟩, ⟨0, by decide⟩)
+
+/-- The boundary of the seven-column ladder consisting of the two endpoints of its central rung. -/
+def ladder7Boundary : Set Ladder7Vertex := {ladder7Upper, ladder7Lower}
 
 end SimpleGraph

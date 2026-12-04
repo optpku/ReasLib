@@ -5,7 +5,9 @@ public import ReasLib.Geometry.Convex.Conic
 public import ReasLib.LinearAlgebra.FiniteCoordinate
 public import ReasLib.Optimization.IntegerProgramming.Tableau
 public import Mathlib.Data.Fintype.Sum
+public import ReasLib.Analysis.Convex.RecessionCone.Set
 import ReasLib.Geometry.Convex.Cone.Hull
+import Mathlib.Tactic.Abel
 
 public section
 
@@ -122,5 +124,70 @@ theorem is_polyhedron_finCoordinateSet_relaxation
                 symm
                 rw [map_add, map_sum]
                 simp_rw [map_smul]
+
+omit [Fintype B] in
+/-- Every tableau ray is a recession direction of the real tableau relaxation. -/
+theorem ray_mem_recessionCone_relaxation
+    (abar : B → N → ℝ)
+    (bbar : B → ℝ)
+    (j : N) :
+    ray abar j ∈ recessionCone ℝ (relaxation abar bbar) := by
+  classical
+  rw [mem_recessionCone_iff]
+  intro x hx a ha
+  rcases
+      (mem_relaxation_iff_exists_nonneg_rayCombination abar bbar x).1 hx with
+    ⟨μ, hμ, rfl⟩
+  -- Increase only the `j`-th nonbasic coefficient in the apex-plus-rays normal form.
+  refine (mem_relaxation_iff_exists_nonneg_rayCombination abar bbar _).2 ?_
+  refine ⟨Function.update μ j (μ j + a), ?_, ?_⟩
+  · intro k
+    by_cases hk : k = j
+    · subst hk
+      simpa [Function.update] using add_nonneg (hμ k) ha
+    · simp [Function.update, hk, hμ k]
+  · have hupdate :
+        ∑ k : N, Function.update μ j (μ j + a) k • ray abar k =
+          ∑ k : N, μ k • ray abar k + a • ray abar j := by
+      have hpointwise :
+          (fun k : N ↦ Function.update μ j (μ j + a) k • ray abar k) =
+            Function.update (fun k : N ↦ μ k • ray abar k) j
+              ((μ j + a) • ray abar j) := by
+        funext k
+        by_cases hk : k = j
+        · subst hk
+          simp [Function.update]
+        · simp [Function.update, hk]
+      rw [hpointwise, Finset.sum_update_of_mem (s := Finset.univ) (by simp)]
+      have hsplit :
+          ((μ j + a) • ray abar j) +
+              ∑ k ∈ Finset.univ \ ({j} : Finset N), μ k • ray abar k =
+            ∑ k : N, μ k • ray abar k + a • ray abar j := by
+        have hsumμ :
+            ∑ k : N, μ k • ray abar k =
+              μ j • ray abar j +
+                ∑ k ∈ Finset.univ \ ({j} : Finset N), μ k • ray abar k := by
+          rw [show Finset.univ \ ({j} : Finset N) = Finset.univ.erase j by
+              ext k
+              simp]
+          simpa only [add_comm] using
+            ((Finset.sum_erase_add
+              (s := Finset.univ)
+              (f := fun k : N ↦ μ k • ray abar k)
+              (Finset.mem_univ j))).symm
+        rw [add_smul]
+        calc
+          μ j • ray abar j + a • ray abar j +
+              ∑ k ∈ Finset.univ \ ({j} : Finset N), μ k • ray abar k
+              = μ j • ray abar j +
+                  ∑ k ∈ Finset.univ \ ({j} : Finset N), μ k • ray abar k +
+                  a • ray abar j := by
+                    abel
+          _ = ∑ k : N, μ k • ray abar k + a • ray abar j := by
+                rw [← hsumμ]
+      exact hsplit
+    -- Repack the updated coefficient vector as the old feasible point translated by `a • ray_j`.
+    rw [hupdate]
+    abel
 
 end ReasLib.Tableau

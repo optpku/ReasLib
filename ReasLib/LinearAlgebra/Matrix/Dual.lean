@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.LinearAlgebra.Prod
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Algebra.Order.Star.Real
@@ -49,6 +51,21 @@ lemma exists_dotProduct_eq_of_ne_zero (n : Nat) (b : Fin n → Real) (β : Real)
   have hbne : b ⬝ᵥ b ≠ 0 := ne_of_gt hbpos
   refine ⟨(β / (b ⬝ᵥ b)) • b, ?_⟩
   rw [smul_dotProduct, smul_eq_mul, div_mul_cancel₀ _ hbne]
+
+/-- If some coefficient in a linear form is nonzero, we can choose the variables to make the form
+arbitrarily large (even achieving any prescribed value up to a constant shift). -/
+lemma exists_head_makes_linear_combo_arbitrarily_large {n : Nat} (coeff : Fin n → Real)
+    (const : Real) (hcoeff : ∃ j : Fin n, coeff j ≠ 0) :
+    ∀ μ : Real, ∃ xHead : Fin n → Real, μ ≤ (∑ j : Fin n, xHead j * coeff j) + const := by
+  intro μ
+  have hne : coeff ≠ 0 := by
+    obtain ⟨j, hj⟩ := hcoeff
+    intro h
+    exact hj (congrFun h j)
+  obtain ⟨xHead, hxHead⟩ := exists_dotProduct_eq_of_ne_zero n coeff (μ - const) hne
+  refine ⟨xHead, le_of_eq ?_⟩
+  change μ = (xHead ⬝ᵥ coeff) + const
+  rw [hxHead, sub_add_cancel]
 
 end
 
@@ -134,3 +151,57 @@ theorem range_mulVecLin_dualMap_eq_transpose_range_dual
 end Matrix
 
 end
+
+/-- If `b ≠ 0`, then `b ⬝ᵥ b ≠ 0`. -/
+lemma dotProduct_self_ne_zero {n : Nat} (b : Fin n → Real) (hb : b ≠ 0) : b ⬝ᵥ b ≠ 0 := by
+  intro h
+  have : b = 0 := (dotProduct_self_eq_zero (v := b)).1 h
+  exact hb this
+
+/-- Every linear functional on a finite real coordinate space is a right dot product. -/
+lemma linearMap_exists_dotProduct_representation {n : Nat} (φ : (Fin n → Real) →ₗ[ℝ] Real) :
+    ∃ b : Fin n → Real, ∀ x : Fin n → Real, φ x = x ⬝ᵥ b := by
+  let b := (dotProductEquiv ℝ (Fin n)).symm φ
+  refine ⟨b, fun x => ?_⟩
+  have hb : dotProductEquiv ℝ (Fin n) b = φ :=
+    (dotProductEquiv ℝ (Fin n)).apply_symm_apply φ
+  rw [← hb]
+  change b ⬝ᵥ x = x ⬝ᵥ b
+  exact dotProduct_comm _ _
+
+/-- Any affine map `h : ℝ^n → ℝ` can be written as `x ↦ ⟪x,b⟫ - β`. -/
+lemma affineMap_exists_dotProduct_sub {n : Nat} (h : AffineMap ℝ (Fin n → Real) Real) :
+    ∃ (b : Fin n → Real) (β : Real), ∀ x : Fin n → Real, h x = x ⬝ᵥ b - β := by
+  classical
+  rcases linearMap_exists_dotProduct_representation (φ := h.linear) with ⟨b, hb⟩
+  refine ⟨b, -(h 0), ?_⟩
+  intro x
+  have hdecomp : h x = h.linear x + h 0 := by
+    have := congrArg (fun f : (Fin n → Real) → Real => f x) (AffineMap.decomp (f := h))
+    simpa using this
+  -- `h x = ⟪x,b⟫ + h 0 = ⟪x,b⟫ - (-(h 0))`.
+  simp [hdecomp, hb, sub_eq_add_neg]
+
+/-- Any linear functional on `Fin n → ℝ` is a dot product with its coordinates on the standard basis. -/
+lemma linearMap_eq_dotProduct_piSingle {n : ℕ} (f : (Fin n → ℝ) →ₗ[ℝ] ℝ) :
+    ∀ x, f x = (x ⬝ᵥ fun i => f (Pi.single i 1) : ℝ) := by
+  intro x
+  have hx := congrArg (fun g : (Fin n → ℝ) →ₗ[ℝ] ℝ => g x)
+    ((dotProductEquiv ℝ (Fin n)).apply_symm_apply f)
+  simpa [dotProductEquiv, dotProduct_comm] using hx.symm
+
+/-- A real linear functional on `(Fin n → ℝ) × ℝ` is the dot product with its values
+on the coordinate basis, plus the last coordinate times its value on `(0, 1)`. -/
+theorem LinearMap.apply_finProdReal_eq_dotProduct_add_mul {n : ℕ}
+    (φ : ((Fin n → ℝ) × ℝ) →ₗ[ℝ] ℝ) :
+    ∀ p : (Fin n → ℝ) × ℝ,
+      φ p = (p.1 ⬝ᵥ fun i => φ (Pi.single i 1, (0 : ℝ)) : ℝ) + p.2 * φ (0, 1) := by
+  intro p
+  have hvec :
+      φ (p.1, (0 : ℝ)) = (p.1 ⬝ᵥ fun i => φ (Pi.single i 1, (0 : ℝ)) : ℝ) :=
+    linearMap_eq_dotProduct_piSingle (φ.comp (LinearMap.inl ℝ (Fin n → ℝ) ℝ)) p.1
+  have hheight : φ ((0 : Fin n → ℝ), p.2) = p.2 * φ (0, 1) := by
+    simpa [Prod.smul_mk, smul_eq_mul] using map_smul φ p.2 ((0 : Fin n → ℝ), (1 : ℝ))
+  calc
+    φ p = φ ((p.1, (0 : ℝ)) + ((0 : Fin n → ℝ), p.2)) := by simp
+    _ = _ := by rw [map_add, hvec, hheight]

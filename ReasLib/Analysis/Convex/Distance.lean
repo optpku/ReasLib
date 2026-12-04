@@ -1,5 +1,9 @@
 module
 
+public import ReasLib.Analysis.Convex.FunctionClosure
+import ReasLib.Analysis.Convex.AffinePrecomp
+import ReasLib.Analysis.Convex.FunctionOn
+import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Analysis.Convex.ExtendedIndicator
@@ -221,3 +225,28 @@ lemma infimal_convolution_norm_extendedIndicator_eq_infDist {C : Set X}
   rw [infimal_convolution_norm_extendedIndicator_eq_sInf_range, sInf_range_norm_eq_infDist hCne]
 
 end
+
+/-- The extended-real lift of the distance to a convex coordinate set is closed,
+proper, and convex. -/
+theorem ERealFunction.closedProperConvex_coe_infDist {n : ℕ}
+    (C : Set (Fin n → ℝ)) (hC : Convex ℝ C) :
+    ERealFunction.ClosedConvexFunction (fun x => (Metric.infDist x C : EReal)) ∧
+      ProperConvexFunctionOn Set.univ (fun x => (Metric.infDist x C : EReal)) := by
+  have hconv := convexFunctionOn_of_convexOn_real (convexOn_infDist C hC)
+  refine ⟨⟨hconv, lowerSemicontinuous_coe_real_toEReal
+    (Metric.continuous_infDist_pt (s := C)).lowerSemicontinuous⟩, hconv, ?_, ?_⟩
+  · exact ⟨(0, Metric.infDist 0 C), Set.mem_univ (0 : Fin n → ℝ), le_rfl⟩
+  · exact fun x _ => EReal.coe_ne_bot (Metric.infDist x C)
+
+/-- Translating the norm preserves proper convexity on `Set.univ`. -/
+lemma properConvexFunctionOn_norm_sub {n : ℕ} (a : Fin n → ℝ) :
+    ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ))
+      (fun x => ((‖x - a‖ : ℝ) : EReal)) := by
+  exact properConvexFunctionOn_translate a (properConvexFunctionOn_norm (n := n))
+
+/-- The closure of the effective domain of the translated coordinate sup norm
+`x ↦ ‖x - a‖` is the entire coordinate space, since the norm is finite everywhere. -/
+lemma closure_effectiveDomain_norm_sub_eq_univ {n : ℕ} (a : Fin n → ℝ) :
+    closure (effectiveDomain (Set.univ : Set (Fin n → ℝ))
+      (fun x => ((‖x - a‖ : ℝ) : EReal))) = (Set.univ : Set (Fin n → ℝ)) := by
+  rw [effectiveDomain_univ_coe_real (fun x : Fin n → ℝ => ‖x - a‖), closure_univ]

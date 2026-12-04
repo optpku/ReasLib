@@ -14,6 +14,16 @@ import Mathlib.Analysis.LocallyConvex.WeakDual
 
 @[expose] public section
 
+/-- The dual cone of a set under a real bilinear pairing is closed when the right
+module is a finite-dimensional Hausdorff topological vector space. -/
+theorem PointedCone.isClosed_dual_of_finiteDimensional {M N : Type*}
+    [AddCommGroup M] [AddCommGroup N] [Module ℝ M] [Module ℝ N]
+    [TopologicalSpace N] [IsTopologicalAddGroup N] [ContinuousSMul ℝ N]
+    [T2Space N] [FiniteDimensional ℝ N]
+    (p : M →ₗ[ℝ] N →ₗ[ℝ] ℝ) (s : Set M) :
+    IsClosed (PointedCone.dual p s : Set N) :=
+  PointedCone.isClosed_dual fun x => (p x).continuous_of_finiteDimensional
+
 section
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
@@ -145,6 +155,16 @@ lemma polarCone_subset_polarCone_closure
   refine (mem_polarCone_iff (E := E) (K := closure K) (φ := φ)).2 ?_
   intro x hx
   exact hclsub hx
+/-- In finite dimension, a functional nonpositive on a set is nonpositive on every subset
+of its closure. -/
+theorem mem_polarCone_of_subset_closure
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [T2Space E]
+    [FiniteDimensional ℝ E]
+    {A B : Set E} {φ : Module.Dual ℝ E} (hA : A ⊆ closure B)
+    (hφ : φ ∈ (polar_cone B : Set (Module.Dual ℝ E))) :
+    φ ∈ (polar_cone A : Set (Module.Dual ℝ E)) := by
+  exact polarCone_antitone hA (polarCone_subset_polarCone_closure B hφ)
+
 
 /-- In finite dimension, the polar cone of the closure of a convex cone is the polar cone
 of the original cone. -/
@@ -160,6 +180,26 @@ theorem polarCone_closure_eq [TopologicalSpace E] [IsTopologicalAddGroup E] [Con
   ·
     simpa using
       polarCone_subset_polarCone_closure (E := E) (K := (K : Set E))
+
+/-- If a set of functionals lies in a closed algebraic polar cone, the closure of its
+convex-cone hull also lies in that polar cone. -/
+theorem closure_hull_subset_polar_cone [TopologicalSpace (Module.Dual ℝ E)]
+    {K : Set E} {T : Set (Module.Dual ℝ E)}
+    (hT : T ⊆ (polar_cone K : Set (Module.Dual ℝ E)))
+    (hclosed : IsClosed (polar_cone K : Set (Module.Dual ℝ E))) :
+    closure (ConvexCone.hull ℝ T : Set (Module.Dual ℝ E)) ⊆
+      (polar_cone K : Set (Module.Dual ℝ E)) :=
+  closure_minimal
+    ((ConvexCone.hull_le_iff (C := (polar_cone K : ConvexCone ℝ (Module.Dual ℝ E)))).mpr hT)
+    hclosed
+
+/-- In a finite-dimensional Hausdorff real topological vector space, an arbitrary set
+and its closure have the same algebraic polar cone. -/
+theorem polar_cone_closure_eq_set [TopologicalSpace E] [IsTopologicalAddGroup E]
+    [ContinuousSMul ℝ E] [T2Space E] [FiniteDimensional ℝ E] (K : Set E) :
+    (polar_cone (closure K) : Set (Module.Dual ℝ E)) =
+      (polar_cone K : Set (Module.Dual ℝ E)) :=
+  Set.Subset.antisymm (polarCone_antitone subset_closure) (polarCone_subset_polarCone_closure K)
 
 end
 

@@ -109,89 +109,6 @@ private lemma mixedFrameSlope_smul_invariant
   simp only [smul_eq_mul, Matrix.smul_apply]
   field_simp [hσ, hM]
 
-/-- The raw relative-frame matrix is the product of the two oriented frames used by
-    the independent evaluator. -/
-private def mixedRawFrameAngleMatrix (b r p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  let H₀ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.diagonal ![h * p * r ^ 2, h]
-  let g₀ : Fin 2 → ℝ := ![(1 : ℝ), p * r]
-  let firstStep := independentRawStep H₀ g₀ (TwoPhaseControls.first b)
-  let firstFrame := OrientedEigenframe.frame
-    (firstStep.1 0 0) (firstStep.1 0 1) (firstStep.1 1 1)
-    (WithLp.toLp 2 firstStep.2)
-  let H₁ := firstFrame.transpose * firstStep.1 * firstFrame
-  let g₁ := firstFrame.transpose *ᵥ firstStep.2
-  let secondStep := independentRawStep H₁ g₁ (TwoPhaseControls.second b)
-  let secondFrame := OrientedEigenframe.frame
-    (secondStep.1 0 0) (secondStep.1 0 1) (secondStep.1 1 1)
-    (WithLp.toLp 2 secondStep.2)
-  firstFrame * secondFrame
-
-/-- The raw relative-frame slope is its lower-left entry divided by its upper-left
-    entry. -/
-private def mixedRawFrameAngleSlope (b r p h : ℝ) : ℝ :=
-  let M := mixedRawFrameAngleMatrix b r p h
-  M 1 0 / M 0 0
-
-/-- The signed raw frame angle is the arctangent of the scalar relative-frame slope. -/
-private lemma mixedRawFrameAngle_eq_arctan_slope (b r p h : ℝ) :
-    mixedIndependentRawFrameAngle b r p h =
-      Real.arctan (mixedRawFrameAngleSlope b r p h) := by
-  simp only [mixedIndependentRawFrameAngle, mixedRawFrameAngleSlope,
-    mixedRawFrameAngleMatrix, EuclideanPlane.SignedAngle.coordinate]
-
-/-- The raw relative-frame slope along the canonical mixed input path is the scalar
-    chart used by the angle germ. -/
-private def mixedRawFrameAngleSlopeAlongInput
-    (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ :=
-  mixedRawFrameAngleSlope θ.1 r
-    (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r)
-
-/-- The canonical raw frame angle is the arctangent of the pathwise relative-frame
-    slope. -/
-private lemma mixedRawFrameAngleAlongInput_eq_arctan_slope
-    (θ : ℝ × ℝ × ℝ) (r : ℝ) :
-    mixedIndependentRawFrameAngle θ.1 r
-        (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r) =
-      Real.arctan (mixedRawFrameAngleSlopeAlongInput θ r) := by
-  exact mixedRawFrameAngle_eq_arctan_slope θ.1 r
-    (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r)
-
-/-- The raw relative-frame angle vanishes at the removable zero-radius base. -/
-private lemma mixedRawFrameAngle_zero (b : ℝ) :
-    mixedIndependentRawFrameAngle b 0 2 1 = 0 := by
-  unfold mixedIndependentRawFrameAngle
-  dsimp only
-  have hH :
-      Matrix.diagonal ![(1 : ℝ) * 2 * (0 : ℝ) ^ 2, 1] =
-        Matrix.diagonal ![(0 : ℝ), 1] := by
-    simp
-  have hg : (![1, (2 : ℝ) * 0] : Fin 2 → ℝ) = ![(1 : ℝ), 0] := by
-    ext i
-    fin_cases i <;> simp
-  rw [hH, hg, independentRawStep_zeroRadius_base]
-  have hframe :
-      OrientedEigenframe.frame
-          ((Matrix.diagonal ![(0 : ℝ), 1]) 0 0)
-          ((Matrix.diagonal ![(0 : ℝ), 1]) 0 1)
-          ((Matrix.diagonal ![(0 : ℝ), 1]) 1 1)
-          (WithLp.toLp 2 ![(1 : ℝ), 0]) = 1 := by
-    simpa [Matrix.diagonal_apply, Fin.isValue] using orientedEigenframe_zeroRadius_frame
-  rw [hframe, independentRawStep_zeroRadius_conjugated, hframe]
-  simp [EuclideanPlane.SignedAngle.coordinate_one]
-
-/-- The pathwise raw relative-frame slope vanishes at radius zero. -/
-private lemma mixedRawFrameAngleSlopeAlongInput_zero
-    (θ : ℝ × ℝ × ℝ) :
-    mixedRawFrameAngleSlopeAlongInput θ 0 = 0 := by
-  have hangle := mixedRawFrameAngle_zero θ.1
-  have hangleSlope := mixedRawFrameAngle_eq_arctan_slope θ.1 0 2 1
-  have hslope : mixedRawFrameAngleSlope θ.1 0 2 1 = 0 := by
-    have harctan : Real.arctan (mixedRawFrameAngleSlope θ.1 0 2 1) = 0 := by
-      rw [← hangleSlope]
-      exact hangle
-    exact Real.arctan_eq_zero_iff.mp harctan
-  simpa [mixedRawFrameAngleSlopeAlongInput] using hslope
-
 /-- An analytic independent-radius path restricts to a twice continuously differentiable
     radius slice at each fixed parameter. -/
 private theorem mixedRadiusSlice_contDiffAt_of_analyticAt
@@ -208,7 +125,7 @@ private theorem mixedRadiusSlice_contDiffAt_of_analyticAt
 private lemma mixedRawFrameAngleSlope_eq_canonical_of_projectionDomain
     (θ : ℝ × ℝ × ℝ) (r : ℝ) (hdomain : mixedRawProjectionDomain θ r)
     (hGlo : 0 < (independentRadiusSecondGradient (θ, r)).1) :
-    mixedRawFrameAngleSlopeAlongInput θ r = canonicalFrameSlope θ r := by
+    mixedIndependentRawFrameAngleSlopeAlongInput θ r = canonicalFrameSlope θ r := by
   -- The domain certificate supplies the nonzero radius, positive input metric,
   -- first-step spectral data, and the first low-gradient denominator.
   rcases hdomain with ⟨hr, hθ, hp, hh, hL, hH, hQ⟩
@@ -496,8 +413,8 @@ private lemma mixedRawFrameAngleSlopeJet
     (β B : ℝ) (hβ_small : β < 1 / 4) :
     ∀ θ, θ ∈ parameterSet β B →
       ContDiffAt ℝ 2
-          (Function.uncurry mixedRawFrameAngleSlopeAlongInput) (θ, 0) ∧
-        deriv (mixedRawFrameAngleSlopeAlongInput θ) 0 = -3 := by
+          (Function.uncurry mixedIndependentRawFrameAngleSlopeAlongInput) (θ, 0) ∧
+        deriv (mixedIndependentRawFrameAngleSlopeAlongInput θ) 0 = -3 := by
   intro θ hθ
   -- Build the joint analytic quotient before restricting to a radius slice.
   have hfirstMetric := independentRadiusFirstMetricTriple_analyticAt θ
@@ -698,13 +615,13 @@ private lemma mixedRawFrameAngleSlopeJet
     rw [hbase]
     exact Ioi_mem_nhds (by norm_num)
   have hrawCanonical :
-      Function.uncurry mixedRawFrameAngleSlopeAlongInput =ᶠ[𝓝 (θ, 0)]
+      Function.uncurry mixedIndependentRawFrameAngleSlopeAlongInput =ᶠ[𝓝 (θ, 0)]
         Function.uncurry canonicalFrameSlope := by
     filter_upwards [hdomain, hGlo] with z hz hGloz
-    change mixedRawFrameAngleSlopeAlongInput z.1 z.2 =
+    change mixedIndependentRawFrameAngleSlopeAlongInput z.1 z.2 =
       canonicalFrameSlope z.1 z.2
     by_cases hz0 : z.2 = 0
-    · rw [hz0, mixedRawFrameAngleSlopeAlongInput_zero]
+    · rw [hz0, mixedIndependentRawFrameAngleSlopeAlongInput_zero]
       simp [canonicalFrameSlope, canonicalFrameSlopeFirstE, canonicalFrameSlopeFirstX,
       canonicalFrameSlopeSecondE, canonicalFrameSlopeSecondX,
         independentRadiusFirstMetricTriple_zero,
@@ -717,11 +634,11 @@ private lemma mixedRawFrameAngleSlopeJet
   have hpath : Tendsto (fun r : ℝ ↦ (θ, r)) (𝓝 0) (𝓝 (θ, 0)) := by
     exact continuousAt_const.prodMk continuousAt_id
   have hsliceEq :
-      mixedRawFrameAngleSlopeAlongInput θ =ᶠ[𝓝 0] canonicalFrameSlope θ := by
+      mixedIndependentRawFrameAngleSlopeAlongInput θ =ᶠ[𝓝 0] canonicalFrameSlope θ := by
     have hcomp := hrawCanonical.comp_tendsto hpath
     filter_upwards [hcomp] with r hr
     exact hr
-  have hderiv : deriv (mixedRawFrameAngleSlopeAlongInput θ) 0 = -3 := by
+  have hderiv : deriv (mixedIndependentRawFrameAngleSlopeAlongInput θ) 0 = -3 := by
     rw [hsliceEq.deriv_eq, hcanonicalDerivative]
   exact ⟨hregular, hderiv⟩
 
@@ -1019,10 +936,10 @@ lemma mixedObservableTruncatedGerms (β B : ℝ) (_hβ : 0 < β) (hβ_small : β
         intro θ hθ
         have hcomp := Real.contDiff_arctan.contDiffAt.comp (θ, 0) (hslopeJet θ hθ).1
         have hfun :
-            (Real.arctan ∘ Function.uncurry mixedRawFrameAngleSlopeAlongInput) =
+            (Real.arctan ∘ Function.uncurry mixedIndependentRawFrameAngleSlopeAlongInput) =
               Function.uncurry angleNormalForm := by
           funext z
-          exact (mixedRawFrameAngleAlongInput_eq_arctan_slope z.1 z.2).symm
+          exact (mixedIndependentRawFrameAngleAlongInput_eq_arctan_slope z.1 z.2).symm
         rw [hfun] at hcomp
         exact hcomp
       have hzero : ∀ θ, θ ∈ parameterSet β B → angleNormalForm θ 0 = 0 := by
@@ -1038,28 +955,28 @@ lemma mixedObservableTruncatedGerms (β B : ℝ) (_hβ : 0 < β) (hβ_small : β
         have hsliceMap : ContDiffAt ℝ 2 (fun r : ℝ ↦ (θ, r)) 0 := by
           fun_prop
         have hslopeRegular : ContDiffAt ℝ 2
-            (mixedRawFrameAngleSlopeAlongInput θ) 0 := by
+            (mixedIndependentRawFrameAngleSlopeAlongInput θ) 0 := by
           have hcomp := (hslopeJet θ hθ).1.comp 0 hsliceMap
           have hfun :
-              Function.uncurry mixedRawFrameAngleSlopeAlongInput ∘ Prod.mk θ =
-                mixedRawFrameAngleSlopeAlongInput θ := by
+              Function.uncurry mixedIndependentRawFrameAngleSlopeAlongInput ∘ Prod.mk θ =
+                mixedIndependentRawFrameAngleSlopeAlongInput θ := by
             funext r
             rfl
           rw [hfun] at hcomp
           exact hcomp
-        have hslopeDeriv : HasDerivAt (mixedRawFrameAngleSlopeAlongInput θ)
-            (deriv (mixedRawFrameAngleSlopeAlongInput θ) 0) 0 :=
+        have hslopeDeriv : HasDerivAt (mixedIndependentRawFrameAngleSlopeAlongInput θ)
+            (deriv (mixedIndependentRawFrameAngleSlopeAlongInput θ) 0) 0 :=
           (hslopeRegular.differentiableAt htwo_ne_zero).hasDerivAt
         have hatan :=
-          (Real.hasDerivAt_arctan (mixedRawFrameAngleSlopeAlongInput θ 0)).comp
+          (Real.hasDerivAt_arctan (mixedIndependentRawFrameAngleSlopeAlongInput θ 0)).comp
             0 hslopeDeriv
         have hangleFun : angleNormalForm θ =
-            Real.arctan ∘ mixedRawFrameAngleSlopeAlongInput θ := by
+            Real.arctan ∘ mixedIndependentRawFrameAngleSlopeAlongInput θ := by
           funext r
-          exact mixedRawFrameAngleAlongInput_eq_arctan_slope θ r
+          exact mixedIndependentRawFrameAngleAlongInput_eq_arctan_slope θ r
         rw [hangleFun]
         simp only [iteratedDeriv_succ, iteratedDeriv_zero]
-        rw [hatan.deriv, mixedRawFrameAngleSlopeAlongInput_zero,
+        rw [hatan.deriv, mixedIndependentRawFrameAngleSlopeAlongInput_zero,
           (hslopeJet θ hθ).2]
         norm_num
       exact independentRadiusTruncatedGerm_of_twoDerivativeData
@@ -1129,5 +1046,127 @@ theorem frameAngleExpansion (β B : ℝ) (hβ : 0 < β) (hβ_small : β < 1 / 4)
   rw [mixedFrameAngleCoefficientPolynomial] at hbound'
   convert hbound' using 1
   norm_num [Real.norm_eq_abs, Real.rpow_natCast]
+
+/-- If the raw frame-angle slope is jointly `C²` at every `(θ, 0)` with `θ ∈ K`
+and its radius derivative there is `-3`, the raw frame angle has an order-two
+independent-radius germ on `K` with coefficients `[0, -3]`. -/
+theorem mixedRawFrameAngleTruncatedGerm_of_slope
+    {K : Set (ℝ × ℝ × ℝ)}
+    (hregular : ∀ θ, θ ∈ K →
+      ContDiffAt ℝ 2
+        (Function.uncurry mixedIndependentRawFrameAngleSlopeAlongInput) (θ, 0))
+    (hlinear : ∀ θ, θ ∈ K →
+      deriv (mixedIndependentRawFrameAngleSlopeAlongInput θ) 0 = -3) :
+    IndependentRadiusTruncatedGerm
+      (fun θ r ↦ mixedIndependentRawFrameAngle θ.1 r
+        (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r)) K 2
+      (fun n _θ ↦ (![0, -3] : Fin 2 → ℝ) n) := by
+  have hzero : ∀ θ, θ ∈ K →
+      mixedIndependentRawFrameAngleSlopeAlongInput θ 0 = 0 := by
+    intro θ hθ
+    exact mixedIndependentRawFrameAngleSlopeAlongInput_zero θ
+  have hslope := independentRadiusTruncatedGerm_of_arctan_zero_slope
+    (f := mixedIndependentRawFrameAngleSlopeAlongInput)
+    (K := K) (a := fun _θ ↦ (-3 : ℝ)) hregular hzero hlinear
+  have hfun :
+      (fun θ r ↦ mixedIndependentRawFrameAngle θ.1 r
+        (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r)) =
+        (fun θ r ↦ Real.arctan (mixedIndependentRawFrameAngleSlopeAlongInput θ r)) := by
+    funext θ r
+    exact mixedIndependentRawFrameAngleAlongInput_eq_arctan_slope θ r
+  rw [hfun]
+  simpa using hslope
+
+/-- A radial factorization of the raw relative-frame tangent near each `(θ, 0)`
+for `θ ∈ K`. After removing one radius factor, the remaining coefficient is jointly
+`C²` at `(θ, 0)` and takes the value `-3` there. -/
+structure RawFrameAngleSlopeFactorCertificate
+    (K : Set (ℝ × ℝ × ℝ)) where
+  factor : (ℝ × ℝ × ℝ) → ℝ → ℝ
+  factor_regular : ∀ θ, θ ∈ K →
+    ContDiffAt ℝ 2 (Function.uncurry factor) (θ, 0)
+  factor_zero : ∀ θ, θ ∈ K → factor θ 0 = -3
+  factorization : ∀ θ, θ ∈ K →
+    Function.uncurry mixedIndependentRawFrameAngleSlopeAlongInput =ᶠ[𝓝 (θ, 0)]
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.2 * factor z.1 z.2)
+
+/-- Reconstruct the local angle-slope model from its certified radial factor. -/
+@[expose] def RawFrameAngleSlopeFactorCertificate.slopeModel
+    {K : Set (ℝ × ℝ × ℝ)} (certificate : RawFrameAngleSlopeFactorCertificate K)
+    (z : (ℝ × ℝ × ℝ) × ℝ) : ℝ :=
+  z.2 * certificate.factor z.1 z.2
+
+/-- The certified radial factorization gives joint `C²` regularity of the raw
+angle slope at `(θ, 0)` for each `θ ∈ K`. -/
+theorem RawFrameAngleSlopeFactorCertificate.slope_regular
+    {K : Set (ℝ × ℝ × ℝ)}
+    (certificate : RawFrameAngleSlopeFactorCertificate K)
+    (θ : ℝ × ℝ × ℝ) (hθ : θ ∈ K) :
+    ContDiffAt ℝ 2
+      (Function.uncurry mixedIndependentRawFrameAngleSlopeAlongInput) (θ, 0) := by
+  have hradius : ContDiffAt ℝ 2
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.2) (θ, 0) := by
+    fun_prop
+  have hproduct : ContDiffAt ℝ 2
+      certificate.slopeModel (θ, 0) := by
+    have hraw := hradius.mul (certificate.factor_regular θ hθ)
+    exact hraw
+  exact hproduct.congr_of_eventuallyEq (certificate.factorization θ hθ)
+
+/-- At each parameter `θ ∈ K`, the radius derivative of the raw angle slope at
+zero equals the certified factor value `-3`. -/
+theorem RawFrameAngleSlopeFactorCertificate.slope_derivative
+    {K : Set (ℝ × ℝ × ℝ)}
+    (certificate : RawFrameAngleSlopeFactorCertificate K)
+    (θ : ℝ × ℝ × ℝ) (hθ : θ ∈ K) :
+    deriv (mixedIndependentRawFrameAngleSlopeAlongInput θ) 0 = -3 := by
+  have htwo_ne_zero : (2 : WithTop ENat) ≠ 0 := by
+    norm_num
+  have hsliceMap : ContDiffAt ℝ 2
+      (fun r : ℝ ↦ (θ, r)) 0 := by
+    fun_prop
+  have hfactorSlice : ContDiffAt ℝ 2 (certificate.factor θ) 0 := by
+    have hcomp := (certificate.factor_regular θ hθ).comp 0 hsliceMap
+    have hfun : (Function.uncurry certificate.factor ∘ Prod.mk θ) = certificate.factor θ := by
+      funext r
+      rfl
+    rw [hfun] at hcomp
+    exact hcomp
+  have hfactorDerivative : HasDerivAt (certificate.factor θ)
+      (deriv (certificate.factor θ) 0) 0 :=
+    (hfactorSlice.differentiableAt htwo_ne_zero).hasDerivAt
+  have hproductDerivative : HasDerivAt
+      (fun r : ℝ ↦ r * certificate.factor θ r)
+      (certificate.factor θ 0) 0 := by
+    have hraw := (hasDerivAt_id 0).mul hfactorDerivative
+    have hfun : id * certificate.factor θ =
+        (fun r : ℝ ↦ r * certificate.factor θ r) := by
+      funext r
+      rfl
+    rw [hfun] at hraw
+    simpa using hraw
+  have hpath : Tendsto (fun r : ℝ ↦ (θ, r)) (𝓝 (0 : ℝ)) (𝓝 (θ, 0)) := by
+    simpa [id, nhds_prod_eq] using tendsto_const_nhds.prodMk tendsto_id
+  have hscalar : mixedIndependentRawFrameAngleSlopeAlongInput θ =ᶠ[𝓝 (0 : ℝ)]
+      (fun r : ℝ ↦ r * certificate.factor θ r) := by
+    have hcomposed := (certificate.factorization θ hθ).comp_tendsto hpath
+    simpa only [Function.comp_def, Function.uncurry] using hcomposed
+  rw [hscalar.deriv_eq, hproductDerivative.deriv, certificate.factor_zero θ hθ]
+
+/-- The radial factorization gives the order-two independent-radius germ of the
+canonical mixed raw frame angle, with constant and linear coefficients `0` and
+`-3` at every parameter in `K`. -/
+theorem RawFrameAngleSlopeFactorCertificate.truncatedGerm
+    {K : Set (ℝ × ℝ × ℝ)}
+    (certificate : RawFrameAngleSlopeFactorCertificate K) :
+    IndependentRadiusTruncatedGerm
+      (fun θ r ↦ mixedIndependentRawFrameAngle θ.1 r
+        (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r)) K 2
+      (fun n _θ ↦ (![0, -3] : Fin 2 → ℝ) n) := by
+  apply mixedRawFrameAngleTruncatedGerm_of_slope
+  · intro θ hθ
+    exact certificate.slope_regular θ hθ
+  · intro θ hθ
+    exact certificate.slope_derivative θ hθ
 
 end DFP.TwoLeg.Mixed

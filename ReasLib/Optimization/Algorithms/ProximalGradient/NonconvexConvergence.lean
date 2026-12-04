@@ -4,8 +4,8 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.MetricSpace.Sequences
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
-public import ReasLib.MergeRecovery.Analysis.Series.SummationByParts
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Analysis.Series.SummableDecrements
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Proximal.NonconvexEReal
 public import ReasLib.Optimization.Algorithms.ProximalGradient.NonconvexDescent
 

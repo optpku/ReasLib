@@ -443,3 +443,25 @@ theorem not_riemannIntegrableOnUnitInterval_dirichlet :
   norm_num [Real.dist_eq, ε] at hdist
 
 end Real
+
+section
+
+open Filter MeasureTheory
+open scoped Topology BigOperators
+
+noncomputable section
+
+namespace Real
+
+/-- The Dirichlet function is not Darboux Riemann integrable on the unit interval. -/
+theorem not_riemannIntegrableOn_dirichlet_zero_one :
+    ¬ RiemannIntegrableOn dirichlet 0 1 := by
+  intro h
+  exact zero_ne_one (dirichletFunction_lower_integral.symm.trans
+    (h.2.trans dirichletFunction_upper_integral))
+
+end Real
+
+end
+
+end

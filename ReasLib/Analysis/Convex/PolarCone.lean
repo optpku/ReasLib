@@ -155,6 +155,13 @@ theorem mem_polarCone_convexConeHull_iff (K : Set E) (φ : Module.Dual ℝ E) :
       ConvexCone.hull_le_iff.mpr fun z hz => (mem_nonposCone_iff φ z).mpr (h z hz)
     exact (mem_nonposCone_iff φ x).mp (hle hx)
 
+/-- The algebraic polar cone is unchanged by taking the convex-cone hull of its generators. -/
+theorem polar_cone_hull_eq (S : Set E) :
+    (polar_cone (ConvexCone.hull ℝ S : Set E) : Set (Module.Dual ℝ E)) =
+      (polar_cone S : Set (Module.Dual ℝ E)) := by
+  ext φ
+  exact (mem_polarCone_convexConeHull_iff S φ).trans (mem_polarCone_iff S φ).symm
+
 /-- If a linear functional is nonpositive on a generating set, it is nonpositive on the cone hull. -/
 private lemma hull_le_nonposCone_of_forall_range {I : Type*} (a : I → E) (φ : Module.Dual ℝ E)
     (h : ∀ i, φ (a i) ≤ 0) :

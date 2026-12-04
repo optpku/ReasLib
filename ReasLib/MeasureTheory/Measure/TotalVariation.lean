@@ -472,4 +472,64 @@ public theorem totalVariationDistance_le_of_singletonGap
   change sSup S / 2 ≤ (Fintype.card E : ℝ) * A / 2
   nlinarith
 
+/-- The integral gap of a bounded measurable real test function is
+controlled by twice the total-variation distance. -/
+public theorem integral_sub_abs_le_two_mul_totalVariationDistance
+    {E : Type u} [MeasurableSpace E] (μ ν : ProbabilityMeasure E) {f : E → ℝ}
+    (hf_meas : Measurable f) (hf_bound : ∀ x, ‖f x‖ ≤ 1) :
+    |∫ x, f x ∂(μ : Measure E) - ∫ x, f x ∂(ν : Measure E)| ≤
+      2 * totalVariationDistance μ ν := by
+  let S : Set ℝ := {r : ℝ | ∃ g : E → ℝ,
+    Measurable g ∧
+      (∀ x, ‖g x‖ ≤ 1) ∧
+      r = ∫ x, g x ∂(μ : Measure E) - ∫ x, g x ∂(ν : Measure E)}
+  have hS_bddAbove : BddAbove S := by
+    refine ⟨2, ?_⟩
+    intro r hr
+    rcases hr with ⟨g, hg_meas, hg_bound, rfl⟩
+    have hμ_norm :
+        ‖∫ x, g x ∂(μ : Measure E)‖ ≤ 1 := by
+      simpa using
+        (norm_integral_le_of_norm_le_const
+          (μ := (μ : Measure E)) (C := 1) (ae_of_all _ hg_bound))
+    have hν_norm :
+        ‖∫ x, g x ∂(ν : Measure E)‖ ≤ 1 := by
+      simpa using
+        (norm_integral_le_of_norm_le_const
+          (μ := (ν : Measure E)) (C := 1) (ae_of_all _ hg_bound))
+    have hμ_bounds :
+        -1 ≤ ∫ x, g x ∂(μ : Measure E) ∧ ∫ x, g x ∂(μ : Measure E) ≤ 1 := by
+      exact abs_le.mp (by simpa using hμ_norm)
+    have hν_bounds :
+        -1 ≤ ∫ x, g x ∂(ν : Measure E) ∧ ∫ x, g x ∂(ν : Measure E) ≤ 1 := by
+      exact abs_le.mp (by simpa using hν_norm)
+    linarith
+  have hupper :
+      ∀ {g : E → ℝ}, Measurable g → (∀ x, ‖g x‖ ≤ 1) →
+        ∫ x, g x ∂(μ : Measure E) - ∫ x, g x ∂(ν : Measure E) ≤
+          2 * totalVariationDistance μ ν := by
+    intro g hg_meas hg_bound
+    have hmem :
+        ∫ x, g x ∂(μ : Measure E) - ∫ x, g x ∂(ν : Measure E) ∈ S :=
+      ⟨g, hg_meas, hg_bound, rfl⟩
+    have hsSup_ge :
+        ∫ x, g x ∂(μ : Measure E) - ∫ x, g x ∂(ν : Measure E) ≤ sSup S :=
+      le_csSup hS_bddAbove hmem
+    rw [totalVariationDistance_eq_sSup_bounded_measurable]
+    linarith
+  have hup :
+      ∫ x, f x ∂(μ : Measure E) - ∫ x, f x ∂(ν : Measure E) ≤
+        2 * totalVariationDistance μ ν :=
+    hupper hf_meas hf_bound
+  have hlow :
+      -(∫ x, f x ∂(μ : Measure E) - ∫ x, f x ∂(ν : Measure E)) ≤
+        2 * totalVariationDistance μ ν := by
+    simpa [integral_neg, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+      hupper (g := fun x ↦ -f x) hf_meas.neg (fun x ↦ by simpa using hf_bound x)
+  have hleft :
+      -(2 * totalVariationDistance μ ν) ≤
+        ∫ x, f x ∂(μ : Measure E) - ∫ x, f x ∂(ν : Measure E) := by
+    linarith
+  exact abs_le.2 ⟨hleft, hup⟩
+
 end ProbabilityTheory

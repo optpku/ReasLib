@@ -17,6 +17,67 @@ namespace ProbabilityTheory
 
 variable {Ω : Type u} {E : Type v}
 
+/-- If a path starts outside `A`, its first entrance into `A` is the same whether
+the search starts at time zero or time one. -/
+theorem hittingAfter_zero_eq_one_of_not_mem_initial
+    {X : ℕ → Ω → E} {A : Set E} {ω : Ω} (h0 : X 0 ω ∉ A) :
+    hittingAfter X A 0 ω = hittingAfter X A 1 ω := by
+  -- Proof comment: monotonicity gives the easy direction, and `h0` rules out a time-`0` hit.
+  refine le_antisymm (hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)) ?_
+  by_cases htop : hittingAfter X A 0 ω = ⊤
+  · have hle :
+        hittingAfter X A 0 ω ≤ hittingAfter X A 1 ω :=
+      hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)
+    simpa [htop] using hle
+  · lift hittingAfter X A 0 ω to ℕ using htop with n hn
+    have hn_ne_top : hittingAfter X A 0 ω ≠ ⊤ := by
+      rw [← hn]
+      simp
+    have hidx : (hittingAfter X A 0 ω).untopA = n := by
+      rw [← hn, WithTop.untopA_eq_untop (by simp)]
+      exact (WithTop.untop_eq_iff (by simp)).2 rfl
+    have hmem : X n ω ∈ A := by
+      simpa [hidx] using
+        hittingAfter_mem_set_of_ne_top (u := X) (s := A) (n := 0) (ω := ω) hn_ne_top
+    have hn_pos : 1 ≤ n := by
+      by_contra hn_pos
+      have hn_zero : n = 0 := by omega
+      exact h0 (hn_zero ▸ hmem)
+    -- Proof comment: once the finite hit occurs at some `n ≥ 1`, the search from time `1`
+    -- also stops by time `n`.
+    simpa [hn] using
+      hittingAfter_le_of_mem (u := X) (s := A) (n := 1) (ω := ω) hn_pos hmem
+
+/-- For a coordinatewise measurable process and a measurable target `A`, the event
+of finite entrance into `A` at or after time `k` is measurable. -/
+theorem measurableSet_hittingAfter_lt_top
+    [MeasurableSpace Ω] [MeasurableSpace E] {Y : ℕ → Ω → E}
+    (hY : ∀ n, Measurable (Y n)) {A : Set E} (hA : MeasurableSet A) (k : ℕ) :
+    MeasurableSet {ω | hittingAfter Y A k ω < ⊤} := by
+  classical
+  have hEq : {ω | hittingAfter Y A k ω < ⊤} =
+      ⋃ n : ℕ, if k ≤ n then Y n ⁻¹' A else ∅ := by
+    ext ω
+    change hittingAfter Y A k ω < ⊤ ↔ ω ∈ ⋃ n : ℕ, if k ≤ n then Y n ⁻¹' A else ∅
+    constructor
+    · intro h
+      by_contra hnot
+      apply h.ne
+      refine hittingAfter_eq_top_iff.2 fun n hn hmem ↦ ?_
+      exact hnot (Set.mem_iUnion.2 ⟨n, by simpa [hn] using hmem⟩)
+    · intro h
+      obtain ⟨n, hn⟩ := Set.mem_iUnion.1 h
+      by_cases hkn : k ≤ n
+      · have hmem : Y n ω ∈ A := by simpa [hkn] using hn
+        exact lt_of_le_of_lt (hittingAfter_le_of_mem (i := n) hkn hmem) (by simp)
+      · have : False := by simpa [hkn] using hn
+        exact this.elim
+  rw [hEq]
+  refine MeasurableSet.iUnion fun n ↦ ?_
+  split_ifs
+  · exact hY n hA
+  · exact MeasurableSet.empty
+
 /-- The positive entrance-time family `k ↦ τ_x^k` of the path `X` into the state `x`. The first
 entrance time `τ_x^1` is the singleton hitting time `hittingAfter X ({x} : Set E) 1`, and each
 successor stage is the next visit to `x` after the previous entrance time. -/

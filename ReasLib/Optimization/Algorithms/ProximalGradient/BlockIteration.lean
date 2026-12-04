@@ -68,6 +68,37 @@ theorem randomized_block_proximal_gradient_method_succ
             (sampled_block k)) :=
   rfl
 
+/-- An iterate at time `n + m` is obtained by restarting from the iterate at time `n`
+and following the realized block schedule shifted by `n` for `m` steps. -/
+lemma rbpgIterate_add_eq_restart
+    (hcore : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)
+    (z : (i : ι) → Ei i) (schedule : ℕ → ι) (n m : ℕ) :
+    randomized_block_proximal_gradient_method hcore z schedule (n + m) =
+      randomized_block_proximal_gradient_method hcore
+        (randomized_block_proximal_gradient_method hcore z schedule n)
+        (fun t ↦ schedule (n + t)) m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+      change randomized_block_proximal_gradient_method hcore z schedule (n + m + 1) = _
+      rw [randomized_block_proximal_gradient_method_succ, ih,
+        randomized_block_proximal_gradient_method_succ]
+
+/-- Realized schedules that agree on the first `n` blocks give the same iterate at time `n`
+from any common starting point. -/
+lemma rbpgIterate_eq_of_core_prefix_eq
+    (hcore : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)
+    (z : (i : ι) → Ei i) {schedule₁ schedule₂ : ℕ → ι} {n : ℕ}
+    (hprefix : ∀ t < n, schedule₁ t = schedule₂ t) :
+    randomized_block_proximal_gradient_method hcore z schedule₁ n =
+      randomized_block_proximal_gradient_method hcore z schedule₂ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      have hprev := ih fun t ht ↦ hprefix t (Nat.lt_trans ht (Nat.lt_succ_self n))
+      rw [randomized_block_proximal_gradient_method_succ,
+        randomized_block_proximal_gradient_method_succ, hprefix n (Nat.lt_succ_self n), hprev]
+
 /-- A realized one-block proximal-gradient update equals the current iterate minus the
 stepsize-scaled injected block gradient mapping. -/
 theorem block_coordinate_update_eq_sub_block_partial_gradient_mapping
@@ -340,30 +371,7 @@ lemma rbpgIterate_eq_of_prefix_eq
         (hproblem.interior_effective_domain_point x0)
         τ
         n := by
-  revert hprefix
-  induction n with
-  | zero =>
-      intro _
-      rfl
-  | succ n ih =>
-      intro hprefix
-      -- Rewrite both successors and apply the induction hypothesis to the shared prefix.
-      rw [randomized_block_proximal_gradient_method_succ,
-        randomized_block_proximal_gradient_method_succ]
-      have hprev :
-          randomized_block_proximal_gradient_method
-              hproblem.toIsBlockProximalGradientProblem
-              (hproblem.interior_effective_domain_point x0)
-              σ
-              n =
-            randomized_block_proximal_gradient_method
-              hproblem.toIsBlockProximalGradientProblem
-              (hproblem.interior_effective_domain_point x0)
-              τ
-              n := by
-        refine ih ?_
-        intro m hm
-        exact hprefix m (Nat.lt_trans hm (Nat.lt_succ_self n))
-      rw [hprefix n (Nat.lt_succ_self n), hprev]
+  exact rbpgIterate_eq_of_core_prefix_eq hproblem.toIsBlockProximalGradientProblem
+    (hproblem.interior_effective_domain_point x0) hprefix
 
 end

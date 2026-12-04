@@ -45,6 +45,27 @@ theorem encodingSize_eq_sum {n : ℕ} (B : RationalBasis n) :
     B.encodingSize = ∑ i, ∑ j, EncodingSize.rational (B.basisMatrix i j) :=
   EncodingSize.rationalMatrix_eq_sum_entries B.basisMatrix
 
+/-- The coordinate lattice of a rational basis is the integer span of the real casts of
+the columns of its basis matrix. -/
+noncomputable def generatedLattice {n : ℕ} (B : RationalBasis n) : Submodule ℤ (Fin n → ℝ) :=
+  matrix_generated_lattice (B.basisMatrix.map (Rat.castHom ℝ))
+
+/-- The real coordinate vector obtained by applying the basis matrix to the integer coefficients
+`z`. -/
+noncomputable def vector {n : ℕ} (B : RationalBasis n) (z : Fin n → ℤ) : Fin n → ℝ :=
+  (B.basisMatrix.map (Rat.castHom ℝ)) *ᵥ fun i ↦ (z i : ℝ)
+
+/-- A vector belongs to the coordinate lattice of `B` exactly when it is an integer linear
+combination of the columns of the basis matrix. -/
+theorem mem_generatedLattice_iff {n : ℕ} (B : RationalBasis n) (x : Fin n → ℝ) :
+    x ∈ B.generatedLattice ↔ ∃ z : Fin n → ℤ, x = B.vector z :=
+  mem_matrix_generated_lattice_iff
+
+/-- Every integer coefficient vector produces a point of the coordinate lattice. -/
+theorem vector_mem_generatedLattice {n : ℕ} (B : RationalBasis n) (z : Fin n → ℤ) :
+    B.vector z ∈ B.generatedLattice :=
+  (B.mem_generatedLattice_iff _).2 ⟨z, rfl⟩
+
 end RationalBasis
 
 /-- The vectors of a rational

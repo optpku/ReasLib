@@ -52,6 +52,15 @@ theorem convergesToKKT_iff {n₁ n₂ m : ℕ} {P : Problem n₁ n₂ m} {β γ 
   -- Unfolding `ConvergesToKKT` exposes exactly this certified limit statement.
   rfl
 
+/-- Both constraint images have limits, the trajectory has rank-free convergence,
+and the full trajectory tends to a KKT triple when both constraint maps are injective. -/
+def HasConvergenceLimits {n₁ n₂ m : ℕ} {P : Problem n₁ n₂ m} {β γ : ℝ}
+    (z : Trajectory P β γ) : Prop :=
+  (∃ qBar, Filter.Tendsto (fun k ↦ P.A.mulVec (z.x k)) Filter.atTop (nhds qBar)) ∧
+  (∃ vBar, Filter.Tendsto (fun k ↦ P.B.mulVec (z.y k)) Filter.atTop (nhds vBar)) ∧
+  z.Converges ∧
+  (Function.Injective P.A.mulVec → Function.Injective P.B.mulVec → z.ConvergesToKKT)
+
 end Trajectory
 
 /-- Uniform convergence at `γ` for every finite-dimensional Euclidean two-block
@@ -98,5 +107,14 @@ theorem uniformConvergenceEndpoint_def :
       sSup {c : ℝ | 0 < c ∧ ∀ γ, 0 < γ → γ < c → UniformConvergenceAt γ} := by
   -- The endpoint definition reduces directly to this supremum expression.
   rfl
+
+/-- If the set of positive uniform-convergence prefixes is bounded above, then any
+positive `c` with uniform convergence at every `t` in `(0, c)` is at most the endpoint. -/
+theorem le_uniformConvergenceEndpoint_of_prefix {c : ℝ} (hc : 0 < c)
+    (hPrefix : ∀ t, 0 < t → t < c → UniformConvergenceAt t)
+    (hBdd : BddAbove {s : ℝ | 0 < s ∧ ∀ t, 0 < t → t < s → UniformConvergenceAt t}) :
+    c ≤ uniformConvergenceEndpoint := by
+  rw [uniformConvergenceEndpoint_def]
+  exact le_csSup hBdd ⟨hc, hPrefix⟩
 
 end ADMM

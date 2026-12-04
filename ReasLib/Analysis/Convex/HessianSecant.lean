@@ -10,6 +10,7 @@ public import ReasLib.Analysis.Convex.HessianLowerBound
 public import ReasLib.Analysis.Convex.Hessian
 public import Mathlib.Analysis.Calculus.MeanValue
 import ReasLib.Analysis.Calculus.Gradient.Hessian
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 public section
 
@@ -47,6 +48,27 @@ theorem inner_gradient_sub_pos_of_hessian_lower_bound
   have hleft : 0 < m * ‖y - x‖ ^ 2 := mul_pos hm hquadratic
   exact lt_of_lt_of_le hleft
     (inner_gradient_sub_ge_of_hessian_lower_bound f m hf hm h_lower x y)
+
+/-- For a globally twice continuously differentiable function whose Hessian quadratic form
+is bounded above by `M * ‖v‖²` in every direction `v`, the gradient difference paired with
+the displacement from `x` to `y` is at most `M * ‖y - x‖²`. -/
+theorem inner_gradient_sub_le_of_hessian_upper_bound
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    (f : E → ℝ) (M : ℝ) (hf : ContDiff ℝ 2 f)
+    (hUpper : ∀ z v : E, iteratedFDeriv ℝ 2 f z ![v, v] ≤ M * ‖v‖ ^ 2)
+    (x y : E) :
+    inner ℝ (gradient f y - gradient f x) (y - x) ≤ M * ‖y - x‖ ^ 2 := by
+  let g (t : ℝ) := inner ℝ (gradient f (AffineMap.lineMap x y t)) (y - x)
+  have hDeriv (t : ℝ) :
+      HasDerivAt g (inner ℝ (hessian f (AffineMap.lineMap x y t) (y - x)) (y - x)) t :=
+    hasDerivAt_inner_gradient_lineMap f hf.contDiffAt
+  have hBound (t : ℝ) : deriv g t ≤ M * ‖y - x‖ ^ 2 := by
+    rw [(hDeriv t).deriv, hessian_apply_inner]
+    exact hUpper (AffineMap.lineMap x y t) (y - x)
+  have hSecant := image_sub_le_mul_sub_of_deriv_le
+    (fun t ↦ (hDeriv t).differentiableAt) hBound (x := 0) (y := 1) zero_le_one
+  simpa only [g, AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one, inner_sub_left,
+    sub_zero, mul_one] using hSecant
 
 /-- A uniform operator-norm bound on the derivative of a gradient controls gradient
 differences along every chord. -/

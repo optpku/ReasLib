@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
@@ -381,5 +382,114 @@ theorem sum_exp_div_sub_log_card (m : ℕ) (μ : ℝ) (t : Fin m → ℝ)
       simp only [sub_div, mul_div_cancel_left₀ _ hμ, Real.exp_sub, Real.exp_log hmR]
     _ = (1 / (m : ℝ)) * ∑ j : Fin m, Real.exp (t j / μ) := by
       rw [← Finset.sum_div, one_div, div_eq_mul_inv, mul_comm]
+
+/-- Scaled log-sum-exp of a finite coordinate vector, using real division and logarithm. -/
+noncomputable def scaledLogSumExp (m : ℕ) (μ : ℝ) (u : Fin m → ℝ) : ℝ :=
+  μ * _root_.logSumExp (WithLp.toLp 2 (fun j => u j / μ))
+
+/-- Scaled log-sum-exp is the scale times the logarithm of the sum of the divided exponentials. -/
+theorem scaledLogSumExp_apply (m : ℕ) (μ : ℝ) (u : Fin m → ℝ) :
+    scaledLogSumExp m μ u = μ * Real.log (∑ j, Real.exp (u j / μ)) :=
+  rfl
+
+/-- Shifting the input of log-sum-exp by a constant adds that constant. -/
+lemma scaledLogSumExp_add_const (m : ℕ) (μ : ℝ) (hm : 0 < m) (hμ : 0 < μ)
+    (u : Fin m → ℝ) (c : ℝ) :
+    scaledLogSumExp m μ (fun j => u j + c) = c + scaledLogSumExp m μ u := by
+  classical
+  have hμne : μ ≠ 0 := ne_of_gt hμ
+  have hsum_pos : 0 < ∑ j, Real.exp (u j / μ) := by
+    have hnonneg : ∀ i ∈ (Finset.univ : Finset (Fin m)), 0 ≤ Real.exp (u i / μ) := by
+      intro i hi
+      exact (Real.exp_pos _).le
+    have hmem : (⟨0, hm⟩ : Fin m) ∈ (Finset.univ : Finset (Fin m)) := by
+      simp
+    have hle : Real.exp (u ⟨0, hm⟩ / μ) ≤ ∑ j, Real.exp (u j / μ) := by
+      have hle' :=
+        (Finset.single_le_sum (s := (Finset.univ : Finset (Fin m)))
+          (f := fun i => Real.exp (u i / μ)) hnonneg hmem)
+      simpa using hle'
+    have hpos : 0 < Real.exp (u ⟨0, hm⟩ / μ) := Real.exp_pos _
+    exact lt_of_lt_of_le hpos hle
+  have hsum_ne : (∑ j, Real.exp (u j / μ)) ≠ 0 := ne_of_gt hsum_pos
+  have hexp_ne : Real.exp (c / μ) ≠ 0 := Real.exp_ne_zero _
+  have hsum : (∑ j, Real.exp ((u j + c) / μ)) =
+      (∑ j, Real.exp (u j / μ)) * Real.exp (c / μ) := by
+    calc
+      (∑ j, Real.exp ((u j + c) / μ)) =
+          ∑ j, Real.exp (u j / μ) * Real.exp (c / μ) := by
+        simp [add_div, Real.exp_add, mul_comm]
+      _ = (∑ j, Real.exp (u j / μ)) * Real.exp (c / μ) := by
+        symm
+        simpa using
+          (Finset.sum_mul (s := (Finset.univ : Finset (Fin m)))
+            (f := fun j => Real.exp (u j / μ)) (a := Real.exp (c / μ)))
+  calc
+    scaledLogSumExp m μ (fun j => u j + c) =
+        μ * Real.log ((∑ j, Real.exp (u j / μ)) * Real.exp (c / μ)) := by
+      simp [scaledLogSumExp_apply, hsum]
+    _ = μ * Real.log (Real.exp (c / μ) * ∑ j, Real.exp (u j / μ)) := by
+      simp [mul_comm]
+    _ = μ * (Real.log (Real.exp (c / μ)) + Real.log (∑ j, Real.exp (u j / μ))) := by
+      have hlog :=
+        Real.log_mul (x := Real.exp (c / μ)) (y := ∑ j, Real.exp (u j / μ)) hexp_ne hsum_ne
+      simpa using congrArg (fun t => μ * t) hlog
+    _ = μ * ((c / μ) + Real.log (∑ j, Real.exp (u j / μ))) := by
+      simp [Real.log_exp]
+    _ = c + scaledLogSumExp m μ u := by
+      simp [scaledLogSumExp_apply, mul_add, mul_div_cancel₀, hμne]
+
+/-- The derivative of log-sum-exp is invariant under constant shifts. -/
+lemma fderiv_scaledLogSumExp_add_const (m : ℕ) (μ : ℝ) (hm : 0 < m) (hμ : 0 < μ)
+    (u : Fin m → ℝ) (c : ℝ) :
+    fderiv ℝ (scaledLogSumExp m μ) (u + fun _ => c) = fderiv ℝ (scaledLogSumExp m μ) u := by
+  classical
+  have hfun : (fun x : Fin m → ℝ => scaledLogSumExp m μ (x + fun _ => c)) =
+      fun x => c + scaledLogSumExp m μ x := by
+    funext x
+    exact scaledLogSumExp_add_const (m := m) (μ := μ) hm hμ x c
+  calc
+    fderiv ℝ (scaledLogSumExp m μ) (u + fun _ => c) =
+        fderiv ℝ (fun x => scaledLogSumExp m μ (x + fun _ => c)) u := by
+      simpa using
+        (fderiv_comp_add_right (f := scaledLogSumExp m μ) (x := u) (a := fun _ => c)).symm
+    _ = fderiv ℝ (fun x => c + scaledLogSumExp m μ x) u := by
+      simp [hfun]
+    _ = fderiv ℝ (scaledLogSumExp m μ) u := by
+      simp [fderiv_const_add]
+
+/-- For positive scale, subtracting the maximum coordinate preserves the Fréchet derivative
+of scaled log-sum-exp and lowers its value by that maximum. The empty family uses the real
+supremum of the empty set. -/
+theorem scaledLogSumExp_shift_max (m : ℕ) (μ : ℝ) (hμ : 0 < μ) (u : Fin m → ℝ) :
+    let ubar : ℝ := sSup (Set.range u)
+    let v : Fin m → ℝ := fun j => u j - ubar
+    scaledLogSumExp m μ u = ubar + scaledLogSumExp m μ v ∧
+      fderiv ℝ (scaledLogSumExp m μ) u = fderiv ℝ (scaledLogSumExp m μ) v := by
+  classical
+  cases m with
+  | zero =>
+      simp [scaledLogSumExp_apply]
+  | succ m' =>
+      change
+        (scaledLogSumExp (m' + 1) μ u =
+            sSup (Set.range u) + scaledLogSumExp (m' + 1) μ (fun j ↦ u j - sSup (Set.range u))) ∧
+          fderiv ℝ (scaledLogSumExp (m' + 1) μ) u =
+            fderiv ℝ (scaledLogSumExp (m' + 1) μ) (fun j ↦ u j - sSup (Set.range u))
+      set ubar : ℝ := sSup (Set.range u)
+      set v : Fin (m' + 1) → ℝ := fun j => u j - ubar
+      have hv : (fun j => v j + ubar) = u := by
+        funext j
+        simp [v, ubar]
+      have hv' : v + (fun _ => ubar) = u := by
+        funext j
+        simp [v, ubar]
+      have hshift :=
+        scaledLogSumExp_add_const (m := m' + 1) (μ := μ) (hm := Nat.succ_pos m') hμ v ubar
+      have hderiv :=
+        fderiv_scaledLogSumExp_add_const (m := m' + 1) (μ := μ) (hm := Nat.succ_pos m') hμ v ubar
+      refine And.intro ?h1 ?h2
+      · simpa [hv] using hshift
+      · simpa [hv'] using hderiv
 
 end ReasLib.Analysis.Convex

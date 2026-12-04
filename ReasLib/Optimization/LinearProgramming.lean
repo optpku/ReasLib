@@ -2,10 +2,14 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Bounds.Defs
+public import Mathlib.Data.PNat.Defs
+import Mathlib.Tactic.Positivity
 public import Mathlib.Algebra.Order.Ring.Basic
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
@@ -134,6 +138,79 @@ theorem mem_rational_matrix_polyhedron {m n : ℕ}
       (A.map (Rat.castHom ℝ)) *ᵥ x ≤ fun i ↦ (b i : ℝ) :=
   mem_primal_feasible_region_iff (A.map (Rat.castHom ℝ)) (fun i ↦ (b i : ℝ)) x
 
+namespace RationalMatrixPolyhedron
+
+variable {m n : ℕ}
+
+/-- After casting to `ℝ`, evaluating the uniformly scaled matrix on a
+vector `x` multiplies the original row value by `k⁻¹`. -/
+lemma pnat_inv_smul_mulVec_apply
+    (A : Matrix (Fin m) (Fin n) ℚ) (x : Fin n → ℝ) (k : ℕ+) (i : Fin m) :
+    ((((k : ℚ)⁻¹ • A).map (Rat.castHom ℝ) *ᵥ x) i) =
+      (((k : ℚ)⁻¹ : ℝ) * (((A.map (Rat.castHom ℝ)) *ᵥ x) i)) := by
+  -- Cast the scaled matrix entrywise to `ℝ`, then pull the common scalar through `mulVec`.
+  rw [show (((k : ℚ)⁻¹ • A).map (Rat.castHom ℝ)) =
+      (((k : ℚ)⁻¹ : ℝ) • A.map (Rat.castHom ℝ)) by
+        ext r c
+        simp [Matrix.map_apply]]
+  simp [Matrix.smul_mulVec, Pi.smul_apply]
+
+/-- After casting to `ℝ`, the uniformly scaled right-hand side equals
+the original right-hand side multiplied by `k⁻¹`. -/
+lemma pnat_inv_smul_rhs_apply
+    (b : Fin m → ℚ) (k : ℕ+) (i : Fin m) :
+    ((((k : ℚ)⁻¹) • b) i : ℝ) = (((k : ℚ)⁻¹ : ℝ) * (b i : ℝ)) := by
+  -- The right-hand side is a pointwise scalar multiple, so evaluation exposes the same factor.
+  simp [Pi.smul_apply]
+
+/-- Scaling every inequality by the same positive rational leaves the
+feasible polyhedron unchanged. -/
+lemma pnat_inv_smul_eq
+    (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (k : ℕ+) :
+    rational_matrix_polyhedron (((k : ℚ)⁻¹) • A) (((k : ℚ)⁻¹) • b) =
+      rational_matrix_polyhedron A b := by
+  ext x
+  rw [mem_rational_matrix_polyhedron, mem_rational_matrix_polyhedron]
+  have hk_pos : 0 < (((k : ℚ)⁻¹ : ℝ)) := by positivity
+  constructor
+  · intro hx i
+    have hxi := hx i
+    change _ ≤ ((((k : ℚ)⁻¹) • b) i : ℝ) at hxi
+    rw [pnat_inv_smul_mulVec_apply, pnat_inv_smul_rhs_apply] at hxi
+    exact (mul_le_mul_iff_right₀ hk_pos).mp hxi
+  · intro hx i
+    change _ ≤ ((((k : ℚ)⁻¹) • b) i : ℝ)
+    rw [pnat_inv_smul_mulVec_apply, pnat_inv_smul_rhs_apply]
+    exact (mul_le_mul_iff_right₀ hk_pos).mpr (hx i)
+
+end RationalMatrixPolyhedron
+
+namespace LinearProgramming
+
+/-- The specified real matrix `A` and right-hand side `b` of a linear inequality
+system are casts of rational data. -/
+@[expose] def HasRationalData
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ) : Prop :=
+  ∃ Aq : Matrix (Fin m) (Fin n) ℚ, ∃ bq : Fin m → ℚ,
+    A = Aq.map (Rat.castHom ℝ) ∧
+      b = fun i ↦ (bq i : ℝ)
+
+/-- Rational data for a real linear inequality system amount to a rational matrix and a
+rational right-hand side whose casts recover `A` and `b`. -/
+theorem hasRationalData_iff
+    {m n : ℕ}
+    {A : Matrix (Fin m) (Fin n) ℝ}
+    {b : Fin m → ℝ} :
+    HasRationalData A b ↔
+      ∃ Aq : Matrix (Fin m) (Fin n) ℚ, ∃ bq : Fin m → ℚ,
+        A = Aq.map (Rat.castHom ℝ) ∧
+          b = fun i ↦ (bq i : ℝ) :=
+  Iff.rfl
+
+end LinearProgramming
+
 /-- The nonnegative linear polyhedron `{x | A *ᵥ x ≤ b, x ≥ 0}` attached to real data `(A, b)`. -/
 @[expose] def nonnegativePolyhedronLe {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) : Set (Fin n → ℝ) :=
@@ -145,6 +222,119 @@ theorem mem_nonnegativePolyhedronLe_iff
     {m n : ℕ} {A : Matrix (Fin m) (Fin n) ℝ} {b : Fin m → ℝ} {x : Fin n → ℝ} :
     x ∈ nonnegativePolyhedronLe A b ↔ A *ᵥ x ≤ b ∧ 0 ≤ x := by
   simp only [nonnegativePolyhedronLe, Set.mem_inter_iff, mem_primal_feasible_region_iff, Set.mem_Ici]
+
+namespace LinearProgramming
+
+/-- Appending the rows of the negative identity to a matrix encodes the coordinatewise
+nonnegativity constraints in the same inequality system. -/
+abbrev nonnegativePresentationMatrix
+    {r n : ℕ}
+    (A₂ : Matrix (Fin r) (Fin n) ℝ) :
+    Matrix (Fin (r + n)) (Fin n) ℝ :=
+  (Matrix.fromRows A₂ (-(1 : Matrix (Fin n) (Fin n) ℝ))).submatrix
+    finSumFinEquiv.symm (Equiv.refl _)
+
+/-- The right-hand side of the nonnegative presentation appends a block of zeros for the
+negative identity rows. -/
+abbrev nonnegativePresentationRhs
+    {r n : ℕ}
+    (b₂ : Fin r → ℝ) :
+    Fin (r + n) → ℝ :=
+  Sum.elim b₂ (fun _ ↦ 0) ∘ finSumFinEquiv.symm
+
+/-- The primal region with the negative identity rows appended contains exactly the nonnegative
+points satisfying the original matrix inequalities. -/
+lemma mem_nonnegativePresentation_iff
+    {r n : ℕ}
+    (A₂ : Matrix (Fin r) (Fin n) ℝ)
+    (b₂ : Fin r → ℝ)
+    (x : Fin n → ℝ) :
+    x ∈ primal_feasible_region (nonnegativePresentationMatrix A₂) (nonnegativePresentationRhs b₂) ↔
+      x ∈ nonnegativePolyhedronLe A₂ b₂ := by
+  let Araw : Matrix (Fin r ⊕ Fin n) (Fin n) ℝ :=
+    Matrix.fromRows A₂ (-(1 : Matrix (Fin n) (Fin n) ℝ))
+  have hmul :=
+    Matrix.submatrix_mulVec_equiv Araw x finSumFinEquiv.symm (Equiv.refl _)
+  rw [mem_primal_feasible_region_iff (nonnegativePresentationMatrix A₂)
+    (nonnegativePresentationRhs b₂) x, mem_nonnegativePolyhedronLe_iff]
+  constructor
+  · intro hx
+    refine ⟨?_, ?_⟩
+    · intro i
+      have hrow := hx (finSumFinEquiv (Sum.inl i))
+      have hEq :
+          (nonnegativePresentationMatrix A₂ *ᵥ x) (finSumFinEquiv (Sum.inl i)) =
+            (Araw *ᵥ x) (Sum.inl i) := by
+        simpa [nonnegativePresentationMatrix, Araw] using congrFun hmul (finSumFinEquiv (Sum.inl i))
+      have hRhs :
+          nonnegativePresentationRhs (r := r) (n := n) b₂ (finSumFinEquiv (Sum.inl i)) = b₂ i := by
+        simp [nonnegativePresentationRhs]
+      rw [hEq, hRhs] at hrow
+      simpa [Araw, Matrix.fromRows_mulVec] using hrow
+    · intro j
+      have hrow := hx (finSumFinEquiv (Sum.inr j))
+      have hEq :
+          (nonnegativePresentationMatrix A₂ *ᵥ x) (finSumFinEquiv (Sum.inr j)) =
+            (Araw *ᵥ x) (Sum.inr j) := by
+        simpa [nonnegativePresentationMatrix, Araw] using congrFun hmul (finSumFinEquiv (Sum.inr j))
+      have hRhs :
+          nonnegativePresentationRhs (r := r) (n := n) b₂ (finSumFinEquiv (Sum.inr j)) = 0 := by
+        simp [nonnegativePresentationRhs]
+      rw [hEq, hRhs] at hrow
+      have hneg : -x j ≤ 0 := by
+        simpa [Araw, Matrix.fromRows_mulVec, Matrix.neg_mulVec] using hrow
+      exact neg_nonpos.mp hneg
+  · rintro ⟨hxA, hxNonneg⟩
+    intro row
+    rcases hsplit : finSumFinEquiv.symm row with i | j
+    · have hr : row = finSumFinEquiv (Sum.inl i) := by
+        simpa [hsplit] using (finSumFinEquiv.apply_symm_apply row).symm
+      rw [hr]
+      have hrow :
+          (nonnegativePresentationMatrix A₂ *ᵥ x) (finSumFinEquiv (Sum.inl i)) ≤
+            nonnegativePresentationRhs (r := r) (n := n) b₂ (finSumFinEquiv (Sum.inl i)) := by
+        have hEq :
+            (nonnegativePresentationMatrix A₂ *ᵥ x) (finSumFinEquiv (Sum.inl i)) =
+              (Araw *ᵥ x) (Sum.inl i) := by
+          simpa [nonnegativePresentationMatrix, Araw] using
+            congrFun hmul (finSumFinEquiv (Sum.inl i))
+        have hRhs :
+            nonnegativePresentationRhs (r := r) (n := n) b₂ (finSumFinEquiv (Sum.inl i)) = b₂ i := by
+          simp [nonnegativePresentationRhs]
+        rw [hEq, hRhs]
+        simpa [Araw, Matrix.fromRows_mulVec] using hxA i
+      exact hrow
+    · have hr : row = finSumFinEquiv (Sum.inr j) := by
+        simpa [hsplit] using (finSumFinEquiv.apply_symm_apply row).symm
+      rw [hr]
+      have hrow :
+          (nonnegativePresentationMatrix A₂ *ᵥ x) (finSumFinEquiv (Sum.inr j)) ≤
+            nonnegativePresentationRhs (r := r) (n := n) b₂ (finSumFinEquiv (Sum.inr j)) := by
+        have hEq :
+            (nonnegativePresentationMatrix A₂ *ᵥ x) (finSumFinEquiv (Sum.inr j)) =
+              (Araw *ᵥ x) (Sum.inr j) := by
+          simpa [nonnegativePresentationMatrix, Araw] using
+            congrFun hmul (finSumFinEquiv (Sum.inr j))
+        have hRhs :
+            nonnegativePresentationRhs (r := r) (n := n) b₂ (finSumFinEquiv (Sum.inr j)) = 0 := by
+          simp [nonnegativePresentationRhs]
+        rw [hEq, hRhs]
+        have hneg : -x j ≤ 0 := neg_nonpos.mpr (hxNonneg j)
+        simpa [Araw, Matrix.fromRows_mulVec, Matrix.neg_mulVec] using hneg
+      exact hrow
+
+/-- A nonnegative matrix polyhedron equals the ordinary primal region formed by appending
+negative identity rows with zero right-hand sides. -/
+lemma nonnegativePresentation_eq
+    {r n : ℕ}
+    (A₂ : Matrix (Fin r) (Fin n) ℝ)
+    (b₂ : Fin r → ℝ) :
+    primal_feasible_region (nonnegativePresentationMatrix A₂) (nonnegativePresentationRhs b₂) =
+      nonnegativePolyhedronLe A₂ b₂ := by
+  ext x
+  exact mem_nonnegativePresentation_iff A₂ b₂ x
+
+end LinearProgramming
 
 /-- The feasible region of the standard-form linear program
 `max {c ⬝ᵥ x | A *ᵥ x ≤ b, x ≥ 0}`. -/

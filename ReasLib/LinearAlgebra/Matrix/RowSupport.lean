@@ -10,11 +10,17 @@ public section
 
 namespace Matrix
 
-variable {m n : Type} [Fintype m] [Fintype n] [DecidableEq n]
-
 /-- A `0,1` matrix has only `0` and `1` as entries. -/
 @[expose] def IsZeroOne (A : Matrix m n ℤ) : Prop :=
   ∀ i j, A i j = 0 ∨ A i j = 1
+
+/-- A submatrix selected from a zero-one matrix by arbitrary row and column functions is zero-one. -/
+lemma IsZeroOne.submatrix {ι κ ι' κ' : Type*} {A : Matrix ι κ ℤ} (hA : IsZeroOne A)
+    (row : ι' → ι) (col : κ' → κ) : IsZeroOne (A.submatrix row col) := by
+  intro i j
+  simpa only [Matrix.submatrix_apply] using hA (row i) (col j)
+
+variable {m n : Type} [Fintype m] [Fintype n] [DecidableEq n]
 
 /-- The support of a row of a matrix, viewed as the set of columns where the entry is nonzero. -/
 @[expose] def rowSupport (A : Matrix m n ℤ) (i : m) : Finset n :=

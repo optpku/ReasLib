@@ -28,6 +28,27 @@ integer-coordinate set `I` if it comes from the variable-aggregation MIR constru
     a = (fun i : Fin n ↦ (π i : ℝ) + c i / (1 - Int.fract β)) ∧
     δ = (⌊β⌋ : ℝ) + γ / (1 - Int.fract β)
 
+/-- A valid inequality on `P` is a mixed integer rounding inequality for any
+integer-coordinate set `I`, using the zero split normal and the original inequality
+as the correction bound. -/
+theorem is_valid_inequality.is_mixed_integer_rounding_inequality
+    {I : Set (Fin n)} {P : Set (Fin n → ℝ)} {a : Fin n → ℝ} {δ : ℝ}
+    (h : is_valid_inequality P a δ) : is_mixed_integer_rounding_inequality I P a δ := by
+  have hvalid := is_valid_inequality_iff.mp h
+  refine ⟨fun _ ↦ 0, a, δ, 0, ?_, ?_, ?_, ?_, ?_⟩
+  · intro j hj
+    rfl
+  · intro x hx
+    have hzero : (fun _ : Fin n ↦ ((0 : ℤ) : ℝ)) ⬝ᵥ x = 0 := by
+      simp [dotProduct]
+    rw [hzero]
+    linarith [hvalid hx]
+  · intro x hx
+    exact hvalid hx
+  · ext i
+    simp
+  · simp
+
 /-- The mixed integer rounding closure `P^MIR[I]` of `P` is the set of points of `P`
 satisfying every mixed integer rounding inequality supported on `I`. -/
 @[expose] def mixed_integer_rounding_closure

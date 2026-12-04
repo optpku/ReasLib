@@ -4,6 +4,8 @@ public import Mathlib.Probability.Process.Stopping
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.Algebra.Order.Sub.WithTop
 import Mathlib.Tactic.NormNum
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Topology.Instances.NNReal.Lemmas
 
 public section
 
@@ -188,6 +190,34 @@ theorem stoppedValue_coe_eq_eval
     (X : ι → Ω → β) (τ : Ω → ι) :
     stoppedValue X (fun ω ↦ (τ ω : WithTop ι)) = fun ω ↦ X (τ ω) ω := rfl
 
+/-- Truncate a random time in `ℕ∞` at the deterministic horizon `n` and return the result in
+`ℕ`. In particular, an infinite time is sent to `n`. -/
+@[expose]
+noncomputable def truncateStoppingTimeToNat {Ω : Type u} (τ : Ω → ℕ∞) (n : ℕ) : Ω → ℕ :=
+  fun ω ↦
+    if h : τ ω ≤ n then
+      (τ ω).untop (ne_top_of_le_ne_top (show (n : ℕ∞) ≠ ⊤ by simp) h)
+    else n
+
+/-- Casting the natural-valued truncation back to `ℕ∞` gives the pointwise minimum with the
+deterministic horizon. -/
+theorem coe_truncateStoppingTimeToNat_eq_min {Ω : Type u} (τ : Ω → ℕ∞) (n : ℕ) :
+    (fun ω ↦ (truncateStoppingTimeToNat τ n ω : ℕ∞)) = fun ω ↦ min (n : ℕ∞) (τ ω) := by
+  funext ω
+  by_cases h : τ ω ≤ n
+  · rw [truncateStoppingTimeToNat, dif_pos h, min_eq_right h]
+    exact WithTop.coe_untop (τ ω) _
+  · simp [truncateStoppingTimeToNat, h, min_eq_left (le_of_not_ge h)]
+
+/-- Evaluating `stoppedValue` at the cast of the natural-valued truncation agrees with the
+stopped process at the deterministic horizon. -/
+theorem stoppedValue_truncateStoppingTimeToNat_eq_stoppedProcess
+    {Ω : Type u} {β : Type v} (u : ℕ → Ω → β) (τ : Ω → ℕ∞) (n : ℕ) :
+    stoppedValue u (fun ω ↦ (truncateStoppingTimeToNat τ n ω : ℕ∞)) =
+      stoppedProcess u τ n := by
+  rw [coe_truncateStoppingTimeToNat_eq_min]
+  exact (congrFun stoppedProcess_eq_stoppedValue n).symm
+
 /-- An increasing sequence of stopping times induces a filtration whose stage `n` is the
 stopping-time σ-algebra associated with the `n`th stopping time. -/
 @[expose]
@@ -218,6 +248,32 @@ theorem StronglyAdapted.stoppedValue_of_monotone {Ω : Type u} {mΩ : Measurable
   exact (measurable_stoppedValue hX.isStronglyProgressive_of_discrete (hτ n)).stronglyMeasurable
 
 variable {Ω : Type u} {τ σ : Ω → ℕ∞}
+
+/-- The increment of a stopped process from `n` to `n + 1` equals the original
+increment on the event that the stopping time exceeds `n`, and is zero elsewhere. -/
+lemma stoppedProcess_succ_sub_eq_indicator
+    {E : Type v} [AddGroup E]
+    (τ : Ω → ℕ∞) (f : ℕ → Ω → E) (n : ℕ) :
+    stoppedProcess f τ (n + 1) - stoppedProcess f τ n =
+      Set.indicator {ω | τ ω ≤ n}ᶜ (f (n + 1) - f n) := by
+  -- after the stopping time both stopped values are frozen, while before the
+  -- stopping time the stopped increment is the original increment.
+  ext ω
+  by_cases h : τ ω ≤ n
+  · have h' : τ ω ≤ n + 1 := h.trans (by exact_mod_cast Nat.le_succ n)
+    simp [stoppedProcess_eq_of_ge h, stoppedProcess_eq_of_ge h', h]
+  · have h' : (n + 1 : ℕ∞) ≤ τ ω := by
+      cases hτω : τ ω with
+      | top =>
+          simp
+      | coe a =>
+          have hn : ¬ a ≤ n := by
+            simpa [hτω] using h
+          have hna : n < a := lt_of_not_ge hn
+          exact_mod_cast Nat.succ_le_of_lt hna
+    have hn : (n : ℕ∞) ≤ τ ω := by
+      exact le_trans (by exact_mod_cast Nat.le_succ n) h'
+    simp [stoppedProcess_eq_of_le hn, stoppedProcess_eq_of_le h', h]
 
 /-- Along a fixed path where `τ ω` is finite, the bounded truncations
 eventually stop at the same index as `τ`. -/
@@ -317,5 +373,209 @@ theorem processBeforeStoppingTime_congr
   by_cases h : (t : ENNReal) ≤ τ ω
   · simp [processBeforeStoppingTime, h, hEq t ω h]
   · simp [processBeforeStoppingTime, h]
+
+open Filter
+open scoped ENNReal NNReal Topology
+
+section ContinuousTime
+
+variable {mΩ : MeasurableSpace Ω} {ℱ : Filtration NNReal mΩ} {μ : Measure Ω}
+
+/-- Clipping at a deterministic time gives the corresponding slice of the stopped process. -/
+lemma stoppedValue_min_const_eq_stoppedProcess
+    {X : NNReal → Ω → E} {σ : Ω → ENNReal} {t : NNReal} :
+    stoppedValue X (fun ω ↦ min (σ ω) (t : ENNReal)) =
+      stoppedProcess X σ t := by
+  funext ω
+  change X (min (σ ω) (t : ENNReal)).untopA ω =
+    X (min (t : ENNReal) (σ ω)).untopA ω
+  -- Proof comment: both sides evaluate `X` at the same clipped time, up to commutativity of
+  -- `min`.
+  rw [min_comm]
+
+/-- At a deterministic time dominating the clock, the stopped process equals the stopped value. -/
+lemma stoppedValue_eq_stoppedProcess_of_le_const
+    {X : NNReal → Ω → E} {σ : Ω → ENNReal} {T : NNReal}
+    (hσ_le : ∀ ω, σ ω ≤ T) :
+    stoppedValue X σ = stoppedProcess X σ T := by
+  funext ω
+  -- Proof comment: once the deterministic horizon dominates `σ(ω)`, the stopped process has
+  -- already frozen at the terminal stopped value.
+  exact (stoppedProcess_eq_of_ge (ω := ω) (τ := σ) (i := T) (hσ_le ω)).symm
+
+/-- Evaluating at a finite clock below a previous stop gives the original stopped value. -/
+lemma stoppedValue_stoppedProcess_eq_stoppedValue_of_le
+    {X : NNReal → Ω → E} {σ τ : Ω → ENNReal}
+    (hσ_le_τ : ∀ ω, σ ω ≤ τ ω) (hσ_fin : ∀ ω, σ ω ≠ ∞) :
+    stoppedValue (stoppedProcess X τ) σ = stoppedValue X σ := by
+  funext ω
+  -- Proof comment: the second stop evaluates `X` at `σ(ω) ∧ τ(ω)`, which is just `σ(ω)` under
+  -- the order hypothesis.
+  rw [stoppedValue_stoppedProcess_apply
+    (u := X) (τ := τ) (σ := σ) (ω := ω) (hσ_fin ω)]
+  change X ((min (σ ω) (τ ω)).untopA) ω = X ((σ ω).untopA) ω
+  rw [min_eq_left (hσ_le_τ ω)]
+
+private lemma stoppedValue_min_const_min_eq_stoppedProcess
+    {X : NNReal → Ω → E} {σ : Ω → ENNReal} {s t : NNReal} (hst : s ≤ t) :
+    stoppedValue X (fun ω ↦ min (s : ENNReal) (min (σ ω) (t : ENNReal))) =
+      stoppedProcess X σ s := by
+  funext ω
+  rw [stoppedProcess_eq_stoppedValue_apply (u := X) (τ := σ) (i := s)]
+  change X (min (s : ENNReal) (min (σ ω) (t : ENNReal))).untopA ω =
+    X (min (s : ENNReal) (σ ω)).untopA ω
+  have hst' : (s : ENNReal) ≤ (t : ENNReal) := by
+    exact_mod_cast hst
+  have hmin : min (s : ENNReal) (min (σ ω) (t : ENNReal)) = min (s : ENNReal) (σ ω) := by
+    calc
+      min (s : ENNReal) (min (σ ω) (t : ENNReal)) =
+          min (min (s : ENNReal) (σ ω)) (t : ENNReal) := by
+            rw [min_assoc]
+      _ = min (s : ENNReal) (σ ω) := by
+            rw [min_eq_left (le_trans (min_le_left _ _) hst')]
+  -- Proof comment: after reducing the nested minimum to the canonical `s ∧ σ`, both sides are
+  -- the same stopped value.
+  simpa [hmin]
+
+private lemma stoppedValue_stoppedProcess_const_eq_stoppedValue
+    {X : NNReal → Ω → E} {ρ : Ω → ENNReal} {T : NNReal}
+    (hρ_le : ∀ ω, ρ ω ≤ T) :
+    stoppedValue (stoppedProcess X (fun _ ↦ (T : ENNReal))) ρ = stoppedValue X ρ := by
+  funext ω
+  have hρ_ne_top : ρ ω ≠ ∞ := ne_top_of_le_ne_top ENNReal.coe_ne_top (hρ_le ω)
+  -- Proof comment: after the outer stop at the deterministic horizon `T`, the additional stop at
+  -- `ρ` only sees the minimum `ρ(ω) ∧ T`, which equals `ρ(ω)` under the bound hypothesis.
+  rw [stoppedValue_stoppedProcess_apply
+    (u := X) (τ := fun _ ↦ (T : ENNReal)) (σ := ρ) (ω := ω) hρ_ne_top]
+  change X (min (ρ ω) (T : ENNReal)).untopA ω = X (ρ ω).untopA ω
+  rw [min_eq_left (hρ_le ω)]
+
+private lemma stoppedValue_stoppedProcess_const_eq_stoppedProcess
+    {X : NNReal → Ω → E} {σ : Ω → ENNReal} {T t : NNReal}
+    (hσ_le : ∀ ω, σ ω ≤ T) :
+    stoppedValue (stoppedProcess X (fun _ ↦ (T : ENNReal)))
+        (fun ω ↦ min (σ ω) (t : ENNReal)) =
+      stoppedProcess X σ t := by
+  calc
+    stoppedValue (stoppedProcess X (fun _ ↦ (T : ENNReal)))
+        (fun ω ↦ min (σ ω) (t : ENNReal)) =
+      stoppedValue X (fun ω ↦ min (σ ω) (t : ENNReal)) := by
+        -- Proof comment: `σ ∧ t` is still bounded by `T`, so the previous normalization applies.
+        refine stoppedValue_stoppedProcess_const_eq_stoppedValue ?_
+        intro ω
+        exact (min_le_left _ _).trans (hσ_le ω)
+    _ = stoppedProcess X σ t := by
+      -- Proof comment: a deterministic-time slice of the stopped process is the stopped value at
+      -- the clipped stopping time `σ ∧ t`.
+      exact stoppedValue_min_const_eq_stoppedProcess
+
+variable [TopologicalSpace E]
+
+/-- Along continuous paths, evaluations at converging finite clocks converge. -/
+lemma stoppedValue_tendsto_of_timeApprox
+    {X : NNReal → Ω → E}
+    (hX_cont : ∀ ω : Ω, Continuous fun t : NNReal ↦ X t ω)
+    {ρm : ℕ → Ω → NNReal} {ρ : Ω → NNReal}
+    (hρ : ∀ ω, Tendsto (fun m ↦ ρm m ω) atTop (𝓝 (ρ ω))) :
+    ∀ ω,
+      Tendsto
+        (fun m ↦ stoppedValue X (fun ω' ↦ ((ρm m ω' : NNReal) : ENNReal)) ω)
+        atTop
+        (𝓝 (stoppedValue X (fun ω' ↦ ((ρ ω' : NNReal) : ENNReal)) ω)) := by
+  intro ω
+  -- Proof comment: for `NNReal`-valued stopping times, `stoppedValue` is evaluation at that
+  -- finite time, so continuity of the sample path gives the limit immediately.
+  exact ((hX_cont ω).tendsto (ρ ω)).comp (hρ ω)
+
+/-- At a finite clock, the stopped path is eventually constant at the stopped value. -/
+lemma tendsto_stoppedProcess_atTop_to_stoppedValue
+    {X : NNReal → Ω → E} {σ : Ω → ENNReal}
+    (hσ_fin : ∀ ω : Ω, σ ω ≠ ∞) :
+    ∀ ω, Tendsto (fun t : NNReal ↦ stoppedProcess X σ t ω) atTop (𝓝 (stoppedValue X σ ω)) := by
+  intro ω
+  have hEventuallyEq :
+      (fun t : NNReal ↦ stoppedProcess X σ t ω) =ᶠ[atTop] fun _ ↦ stoppedValue X σ ω := by
+    filter_upwards [eventually_ge_atTop ((σ ω).untopA)] with t ht
+    have hστ : σ ω ≤ (t : ENNReal) :=
+      (WithTop.untopA_le_iff (x := σ ω) (hx := hσ_fin ω)).1 ht
+    -- Proof comment: once `t` dominates the finite stop `σ(ω)`, the process is already frozen.
+    simpa [stoppedValue] using
+      (stoppedProcess_eq_of_ge (u := X) (τ := σ) (ω := ω) (i := t) hστ)
+  exact Tendsto.congr' hEventuallyEq.symm tendsto_const_nhds
+
+/-- Monotone paths preserve the order of clocks when the upper clock is finite. -/
+lemma stoppedValue_le_stoppedValue_of_monotone
+    {X : NNReal → Ω → ℝ}
+    (hX_mono : ∀ ω : Ω, Monotone (fun t : NNReal ↦ X t ω))
+    {σ ρ : Ω → ENNReal} (hσρ : ∀ ω, σ ω ≤ ρ ω) (hρ_fin : ∀ ω : Ω, ρ ω ≠ ∞) :
+    ∀ ω, stoppedValue X σ ω ≤ stoppedValue X ρ ω := by
+  intro ω
+  have hσ_idx_le_ρ_idx : (σ ω).untopA ≤ (ρ ω).untopA :=
+    WithTop.untopA_mono (hρ_fin ω) (hσρ ω)
+  -- Proof comment: finite stopping times evaluate the monotone path at ordered deterministic
+  -- indices.
+  simpa [stoppedValue] using hX_mono ω hσ_idx_le_ρ_idx
+
+/-- An increasing real-valued path starting at zero has nonnegative stopped values. -/
+lemma stoppedValue_nonneg_of_monotone_zero
+    {X : NNReal → Ω → ℝ}
+    (hX_zero : X 0 = 0)
+    (hX_mono : ∀ ω : Ω, Monotone (fun t : NNReal ↦ X t ω))
+    {σ : Ω → ENNReal} :
+    ∀ ω, 0 ≤ stoppedValue X σ ω := by
+  intro ω
+  -- Proof comment: the stopped value is the path evaluated at the finite index `σ(ω).untopA`,
+  -- which is above time `0`.
+  simpa [stoppedValue, hX_zero] using
+    hX_mono ω (show (0 : NNReal) ≤ (σ ω).untopA from bot_le)
+
+/-- An adapted continuous increasing process starting at zero has an integrable stopped value
+at every stopping time below a finite stopping time with integrable stopped value. -/
+lemma integrable_stoppedValue_of_monotone_of_le
+    {X : NNReal → Ω → ℝ} (hX_adapted : Adapted ℱ X)
+    (hX_zero : X 0 = 0)
+    (hX_mono : ∀ ω : Ω, Monotone (fun t : NNReal ↦ X t ω))
+    (hX_cont : ∀ ω : Ω, Continuous fun t : NNReal ↦ X t ω)
+    {σ ρ : Ω → ENNReal} (hσ : IsStoppingTime ℱ σ) (_hρ : IsStoppingTime ℱ ρ)
+    (hσρ : ∀ ω, σ ω ≤ ρ ω) (hρ_fin : ∀ ω : Ω, ρ ω ≠ ∞)
+    (hρ_int : Integrable (stoppedValue X ρ) μ) :
+    Integrable (stoppedValue X σ) μ := by
+  have hσ_meas :
+      AEStronglyMeasurable (stoppedValue X σ) μ := by
+    exact
+      (measurable_stoppedValue
+        (hX_adapted.stronglyAdapted.isStronglyProgressive_of_continuous hX_cont)
+        hσ |>.mono hσ.measurableSpace_le le_rfl).aestronglyMeasurable
+  refine Integrable.mono' hρ_int hσ_meas ?_
+  filter_upwards [
+    Filter.Eventually.of_forall
+      (stoppedValue_nonneg_of_monotone_zero
+        (X := X) hX_zero hX_mono (σ := σ)),
+    Filter.Eventually.of_forall
+      (stoppedValue_le_stoppedValue_of_monotone
+        (X := X) hX_mono (σ := σ) (ρ := ρ) hσρ hρ_fin)
+  ] with ω hσ_nonneg hσ_le_ρ
+  -- Proof comment: nonnegativity removes the absolute value, so pointwise domination by the
+  -- terminal stopped value yields the integrability transfer.
+  rw [Real.norm_of_nonneg hσ_nonneg]
+  exact hσ_le_ρ
+
+/-- The expectations of two integrable stopped values along increasing paths are ordered
+when the clocks are ordered and the later clock is finite. -/
+lemma integral_stoppedValue_le_of_monotone_of_le
+    {X : NNReal → Ω → ℝ}
+    (hX_mono : ∀ ω : Ω, Monotone (fun t : NNReal ↦ X t ω))
+    {σ ρ : Ω → ENNReal} (hσρ : ∀ ω, σ ω ≤ ρ ω) (hρ_fin : ∀ ω : Ω, ρ ω ≠ ∞)
+    (hσ_int : Integrable (stoppedValue X σ) μ)
+    (hρ_int : Integrable (stoppedValue X ρ) μ) :
+    (∫ ω, stoppedValue X σ ω ∂μ) ≤ ∫ ω, stoppedValue X ρ ω ∂μ := by
+  -- Proof comment: after proving the pointwise order for stopped values, monotonicity of the
+  -- integral gives the expectation bound.
+  refine integral_mono_ae hσ_int hρ_int ?_
+  exact Filter.Eventually.of_forall
+    (stoppedValue_le_stoppedValue_of_monotone
+      (X := X) hX_mono (σ := σ) (ρ := ρ) hσρ hρ_fin)
+
+end ContinuousTime
 
 end ProbabilityTheory

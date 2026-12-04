@@ -1,10 +1,19 @@
 module
 
+public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Ring
 import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 public section
 
@@ -56,6 +65,18 @@ theorem inner_toEuclideanLin_eq_dotProduct_mulVec
     inner ℝ x (A.toEuclideanLin x) = x.ofLp ⬝ᵥ A *ᵥ x.ofLp := by
   rw [EuclideanSpace.inner_eq_star_dotProduct, Matrix.ofLp_toLpLin]
   simp [dotProduct_comm]
+
+/-- The inverse action of a unit real matrix undoes its Euclidean continuous linear action. -/
+protected theorem toEuclideanLin_inv_toEuclideanCLM_apply
+    [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (hA : IsUnit A) (v : EuclideanSpace ℝ n) :
+    (A⁻¹).toEuclideanLin (Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A v) = v := by
+  have hdet : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp hA
+  change (A⁻¹).toEuclideanLin
+    ((Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A : EuclideanSpace ℝ n →ₗ[ℝ] EuclideanSpace ℝ n) v) = v
+  rw [Matrix.coe_toEuclideanCLM_eq_toEuclideanLin, toEuclideanLin_mul_apply,
+    Matrix.nonsing_inv_mul A hdet, Matrix.toEuclideanLin, Matrix.toLpLin_one,
+    LinearMap.id_apply]
 
 /-- A square real matrix with unit determinant sends only the zero Euclidean vector to zero. -/
 theorem eq_zero_of_toEuclideanLin_eq_zero
@@ -232,5 +253,213 @@ protected lemma vecMulVec_quadratic {n : ℕ}
       simp [real_inner_smul_left]
     _ = (inner ℝ g z) ^ (2 : ℕ) := by
       ring
+
+section
+
+variable [Fintype n] [DecidableEq n]
+
+/-- Shifting `A` by `c • 1` acts on vectors as subtracting `c • f`. -/
+theorem lowerShift_toEuclideanLin_apply (A : Matrix n n ℝ) (c : ℝ) (f : EuclideanSpace ℝ n) :
+    (A - c • (1 : Matrix n n ℝ)).toEuclideanLin f = A.toEuclideanLin f - c • f := by
+  simp only [Matrix.toEuclideanLin, map_sub, map_smul, Matrix.toLpLin_one,
+    LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply]
+
+/-- The shift `c • 1 - A` acts on vectors as `c • f - A f`. -/
+theorem upperShift_toEuclideanLin_apply (A : Matrix n n ℝ) (c : ℝ) (f : EuclideanSpace ℝ n) :
+    (c • (1 : Matrix n n ℝ) - A).toEuclideanLin f = c • f - A.toEuclideanLin f := by
+  simp only [Matrix.toEuclideanLin, map_sub, map_smul, Matrix.toLpLin_one,
+    LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply]
+/-- For a symmetric real matrix, the sandwich `B (u uᵀ) B` is the self outer product of `B u`. -/
+theorem IsSymm.mul_vecMulVec_self_mul {B : Matrix n n ℝ} (hB : B.IsSymm)
+    (u : EuclideanSpace ℝ n) :
+    B * vecMulVec u u * B = vecMulVec (B.toEuclideanLin u) (B.toEuclideanLin u) := by
+  have hrow : vecMul u B = B.mulVec u := by
+    simpa only [hB.eq] using vecMul_transpose B u
+  simp only [mul_vecMulVec, vecMulVec_mul, hrow, toEuclideanLin, toLpLin_apply,
+    WithLp.ofLp_toLp]
+
+
+end
+
+/-- Evaluating the quadratic form of a real matrix on a standard basis vector gives the
+corresponding diagonal entry. -/
+theorem inner_toEuclideanLin_basisFun_eq_diag
+    [Fintype n] [DecidableEq n] {A : Matrix n n ℝ} (i : n) :
+    inner ℝ (A.toEuclideanLin (EuclideanSpace.basisFun n ℝ i))
+      (EuclideanSpace.basisFun n ℝ i) = A i i := by
+  rw [real_inner_comm, inner_toEuclideanLin_eq_dotProduct_mulVec,
+    Matrix.dotProduct_mulVec, EuclideanSpace.basisFun_apply]
+  simp [PiLp.ofLp_single, Matrix.single_vecMul]
+
+/-- The quadratic form of a real diagonal matrix is the sum of squared coordinates
+weighted by its diagonal entries. -/
+theorem inner_toEuclideanLin_diagonal_eq_sum
+    [Fintype n] [DecidableEq n] (d : n → ℝ) (u : EuclideanSpace ℝ n) :
+    inner ℝ ((Matrix.diagonal d).toEuclideanLin u) u =
+      ∑ i, d i * (u.ofLp i) ^ 2 := by
+  rw [real_inner_comm, inner_toEuclideanLin_eq_dotProduct_mulVec]
+  simp only [dotProduct, Matrix.mulVec_diagonal]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  ring
+
+/-- Lower and upper bounds on the entries of a real diagonal matrix bound its quadratic
+form by those constants times the squared Euclidean norm. -/
+theorem inner_toEuclideanLin_diagonal_bounds
+    [Fintype n] [DecidableEq n] (d : n → ℝ) (α β : ℝ)
+    (hdb : ∀ i, α ≤ d i ∧ d i ≤ β) (u : EuclideanSpace ℝ n) :
+    α * ‖u‖ ^ 2 ≤ inner ℝ ((Matrix.diagonal d).toEuclideanLin u) u ∧
+      inner ℝ ((Matrix.diagonal d).toEuclideanLin u) u ≤ β * ‖u‖ ^ 2 := by
+  rw [inner_toEuclideanLin_diagonal_eq_sum, EuclideanSpace.real_norm_sq_eq, Finset.mul_sum,
+    Finset.mul_sum]
+  exact ⟨Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_right (hdb i).1 (sq_nonneg _),
+    Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_right (hdb i).2 (sq_nonneg _)⟩
+
+/-- A complex unitary matrix applied after its conjugate transpose fixes every Euclidean vector. -/
+theorem toEuclideanLin_mul_conjTranspose_apply_of_mem_unitaryGroup {n : Type} [Fintype n]
+    (U : Matrix n n ℂ) (hU : open Classical in U ∈ unitaryGroup n ℂ) (x : EuclideanSpace ℂ n) :
+    open Classical in U.toEuclideanLin ((Uᴴ).toEuclideanLin x) = x := by
+  classical
+  have hUU : U * Uᴴ = 1 := mem_unitaryGroup_iff.mp hU
+  change ((toEuclideanLin U).comp (toEuclideanLin Uᴴ)) x = x
+  rw [← toLpLin_mul_same (p := 2), hUU, toLpLin_one, LinearMap.id_apply]
+
+/-- The conjugate transpose of a complex unitary matrix undoes its Euclidean action. -/
+theorem conjTranspose_toEuclideanLin_apply_of_mem_unitaryGroup {n : Type} [Fintype n]
+    (U : Matrix n n ℂ) (hU : open Classical in U ∈ unitaryGroup n ℂ) (x : EuclideanSpace ℂ n) :
+    open Classical in (Uᴴ).toEuclideanLin (U.toEuclideanLin x) = x := by
+  classical
+  have hUU : Uᴴ * U = 1 := mem_unitaryGroup_iff'.mp hU
+  change ((toEuclideanLin Uᴴ).comp (toEuclideanLin U)) x = x
+  rw [← toLpLin_mul_same (p := 2), hUU, toLpLin_one, LinearMap.id_apply]
+
+/-- A complex unitary matrix acts isometrically on Euclidean space. -/
+theorem toEuclideanLin_isometry_of_mem_unitaryGroup {n : Type} [Fintype n]
+    (V : Matrix n n ℂ) (hV : open Classical in V ∈ unitaryGroup n ℂ) :
+    open Classical in Isometry (Matrix.toEuclideanLin V) := by
+  classical
+  have hinner (x y : EuclideanSpace ℂ n) :
+      inner ℂ (V.toEuclideanLin x) (V.toEuclideanLin y) = inner ℂ x y := by
+    rw [← LinearMap.adjoint_inner_right, ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint,
+      conjTranspose_toEuclideanLin_apply_of_mem_unitaryGroup V hV]
+  exact (V.toEuclideanLin.isometryOfInner hinner).isometry
+
+/-- Injectivity of the Euclidean action of a real matrix implies injectivity of its
+coordinate matrix-vector multiplication. -/
+theorem mulVec_injective_of_toEuclideanLin_injective
+    {m : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix m n ℝ) (hA : Function.Injective A.toEuclideanLin) :
+    Function.Injective A.mulVec := by
+  intro x y hxy
+  have hxy' : A.toEuclideanLin (WithLp.toLp 2 x) = A.toEuclideanLin (WithLp.toLp 2 y) := by
+    simpa only [toEuclideanLin, toLpLin_toLp, toLin'_apply] using
+      congrArg (WithLp.toLp 2) hxy
+  exact WithLp.toLp_injective 2 (hA hxy')
+
+/-- The Gram matrix of a real matrix with injective Euclidean action is positive definite. -/
+theorem posDef_transpose_mul_self_of_injective
+    {m : Type*} [Fintype m] [Fintype n] [DecidableEq n]
+    (A : Matrix m n ℝ) (hA : Function.Injective A.toEuclideanLin) :
+    (Aᵀ * A).PosDef := by
+  simpa only [conjTranspose_eq_transpose_of_trivial] using
+    PosDef.conjTranspose_mul_self A (mulVec_injective_of_toEuclideanLin_injective A hA)
+
+/-- A coordinate solution of the unit matrix system `A s = -g` is the negative
+of the Euclidean inverse action of `A` on `g`. -/
+theorem eq_neg_inv_toEuclideanLin_of_mulVec_eq
+    [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (g s : EuclideanSpace ℝ n) (hA : IsUnit A)
+    (hs : A.mulVec s.ofLp = -g.ofLp) :
+    s = -(A⁻¹).toEuclideanLin g := by
+  have hdet : IsUnit A.det := (isUnit_iff_isUnit_det A).mp hA
+  have hinv : A⁻¹.mulVec (-g.ofLp) = s.ofLp := by
+    rw [← hs, mulVec_mulVec, nonsing_inv_mul A hdet, one_mulVec]
+  apply WithLp.ofLp_injective 2
+  simpa only [mulVec_neg, WithLp.ofLp_neg, ofLp_toLpLin, toLin'_apply] using hinv.symm
+
+section
+
+open scoped Matrix.Norms.L2Operator
+
+variable {d : ℕ}
+
+/-- The rank-one projector complement subtracts the component of `z` along `s`. -/
+private lemma rankOneProjectorComplement_apply
+    (s z : EuclideanSpace ℝ (Fin d)) :
+    (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ))
+        ((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s) z =
+      z - ((dotProduct s z) / (dotProduct s s)) • s := by
+  have haction := congrArg
+    (fun T : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] EuclideanSpace ℝ (Fin d) ↦ T z)
+    (Matrix.coe_toEuclideanCLM_eq_toEuclideanLin
+      ((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s))
+  refine haction.trans ?_
+  ext i
+  simp [Matrix.toEuclideanLin, Matrix.toLpLin_apply,
+    Matrix.vecMulVec_mulVec, sub_eq_add_neg]
+  ring
+
+/-- The orthogonal projector complement does not increase Euclidean vector norms. -/
+private lemma rankOneProjectorComplement_apply_norm_le
+    (s z : EuclideanSpace ℝ (Fin d)) :
+    ‖(Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ))
+        ((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s) z‖ ≤
+      ‖z‖ := by
+  by_cases hs : s = 0
+  · subst hs
+    simp
+  · set c : ℝ := (dotProduct s z) / (dotProduct s s)
+    have hss : dotProduct s s ≠ 0 := by
+      intro hzero
+      exact hs <| by
+        simpa using congrArg (WithLp.toLp 2) ((dotProduct_self_eq_zero).1 hzero)
+    rw [rankOneProjectorComplement_apply]
+    have hc : c * dotProduct s s = dotProduct s z := by
+      dsimp [c]
+      field_simp [hss]
+    have horthDot : dotProduct (z - c • s) (c • s) = 0 := by
+      calc
+        dotProduct (z - c • s) (c • s)
+            = c * (dotProduct z s - c * dotProduct s s) := by
+                simp [dotProduct_smul]
+        _ = c * (dotProduct z s - dotProduct s z) := by rw [hc]
+        _ = 0 := by simp [dotProduct_comm]
+    have hsq : ‖z‖ ^ 2 = ‖z - c • s‖ ^ 2 + ‖c • s‖ ^ 2 := by
+      calc
+        ‖z‖ ^ 2 = ‖(z - c • s) + c • s‖ ^ 2 := by
+          congr 1
+          abel
+        _ = ‖z - c • s‖ ^ 2 + 2 * inner ℝ (z - c • s) (c • s) + ‖c • s‖ ^ 2 := by
+          rw [norm_add_sq_real]
+        _ = ‖z - c • s‖ ^ 2 + 2 * dotProduct (z - c • s) (c • s) + ‖c • s‖ ^ 2 := by
+          simp [PiLp.inner_apply, dotProduct, mul_comm]
+        _ = ‖z - c • s‖ ^ 2 + ‖c • s‖ ^ 2 := by
+          rw [horthDot]
+          ring
+    have hnonneg : 0 ≤ ‖c • s‖ ^ 2 := by positivity
+    have hsquare_le : ‖z - c • s‖ ^ 2 ≤ ‖z‖ ^ 2 := by
+      nlinarith
+    exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 hsquare_le
+
+/-- The normalized rank-one projector complement has Euclidean operator norm at most one.
+At the zero vector the matrix is the identity. -/
+theorem l2_opNorm_rankOneProjectorComplement_le_one
+    (s : EuclideanSpace ℝ (Fin d)) :
+    ‖((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s)‖ ≤ 1 := by
+  -- Bound the operator norm through the pointwise orthogonal-projection estimate.
+  have hbound :
+      ‖(Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ))
+          ((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s)‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) ?_
+    intro z
+    calc
+      ‖(Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ))
+          ((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s) z‖
+          ≤ ‖z‖ := rankOneProjectorComplement_apply_norm_le s z
+      _ = 1 * ‖z‖ := by ring
+  exact
+    (Matrix.l2_opNorm_toEuclideanCLM
+      ((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s)).symm.trans_le hbound
+
+end
 
 end Matrix

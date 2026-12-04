@@ -29,3 +29,16 @@ theorem ConvexOn.convex_constrained_problem_solutions
     {s : Set E} {f : E → β} (hf : ConvexOn 𝕜 s f) :
     Convex 𝕜 (constrained_problem_solutions f s) :=
   hf.quasiconvexOn.convex_constrained_problem_solutions
+
+/-- If a strictly convex objective attains its minimum on its domain, it has a unique
+feasible minimizer. -/
+theorem StrictConvexOn.existsUnique_mem_solutions
+    {𝕜 E β : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    [AddCommMonoid E] [SMul 𝕜 E] [AddCommMonoid β] [PartialOrder β]
+    [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulMono 𝕜 β]
+    {s : Set E} {f : E → β} (hf : StrictConvexOn 𝕜 s f)
+    (h : (constrained_problem_solutions f s).Nonempty) :
+    ∃! x, x ∈ constrained_problem_solutions f s := by
+  obtain ⟨x, hx⟩ := h
+  refine ⟨x, hx, fun y hy ↦ ?_⟩
+  exact hf.eq_of_isMinOn hy.2 hx.2 hy.1 hx.1

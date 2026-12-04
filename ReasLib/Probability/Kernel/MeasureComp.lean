@@ -23,6 +23,24 @@ theorem bind_kernel_apply (μ : Measure Ω) (X : Kernel Ω E) {A : Set E}
     (hA : MeasurableSet A) : (X ∘ₘ μ) A = ∫⁻ ω, X ω A ∂μ :=
   Measure.bind_apply hA X.aemeasurable
 
+/-- The real mass of a measurable event under a Markov kernel mixed against a restricted
+pushforward is the integral of the corresponding row masses over the restricting set. -/
+theorem comp_restrictMap_real_eq_setIntegral
+    {F : Type*} [MeasurableSpace F]
+    (κ : Kernel E F) [IsMarkovKernel κ] (μ : Measure Ω) [IsFiniteMeasure μ]
+    {Y : Ω → E} (hY : Measurable Y) {B : Set Ω} (_hB : MeasurableSet B)
+    {A : Set F} (hA : MeasurableSet A) :
+    (κ ∘ₘ ((μ.restrict B).map Y)).real A = ∫ ω in B, (κ (Y ω)).real A ∂μ := by
+  let ν : Measure E := (μ.restrict B).map Y
+  have hrow : Measurable fun y ↦ κ y A := κ.measurable_coe hA
+  calc
+    (κ ∘ₘ ν).real A = (∫⁻ y, κ y A ∂ν).toReal := by
+      rw [measureReal_def, bind_kernel_apply ν κ hA]
+    _ = ∫ y, (κ y).real A ∂ν :=
+      (integral_toReal hrow.aemeasurable (ae_of_all _ fun y ↦ measure_lt_top (κ y) A)).symm
+    _ = ∫ ω in B, (κ (Y ω)).real A ∂μ :=
+      integral_map hY.aemeasurable hrow.ennreal_toReal.aestronglyMeasurable
+
 /-- On a finite discrete state space, composing a Markov kernel with
 an initial law turns singleton masses into the corresponding finite weighted row sum. -/
 theorem comp_real_singleton_eq_sum

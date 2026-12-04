@@ -65,7 +65,7 @@ theorem norm_effectiveMultiplier_le
 
 /-- Region membership and multiplier bounds through index `k` bound the norm
 of the corrected run's base step at `k` by `params.delta`. -/
-private lemma normBaseStep_le_of_mem_region_of_multiplier_bounds
+theorem norm_baseStep_le_of_mem_region_of_multiplier_bounds
     (h : EqualityConstrained.Regularity f c)
     (params : Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
@@ -246,7 +246,7 @@ theorem admissiblePrefix_normBounds
       have htransition := hadmissible N (Nat.lt_succ_self N)
       have hx := base_mem_region h (run.point N) (run.baseStep N) htransition
       have hnewStep :=
-        normBaseStep_le_of_mem_region_of_multiplier_bounds h params run N hx hbounds.2
+        norm_baseStep_le_of_mem_region_of_multiplier_bounds h params run N hx hbounds.2
       have hnewMultiplier :=
         normMultiplier_succ_le_of_normBaseStep_le h params run N htransition hnewStep
       constructor

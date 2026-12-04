@@ -592,3 +592,53 @@ theorem max_eq_inf_unitScaleEpigraphInter {n : Nat} {f1 f2 : (Fin n → Real) �
   · exact congrArg sInf (Set.ext (fun μ => mem_unitScaleIntersectionSlice_iff_max_le hf1 hf2
       (x := x) (μ := μ)))
   · exact csInf_Ici
+
+/-- For a convex function, the real epigraph of its positive right scalar multiple is the
+scaled real epigraph. -/
+lemma epigraph_rightScalarMultiple_eq_smul {n : Nat} {f : (Fin n → Real) → EReal}
+    (hf : ConvexFunctionOn (Set.univ : Set (Fin n → Real)) f)
+    {lam : Real} (hlam : 0 < lam) :
+    epigraph (Set.univ : Set (Fin n → Real)) (rightScalarMultiple f lam) =
+      (fun p : (Fin n → Real) × Real => lam • p) ''
+        epigraph (Set.univ : Set (Fin n → Real)) f := by
+  ext p
+  rcases p with ⟨x, μ⟩
+  constructor
+  · intro hp
+    have hle :
+        rightScalarMultiple f lam x ≤ (μ : EReal) :=
+      (mem_epigraph_univ_iff (f := rightScalarMultiple f lam)).1 hp
+    have hmul :
+        (lam : EReal) * f (lam⁻¹ • x) ≤ (μ : EReal) := by
+      simpa [rightScalarMultiple_pos (f := f) (lam := lam) hf hlam x] using hle
+    have hpos' : 0 < (lam⁻¹ : Real) := inv_pos.mpr hlam
+    have hmul' :=
+      ereal_mul_le_mul_of_pos_left_general (t := (lam⁻¹ : Real)) (ht := hpos') hmul
+    have hle'' : f (lam⁻¹ • x) ≤ ((lam⁻¹ : Real) : EReal) * (μ : EReal) := by
+      rwa [mul_left_comm ((lam⁻¹ : Real) : EReal), ereal_mul_inv_smul hlam] at hmul'
+    have hle' : f (lam⁻¹ • x) ≤ ((μ / lam : Real) : EReal) := by
+      have hle''' : f (lam⁻¹ • x) ≤ ((μ * lam⁻¹ : Real) : EReal) := by
+        simpa [mul_comm] using hle''
+      simpa [div_eq_mul_inv] using hle'''
+    exact (mem_image_smul_epigraph_iff (f := f) (lam := lam) hlam).2 hle'
+  · intro hp
+    have hle' :
+        f (lam⁻¹ • x) ≤ ((μ / lam : Real) : EReal) :=
+      (mem_image_smul_epigraph_iff (f := f) (lam := lam) hlam).1 hp
+    have hmul' :=
+      ereal_mul_le_mul_of_pos_left_general (t := lam) (ht := hlam) hle'
+    have hmul :
+        (lam : EReal) * f (lam⁻¹ • x) ≤ (μ : EReal) := by
+      have hmul'' :
+          (lam : EReal) * f (lam⁻¹ • x) ≤ (lam : EReal) * ((μ * lam⁻¹ : Real) : EReal) := by
+        simpa [div_eq_mul_inv] using hmul'
+      have hright :
+          (lam : EReal) * ((μ * lam⁻¹ : Real) : EReal) = (μ : EReal) := by
+        rw [mul_comm μ, EReal.coe_mul, ereal_mul_inv_smul hlam]
+      calc
+        (lam : EReal) * f (lam⁻¹ • x) ≤ (lam : EReal) * ((μ * lam⁻¹ : Real) : EReal) := hmul''
+        _ = (μ : EReal) := hright
+    have hle :
+        rightScalarMultiple f lam x ≤ (μ : EReal) := by
+      simpa [rightScalarMultiple_pos (f := f) (lam := lam) hf hlam x] using hmul
+    exact (mem_epigraph_univ_iff (f := rightScalarMultiple f lam)).2 hle

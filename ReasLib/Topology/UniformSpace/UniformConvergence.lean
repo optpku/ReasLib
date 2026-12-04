@@ -94,3 +94,22 @@ theorem TendstoUniformly.tendsto_comp_of_continuous
     {g : ι → X} {x : X} (hg : Tendsto g p (𝓝 x)) :
     Tendsto (fun i => F i (g i)) p (𝓝 (f x)) := by
   exact h.tendsto_comp (h.continuous (Eventually.of_forall hc).frequently).continuousAt hg
+
+section
+
+open Filter
+open scoped Topology BigOperators
+
+noncomputable section
+
+/-- A uniform limit along a nontrivial filter of continuous functions is continuous. -/
+theorem TendstoUniformly.continuous_of_forall {ι X Y : Type*}
+    [TopologicalSpace X] [UniformSpace Y] {p : Filter ι} [p.NeBot]
+    {F : ι → X → Y} {f : X → Y}
+    (hlim : TendstoUniformly F f p) (hcont : ∀ i, Continuous (F i)) :
+    Continuous f := by
+  exact hlim.continuous (Filter.Eventually.of_forall hcont).frequently
+
+end
+
+end

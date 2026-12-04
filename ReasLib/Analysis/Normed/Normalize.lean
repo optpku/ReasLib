@@ -47,3 +47,14 @@ def ContinuousMap.normalizeToSphere {X V : Type*} [TopologicalSpace X]
   toFun x := NormedSpace.normalizeToSphere (f x) (hf x)
   continuous_toFun := NormedSpace.continuous_normalizeToSphere f hf
 
+/-- A family of vectors converging to a nonzero vector in a real normed space
+converges after normalization to the normalization of its limit. -/
+theorem Filter.Tendsto.normalize_of_ne_zero
+    {α V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {F : Filter α} {u : α → V} {v : V}
+    (hu : Filter.Tendsto u F (nhds v)) (hv : v ≠ 0) :
+    Filter.Tendsto (fun x ↦ NormedSpace.normalize (u x)) F (nhds (NormedSpace.normalize v)) := by
+  have hInv : Filter.Tendsto (fun x ↦ ‖u x‖⁻¹) F (nhds ‖v‖⁻¹) :=
+    hu.norm.inv₀ (norm_ne_zero_iff.mpr hv)
+  exact hInv.smul hu
+

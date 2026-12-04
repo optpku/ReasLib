@@ -23,6 +23,15 @@ theorem exists_sum_smul_eq_zero_pos_of_not_linearIndepOn
     · have hdi_neg : d i < 0 := lt_of_le_of_ne (le_of_not_gt hdi_pos) hdi_ne
       simpa using neg_pos.mpr hdi_neg
 
+/-- A linear dependence yields a relation with a positive coefficient. -/
+lemma exists_linear_relation_sum_smul_eq_zero_exists_pos {m : Nat}
+    {V : Type*} [AddCommGroup V] [Module Real V]
+    (s : Fin m → V) (hlin : ¬ LinearIndependent Real s) :
+    ∃ μ : Fin m → Real, (∑ i, μ i • s i = 0) ∧ (∃ i, 0 < μ i) := by
+  have hdep : ¬ LinearIndepOn ℝ s (↑(Finset.univ : Finset (Fin m)) : Set (Fin m)) := by
+    simpa only [Finset.coe_univ, linearIndepOn_univ_iff] using hlin
+  simpa using exists_sum_smul_eq_zero_pos_of_not_linearIndepOn s Finset.univ hdep
+
 universe u
 
 /-- An inclusionwise maximal linearly independent subset `S'` of `S` spans the

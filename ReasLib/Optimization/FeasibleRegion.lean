@@ -6,6 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Data.Rat.Cast.CharZero
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.MixedInteger
+public import ReasLib.Optimization.MixedInteger.Flattening
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Equiv.Set
 import Mathlib.Tactic.Ring
@@ -158,14 +159,41 @@ end Definition12FeasibleRegion
 
 section MixedPolyhedron
 
-/-- The flattened block matrix `[A G]` whose rows encode the mixed system
-`A *ᵥ x + G *ᵥ y ≤ b`. -/
+/-- The block matrix `[A G]` obtained by concatenating the columns of `A` and `G`. -/
 @[expose] def mixedConstraintMatrix
-    {m n p : ℕ}
-    (A : Matrix (Fin m) (Fin n) ℝ)
-    (G : Matrix (Fin m) (Fin p) ℝ) :
-    Matrix (Fin m) (Fin (n + p)) ℝ :=
+    {m n p : ℕ} {α : Type*}
+    (A : Matrix (Fin m) (Fin n) α)
+    (G : Matrix (Fin m) (Fin p) α) :
+    Matrix (Fin m) (Fin (n + p)) α :=
   fun i ↦ Fin.addCases (A i) (G i)
+
+/-- The first block of a row vector times a column concatenation is its product with `A`. -/
+theorem vecMul_mixedConstraintMatrix_castAdd
+    {m n p : ℕ} {α : Type*} [NonUnitalNonAssocSemiring α]
+    (A : Matrix (Fin m) (Fin n) α) (G : Matrix (Fin m) (Fin p) α)
+    (u : Fin m → α) (j : Fin n) :
+    (u ᵥ* mixedConstraintMatrix A G) (Fin.castAdd p j) = (u ᵥ* A) j := by
+  simp [Matrix.vecMul, dotProduct, mixedConstraintMatrix]
+
+/-- The second block of a row vector times a column concatenation is its product with `G`. -/
+theorem vecMul_mixedConstraintMatrix_natAdd
+    {m n p : ℕ} {α : Type*} [NonUnitalNonAssocSemiring α]
+    (A : Matrix (Fin m) (Fin n) α) (G : Matrix (Fin m) (Fin p) α)
+    (u : Fin m → α) (j : Fin p) :
+    (u ᵥ* mixedConstraintMatrix A G) (Fin.natAdd n j) = (u ᵥ* G) j := by
+  simp [Matrix.vecMul, dotProduct, mixedConstraintMatrix]
+
+/-- Entrywise maps commute with the concatenation of two matrix blocks. -/
+theorem mixedConstraintMatrix_map
+    {m n p : ℕ} {α β : Type*}
+    (A : Matrix (Fin m) (Fin n) α) (G : Matrix (Fin m) (Fin p) α) (f : α → β) :
+    (mixedConstraintMatrix A G).map f = mixedConstraintMatrix (A.map f) (G.map f) := by
+  ext i j
+  refine Fin.addCases ?_ ?_ j
+  · intro k
+    simp [mixedConstraintMatrix]
+  · intro k
+    simp [mixedConstraintMatrix]
 
 /-- Multiplying `mixedConstraintMatrix A G` against `Fin.append x y` recovers the mixed left-hand
 side `A *ᵥ x + G *ᵥ y`. -/
@@ -204,6 +232,24 @@ theorem mem_real_mixed_polyhedron_iff
   change mixedConstraintMatrix A G *ᵥ Fin.append xy.1 xy.2 ≤ b ↔
     A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b
   rw [mixedConstraintMatrix_mulVec_append]
+
+/-- The mixed polyhedron cut out by rational matrices `A`, `G` and a real right-hand side `b`. -/
+@[expose] def rationalMatrixMixedPolyhedron
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin p) ℚ)
+    (b : Fin m → ℝ) :
+    Set (MixedRealPoint n p) :=
+  real_mixed_polyhedron (A.map (Rat.castHom ℝ)) (G.map (Rat.castHom ℝ)) b
+
+/-- Membership in the region with rational matrices and a real right-hand side is
+the original mixed block inequality after coercing both matrices to real entries. -/
+theorem mem_rationalMatrixMixedPolyhedron_iff
+    {m n p : ℕ} {A : Matrix (Fin m) (Fin n) ℚ} {G : Matrix (Fin m) (Fin p) ℚ}
+    {b : Fin m → ℝ} {xy : MixedRealPoint n p} :
+    xy ∈ rationalMatrixMixedPolyhedron A G b ↔
+      (A.map (Rat.castHom ℝ)) *ᵥ xy.1 + (G.map (Rat.castHom ℝ)) *ᵥ xy.2 ≤ b :=
+  mem_real_mixed_polyhedron_iff
 
 /-- The mixed-integer set represented by the explicit real system `A *ᵥ x + G *ᵥ y ≤ b`, with the
 first block constrained to lie in `mixed_integer_lattice n p`. -/
@@ -505,6 +551,432 @@ theorem isLinearRelaxation_iff
     exact ⟨m, A, G, b, hPresentation, hP'.subset⟩
   · rintro ⟨m, A, G, b, hPresentation, hSubset⟩
     exact IsLinearRelaxation.ofPresentation S P' m A G b hPresentation hSubset
+
+section
+
+variable {m n p : ℕ}
+
+/-- The rational mixed polyhedron
+`{(x, y) : ℝ^n × ℝ^p | A x + G y ≤ b}` attached to rational data `A`, `G`, and `b`. -/
+@[expose] def rational_mixed_polyhedron
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin p) ℚ)
+    (b : Fin m → ℚ) :
+    Set (MixedRealPoint n p) :=
+  {xy |
+    (A.map (Rat.castHom ℝ)) *ᵥ xy.1 + (G.map (Rat.castHom ℝ)) *ᵥ xy.2 ≤ fun i ↦ (b i : ℝ)}
+
+/-- Membership in `rational_mixed_polyhedron A G b` is exactly the inequality system
+`A x + G y ≤ b` after coercing the rational data to `ℝ`. -/
+theorem mem_rational_mixed_polyhedron_iff
+    {A : Matrix (Fin m) (Fin n) ℚ}
+    {G : Matrix (Fin m) (Fin p) ℚ}
+    {b : Fin m → ℚ}
+    {xy : MixedRealPoint n p} :
+    xy ∈ rational_mixed_polyhedron A G b ↔
+      (A.map (Rat.castHom ℝ)) *ᵥ xy.1 + (G.map (Rat.castHom ℝ)) *ᵥ xy.2 ≤
+        fun i ↦ (b i : ℝ) :=
+  Iff.rfl
+
+/-- Lifting a rational matrix polyhedron to a mixed space with no continuous coordinates
+gives the rational mixed polyhedron with an empty continuous block. -/
+theorem MixedInteger.pureSet_rationalPolyhedron
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (b : Fin m → ℚ) :
+    MixedInteger.pureSet (rational_matrix_polyhedron A b) =
+      rational_mixed_polyhedron A (0 : Matrix (Fin m) (Fin 0) ℚ) b := by
+  ext xy
+  rcases xy with ⟨x, y⟩
+  have hy : y = 0 := Subsingleton.elim _ _
+  simp [MixedInteger.pureSet, mem_rational_matrix_polyhedron, mem_rational_mixed_polyhedron_iff, hy]
+
+/-- Flattening a rational mixed polyhedron with an empty continuous block recovers
+the rational matrix polyhedron on the first coordinates. -/
+theorem MixedInteger.image_appendEquiv_rationalPolyhedron_zero
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin 0) ℚ)
+    (b : Fin m → ℚ) :
+    Fin.appendEquiv n 0 '' rational_mixed_polyhedron A G b = rational_matrix_polyhedron A b := by
+  have hG : G = 0 := by
+    ext i j
+    exact Fin.elim0 j
+  rw [hG, ← MixedInteger.pureSet_rationalPolyhedron, MixedInteger.image_appendEquiv_pureSet]
+
+/-- The nonnegative mixed polyhedron
+`{(x, y) ∈ ℝ^n × ℝ^p | A x + G y ≤ b, x ≥ 0, y ≥ 0}` attached to rational data `A`,
+`G`, and `b`, with both coordinate blocks in their nonnegative orthants. -/
+@[expose] def nonnegative_rational_mixed_polyhedron
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin p) ℚ)
+    (b : Fin m → ℚ) : Set (MixedRealPoint n p) :=
+  {xy | xy ∈ rational_mixed_polyhedron A G b ∧ 0 ≤ xy.1 ∧ 0 ≤ xy.2}
+
+/-- Membership in the nonnegative rational mixed polyhedron means satisfying the cast
+linear inequalities and coordinatewise nonnegativity in both blocks. -/
+theorem nonnegative_rational_mixed_polyhedron_mem_iff
+    {A : Matrix (Fin m) (Fin n) ℚ}
+    {G : Matrix (Fin m) (Fin p) ℚ}
+    {b : Fin m → ℚ} {xy : MixedRealPoint n p} :
+    xy ∈ nonnegative_rational_mixed_polyhedron A G b ↔
+      ((A.map (Rat.castHom ℝ)) *ᵥ xy.1 + (G.map (Rat.castHom ℝ)) *ᵥ xy.2 ≤
+        fun i ↦ (b i : ℝ)) ∧ 0 ≤ xy.1 ∧ 0 ≤ xy.2 :=
+  Iff.rfl
+
+/-- The mixed-integer points of the nonnegative rational system satisfy `A x + G y ≤ b`
+after casting to `ℝ`, coordinatewise nonnegativity in both blocks, and integrality of `x`. -/
+theorem mem_nonnegative_rational_mixed_integer_points_iff
+    {A : Matrix (Fin m) (Fin n) ℚ}
+    {G : Matrix (Fin m) (Fin p) ℚ}
+    {b : Fin m → ℚ}
+    {xy : MixedRealPoint n p} :
+    xy ∈ mixed_integer_points (nonnegative_rational_mixed_polyhedron A G b) ↔
+      ((A.map (Rat.castHom ℝ)) *ᵥ xy.1 + (G.map (Rat.castHom ℝ)) *ᵥ xy.2 ≤
+          fun i ↦ (b i : ℝ)) ∧
+        0 ≤ xy.1 ∧ 0 ≤ xy.2 ∧ xy.1 ∈ integerVectors n := by
+  rw [mem_mixed_integer_points_iff, nonnegative_rational_mixed_polyhedron_mem_iff,
+    mem_mixed_integer_lattice_iff]
+  constructor
+  · rintro ⟨hPoly, hx_integer⟩
+    exact ⟨hPoly.1, hPoly.2.1, hPoly.2.2, hx_integer⟩
+  · rintro ⟨hMixed, hx_nonneg, hy_nonneg, hx_integer⟩
+    exact ⟨⟨hMixed, hx_nonneg, hy_nonneg⟩, hx_integer⟩
+
+/-- The rational mixed-integer feasible region consists of the mixed-integer points
+of the nonnegative rational mixed polyhedron. -/
+theorem rationalMixedIntegerLinearSet_eq_mixed_integer_points
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin p) ℚ)
+    (b : Fin m → ℚ) :
+    rationalMixedIntegerLinearSet A G b =
+      mixed_integer_points (nonnegative_rational_mixed_polyhedron A G b) := by
+  ext xy
+  rw [mem_mixed_integer_points_iff, nonnegative_rational_mixed_polyhedron_mem_iff]
+  exact mem_milp_feasible_set_iff_mem_mixed_integer_lattice.trans
+    ⟨fun ⟨h, hx, hy, hz⟩ ↦ ⟨⟨h, hx, hy⟩, hz⟩,
+      fun ⟨⟨h, hx, hy⟩, hz⟩ ↦ ⟨h, hx, hy, hz⟩⟩
+
+/-- A subset of the mixed space is a rational mixed polyhedron when its image under
+coordinate concatenation is a rational polyhedron. -/
+@[expose] def is_rational_mixed_polyhedron (P : Set (MixedRealPoint n p)) : Prop :=
+  is_rational_polyhedron ((Fin.appendEquiv n p) '' P)
+
+/-- Rational mixed polyhedra are exactly the sets defined by finite rational two-block
+inequality systems. -/
+theorem is_rational_mixed_polyhedron_iff
+    {P : Set (MixedRealPoint n p)} :
+    is_rational_mixed_polyhedron P ↔
+      ∃ m : ℕ,
+        ∃ A : Matrix (Fin m) (Fin n) ℚ,
+          ∃ G : Matrix (Fin m) (Fin p) ℚ,
+            ∃ b : Fin m → ℚ,
+              P = rational_mixed_polyhedron A G b := by
+  change is_rational_polyhedron ((Fin.appendEquiv n p) '' P) ↔ _
+  rw [is_rational_polyhedron_iff]
+  constructor
+  · rintro ⟨m, M, b, hP⟩
+    -- Split every flat rational row into its integer and continuous coordinate blocks.
+    let A : Matrix (Fin m) (Fin n) ℚ := fun i j ↦ M i (Fin.castAdd p j)
+    let G : Matrix (Fin m) (Fin p) ℚ := fun i j ↦ M i (Fin.natAdd n j)
+    refine ⟨m, A, G, b, Set.ext fun xy ↦ ?_⟩
+    have hmatrix :
+        mixedConstraintMatrix (A.map (Rat.castHom ℝ)) (G.map (Rat.castHom ℝ)) =
+          M.map (Rat.castHom ℝ) := by
+      ext i j
+      refine Fin.addCases ?_ ?_ j
+      · intro k
+        simp [mixedConstraintMatrix, A]
+      · intro k
+        simp [mixedConstraintMatrix, G]
+    constructor
+    · intro hxy
+      have hflat : Fin.appendEquiv n p xy ∈ (Fin.appendEquiv n p) '' P :=
+        ⟨xy, hxy, rfl⟩
+      rw [hP, mem_rational_matrix_polyhedron] at hflat
+      rw [mem_rational_mixed_polyhedron_iff, ← mixedConstraintMatrix_mulVec_append,
+        hmatrix]
+      simpa [Fin.appendEquiv] using hflat
+    · intro hxy
+      have hflat : Fin.appendEquiv n p xy ∈ (Fin.appendEquiv n p) '' P := by
+        rw [hP]
+        rw [mem_rational_matrix_polyhedron]
+        rw [mem_rational_mixed_polyhedron_iff] at hxy
+        have hxy' := hxy
+        rw [← mixedConstraintMatrix_mulVec_append] at hxy'
+        rw [← hmatrix]
+        simpa [Fin.appendEquiv] using hxy'
+      rcases hflat with ⟨xy', hxy'P, heq⟩
+      exact (Fin.appendEquiv n p).injective heq ▸ hxy'P
+  · rintro ⟨m, A, G, b, rfl⟩
+    -- Join the two rational blocks to obtain the canonical flat presentation.
+    let M : Matrix (Fin m) (Fin (n + p)) ℚ := fun i ↦ Fin.addCases (A i) (G i)
+    refine ⟨m, M, b, ?_⟩
+    have hmatrix :
+        M.map (Rat.castHom ℝ) =
+          mixedConstraintMatrix (A.map (Rat.castHom ℝ)) (G.map (Rat.castHom ℝ)) := by
+      ext i j
+      refine Fin.addCases ?_ ?_ j
+      · intro k
+        simp [M, mixedConstraintMatrix]
+      · intro k
+        simp [M, mixedConstraintMatrix]
+    have hreal :
+        rational_mixed_polyhedron A G b =
+          real_mixed_polyhedron (A.map (Rat.castHom ℝ)) (G.map (Rat.castHom ℝ))
+            (fun i ↦ (b i : ℝ)) := by
+      ext xy
+      rw [mem_rational_mixed_polyhedron_iff, mem_real_mixed_polyhedron_iff]
+    change _ = primal_feasible_region (M.map (Rat.castHom ℝ)) (fun i ↦ (b i : ℝ))
+    rw [hreal, image_real_mixed_polyhedron_eq_polyhedron_le_set, hmatrix]
+
+/-- The augmented integer-block matrix adds the nonnegativity rows
+`-I x ≤ 0` below the original mixed system. -/
+private def nonnegativeRationalMixedWitnessA
+    (A : Matrix (Fin m) (Fin n) ℚ) :
+    Matrix (Fin (m + (n + p))) (Fin n) ℚ :=
+  fun i ↦
+    Fin.addCases
+      A
+      (Fin.addCases
+        (fun i' j ↦ if j = i' then -1 else 0)
+        (fun _ _ ↦ 0))
+      i
+
+/-- The augmented continuous-block matrix adds the nonnegativity rows
+`-I y ≤ 0` below the original mixed system. -/
+private def nonnegativeRationalMixedWitnessG
+    (G : Matrix (Fin m) (Fin p) ℚ) :
+    Matrix (Fin (m + (n + p))) (Fin p) ℚ :=
+  fun i ↦
+    Fin.addCases
+      G
+      (Fin.addCases
+        (fun _ _ ↦ 0)
+        (fun i' j ↦ if j = i' then -1 else 0))
+      i
+
+/-- The augmented right-hand side appends zeros for the nonnegativity
+rows. -/
+private def nonnegativeRationalMixedWitnessRhs
+    (b : Fin m → ℚ) :
+    Fin (m + (n + p)) → ℚ :=
+  Fin.addCases b (Fin.addCases (fun _ ↦ 0) (fun _ ↦ 0))
+
+/-- The augmented witness inequalities are exactly the original mixed
+system together with the coordinatewise nonnegativity constraints. -/
+private theorem nonnegativeRationalMixedWitness_le_iff
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin p) ℚ)
+    (b : Fin m → ℚ)
+    (xy : MixedRealPoint n p) :
+    (((nonnegativeRationalMixedWitnessA A).map (Rat.castHom ℝ)) *ᵥ xy.1 +
+        ((nonnegativeRationalMixedWitnessG G).map (Rat.castHom ℝ)) *ᵥ xy.2 ≤
+      fun i ↦ (nonnegativeRationalMixedWitnessRhs b i : ℝ)) ↔
+      ((A.map (Rat.castHom ℝ)) *ᵥ xy.1 + (G.map (Rat.castHom ℝ)) *ᵥ xy.2 ≤
+          fun i ↦ (b i : ℝ)) ∧
+        0 ≤ xy.1 ∧ 0 ≤ xy.2 := by
+  constructor
+  · intro hxy
+    refine ⟨?_, ?_, ?_⟩
+    · intro i
+      -- Restrict the augmented system to its leading block to recover `A x + G y ≤ b`.
+      have hrow := hxy (Fin.castAdd (n + p) i)
+      simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
+        nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct] using hrow
+    · intro j
+      -- The first auxiliary block is the row `-x j ≤ 0`.
+      have hrow := hxy (Fin.natAdd m (Fin.castAdd p j))
+      have hsum :
+          ∑ x : Fin n, (((if x = j then (-1 : ℚ) else 0 : ℚ) : ℝ) * xy.1 x) = -xy.1 j := by
+        rw [Finset.sum_eq_single j]
+        · simp
+        · intro x _ hx
+          simp [hx]
+        · simp
+      exact neg_nonpos.mp <| by
+        simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using hrow
+    · intro j
+      -- The second auxiliary block is the row `-y j ≤ 0`.
+      have hrow := hxy (Fin.natAdd m (Fin.natAdd n j))
+      have hsum :
+          ∑ x : Fin p, (((if x = j then (-1 : ℚ) else 0 : ℚ) : ℝ) * xy.2 x) = -xy.2 j := by
+        rw [Finset.sum_eq_single j]
+        · simp
+        · intro x _ hx
+          simp [hx]
+        · simp
+      exact neg_nonpos.mp <| by
+        simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using hrow
+  · rintro ⟨hineq, hx_nonneg, hy_nonneg⟩
+    intro row
+    refine Fin.addCases ?_ ?_ row
+    · intro i
+      -- The original rows come directly from `hineq`.
+      simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
+        nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct] using hineq i
+    · refine Fin.addCases ?_ ?_
+      · intro j
+        -- The appended `x`-block rows encode `0 ≤ xy.1`.
+        have hsum :
+            ∑ x : Fin n, (((if x = j then (-1 : ℚ) else 0 : ℚ) : ℝ) * xy.1 x) = -xy.1 j := by
+          rw [Finset.sum_eq_single j]
+          · simp
+          · intro x _ hx
+            simp [hx]
+          · simp
+        simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using
+          (neg_nonpos.mpr (hx_nonneg j) : -xy.1 j ≤ 0)
+      · intro j
+        -- The appended `y`-block rows encode `0 ≤ xy.2`.
+        have hsum :
+            ∑ x : Fin p, (((if x = j then (-1 : ℚ) else 0 : ℚ) : ℝ) * xy.2 x) = -xy.2 j := by
+          rw [Finset.sum_eq_single j]
+          · simp
+          · intro x _ hx
+            simp [hx]
+          · simp
+        simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using
+          (neg_nonpos.mpr (hy_nonneg j) : -xy.2 j ≤ 0)
+
+/-- The nonnegative mixed system is exactly the rational mixed polyhedron obtained by
+appending the `x ≥ 0` and `y ≥ 0` rows to the original system. -/
+private theorem nonnegativeRationalMixedPolyhedron_eq_augmentedWitness
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin p) ℚ)
+    (b : Fin m → ℚ) :
+    nonnegative_rational_mixed_polyhedron A G b =
+      rational_mixed_polyhedron
+        (nonnegativeRationalMixedWitnessA A)
+        (nonnegativeRationalMixedWitnessG G)
+        (nonnegativeRationalMixedWitnessRhs b) := by
+  ext xy
+  simpa [nonnegative_rational_mixed_polyhedron, mem_rational_mixed_polyhedron_iff] using
+    (nonnegativeRationalMixedWitness_le_iff A G b xy).symm
+
+/-- The nonnegative rational mixed system
+`A x + G y ≤ b`, `x ≥ 0`, `y ≥ 0` is a rational mixed polyhedron. -/
+theorem nonnegative_rational_mixed_polyhedron_is_rational_mixed_polyhedron
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (G : Matrix (Fin m) (Fin p) ℚ)
+    (b : Fin m → ℚ) :
+    is_rational_mixed_polyhedron (nonnegative_rational_mixed_polyhedron A G b) := by
+  refine (is_rational_mixed_polyhedron_iff).2 ?_
+  refine ⟨m + (n + p), nonnegativeRationalMixedWitnessA A, nonnegativeRationalMixedWitnessG G,
+    nonnegativeRationalMixedWitnessRhs b, ?_⟩
+  exact nonnegativeRationalMixedPolyhedron_eq_augmentedWitness A G b
+
+end
+
+-- The exposed system projection reduces through this private column concatenation.
+set_option backward.privateInPublic true in
+/-- The rational matrix obtained by placing the columns of `B` after those of `A`. -/
+private def realBlockMatrix
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin m) (Fin p) ℚ) :
+    Matrix (Fin m) (Fin (n + p)) ℚ :=
+  fun i ↦ Fin.append (A i) (B i)
+
+/-- After casting the concatenated rational matrix to the reals, multiplication by
+`Fin.append x y` is the sum of the cast block products. -/
+private theorem realBlockMatrix_mulVec_append
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin m) (Fin p) ℚ)
+    (x : Fin n → ℝ)
+    (y : Fin p → ℝ) :
+    (realBlockMatrix A B).map (Rat.castHom ℝ) *ᵥ Fin.append x y =
+      (A.map (Rat.castHom ℝ)) *ᵥ x + (B.map (Rat.castHom ℝ)) *ᵥ y := by
+  ext i
+  simp [realBlockMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add]
+
+-- Expose the projection equation while keeping the block matrix name private.
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
+/-- The projection onto the `x`-coordinates of the mixed-integer linear system
+`A x + B y + C z ≤ d`, expressed as the canonical projection of the mixed-integer points of its
+lifted rational mixed polyhedron. -/
+@[expose] def mixed_integer_linear_projection
+    {m n p q : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin m) (Fin p) ℚ)
+    (C : Matrix (Fin m) (Fin q) ℚ)
+    (d : Fin m → ℚ) : Set (Fin n → ℝ) :=
+  mixed_integer_x_projection (rational_mixed_polyhedron C (realBlockMatrix A B) d)
+
+/-- Membership in `mixed_integer_linear_projection A B C d` is equivalent to the existence of
+auxiliary real variables `y` and auxiliary integer variables `z` satisfying
+`A x + B y + C z ≤ d`. -/
+theorem mem_mixed_integer_linear_projection_iff
+    {m n p q : ℕ}
+    {A : Matrix (Fin m) (Fin n) ℚ}
+    {B : Matrix (Fin m) (Fin p) ℚ}
+    {C : Matrix (Fin m) (Fin q) ℚ}
+    {d : Fin m → ℚ}
+    {x : Fin n → ℝ} :
+    x ∈ mixed_integer_linear_projection A B C d ↔
+      ∃ y : Fin p → ℝ, ∃ z : Fin q → ℤ,
+        ((A.map (Rat.castHom ℝ)) *ᵥ x +
+            (B.map (Rat.castHom ℝ)) *ᵥ y +
+            (C.map (Rat.castHom ℝ)) *ᵥ (fun j ↦ (z j : ℝ))) ≤
+          fun i ↦ (d i : ℝ) := by
+  rw [mixed_integer_linear_projection, mem_mixed_integer_x_projection_iff]
+  constructor
+  · rintro ⟨y, z, hxyz⟩
+    rw [mem_rational_mixed_polyhedron_iff] at hxyz
+    refine ⟨y, z, ?_⟩
+    rw [realBlockMatrix_mulVec_append A B x y] at hxyz
+    simpa [add_assoc, add_left_comm, add_comm] using hxyz
+  · rintro ⟨y, z, hxyz⟩
+    refine ⟨y, z, ?_⟩
+    rw [mem_rational_mixed_polyhedron_iff]
+    rw [realBlockMatrix_mulVec_append A B x y]
+    simpa [add_assoc, add_left_comm, add_comm] using hxyz
+
+/-- A set `S ⊆ ℝ^n` is mixed integer linear representable when it is the `x`-projection
+of the mixed-integer points of some rational mixed polyhedron `P ⊆ ℝ^q × ℝ^(n+p)`. -/
+@[expose] def is_mixed_integer_linear_representable
+    {n : ℕ} (S : Set (Fin n → ℝ)) : Prop :=
+  ∃ p q : ℕ,
+    ∃ P : Set (MixedRealPoint q (n + p)),
+      is_rational_mixed_polyhedron P ∧ S = mixed_integer_x_projection P
+
+/-- A set is mixed integer linear representable exactly when it is the `x`-projection of the
+mixed-integer points of a rational mixed polyhedron in a larger mixed space. -/
+theorem is_mixed_integer_linear_representable_iff
+    {n : ℕ} {S : Set (Fin n → ℝ)} :
+    is_mixed_integer_linear_representable S ↔
+      ∃ p q : ℕ,
+        ∃ P : Set (MixedRealPoint q (n + p)),
+          is_rational_mixed_polyhedron P ∧ S = mixed_integer_x_projection P := Iff.rfl
+
+/-- A rational matrix polyhedron is mixed-integer linear representable with no auxiliary
+integer or real variables. -/
+theorem RationalMatrixPolyhedron.isMixedIntegerLinearRepresentable
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℚ)
+    (b : Fin m → ℚ) :
+    is_mixed_integer_linear_representable (rational_matrix_polyhedron A b) := by
+  rw [is_mixed_integer_linear_representable_iff]
+  let P0 : Set (MixedRealPoint 0 (n + 0)) :=
+    rational_mixed_polyhedron (0 : Matrix (Fin m) (Fin 0) ℚ) A b
+  refine ⟨0, 0, P0, is_rational_mixed_polyhedron_iff.mpr ⟨m, 0, A, b, rfl⟩, ?_⟩
+  ext x
+  rw [mem_rational_matrix_polyhedron, mem_mixed_integer_x_projection_iff]
+  have hmem (y : Fin 0 → ℝ) (z : Fin 0 → ℤ) :
+      ((fun j ↦ (z j : ℝ)), Fin.append x y) ∈ P0 ↔
+        (A.map (Rat.castHom ℝ)) *ᵥ x ≤ fun i ↦ (b i : ℝ) := by
+    have hy : Fin.append x y = x := by
+      funext i
+      simpa using Fin.append_left x y i
+    change ((fun j ↦ (z j : ℝ)), Fin.append x y) ∈
+      rational_mixed_polyhedron (0 : Matrix (Fin m) (Fin 0) ℚ) A b ↔ _
+    rw [mem_rational_mixed_polyhedron_iff]
+    simp [hy]
+  exact ⟨fun hx ↦ ⟨0, 0, (hmem 0 0).2 hx⟩, fun ⟨y, z, hx⟩ ↦ (hmem y z).1 hx⟩
 
 end MixedPolyhedron
 

@@ -307,3 +307,34 @@ instance instFactIsConvexFunctionSeparableSum
 
 end
 
+namespace PiLp
+
+/-- For proper coordinate functions, a point lies in the effective domain of the separable sum
+on the finite L² product exactly when every coordinate lies in its own effective domain. -/
+theorem mem_effective_domain_separableSum_iff
+    {ι : Type*} [Fintype ι] {E : ι → Type*} (g : ∀ i, E i → EReal)
+    (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
+    {z : PiLp (2 : ENNReal) E} :
+    z ∈ effective_domain (PiLp.separableSum g) ↔
+      ∀ i, z i ∈ effective_domain (g i) := by
+  constructor
+  · intro hz i
+    exact block_mem_effective_domain_of_mem_separableSum_effective_domain g hg_proper hz i
+  · intro hz
+    rw [mem_effective_domain, PiLp.separableSum_apply]
+    exact ereal_sum_lt_top Finset.univ _ (fun i _ ↦ mem_effective_domain.mp (hz i))
+
+/-- The effective domain of the separable sum of proper functions on a finite L² product
+is the preimage of the Cartesian product of the component domains under the coordinate equivalence. -/
+theorem effective_domain_separableSum_eq_preimage
+    {ι : Type*} [Fintype ι] {E : ι → Type*}
+    [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
+    (g : ∀ i, E i → EReal) (hg_proper : ∀ i, IsProperExtendedRealFunction (g i)) :
+    let e := PiLp.continuousLinearEquiv (2 : ENNReal) ℝ E
+    effective_domain (PiLp.separableSum g) =
+      e ⁻¹' Set.pi Set.univ (fun i ↦ effective_domain (g i)) := by
+  ext z
+  rw [mem_effective_domain_separableSum_iff g hg_proper, Set.mem_preimage, Set.mem_univ_pi]
+  rfl
+
+end PiLp

@@ -307,4 +307,87 @@ lemma rawObservableStep_negate_gradient
       simp [add_comm]
     · rfl
 
+/-- The raw relative-frame matrix is the product of the two oriented frames used by
+    the independent evaluator. -/
+@[expose] def mixedRawFrameAngleMatrix (b r p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  let H₀ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.diagonal ![h * p * r ^ 2, h]
+  let g₀ : Fin 2 → ℝ := ![(1 : ℝ), p * r]
+  let firstStep := independentRawStep H₀ g₀ (TwoPhaseControls.first b)
+  let firstFrame := OrientedEigenframe.frame
+    (firstStep.1 0 0) (firstStep.1 0 1) (firstStep.1 1 1)
+    (WithLp.toLp 2 firstStep.2)
+  let H₁ := firstFrame.transpose * firstStep.1 * firstFrame
+  let g₁ := firstFrame.transpose *ᵥ firstStep.2
+  let secondStep := independentRawStep H₁ g₁ (TwoPhaseControls.second b)
+  let secondFrame := OrientedEigenframe.frame
+    (secondStep.1 0 0) (secondStep.1 0 1) (secondStep.1 1 1)
+    (WithLp.toLp 2 secondStep.2)
+  firstFrame * secondFrame
+
+/-- The raw relative-frame slope is its lower-left entry divided by its upper-left
+    entry. -/
+@[expose] def mixedRawFrameAngleSlope (b r p h : ℝ) : ℝ :=
+  let M := mixedRawFrameAngleMatrix b r p h
+  M 1 0 / M 0 0
+
+/-- The signed raw frame angle is the arctangent of the scalar relative-frame slope. -/
+lemma mixedRawFrameAngle_eq_arctan_slope (b r p h : ℝ) :
+    mixedIndependentRawFrameAngle b r p h =
+      Real.arctan (mixedRawFrameAngleSlope b r p h) := by
+  simp only [mixedIndependentRawFrameAngle, mixedRawFrameAngleSlope,
+    mixedRawFrameAngleMatrix, EuclideanPlane.SignedAngle.coordinate]
+
+/-- The raw relative-frame slope along the canonical mixed input path is the scalar
+    chart used by the angle germ. -/
+@[expose] def mixedIndependentRawFrameAngleSlopeAlongInput
+    (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ :=
+  mixedRawFrameAngleSlope θ.1 r
+    (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r)
+
+/-- The canonical raw frame angle is the arctangent of the pathwise relative-frame
+    slope. -/
+lemma mixedIndependentRawFrameAngleAlongInput_eq_arctan_slope
+    (θ : ℝ × ℝ × ℝ) (r : ℝ) :
+    mixedIndependentRawFrameAngle θ.1 r
+        (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r) =
+      Real.arctan (mixedIndependentRawFrameAngleSlopeAlongInput θ r) := by
+  exact mixedRawFrameAngle_eq_arctan_slope θ.1 r
+    (2 + θ.2.1 * θ.1 * r) (1 + θ.2.2 * θ.1 * r)
+
+/-- The raw relative-frame angle vanishes at the removable zero-radius base. -/
+lemma mixedRawFrameAngle_zero (b : ℝ) :
+    mixedIndependentRawFrameAngle b 0 2 1 = 0 := by
+  unfold mixedIndependentRawFrameAngle
+  dsimp only
+  have hH :
+      Matrix.diagonal ![(1 : ℝ) * 2 * (0 : ℝ) ^ 2, 1] =
+        Matrix.diagonal ![(0 : ℝ), 1] := by
+    simp
+  have hg : (![1, (2 : ℝ) * 0] : Fin 2 → ℝ) = ![(1 : ℝ), 0] := by
+    ext i
+    fin_cases i <;> simp
+  rw [hH, hg, independentRawStep_zeroRadius_base]
+  have hframe :
+      OrientedEigenframe.frame
+          ((Matrix.diagonal ![(0 : ℝ), 1]) 0 0)
+          ((Matrix.diagonal ![(0 : ℝ), 1]) 0 1)
+          ((Matrix.diagonal ![(0 : ℝ), 1]) 1 1)
+          (WithLp.toLp 2 ![(1 : ℝ), 0]) = 1 := by
+    simpa [Matrix.diagonal_apply, Fin.isValue] using orientedEigenframe_zeroRadius_frame
+  rw [hframe, independentRawStep_zeroRadius_conjugated, hframe]
+  simp [EuclideanPlane.SignedAngle.coordinate_one]
+
+/-- The pathwise raw relative-frame slope vanishes at radius zero. -/
+lemma mixedIndependentRawFrameAngleSlopeAlongInput_zero
+    (θ : ℝ × ℝ × ℝ) :
+    mixedIndependentRawFrameAngleSlopeAlongInput θ 0 = 0 := by
+  have hangle := mixedRawFrameAngle_zero θ.1
+  have hangleSlope := mixedRawFrameAngle_eq_arctan_slope θ.1 0 2 1
+  have hslope : mixedRawFrameAngleSlope θ.1 0 2 1 = 0 := by
+    have harctan : Real.arctan (mixedRawFrameAngleSlope θ.1 0 2 1) = 0 := by
+      rw [← hangleSlope]
+      exact hangle
+    exact Real.arctan_eq_zero_iff.mp harctan
+  simpa [mixedIndependentRawFrameAngleSlopeAlongInput] using hslope
+
 end DFP.TwoLeg.Mixed

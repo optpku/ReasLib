@@ -16,6 +16,12 @@ public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Convex.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.Embedding
+import ReasLib.Analysis.Convex.FiniteCombination
+import ReasLib.Geometry.Convex.Conic
+import ReasLib.LinearAlgebra.LinearIndependent
 
 @[expose] public section
 noncomputable section
@@ -281,5 +287,205 @@ theorem exists_linearIndependent_conicCombination
   exact hcoeffU (e.symm j)
 
 end FiniteDimensional
+
+end PointedCone
+
+namespace PointedCone
+
+/-- A nonnegative weighted sum with a zero coefficient has a representation with one fewer
+term and an embedding of the shortened index type into the original index type. -/
+lemma exists_embedding_sum_smul_of_coeff_eq_zero {m : Nat}
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {y : V}
+    (s : Fin (m + 1) → V) (c : Fin (m + 1) → Real)
+    (hc : ∀ i, 0 ≤ c i) (hsum : y = ∑ i, c i • s i)
+    (i0 : Fin (m + 1)) (hci0 : c i0 = 0) :
+    ∃ e : Fin m ↪ Fin (m + 1), ∃ c' : Fin m → Real,
+      (∀ j, 0 ≤ c' j) ∧ y = ∑ j, c' j • s (e j) := by
+  refine ⟨i0.succAboveEmb, fun j => c (i0.succAbove j), fun j => hc _, ?_⟩
+  rw [hsum, Fin.sum_univ_succAbove (fun i => c i • s i) i0]
+  simp [hci0]
+
+/-- A strictly positive weighted sum of a linearly dependent family has a nonnegative
+representation on a subfamily with one fewer index, selected by an embedding. -/
+lemma exists_embedding_sum_smul_of_not_linearIndependent {m : Nat}
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {y : V}
+    (s : Fin (m + 1) → V) (c : Fin (m + 1) → Real)
+    (hc : ∀ i, 0 < c i) (hsum : y = ∑ i, c i • s i)
+    (hlin : ¬ LinearIndependent ℝ s) :
+    ∃ e : Fin m ↪ Fin (m + 1), ∃ c' : Fin m → Real,
+      (∀ j, 0 ≤ c' j) ∧ y = ∑ j, c' j • s (e j) := by
+  classical
+  obtain ⟨μ, hμsum, hμpos⟩ :=
+    exists_linear_relation_sum_smul_eq_zero_exists_pos (s := s) hlin
+  let P : Finset (Fin (m + 1)) := Finset.univ.filter (fun i => 0 < μ i)
+  have hPne : P.Nonempty := by
+    rcases hμpos with ⟨i, hi⟩
+    refine ⟨i, ?_⟩
+    simp [P, hi]
+  obtain ⟨i0, hi0P, hmin⟩ := Finset.exists_min_image P (fun i => c i / μ i) hPne
+  have hμi0 : 0 < μ i0 := (Finset.mem_filter.mp hi0P).2
+  have hμi0_ne : μ i0 ≠ 0 := ne_of_gt hμi0
+  let lam : Real := c i0 / μ i0
+  let c1 : Fin (m + 1) → Real := fun i => c i - lam * μ i
+  have hlamnonneg : 0 ≤ lam := by
+    exact div_nonneg (le_of_lt (hc i0)) (le_of_lt hμi0)
+  have hci0 : c1 i0 = 0 := by
+    have hmul : (c i0 / μ i0) * μ i0 = c i0 := by
+      field_simp [hμi0_ne]
+    have hmul' : lam * μ i0 = c i0 := by
+      simpa [lam] using hmul
+    simp [c1, hmul']
+  have hc1 : ∀ i, 0 ≤ c1 i := by
+    intro i
+    by_cases hμpos_i : 0 < μ i
+    · have hi : i ∈ P := by
+        simp [P, hμpos_i]
+      have hmin_i : lam ≤ c i / μ i := hmin i hi
+      have hle : lam * μ i ≤ c i := (le_div_iff₀ hμpos_i).1 hmin_i
+      exact sub_nonneg_of_le hle
+    · have hμle : μ i ≤ 0 := le_of_not_gt hμpos_i
+      have hterm : 0 ≤ -lam * μ i := by
+        have : 0 ≤ lam * (-μ i) := mul_nonneg hlamnonneg (neg_nonneg.mpr hμle)
+        simpa [mul_comm, mul_left_comm, mul_assoc, mul_neg, neg_mul] using this
+      have hc_nonneg : 0 ≤ c i := le_of_lt (hc i)
+      have : 0 ≤ c i + (-lam * μ i) := add_nonneg hc_nonneg hterm
+      simpa [c1, sub_eq_add_neg, add_comm, add_left_comm, add_assoc,
+        mul_comm, mul_left_comm, mul_assoc] using this
+  have hsum_c1 : y = ∑ i, c1 i • s i := by
+    have hsum_expand :
+        ∑ i, c i • s i = ∑ i, c1 i • s i + lam • ∑ i, μ i • s i := by
+      calc
+        ∑ i, c i • s i = ∑ i, (c1 i + lam * μ i) • s i := by
+          refine Finset.sum_congr rfl ?_
+          intro i _hi
+          simp [c1, sub_eq_add_neg, add_comm, add_left_comm]
+        _ = ∑ i, c1 i • s i + ∑ i, (lam * μ i) • s i := by
+          simp [add_smul, Finset.sum_add_distrib]
+        _ = ∑ i, c1 i • s i + lam • ∑ i, μ i • s i := by
+          have hmul :
+              ∑ i, (lam * μ i) • s i = lam • ∑ i, μ i • s i := by
+            calc
+              ∑ i, (lam * μ i) • s i = ∑ i, lam • (μ i • s i) := by
+                refine Finset.sum_congr rfl ?_
+                intro i _hi
+                simp [mul_smul]
+              _ = lam • ∑ i, μ i • s i := by
+                simp [Finset.smul_sum]
+          simp [hmul]
+    calc
+      y = ∑ i, c i • s i := hsum
+      _ = ∑ i, c1 i • s i + lam • ∑ i, μ i • s i := hsum_expand
+      _ = ∑ i, c1 i • s i := by
+        simp [hμsum]
+  exact exists_embedding_sum_smul_of_coeff_eq_zero s c1 hc1 hsum_c1 i0 hci0
+
+end PointedCone
+
+/-- A nonzero vector written as a nonnegative sum of finitely many Euclidean vectors
+has a nonnegative representation on a linearly independent subfamily of no greater size. -/
+lemma exists_linearIndependent_nonnegLinearCombination_subfamily {n k : Nat}
+    {x : Fin n → Real} (v : Fin k → Fin n → Real) (c : Fin k → Real)
+    (hc : ∀ j, 0 ≤ c j) (hx : x = ∑ j, c j • v j) (hx_ne : x ≠ 0) :
+    ∃ m : Nat, m ≤ k ∧
+      ∃ (e : Fin m ↪ Fin k) (c' : Fin m → Real),
+        (∀ j, 0 ≤ c' j) ∧
+          LinearIndependent ℝ (fun j => v (e j)) ∧
+            x = ∑ j, c' j • v (e j) := by
+  classical
+  induction k with
+  | zero =>
+      exfalso
+      have : x = 0 := by
+        simpa using hx
+      exact hx_ne this
+  | succ k ih =>
+      by_cases hzero : ∃ i : Fin (k + 1), c i = 0
+      · rcases hzero with ⟨i0, hi0⟩
+        rcases
+            PointedCone.exists_embedding_sum_smul_of_coeff_eq_zero v c hc hx i0 hi0 with
+          ⟨e0, c0, hc0, hx0⟩
+        rcases
+            ih (v := fun j => v (e0 j)) (c := c0) (hc := hc0) (hx := hx0) with
+          ⟨m, hm_le, e1, c1, hc1, hlin, hsum⟩
+        let e : Fin m ↪ Fin (k + 1) :=
+          { toFun := fun j => e0 (e1 j)
+            inj' := by
+              intro j1 j2 h
+              exact e1.injective (e0.injective h) }
+        refine ⟨m, ?_, e, c1, hc1, ?_, ?_⟩
+        · exact le_trans hm_le (Nat.le_succ k)
+        · simpa [e] using hlin
+        · simpa [e] using hsum
+      · have hpos : ∀ i, 0 < c i := by
+          intro i
+          have hne : c i ≠ 0 := by
+            intro hci
+            exact hzero ⟨i, hci⟩
+          exact lt_of_le_of_ne (hc i) (by simpa [eq_comm] using hne)
+        by_cases hlin : LinearIndependent ℝ v
+        · refine ⟨k + 1, le_rfl, Function.Embedding.refl _, c, hc, ?_, ?_⟩
+          · simpa using hlin
+          · simpa using hx
+        · rcases
+            PointedCone.exists_embedding_sum_smul_of_not_linearIndependent v c hpos hx hlin with
+            ⟨e0, c0, hc0, hx0⟩
+          rcases
+              ih (v := fun j => v (e0 j)) (c := c0) (hc := hc0) (hx := hx0) with
+            ⟨m, hm_le, e1, c1, hc1, hlin', hsum⟩
+          let e : Fin m ↪ Fin (k + 1) :=
+            { toFun := fun j => e0 (e1 j)
+              inj' := by
+                intro j1 j2 h
+                exact e1.injective (e0.injective h) }
+          refine ⟨m, ?_, e, c1, hc1, ?_, ?_⟩
+          · exact le_trans hm_le (Nat.le_succ k)
+          · simpa [e] using hlin'
+          · simpa [e] using hsum
+
+namespace PointedCone
+
+/-- A nonzero vector in the pointed cone generated by a union of nonempty convex sets in
+`ℝⁿ` is a nonnegative combination of at most `n` linearly independent generators, each
+from a different labeled set. -/
+theorem exists_linearIndependent_combination_of_mem_iUnion
+    {n : Nat} {I : Type*} (Cᵢ : I → Set (Fin n → Real)) (_hnonempty : ∀ i, (Cᵢ i).Nonempty)
+    (hconv : ∀ i, Convex ℝ (Cᵢ i)) {x : Fin n → Real} :
+    x ∈ (PointedCone.hull ℝ (⋃ i, Cᵢ i) : Set (Fin n → ℝ)) →
+      x ≠ 0 →
+        ∃ m : Nat, m ≤ n ∧
+          ∃ (idx : Fin m → I) (v : Fin m → Fin n → Real) (c : Fin m → Real),
+            Function.Injective idx ∧ (∀ j, v j ∈ Cᵢ (idx j)) ∧
+              LinearIndependent ℝ v ∧ (∀ j, 0 ≤ c j) ∧ x = ∑ j, c j • v j := by
+  classical
+  intro hx hx_ne
+  obtain ⟨k, hk, v, c, hv, hc, hx_sum⟩ :=
+    Conic.exists_sum_smul_le_finrank_of_mem_hull hx
+  have hk_le : k ≤ n := by simpa [Module.finrank_fin_fun] using hk
+  have hmem : ∀ j, ∃ i, v j ∈ Cᵢ i := by
+    intro j
+    rcases Set.mem_iUnion.mp (hv j) with ⟨i, hi⟩
+    exact ⟨i, hi⟩
+  rcases
+      ReasLib.Analysis.Convex.exists_injective_nonneg_sum_smul Cᵢ hconv v c hc hx_sum hmem with
+    ⟨m, hm_le, idx, v', c', hidx, hv', hc', hx'⟩
+  rcases
+      exists_linearIndependent_nonnegLinearCombination_subfamily
+        (n := n) (k := m) (v := v') (c := c') (hc := hc') (hx := hx')
+        (hx_ne := hx_ne) with
+    ⟨m', hm'_le, e, c'', hc'', hlin, hx''⟩
+  let idx' : Fin m' → I := fun j => idx (e j)
+  have hidx' : Function.Injective idx' := by
+    intro j1 j2 h
+    apply e.injective
+    apply hidx
+    simpa [idx'] using h
+  have hv'' : ∀ j, v' (e j) ∈ Cᵢ (idx' j) := by
+    intro j
+    simpa [idx'] using hv' (e j)
+  have hm'_le_n : m' ≤ n := le_trans hm'_le (le_trans hm_le hk_le)
+  refine ⟨m', hm'_le_n, idx', (fun j => v' (e j)), c'', hidx', hv'', hlin, hc'', ?_⟩
+  simpa using hx''
 
 end PointedCone

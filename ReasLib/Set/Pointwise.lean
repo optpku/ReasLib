@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Module.Basic
@@ -47,3 +49,18 @@ theorem set_smul_singleton_eq_setOf_smul (Λ : Set ℝ) (z : X) :
 end Module
 
 end ReasLib
+
+open scoped BigOperators
+
+/-- The preimage under an additive equivalence of a finite Minkowski sum is the
+finite Minkowski sum of the preimages. -/
+theorem AddEquiv.preimage_finsetSum {α β ι : Type*}
+    [AddCommMonoid α] [AddCommMonoid β]
+    (e : α ≃+ β) (s : Finset ι) (A : ι → Set β) :
+    e ⁻¹' (∑ i ∈ s, A i) = ∑ i ∈ s, e ⁻¹' A i := by
+  calc
+    e ⁻¹' (∑ i ∈ s, A i) = e.symm '' (∑ i ∈ s, A i) :=
+      (e.toEquiv.image_symm_eq_preimage _).symm
+    _ = ∑ i ∈ s, e.symm '' A i := Set.image_finsetSum e.symm s A
+    _ = ∑ i ∈ s, e ⁻¹' A i :=
+      Finset.sum_congr rfl (fun i _ => e.toEquiv.image_symm_eq_preimage (A i))

@@ -4,6 +4,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
+import Mathlib.Tactic.NormNum
 
 open scoped BigOperators
 
@@ -32,6 +33,75 @@ theorem mem_feasibleSet_iff
       (∀ j, p.2 j = 0 ∨ p.2 j = 1) := by
   -- This is just the definition of membership in the feasible set.
   rfl
+
+variable {m n : ℕ}
+
+/-- Every assignment variable in a binary feasible point is nonnegative by binarity. -/
+theorem assignment_nonneg
+    {xy : (Fin m → Fin n → ℝ) × (Fin n → ℝ)}
+    (hxy : xy ∈ feasibleSet m n)
+    (i : Fin m)
+    (j : Fin n) :
+    0 ≤ xy.1 i j := by
+  rcases (mem_feasibleSet_iff.mp hxy).2.2.1 i j with
+    hxyij | hxyij
+  · simp [hxyij]
+  · simp [hxyij]
+
+/-- The binary assignment matrices feasible with the opening vector fixed to `x`. -/
+@[expose] def assignmentsForOpenings
+    (x : Fin n → ℝ) : Set (Fin m → Fin n → ℝ) :=
+  {y | (y, x) ∈ feasibleSet m n}
+
+/-- An assignment lies in the binary fiber at `x` exactly when the pair `(y, x)` is feasible. -/
+theorem mem_assignmentsForOpenings_iff
+    (x : Fin n → ℝ)
+    {y : Fin m → Fin n → ℝ} :
+    y ∈ assignmentsForOpenings x ↔
+      (y, x) ∈ feasibleSet m n :=
+  Iff.rfl
+
+/-- In a feasible fixed-opening assignment, a customer assigned to facility `j` certifies that
+`j` is open, by the linking inequality and the binary restriction on openings. -/
+theorem opening_eq_one_of_assignment_eq_one
+    {x : Fin n → ℝ}
+    {y : Fin m → Fin n → ℝ}
+    (hy : y ∈ assignmentsForOpenings x)
+    {i : Fin m}
+    {j : Fin n}
+    (hij : y i j = 1) :
+    x j = 1 := by
+  rcases (mem_assignmentsForOpenings_iff x).mp hy with
+    ⟨_, hlink, _, hx_binary⟩
+  have hle : (1 : ℝ) ≤ x j := by
+    simpa [hij] using hlink i j
+  rcases hx_binary j with hxj | hxj
+  · have hxj' : x j = 0 := by
+      simpa using hxj
+    rw [hxj'] at hle
+    exact False.elim ((not_le_of_gt zero_lt_one) hle)
+  · simpa using hxj
+
+/-- In every feasible fixed-opening assignment, each customer row has an entry equal to one. -/
+lemma exists_assignment_eq_one
+    {x : Fin n → ℝ}
+    {y : Fin m → Fin n → ℝ}
+    (hy : y ∈ assignmentsForOpenings x)
+    (i : Fin m) :
+    ∃ j, y i j = 1 := by
+  rcases (mem_assignmentsForOpenings_iff x).mp hy with
+    ⟨hrow, _, hbinary, _⟩
+  by_contra hnone
+  have hallZero : ∀ j, y i j = 0 := by
+    intro j
+    rcases hbinary i j with hij | hij
+    · exact hij
+    · exact False.elim (hnone ⟨j, hij⟩)
+  have hsumZero : ∑ j, y i j = 0 := by
+    simp [hallZero]
+  have hrowi := hrow i
+  rw [hsumZero] at hrowi
+  norm_num at hrowi
 
 end SimplePlantLocation
 

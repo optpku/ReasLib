@@ -16,7 +16,7 @@ namespace ProbabilityTheory
 
 /-- Once a real sequence is eventually zero, its partial sums stabilize
 after the last nonzero coordinate. -/
-private lemma partialSumCoordinateProcess_eventually_constant
+public lemma partialSumCoordinateProcess_eventually_constant
     (ω : ℕ → ℝ) (hω : ∀ᶠ n in atTop, ω n = 0) :
     ∃ N : ℕ, (fun n ↦ partialSum coordinateProcess n ω) =ᶠ[atTop]
       fun _ ↦ partialSum coordinateProcess N ω := by

@@ -55,6 +55,18 @@ theorem ContDiffAt.gradient_succ {E : Type u} [NormedAddCommGroup E]
   exact hf.fderiv_right_succ.continuousLinearMap_comp
     ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E)
 
+/-- The Hessian operator of a twice continuously differentiable real-valued function on an
+open set in a real Hilbert space is continuous at each point of that set. -/
+theorem ContDiffOn.continuousAt_fderiv_gradient {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] {D : Set E} {f : E → ℝ}
+    (hf : ContDiffOn ℝ 2 f D) (hD : IsOpen D) {x : E} (hx : x ∈ D) :
+    ContinuousAt (fderiv ℝ (∇ f)) x := by
+  have hgrad : ContDiffAt ℝ 1 (∇ f) x := by
+    apply ContDiffAt.gradient_succ (n := 1)
+    rw [show ((1 : ℕ∞) : WithTop ℕ∞) + 1 = 2 by decide]
+    exact hf.contDiffAt (hD.mem_nhds hx)
+  exact hgrad.continuousAt_fderiv one_ne_zero
+
 /-- The gradient of a real-valued function that is `C²` at a point of a real Hilbert
 space is differentiable at that point. -/
 theorem ContDiffAt.differentiableAt_gradient_of_two {E : Type u} [NormedAddCommGroup E]

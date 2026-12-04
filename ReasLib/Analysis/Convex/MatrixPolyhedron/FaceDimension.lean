@@ -264,3 +264,30 @@ theorem exists_nonempty_face_of_finrank_between_linealitySpace_and_polyhedron
       A b (primal_feasible_region A b) hP_nonempty (IsExposed.refl (primal_feasible_region A b))
       k hk_lineality hk_polyhedron
   exact ⟨F, hF_nonempty, hF_exposed, hF_dim⟩
+
+/-- Every nonempty exposed face of a polyhedron contains a minimal face of the polyhedron. -/
+theorem is_polyhedron.exists_minimalFace_subset
+    {P E : Set (Fin n → ℝ)}
+    (hP : is_polyhedron P) (hE : IsExposed ℝ P E) (hE_nonempty : E.Nonempty) :
+    ∃ F : Set (Fin n → ℝ), IsMinimalFaceOf ℝ P F ∧ F ⊆ E := by
+  have hlineality : linealitySubmodule ℝ E = linealitySubmodule ℝ P := by
+    ext r
+    rw [mem_linealitySubmodule_iff, mem_linealitySubmodule_iff,
+      linealitySpace_eq_of_nonempty_face hP hE hE_nonempty]
+  have hdim : Module.finrank ℝ (linealitySubmodule ℝ P) ≤
+      Module.finrank ℝ (affineSpan ℝ E).direction := by
+    rw [← hlineality]
+    exact Submodule.finrank_mono (linealitySubmodule_le_direction_of_nonempty_set hE_nonempty)
+  obtain ⟨m, A, b, rfl⟩ := is_polyhedron_iff.mp hP
+  obtain ⟨F, hF_nonempty, hF, hFE, hF_dim⟩ :=
+    exists_nonempty_face_of_finrank_between_lineality_and_exposed_face A b E hE_nonempty hE
+      (Module.finrank ℝ (linealitySubmodule ℝ (primal_feasible_region A b))) le_rfl hdim
+  exact ⟨F, minimal_face_of_exposed_face_finrank_eq_linealitySubmodule _ F
+    ⟨m, A, b, rfl⟩ hF_nonempty hF hF_dim, hFE⟩
+
+/-- Every nonempty polyhedron contains a minimal face. -/
+theorem is_polyhedron.exists_minimalFace
+    {P : Set (Fin n → ℝ)} (hP : is_polyhedron P) (hP_nonempty : P.Nonempty) :
+    ∃ F : Set (Fin n → ℝ), IsMinimalFaceOf ℝ P F := by
+  obtain ⟨F, hF, _⟩ := hP.exists_minimalFace_subset (IsExposed.refl P) hP_nonempty
+  exact ⟨F, hF⟩

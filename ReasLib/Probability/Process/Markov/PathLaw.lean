@@ -3,7 +3,11 @@ module
 public import ReasLib.Probability.Process.Markov.Realization
 public import Mathlib.Probability.Kernel.Composition.MapComap
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Probability.Kernel.CondDistrib
+import ReasLib.Probability.Kernel.Trajectory
+import ReasLib.Probability.Process.Markov.OneStep
 
 public section
 
@@ -307,5 +311,80 @@ instance instIsMarkovProcessRealizationTransitionKernel (X : I → Ω → E) {P 
   IsTimeHomogeneousMarkovProcess.toIsMarkovProcessRealization (X := X) (P := P) (κ := κ)
 
 end
+
+namespace Kernel
+
+variable {E : Type w} [MeasurableSpace E]
+
+private def pathHistoryKernel (p : Kernel E E) (n : ℕ) :
+    Kernel (Finset.Iic n → E) E :=
+  p.comap (fun z ↦ z ⟨n, Finset.mem_Iic.2 le_rfl⟩) (measurable_pi_apply _)
+
+private instance instIsMarkovKernelPathHistoryKernel
+    (p : Kernel E E) [IsMarkovKernel p] (n : ℕ) :
+    IsMarkovKernel (pathHistoryKernel p n) :=
+  IsMarkovKernel.comap p (measurable_pi_apply _)
+
+/-- The natural-time path law of a Markov kernel `p` started at `x` is the Ionescu–Tulcea
+probability measure with initial law `δₓ` and next-state kernel `p` evaluated at the last
+coordinate of each finite history. -/
+def pathLaw (p : Kernel E E) [IsMarkovKernel p] (x : E) : ProbabilityMeasure (ℕ → E) :=
+  ⟨trajMeasure (X := fun _ ↦ E) (Measure.dirac x) (pathHistoryKernel p), inferInstance⟩
+
+/-- The time-zero marginal of the path law started at `x` is the Dirac measure at `x`. -/
+theorem pathLaw_map_eval_zero (p : Kernel E E) [IsMarkovKernel p] (x : E) :
+    (p.pathLaw x : Measure (ℕ → E)).map (Function.eval 0) = Measure.dirac x := by
+  let μ : Measure (ℕ → E) := p.pathLaw x
+  let e : E ≃ᵐ (Finset.Iic 0 → E) :=
+    (MeasurableEquiv.piUnique (fun _ : Finset.Iic 0 ↦ E)).symm
+  have hprefix :
+      μ.map (Preorder.frestrictLe 0) = Measure.dirac (fun _ : Finset.Iic 0 ↦ x) := by
+    have hzero : μ.map (Preorder.frestrictLe 0) = (Measure.dirac x).map e := by
+      simpa [μ, pathLaw, partialTraj_self, e] using
+        (trajMeasure_map_frestrictLe (X := fun _ : ℕ ↦ E)
+          (Measure.dirac x) (pathHistoryKernel p) 0)
+    rw [hzero, Measure.map_dirac' e.measurable]
+    rfl
+  let last : Finset.Iic 0 := ⟨0, Finset.mem_Iic.2 le_rfl⟩
+  calc
+    μ.map (Function.eval 0) =
+        (μ.map (Preorder.frestrictLe 0)).map (Function.eval last) := by
+      exact (Measure.map_map (μ := μ) (g := Function.eval last)
+        (measurable_pi_apply last) (Preorder.measurable_frestrictLe 0)).symm
+    _ = Measure.dirac x := by rw [hprefix, Measure.map_dirac' (measurable_pi_apply last)]
+
+/-- On a standard Borel state space, the conditional probability under the path law that
+the next state lies in a measurable set `A`, given the history through time `s`, is almost
+everywhere the one-step transition probability from the state at time `s` into `A`. -/
+theorem pathLaw_condProb_succ [StandardBorelSpace E]
+    (p : Kernel E E) [IsMarkovKernel p] (x : E) ⦃A : Set E⦄ (hA : MeasurableSet A) (s : ℕ) :
+    (p.pathLaw x)⟦Function.eval (s + 1) ⁻¹' A | generatedFiltrationSpace Function.eval s⟧
+      =ᵐ[(p.pathLaw x : Measure (ℕ → E))] fun ξ ↦ (p (ξ s)).real A := by
+  have : Nonempty E := ⟨x⟩
+  let μ : Measure (ℕ → E) := p.pathLaw x
+  have : IsProbabilityMeasure μ :=
+    inferInstanceAs (IsProbabilityMeasure (p.pathLaw x : Measure (ℕ → E)))
+  let H : (ℕ → E) → Finset.Iic s → E := Preorder.frestrictLe s
+  have hH : Measurable H := Preorder.measurable_frestrictLe s
+  have hcond :
+      condDistrib (Function.eval (s + 1)) H μ =ᵐ[μ.map H] pathHistoryKernel p s :=
+    condDistrib_trajMeasure (X := fun _ : ℕ ↦ E)
+      (μ₀ := Measure.dirac x) (κ := pathHistoryKernel p) (a := s)
+  rw [generatedFiltrationSpace_eq_prefixComap]
+  change μ⟦Function.eval (s + 1) ⁻¹' A | MeasurableSpace.comap H inferInstance⟧
+    =ᵐ[μ] fun ξ ↦ (p (ξ s)).real A
+  refine (condDistrib_ae_eq_condExp hH (measurable_pi_apply (s + 1)) hA).symm.trans ?_
+  filter_upwards [ae_eq_comp hH.aemeasurable hcond] with ξ hξ
+  simpa [Function.comp_def, pathHistoryKernel, H, Preorder.frestrictLe_apply] using
+    congrArg (fun ν : Measure E ↦ ν.real A) hξ
+
+/-- Over a standard Borel state space, the coordinate process under the path laws of `p`
+realizes the Markov semigroup whose time-`n` kernel is `p ^ n`. -/
+instance instPathLawRealization [StandardBorelSpace E] (p : Kernel E E) [IsMarkovKernel p] :
+    IsMarkovProcessRealization (fun n : ℕ ↦ p ^ n) p.pathLaw Function.eval :=
+  isMarkovProcessRealization_of_oneStepKernel p p.pathLaw Function.eval measurable_pi_apply
+    (pathLaw_map_eval_zero p) (fun x _ hA s ↦ pathLaw_condProb_succ p x hA s)
+
+end Kernel
 
 end ProbabilityTheory

@@ -1,6 +1,11 @@
 module
 
+public import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Tactic.Ring
@@ -155,3 +160,54 @@ lemma dotProduct_eq_mul_of_single_coordinate
   calc
     d ⬝ᵥ x = Pi.single j (d j) ⬝ᵥ x := by rw [← hd_eq]
     _ = d j * x j := single_dotProduct (v := x) (d j) j
+
+/-- The dot product with a fixed vector is continuous. -/
+lemma continuous_dotProduct_const {ι : Type*} [Fintype ι] (x : ι → Real) :
+    Continuous (fun xStar : ι → Real => x ⬝ᵥ xStar) := by
+  classical
+  -- `dotProduct x xStar = ∑ i, x i * xStar i`.
+  simpa [dotProduct] using
+    (continuous_finsetSum Finset.univ
+      (f := fun i : ι => fun xStar : ι → Real => x i * xStar i)
+      (fun i _hi => continuous_const.mul (continuous_apply i)))
+
+/-- The self-dot product of a vector over a linearly ordered ring is nonnegative. -/
+lemma dotProduct_self_nonneg {ι R : Type*} [Fintype ι] [Ring R] [LinearOrder R]
+    [IsOrderedRing R] (v : ι → R) : 0 ≤ v ⬝ᵥ v := by
+  exact Finset.sum_nonneg fun i _ => mul_self_nonneg (v i)
+
+/-- The dot product is bounded above by the sup norm of the first vector times
+the sum of the absolute coordinates of the second. -/
+lemma dotProduct_le_norm_mul_sum_abs {n : ℕ} (x y : Fin n → ℝ) :
+    dotProduct x y ≤ ‖x‖ * (Finset.univ.sum fun i : Fin n => |y i|) := by
+  calc
+    dotProduct x y ≤ |dotProduct x y| := le_abs_self _
+    _ ≤ Finset.univ.sum (fun i : Fin n => |x i * y i|) :=
+      Finset.abs_sum_le_sum_abs (fun i : Fin n => x i * y i) Finset.univ
+    _ ≤ Finset.univ.sum (fun i : Fin n => ‖x‖ * |y i|) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      have hxi : |x i| ≤ ‖x‖ := by
+        simpa only [Real.norm_eq_abs] using (norm_le_pi_norm (f := x) i)
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_right hxi (abs_nonneg _)
+    _ = ‖x‖ * (Finset.univ.sum fun i : Fin n => |y i|) := by rw [Finset.mul_sum]
+
+/-- A real dot-product equation is equivalent to weak inequalities with opposite
+coefficient vectors and opposite right-hand sides. -/
+theorem dotProduct_eq_iff_le_and_neg_le {n : ℕ} (x c : Fin n → ℝ) (r : ℝ) :
+    x ⬝ᵥ c = r ↔ x ⬝ᵥ c ≤ r ∧ x ⬝ᵥ (-c) ≤ -r := by
+  rw [dotProduct_neg, neg_le_neg_iff]
+  exact le_antisymm_iff
+
+/-- A family of linear equations is equivalent to the two families of weak inequalities
+obtained by bounding each dot product and its negation. -/
+theorem forall_dotProduct_eq_iff_le_and_neg_le {n : ℕ} {ι : Type}
+    (b : ι → Fin n → ℝ) (β : ι → ℝ) (x : Fin n → ℝ) :
+    (∀ i, x ⬝ᵥ b i = β i) ↔
+      (∀ i, x ⬝ᵥ b i ≤ β i) ∧ (∀ i, x ⬝ᵥ (-b i) ≤ -β i) := by
+  constructor
+  · intro h
+    exact ⟨fun i => ((dotProduct_eq_iff_le_and_neg_le x (b i) (β i)).1 (h i)).1,
+      fun i => ((dotProduct_eq_iff_le_and_neg_le x (b i) (β i)).1 (h i)).2⟩
+  · rintro ⟨h₁, h₂⟩ i
+    exact (dotProduct_eq_iff_le_and_neg_le x (b i) (β i)).2 ⟨h₁ i, h₂ i⟩

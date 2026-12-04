@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+public import ReasLib.Analysis.Calculus.Gradient.Coordinate
+public import ReasLib.Analysis.Convex.Subdifferential.Inequality
 public import ReasLib.Analysis.Convex.SubdifferentialGradient
 
 @[expose] public section
@@ -103,3 +105,94 @@ theorem euclideanSubdifferentialAt_eq_singleton_gradient_iff_differentiableAt
 end
 
 end
+
+namespace ReasLib
+
+open Set
+
+/-- The extended-real coordinate lift of a differentiable convex function on Euclidean
+space has exactly one supporting slope at each point, represented by its coordinate gradient. -/
+theorem coordinateLift_subgradient_eq_singleton_gradient {n : ℕ}
+    (f : EuclideanSpace ℝ (Fin n) → ℝ) (hc : ConvexOn ℝ Set.univ f)
+    (hd : Differentiable ℝ f) (x : Fin n → ℝ) :
+    let e := EuclideanSpace.equiv (Fin n) ℝ
+    let fFin := fun y => f (e.symm y)
+    subgradientInequalitySet (fun y => (fFin y : EReal)) x =
+      {dotProductEquiv ℝ (Fin n) (euclideanGradientAt fFin x)} := by
+  let e := EuclideanSpace.equiv (Fin n) ℝ
+  let G : EuclideanSpace ℝ (Fin n) → EReal := fun z => (f z : EReal)
+  have hdom : effective_domain G = Set.univ := by
+    ext z
+    simp [G]
+  have hfinite : finite_domain G = Set.univ := by
+    ext z
+    simp [G]
+  have hconv : is_convex_function G := by
+    apply (is_convex_function_iff_convexOn_toReal (f := G) (by simp [G])).2
+    simpa [G, hdom] using hc
+  have hdiff : is_differentiable_at G (e.symm x) := by
+    exact ⟨by rw [hfinite, interior_univ]; exact mem_univ _, by simpa [G] using hd (e.symm x)⟩
+  let J : Module.Dual ℝ (EuclideanSpace ℝ (Fin n)) ≃ₗ[ℝ]
+      StrongDual ℝ (EuclideanSpace ℝ (Fin n)) := LinearMap.toContinuousLinearMap
+  let g₀ := InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin n)) (gradient f (e.symm x))
+  have himage : J '' subgradientInequalitySet G (e.symm x) = {g₀} := by
+    rw [subgradientInequalitySet_eq_subdifferential (by rw [hdom]; exact mem_univ _)]
+    rw [← strongDualSubdifferential_eq_image_subdifferential]
+    simpa [G, g₀] using
+      subdifferential_eq_singleton_gradient_of_differentiableAt G (e.symm x) hconv hdiff
+  have hsingle (g : Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) :
+      g ∈ subgradientInequalitySet G (e.symm x) ↔ J g = g₀ := by
+    constructor
+    · intro hg
+      have hm : J g ∈ J '' subgradientInequalitySet G (e.symm x) := ⟨g, hg, rfl⟩
+      rwa [himage, mem_singleton_iff] at hm
+    · intro hg
+      have hm : J g ∈ J '' subgradientInequalitySet G (e.symm x) := by
+        rw [himage, mem_singleton_iff, hg]
+      obtain ⟨p, hp, heq⟩ := hm
+      rwa [J.injective heq] at hp
+  let p := dotProductEquiv ℝ (Fin n) (euclideanGradientAt (fun y => f (e.symm y)) x)
+  have hp : J (p.comp e.toLinearMap) = g₀ := by
+    ext z
+    change p (e z) = inner ℝ (gradient f (e.symm x)) z
+    change dotProduct (euclideanGradientAt (fun y => f (e.symm y)) x) (e z) = _
+    have hdFin : Differentiable ℝ (fun y => f (e.symm y)) := hd.comp e.symm.differentiable
+    have heq : (fun z => f (e.symm (e z))) = f := by
+      funext z
+      rw [e.symm_apply_apply]
+    have h := euclideanGradientAt_eq_coords_gradient (x := x) hdFin.differentiableAt
+    change e (gradient (fun z => f (e.symm (e z))) (e.symm x)) = _ at h
+    rw [heq] at h
+    rw [← h, EuclideanSpace.inner_eq_star_dotProduct]
+    change dotProduct (gradient f (e.symm x)).ofLp z.ofLp =
+      dotProduct z.ofLp (star (gradient f (e.symm x)).ofLp)
+    simp [dotProduct_comm]
+  intro e' fFin
+  change subgradientInequalitySet (fun y => (f (e.symm y) : EReal)) x = {p}
+  ext g
+  have htransport :
+      g ∈ subgradientInequalitySet (fun y => (f (e.symm y) : EReal)) x ↔
+        g.comp e.toLinearMap ∈ subgradientInequalitySet G (e.symm x) := by
+    constructor
+    · intro hg
+      apply mem_subgradientInequalitySet.mpr
+      intro z
+      have h := (mem_subgradientInequalitySet.mp hg) (e z)
+      simpa [G, map_sub] using h
+    · intro hg
+      apply mem_subgradientInequalitySet.mpr
+      intro y
+      have h := (mem_subgradientInequalitySet.mp hg) (e.symm y)
+      simpa [G, map_sub] using h
+  rw [htransport, hsingle, ← hp, J.injective.eq_iff, mem_singleton_iff]
+  constructor
+  · intro hg
+    apply LinearMap.ext
+    intro y
+    have heq := LinearMap.congr_fun hg (e.symm y)
+    change g (e (e.symm y)) = p (e (e.symm y)) at heq
+    rwa [e.apply_symm_apply] at heq
+  · rintro rfl
+    rfl
+
+end ReasLib

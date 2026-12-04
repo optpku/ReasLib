@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
+import Mathlib.Data.Set.Finite.Lemmas
+import ReasLib.Combinatorics.SimpleGraph.Connectivity
 
 public section
 
@@ -983,6 +985,356 @@ theorem is_perfect_matching_iff_card_edge_set_eq
     rcases hv with hvU | hvW
     · exact hUsubset hvU
     · exact hWsubset hvW
+
+
+section Cardinality
+
+open Walk (IsMatchingAugmenting)
+
+/-- An edge belongs to the symmetric difference of the spanning edge sets of two subgraphs
+exactly when it belongs to precisely one of the subgraphs. -/
+lemma mem_symmDiff_spanningCoe_iff {M N : Subgraph G} {v w : V} :
+    s(v, w) ∈ M.spanningCoe.edgeSet ∆ N.spanningCoe.edgeSet ↔
+      (M.Adj v w ∨ N.Adj v w) ∧ ¬ (M.Adj v w ∧ N.Adj v w) := by
+  -- Expand the symmetric-difference edge predicate to the xor description used in the source proof.
+  constructor
+  · intro h
+    simp [symmDiff_def, Subgraph.mem_edgeSet] at h
+    rcases h with ⟨hMvw, hNvw⟩ | ⟨hNvw, hMvw⟩
+    · exact ⟨Or.inl hMvw, fun hBoth ↦ hNvw hBoth.2⟩
+    · exact ⟨Or.inr hNvw, fun hBoth ↦ hMvw hBoth.1⟩
+  · intro h
+    rcases h.1 with hMvw | hNvw
+    · exact Or.inl ⟨hMvw, fun hNvw ↦ h.2 ⟨hMvw, hNvw⟩⟩
+    · exact Or.inr ⟨hNvw, fun hMvw ↦ h.2 ⟨hMvw, hNvw⟩⟩
+
+/-- The symmetric difference of two matchings is alternating with respect to the first
+matching. -/
+lemma IsMatching.isAlternating_symmDiff_left {M N : Subgraph G}
+    (hM : M.IsMatching) (hN : N.IsMatching) :
+    (M.spanningCoe ∆ N.spanningCoe).IsAlternating M.spanningCoe := by
+  intro v w w' hww' hvw hvw'
+  -- Two distinct symmetric-difference neighbors of one vertex cannot both come from the same
+  -- matching, because matchings give each vertex a unique incident edge.
+  have hxor : (M.Adj v w ∨ N.Adj v w) ∧ ¬ (M.Adj v w ∧ N.Adj v w) := by
+    simpa [Subgraph.mem_edgeSet] using
+      (mem_symmDiff_spanningCoe_iff (M := M) (N := N) (v := v) (w := w)).mp hvw
+  have hxor' : (M.Adj v w' ∨ N.Adj v w') ∧ ¬ (M.Adj v w' ∧ N.Adj v w') := by
+    simpa [Subgraph.mem_edgeSet] using
+      (mem_symmDiff_spanningCoe_iff (M := M) (N := N) (v := v) (w := w')).mp hvw'
+  have hM_iff : M.Adj v w ↔ ¬ M.Adj v w' := by
+    constructor
+    · intro hMv hMw'
+      exact hww' (hM.eq_of_adj_left hMv hMw')
+    · intro hnot
+      rcases hxor.1 with hMv | hNv
+      · exact hMv
+      · exfalso
+        have hNw' : ¬ N.Adj v w' := by
+          intro hNw'
+          exact hww' (hN.eq_of_adj_left hNv hNw')
+        rcases hxor'.1 with hMw' | hNalt
+        · exact hnot hMw'
+        · exact hNw' hNalt
+  simpa [Subgraph.spanningCoe_adj] using hM_iff
+
+/-- Every vertex of the symmetric difference of two matchings on a finite vertex type
+has at most two neighbors. -/
+lemma IsMatching.ncard_neighborSet_symmDiff_le_two [Finite V] {M N : Subgraph G}
+    (hM : M.IsMatching) (hN : N.IsMatching) (v : V) :
+    ((M.spanningCoe ∆ N.spanningCoe).neighborSet v).ncard ≤ 2 := by
+  classical
+  by_contra hgt
+  have hthree : 2 < ((M.spanningCoe ∆ N.spanningCoe).neighborSet v).ncard := by
+    exact lt_of_not_ge hgt
+  obtain ⟨w, hw, w', hw', z, hz, hww', hwz, hw'z⟩ :=
+    (Set.two_lt_ncard (s := (M.spanningCoe ∆ N.spanningCoe).neighborSet v)).mp hthree
+  have halt := hM.isAlternating_symmDiff_left hN
+  have hmww' : M.spanningCoe.Adj v w ↔ ¬ M.spanningCoe.Adj v w' := halt hww' hw hw'
+  have hmwz : M.spanningCoe.Adj v w ↔ ¬ M.spanningCoe.Adj v z := halt hwz hw hz
+  have hmw'z : M.spanningCoe.Adj v w' ↔ ¬ M.spanningCoe.Adj v z := halt hw'z hw' hz
+  by_cases hMw : M.spanningCoe.Adj v w
+  · have hMw' : ¬ M.spanningCoe.Adj v w' := (hmww'.mp hMw)
+    have hMz : ¬ M.spanningCoe.Adj v z := (hmwz.mp hMw)
+    have hMw'' : M.spanningCoe.Adj v w' := hmw'z.mpr hMz
+    exact hMw' hMw''
+  · have hMw' : M.spanningCoe.Adj v w' := by
+      by_contra hMw''
+      exact hMw (hmww'.mpr hMw'')
+    have hMz : M.spanningCoe.Adj v z := by
+      by_contra hMz'
+      exact hMw (hmwz.mpr hMz')
+    exact hw'z (hM.eq_of_adj_left hMw' hMz)
+
+/-- Augmenting a matching along an augmenting path in a finite graph yields a matching
+with strictly more edges. -/
+lemma exists_larger_matching_of_augmenting_path [Finite V] {M : Subgraph G} (hM : M.IsMatching)
+    {u v : V} {p : G.Walk u v} (hp : IsMatchingAugmenting M p) :
+    ∃ N : Subgraph G, N.IsMatching ∧ M.edgeSet.ncard < N.edgeSet.ncard := by
+  let N := Walk.augment_matching M p
+  have hN : N.IsMatching := Walk.augment_matching_isMatching hM hp
+  have hcard : N.edgeSet.ncard = M.edgeSet.ncard + 1 := by
+    simpa [N] using Walk.ncard_edgeSet_augment_matching (M := M) (p := p) hM hp
+  refine ⟨N, hN, ?_⟩
+  -- The augmented matching has exactly one more edge, hence in particular strictly more edges.
+  omega
+
+/-- Every internal vertex of a path in the symmetric difference of two matchings belongs
+to the vertex sets of both matchings. -/
+lemma mem_verts_and_mem_verts_of_internal_symmDiff_path {M N : Subgraph G} (hM : M.IsMatching)
+    (hN : N.IsMatching) {u v x : V}
+    {p : (M.spanningCoe ∆ N.spanningCoe).Walk u v} (hp : p.IsPath)
+    (hx : x ∈ p.support) (hxu : x ≠ u) (hxv : x ≠ v) :
+    x ∈ M.verts ∧ x ∈ N.verts := by
+  obtain ⟨i, hi0, hil, hxi⟩ :=
+    Walk.existsInternalIndex_of_mem_support_ne_endpoints hp hx hxu hxv
+  have hprev : (M.spanningCoe ∆ N.spanningCoe).Adj x (p.getVert (i - 1)) := by
+    have hmem : p.getVert (i - 1) ∈ p.toSubgraph.neighborSet x := by
+      rw [hxi, hp.neighborSet_toSubgraph_internal (by omega) hil]
+      simp
+    exact (p.toSubgraph.mem_neighborSet _ _).mp hmem |>.adj_sub
+  have hnext : (M.spanningCoe ∆ N.spanningCoe).Adj x (p.getVert (i + 1)) := by
+    have hmem : p.getVert (i + 1) ∈ p.toSubgraph.neighborSet x := by
+      rw [hxi, hp.neighborSet_toSubgraph_internal (by omega) hil]
+      simp
+    exact (p.toSubgraph.mem_neighborSet _ _).mp hmem |>.adj_sub
+  have hne : p.getVert (i - 1) ≠ p.getVert (i + 1) := by
+    intro heq
+    have hi := hp.getVert_injOn (by simp; omega) (by simp; omega) heq
+    omega
+  have halt := hM.isAlternating_symmDiff_left hN hne hprev hnext
+  have hprevXor := (mem_symmDiff_spanningCoe_iff (M := M) (N := N)).mp
+    ((M.spanningCoe ∆ N.spanningCoe).mem_edgeSet.mpr hprev)
+  have hnextXor := (mem_symmDiff_spanningCoe_iff (M := M) (N := N)).mp
+    ((M.spanningCoe ∆ N.spanningCoe).mem_edgeSet.mpr hnext)
+  -- Alternation selects the `M`-edge; the xor descriptions put the other edge in `N`.
+  by_cases hMprev : M.Adj x (p.getVert (i - 1))
+  · have hMnext : ¬ M.Adj x (p.getVert (i + 1)) := halt.mp hMprev
+    have hNnext : N.Adj x (p.getVert (i + 1)) := by
+      rcases hnextXor.1 with hMnext' | hNnext
+      · exact (hMnext hMnext').elim
+      · exact hNnext
+    exact ⟨M.edge_vert hMprev, N.edge_vert hNnext⟩
+  · have hMnext : M.Adj x (p.getVert (i + 1)) := by
+      by_contra hMnext
+      exact hMprev (halt.mpr hMnext)
+    have hNprev : N.Adj x (p.getVert (i - 1)) := by
+      rcases hprevXor.1 with hMprev' | hNprev
+      · exact (hMprev hMprev').elim
+      · exact hNprev
+    exact ⟨M.edge_vert hMnext, N.edge_vert hNprev⟩
+
+/-- A vertex with a singleton neighborhood in the symmetric difference of two matchings
+belongs to the vertex set of exactly one matching. -/
+lemma mem_diff_verts_or_of_neighborSet_symmDiff_eq_singleton {M N : Subgraph G} (hM : M.IsMatching)
+    (hN : N.IsMatching) {x y : V}
+    (hneighbors : (M.spanningCoe ∆ N.spanningCoe).neighborSet x = {y}) :
+    x ∈ M.verts \ N.verts ∨ x ∈ N.verts \ M.verts := by
+  have hxy : (M.spanningCoe ∆ N.spanningCoe).Adj x y := by
+    have : y ∈ (M.spanningCoe ∆ N.spanningCoe).neighborSet x := by
+      rw [hneighbors]
+      simp
+    exact this
+  have hxor := (mem_symmDiff_spanningCoe_iff (M := M) (N := N)).mp
+    ((M.spanningCoe ∆ N.spanningCoe).mem_edgeSet.mpr hxy)
+  rcases hxor.1 with hMxy | hNxy
+  · refine Or.inl ⟨M.edge_vert hMxy, ?_⟩
+    intro hxN
+    obtain ⟨z, hNxz, -⟩ := hN hxN
+    have hzy : z = y := by
+      by_cases hMxz : M.Adj x z
+      · exact hM.eq_of_adj_left hMxz hMxy
+      · have hHz : (M.spanningCoe ∆ N.spanningCoe).Adj x z := by
+          simp [symmDiff_def, Subgraph.spanningCoe_adj, hNxz, hMxz]
+        have hz : z ∈ ({y} : Set V) := by
+          rw [← hneighbors]
+          exact hHz
+        simpa using hz
+    subst z
+    exact hxor.2 ⟨hMxy, hNxz⟩
+  · refine Or.inr ⟨N.edge_vert hNxy, ?_⟩
+    intro hxM
+    obtain ⟨z, hMxz, -⟩ := hM hxM
+    have hzy : z = y := by
+      by_cases hNxz : N.Adj x z
+      · exact hN.eq_of_adj_left hNxz hNxy
+      · have hHz : (M.spanningCoe ∆ N.spanningCoe).Adj x z := by
+          simp [symmDiff_def, Subgraph.spanningCoe_adj, hMxz, hNxz]
+        have hz : z ∈ ({y} : Set V) := by
+          rw [← hneighbors]
+          exact hHz
+        simpa using hz
+    subst z
+    exact hxor.2 ⟨hMxz, hNxy⟩
+
+/-- If a finite graph has a matching with strictly more edges than `M`, then `M` has
+an augmenting path. -/
+lemma exists_augmenting_path_of_exists_larger_matching [Finite V] {M N : Subgraph G}
+    (hM : M.IsMatching) (hN : N.IsMatching) (hMN : M.edgeSet.ncard < N.edgeSet.ncard) :
+    ∃ (u v : V) (p : G.Walk u v), IsMatchingAugmenting M p := by
+  classical
+  let H : SimpleGraph V := M.spanningCoe ∆ N.spanningCoe
+  have hHalt : H.IsAlternating M.spanningCoe := by
+    simpa [H] using hM.isAlternating_symmDiff_left hN
+  have hHdeg : ∀ v : V, (H.neighborSet v).ncard ≤ 2 := by
+    intro v
+    simpa [H] using hM.ncard_neighborSet_symmDiff_le_two hN v
+  have hMverts : M.verts.ncard = 2 * M.edgeSet.ncard :=
+    hM.ncard_verts_eq_two_mul_ncard_edgeSet
+  have hNverts : N.verts.ncard = 2 * N.edgeSet.ncard :=
+    hN.ncard_verts_eq_two_mul_ncard_edgeSet
+  have hVertsLt : M.verts.ncard < N.verts.ncard := by
+    omega
+  have hDiffLt :
+      (M.verts \ N.verts).ncard < (N.verts \ M.verts).ncard :=
+    (Set.ncard_lt_ncard_iff_ncard_sdiff_lt_ncard_sdiff).mp hVertsLt
+  obtain ⟨c, hc⟩ := exists_connectedComponent_ncard_inter_lt H hDiffLt
+  have hNOnlyPos : 0 < ((N.verts \ M.verts) ∩ c.supp).ncard :=
+    lt_of_le_of_lt (Nat.zero_le _) hc
+  obtain ⟨u, hu⟩ := (Set.ncard_pos).mp hNOnlyPos
+  obtain ⟨w, hNuw, -⟩ := hN hu.1.1
+  have hMnone : ∀ z, ¬ M.Adj u z := by
+    intro z hMuz
+    exact hu.1.2 (M.edge_vert hMuz)
+  have huNeighbors : H.neighborSet u = {w} := by
+    ext z
+    constructor
+    · intro hHz
+      have hxor := (mem_symmDiff_spanningCoe_iff (M := M) (N := N)).mp
+        (H.mem_edgeSet.mpr hHz)
+      rcases hxor.1 with hMuz | hNuz
+      · exact (hMnone z hMuz).elim
+      · simpa using hN.eq_of_adj_left hNuz hNuw
+    · intro hzw
+      have hEq : z = w := by simpa using hzw
+      subst z
+      have hmem := (mem_symmDiff_spanningCoe_iff (M := M) (N := N)).mpr
+        ⟨Or.inr hNuw, fun hBoth ↦ hMnone w hBoth.1⟩
+      exact H.mem_edgeSet.mp hmem
+  -- The selected `N`-surplus component contains the leaf `u`; a maximal path from it spans the
+  -- component and exposes the only other possible exceptional vertex at its far endpoint.
+  obtain ⟨v, p, hp, hpNotNil, hpVerts, hvNeighbors⟩ :=
+    exists_spanning_path_of_neighborSet_eq_singleton hHdeg huNeighbors
+  have hcomponent : H.connectedComponentMk u = c := hu.2
+  rw [hcomponent] at hpVerts
+  have hvExclusive : v ∈ M.verts \ N.verts ∨ v ∈ N.verts \ M.verts := by
+    apply mem_diff_verts_or_of_neighborSet_symmDiff_eq_singleton hM hN
+    simpa [H] using hvNeighbors
+  have hvNOnly : v ∈ N.verts \ M.verts := by
+    rcases hvExclusive with hvMOnly | hvNOnly
+    · exfalso
+      have hNOnlyEq : (N.verts \ M.verts) ∩ c.supp = {u} := by
+        apply Set.Subset.antisymm
+        · intro x hx
+          have hxSupport : x ∈ p.support := by
+            apply p.mem_verts_toSubgraph.mp
+            rw [hpVerts]
+            exact hx.2
+          by_cases hxu : x = u
+          · simp [hxu]
+          by_cases hxv : x = v
+          · subst x
+            exact (hvMOnly.2 hx.1.1).elim
+          have hBoth : x ∈ M.verts ∧ x ∈ N.verts := by
+            apply mem_verts_and_mem_verts_of_internal_symmDiff_path hM hN hp hxSupport hxu hxv
+          exact (hx.1.2 hBoth.1).elim
+        · intro x hx
+          have hxu : x = u := by simpa using hx
+          subst x
+          exact hu
+      have hvComponent : v ∈ c.supp := by
+        rw [← hpVerts]
+        exact p.mem_verts_toSubgraph.mpr p.end_mem_support
+      have hMOnlyPos : 0 < ((M.verts \ N.verts) ∩ c.supp).ncard :=
+        (Set.ncard_pos).mpr ⟨v, hvMOnly, hvComponent⟩
+      rw [hNOnlyEq] at hc
+      simp only [Set.ncard_singleton] at hc
+      omega
+    · exact hvNOnly
+  have hHG : H ≤ G := by
+    dsimp [H]
+    exact symmDiff_le
+      (show M.spanningCoe ≤ N.spanningCoe ⊔ G from le_sup_of_le_right M.spanningCoe_le)
+      (show N.spanningCoe ≤ M.spanningCoe ⊔ G from le_sup_of_le_right N.spanningCoe_le)
+  let q : G.Walk u v := p.mapLe hHG
+  have hqPath : q.IsPath := by
+    simpa [q] using hp.mapLe hHG
+  have hqAlt : q.toSubgraph.spanningCoe.IsAlternating M.spanningCoe := by
+    apply hHalt.mono
+    intro x y hxy
+    have hqxy : q.toSubgraph.Adj x y := by
+      simpa [Subgraph.spanningCoe_adj] using hxy
+    have hpxy : p.toSubgraph.Adj x y := by
+      simpa [q] using (Walk.adj_toSubgraph_mapLe hHG).mp hqxy
+    exact hpxy.adj_sub
+  have hqMatchingAlt : Walk.IsMatchingAlternating M q := ⟨hqPath, hqAlt⟩
+  have hqNotNil : ¬ q.Nil := by
+    dsimp [q, Walk.mapLe]
+    intro hqNil
+    exact hpNotNil (Iff.mp (Walk.nil_map_iff (f := SimpleGraph.Hom.ofLE hHG)) hqNil)
+  have huUncovered : u ∉ M.support := by
+    simpa [hM.support_eq_verts] using hu.1.2
+  have hvUncovered : v ∉ M.support := by
+    simpa [hM.support_eq_verts] using hvNOnly.2
+  -- Mapping along `H ≤ G` preserves the path and its support, so the endpoint and alternation
+  -- facts assemble directly into the required augmenting path.
+  exact ⟨u, v, q, Walk.IsMatchingAugmenting.ofAlternating hqMatchingAlt hqNotNil
+    huUncovered hvUncovered⟩
+
+/-- A matching of `G` has maximum cardinality when no other matching of `G` uses more edges. -/
+@[mk_iff]
+structure IsMaximumCardinalityMatching [Finite V] (M : Subgraph G) : Prop where
+  /-- The subgraph is a matching. -/
+  isMatching : M.IsMatching
+  /-- Every matching of the ambient graph has at most as many edges as `M`. -/
+  maximum (N : Subgraph G) (_ : N.IsMatching) : N.edgeSet.ncard ≤ M.edgeSet.ncard
+
+/-- A subgraph has maximum matching cardinality exactly when it is a matching and every
+matching has at most as many edges. -/
+add_decl_doc isMaximumCardinalityMatching_iff
+
+/-- A matching in a finite graph has maximum cardinality if every matching has at most
+as many edges. -/
+def IsMaximumCardinalityMatching.ofIsMatching [Finite V] {M : G.Subgraph}
+    (hM : M.IsMatching)
+    (hmax : ∀ N : G.Subgraph, N.IsMatching → N.edgeSet.ncard ≤ M.edgeSet.ncard) :
+    M.IsMaximumCardinalityMatching :=
+  ⟨hM, hmax⟩
+
+/-- A finite graph admits a maximum-cardinality matching. -/
+theorem exists_isMaximumCardinalityMatching [Finite V] :
+    ∃ M : G.Subgraph, M.IsMaximumCardinalityMatching := by
+  classical
+  have hbot : (⊥ : G.Subgraph).IsMatching := by
+    intro v hv
+    simp at hv
+  let admissible : Set G.Subgraph := {M | M.IsMatching}
+  have hadmissible : admissible.Nonempty := ⟨⊥, hbot⟩
+  obtain ⟨M, hM, hmax⟩ :=
+    admissible.exists_max_image (fun M ↦ M.edgeSet.ncard) (Set.toFinite _) hadmissible
+  exact ⟨M, IsMaximumCardinalityMatching.ofIsMatching hM (fun N hN ↦ hmax N hN)⟩
+
+/-- A matching `M` in a finite graph has maximum cardinality if and only if there is no
+`M`-augmenting path. -/
+theorem matching_has_maximum_cardinality_iff_no_augmenting_path [Finite V] {M : Subgraph G}
+    (hM : M.IsMatching) :
+    M.IsMaximumCardinalityMatching ↔
+      ¬ ∃ (u v : V) (p : G.Walk u v), IsMatchingAugmenting M p := by
+  constructor
+  · intro hmax hAug
+    rcases hAug with ⟨u, v, p, hp⟩
+    -- An augmenting path produces a larger matching, contradicting maximality.
+    rcases exists_larger_matching_of_augmenting_path hM hp with ⟨N, hN, hlt⟩
+    exact Nat.not_lt_of_ge (hmax.maximum N hN) hlt
+  · intro hNoAug
+    refine ⟨hM, ?_⟩
+    intro N hN
+    by_contra hle
+    have hlt : M.edgeSet.ncard < N.edgeSet.ncard := lt_of_not_ge hle
+    -- Any strictly larger matching yields an augmenting path.
+    exact hNoAug (exists_augmenting_path_of_exists_larger_matching hM hN hlt)
+
+end Cardinality
 
 end Subgraph
 end SimpleGraph

@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import ReasLib.Analysis.MetricSpace.Lipschitz
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.MetricSpace.Lipschitz
 
@@ -162,3 +164,9 @@ theorem HasPositiveIteratedFDerivLipschitzConstantOfDegree.lipschitzConstant_pos
     [hf : HasPositiveIteratedFDerivLipschitzConstantOfDegree p f] :
     0 < (iteratedFDerivLipschitzConstantOfDegree f p : ℝ) :=
   hf.pos
+
+/-- A real scalar field that is `C¹` at `x` is locally Lipschitz there, with a Lipschitz
+bound on a positive-radius closed ball centered at `x`. -/
+theorem ContDiffAt.locallyLipschitzAt {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 1 f x) :
+    LocallyLipschitzAt f x :=
+  locallyLipschitzAt_iff_exists_lipschitzOnWith_nhds.mpr hf.exists_lipschitzOnWith

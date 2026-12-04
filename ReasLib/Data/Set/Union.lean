@@ -29,3 +29,24 @@ lemma Set.iUnion_filter_nonempty_eq_iUnion
     rcases Set.mem_iUnion.1 hx with ⟨hi, hxi⟩
     have hnonempty : (P i).Nonempty := ⟨x, hxi⟩
     exact Set.mem_iUnion.2 ⟨i, Set.mem_iUnion.2 ⟨Finset.mem_filter.2 ⟨hi, hnonempty⟩, hxi⟩⟩
+
+/-- Replace empty members of an indexed family by a fixed member without changing the union. -/
+lemma Set.iUnion_replace_empty_eq {ι α : Type*}
+    (C : ι → Set α) (i0 : ι)
+    [DecidablePred fun i => (C i).Nonempty] :
+    (⋃ i, (if (C i).Nonempty then C i else C i0)) = ⋃ i, C i := by
+  ext x
+  constructor
+  · intro hx
+    rcases Set.mem_iUnion.1 hx with ⟨i, hx⟩
+    by_cases hCi : (C i).Nonempty
+    · have hx' : x ∈ C i := by
+        simpa [hCi] using hx
+      exact Set.mem_iUnion.2 ⟨i, hx'⟩
+    · have hx' : x ∈ C i0 := by
+        simpa [hCi] using hx
+      exact Set.mem_iUnion.2 ⟨i0, hx'⟩
+  · intro hx
+    rcases Set.mem_iUnion.1 hx with ⟨i, hx⟩
+    have hCi : (C i).Nonempty := ⟨x, hx⟩
+    exact Set.mem_iUnion.2 ⟨i, by simpa [hCi] using hx⟩

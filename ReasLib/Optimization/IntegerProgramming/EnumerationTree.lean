@@ -284,4 +284,45 @@ theorem mem_left_isomorphic_solution_set_of_orbit_meeting_fixed_zero
   exact (mem_left_isomorphic_solution_set_iff Γ leftOf node x).2 hLeft
 
 
+/-- A finite binary enumeration tree whose nodes are labeled by branch-and-bound subproblems. -/
+inductive EnumerationTree (α : Type u) where
+  /-- A fathomed subproblem. -/
+  | leaf : α → EnumerationTree α
+  /-- A branched subproblem with left and right child subtrees. -/
+  | branch : α → EnumerationTree α → EnumerationTree α → EnumerationTree α
+
+namespace EnumerationTree
+
+variable {α : Type u}
+
+/-- The label at the root of the enumeration tree. -/
+def rootLabel : EnumerationTree α → α
+  | leaf a => a
+  | branch a _ _ => a
+
+/-- The number of nodes in the enumeration tree. -/
+def size : EnumerationTree α → ℕ
+  | leaf _ => 1
+  | branch _ left right => left.size + right.size + 1
+
+/-- The root label of a leaf is its label. -/
+@[simp] theorem rootLabel_leaf (a : α) : rootLabel (.leaf a : EnumerationTree α) = a :=
+  rfl
+
+/-- The root label of a branch is the label stored at that branch. -/
+@[simp] theorem rootLabel_branch (a : α) (left right : EnumerationTree α) :
+    rootLabel (.branch a left right) = a :=
+  rfl
+
+/-- A leaf counts as one node. -/
+@[simp] theorem size_leaf (a : α) : size (.leaf a : EnumerationTree α) = 1 :=
+  rfl
+
+/-- A branch counts as one node in addition to the sizes of its subtrees. -/
+@[simp] theorem size_branch (a : α) (left right : EnumerationTree α) :
+    size (.branch a left right) = left.size + right.size + 1 :=
+  rfl
+
+end EnumerationTree
+
 end

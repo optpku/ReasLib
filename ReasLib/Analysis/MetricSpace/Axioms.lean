@@ -46,6 +46,32 @@ lemma self {X : Type*} {d : X → X → ℝ} (h : MetricAxioms d) (x : X) :
     d x x = 0 := by
   exact (h.eq_zero_iff x x).2 rfl
 
+/-- Distinct points have positive distance under the metric laws. -/
+lemma pos {X : Type*} {d : X → X → ℝ} (h : MetricAxioms d) {x y : X}
+    (hxy : x ≠ y) : 0 < d x y :=
+  lt_of_le_of_ne (h.nonneg x y) (Ne.symm fun hz => hxy ((h.eq_zero_iff x y).1 hz))
+
+/-- The metric laws are equivalent to strict positivity off the diagonal, zero
+self-distance, symmetry, and the triangle inequality. -/
+theorem iff_pos_offDiag {X : Type*} (d : X → X → ℝ) :
+    MetricAxioms d ↔
+      (∀ x y, x ≠ y → 0 < d x y) ∧ (∀ x, d x x = 0) ∧
+        (∀ x y, d x y = d y x) ∧ ∀ x y z, d x z ≤ d x y + d y z := by
+  constructor
+  · intro h
+    exact ⟨fun _ _ hxy => h.pos hxy, h.self, h.comm, h.triangle⟩
+  · rintro ⟨hpos, hself, hcomm, htri⟩
+    refine ⟨?_, hcomm, htri, ?_⟩
+    · refine MetricAxioms.zero_iff.mp ⟨hself, ?_⟩
+      intro x y hz
+      by_contra hne
+      exact (ne_of_gt (hpos x y hne)) hz
+    · intro x y
+      by_cases hxy : x = y
+      · subst y
+        rw [hself]
+      · exact (hpos x y hxy).le
+
 /-- Pulling a distance back along an injective map preserves the metric laws. -/
 def comap {X Y : Type*} {d : Y → Y → ℝ} (hd : MetricAxioms d)
     (f : X → Y) (hf : Function.Injective f) : MetricAxioms (fun x y => d (f x) (f y)) where

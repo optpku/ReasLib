@@ -3,8 +3,10 @@ module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.Data.EReal.Basic
+public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import ReasLib.Data.Fin.Rearrangement
 public import ReasLib.Analysis.Convex.ProperFunction
+public import ReasLib.Analysis.Convex.ExtendedIndicator
 
 @[expose] public section
 
@@ -32,6 +34,31 @@ def IsAbsolutelySymmetric (f : (ι → ℝ) → EReal) : Prop :=
 @[simp] theorem coe_nnabs (x : ι → ℝ) : (fun i ↦ ((nnabs x i : NNReal) : ℝ)) = |x| := by
   funext i
   simp [nnabs, Real.coe_nnabs]
+
+/-- Coercing a nonnegative coordinate family to real values and taking coordinatewise absolute
+values recovers the original family. -/
+theorem nnabs_coe (y : ι → NNReal) :
+    nnabs (fun i => (y i : ℝ)) = y := by
+  funext i
+  exact Real.nnabs_coe (y i)
+
+/-- Coordinatewise absolute values are invariant under simultaneous negation of all coordinates. -/
+theorem nnabs_neg (x : ι → ℝ) : nnabs (-x) = nnabs x := by
+  funext i
+  apply NNReal.coe_injective
+  simp [nnabs, Real.coe_nnabs]
+
+/-- The coordinatewise inclusion of nonnegative real families into real families is continuous. -/
+theorem continuous_coe_nnreal :
+    Continuous (fun y : ι → NNReal => fun i => (y i : ℝ)) := by
+  exact continuous_pi fun i => continuous_subtype_val.comp (continuous_apply i)
+
+/-- Taking coordinatewise absolute values is continuous for the product topologies. -/
+theorem continuous_nnabs : Continuous (nnabs (ι := ι)) := by
+  refine continuous_pi fun i => ?_
+  have hcont : Continuous fun x : ι → ℝ => |x i| :=
+    continuous_abs.comp (continuous_apply i)
+  exact hcont.subtype_mk (fun x => abs_nonneg (x i))
 
 /-- Taking coordinatewise absolute values does not change the image of `nnabs`. -/
 @[simp] theorem nnabs_abs (x : ι → ℝ) : nnabs (|x|) = nnabs x := by
@@ -108,6 +135,20 @@ instance IsAbsolutelyPermutationSymmetric.zero_instance :
     simp
 
 end
+
+/-- If a set's indicator is absolutely permutation symmetric, the decreasing rearrangement
+of the coordinatewise absolute values of any member belongs to the set. -/
+theorem IsAbsolutelyPermutationSymmetric.descendingAbs_mem {n : ℕ}
+    {C : Set (Fin n → ℝ)}
+    (hC : IsAbsolutelyPermutationSymmetric (extendedIndicator C))
+    {z : Fin n → ℝ} (hz : z ∈ C) :
+    descendingRearrangement (fun i ↦ |z i|) ∈ C := by
+  have h : extendedIndicator C z =
+      extendedIndicator C (descendingRearrangement (fun i ↦ |z i|)) :=
+    hC.map_eq_abs_descendingRearrangement z
+  by_contra hdesc
+  rw [extendedIndicator_of_mem hz, extendedIndicator_of_not_mem hdesc] at h
+  exact EReal.zero_ne_top h
 
 end Function
 

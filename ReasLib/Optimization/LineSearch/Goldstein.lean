@@ -38,6 +38,52 @@ theorem goldsteinParameters_iff {ρ : ℝ} :
   goldsteinSufficientDecrease φ φPrime0 ρ α ∧
     goldsteinLowerInequality φ φPrime0 ρ α
 
+namespace LineSearch.Goldstein
+
+/-- A steplength `α` is acceptable for Goldstein line search on the real profile `φ`
+with stored slope datum `φPrime0` if `0 < ρ < 1 / 2`, `0 < α`, and both bounds
+`φ α ≤ φ 0 + ρ * α * φPrime0` and `φ 0 + (1 - ρ) * α * φPrime0 ≤ φ α` hold. -/
+@[expose] def IsAcceptable (φ : ℝ → ℝ) (φPrime0 ρ α : ℝ) : Prop :=
+  GoldsteinParameters ρ ∧ 0 < α ∧ goldsteinCondition φ φPrime0 ρ α
+
+/-- Goldstein acceptance implies that the coefficient `ρ` satisfies `0 < ρ < 1 / 2`. -/
+theorem IsAcceptable.parameters {φ : ℝ → ℝ} {φPrime0 ρ α : ℝ}
+    (h : IsAcceptable φ φPrime0 ρ α) : GoldsteinParameters ρ :=
+  h.1
+
+/-- A Goldstein-acceptable steplength is strictly positive. -/
+theorem IsAcceptable.step_pos {φ : ℝ → ℝ} {φPrime0 ρ α : ℝ}
+    (h : IsAcceptable φ φPrime0 ρ α) : 0 < α :=
+  h.2.1
+
+/-- Goldstein acceptance implies both Goldstein inequalities evaluated at the stored slope
+datum `φPrime0`. -/
+theorem IsAcceptable.core {φ : ℝ → ℝ} {φPrime0 ρ α : ℝ}
+    (h : IsAcceptable φ φPrime0 ρ α) : goldsteinCondition φ φPrime0 ρ α :=
+  h.2.2
+
+/-- Goldstein acceptance is equivalent to admissible coefficient bounds, a positive steplength,
+and the two Goldstein inequalities for the stored slope datum. -/
+theorem IsAcceptable.iff {φ : ℝ → ℝ} {φPrime0 ρ α : ℝ} :
+    IsAcceptable φ φPrime0 ρ α ↔
+      GoldsteinParameters ρ ∧
+        0 < α ∧
+        φ α ≤ φ 0 + ρ * α * φPrime0 ∧
+        φ 0 + (1 - ρ) * α * φPrime0 ≤ φ α :=
+  Iff.rfl
+
+/-- The set of steplengths satisfying the Goldstein rule for the profile `φ`, stored slope
+datum `φPrime0`, and coefficient `ρ`. -/
+@[expose] def acceptableSteps (φ : ℝ → ℝ) (φPrime0 ρ : ℝ) : Set ℝ :=
+  {α | IsAcceptable φ φPrime0 ρ α}
+
+/-- A steplength belongs to `acceptableSteps` exactly when it satisfies the Goldstein rule. -/
+theorem mem_acceptableSteps {φ : ℝ → ℝ} {φPrime0 ρ α : ℝ} :
+    α ∈ acceptableSteps φ φPrime0 ρ ↔ IsAcceptable φ φPrime0 ρ α :=
+  Iff.rfl
+
+end LineSearch.Goldstein
+
 /-- The initial trial step must be at most the initial upper endpoint in `WithTop ℝ`.
 An upper endpoint of `⊤` allows every real trial step. -/
 @[expose] def goldsteinInitialWithinUpperBound

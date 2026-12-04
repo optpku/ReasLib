@@ -8,6 +8,7 @@ import Mathlib.MeasureTheory.Group.Arithmetic
 public section
 
 open MeasureTheory
+open scoped BigOperators
 
 namespace ProbabilityTheory
 
@@ -38,6 +39,24 @@ linear filter and the weights are nonnegative with sum `1`. -/
 theorem movingAverageProcess_apply (X : ℤ → Ω → ℝ) (c : ℕ → ℝ) (k : ℕ) (n : ℤ) (ω : Ω) :
     movingAverageProcess X c k n ω =
       Finset.sum (Finset.range (k + 1)) fun i ↦ c i * X (n - i) ω := rfl
+
+/-- The coefficient indexed by `i : Fin k` is placed at lag `i + 1`.
+The weight is zero at lag zero and at lags greater than `k`. -/
+@[expose] noncomputable def movingAverageOneBasedWeights {k : ℕ} (c : Fin k → ℝ) : ℕ → ℝ
+  | 0 => 0
+  | i + 1 => if h : i < k then c ⟨i, h⟩ else 0
+
+/-- With zero weight at lag zero, the moving average is the finite sum over positive
+lags `1, …, k`. -/
+theorem movingAverageProcess_oneBased_apply (Y : ℤ → Ω → ℝ) {k : ℕ}
+    (c : Fin k → ℝ) (n : ℤ) (ω : Ω) :
+    movingAverageProcess Y (movingAverageOneBasedWeights c) k n ω =
+      ∑ l : Fin k, c l * Y (n - (((l : ℕ) + 1 : ℕ) : ℤ)) ω := by
+  rw [movingAverageProcess_apply]
+  rw [← Fin.sum_univ_eq_sum_range (fun i : ℕ ↦ movingAverageOneBasedWeights c i * Y (n - i) ω)
+    (k + 1)]
+  rw [Fin.sum_univ_succ]
+  simp [movingAverageOneBasedWeights]
 
 /-- The order-`k` path filter at coordinate `n` sums the entries of the path at lags `0`
 through `k`, weighted by the corresponding coefficients. -/
@@ -122,5 +141,13 @@ theorem movingAverageProcess_isStationary
   -- Proof comment: after the two normalization rewrites, the composed path law is exactly the
   -- stationarity statement for the moving-average process.
   simpa [hleft, hright] using hpath
+
+/-- The finite linear filter `X_n = ∑_{l=1}^k c_l Y_{n-l}` of a stationary real-valued
+process on integer time is stationary for arbitrary real coefficients. -/
+theorem movingAverageProcess_isStationary_of_oneBasedCoefficients
+    (μ : Measure Ω) (Y : ℤ → Ω → ℝ) {k : ℕ} (c : Fin k → ℝ)
+    (hY_stationary : IsStationaryProcess Y μ) :
+    IsStationaryProcess (movingAverageProcess Y (movingAverageOneBasedWeights c) k) μ :=
+  movingAverageProcess_isStationary μ Y (movingAverageOneBasedWeights c) k hY_stationary
 
 end ProbabilityTheory

@@ -8,6 +8,9 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
 
 @[expose] public section
 
@@ -385,3 +388,197 @@ theorem l2_opNorm_star_mul_mul_unitary
 end L2Operator
 
 end Matrix
+
+open Matrix
+open scoped BigOperators Matrix
+
+section
+
+open scoped Matrix.Norms.L2Operator
+
+/-- The matrix `ℓ₂` operator norm induced by the Euclidean norms on `ℝ^n` and `ℝ^m`. -/
+noncomputable abbrev matrixL2OperatorNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
+  ‖A‖
+
+end
+
+section
+
+open scoped Matrix.Norms.Elementwise
+
+/-- The largest absolute value of an entry of a real matrix, recorded using mathlib's elementwise
+matrix norm. -/
+abbrev matrixMaxEntryNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
+  ‖A‖
+
+end
+
+section
+
+open scoped Matrix.Norms.Operator
+
+/-- The matrix `ℓ∞` norm, given by the largest absolute row sum. -/
+noncomputable abbrev Matrix.linftyOpNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
+  ‖A‖
+
+/-- The matrix `ℓ₁` norm, obtained from the `ℓ∞` operator norm of the transpose. -/
+noncomputable abbrev Matrix.l1OpNorm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
+  Matrix.linftyOpNorm Aᵀ
+
+end
+
+/-- The column-sum operator norm equals the row-sum operator norm of the transpose. -/
+@[simp] theorem matrixOneNorm_eq_matrixInfinityNorm_transpose {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) :
+    (Matrix.l1OpNorm A) = (Matrix.linftyOpNorm Aᵀ) :=
+  rfl
+
+section
+
+open scoped Matrix.Norms.L2Operator
+
+/-- The Euclidean norm of each column is bounded by the Euclidean operator norm. -/
+private theorem Matrix.col_l2Norm_le_l2OpNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) (j : Fin n) :
+    l2Norm (A.col j) ≤ matrixL2OperatorNorm A := by
+  refine (sq_le_sq₀ (l2Norm_isVectorNorm.nonneg _) (norm_nonneg A)).1 ?_
+  rw [l2Norm_eq_sqrt_sum_sq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)]
+  simpa only [Matrix.col_apply, sq_abs] using Matrix.sum_sq_col_le_l2_opNorm_sq A j
+
+/-- The absolute sum of each row is bounded by the Euclidean operator norm times
+the square root of the number of columns. -/
+private lemma Matrix.row_l1Norm_le_sqrt_cols_mul_l2OpNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) :
+    (l1Norm (fun j : Fin n => A i j)) ≤ Real.sqrt (n : ℝ) * (matrixL2OperatorNorm A) := by
+  have hRowTwo : (l2Norm (A.row i)) ≤ (matrixL2OperatorNorm A) := by
+    -- Rewrite the row as a transpose column so the existing column estimate applies directly.
+    have hTranspose : matrixL2OperatorNorm Aᵀ = matrixL2OperatorNorm A := by
+      simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
+        Matrix.l2_opNorm_conjTranspose A
+    simpa only [Matrix.col_transpose] using
+      (Matrix.col_l2Norm_le_l2OpNorm Aᵀ i).trans_eq hTranspose
+  -- Compare the row `ℓ₁` norm to its `ℓ₂` norm, then transport the `ℓ₂` bound from the
+  -- transpose column estimate.
+  calc
+    (l1Norm (fun j : Fin n => A i j)) = (l1Norm (A.row i)) := rfl
+    _ ≤ Real.sqrt (n : ℝ) * (l2Norm (A.row i)) := vectorOneNorm_le_sqrt_mul_vectorTwoNorm (A.row i)
+    _ ≤ Real.sqrt (n : ℝ) * (matrixL2OperatorNorm A) := by gcongr
+
+/-- A nonnegative common bound on the absolute row sums bounds the row-sum operator norm. -/
+lemma matrixInfinityNorm_le_of_rowVectorOneNorm_le {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) (C : ℝ) (hC : 0 ≤ C)
+    (hrow : ∀ i, (l1Norm (A.row i)) ≤ C) :
+    (Matrix.linftyOpNorm A) ≤ C := by
+  unfold Matrix.linftyOpNorm
+  rw [Matrix.linfty_opNorm_def]
+  have hnn : (Finset.univ.sup fun i : Fin m => ∑ j : Fin n, ‖A i j‖₊) ≤ ⟨C, hC⟩ := by
+    refine Finset.sup_le ?_
+    intro i _
+    -- Convert the row `ℓ₁` hypothesis to the `ℝ≥0` row-sum presentation used by the owner API.
+    have hi : (((∑ j : Fin n, ‖A i j‖₊) : NNReal) : ℝ) ≤ C := by
+      simpa [l1Norm_eq_sum_abs, Matrix.row_apply] using hrow i
+    exact_mod_cast hi
+  exact_mod_cast hnn
+
+/-- The maximum absolute entry is bounded by the Euclidean operator norm. -/
+theorem matrixMaxEntryNorm_le_matrixL2OperatorNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) :
+    matrixMaxEntryNorm A ≤ (matrixL2OperatorNorm A) := by
+  have hOpnonneg : 0 ≤ (matrixL2OperatorNorm A) := by
+    exact norm_nonneg A
+  unfold matrixMaxEntryNorm
+  refine (Matrix.norm_le_iff hOpnonneg).2 ?_
+  intro i j
+  have hEntry : ‖A i j‖ ≤ (l2Norm (A.col j)) := by
+    -- Each entry is bounded by the Euclidean norm of its column.
+    simpa [l2Norm, lpNorm, Matrix.col_apply] using
+      (PiLp.norm_apply_le (x := WithLp.toLp (2 : ENNReal) (A.col j)) i)
+  exact hEntry.trans (Matrix.col_l2Norm_le_l2OpNorm A j)
+
+/-- The row-sum operator norm divided by the square root of the number of columns
+is bounded by the Euclidean operator norm. -/
+theorem Matrix.one_div_sqrt_cols_mul_linftyOpNorm_le_l2OpNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) :
+    (1 / Real.sqrt (n : ℝ)) * (Matrix.linftyOpNorm A) ≤ (matrixL2OperatorNorm A) := by
+  have hOpnonneg : 0 ≤ (matrixL2OperatorNorm A) := by
+    exact norm_nonneg A
+  have hrows : ∀ i : Fin m, (l1Norm (A.row i)) ≤ Real.sqrt (n : ℝ) * (matrixL2OperatorNorm A) := by
+    intro i
+    exact Matrix.row_l1Norm_le_sqrt_cols_mul_l2OpNorm A i
+  have hinf : (Matrix.linftyOpNorm A) ≤ Real.sqrt (n : ℝ) * (matrixL2OperatorNorm A) := by
+    -- First prove the stronger undivided row-sum bound on `(Matrix.linftyOpNorm A)`.
+    exact matrixInfinityNorm_le_of_rowVectorOneNorm_le A _
+      (mul_nonneg (Real.sqrt_nonneg _) hOpnonneg) hrows
+  by_cases hn : n = 0
+  · -- In the zero-column case the left side vanishes.
+    subst hn
+    simpa only [CharP.cast_eq_zero, Real.sqrt_zero, div_zero, zero_mul, ge_iff_le] using hOpnonneg
+  · have hs : Real.sqrt (n : ℝ) ≠ 0 := by
+      exact Real.sqrt_ne_zero'.2 (Nat.cast_pos.2 (Nat.pos_iff_ne_zero.mpr hn))
+    calc
+      (1 / Real.sqrt (n : ℝ)) * (Matrix.linftyOpNorm A) ≤
+          (1 / Real.sqrt (n : ℝ)) * (Real.sqrt (n : ℝ) * (matrixL2OperatorNorm A)) := by
+            gcongr
+      _ = (matrixL2OperatorNorm A) := by
+        field_simp [hs]
+
+/-- The Euclidean operator norm is bounded by the row-sum operator norm times the
+square root of the number of rows. -/
+theorem Matrix.l2OpNorm_le_sqrt_rows_mul_linftyOpNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) :
+    (matrixL2OperatorNorm A) ≤ Real.sqrt (m : ℝ) * (Matrix.linftyOpNorm A) := by
+  have hInftyNonneg : 0 ≤ (Matrix.linftyOpNorm A) := by
+    unfold Matrix.linftyOpNorm
+    rw [Matrix.linfty_opNorm_def]
+    exact_mod_cast
+      (show (0 : NNReal) ≤ Finset.univ.sup fun i : Fin m => ∑ j : Fin n, ‖A i j‖₊ by
+        exact bot_le)
+  unfold matrixL2OperatorNorm
+  rw [Matrix.l2_opNorm_def]
+  refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (Real.sqrt_nonneg _) hInftyNonneg) ?_
+  intro x
+  change ‖A.toEuclideanLin x‖ ≤ Real.sqrt (m : ℝ) * (Matrix.linftyOpNorm A) * ‖x‖
+  change ‖WithLp.toLp 2 (A *ᵥ x.ofLp)‖ ≤ Real.sqrt (m : ℝ) * (Matrix.linftyOpNorm A) * ‖x‖
+  calc
+    (l2Norm (A *ᵥ x.ofLp)) ≤ Real.sqrt (m : ℝ) * (linftyNorm (A *ᵥ x.ofLp)) := by
+      -- Compare the image vector's Euclidean norm to its sup norm.
+      exact vectorTwoNorm_le_sqrt_mul_vectorInfNorm (A *ᵥ x.ofLp)
+    _ ≤ Real.sqrt (m : ℝ) * ((Matrix.linftyOpNorm A) * (linftyNorm x.ofLp)) := by
+      -- Then bound the image sup norm by the matrix `ℓ∞` norm times the input sup norm.
+      gcongr
+      simpa [Matrix.linftyOpNorm, linftyNorm, lpNorm] using (Matrix.linfty_opNorm_mulVec A x.ofLp)
+    _ ≤ Real.sqrt (m : ℝ) * ((Matrix.linftyOpNorm A) * (l2Norm x.ofLp)) := by
+      -- Finally compare the input sup norm to its Euclidean norm.
+      gcongr
+      exact vectorInfNorm_le_vectorTwoNorm x.ofLp
+    _ = Real.sqrt (m : ℝ) * (Matrix.linftyOpNorm A) * ‖x‖ := by
+      simp [l2Norm, lpNorm, mul_assoc]
+
+/-- The column-sum operator norm divided by the square root of the number of rows
+is bounded by the Euclidean operator norm. -/
+theorem Matrix.one_div_sqrt_rows_mul_l1OpNorm_le_l2OpNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) :
+    (1 / Real.sqrt (m : ℝ)) * (Matrix.l1OpNorm A) ≤ (matrixL2OperatorNorm A) := by
+  have hTranspose :
+      (1 / Real.sqrt (m : ℝ)) * (Matrix.linftyOpNorm Aᵀ) ≤ (matrixL2OperatorNorm Aᵀ) :=
+    Matrix.one_div_sqrt_cols_mul_linftyOpNorm_le_l2OpNorm Aᵀ
+  have hOpTranspose : (matrixL2OperatorNorm Aᵀ) = (matrixL2OperatorNorm A) := by
+    simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
+      Matrix.l2_opNorm_conjTranspose A
+  -- Reduce the `ℓ₁` statement to the transpose `ℓ∞` statement.
+  simpa [matrixOneNorm_eq_matrixInfinityNorm_transpose, hOpTranspose] using hTranspose
+
+/-- The Euclidean operator norm is bounded by the column-sum operator norm times
+the square root of the number of columns. -/
+theorem Matrix.l2OpNorm_le_sqrt_cols_mul_l1OpNorm {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) :
+    (matrixL2OperatorNorm A) ≤ Real.sqrt (n : ℝ) * (Matrix.l1OpNorm A) := by
+  have hTranspose : (matrixL2OperatorNorm Aᵀ) ≤ Real.sqrt (n : ℝ) * (Matrix.linftyOpNorm Aᵀ) :=
+    Matrix.l2OpNorm_le_sqrt_rows_mul_linftyOpNorm Aᵀ
+  have hOpTranspose : (matrixL2OperatorNorm Aᵀ) = (matrixL2OperatorNorm A) := by
+    simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
+      Matrix.l2_opNorm_conjTranspose A
+  -- Reduce the `ℓ₁` statement to the transpose `ℓ∞` statement.
+  simpa [matrixOneNorm_eq_matrixInfinityNorm_transpose, hOpTranspose] using hTranspose
+
+end

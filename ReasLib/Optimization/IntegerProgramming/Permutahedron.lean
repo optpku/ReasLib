@@ -32,6 +32,13 @@ lemma ascending_vector_injective (n : ℕ) : Function.Injective (ascending_vecto
   norm_num [ascending_vector] at hij ⊢
   omega
 
+/-- The ascending vector is strictly increasing in its coordinate index. -/
+lemma ascending_vector_strictMono (n : ℕ) : StrictMono (ascending_vector n) := by
+  intro i j hij
+  have hij' : ((i : ℕ) : ℝ) < ((j : ℕ) : ℝ) := by
+    exact_mod_cast hij
+  simpa [ascending_vector] using add_lt_add_right hij' (1 : ℝ)
+
 /-- The vertex set of the `n`th permutahedron, obtained by permuting the coordinates of
 `(1, 2, ..., n)`. -/
 def permutahedron_vertices (n : ℕ) : Set (Fin n → ℝ) :=

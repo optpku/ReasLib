@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.UnitaryGroup
 
+import Mathlib.Tactic.FinCases
+
 public section
 
 noncomputable section
@@ -233,5 +235,191 @@ theorem frame_eq_rotationMatrix_oangle (e : EuclideanSpace ℝ (Fin 2)) (he : �
   · fin_cases j
     · simpa [frame, rotationMatrix] using hone.symm
     · simpa [frame, rotationMatrix, perp_apply] using hzero.symm
+
+
+open scoped BigOperators
+
+/-- The counterclockwise quarter-turn sends planar coordinates `(x₀, x₁)` to `(-x₁, x₀)`. -/
+@[expose] def quarterTurnCoords : (Fin 2 → ℝ) → (Fin 2 → ℝ) :=
+  fun x => ![-x 1, x 0]
+
+/-- The planar quarter-turn distributes over vector addition. -/
+lemma quarterTurnCoords_add
+    (x y : Fin 2 → ℝ) :
+    quarterTurnCoords (x + y) =
+      quarterTurnCoords x + quarterTurnCoords y := by
+  -- Expanding both coordinates shows that the quarter-turn distributes over vector addition.
+  ext i
+  fin_cases i
+  · simp [quarterTurnCoords]
+    ring
+  · simp [quarterTurnCoords]
+
+/-- The planar quarter-turn commutes with scalar multiplication. -/
+lemma quarterTurnCoords_smul
+    (c : ℝ) (x : Fin 2 → ℝ) :
+    quarterTurnCoords (c • x) =
+      c • quarterTurnCoords x := by
+  -- Coordinatewise expansion reduces the claim to elementary real algebra.
+  ext i
+  fin_cases i
+  · simp [quarterTurnCoords, smul_eq_mul]
+  · simp [quarterTurnCoords, smul_eq_mul]
+
+/-- The quarter-turn packaged as a linear map on `R^2`. -/
+@[expose] def quarterTurnLinearMap : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) :=
+  quarterTurnMatrix.mulVecLin
+
+/-- The coordinate linear map of the quarter-turn matrix acts by `(x₀, x₁) ↦ (-x₁, x₀)`. -/
+theorem quarterTurnLinearMap_apply (x : Fin 2 → ℝ) :
+    quarterTurnLinearMap x = quarterTurnCoords x := by
+  rw [quarterTurnLinearMap, Matrix.mulVecLin_apply]
+  ext i
+  fin_cases i <;> simp [quarterTurnCoords, quarterTurnMatrix, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_two]
+
+/-- The quarter-turn is skew with respect to the Euclidean dot product,
+so every vector is orthogonal to its image. -/
+lemma dotProduct_quarterTurnCoords_self
+    (x : Fin 2 → ℝ) :
+    dotProduct x (quarterTurnCoords x) = 0 := by
+  -- Expanding the two coordinates leaves the alternating bilinear form `-x0*x1 + x1*x0`.
+  simp [quarterTurnCoords, dotProduct]
+  ring
+
+/-- Project a vector in `R^(2+m)` onto its first two coordinates. -/
+private def frontCoordinates (m : ℕ) :
+    (Fin (2 + m) → ℝ) → (Fin 2 → ℝ) :=
+  fun x i => x (Fin.castAdd m i)
+
+/-- Embed a vector in `R^2` into `R^(2+m)` by zero-extension. -/
+private def extendByZero (m : ℕ) :
+    (Fin 2 → ℝ) → (Fin (2 + m) → ℝ) :=
+  fun x => Fin.append x 0
+
+/-- Projecting after zero-extension recovers the original planar vector.
+-/
+private lemma frontCoordinates_extendByZero
+    (m : ℕ) (x : Fin 2 → ℝ) :
+    frontCoordinates m
+        (extendByZero m x) = x := by
+  -- The first two coordinates of the appended vector are exactly the original entries.
+  ext i
+  simp [frontCoordinates, extendByZero]
+
+/-- Rotate the first two coordinates and kill the remaining ones. -/
+def stabilizedQuarterTurn (m : ℕ) :
+    (Fin (2 + m) → ℝ) → (Fin (2 + m) → ℝ) :=
+  fun x =>
+    extendByZero m
+      (quarterTurnCoords
+        (frontCoordinates m x))
+
+/-- The stabilized quarter-turn agrees with zero-extension of the
+planar quarter-turn on vectors supported in the first two coordinates. -/
+lemma stabilizedQuarterTurn_appendZero
+    (m : ℕ) (x : Fin 2 → ℝ) :
+    stabilizedQuarterTurn m
+        (Fin.append x (0 : Fin m → ℝ)) =
+      Fin.append (quarterTurnCoords x) (0 : Fin m → ℝ) := by
+  -- The front projection removes the zero tail, so only the original planar vector remains.
+  change extendByZero m (quarterTurnCoords (frontCoordinates m (extendByZero m x))) = _
+  rw [frontCoordinates_extendByZero, extendByZero]
+
+/-- The stabilized quarter-turn is additive in every ambient dimension.
+-/
+lemma stabilizedQuarterTurn_add
+    (m : ℕ) (x y : Fin (2 + m) → ℝ) :
+    stabilizedQuarterTurn m (x + y) =
+      stabilizedQuarterTurn m x +
+        stabilizedQuarterTurn m y := by
+  -- The first two coordinates behave like the planar quarter-turn, and the tail stays zero.
+  ext i
+  refine Fin.addCases ?_ ?_ i
+  · intro j
+    fin_cases j
+    · simp [stabilizedQuarterTurn,
+        extendByZero, frontCoordinates,
+        quarterTurnCoords]
+      ring
+    · simp [stabilizedQuarterTurn,
+        extendByZero, frontCoordinates,
+        quarterTurnCoords]
+  · intro j
+    simp [stabilizedQuarterTurn,
+      extendByZero]
+
+/-- The stabilized quarter-turn commutes with scalar multiplication. -/
+lemma stabilizedQuarterTurn_smul
+    (m : ℕ) (c : ℝ) (x : Fin (2 + m) → ℝ) :
+    stabilizedQuarterTurn m (c • x) =
+      c • stabilizedQuarterTurn m x := by
+  -- Again only the planar block is active; the appended coordinates remain zero.
+  ext i
+  refine Fin.addCases ?_ ?_ i
+  · intro j
+    fin_cases j
+    · simp [stabilizedQuarterTurn,
+        extendByZero, frontCoordinates,
+        quarterTurnCoords, smul_eq_mul]
+    · simp [stabilizedQuarterTurn,
+        extendByZero, frontCoordinates,
+        quarterTurnCoords, smul_eq_mul]
+  · intro j
+    simp [stabilizedQuarterTurn,
+      extendByZero, smul_eq_mul]
+
+/-- The stabilized quarter-turn packaged as a linear map on `R^(2+m)`.
+-/
+@[expose] def stabilizedQuarterTurnLinearMap (m : ℕ) :
+    (Fin (2 + m) → ℝ) →ₗ[ℝ] (Fin (2 + m) → ℝ) :=
+  { toFun := stabilizedQuarterTurn m
+    map_add' := stabilizedQuarterTurn_add m
+    map_smul' := stabilizedQuarterTurn_smul m }
+
+/-- The stabilized linear endomorphism rotates the first two coordinates and appends a zero tail. -/
+theorem stabilizedQuarterTurnLinearMap_apply (m : ℕ) (x : Fin (2 + m) → ℝ) :
+    stabilizedQuarterTurnLinearMap m x =
+      Fin.append (quarterTurnCoords (fun i => x (Fin.castAdd m i))) (0 : Fin m → ℝ) := by
+  unfold stabilizedQuarterTurnLinearMap stabilizedQuarterTurn extendByZero frontCoordinates
+  rfl
+
+/-- The stabilized quarter-turn remains additive with respect to
+subtraction. -/
+lemma stabilizedQuarterTurn_sub
+    (m : ℕ) (x y : Fin (2 + m) → ℝ) :
+    stabilizedQuarterTurn m (x - y) =
+      stabilizedQuarterTurn m x -
+        stabilizedQuarterTurn m y := by
+  exact map_sub (stabilizedQuarterTurnLinearMap m) x y
+
+/-- Every vector is orthogonal to its stabilized quarter-turn image in
+`R^(2+m)`. -/
+lemma dotProduct_stabilizedQuarterTurn_self
+    (m : ℕ) (x : Fin (2 + m) → ℝ) :
+    dotProduct x (stabilizedQuarterTurn m x) = 0 := by
+  -- Decompose the ambient dot product into the first two coordinates and the vanishing tail.
+  rw [dotProduct, Fin.sum_univ_add]
+  have hfront :
+      (∑ i : Fin 2,
+          x (Fin.castAdd m i) *
+            stabilizedQuarterTurn m x (Fin.castAdd m i)) =
+        dotProduct (frontCoordinates m x)
+          (quarterTurnCoords
+            (frontCoordinates m x)) := by
+    -- On the planar block this is exactly the original quarter-turn pairing.
+    simp [stabilizedQuarterTurn,
+      extendByZero, frontCoordinates, dotProduct]
+  have htail :
+      (∑ i : Fin m,
+          x (Fin.natAdd 2 i) *
+            stabilizedQuarterTurn m x (Fin.natAdd 2 i)) = 0 := by
+    -- All tail coordinates of the stabilized quarter-turn vanish by construction.
+    simp [stabilizedQuarterTurn,
+      extendByZero]
+  rw [hfront, htail, add_zero]
+  exact
+    dotProduct_quarterTurnCoords_self
+      (frontCoordinates m x)
 
 end EuclideanPlane

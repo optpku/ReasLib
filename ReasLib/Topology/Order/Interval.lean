@@ -455,3 +455,31 @@ lemma le_of_forall_one_sub_mul_le {a b c : ℝ}
   simpa only [sub_zero, one_mul] using
     ContinuousWithinAt.closure_le hzero hL.continuousWithinAt
       (continuous_const (y := b)).continuousWithinAt h
+
+open scoped Topology in
+/-- Two pairs of functions on a real open interval agree at each endpoint of their
+pointwise bands if the bands are nested and the opposite one-sided limits exchange
+the left and right endpoints within each pair. -/
+theorem Set.eq_on_Ioo_of_crossLimits {α : Type*} [PartialOrder α] [TopologicalSpace α]
+    [OrderClosedTopology α] {a b : ℝ} (l₁ r₁ l₂ r₂ : ℝ → α)
+    (hr₁ : ∀ x ∈ Set.Ioo a b, Filter.Tendsto r₁ (𝓝[<] x) (𝓝 (l₁ x)))
+    (hr₂ : ∀ x ∈ Set.Ioo a b, Filter.Tendsto r₂ (𝓝[<] x) (𝓝 (l₂ x)))
+    (hl₁ : ∀ x ∈ Set.Ioo a b, Filter.Tendsto l₁ (𝓝[>] x) (𝓝 (r₁ x)))
+    (hl₂ : ∀ x ∈ Set.Ioo a b, Filter.Tendsto l₂ (𝓝[>] x) (𝓝 (r₂ x)))
+    (hband : ∀ x ∈ Set.Ioo a b, l₂ x ≤ l₁ x ∧ r₁ x ≤ r₂ x) :
+    ∀ ⦃x⦄, x ∈ Set.Ioo a b → l₂ x = l₁ x ∧ r₁ x = r₂ x := by
+  intro x hx
+  have hneLeft : (𝓝[<] x).NeBot :=
+    nhdsWithin_Iio_self_neBot' ⟨x - 1, by simp⟩
+  have hneRight : (𝓝[>] x).NeBot := nhdsWithin_Ioi_neBot le_rfl
+  have hLeft : l₁ x ≤ l₂ x := by
+    apply le_of_tendsto_of_tendsto (hr₁ x hx) (hr₂ x hx)
+    rw [← nhdsWithin_Ioo_eq_nhdsLT hx.1]
+    filter_upwards [self_mem_nhdsWithin] with z hz
+    exact (hband z ⟨hz.1, hz.2.trans hx.2⟩).2
+  have hRight : r₂ x ≤ r₁ x := by
+    apply le_of_tendsto_of_tendsto (hl₂ x hx) (hl₁ x hx)
+    rw [← nhdsWithin_Ioo_eq_nhdsGT hx.2]
+    filter_upwards [self_mem_nhdsWithin] with z hz
+    exact (hband z ⟨hx.1.trans hz.1, hz.2⟩).1
+  exact ⟨(hband x hx).1.antisymm hLeft, (hband x hx).2.antisymm hRight⟩

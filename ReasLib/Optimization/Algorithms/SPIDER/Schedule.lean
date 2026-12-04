@@ -1,9 +1,13 @@
 module
 
+public import Mathlib.Algebra.Order.Floor.Div
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.PNat.Notation
 public import ReasLib.Optimization.Algorithms.SPIDER
+
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 public section
 
@@ -66,6 +70,57 @@ theorem roundedInnerBatchSize_isSufficient
       ring
     _ ≤ (Nat.ceil threshold : ℝ) := Nat.le_ceil threshold
     _ ≤ (max 1 (Nat.ceil threshold) : ℕ) := by exact_mod_cast hceilMax
+
+/-- For a horizon of at least two, the square of the SPIDER refresh period
+covers the iteration horizon. -/
+theorem iteration_le_refreshPeriod_sq (K : ℕ) (hK : 2 ≤ K) :
+    K ≤ (refreshPeriod K : ℕ) * (refreshPeriod K : ℕ) := by
+  have hsqrtNonneg := Real.sqrt_nonneg (K : ℝ)
+  have hsqrtSquare := Real.sq_sqrt (Nat.cast_nonneg K)
+  have hsqrtCeil := Nat.le_ceil (Real.sqrt K)
+  have hceilNonneg :
+      (0 : ℝ) ≤ (Nat.ceil (Real.sqrt K) : ℝ) := Nat.cast_nonneg _
+  have hreal :
+      (K : ℝ) ≤ (Nat.ceil (Real.sqrt K) : ℝ) * Nat.ceil (Real.sqrt K) := by
+    nlinarith
+  rw [refreshPeriod_coe K hK]
+  exact_mod_cast hreal
+
+/-- For a horizon of at least two, the SPIDER refresh period is at most
+one plus the square root of the horizon. -/
+theorem refreshPeriod_le_sqrt_add_one (K : ℕ) (hK : 2 ≤ K) :
+    ((refreshPeriod K : ℕ) : ℝ) ≤ Real.sqrt K + 1 := by
+  rw [refreshPeriod_coe K hK]
+  exact (Nat.ceil_lt_add_one (Real.sqrt_nonneg (K : ℝ))).le
+
+/-- With nonnegative error-step weight, the rounded SPIDER inner batch is at
+most twice the weight times the squared mean-square Lipschitz coefficient and
+the refresh period, plus one. -/
+theorem roundedInnerBatchSize_le_linear
+    (errorStepWeight : ℝ) (meanSquareLipschitz : ℝ≥0) (Q : ℕ+)
+    (hWeight : 0 ≤ errorStepWeight) :
+    ((roundedInnerBatchSize errorStepWeight meanSquareLipschitz Q : ℕ) : ℝ) ≤
+      2 * errorStepWeight * (meanSquareLipschitz : ℝ) ^ 2 * (Q : ℝ) + 1 := by
+  let A : ℝ := 2 * errorStepWeight * (meanSquareLipschitz : ℝ) ^ 2
+  have hA : 0 ≤ A := by
+    dsimp only [A]
+    positivity
+  have hargument : 0 ≤ A * (Q : ℝ) := mul_nonneg hA (Nat.cast_nonneg (Q : ℕ))
+  have hceiling := Nat.ceil_lt_add_one hargument
+  have honeLe : (1 : ℝ) ≤ A * (Q : ℝ) + 1 := by
+    linarith
+  rw [roundedInnerBatchSize_coe, Nat.cast_max]
+  apply max_le
+  · simpa only [A, Nat.cast_one] using honeLe
+  · dsimp only [A] at hceiling ⊢
+    exact hceiling.le
+
+/-- For a horizon of at least two, the ceiling-divided refresh count
+is at most the refresh period itself. -/
+theorem ceilDiv_le_refreshPeriod (K : ℕ) (hK : 2 ≤ K) :
+    K ⌈/⌉ (refreshPeriod K : ℕ) ≤ (refreshPeriod K : ℕ) := by
+  have hq : 0 < (refreshPeriod K : ℕ) := (refreshPeriod K).pos
+  exact (ceilDiv_le_iff_le_mul hq).2 (iteration_le_refreshPeriod_sq K hK)
 
 end SPIDER
 

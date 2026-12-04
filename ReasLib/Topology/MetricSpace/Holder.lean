@@ -296,3 +296,117 @@ theorem LocallyHolderWith.exists_holderWith_of_isCompact
       _ = (C : ENNReal) * edist x y ^ (γ : ℝ) := by
         rw [ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal, edist_dist, hdistPow]
   · exact ⟨0, fun x _ => (h_nonempty ⟨x⟩).elim⟩
+
+/-- A locally Hölder map of positive exponent from a metric space to a pseudometric space
+is continuous. -/
+theorem LocallyHolderWith.continuous
+    {X Y : Type*} [MetricSpace X] [PseudoMetricSpace Y]
+    {q : ℝ≥0} {f : X → Y}
+    (hq : 0 < q)
+    (hf : LocallyHolderWith q f) :
+    Continuous f := by
+  refine continuous_iff_continuousAt.2 fun x ↦ ?_
+  rcases hf x with ⟨s, hs, C, hC⟩
+  -- Proof comment: a local Hölder witness is continuous on its neighborhood, so continuity at the
+  -- center follows immediately.
+  have hx : x ∈ s := mem_of_mem_nhds hs
+  exact (hC.continuousOn hq x hx).continuousAt hs
+
+/-- On a compact metric space, local Hölder control can be made
+uniform on sufficiently small distances. -/
+private lemma exists_uniformLocalHolderBound_of_compactMetric
+    {X Y : Type*} [MetricSpace X] [PseudoMetricSpace Y] [CompactSpace X]
+    {q : ℝ≥0} {f : X → Y}
+    (hf : LocallyHolderWith q f) :
+    ∃ δ > 0, ∃ C : ℝ≥0, ∀ x y, dist x y < δ →
+      dist (f x) (f y) ≤ C * dist x y ^ (q : ℝ) := by
+  classical
+  choose ε hε C hC using fun x => hf.exists_holderOnWith_ball x
+  let U : X → Set X := fun x ↦ Metric.ball x (ε x / 2)
+  have hcover : (Set.univ : Set X) ⊆ ⋃ x, U x := by
+    intro x _
+    refine Set.mem_iUnion.2 ⟨x, ?_⟩
+    exact Metric.mem_ball_self (half_pos (hε x))
+  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U (fun _ => Metric.isOpen_ball) hcover
+  have hcover' : (Set.univ : Set X) ⊆ ⋃ i : {x // x ∈ t}, U i.1 := by
+    intro x hx
+    rcases Set.mem_iUnion.1 (ht hx) with ⟨i, hxi⟩
+    rcases Set.mem_iUnion.1 hxi with ⟨hi, hxU⟩
+    exact Set.mem_iUnion.2 ⟨⟨i, hi⟩, hxU⟩
+  obtain ⟨δ, hδpos, hδ⟩ := lebesgue_number_lemma_of_metric isCompact_univ
+    (fun _ => Metric.isOpen_ball) hcover'
+  let C₀ : ℝ≥0 := t.sup C
+  refine ⟨δ, hδpos, C₀, ?_⟩
+  intro x y hxy
+  -- Proof comment: the Lebesgue radius places both points in a single local witness ball, and the
+  -- finite supremum of the witness constants gives a uniform estimate.
+  have hxδ : x ∈ Metric.ball x δ := Metric.mem_ball_self hδpos
+  rcases hδ x (by simp) with ⟨i, hi⟩
+  have hxU : x ∈ U i.1 := hi hxδ
+  have hyU : y ∈ U i.1 := hi <| by
+    simpa [dist_comm] using Metric.mem_ball.2 hxy
+  have hhalf_le : ε i.1 / 2 ≤ ε i.1 := by
+    nlinarith [hε i.1]
+  have hxBall : x ∈ Metric.ball i.1 (ε i.1) := by
+    exact Metric.mem_ball.2 <| (Metric.mem_ball.1 hxU).trans_le hhalf_le
+  have hyBall : y ∈ Metric.ball i.1 (ε i.1) := by
+    exact Metric.mem_ball.2 <| (Metric.mem_ball.1 hyU).trans_le hhalf_le
+  have hlocal : dist (f x) (f y) ≤ C i.1 * dist x y ^ (q : ℝ) :=
+    (hC i.1).dist_le hxBall hyBall
+  have hCi : C i.1 ≤ C₀ := Finset.le_sup i.2
+  calc
+    dist (f x) (f y) ≤ C i.1 * dist x y ^ (q : ℝ) := hlocal
+    _ ≤ C₀ * dist x y ^ (q : ℝ) := by
+          gcongr
+
+/-- On a compact metric space, positive local Hölder control upgrades
+to a global Hölder estimate. -/
+theorem LocallyHolderWith.exists_holderWith_of_compactSpace
+    {X Y : Type*} [MetricSpace X] [PseudoMetricSpace Y]
+    {q : ℝ≥0} {f : X → Y}
+    (hq : 0 < q)
+    [hcompact : CompactSpace X] (hf : LocallyHolderWith q f) :
+    ∃ C : ℝ≥0, HolderWith C q f := by
+  classical
+  have hcont : Continuous f := hf.continuous hq
+  obtain ⟨δ, hδpos, Cnear, hnear⟩ := exists_uniformLocalHolderBound_of_compactMetric hf
+  let D : ℝ := Metric.diam (Set.range f)
+  have hdiam : ∀ x y : X, dist (f x) (f y) ≤ D := by
+    intro x y
+    exact Metric.dist_le_diam_of_mem (isCompact_range hcont).isBounded ⟨x, rfl⟩ ⟨y, rfl⟩
+  let Cfar : ℝ≥0 := ⟨D / δ ^ (q : ℝ), by positivity⟩
+  refine ⟨max Cnear Cfar, ?_⟩
+  intro x y
+  -- Proof comment: nearby points use the uniform compactness estimate, while far points are
+  -- controlled by the diameter of the compact image.
+  by_cases hxy : dist x y < δ
+  · have hlocal : dist (f x) (f y) ≤ max Cnear Cfar * dist x y ^ (q : ℝ) := by
+      exact (hnear x y hxy).trans <| by
+        gcongr
+        exact le_max_left _ _
+    have hlocal' :
+        ENNReal.ofReal (dist (f x) (f y)) ≤
+          ENNReal.ofReal (max Cnear Cfar * dist x y ^ (q : ℝ)) :=
+      ENNReal.ofReal_le_ofReal hlocal
+    simpa [edist_dist, ENNReal.ofReal_mul, ENNReal.ofReal_rpow_of_nonneg] using hlocal'
+  · have hδle : δ ≤ dist x y := le_of_not_gt hxy
+    have hδpow_pos : 0 < δ ^ (q : ℝ) := by
+      positivity
+    have hpow : δ ^ (q : ℝ) ≤ dist x y ^ (q : ℝ) := by
+      gcongr
+    have hfar : dist (f x) (f y) ≤ max Cnear Cfar * dist x y ^ (q : ℝ) := by
+      calc
+        dist (f x) (f y) ≤ D := hdiam x y
+        _ = (D / δ ^ (q : ℝ)) * δ ^ (q : ℝ) := by
+              field_simp [hδpow_pos.ne']
+        _ ≤ (D / δ ^ (q : ℝ)) * dist x y ^ (q : ℝ) := by
+              gcongr
+        _ = Cfar * dist x y ^ (q : ℝ) := rfl
+        _ ≤ max Cnear Cfar * dist x y ^ (q : ℝ) := by
+              gcongr
+              exact le_max_right _ _
+    have hfar' :
+        ENNReal.ofReal (dist (f x) (f y)) ≤
+          ENNReal.ofReal (max Cnear Cfar * dist x y ^ (q : ℝ)) :=
+      ENNReal.ofReal_le_ofReal hfar
+    simpa [edist_dist, ENNReal.ofReal_mul, ENNReal.ofReal_rpow_of_nonneg] using hfar'

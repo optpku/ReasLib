@@ -27,7 +27,7 @@ the derivative equation is kept as an explicit holonomicity input for the
 finite-smooth bootstrap.
 -/
 
-/-- Supporting infrastructure: quantitative data for a bounded operator on order-`r`
+/-- Quantitative data for a bounded operator on order-`r`
 top sections. -/
 structure BoundedTopSectionOperatorData (r : ℕ) where
   operator :
@@ -38,7 +38,7 @@ structure BoundedTopSectionOperatorData (r : ℕ) where
   dist_apply_le : ∀ f g u,
     dist (operator f u) (operator g u) ≤ contractionFactor * dist f g
 
-/-- Supporting fact: a generic bounded-section contraction certificate
+/-- A generic bounded-section contraction certificate
 specialized to order-`r` multilinear sections supplies the canonical top-section data. -/
 noncomputable def BoundedTopSectionOperatorData.ofContractionCertificate
     {r : ℕ}
@@ -51,7 +51,17 @@ noncomputable def BoundedTopSectionOperatorData.ofContractionCertificate
     contractionFactor_lt_one := certificate.contractionFactor_lt_one
     dist_apply_le := certificate.dist_apply_le }
 
-/-- Supporting infrastructure: the canonical fixed top section supplied by the
+/-- The strict contraction factor and pointwise distance estimate of a bounded order-`r`
+top-section operator give a contraction certificate indexed by that operator. -/
+noncomputable def BoundedTopSectionOperatorData.toSectionContractionCertificate
+    {r : ℕ}
+    (data : BoundedTopSectionOperatorData (X := X) r) :
+    BoundedSectionContractionCertificate data.operator :=
+  { contractionFactor := data.contractionFactor
+    contractionFactor_lt_one := data.contractionFactor_lt_one
+    dist_apply_le := data.dist_apply_le }
+
+/-- The canonical fixed top section supplied by the
 strict contraction estimate. -/
 noncomputable def canonicalFixedTopSection (data : BoundedTopSectionOperatorData (X := X) r) :
     BoundedContinuousFunction ℝ ((ℝ [×r]→L[ℝ] X)) :=
@@ -59,7 +69,7 @@ noncomputable def canonicalFixedTopSection (data : BoundedTopSectionOperatorData
     (BoundedContinuousFunction.contractingWith_of_dist_apply_le_mul
       data.contractionFactor_lt_one data.dist_apply_le)
 
-/-- Supporting infrastructure: the canonical top section is fixed by its section
+/-- The canonical top section is fixed by its section
 operator. -/
 theorem canonicalFixedTopSection_is_fixed
     (data : BoundedTopSectionOperatorData (X := X) r) :
@@ -67,7 +77,7 @@ theorem canonicalFixedTopSection_is_fixed
   exact (BoundedContinuousFunction.contractingWith_of_dist_apply_le_mul
     data.contractionFactor_lt_one data.dist_apply_le).fixedPoint_isFixedPt
 
-/-- Supporting infrastructure: a bounded fixed top section is unique under the
+/-- A bounded fixed top section is unique under the
 pointwise contraction estimate. -/
 theorem fixedTopSection_eq_canonical
     (data : BoundedTopSectionOperatorData (X := X) r)
@@ -77,7 +87,7 @@ theorem fixedTopSection_eq_canonical
   exact (BoundedContinuousFunction.contractingWith_of_dist_apply_le_mul
     data.contractionFactor_lt_one data.dist_apply_le).fixedPoint_unique ha
 
-/-- Supporting infrastructure: a fixed top section together with its predecessor
+/-- A fixed top section together with its predecessor
 derivative equation is the holonomic interface consumed by the successor
 regularity theorem. -/
 structure HolonomicFixedTopSectionCertificate
@@ -89,7 +99,7 @@ structure HolonomicFixedTopSectionCertificate
     (fun y ↦ (ftaylorSeries ℝ ζ y) (r - 1))
     ((fixedSection u).curryLeft) u
 
-/-- Supporting infrastructure: a predecessor derivative equation for the canonical contracted
+/-- A predecessor derivative equation for the canonical contracted
 section packages directly into a holonomic fixed top-section certificate. -/
 noncomputable def canonicalHolonomicFixedTopSectionCertificate
     {r : ℕ} {ζ : ℝ → X}
@@ -103,7 +113,7 @@ noncomputable def canonicalHolonomicFixedTopSectionCertificate
     fixedSection_is_fixed := canonicalFixedTopSection_is_fixed data
     fixedSection_derivative := hderiv }
 
-/-- Supporting infrastructure: a generic contraction certificate and the predecessor derivative
+/-- A generic contraction certificate and the predecessor derivative
 equation directly produce the canonical holonomic fixed top-section certificate. -/
 noncomputable def canonicalHolonomicFixedTopSectionCertificate_of_contraction
     {r : ℕ} {ζ : ℝ → X}
@@ -118,7 +128,7 @@ noncomputable def canonicalHolonomicFixedTopSectionCertificate_of_contraction
   canonicalHolonomicFixedTopSectionCertificate
     (BoundedTopSectionOperatorData.ofContractionCertificate certificate) hderiv
 
-/-- Supporting infrastructure: the holonomic fixed top section is the next
+/-- The holonomic fixed top section is the next
 iterated derivative of the underlying graph. -/
 theorem HolonomicFixedTopSectionCertificate.fixedSection_eq_iteratedFDeriv
     {r : ℕ} {ζ : ℝ → X}
@@ -130,7 +140,7 @@ theorem HolonomicFixedTopSectionCertificate.fixedSection_eq_iteratedFDeriv
       certificate.fixedSection_derivative
   exact hresult.2
 
-/-- Supporting infrastructure: the certificate simultaneously supplies the
+/-- The certificate simultaneously supplies the
 successor smoothness and the iterated-derivative transport for its fixed section. -/
 theorem HolonomicFixedTopSectionCertificate.contDiff_succ_and_fixedSection_eq_iteratedFDeriv
     {r : ℕ} {ζ : ℝ → X}

@@ -57,4 +57,151 @@ theorem effectiveConductance_def {E : Type u}
             HasFiniteEnergy C u ∧
               Set.EqOn u (fun _ : E ↦ 0) A0 ∧ Set.EqOn u (fun _ : E ↦ 1) A1}) := rfl
 
+/-- On a finite network, effective conductance is the infimum of the energies of all potentials
+equal to zero on the first boundary set and one on the second. -/
+theorem effectiveConductance_eq_sInf_energy {E : Type u} [Fintype E]
+    (C : E → E → ℝ≥0∞) (A0 A1 : Set E) :
+    effectiveConductance C A0 A1 =
+      sInf (energy C ''
+        {u : E → ℝ | Set.EqOn u (fun _ : E ↦ 0) A0 ∧ Set.EqOn u (fun _ : E ↦ 1) A1}) := by
+  rw [effectiveConductance_def]
+  have hfinite (u : E → ℝ) : HasFiniteEnergy C u :=
+    (hasFiniteEnergy_iff C u).2 Summable.of_finite
+  simp only [hfinite, true_and]
+
+/-- Reindexing a finite network along an equivalence preserves the
+Dirichlet energy of a transported potential. -/
+theorem energy_comp_equiv
+    {α β : Type*} [Fintype α] [Fintype β]
+    (e : α ≃ β) (D : β → β → ℝ≥0∞) (u : β → ℝ) :
+    energy (fun a b ↦ D (e a) (e b)) (fun a ↦ u (e a)) =
+      energy D u := by
+  -- Proof comment: reindex both finite sums along `e`; the pulled-back potential has the same
+  -- edge differences after the carrier relabeling.
+  simp only [energy_eq_sum]
+  calc
+    (1 / 2 : ℝ) *
+        ∑ a : α, ∑ b : α, (D (e a) (e b)).toReal * (u (e a) - u (e b)) ^ (2 : ℕ)
+        =
+      (1 / 2 : ℝ) *
+        ∑ a : α, ∑ b : β, (D (e a) b).toReal * (u (e a) - u b) ^ (2 : ℕ) := by
+          congr 1
+          refine Finset.sum_congr rfl fun a _ ↦ ?_
+          simpa using
+            Equiv.sum_comp e
+              (fun b : β ↦ (D (e a) b).toReal * (u (e a) - u b) ^ (2 : ℕ))
+    _ =
+      (1 / 2 : ℝ) *
+        ∑ a : β, ∑ b : β, (D a b).toReal * (u a - u b) ^ (2 : ℕ) := by
+          congr 1
+          simpa using
+            Equiv.sum_comp e
+              (fun a : β ↦ ∑ b : β, (D a b).toReal * (u a - u b) ^ (2 : ℕ))
+
+/-- Finite effective conductance is invariant under reindexing the
+carrier by an equivalence, provided the boundary sets are transported by the same equivalence. -/
+theorem effectiveConductance_comp_equiv
+    {α β : Type*} [Fintype α] [Fintype β]
+    (e : α ≃ β) (D : β → β → ℝ≥0∞) (A0 A1 : Set α) :
+    effectiveConductance (fun a b ↦ D (e a) (e b)) A0 A1 =
+      effectiveConductance D (e '' A0) (e '' A1) := by
+  let Dpull : α → α → ℝ≥0∞ := fun a b ↦ D (e a) (e b)
+  let Sα : Set ℝ :=
+    energy Dpull ''
+      {v : α → ℝ | Set.EqOn v (fun _ : α ↦ 0) A0 ∧ Set.EqOn v (fun _ : α ↦ 1) A1}
+  let Sβ : Set ℝ :=
+    energy D ''
+      {v : β → ℝ | Set.EqOn v (fun _ : β ↦ 0) (e '' A0) ∧ Set.EqOn v (fun _ : β ↦ 1) (e '' A1)}
+  have hSets : Sα = Sβ := by
+    -- Proof comment: transporting admissible potentials across `e` preserves both the boundary
+    -- conditions and the Dirichlet energy, so the two infimum sets coincide.
+    ext r
+    constructor
+    · rintro ⟨v, ⟨hv0, hv1⟩, rfl⟩
+      refine ⟨fun b ↦ v (e.symm b), ?_, ?_⟩
+      · refine ⟨?_, ?_⟩
+        · intro b hb
+          rcases hb with ⟨a, ha, rfl⟩
+          simpa using hv0 ha
+        · intro b hb
+          rcases hb with ⟨a, ha, rfl⟩
+          simpa using hv1 ha
+      · symm
+        simpa [Dpull] using
+          (energy_comp_equiv
+            (e := e) (D := D) (u := fun b ↦ v (e.symm b)))
+    · rintro ⟨v, ⟨hv0, hv1⟩, rfl⟩
+      refine ⟨fun a ↦ v (e a), ?_, ?_⟩
+      · refine ⟨?_, ?_⟩
+        · intro a ha
+          exact hv0 ⟨a, ha, rfl⟩
+        · intro a ha
+          exact hv1 ⟨a, ha, rfl⟩
+      · simpa [Dpull] using
+          (energy_comp_equiv (e := e) (D := D) (u := v))
+  -- Proof comment: once the admissible energy sets agree literally, the defining infima agree.
+  simp only [effectiveConductance_eq_sInf_energy]
+  simpa [Dpull, Sα, Sβ] using congrArg sInf hSets
+
+/-- Adjoining an isolated right summand does not change the Dirichlet
+energy because only the left-left conductances contribute. -/
+theorem energy_sumRightZero
+    {α β : Type*} [Fintype α] [Fintype β]
+    (D : α → α → ℝ≥0∞) (u : α ⊕ β → ℝ) :
+    energy
+        (Sum.elim (fun a ↦ Sum.elim (D a) (fun _ : β ↦ 0)) (fun _ : β ↦ fun _ ↦ 0)) u =
+      energy D (fun a ↦ u (Sum.inl a)) := by
+  -- Proof comment: every edge meeting the right summand has conductance `0`, so the finite
+  -- double sum collapses to the left-left block.
+  simp only [energy_eq_sum]
+  rw [Fintype.sum_sum_type]
+  simp [Fintype.sum_sum_type]
+
+/-- Adding isolated vertices on the right does not change effective
+conductance when both boundary sets live on the original left carrier. -/
+theorem effectiveConductance_sumRightZero_eq
+    {α β : Type*} [Fintype α] [Fintype β]
+    (D : α → α → ℝ≥0∞) (A0 A1 : Set α) :
+    effectiveConductance
+        (Sum.elim (fun a ↦ Sum.elim (D a) (fun _ : β ↦ 0)) (fun _ : β ↦ fun _ ↦ 0))
+        (Sum.inl '' A0) (Sum.inl '' A1) =
+      effectiveConductance D A0 A1 := by
+  let Dsum : (α ⊕ β) → (α ⊕ β) → ℝ≥0∞ :=
+    Sum.elim (fun a ↦ Sum.elim (D a) (fun _ : β ↦ 0)) (fun _ : β ↦ fun _ ↦ 0)
+  let Ssum : Set ℝ :=
+    energy Dsum ''
+      {u : (α ⊕ β) → ℝ |
+        Set.EqOn u (fun _ : α ⊕ β ↦ 0) (Sum.inl '' A0) ∧
+          Set.EqOn u (fun _ : α ⊕ β ↦ 1) (Sum.inl '' A1)}
+  let S : Set ℝ :=
+    energy D ''
+      {u : α → ℝ | Set.EqOn u (fun _ : α ↦ 0) A0 ∧ Set.EqOn u (fun _ : α ↦ 1) A1}
+  have hSets : Ssum = S := by
+    -- Proof comment: restriction to the left carrier and extension by `0` on the isolated right
+    -- carrier preserve both boundary conditions and Dirichlet energy.
+    ext r
+    constructor
+    · rintro ⟨u, ⟨hu0, hu1⟩, rfl⟩
+      refine ⟨fun a ↦ u (Sum.inl a), ?_, ?_⟩
+      · refine ⟨?_, ?_⟩
+        · intro a ha
+          exact hu0 ⟨a, ha, rfl⟩
+        · intro a ha
+          exact hu1 ⟨a, ha, rfl⟩
+      · simpa [Ssum, S, Dsum] using (energy_sumRightZero D u).symm
+    · rintro ⟨u, ⟨hu0, hu1⟩, rfl⟩
+      refine ⟨Sum.elim u (fun _ : β ↦ 0), ?_, ?_⟩
+      · refine ⟨?_, ?_⟩
+        · intro z hz
+          rcases hz with ⟨a, ha, rfl⟩
+          simpa using hu0 ha
+        · intro z hz
+          rcases hz with ⟨a, ha, rfl⟩
+          simpa using hu1 ha
+      · simpa [Ssum, S, Dsum] using
+          (energy_sumRightZero D (Sum.elim u (fun _ : β ↦ 0)))
+  -- Proof comment: once the admissible energy sets agree, their defining infima agree as well.
+  simp only [effectiveConductance_eq_sInf_energy]
+  simpa [Dsum, Ssum, S] using congrArg sInf hSets
+
 end ProbabilityTheory.Dirichlet

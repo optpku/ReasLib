@@ -7,6 +7,9 @@ public import ReasLib.Analysis.Matrix.OperatorNorm
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
@@ -29,7 +32,7 @@ noncomputable section
 /-- The quadratic-affine function
 `x ↦ (1 / 2) xᵀ A x + bᵀ x + c` on a finite real product, specializing to a coordinate space
 `ℝⁿ` for a finite index type. -/
-public noncomputable def quadratic_affine_function {ι : Type u} [Fintype ι]
+@[expose] public noncomputable def quadratic_affine_function {ι : Type u} [Fintype ι]
     (A : Matrix ι ι ℝ) (b : ι → ℝ) (c : ℝ) : (ι → ℝ) → ℝ :=
   fun x ↦ (1 / 2 : ℝ) * dotProduct x (A *ᵥ x) + dotProduct b x + c
 
@@ -451,6 +454,125 @@ theorem quadratic_affine_function_on_lp_opNorm_isLeast_smoothness_parameter
   intro L hL
   -- The upper-bound helper gives existence, and the norm-attainment helper gives optimality.
   exact quadratic_affine_function_on_lp_opNorm_le_of_is_l_smooth_on p q A hA b c hL
+
+end
+
+section
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The quadratic objective `x ↦ (1 / 2) * xᵀ G x + bᵀ x + c`, with Hessian `G`
+when `G` is symmetric. -/
+abbrev quadraticObjective (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι)
+    (c : ℝ) : EuclideanSpace ℝ ι → ℝ :=
+  let evaluate := quadratic_affine_function_on_lp 2 G b.ofLp c
+  fun x ↦ evaluate x
+
+variable [DecidableEq ι]
+
+/-- Evaluating `quadraticObjective G b c` means substituting `x` into the explicit quadratic
+formula `1 / 2 * xᵀ G x + bᵀ x + c`. -/
+theorem quadraticObjective_apply (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ)
+    (x : EuclideanSpace ℝ ι) :
+    quadraticObjective G b c x =
+      (1 / 2 : ℝ) * dotProduct x (Matrix.toEuclideanLin G x) + dotProduct b x + c :=
+  rfl
+
+/-- For a symmetric matrix `G`, the centered quadratic core
+`x ↦ (1 / 2) * xᵀ G x` has Fréchet derivative `G x`. -/
+private theorem quadraticObjective_hasFDerivAt_selfAdjoint_core
+    (G : Matrix ι ι ℝ) (hG : G.IsSymm) (x : EuclideanSpace ℝ ι) :
+    HasFDerivAt
+      (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * dotProduct y (Matrix.toEuclideanLin G y))
+      (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (Matrix.toEuclideanLin G x)) x := by
+  let T : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι :=
+    LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin G)
+  have hHermitian : G.IsHermitian := by
+    simpa [Matrix.isHermitian_iff_isSymm] using hG
+  have hSymmLin' : (Matrix.toEuclideanLin G).IsSymmetric := by
+    exact (Matrix.isSymmetric_toEuclideanLin_iff (A := G)).2 hHermitian
+  have hSymmLin : (T : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι).IsSymmetric := by
+    simpa [T] using hSymmLin'
+  -- Use the derivative of the symmetric operator’s quadratic form, then rewrite in coordinates.
+  have hCore :
+      HasStrictFDerivAt (fun y : EuclideanSpace ℝ ι ↦ T.reApplyInnerSelf y) (2 • innerSL ℝ (T x)) x :=
+    hSymmLin.hasStrictFDerivAt_reApplyInnerSelf x
+  have hScaled :
+      HasFDerivAt (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * T.reApplyInnerSelf y)
+        ((1 / 2 : ℝ) • (2 • innerSL ℝ (T x))) x :=
+    hCore.hasFDerivAt.const_mul (1 / 2 : ℝ)
+  -- Rewrite both the scalar quadratic core and the derivative into `dotProduct`/`toDual` form.
+  have hFun :
+      (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * T.reApplyInnerSelf y) =
+        (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * dotProduct y (Matrix.toEuclideanLin G y)) := by
+    funext y
+    rw [ContinuousLinearMap.reApplyInnerSelf_apply]
+    simp [T, EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]
+  have hDeriv :
+      ((1 / 2 : ℝ) • (2 • innerSL ℝ (T x))) =
+        InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (Matrix.toEuclideanLin G x) := by
+    ext y
+    simp [T, InnerProductSpace.toDual_apply_apply]
+  rw [hFun, hDeriv] at hScaled
+  exact hScaled
+
+/-- A symmetric quadratic objective has gradient `G x + b`. -/
+theorem hasGradientAt_quadraticObjective
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ)
+    (hG : G.IsSymm) (x : EuclideanSpace ℝ ι) :
+    HasGradientAt (quadraticObjective G b c) (Matrix.toEuclideanLin G x + b) x := by
+  rw [hasGradientAt_iff_hasFDerivAt]
+  have hQuadratic :=
+    quadraticObjective_hasFDerivAt_selfAdjoint_core G hG x
+  have hLinear :
+      HasFDerivAt (fun y : EuclideanSpace ℝ ι ↦ dotProduct b y)
+        (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) b) x := by
+    -- The affine term is already a continuous linear functional.
+    convert (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) b).hasFDerivAt (x := x) using 1
+    ext y
+    simp [InnerProductSpace.toDual_apply_apply, EuclideanSpace.inner_eq_star_dotProduct,
+      dotProduct_comm]
+  -- Add the quadratic core, the linear term, and the constant term.
+  have hFun :
+      quadraticObjective G b c =
+        (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * dotProduct y (Matrix.toEuclideanLin G y)) +
+          ((fun y : EuclideanSpace ℝ ι ↦ dotProduct b y) + fun _ : EuclideanSpace ℝ ι ↦ c) := by
+    funext y
+    simp [quadraticObjective_apply, add_assoc]
+  have hDeriv :
+      InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (Matrix.toEuclideanLin G x + b) =
+        InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (Matrix.toEuclideanLin G x) +
+          (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) b + 0) := by
+    ext y
+    simp [InnerProductSpace.toDual_apply_apply, add_assoc, add_left_comm, add_comm]
+  rw [hFun, hDeriv]
+  exact hQuadratic.add (hLinear.add (hasFDerivAt_const c x))
+
+/-- The gradient of a symmetric quadratic objective is `G x + b`. -/
+theorem gradient_quadraticObjective
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ)
+    (hG : G.IsSymm) (x : EuclideanSpace ℝ ι) :
+    gradient (quadraticObjective G b c) x = Matrix.toEuclideanLin G x + b :=
+  (hasGradientAt_quadraticObjective G b c hG x).gradient
+
+/-- For symmetric `G`, expanding the quadratic objective at a reference point
+splits the value at `x + s` into the old value, the gradient pairing, and the quadratic
+remainder `1 / 2 * sᵀ G s`. -/
+theorem quadraticObjective_eq_at_reference_add_gradient_displacement
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ)
+    (hG : G.IsSymm) (x s : EuclideanSpace ℝ ι) :
+    quadraticObjective G b c (x + s) =
+      quadraticObjective G b c x +
+        dotProduct ((gradient (quadraticObjective G b c) x : EuclideanSpace ℝ ι)) s +
+        (1 / 2 : ℝ) * dotProduct s (G.mulVec s) := by
+  have hcross : dotProduct x (G.mulVec s) = dotProduct s (G.mulVec x) := by
+    -- Symmetry lets us identify the two mixed terms in the quadratic expansion.
+    simpa [hG.eq] using Matrix.dotProduct_transpose_mulVec G x s
+  -- Expand `f (x + s)` directly and collapse the symmetric cross terms.
+  rw [quadraticObjective_apply, quadraticObjective_apply, gradient_quadraticObjective G b c hG x]
+  simp [dotProduct_add, dotProduct_comm, add_assoc, add_left_comm, add_comm, mul_add, add_mul,
+    hcross]
+  ring
 
 end
 

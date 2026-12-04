@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 @[expose] public section
 
@@ -41,5 +42,19 @@ noncomputable def expSeriesSum (x : ℝ) : ℝ :=
 /-- The sum of the real exponential power series at `x` equals `Real.exp x`. -/
 theorem expSeriesSum_eq_exp (x : ℝ) : expSeriesSum x = exp x :=
   (_root_.exp_series_abs_convergent x).2
+
+end Real
+
+namespace Real
+
+/-- The factorial power series has value one at zero. -/
+@[simp] lemma expSeriesSum_zero : expSeriesSum 0 = 1 := by
+  rw [expSeriesSum_eq_exp, Real.exp_zero]
+
+/-- The factorial power series is its own derivative. -/
+lemma hasDerivAt_expSeriesSum (x : ℝ) :
+    HasDerivAt expSeriesSum (expSeriesSum x) x := by
+  rw [show expSeriesSum = exp from funext expSeriesSum_eq_exp]
+  exact Real.hasDerivAt_exp x
 
 end Real

@@ -1,0 +1,49 @@
+module
+
+public import ReasLib.Analysis.Matrix.Perturbation
+public import ReasLib.Optimization.LeastSquares.NormalEquation
+
+public section
+
+open scoped Matrix.Norms.Elementwise
+
+namespace LeastSquares
+
+variable {m n : ℕ}
+
+/-- Neighborhood Lipschitz control of the residual Jacobian gives a fixed-basepoint
+max-entry estimate for its Gauss–Newton Gram matrix. -/
+theorem localDifferenceEstimateAt_normalMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (xStar : EuclideanSpace ℝ (Fin n))
+    (hRegular : NeighborhoodLipschitzEstimateAt (residualJacobianMatrix r) xStar) :
+    LocalDifferenceEstimateAt (gaussNewtonNormalMatrix r) xStar := by
+  change LocalDifferenceEstimateAt
+    (fun x ↦ (residualJacobianMatrix r x).transpose * residualJacobianMatrix r x) xStar
+  exact Matrix.localDifferenceEstimateAt_gram hRegular.localDifferenceEstimateAt
+
+/-- Neighborhood Lipschitz control of the residual-weighted correction matrix gives a
+fixed-basepoint max-entry estimate for the same field. -/
+theorem localDifferenceEstimateAt_correctionMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (xStar : EuclideanSpace ℝ (Fin n))
+    (hRegular : NeighborhoodLipschitzEstimateAt (leastSquaresCorrectionMatrix r) xStar) :
+    LocalDifferenceEstimateAt (leastSquaresCorrectionMatrix r) xStar :=
+  hRegular.localDifferenceEstimateAt
+
+/-- A fixed-basepoint max-entry estimate for the Gauss–Newton normal matrix and its positive
+definiteness on a ball give a fixed-basepoint estimate for the nonsingular inverse. -/
+theorem localDifferenceEstimateAt_inv_normalMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (xStar : EuclideanSpace ℝ (Fin n))
+    (hRegular : LocalDifferenceEstimateAt (gaussNewtonNormalMatrix r) xStar)
+    (hPosDef :
+      ∃ δ : {δ : ℝ // 0 < δ},
+        ∀ x : EuclideanSpace ℝ (Fin n),
+          x ∈ Metric.ball xStar δ.1 →
+            (gaussNewtonNormalMatrix r x).PosDef) :
+    LocalDifferenceEstimateAt
+      (fun x : EuclideanSpace ℝ (Fin n) ↦ (gaussNewtonNormalMatrix r x)⁻¹) xStar :=
+  Matrix.localDifferenceEstimateAt_inv hRegular hPosDef
+
+end LeastSquares

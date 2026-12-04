@@ -118,6 +118,56 @@ theorem mem_homogenized_cone_frac_iff
         simp only [Pi.smul_apply, smul_eq_mul, homogenized_point, Fin.cons_succ, x]
         field_simp
 
+section FractionalStableSetMatrix
+
+variable {n : ℕ} (G : SimpleGraph (Fin n))
+
+/-- A point of the homogenized fractional stable-set cone satisfies the scaled box
+and edge inequalities of `FRAC(G)`. -/
+private lemma homogenizedConeFractionalStableSetData
+    {y : Fin (n + 1) → ℝ}
+    (hy : y ∈ homogenized_cone (FRAC(G))) :
+    0 ≤ y 0 ∧
+      (∀ v : Fin n, 0 ≤ y v.succ ∧ y v.succ ≤ y 0) ∧
+      ∀ ⦃u v : Fin n⦄, G.Adj u v → y u.succ + y v.succ ≤ y 0 :=
+  (mem_homogenized_cone_frac_iff G y).mp hy
+
+namespace IsLovaszSchrijverMatrix
+
+/-- In a Lovász–Schrijver matrix for `FRAC(G)`, the scaled edge inequality and diagonal
+identity force the entry for each edge of `G` to vanish. -/
+theorem edge_entry_eq_zero_of_frac
+    {Y : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
+    (hY : IsLovaszSchrijverMatrix (FRAC(G)) Y)
+    {i j : Fin n} (hij : G.Adj i j) :
+    Y i.succ j.succ = 0 := by
+  rw [isLovaszSchrijverMatrix_iff] at hY
+  rcases hY with ⟨hSymm, -, hcols, hdiag⟩
+  -- Read the `j`th lifted column as a homogenized `FRAC(G)` point.
+  have hcolData :
+      0 ≤ Y 0 j.succ ∧
+        (∀ v : Fin n, 0 ≤ Y v.succ j.succ ∧ Y v.succ j.succ ≤ Y 0 j.succ) ∧
+        ∀ ⦃u v : Fin n⦄, G.Adj u v → Y u.succ j.succ + Y v.succ j.succ ≤ Y 0 j.succ := by
+    simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using
+      homogenizedConeFractionalStableSetData (G := G) (hcols j).1
+  have hij_nonneg : 0 ≤ Y i.succ j.succ := (hcolData.2.1 i).1
+  have hsymm_entry : Y j.succ 0 = Y 0 j.succ := by
+    simpa [Matrix.transpose_apply] using congr_fun (congr_fun hSymm 0) j.succ
+  have hjdiag : Y j.succ j.succ = Y 0 j.succ := by
+    calc
+      Y j.succ j.succ = Y j.succ 0 := hdiag j
+      _ = Y 0 j.succ := hsymm_entry
+  have hij_nonpos : Y i.succ j.succ ≤ 0 := by
+    -- The edge inequality on the `j`th column collapses against the diagonal identity.
+    have hedge : Y i.succ j.succ + Y j.succ j.succ ≤ Y 0 j.succ := hcolData.2.2 hij
+    rw [hjdiag] at hedge
+    linarith
+  linarith
+
+end IsLovaszSchrijverMatrix
+
+end FractionalStableSetMatrix
+
 /-- Reindexing along `finSuccEquiv` identifies the `Option`-indexed fractional stable-set cone with
 the homogenized cone over `FRAC(G)` on `Fin n`. -/
 theorem mem_frac_cone_iff_reindex

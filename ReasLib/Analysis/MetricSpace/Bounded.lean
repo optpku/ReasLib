@@ -96,4 +96,34 @@ lemma bounded_range_of_convergent_distance_to_point [NormedAddCommGroup H] {x : 
     _ ≤ ‖x n - z‖ + ‖z‖ := norm_add_le _ _
     _ ≤ R + ‖z‖ := by simpa [add_comm] using add_le_add_right hRn ‖z‖
 
+/-- A family is pointwise bounded on `S` if the range of its values at each point
+of `S` is bounded. -/
+def Function.PointwiseBoundedOn {α β I : Type*} [Bornology β]
+    (f : I → α → β) (S : Set α) : Prop :=
+  ∀ x ∈ S, Bornology.IsBounded (Set.range fun i : I => f i x)
+
+/-- A real-valued family is uniformly bounded on `S` if one lower bound and one
+upper bound work for every index and every point of `S`. -/
+def Function.UniformlyBoundedOn {α I : Type*} (f : I → α → ℝ) (S : Set α) : Prop :=
+  ∃ α₁ α₂ : ℝ, ∀ i x, x ∈ S → α₁ ≤ f i x ∧ f i x ≤ α₂
+
+/-- A uniform two-sided bound implies a uniform absolute bound. -/
+lemma Function.UniformlyBoundedOn.exists_abs_le {α I : Type*}
+    {f : I → α → Real} {S : Set α}
+    (h : Function.UniformlyBoundedOn f S) :
+    ∃ M : Real, ∀ i x, x ∈ S → |f i x| ≤ M := by
+  rcases h with ⟨α₁, α₂, hα⟩
+  refine ⟨max |α₁| |α₂|, ?_⟩
+  intro i x hx
+  have hbounds := hα i x hx
+  have hxle : f i x ≤ max |α₁| |α₂| :=
+    le_trans hbounds.2 (le_trans (le_abs_self α₂) (le_max_right _ _))
+  have hlehx : -max |α₁| |α₂| ≤ f i x := by
+    have : -max |α₁| |α₂| ≤ α₁ := by
+      have : -|α₁| ≤ α₁ := by
+        simpa using (neg_abs_le α₁)
+      exact le_trans (neg_le_neg (le_max_left |α₁| |α₂|)) this
+    exact le_trans this hbounds.1
+  exact abs_le.2 ⟨hlehx, hxle⟩
+
 end

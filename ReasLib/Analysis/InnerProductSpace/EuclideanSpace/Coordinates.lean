@@ -4,7 +4,10 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Affine.MazurUlam
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import ReasLib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.Projection
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import ReasLib.Analysis.AffineSpace.Hyperplane
 
 @[expose] public section
 
@@ -927,3 +930,282 @@ theorem EuclideanSpace.dual_apply_eq_inner_dualCoeffVector {n : ℕ}
       apply Finset.sum_congr rfl
       intro i _
       simp [inner_smul_right, EuclideanSpace.inner_single_right, mul_comm]
+
+/-- The submodule of Euclidean space consisting of vectors whose coordinates at indices
+`i` with `m ≤ i.val` vanish. -/
+def coordinateSubmodule (n m : Nat) : Submodule Real (EuclideanSpace Real (Fin n)) :=
+  { carrier := coordinateSubspace n m
+    zero_mem' := by
+      intro i hi
+      simp
+    add_mem' := by
+      intro x y hx hy i hi
+      have hx' := hx i hi
+      have hy' := hy i hi
+      simp [hx', hy']
+    smul_mem' := by
+      intro r x hx i hi
+      have hx' := hx i hi
+      simp [hx'] }
+
+/-- For m ≤ n, extension by zero along Fin.castLE hmn identifies ℝ^m with the
+coordinate submodule of ℝ^n. Its inverse restricts to the first m coordinates. -/
+noncomputable def coordinateSubspace_affineEquiv {n m : Nat} (hmn : m ≤ n) :
+    EuclideanSpace Real (Fin m) ≃ᵃ[Real] (coordinateSubmodule n m) := by
+  classical
+  let e_m : EuclideanSpace Real (Fin m) ≃L[Real] (Fin m → Real) :=
+    EuclideanSpace.equiv (𝕜 := Real) (ι := Fin m)
+  let e_n : EuclideanSpace Real (Fin n) ≃L[Real] (Fin n → Real) :=
+    EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)
+  let A' : (Fin m → Real) →ₗ[Real] (Fin n → Real) :=
+    Function.ExtendByZero.linearMap Real (Fin.castLE hmn)
+  let g' : (Fin n → Real) →ₗ[Real] (Fin m → Real) :=
+    LinearMap.funLeft Real Real (Fin.castLE hmn)
+  let A : EuclideanSpace Real (Fin m) →ₗ[Real] EuclideanSpace Real (Fin n) :=
+    e_n.symm.toLinearMap.comp (A'.comp e_m.toLinearMap)
+  let g : EuclideanSpace Real (Fin n) →ₗ[Real] EuclideanSpace Real (Fin m) :=
+    e_m.symm.toLinearMap.comp (g'.comp e_n.toLinearMap)
+  have hleft' : Function.LeftInverse g' A' := by
+    intro x
+    ext i
+    have hcomp :=
+      Function.extend_comp (f := Fin.castLE hmn) (g := x) (e' := fun _ => (0 : Real))
+        (hf := Fin.castLE_injective hmn)
+    have hcomp' := congrArg (fun h => h i) hcomp
+    simpa [A', g', LinearMap.funLeft_apply] using! hcomp'
+  have hleft : Function.LeftInverse g A := by
+    intro x
+    apply e_m.injective
+    have hcomp : e_m (g (A x)) = g' (A' (e_m x)) := by
+      have h1 : e_m (g (A x)) = g' (e_n (A x)) := by
+        simp [g, LinearMap.comp_apply]
+      have h2 : e_n (A x) = A' (e_m x) := by
+        simp [A, LinearMap.comp_apply]
+      simpa [h2] using h1
+    simpa [hcomp] using (hleft' (e_m x))
+  have hrange : LinearMap.range A = coordinateSubmodule n m := by
+    ext x; constructor
+    · rintro ⟨y, rfl⟩
+      intro i hi
+      have hi' : ¬ ∃ j : Fin m, Fin.castLE hmn j = i := by
+        intro h
+        rcases h with ⟨j, hj⟩
+        have hval : (j : Nat) = (i : Nat) := by
+          simpa using congrArg Fin.val hj
+        have hjlt : (i : Nat) < m := by
+          simpa [hval] using j.is_lt
+        exact (not_lt_of_ge hi) hjlt
+      have hAy :
+          (e_n (A y)) i = 0 := by
+        have hAy' : e_n (A y) = A' (e_m y) := by
+          simp [A, LinearMap.comp_apply]
+        have hAy'' := congrArg (fun f => f i) hAy'
+        simpa [A', Function.extend_apply', hi'] using hAy''
+      simpa [e_n, EuclideanSpace.equiv, PiLp.coe_continuousLinearEquiv] using hAy
+    · intro hx
+      refine ⟨g x, ?_⟩
+      apply e_n.injective
+      have hAg : e_n (A (g x)) = A' (g' (e_n x)) := by
+        have h1 : e_n (A (g x)) = A' (e_m (g x)) := by
+          simp [A, LinearMap.comp_apply]
+        have h2 : e_m (g x) = g' (e_n x) := by
+          simp [g, LinearMap.comp_apply]
+        simpa [h2] using h1
+      apply funext
+      intro i
+      by_cases hi : (i : Nat) < m
+      · let j : Fin m := ⟨i, hi⟩
+        have hij : Fin.castLE hmn j = i := by
+          ext
+          rfl
+        have hA' :
+            (A' (g' (e_n x))) i = (e_n x) i := by
+          have hA'' :
+              (A' (g' (e_n x))) (Fin.castLE hmn j) =
+                (e_n x) (Fin.castLE hmn j) := by
+            simp [A', g', LinearMap.funLeft_apply, Fin.castLE_injective hmn]
+          simpa [hij] using hA''
+        simpa [hAg] using hA'
+      · have hi' : m ≤ (i : Nat) := le_of_not_gt hi
+        have hnot : ¬ ∃ j : Fin m, Fin.castLE hmn j = i := by
+          intro h
+          rcases h with ⟨j, hj⟩
+          have hval : (j : Nat) = (i : Nat) := by
+            simpa using congrArg Fin.val hj
+          have hjlt : (i : Nat) < m := by
+            simpa [hval] using j.is_lt
+          exact hi hjlt
+        have hx' : (e_n x) i = 0 := by
+          have hx'' : x i = 0 := hx i hi'
+          simpa [e_n, EuclideanSpace.equiv, PiLp.coe_continuousLinearEquiv] using hx''
+        have hA' :
+            (A' (g' (e_n x))) i = 0 := by
+          simp [A', g', Function.extend_apply', hnot]
+        simpa [hAg, hx'] using hA'
+  let e0 : EuclideanSpace Real (Fin m) ≃ₗ[Real] LinearMap.range A :=
+    LinearEquiv.ofLeftInverse (f := A) (g := g) hleft
+  let e1 : LinearMap.range A ≃ₗ[Real] coordinateSubmodule n m :=
+    LinearEquiv.ofEq _ _ hrange
+  exact (e0.trans e1).toAffineEquiv
+
+/-- The coordinate affine equivalence extends a vector by zero along Fin.castLE hmn. -/
+theorem coordinateSubspace_affineEquiv_apply {n m : Nat} (hmn : m ≤ n)
+    (x : EuclideanSpace Real (Fin m)) :
+    ((coordinateSubspace_affineEquiv hmn x : EuclideanSpace Real (Fin n)) : Fin n → Real) =
+      Function.extend (Fin.castLE hmn) (x : Fin m → Real) 0 := by
+  rfl
+
+/-- The inverse of the coordinate affine equivalence reads the first m coordinates. -/
+theorem coordinateSubspace_affineEquiv_symm_apply {n m : Nat} (hmn : m ≤ n)
+    (x : coordinateSubmodule n m) (i : Fin m) :
+    (coordinateSubspace_affineEquiv hmn).symm x i =
+      (x : EuclideanSpace Real (Fin n)) (Fin.castLE hmn i) := by
+  rfl
+
+/-- Pulling back a full-dimensional set from the coordinate subspace gives full affine span. -/
+lemma affineSpan_preimage_eq_univ {n m : Nat} (hmn : m ≤ n)
+    {C : Set (EuclideanSpace Real (Fin n))}
+    (hspan :
+      (affineSpan Real C : Set (EuclideanSpace Real (Fin n))) = coordinateSubspace n m) :
+    (affineSpan Real
+        ((coordinateSubspace_affineEquiv (n := n) (m := m) hmn).symm ''
+          (Subtype.val ⁻¹' C)) : Set (EuclideanSpace Real (Fin m))) = Set.univ := by
+  classical
+  let e := coordinateSubspace_affineEquiv (n := n) (m := m) hmn
+  let Csub : Set (coordinateSubmodule n m) := Subtype.val ⁻¹' C
+  have hCsub : C ⊆ coordinateSubspace n m := by
+    intro x hx
+    have hx' : x ∈ (affineSpan Real C : Set (EuclideanSpace Real (Fin n))) :=
+      subset_affineSpan (k := Real) (s := C) hx
+    simpa [hspan] using hx'
+  have himage :
+      (fun x : coordinateSubmodule n m => (x : EuclideanSpace Real (Fin n))) '' Csub = C := by
+    ext x; constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact hy
+    · intro hx
+      exact ⟨⟨x, hCsub hx⟩, hx, rfl⟩
+  have hmap :
+      (affineSpan Real Csub).map ((coordinateSubmodule n m).subtype.toAffineMap) =
+        affineSpan Real C := by
+    simpa [himage] using
+      (AffineSubspace.map_span (k := Real)
+        (f := (coordinateSubmodule n m).subtype.toAffineMap) (s := Csub))
+  have hmap_set :
+      (fun x : coordinateSubmodule n m => (x : EuclideanSpace Real (Fin n))) ''
+        (affineSpan Real Csub : Set (coordinateSubmodule n m)) =
+        coordinateSubspace n m := by
+    have hmap_set' :
+        (fun x : coordinateSubmodule n m => (x : EuclideanSpace Real (Fin n))) ''
+          (affineSpan Real Csub : Set (coordinateSubmodule n m)) =
+          (affineSpan Real C : Set (EuclideanSpace Real (Fin n))) := by
+      simpa [AffineSubspace.coe_map] using
+        congrArg (fun (S : AffineSubspace Real (EuclideanSpace Real (Fin n))) =>
+          (S : Set (EuclideanSpace Real (Fin n)))) hmap
+    simpa [hspan] using hmap_set'
+  have hspan_sub :
+      (affineSpan Real Csub : Set (coordinateSubmodule n m)) = Set.univ := by
+    ext x; constructor
+    · intro _; exact Set.mem_univ _
+    · intro _
+      have hxval : (x : EuclideanSpace Real (Fin n)) ∈ coordinateSubspace n m := x.property
+      have hximage :
+          (x : EuclideanSpace Real (Fin n)) ∈
+            (fun y : coordinateSubmodule n m => (y : EuclideanSpace Real (Fin n))) ''
+              (affineSpan Real Csub : Set (coordinateSubmodule n m)) := by
+        simp [hmap_set, hxval]
+      rcases hximage with ⟨y, hy, hyval⟩
+      have hyx : y = x := by
+        apply Subtype.ext
+        simpa using hyval
+      simpa [hyx] using hy
+  have hspan_sub' :
+      affineSpan Real Csub = (⊤ : AffineSubspace Real (coordinateSubmodule n m)) := by
+    ext x; constructor
+    · intro _; exact Set.mem_univ _
+    · intro _
+      change x ∈ (affineSpan Real Csub : Set (coordinateSubmodule n m))
+      simp [hspan_sub]
+  have hspan_e :
+      affineSpan Real (e.symm '' Csub) =
+        (⊤ : AffineSubspace Real (EuclideanSpace Real (Fin m))) :=
+    (AffineEquiv.span_eq_top_iff (e := e.symm) (s := Csub)).1 hspan_sub'
+  have hspan_e_set :
+      (affineSpan Real (e.symm '' Csub) : Set (EuclideanSpace Real (Fin m))) = Set.univ := by
+    simpa using
+      congrArg
+        (fun (S : AffineSubspace Real (EuclideanSpace Real (Fin m))) =>
+          (S : Set (EuclideanSpace Real (Fin m)))) hspan_e
+  simpa using hspan_e_set
+
+namespace EuclideanSpace
+
+open scoped Matrix
+
+/-- The coordinate form of a Euclidean linear map is its composition with the
+Euclidean coordinate equivalence on the codomain. -/
+noncomputable def coordLinearMap {n m : Nat}
+    (A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :
+    EuclideanSpace ℝ (Fin n) →ₗ[ℝ] (Fin m → ℝ) :=
+  (EuclideanSpace.equiv (ι := Fin m) (𝕜 := ℝ)).toLinearMap ∘ₗ A
+
+/-- Evaluating the coordinate form of `A` gives the coordinates of `A x`. -/
+@[simp] theorem coordLinearMap_apply {n m : Nat}
+    (A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    coordLinearMap A x = (A x : Fin m → ℝ) := rfl
+
+/-- A vector is orthogonal to the coordinate range of `A` exactly when it is in the kernel
+of the Euclidean adjoint of `A`. -/
+lemma mem_coordRange_orthogonal_iff {n m : Nat}
+    (A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))
+    (yStar : EuclideanSpace ℝ (Fin m)) :
+    (yStar : Fin m → ℝ) ∈
+        orthogonalComplement m (LinearMap.range (coordLinearMap A)) ↔
+      ((LinearMap.adjoint :
+              (EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) ≃ₗ⋆[ℝ]
+                (EuclideanSpace ℝ (Fin m) →ₗ[ℝ] EuclideanSpace ℝ (Fin n)))
+            A)
+          yStar = 0 := by
+  classical
+  let Aadj :
+      EuclideanSpace ℝ (Fin m) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
+    ((LinearMap.adjoint :
+            (EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) ≃ₗ⋆[ℝ]
+              (EuclideanSpace ℝ (Fin m) →ₗ[ℝ] EuclideanSpace ℝ (Fin n)))
+          A)
+  constructor
+  · intro hy
+    change Aadj yStar = 0
+    apply (ext_inner_left ℝ)
+    intro x
+    have hx :
+        (coordLinearMap A x : Fin m → ℝ) ∈
+          LinearMap.range (coordLinearMap A) := ⟨x, rfl⟩
+    have hdot :
+        (yStar : Fin m → ℝ) ⬝ᵥ (coordLinearMap A x : Fin m → ℝ) = 0 := hy _ hx
+    calc
+      inner ℝ x (Aadj yStar) = inner ℝ (A x) yStar := by
+        simpa [Aadj] using
+          (LinearMap.adjoint_inner_right (A := A) (x := x) (y := yStar))
+      _ = ((yStar : Fin m → ℝ) ⬝ᵥ (A x : Fin m → ℝ) : ℝ) := by
+        simp [EuclideanSpace.inner_eq_star_dotProduct]
+      _ = 0 := hdot
+      _ = inner ℝ x 0 := by simp
+  · intro hAadj
+    have hAadj' : Aadj yStar = 0 := by simpa [Aadj] using hAadj
+    intro y hy
+    rcases hy with ⟨x, rfl⟩
+    have hinner :
+        inner ℝ (A x) yStar = inner ℝ x (Aadj yStar) := by
+      simpa [Aadj] using
+        (LinearMap.adjoint_inner_right (A := A) (x := x) (y := yStar)).symm
+    have hzero : inner ℝ (A x) yStar = 0 := by
+      calc
+        inner ℝ (A x) yStar = inner ℝ x (Aadj yStar) := hinner
+        _ = inner ℝ x 0 := by simp [hAadj']
+        _ = 0 := by simp
+    rw [EuclideanSpace.inner_eq_star_dotProduct] at hzero
+    exact hzero
+
+end EuclideanSpace

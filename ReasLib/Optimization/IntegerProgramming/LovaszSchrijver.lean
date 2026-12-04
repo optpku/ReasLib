@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Order.Iterate
 public import ReasLib.Analysis.Convex.Homogenization
 public import ReasLib.Optimization.IntegerProgramming.ZeroOnePoints
 import Mathlib.Tactic.Linarith
@@ -10,6 +11,7 @@ import Mathlib.Tactic.Ring
 
 @[expose] public section
 
+open Function
 open scoped Matrix
 
 variable {n : ℕ}
@@ -71,6 +73,28 @@ theorem mem_lovasz_schrijver_N_iff
         IsLovaszSchrijverMatrix P Y ∧
           Y *ᵥ Pi.single 0 1 = homogenized_point x :=
   Iff.rfl
+
+private theorem isLovaszSchrijverMatrix_mono
+    {P Q : Set (Fin n → ℝ)}
+    (hPQ : P ⊆ Q)
+    {Y : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
+    (hY : IsLovaszSchrijverMatrix P Y) :
+    IsLovaszSchrijverMatrix Q Y := by
+  rw [isLovaszSchrijverMatrix_iff] at hY ⊢
+  rcases hY with ⟨h_symm, h0, hrest, hdiag⟩
+  refine ⟨h_symm, homogenizedCone_mono hPQ h0, ?_, hdiag⟩
+  intro i
+  rcases hrest i with ⟨hi, hdiff⟩
+  exact ⟨homogenizedCone_mono hPQ hi, homogenizedCone_mono hPQ hdiff⟩
+
+/-- The Lovász-Schrijver operator is monotone with respect to set inclusion. -/
+theorem lovasz_schrijver_N_mono :
+    Monotone (lovasz_schrijver_N : Set (Fin n → ℝ) → Set (Fin n → ℝ)) := by
+  intro P Q hPQ x hx
+  change x ∈ N(P) at hx
+  rw [mem_lovasz_schrijver_N_iff] at hx ⊢
+  rcases hx with ⟨Y, hY, hcol⟩
+  exact ⟨Y, isLovaszSchrijverMatrix_mono hPQ hY, hcol⟩
 
 /-- Membership in `N₊(P)` means admitting a positive-semidefinite lifted matrix with first column
 `(1, x)`. -/
@@ -237,6 +261,33 @@ theorem lovasz_schrijver_N_subset
     rw [hcol] at hY0
     exact mem_convexHull_of_homogenized_point_mem_homogenized_cone P hY0
   rwa [convexHull_eq_self.2 hP_convex] at hxHull
+
+/-- For a convex set `P`, the Lovász-Schrijver iterates form an antitone sequence in the subset
+order. -/
+theorem lovasz_schrijver_iterates_antitone
+    (P : Set (Fin n → ℝ))
+    (hP_convex : Convex ℝ P) :
+    Antitone (fun t : ℕ ↦ (lovasz_schrijver_N^[t]) P) :=
+  Monotone.antitone_iterate_of_map_le lovasz_schrijver_N_mono
+    (lovasz_schrijver_N_subset P hP_convex)
+
+/-- For a convex set `P`, every Lovász-Schrijver iterate remains contained in `P`. -/
+theorem lovasz_schrijver_iterate_subset_self
+    (P : Set (Fin n → ℝ))
+    (hP_convex : Convex ℝ P)
+    (t : ℕ) :
+    (lovasz_schrijver_N^[t]) P ⊆ P := by
+  simpa using lovasz_schrijver_iterates_antitone P hP_convex (Nat.zero_le t)
+
+/-- For a convex set `P`, the Lovász-Schrijver iterates form a descending chain
+`P ⊇ N(P) ⊇ N(N(P)) ⊇ ⋯`; equivalently,
+`(lovasz_schrijver_N^[t + 1]) P ⊆ (lovasz_schrijver_N^[t]) P` for every `t`. -/
+theorem lovasz_schrijver_iterates_descend
+    (P : Set (Fin n → ℝ))
+    (hP_convex : Convex ℝ P)
+    (t : ℕ) :
+    (lovasz_schrijver_N^[t + 1]) P ⊆ (lovasz_schrijver_N^[t]) P := by
+  simpa using lovasz_schrijver_iterates_antitone P hP_convex (Nat.le_succ t)
 
 namespace ReasLib.Optimization.IntegerProgramming
 

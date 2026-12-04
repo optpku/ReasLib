@@ -1,7 +1,11 @@
 module
 
+public import ReasLib.Analysis.Convex.Conjugate.Coordinate
+public import ReasLib.Analysis.Convex.RightScalarMultiple
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Data.EReal.Supremum
+public import ReasLib.Analysis.Convex.Conjugate.Indicator
+import ReasLib.Analysis.Convex.LinearImage
 
 /-!
 # Positive-scalar Fenchel conjugate identities
@@ -20,7 +24,7 @@ section Dual
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
-/-! Rescaling an algebraic dual vector by the reciprocal of a positive scalar. -/
+/-- Rescaling an algebraic dual vector by the reciprocal of a positive scalar. -/
 lemma erealDualPairing_eq_posMul_invSmulPairing
     (α : ℝ) (hα : 0 < α) (y : Module.Dual ℝ E) (x : E) :
     (y x : EReal) = (α : EReal) * ((((1 / α) • y) x : ℝ) : EReal) := by
@@ -33,7 +37,7 @@ lemma erealDualPairing_eq_posMul_invSmulPairing
           congr 1
           simp [LinearMap.smul_apply, smul_eq_mul, one_div, hα.ne']
 
-/-! Evaluation of a dual vector on a scaled vector factors through the scalar. -/
+/-- Evaluation of a dual vector on a scaled vector factors through the scalar. -/
 lemma erealDualPairing_smul_eq_posMulPairing
     (α : ℝ) (y : Module.Dual ℝ E) (x : E) :
     (y (α • x) : EReal) = (α : EReal) * (y x : EReal) := by
@@ -44,7 +48,7 @@ lemma erealDualPairing_smul_eq_posMulPairing
     _ = (α : EReal) * (y x : EReal) := by
           rw [EReal.coe_mul]
 
-/-! Inverse scalar reparametrization preserves the range of an `EReal`-valued function. -/
+/-- Inverse scalar reparametrization preserves the range of an `EReal`-valued function. -/
 lemma range_comp_invSmul (α : ℝ) (hα0 : α ≠ 0) (ψ : E → EReal) :
     Set.range (fun x : E ↦ ψ ((1 / α) • x)) = Set.range ψ := by
   ext z
@@ -127,7 +131,7 @@ theorem conjugate_function_pos_real_precomp_inv_smul
   -- After the substitution, the same positive-scalar supremum factorization finishes the proof.
   rw [hRange, hIntegrand, erealPosMul_sSup_range α hα]
 
-/-! The two positive-scaling identities for Fenchel conjugates as one conjunction. -/
+/-- The two positive-scaling identities for Fenchel conjugates as one conjunction. -/
 theorem conjugate_function_pos_real_scaling
     (f : E → EReal) (α : ℝ) (hα : 0 < α) :
     (conjugate_function (fun x ↦ (α : EReal) * f x) =
@@ -168,3 +172,152 @@ theorem conjugate_function_primal_pos_real_precomp_inv_smul
     congrFun (conjugate_function_pos_real_precomp_inv_smul f α hα) (toDualMap ℝ E y)
 
 end Primal
+
+namespace ERealConvex
+
+/-- The coordinate Fenchel conjugate of a positive scalar multiple of an extended-real
+function is the corresponding right scalar multiple of the conjugate. -/
+theorem fenchelConjugate_mul_eq_rightScalarMultiple {n : ℕ}
+    (f : (Fin n → ℝ) → EReal) (lam : ℝ) (hlam : 0 < lam) :
+    fenchelConjugate (fun x => (lam : EReal) * f x) =
+      rightScalarMultiple (fenchelConjugate f) lam := by
+  have hconv : ConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) (fenchelConjugate f) :=
+    (fenchelConjugate_closedConvex n f).2
+  funext p
+  rw [rightScalarMultiple_pos hconv hlam, fenchelConjugate_eq_conjugate_function,
+    fenchelConjugate_eq_conjugate_function, conjugate_function_pos_real_mul f lam hlam,
+    map_smul, one_div]
+
+open scoped Matrix Pointwise
+
+/-- Precomposing by inverse dilation with a nonzero scalar `lam` dilates the dual argument
+of the Fenchel conjugate by `lam`. -/
+lemma fenchelConjugate_precomp_inv_smul {n : ℕ} (f : (Fin n → ℝ) → EReal) {lam : ℝ}
+    (hlam : lam ≠ 0) :
+    fenchelConjugate (fun x => f (lam⁻¹ • x)) =
+      fun xStar => fenchelConjugate f (lam • xStar) := by
+  funext p
+  unfold fenchelConjugate
+  apply congrArg sSup
+  have hreparam := range_comp_invSmul lam hlam
+    (fun x : Fin n → ℝ => ((x ⬝ᵥ (lam • p) : ℝ) : EReal) - f x)
+  rw [← hreparam]
+  congr 1
+  funext x
+  rw [one_div, smul_dotProduct, dotProduct_smul, smul_smul, inv_mul_cancel₀ hlam, one_smul]
+
+/-- For a proper convex function and `lam ≥ 0`, conjugation interchanges pointwise
+scalar multiplication by `lam` and right scalar multiplication of the epigraph. -/
+theorem fenchelConjugate_scaling {n : ℕ} (f : (Fin n → ℝ) → EReal)
+    (hf : ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f) {lam : ℝ} (hlam : 0 ≤ lam) :
+    fenchelConjugate (fun x => ((lam : ℝ) : EReal) * f x) =
+        rightScalarMultiple (fenchelConjugate f) lam ∧
+      fenchelConjugate (rightScalarMultiple f lam) =
+        fun xStar => ((lam : ℝ) : EReal) * fenchelConjugate f xStar := by
+  classical
+  by_cases hzero : lam = 0
+  · subst hzero
+    have hzero_mul :
+        (fun x => ((0 : ℝ) : EReal) * f x) = fun _ => (0 : EReal) := by
+      funext x
+      simp
+    have hfinite_f : ∃ x, f x ≠ (⊤ : EReal) := by
+      rcases properConvexFunctionOn_exists_finite_point (n := n) (f := f) hf with ⟨x0, r0, hx0⟩
+      refine ⟨x0, ?_⟩
+      simp [hx0]
+    have hfinite_fstar : ∃ xStar, fenchelConjugate f xStar ≠ (⊤ : EReal) := by
+      have hfstar :
+          ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) (fenchelConjugate f) :=
+        proper_fenchelConjugate_of_proper (n := n) (f := f) hf
+      rcases properConvexFunctionOn_exists_finite_point (n := n) (f := fenchelConjugate f) hfstar with
+        ⟨x0, r0, hx0⟩
+      refine ⟨x0, ?_⟩
+      simp [hx0]
+    have hconvStar : ConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) (fenchelConjugate f) := by
+      exact (fenchelConjugate_closedConvex n f).2
+    have hconv : ConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f := hf.1
+    have hleft :
+        fenchelConjugate (fun x => ((0 : ℝ) : EReal) * f x) =
+          rightScalarMultiple (fenchelConjugate f) 0 := by
+      have hconst :
+          fenchelConjugate (fun _ : Fin n → ℝ => (0 : EReal)) =
+            extendedIndicator ({0} : Set (Fin n → ℝ)) :=
+        fenchelConjugate_const_zero (n := n)
+      have hright :
+          rightScalarMultiple (fenchelConjugate f) 0 =
+            extendedIndicator ({0} : Set (Fin n → ℝ)) :=
+        rightScalarMultiple_zero_eq_extendedIndicator (f := fenchelConjugate f) hconvStar hfinite_fstar
+      have hconst' :
+          fenchelConjugate (fun x => ((0 : ℝ) : EReal) * f x) =
+            extendedIndicator ({0} : Set (Fin n → ℝ)) := by
+        simpa [hzero_mul] using hconst
+      exact hconst'.trans hright.symm
+    have hright0 :
+        rightScalarMultiple f 0 = extendedIndicator ({0} : Set (Fin n → ℝ)) :=
+      rightScalarMultiple_zero_eq_extendedIndicator (f := f) hconv hfinite_f
+    have hstar0 :
+        fenchelConjugate (rightScalarMultiple f 0) = fun _ => (0 : EReal) := by
+      simpa [hright0] using (fenchelConjugate_indicator_zero (n := n))
+    have hmul0 :
+        (fun xStar => ((0 : ℝ) : EReal) * fenchelConjugate f xStar) = fun _ => (0 : EReal) := by
+      funext xStar
+      simp
+    have hright :
+        fenchelConjugate (rightScalarMultiple f 0) =
+          fun xStar => ((0 : ℝ) : EReal) * fenchelConjugate f xStar := by
+      simpa [hmul0] using hstar0
+    exact ⟨hleft, hright⟩
+  · have hne : lam ≠ 0 := hzero
+    have hpos : 0 < lam := lt_of_le_of_ne hlam (Ne.symm hne)
+    have hleft :
+        fenchelConjugate (fun x => ((lam : ℝ) : EReal) * f x) =
+          rightScalarMultiple (fenchelConjugate f) lam :=
+      fenchelConjugate_mul_eq_rightScalarMultiple f lam hpos
+    have hconv : ConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f := hf.1
+    have hconvStar : ConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) (fenchelConjugate f) := by
+      exact (fenchelConjugate_closedConvex n f).2
+    have hrightScalar :
+        rightScalarMultiple f lam = fun x => ((lam : ℝ) : EReal) * f (lam⁻¹ • x) := by
+      funext x
+      exact rightScalarMultiple_pos (f := f) (lam := lam) hconv hpos x
+    have hscale :
+        fenchelConjugate (rightScalarMultiple f lam) =
+          rightScalarMultiple (fenchelConjugate (fun x => f (lam⁻¹ • x))) lam := by
+      simpa [hrightScalar] using
+        (fenchelConjugate_mul_eq_rightScalarMultiple (fun x => f (lam⁻¹ • x)) lam hpos)
+    have hprecomp :
+        fenchelConjugate (fun x => f (lam⁻¹ • x)) =
+          fun xStar => fenchelConjugate f (lam • xStar) :=
+      fenchelConjugate_precomp_inv_smul (f := f) (lam := lam) hne
+    have hscale' :
+        fenchelConjugate (rightScalarMultiple f lam) =
+          rightScalarMultiple (fun xStar => fenchelConjugate f (lam • xStar)) lam := by
+      simpa [hprecomp] using hscale
+    have hconvPrecomp :
+        ConvexFunctionOn (Set.univ : Set (Fin n → ℝ))
+          (fun xStar => fenchelConjugate f (lam • xStar)) := by
+      let A : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
+        { toFun := fun x => lam • x
+          map_add' := by
+            intro x y
+            simp [smul_add]
+          map_smul' := by
+            intro t x
+            simp [smul_smul, mul_comm] }
+      simpa [A] using
+        (convexFunctionOn_precomp_linearMap (A := A) (g := fenchelConjugate f) hconvStar)
+    have hright :
+        rightScalarMultiple (fun xStar => fenchelConjugate f (lam • xStar)) lam =
+          fun xStar => ((lam : ℝ) : EReal) * fenchelConjugate f xStar := by
+      funext xStar
+      have hformula :=
+        rightScalarMultiple_pos
+          (f := fun xStar => fenchelConjugate f (lam • xStar)) (lam := lam) hconvPrecomp hpos xStar
+      simpa [smul_smul, mul_inv_cancel₀ hne] using hformula
+    have hrightFinal :
+        fenchelConjugate (rightScalarMultiple f lam) =
+          fun xStar => ((lam : ℝ) : EReal) * fenchelConjugate f xStar := by
+      simpa [hright] using hscale'
+    exact ⟨hleft, hrightFinal⟩
+
+end ERealConvex

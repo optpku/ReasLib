@@ -51,6 +51,35 @@ Riesz functional belongs to the continuous-dual subdifferential of that function
 
 open scoped RealInnerProductSpace
 
+/-- A vector is a subgradient of a real-valued function at `x` exactly when its affine
+support at `x` is a global lower bound for the function. -/
+theorem mem_innerProductSubdifferentialAt_iff_affine_support
+    {f : E → ℝ} {x v : E} :
+    v ∈ innerProductSubdifferentialAt f x ↔ ∀ y, f y ≥ f x + ⟪v, y - x⟫ := by
+  rw [mem_innerProductSubdifferentialAt_iff, mem_strongDualSubdifferential,
+    mem_subdifferential, is_subgradient_at_coe_iff]
+  simp only [ContinuousLinearMap.coe_coe, InnerProductSpace.toDualMap_apply_apply]
+
+/-- The set of attained norms of vectors whose Riesz functionals give global affine supports
+to `h` at zero. -/
+def subgradientNormsAtZero (h : E → ℝ) : Set ℝ :=
+  {t | ∃ v : E, (∀ y : E, h y ≥ h 0 + inner ℝ v y) ∧ ‖v‖ = t}
+
+/-- A real number belongs to the attained norm set exactly when it is the norm of a vector
+giving a global affine support to `h` at zero. -/
+theorem mem_subgradientNormsAtZero_iff (h : E → ℝ) (t : ℝ) :
+    t ∈ subgradientNormsAtZero h ↔
+      ∃ v : E, (∀ y : E, h y ≥ h 0 + inner ℝ v y) ∧ ‖v‖ = t :=
+  Iff.rfl
+
+/-- The attained norms of affine supports at zero form the norm image of the vector
+subdifferential at zero. -/
+theorem subgradientNormsAtZero_eq_image (h : E → ℝ) :
+    subgradientNormsAtZero h = (fun v : E ↦ ‖v‖) '' innerProductSubdifferentialAt h 0 := by
+  ext t
+  simp only [mem_subgradientNormsAtZero_iff, Set.mem_image,
+    mem_innerProductSubdifferentialAt_iff_affine_support, sub_zero]
+
 /-- The convex subdifferential consists of global affine supports at a finite function value. -/
 def finiteInnerProductSubdifferential (f : E → EReal) (point : E) : Set E :=
   {v | ⊥ < f point ∧ f point < ⊤ ∧

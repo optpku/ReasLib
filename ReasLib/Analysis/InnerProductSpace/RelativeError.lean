@@ -181,4 +181,31 @@ theorem norm_sub_le_three_mul_of_inner_pos_and_controls
       _ ≤ ‖u‖ + (1 + α) * ‖u‖ := hsum
       _ ≤ (3 * α) * ‖u‖ := by linarith only [hscale]
 
+/-- If `v` stays within `β * ‖u‖` of `u`, then the real inner product `⟪u, v⟫_ℝ`
+lies between `(1 - β) * ‖u‖ ^ 2` and `(1 + β) * ‖u‖ ^ 2`. -/
+theorem real_inner_bounds_of_norm_sub_le
+    (u v : E) (β : ℝ) (hclose : ‖v - u‖ ≤ β * ‖u‖) :
+    (1 - β) * ‖u‖ ^ 2 ≤ ⟪u, v⟫_ℝ ∧
+      ⟪u, v⟫_ℝ ≤ (1 + β) * ‖u‖ ^ 2 := by
+  -- Split `⟪u, v⟫` into the main norm square and the residual error term `⟪u, v - u⟫`.
+  have hcs : |⟪u, v - u⟫_ℝ| ≤ ‖u‖ * ‖v - u‖ := abs_real_inner_le_norm u (v - u)
+  have hmul : ‖u‖ * ‖v - u‖ ≤ β * ‖u‖ ^ 2 := by
+    have := mul_le_mul_of_nonneg_left hclose (norm_nonneg u)
+    nlinarith
+  have hupper_err : ⟪u, v - u⟫_ℝ ≤ β * ‖u‖ ^ 2 :=
+    (abs_le.mp hcs).2.trans hmul
+  have hlower_err : -β * ‖u‖ ^ 2 ≤ ⟪u, v - u⟫_ℝ := by
+    have hleft : -(‖u‖ * ‖v - u‖) ≤ ⟪u, v - u⟫_ℝ := (abs_le.mp hcs).1
+    have hneg : -(β * ‖u‖ ^ 2) ≤ -(‖u‖ * ‖v - u‖) := by
+      linarith
+    have : -β * ‖u‖ ^ 2 ≤ ⟪u, v - u⟫_ℝ := by
+      nlinarith
+    exact this
+  have hrewrite : ⟪u, v⟫_ℝ = ⟪u, v - u⟫_ℝ + ‖u‖ ^ 2 := by
+    calc
+      ⟪u, v⟫_ℝ = ⟪u, v - u + u⟫_ℝ := by rw [sub_add_cancel]
+      _ = ⟪u, v - u⟫_ℝ + ⟪u, u⟫_ℝ := by rw [inner_add_right]
+      _ = ⟪u, v - u⟫_ℝ + ‖u‖ ^ 2 := by rw [real_inner_self_eq_norm_sq]
+  constructor <;> nlinarith [hrewrite, hlower_err, hupper_err]
+
 end InnerProductSpace

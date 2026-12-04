@@ -2,6 +2,10 @@ module
 
 public import ReasLib.Probability.RandomWalk.ConductanceTransition
 public import ReasLib.Probability.Kernel.Matrix
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.MeasureTheory.Measure.Count
+public import Mathlib.Probability.Kernel.Irreducible
+import ReasLib.Probability.Kernel.Period
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
 public section
@@ -128,4 +132,54 @@ theorem conductanceKernel_isReversible
         (conductanceKernel_flow hC_finite hC_pos B A hB hA).symm
 
 end ConductanceReversibility
+
+namespace IsSimpleRandomWalk
+
+variable {p : E → E → ℝ≥0∞} {G : SimpleGraph E}
+
+/-- The one-step kernel of a simple random walk has positive singleton mass exactly along
+the edges of its graph. -/
+theorem kernel_singleton_pos_iff_adj (hWalk : IsSimpleRandomWalk p G) {x y : E} :
+    0 < discreteMatrixKernel p x {y} ↔ G.Adj x y := by
+  rw [discreteMatrixKernel_apply_singleton, hWalk.transition_eq x y, ENNReal.div_pos_iff]
+  by_cases hxy : G.Adj x y <;>
+    simp [simpleGraphWeights, hxy, ne_of_lt (hWalk.conductance_lt_top x)]
+
+/-- A graph walk gives positive singleton mass from its start to its end at the time equal
+to its length. -/
+theorem pos_kernel_pow_singleton_of_walk (hWalk : IsSimpleRandomWalk p G) {x y : E}
+    (w : G.Walk x y) :
+    0 < (discreteMatrixKernel p ^ w.length) x {y} := by
+  induction w with
+  | @nil x =>
+      exact (mem_positiveTransitionStepSet_iff _ x x 0).mp
+        (zero_mem_positiveTransitionStepSet_self _ x)
+  | @cons x y z hxy w ih =>
+      have hstep : 1 ∈ positiveTransitionStepSet (discreteMatrixKernel p) x y := by
+        rw [mem_positiveTransitionStepSet_iff, pow_one]
+        exact (hWalk.kernel_singleton_pos_iff_adj).2 hxy
+      have htail := (mem_positiveTransitionStepSet_iff _ y z w.length).mpr ih
+      have htotal := positiveTransitionStepSet_add_mem hstep htail
+      simpa only [mem_positiveTransitionStepSet_iff, SimpleGraph.Walk.length_cons, Nat.add_comm]
+        using htotal
+
+/-- If a vertex is reachable from another in the graph, the simple random walk has
+positive singleton mass between them at some time. -/
+theorem exists_pos_kernel_pow_singleton_of_reachable (hWalk : IsSimpleRandomWalk p G)
+    {x y : E} (hxy : G.Reachable x y) :
+    ∃ n : ℕ, 0 < (discreteMatrixKernel p ^ n) x {y} := by
+  obtain ⟨w⟩ := hxy
+  exact ⟨w.length, hWalk.pos_kernel_pow_singleton_of_walk w⟩
+
+/-- A simple random walk on a preconnected graph is irreducible with respect to
+counting measure. -/
+theorem isIrreducible_of_preconnected (hWalk : IsSimpleRandomWalk p G)
+    (hG : G.Preconnected) :
+    Kernel.IsIrreducible (Measure.count : Measure E) (discreteMatrixKernel p) where
+  irreducible A _ hA x := by
+    obtain ⟨y, hy⟩ := MeasureTheory.nonempty_of_measure_ne_zero (μ := Measure.count) hA.ne'
+    obtain ⟨n, hn⟩ := hWalk.exists_pos_kernel_pow_singleton_of_reachable (hG x y)
+    exact ⟨n, hn.trans_le (measure_mono (Set.singleton_subset_iff.mpr hy))⟩
+
+end IsSimpleRandomWalk
 end ProbabilityTheory

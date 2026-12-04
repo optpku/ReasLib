@@ -59,6 +59,23 @@ theorem max (hf : f.Subadditive) (hg : g.Subadditive) :
       _ ≤ Max.max (f u) (g u) + Max.max (f v) (g v) :=
         add_le_add (le_max_right _ _) (le_max_right _ _)
 
+/-- If a strictly positive weighted sum of two subadditive functions is additive at a pair,
+then each function is additive at that pair. -/
+theorem add_eq_of_pos_combo (hf : f.Subadditive) (hg : g.Subadditive)
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x y : E}
+    (h : (a * f x + b * g x) + (a * f y + b * g y) =
+      a * f (x + y) + b * g (x + y)) :
+    f x + f y = f (x + y) ∧ g x + g y = g (x + y) := by
+  have hf_le := hf x y
+  have hg_le := hg x y
+  have hf_scaled := mul_le_mul_of_nonneg_left hf_le ha.le
+  have hg_scaled := mul_le_mul_of_nonneg_left hg_le hb.le
+  have hf_eq : a * (f x + f y) = a * f (x + y) := by
+    linarith only [h, hf_scaled, hg_scaled]
+  have hg_eq : b * (g x + g y) = b * g (x + y) := by
+    linarith only [h, hf_scaled, hg_scaled]
+  exact ⟨mul_left_cancel₀ ha.ne' hf_eq, mul_left_cancel₀ hb.ne' hg_eq⟩
+
 end Subadditive
 
 /-- A real-valued map is positively homogeneous when positive scalar multiplication scales its values:

@@ -84,45 +84,6 @@ private lemma sumAdjacent_le_two_range (a : ℕ → ℝ) (K : ℕ) (hK : 2 ≤ K
   rw [Finset.sum_add_distrib, hshift, hrangeSplit]
   linarith [ha 0]
 
-/-- Restricting a product integral with a finite
-uniform first coordinate is bounded by the uniform average of its sections. -/
-private lemma setLIntegral_uniform_le_sum
-    (K : ℕ) (hK : 2 ≤ K) (S : Set Ω) (g : ℕ × Ω → ℝ≥0∞) :
-    ∫⁻ output in Set.univ ×ˢ S, g output ∂measure K hK ℙ ≤
-      (∑ k ∈ Finset.Icc 1 (K - 1), ∫⁻ ω in S, g (k, ω) ∂ℙ) /
-        (Finset.Icc 1 (K - 1)).card := by
-  -- Tonelli's inequality reduces the restricted product integral to sections.
-  let s := Finset.Icc 1 (K - 1)
-  let p := indexLaw K hK
-  change (∫⁻ output in Set.univ ×ˢ S, g output ∂p.toMeasure.prod ℙ) ≤ _
-  rw [← Measure.prod_restrict]
-  calc
-    (∫⁻ output, g output ∂
-        (p.toMeasure.restrict Set.univ).prod (ℙ.restrict S)) ≤
-        ∫⁻ k in Set.univ, ∫⁻ ω in S, g (k, ω) ∂ℙ ∂p.toMeasure :=
-      lintegral_prod_le g
-    _ = ∑' k, (∫⁻ ω in S, g (k, ω) ∂ℙ) * p.toMeasure {k} := by
-      rw [Measure.restrict_univ, lintegral_countable']
-    _ = ∑ k ∈ s, (∫⁻ ω in S, g (k, ω) ∂ℙ) * (s.card : ℝ≥0∞)⁻¹ := by
-      have hp (k : ℕ) :
-          p.toMeasure {k} =
-            if k ∈ s then (s.card : ℝ≥0∞)⁻¹ else 0 := by
-        rw [PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)]
-        change (PMF.uniformOfFinset s _) k = _
-        by_cases hk : k ∈ s
-        · simp only [PMF.uniformOfFinset_apply, if_pos hk]
-        · simp only [PMF.uniformOfFinset_apply, if_neg hk]
-      simp_rw [hp]
-      rw [tsum_eq_sum (s := s)]
-      · apply Finset.sum_congr rfl
-        intro k hk
-        rw [if_pos hk]
-      · intro k hk
-        rw [if_neg hk, mul_zero]
-    _ = (∑ k ∈ Finset.Icc 1 (K - 1), ∫⁻ ω in S, g (k, ω) ∂ℙ) /
-        (Finset.Icc 1 (K - 1)).card := by
-      rw [ENNReal.div_eq_inv_mul, mul_comm, Finset.sum_mul]
-
 /-- On survival through `K`, a fixed residual is
 bounded by the adjacent step and estimator-error energies. -/
 private lemma residualSq_le_of_survival
@@ -421,7 +382,7 @@ private lemma survivalRestrictedResidualLIntegral_le
           params.multiplierBound) oracle.noiseLevel
           (Base.initialStepBound h params) (Base.errorStepConstant h params)) :=
         ENNReal.ofReal_le_ofReal hrealSum
-  have huniform := setLIntegral_uniform_le_sum (ℙ := ℙ) K hK S
+  have huniform := setLIntegral_le_uniformAverage (ℙ := ℙ) K hK S
     (fun output ↦ ENNReal.ofReal
       (KKT.residual f c (point run output) (multiplier run output) ^ 2))
   have hcard : (Finset.Icc 1 (K - 1)).card = K - 1 := by

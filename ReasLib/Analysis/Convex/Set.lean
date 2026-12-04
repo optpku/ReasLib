@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.Convex.Hull
+
 import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Tactic.NormNum
@@ -309,3 +311,11 @@ theorem Convex.upper_set_of_le {C1 : Set E} (hC1 : Convex ℝ C1) :
   rw [heq]
   exact hC1.add (convex_Ici 0)
 end
+
+/-- A real linear map sends the convex hull of an indexed union to the convex
+hull of the union of the images. -/
+theorem LinearMap.image_convexHull_iUnion {ι E F : Type*}
+    [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
+    (f : E →ₗ[ℝ] F) (C : ι → Set E) :
+    f '' (convexHull ℝ (⋃ i, C i)) = convexHull ℝ (⋃ i, f '' C i) := by
+  rw [f.image_convexHull, Set.image_iUnion]

@@ -6,6 +6,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.List.TFAE
 public import ReasLib.Analysis.Convex.RelativeInterior
 public import ReasLib.Analysis.Convex.Segment
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -132,6 +134,23 @@ public theorem Convex.mem_interior_of_add_smul_sub_mem {C : Set E} (hC_convex : 
     rwa [hline] at hmem
   exact hC_convex.openSegment_interior_self_subset_interior hv hw hu_open
 
+/-- For `x ∈ L` in a convex set, if extrapolating from `x` past `z` by a positive step
+lands in the interior of `L`, then `z` is interior. -/
+public theorem Convex.mem_interior_of_add_smul_sub_mem_interior
+    {L : Set E} (hLconv : Convex ℝ L) {x z : E} (hx : x ∈ L)
+    {δ : ℝ} (hδ : 0 < δ)
+    (hpush : z + δ • (z - x) ∈ interior L) :
+    z ∈ interior L := by
+  have hone : 0 < 1 + δ := by
+    linarith
+  have hweight0 : 0 < 1 / (1 + δ) := one_div_pos.mpr hone
+  have hweight1 : 0 ≤ δ / (1 + δ) := div_nonneg hδ.le hone.le
+  have hweights : 1 / (1 + δ) + δ / (1 + δ) = 1 := by
+    field_simp [hone.ne']
+  -- Express `z` as a strict convex combination of the pushed point and `x`.
+  rw [eq_convexCombo_pushOff x z hδ]
+  exact hLconv.combo_interior_self_mem_interior hpush hx hweight0 hweight1 hweights
+
 end ContinuousConstSMul
 
 open Set
@@ -183,6 +202,33 @@ section NormedSpace
 open scoped Pointwise
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- A continuous open linear map between real normed spaces sends the interior of a convex
+set with nonempty interior onto the interior of its image. -/
+public theorem Convex.interior_image_eq_image_interior_of_isOpenMap
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {C : Set E}
+    (hC : Convex ℝ C) (hC_int : (interior C).Nonempty) (f : E →ₗ[ℝ] F)
+    (hf_cont : Continuous f) (hf_open : IsOpenMap f) :
+    interior (f '' C) = f '' interior C := by
+  have h_image_open : IsOpen (f '' interior C) := hf_open _ isOpen_interior
+  have h_subset := hf_open.image_interior_subset C
+  have h_image_int : (interior (f '' C)).Nonempty := (hC_int.image f).mono h_subset
+  have h_density : closure (f '' C) = closure (f '' interior C) := calc
+    closure (f '' C) = closure (f '' closure C) := (closure_image_closure hf_cont).symm
+    _ = closure (f '' closure (interior C)) := by
+      rw [hC.closure_interior_eq_closure_of_nonempty_interior hC_int]
+    _ = closure (f '' interior C) := closure_image_closure hf_cont
+  have h_image_interior_int : (interior (f '' interior C)).Nonempty := by
+    rw [h_image_open.interior_eq]
+    exact hC_int.image f
+  calc
+    interior (f '' C) = interior (closure (f '' C)) :=
+      ((hC.linear_image f).interior_closure_eq_interior_of_nonempty_interior h_image_int).symm
+    _ = interior (closure (f '' interior C)) := congrArg interior h_density
+    _ = interior (f '' interior C) :=
+      (hC.interior.linear_image f).interior_closure_eq_interior_of_nonempty_interior
+        h_image_interior_int
+    _ = f '' interior C := h_image_open.interior_eq
 
 /-- If a convex subset of a real normed space contains zero and has nonempty
 interior, the interior of its convex-cone hull is the convex-cone hull of its
@@ -387,6 +433,19 @@ public theorem exists_pos_add_smul_mem_of_mem_interior {C : Set E} {z : E}
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hδ)]
   exact half_lt_self hδ
 
+/-- A single positive step along two directions stays inside the respective open sets
+when both base points belong to those sets. -/
+public theorem exists_pos_add_smul_mem_prod_of_isOpen
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {C : Set E} {D : Set F} (hC_open : IsOpen C) (hD_open : IsOpen D)
+    {u : E} {v : F} (hu : u ∈ C) (hv : v ∈ D) (u' : E) (v' : F) :
+    ∃ ρ : ℝ, 0 < ρ ∧ u + ρ • u' ∈ C ∧ v + ρ • v' ∈ D := by
+  have hInterior : (u, v) ∈ interior (C ×ˢ D) := by
+    rw [(hC_open.prod hD_open).interior_eq]
+    exact ⟨hu, hv⟩
+  obtain ⟨ρ, hρ, hStep⟩ := exists_pos_add_smul_mem_of_mem_interior hInterior (u', v')
+  exact ⟨ρ, hρ, hStep.1, hStep.2⟩
+
 /-- An interior point of a set in a real normed space is a strict convex combination of
 a distinct anchor and a point obtained by extrapolating away from that anchor inside the set. -/
 public theorem exists_strict_convexCombination_of_mem_interior {C : Set E} {x x₀ : E}
@@ -418,3 +477,75 @@ public theorem Convex.mem_interior_iff_forall_exists_pos_add_smul_mem [FiniteDim
   exact hC.mem_interior_of_add_smul_sub_mem hv hw hε
 
 end DirectionalInterior
+
+/-- In a finite-dimensional Hausdorff real topological vector space, a convex set contains the
+origin in its interior iff every vector has a strictly positive scalar multiple in the set. -/
+public theorem section14_zero_mem_interior_iff_forall_exists_pos_smul_mem
+    {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+    [FiniteDimensional ℝ E] [T2Space E]
+    {C : Set E} (hCconv : Convex ℝ C) :
+    (0 : E) ∈ interior C ↔ ∀ y : E, ∃ ε : ℝ, 0 < ε ∧ ε • y ∈ C := by
+  classical
+  let n : Nat := Module.finrank ℝ E
+  let e : E ≃L[ℝ] EuclideanSpace Real (Fin n) :=
+    ContinuousLinearEquiv.ofFinrankEq (𝕜 := ℝ) (E := E) (F := EuclideanSpace Real (Fin n))
+      (by
+        simp [n])
+  have h0 :
+      (0 : E) ∈ interior C ↔ (0 : EuclideanSpace Real (Fin n)) ∈ interior (e '' C) := by
+    have hpre :
+        e.toHomeomorph ⁻¹' interior (e '' C) = interior C := by
+      simpa [Set.preimage_image_eq C e.injective] using
+        (e.toHomeomorph.preimage_interior (s := e '' C))
+    constructor
+    · intro h
+      have : (0 : E) ∈ e.toHomeomorph ⁻¹' interior (e '' C) := by
+        rw [hpre]
+        exact h
+      simpa [Set.mem_preimage, e.map_zero] using this
+    · intro h
+      have : (0 : E) ∈ e.toHomeomorph ⁻¹' interior (e '' C) := by
+        simpa [Set.mem_preimage, e.map_zero] using h
+      rw [← hpre]
+      exact this
+  have hconv_im : Convex ℝ (e '' C) := by
+    simpa [Set.image_image] using hCconv.linear_image (e : E →ₗ[ℝ] EuclideanSpace Real (Fin n))
+  -- Apply the directional criterion in the Euclidean model.
+  have hEuclid :
+      (0 : EuclideanSpace Real (Fin n)) ∈ interior (e '' C) ↔
+        ∀ y : EuclideanSpace Real (Fin n), ∃ ε > (0 : Real),
+          (0 : EuclideanSpace Real (Fin n)) + ε • y ∈ e '' C :=
+    hconv_im.mem_interior_iff_forall_exists_pos_add_smul_mem
+  have hEuclid' :
+      (0 : EuclideanSpace Real (Fin n)) ∈ interior (e '' C) ↔
+        ∀ y : EuclideanSpace Real (Fin n), ∃ ε > (0 : Real), ε • y ∈ e '' C := by
+    simpa using hEuclid
+  have hscale :
+      (∀ y : EuclideanSpace Real (Fin n), ∃ ε > (0 : Real), ε • y ∈ e '' C) ↔
+        (∀ y : E, ∃ ε > (0 : Real), ε • y ∈ C) := by
+    constructor
+    · intro h y
+      rcases h (e y) with ⟨ε, hε, hmem⟩
+      rcases hmem with ⟨x, hxC, hxEq⟩
+      have : x = ε • y := by
+        apply e.injective
+        simpa [e.map_smul] using hxEq
+      subst this
+      exact ⟨ε, hε, hxC⟩
+    · intro h y
+      rcases h (e.symm y) with ⟨ε, hε, hyC⟩
+      refine ⟨ε, hε, ?_⟩
+      refine ⟨ε • e.symm y, hyC, ?_⟩
+      simp [e.map_smul]
+  constructor
+  · intro h0E
+    have h0F : (0 : EuclideanSpace Real (Fin n)) ∈ interior (e '' C) := (h0.1 h0E)
+    have hF : ∀ y : EuclideanSpace Real (Fin n), ∃ ε > (0 : Real), ε • y ∈ e '' C :=
+      (hEuclid'.1 h0F)
+    simpa using (hscale.1 hF)
+  · intro hE
+    have hF : ∀ y : EuclideanSpace Real (Fin n), ∃ ε > (0 : Real), ε • y ∈ e '' C :=
+      (hscale.2 (by simpa using hE))
+    have h0F : (0 : EuclideanSpace Real (Fin n)) ∈ interior (e '' C) := hEuclid'.2 hF
+    exact h0.2 h0F

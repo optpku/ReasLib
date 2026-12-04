@@ -7,7 +7,20 @@ public section
 
 open InnerProductSpace
 
+/-- The canonical embedding of `ℝ` into `EuclideanSpace ℝ (Fin 1)`. -/
+@[expose] noncomputable def realToEuclidean1 : ℝ → EuclideanSpace ℝ (Fin 1) :=
+  fun t ↦ EuclideanSpace.single 0 t
+
+/-- Read the unique coordinate of `EuclideanSpace ℝ (Fin 1)`. -/
+@[expose] def euclidean1ToReal : EuclideanSpace ℝ (Fin 1) → ℝ := fun x ↦ x 0
+
 namespace EuclideanSpace.Scalar
+
+/-- The canonical embedding `ℝ → ℝ¹` is continuous. -/
+lemma continuous_realToEuclidean1 : Continuous realToEuclidean1 := by
+  refine (isometry_iff_dist_eq.mpr ?_ : Isometry realToEuclidean1).continuous
+  intro x y
+  exact PiLp.dist_single_same (p := 2) (β := fun _ : Fin 1 => ℝ) 0 x y
 
 /-- The canonical continuous linear equivalence between the scalar Euclidean space and `ℝ`. -/
 noncomputable abbrev equiv : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=

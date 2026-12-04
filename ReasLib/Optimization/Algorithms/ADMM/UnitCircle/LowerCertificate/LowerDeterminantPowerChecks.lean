@@ -1100,6 +1100,24 @@ theorem lowerPowerCoefficients504To511 : ∀ i : Fin 8,
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 5000000 in
+/-- Exact integer power coefficient computation through the certified two-level Chebyshev
+cache gives the lower determinant's scaled stored power numerator at degree 512. -/
+theorem lowerCachedPowerCoefficient512 : ∀ i : Fin 1,
+    lowerCachedLeftCoefficient (i.val + 512) =
+      lowerRightCoefficient (i.val + 512) := by
+  decide +kernel
+
+/-- By cache correctness, the integer power coefficient of the lower determinant's
+weighted first-kind Chebyshev expansion equals the scaled stored power numerator at
+degree 512. -/
+theorem lowerPowerCoefficient512 : ∀ i : Fin 1,
+    lowerLeftCoefficient (i.val + 512) = lowerRightCoefficient (i.val + 512) := by
+  intro i
+  rw [← lowerCachedLeftCoefficient_eq]
+  exact lowerCachedPowerCoefficient512 i
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 /-- Exact integer power coefficients computed through the certified two-level Chebyshev cache
 equal the lower determinant's scaled stored power numerators at degrees 256 through 263. -/
 theorem lowerCachedPowerCoefficients256To263 : ∀ i : Fin 8,
@@ -1115,5 +1133,241 @@ theorem lowerPowerCoefficients256To263 : ∀ i : Fin 8,
   intro i
   exact (lowerCachedLeftCoefficient_eq (i.val + 256)).symm.trans
     (lowerCachedPowerCoefficients256To263 i)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
+/-- Exact integer power coefficients computed through the certified two-level Chebyshev cache
+equal the lower determinant's scaled stored power numerators at degrees 120 through 127. -/
+theorem lowerCachedPowerCoefficients120To127 : ∀ i : Fin 8,
+    lowerCachedLeftCoefficient (i.val + 120) =
+      lowerRightCoefficient (i.val + 120) := by
+  decide +kernel
+
+/-- By cache correctness, the integer power coefficients of the lower determinant's weighted
+first-kind Chebyshev expansion equal the scaled stored power numerators at degrees 120 through 127. -/
+theorem lowerPowerCoefficients120To127 : ∀ i : Fin 8,
+    lowerLeftCoefficient (i.val + 120) = lowerRightCoefficient (i.val + 120) := by
+  intro i
+  exact (lowerCachedLeftCoefficient_eq (i.val + 120)).symm.trans
+    (lowerCachedPowerCoefficients120To127 i)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
+/-- Exact integer power coefficients computed through the certified two-level Chebyshev cache
+equal the lower determinant's scaled stored power numerators at degrees 464 through 471. -/
+theorem lowerCachedPowerCoefficients464To471 : ∀ i : Fin 8,
+    lowerCachedLeftCoefficient (i.val + 464) =
+      lowerRightCoefficient (i.val + 464) := by
+  decide +kernel
+
+/-- By cache correctness, the integer power coefficients of the lower determinant's weighted
+first-kind Chebyshev expansion equal the scaled stored power numerators at degrees 464 through 471. -/
+theorem lowerPowerCoefficients464To471 : ∀ i : Fin 8,
+    lowerLeftCoefficient (i.val + 464) = lowerRightCoefficient (i.val + 464) := by
+  intro i
+  exact (lowerCachedLeftCoefficient_eq (i.val + 464)).symm.trans
+    (lowerCachedPowerCoefficients464To471 i)
+
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
+/-- The integer power coefficients of the lower determinant's weighted first-kind
+Chebyshev expansion equal the scaled stored power numerators at degrees 0 through 512. -/
+theorem lowerPowerCoefficients_eq : ∀ i : Fin 513,
+    lowerLeftCoefficient i = lowerRightCoefficient i := by
+  intro i
+  by_cases h0 : i.val < 8
+  · simpa only [Nat.add_zero] using lowerPowerCoefficients0To7 ⟨i.val, h0⟩
+  by_cases h1 : i.val < 16
+  · have he := lowerPowerCoefficients8To15 ⟨i.val - 8, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 8 ≤ i.val by omega)] using he
+  by_cases h2 : i.val < 24
+  · have he := lowerPowerCoefficients16To23 ⟨i.val - 16, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 16 ≤ i.val by omega)] using he
+  by_cases h3 : i.val < 32
+  · have he := lowerPowerCoefficients24To31 ⟨i.val - 24, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 24 ≤ i.val by omega)] using he
+  by_cases h4 : i.val < 40
+  · have he := lowerPowerCoefficients32To39 ⟨i.val - 32, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 32 ≤ i.val by omega)] using he
+  by_cases h5 : i.val < 48
+  · have he := lowerPowerCoefficients40To47 ⟨i.val - 40, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 40 ≤ i.val by omega)] using he
+  by_cases h6 : i.val < 56
+  · have he := lowerPowerCoefficients48To55 ⟨i.val - 48, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 48 ≤ i.val by omega)] using he
+  by_cases h7 : i.val < 64
+  · have he := lowerPowerCoefficients56To63 ⟨i.val - 56, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 56 ≤ i.val by omega)] using he
+  by_cases h8 : i.val < 72
+  · have he := lowerPowerCoefficients64To71 ⟨i.val - 64, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 64 ≤ i.val by omega)] using he
+  by_cases h9 : i.val < 80
+  · have he := lowerPowerCoefficients72To79 ⟨i.val - 72, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 72 ≤ i.val by omega)] using he
+  by_cases h10 : i.val < 88
+  · have he := lowerPowerCoefficients80To87 ⟨i.val - 80, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 80 ≤ i.val by omega)] using he
+  by_cases h11 : i.val < 96
+  · have he := lowerPowerCoefficients88To95 ⟨i.val - 88, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 88 ≤ i.val by omega)] using he
+  by_cases h12 : i.val < 104
+  · have he := lowerPowerCoefficients96To103 ⟨i.val - 96, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 96 ≤ i.val by omega)] using he
+  by_cases h13 : i.val < 112
+  · have he := lowerPowerCoefficients104To111 ⟨i.val - 104, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 104 ≤ i.val by omega)] using he
+  by_cases h14 : i.val < 120
+  · have he := lowerPowerCoefficients112To119 ⟨i.val - 112, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 112 ≤ i.val by omega)] using he
+  by_cases h15 : i.val < 128
+  · have he := lowerPowerCoefficients120To127 ⟨i.val - 120, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 120 ≤ i.val by omega)] using he
+  by_cases h16 : i.val < 136
+  · have he := lowerPowerCoefficients128To135 ⟨i.val - 128, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 128 ≤ i.val by omega)] using he
+  by_cases h17 : i.val < 144
+  · have he := lowerPowerCoefficients136To143 ⟨i.val - 136, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 136 ≤ i.val by omega)] using he
+  by_cases h18 : i.val < 152
+  · have he := lowerPowerCoefficients144To151 ⟨i.val - 144, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 144 ≤ i.val by omega)] using he
+  by_cases h19 : i.val < 160
+  · have he := lowerPowerCoefficients152To159 ⟨i.val - 152, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 152 ≤ i.val by omega)] using he
+  by_cases h20 : i.val < 168
+  · have he := lowerPowerCoefficients160To167 ⟨i.val - 160, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 160 ≤ i.val by omega)] using he
+  by_cases h21 : i.val < 176
+  · have he := lowerPowerCoefficients168To175 ⟨i.val - 168, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 168 ≤ i.val by omega)] using he
+  by_cases h22 : i.val < 184
+  · have he := lowerPowerCoefficients176To183 ⟨i.val - 176, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 176 ≤ i.val by omega)] using he
+  by_cases h23 : i.val < 192
+  · have he := lowerPowerCoefficients184To191 ⟨i.val - 184, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 184 ≤ i.val by omega)] using he
+  by_cases h24 : i.val < 200
+  · have he := lowerPowerCoefficients192To199 ⟨i.val - 192, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 192 ≤ i.val by omega)] using he
+  by_cases h25 : i.val < 208
+  · have he := lowerPowerCoefficients200To207 ⟨i.val - 200, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 200 ≤ i.val by omega)] using he
+  by_cases h26 : i.val < 216
+  · have he := lowerPowerCoefficients208To215 ⟨i.val - 208, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 208 ≤ i.val by omega)] using he
+  by_cases h27 : i.val < 224
+  · have he := lowerPowerCoefficients216To223 ⟨i.val - 216, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 216 ≤ i.val by omega)] using he
+  by_cases h28 : i.val < 232
+  · have he := lowerPowerCoefficients224To231 ⟨i.val - 224, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 224 ≤ i.val by omega)] using he
+  by_cases h29 : i.val < 240
+  · have he := lowerPowerCoefficients232To239 ⟨i.val - 232, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 232 ≤ i.val by omega)] using he
+  by_cases h30 : i.val < 248
+  · have he := lowerPowerCoefficients240To247 ⟨i.val - 240, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 240 ≤ i.val by omega)] using he
+  by_cases h31 : i.val < 256
+  · have he := lowerPowerCoefficients248To255 ⟨i.val - 248, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 248 ≤ i.val by omega)] using he
+  by_cases h32 : i.val < 264
+  · have he := lowerPowerCoefficients256To263 ⟨i.val - 256, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 256 ≤ i.val by omega)] using he
+  by_cases h33 : i.val < 272
+  · have he := lowerPowerCoefficients264To271 ⟨i.val - 264, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 264 ≤ i.val by omega)] using he
+  by_cases h34 : i.val < 280
+  · have he := lowerPowerCoefficients272To279 ⟨i.val - 272, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 272 ≤ i.val by omega)] using he
+  by_cases h35 : i.val < 288
+  · have he := lowerPowerCoefficients280To287 ⟨i.val - 280, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 280 ≤ i.val by omega)] using he
+  by_cases h36 : i.val < 296
+  · have he := lowerPowerCoefficients288To295 ⟨i.val - 288, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 288 ≤ i.val by omega)] using he
+  by_cases h37 : i.val < 304
+  · have he := lowerPowerCoefficients296To303 ⟨i.val - 296, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 296 ≤ i.val by omega)] using he
+  by_cases h38 : i.val < 312
+  · have he := lowerPowerCoefficients304To311 ⟨i.val - 304, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 304 ≤ i.val by omega)] using he
+  by_cases h39 : i.val < 320
+  · have he := lowerPowerCoefficients312To319 ⟨i.val - 312, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 312 ≤ i.val by omega)] using he
+  by_cases h40 : i.val < 328
+  · have he := lowerPowerCoefficients320To327 ⟨i.val - 320, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 320 ≤ i.val by omega)] using he
+  by_cases h41 : i.val < 336
+  · have he := lowerPowerCoefficients328To335 ⟨i.val - 328, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 328 ≤ i.val by omega)] using he
+  by_cases h42 : i.val < 344
+  · have he := lowerPowerCoefficients336To343 ⟨i.val - 336, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 336 ≤ i.val by omega)] using he
+  by_cases h43 : i.val < 352
+  · have he := lowerPowerCoefficients344To351 ⟨i.val - 344, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 344 ≤ i.val by omega)] using he
+  by_cases h44 : i.val < 360
+  · have he := lowerPowerCoefficients352To359 ⟨i.val - 352, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 352 ≤ i.val by omega)] using he
+  by_cases h45 : i.val < 368
+  · have he := lowerPowerCoefficients360To367 ⟨i.val - 360, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 360 ≤ i.val by omega)] using he
+  by_cases h46 : i.val < 376
+  · have he := lowerPowerCoefficients368To375 ⟨i.val - 368, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 368 ≤ i.val by omega)] using he
+  by_cases h47 : i.val < 384
+  · have he := lowerPowerCoefficients376To383 ⟨i.val - 376, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 376 ≤ i.val by omega)] using he
+  by_cases h48 : i.val < 392
+  · have he := lowerPowerCoefficients384To391 ⟨i.val - 384, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 384 ≤ i.val by omega)] using he
+  by_cases h49 : i.val < 400
+  · have he := lowerPowerCoefficients392To399 ⟨i.val - 392, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 392 ≤ i.val by omega)] using he
+  by_cases h50 : i.val < 408
+  · have he := lowerPowerCoefficients400To407 ⟨i.val - 400, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 400 ≤ i.val by omega)] using he
+  by_cases h51 : i.val < 416
+  · have he := lowerPowerCoefficients408To415 ⟨i.val - 408, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 408 ≤ i.val by omega)] using he
+  by_cases h52 : i.val < 424
+  · have he := lowerPowerCoefficients416To423 ⟨i.val - 416, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 416 ≤ i.val by omega)] using he
+  by_cases h53 : i.val < 432
+  · have he := lowerPowerCoefficients424To431 ⟨i.val - 424, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 424 ≤ i.val by omega)] using he
+  by_cases h54 : i.val < 440
+  · have he := lowerPowerCoefficients432To439 ⟨i.val - 432, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 432 ≤ i.val by omega)] using he
+  by_cases h55 : i.val < 448
+  · have he := lowerPowerCoefficients440To447 ⟨i.val - 440, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 440 ≤ i.val by omega)] using he
+  by_cases h56 : i.val < 456
+  · have he := lowerPowerCoefficients448To455 ⟨i.val - 448, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 448 ≤ i.val by omega)] using he
+  by_cases h57 : i.val < 464
+  · have he := lowerPowerCoefficients456To463 ⟨i.val - 456, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 456 ≤ i.val by omega)] using he
+  by_cases h58 : i.val < 472
+  · have he := lowerPowerCoefficients464To471 ⟨i.val - 464, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 464 ≤ i.val by omega)] using he
+  by_cases h59 : i.val < 480
+  · have he := lowerPowerCoefficients472To479 ⟨i.val - 472, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 472 ≤ i.val by omega)] using he
+  by_cases h60 : i.val < 488
+  · have he := lowerPowerCoefficients480To487 ⟨i.val - 480, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 480 ≤ i.val by omega)] using he
+  by_cases h61 : i.val < 496
+  · have he := lowerPowerCoefficients488To495 ⟨i.val - 488, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 488 ≤ i.val by omega)] using he
+  by_cases h62 : i.val < 504
+  · have he := lowerPowerCoefficients496To503 ⟨i.val - 496, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 496 ≤ i.val by omega)] using he
+  by_cases h63 : i.val < 512
+  · have he := lowerPowerCoefficients504To511 ⟨i.val - 504, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 504 ≤ i.val by omega)] using he
+  have he := lowerPowerCoefficient512 ⟨i.val - 512, by omega⟩
+  simpa only [Nat.sub_add_cancel (show 512 ≤ i.val by omega)] using he
 
 end ADMM.UnitCircle.LowerCertificate.DeterminantPolynomial

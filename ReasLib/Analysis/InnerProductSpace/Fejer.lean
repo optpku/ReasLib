@@ -1,9 +1,11 @@
 module
 
+public import ReasLib.Analysis.Convex.ClosedConvexHull
 public import ReasLib.Analysis.MetricSpace.Fejer
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
 import ReasLib.Analysis.InnerProductSpace.Opial
 import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
+import ReasLib.Analysis.MetricSpace.Bounded
 public import ReasLib.Analysis.InnerProductSpace.WeakTopology
 public import ReasLib.Analysis.Normed.Fejer
 public import ReasLib.Topology.Sequences
@@ -11,9 +13,12 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -416,5 +421,295 @@ theorem UniformQuasiFejerMonotone.exists_tendsto_weakly_of_cluster_mem
       HasSubsequenceTendstoTo (fun n ↦ toWeakSpace ℝ H (x n)) (toWeakSpace ℝ H z) → z ∈ C) :
     ∃ z ∈ C, Tendsto (fun n ↦ toWeakSpace ℝ H (x n)) atTop (𝓝 (toWeakSpace ℝ H z)) :=
   opial_lemma hC x (fun _ hz ↦ hquasi.norm_tendsto hz) hcluster
+
+end
+
+section
+
+open ReasLib.Analysis.Convex
+
+variable {H : Type u} [NormedAddCommGroup H]
+
+/-- A sequence with an eventual uniform norm bound has bounded range, since its finite prefix
+is bounded. -/
+private lemma bounded_range_of_eventually_norm_le
+    {x : ℕ → H} {R : ℝ} (hR : ∀ᶠ n in atTop, ‖x n‖ ≤ R) :
+    Bornology.IsBounded (Set.range x) := by
+  rw [eventually_atTop] at hR
+  rcases hR with ⟨N, hN⟩
+  let s₀ : Set H := {y | ∃ n < N, x n = y}
+  let s₁ : Set H := Set.range fun n : ℕ ↦ x (n + N)
+  have hs₀_finite : s₀.Finite := by
+    classical
+    have hs₀_eq : s₀ = x '' {n : ℕ | n < N} := by
+      ext y
+      constructor
+      · rintro ⟨n, hn, rfl⟩
+        exact ⟨n, hn, rfl⟩
+      · rintro ⟨n, hn, rfl⟩
+        exact ⟨n, hn, rfl⟩
+    rw [hs₀_eq]
+    exact (Set.finite_lt_nat N).image x
+  have hs₁_bounded : Bornology.IsBounded s₁ := by
+    refine (Metric.isBounded_closedBall : Bornology.IsBounded (Metric.closedBall (0 : H) R)).subset ?_
+    rintro y ⟨n, rfl⟩
+    simpa [Metric.mem_closedBall, dist_eq_norm] using hN (n + N) (Nat.le_add_left N n)
+  have hrange_subset : Set.range x ⊆ s₀ ∪ s₁ := by
+    rintro y ⟨n, rfl⟩
+    by_cases hn : n < N
+    · exact Or.inl ⟨n, hn, rfl⟩
+    · exact Or.inr ⟨n - N, by simp [Nat.sub_add_cancel (Nat.le_of_not_lt hn)]⟩
+  exact (hs₀_finite.isBounded.union hs₁_bounded).subset hrange_subset
+
+variable [InnerProductSpace ℝ H]
+
+/-- Boundedness of `range y` propagates to every tail closed convex hull
+of `y`. -/
+private lemma tailClosedConvexHull_bounded
+    {y : ℕ → H} (hy_bounded : Bornology.IsBounded (Set.range y)) (m : ℕ) :
+    Bornology.IsBounded (tailClosedConvexHull y m) := by
+  rw [tailClosedConvexHull, closedConvexHull_eq_closure_convexHull]
+  exact Metric.isBounded_closure_of_isBounded <|
+    isBounded_convexHull.mpr (hy_bounded.subset (Set.image_subset_range y _))
+
+omit [InnerProductSpace ℝ H] in
+/-- Asymptotic proximity to a bounded nonempty set forces the whole
+sequence to be norm-bounded. -/
+private lemma bounded_range_of_infDist_tendsto_zero_of_nonempty_bounded
+    {x : ℕ → H} {S : Set H} (hS_nonempty : S.Nonempty) (hS_bounded : Bornology.IsBounded S)
+    (hdist : Tendsto (fun n ↦ Metric.infDist (x n) S) atTop (𝓝 0)) :
+    Bornology.IsBounded (Set.range x) := by
+  rcases isBounded_iff_forall_norm_le.mp hS_bounded with ⟨R, hR⟩
+  have hsmall : ∀ᶠ n in atTop, Metric.infDist (x n) S < 1 := by
+    simpa using hdist.eventually (Iio_mem_nhds zero_lt_one)
+  have hnorm : ∀ᶠ n in atTop, ‖x n‖ ≤ R + 1 := by
+    filter_upwards [hsmall] with n hn
+    rcases (Metric.infDist_lt_iff hS_nonempty).mp hn with ⟨y, hyS, hy⟩
+    have hyR : ‖y‖ ≤ R := hR _ hyS
+    have hxy : ‖x n - y‖ < 1 := by
+      simpa [dist_eq_norm] using hy
+    -- A nearby point of the bounded set gives the required norm bound.
+    calc
+      ‖x n‖ = ‖(x n - y) + y‖ := by abel_nf
+      _ ≤ ‖x n - y‖ + ‖y‖ := norm_add_le _ _
+      _ ≤ R + 1 := by linarith
+  exact bounded_range_of_eventually_norm_le hnorm
+
+/-- If a closed convex set contains the whole tail of `y`, then it also
+contains the corresponding tail closed convex hull. -/
+private lemma tailClosedConvexHull_subset_of_tail_mem
+    {y : ℕ → H} {Q : Set H} {m : ℕ} (hQ : ∀ n : ℕ, m ≤ n → y n ∈ Q)
+    (hQ_convex : Convex ℝ Q) (hQ_closed : IsClosed Q) :
+    tailClosedConvexHull y m ⊆ Q := by
+  -- Minimality of the closed convex hull closes the tail inclusion.
+  refine closedConvexHull_min ?_ hQ_convex hQ_closed
+  rintro _ ⟨n, hn, rfl⟩
+  exact hQ n hn
+
+/-- If the scalar coordinates of a tail of `yₙ` along `v` lie within `ε` of `ℓ` and `xₙ`
+approaches its tail closed convex hull, then the coordinates of `xₙ` eventually lie within
+`ε * (‖v‖ + 1)` of `ℓ`. -/
+private theorem eventually_inner_deviation_le_of_infDist_tailClosedConvexHull
+    {xₙ yₙ : ℕ → H} {m : ℕ} {v : H} {ℓ ε : ℝ} (hε : 0 < ε)
+    (hTail :
+      ∀ n : ℕ, m ≤ n → inner ℝ (yₙ n) v ∈ Set.Icc (ℓ - ε) (ℓ + ε))
+    (hdist :
+      Tendsto (fun n ↦ Metric.infDist (xₙ n) (tailClosedConvexHull yₙ m)) atTop (𝓝 0)) :
+    ∀ᶠ n in atTop, |inner ℝ (xₙ n) v - ℓ| ≤ ε * (‖v‖ + 1) := by
+  let Q : Set H := (fun u : H ↦ inner ℝ u v) ⁻¹' Set.Icc (ℓ - ε) (ℓ + ε)
+  have hQ_convex : Convex ℝ Q := by
+    -- The slab is the preimage of an interval under a continuous linear functional.
+    exact (convex_Icc (ℓ - ε) (ℓ + ε)).linear_preimage (innerSLFlip ℝ v).toLinearMap
+  have hQ_closed : IsClosed Q :=
+    isClosed_Icc.preimage (innerSLFlip ℝ v).continuous
+  have htail_subset : tailClosedConvexHull yₙ m ⊆ Q := by
+    -- The whole tail lies in the slab, so the tail closed convex hull lies there as well.
+    refine tailClosedConvexHull_subset_of_tail_mem ?_ hQ_convex hQ_closed
+    intro n hn
+    simpa [Q] using hTail n hn
+  have htail_nonempty : (tailClosedConvexHull yₙ m).Nonempty := by
+    exact ⟨yₙ m, mem_tailClosedConvexHull yₙ le_rfl⟩
+  have hsmall :
+      ∀ᶠ n in atTop, Metric.infDist (xₙ n) Q < ε := by
+    filter_upwards [hdist.eventually (Iio_mem_nhds hε)] with n hn
+    exact lt_of_le_of_lt (Metric.infDist_le_infDist_of_subset htail_subset htail_nonempty) hn
+  filter_upwards [hsmall] with n hn
+  rcases (Metric.infDist_lt_iff (Set.Nonempty.mono htail_subset htail_nonempty)).mp hn with
+    ⟨q, hqQ, hqdist⟩
+  have hq_abs : |inner ℝ q v - ℓ| ≤ ε := by
+    have hqIcc : inner ℝ q v ∈ Set.Icc (ℓ - ε) (ℓ + ε) := by
+      simpa [Q] using hqQ
+    rcases hqIcc with ⟨hq_lower, hq_upper⟩
+    exact abs_le.mpr (by constructor <;> linarith)
+  have hsplit :
+      inner ℝ (xₙ n) v - ℓ = inner ℝ (xₙ n - q) v + (inner ℝ q v - ℓ) := by
+    rw [inner_sub_left]
+    ring
+  -- Choose a nearby slab point `q`; its scalar coordinate is already within `ε` of `ℓ`.
+  calc
+    |inner ℝ (xₙ n) v - ℓ| = |inner ℝ (xₙ n - q) v + (inner ℝ q v - ℓ)| := by rw [hsplit]
+    _ ≤ |inner ℝ (xₙ n - q) v| + |inner ℝ q v - ℓ| := by
+          simpa [Real.norm_eq_abs] using
+            (norm_add_le (inner ℝ (xₙ n - q) v) (inner ℝ q v - ℓ))
+    _ ≤ ‖xₙ n - q‖ * ‖v‖ + ε := by
+          gcongr
+          exact abs_real_inner_le_norm _ _
+    _ ≤ ε * ‖v‖ + ε := by
+          have hnorm_lt : ‖xₙ n - q‖ < ε := by simpa [dist_eq_norm] using hqdist
+          exact add_le_add (mul_le_mul_of_nonneg_right (le_of_lt hnorm_lt) (norm_nonneg _)) le_rfl
+    _ = ε * (‖v‖ + 1) := by ring
+
+/-- If the scalar coordinates of `yₙ` along `v` eventually enter every slab centered at `ℓ`,
+and `xₙ` approaches each fixed tail closed convex hull of `yₙ`, then the coordinates of
+`xₙ` along `v` converge to `ℓ`. -/
+private theorem tendsto_inner_of_infDist_tailClosedConvexHull
+    {xₙ yₙ : ℕ → H} {v : H} {ℓ : ℝ}
+    (hslab :
+      ∀ ε > 0, ∃ m : ℕ,
+        ∀ n : ℕ, m ≤ n → inner ℝ (yₙ n) v ∈ Set.Icc (ℓ - ε) (ℓ + ε))
+    (hdist :
+      ∀ m : ℕ,
+        Tendsto (fun n ↦ Metric.infDist (xₙ n) (tailClosedConvexHull yₙ m)) atTop (𝓝 0)) :
+    Tendsto (fun n ↦ inner ℝ (xₙ n) v) atTop (𝓝 ℓ) := by
+  rw [Metric.tendsto_atTop]
+  intro δ hδ
+  let ε : ℝ := δ / (2 * (‖v‖ + 1))
+  have hε : 0 < ε := by
+    positivity
+  rcases hslab ε hε with ⟨m, hm⟩
+  have hevent :
+      ∀ᶠ n in atTop, |inner ℝ (xₙ n) v - ℓ| ≤ ε * (‖v‖ + 1) :=
+    eventually_inner_deviation_le_of_infDist_tailClosedConvexHull hε hm (hdist m)
+  rw [eventually_atTop] at hevent
+  rcases hevent with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro n hn
+  have hbound : |inner ℝ (xₙ n) v - ℓ| ≤ ε * (‖v‖ + 1) := hN n hn
+  have hconst : 0 < ‖v‖ + 1 := by positivity
+  have hmul : ε * (‖v‖ + 1) = δ / 2 := by
+    dsimp [ε]
+    field_simp [hconst.ne']
+  -- Shrinking the slab width by the fixed factor `2 * (‖v‖ + 1)` yields the metric `δ`-estimate.
+  rw [Real.dist_eq]
+  exact lt_of_le_of_lt (hmul ▸ hbound) (by linarith)
+
+variable [CompleteSpace H]
+
+/-- If `yₙ` is quasi-Fejér monotone with respect to a nonempty set `C`, the
+distances from `xₙ` to the tail closed convex hulls
+`tailClosedConvexHull yₙ m = overline (conv {yₖ | m ≤ k})` tend to `0` for every `m`, and every
+weak sequential cluster point of `xₙ` lies in `C`, then `xₙ` converges weakly to a point of `C`.
+-/
+theorem QuasiFejerMonotone.exists_tendsto_weakly_of_infDist_tailHull
+    {C : Set H} (hC : C.Nonempty) (xₙ yₙ : ℕ → H)
+    (hyₙ : QuasiFejerMonotone C yₙ)
+    (hdist :
+      ∀ m : ℕ,
+        Tendsto (fun n ↦ Metric.infDist (xₙ n) (tailClosedConvexHull yₙ m)) atTop (𝓝 0))
+    (hcluster :
+      ∀ z : H,
+        HasSubsequenceTendstoTo (fun n ↦ toWeakSpace ℝ H (xₙ n)) (toWeakSpace ℝ H z) → z ∈ C) :
+    ∃ z ∈ C, Tendsto (fun n ↦ toWeakSpace ℝ H (xₙ n)) atTop (𝓝 (toWeakSpace ℝ H z)) := by
+  have hy_dist :
+      ∀ z ∈ C, ∃ l : ℝ, Tendsto (fun n ↦ ‖yₙ n - z‖) atTop (𝓝 l) :=
+    fun _ hz ↦ hyₙ.norm_tendsto hz
+  have hy_bounded : Bornology.IsBounded (Set.range yₙ) := by
+    rcases hC with ⟨z, hz⟩
+    exact bounded_range_of_convergent_distance_to_point (hy_dist z hz)
+  have hx_bounded : Bornology.IsBounded (Set.range xₙ) := by
+    -- The bounded tail hull at `m = 0` traps `xₙ` asymptotically in a bounded neighborhood.
+    refine bounded_range_of_infDist_tendsto_zero_of_nonempty_bounded
+      ⟨yₙ 0, mem_tailClosedConvexHull yₙ le_rfl⟩
+      (tailClosedConvexHull_bounded hy_bounded 0)
+      (hdist 0)
+  have hx_unique :
+      ∀ x z : H,
+        HasSubsequenceTendstoTo (fun n ↦ toWeakSpace ℝ H (xₙ n)) (toWeakSpace ℝ H x) →
+        HasSubsequenceTendstoTo (fun n ↦ toWeakSpace ℝ H (xₙ n)) (toWeakSpace ℝ H z) →
+        x = z := by
+    intro x z hx hz
+    have hxC : x ∈ C := hcluster x hx
+    have hzC : z ∈ C := hcluster z hz
+    rcases inner_tendsto_of_tendsto_dist_to_two_points hy_dist hxC hzC with ⟨ℓ, hℓ⟩
+    let v : H := x - z
+    have hslab :
+        ∀ ε > 0, ∃ m : ℕ,
+          ∀ n : ℕ, m ≤ n → inner ℝ (yₙ n) v ∈ Set.Icc (ℓ - ε) (ℓ + ε) := by
+      intro ε hε
+      rcases (Metric.tendsto_atTop.1 (by simpa [v] using hℓ)) ε hε with ⟨m, hm⟩
+      refine ⟨m, ?_⟩
+      intro n hn
+      have hdist_inner : dist (inner ℝ (yₙ n) v) ℓ < ε := hm n hn
+      rw [Set.mem_Icc]
+      have habs : |inner ℝ (yₙ n) v - ℓ| < ε := by
+        simpa [Real.dist_eq] using hdist_inner
+      have habs' : -ε ≤ inner ℝ (yₙ n) v - ℓ ∧ inner ℝ (yₙ n) v - ℓ ≤ ε :=
+        abs_le.mp (le_of_lt habs)
+      constructor <;> linarith
+    have hx_inner :
+        Tendsto (fun n ↦ inner ℝ (xₙ n) v) atTop (𝓝 ℓ) :=
+      tendsto_inner_of_infDist_tailClosedConvexHull hslab hdist
+    rcases hx.exists_subseq_tendsto with ⟨φx, hφx, hφx_tendsto⟩
+    rcases hz.exists_subseq_tendsto with ⟨φz, hφz, hφz_tendsto⟩
+    have hx_limit : inner ℝ x v = ℓ := by
+      exact tendsto_nhds_unique
+        (by simpa only [Function.comp_def, LinearEquiv.symm_apply_apply] using
+          ((weakSpace_continuous_inner_right v).tendsto (toWeakSpace ℝ H x)).comp hφx_tendsto)
+        (hx_inner.comp hφx.tendsto_atTop)
+    have hz_limit : inner ℝ z v = ℓ := by
+      exact tendsto_nhds_unique
+        (by simpa only [Function.comp_def, LinearEquiv.symm_apply_apply] using
+          ((weakSpace_continuous_inner_right v).tendsto (toWeakSpace ℝ H z)).comp hφz_tendsto)
+        (hx_inner.comp hφz.tendsto_atTop)
+    change inner ℝ x (x - z) = ℓ at hx_limit
+    change inner ℝ z (x - z) = ℓ at hz_limit
+    have hzero_sq : ‖x - z‖ ^ 2 = 0 := by
+      -- Equality of the two scalar limits forces the norm of `x - z` to vanish.
+      calc
+        ‖x - z‖ ^ 2 = inner ℝ (x - z) (x - z) := by rw [real_inner_self_eq_norm_sq]
+        _ = inner ℝ x (x - z) - inner ℝ z (x - z) := by rw [inner_sub_left]
+        _ = 0 := by rw [hx_limit, hz_limit, sub_self]
+    exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hzero_sq))
+  rcases
+      (WeakSpace.exists_tendsto_iff_bounded_and_subseq_limits_eq xₙ).2
+        ⟨hx_bounded, hx_unique⟩ with
+    ⟨z, hz_tendsto⟩
+  have hz_cluster :
+      HasSubsequenceTendstoTo (fun n ↦ toWeakSpace ℝ H (xₙ n)) (toWeakSpace ℝ H z) := by
+    -- The full convergent sequence already witnesses its weak limit as a cluster point.
+    exact ⟨id, strictMono_id, by simpa only [Function.comp_def, id_eq] using hz_tendsto⟩
+  exact ⟨z, hcluster z hz_cluster, hz_tendsto⟩
+
+/-- If `y` is quasi-Fejér monotone with respect to a nonempty set `C`, if
+`α n k ≥ 0` for `k ≤ n`, `∑_{k=0}^n α n k = 1`, and each fixed coefficient column tends to `0`,
+then the weighted averages `∑_{k=0}^n α n k • y k` converge weakly to a point of `C` provided all
+of their weak sequential cluster points lie in `C`. -/
+theorem QuasiFejerMonotone.exists_tendsto_weakly_weightedAverages
+    {C : Set H} {y : ℕ → H} {α : ℕ → ℕ → ℝ}
+    (hC : C.Nonempty) (hy : QuasiFejerMonotone C y)
+    (hα_nonneg : ∀ n k, k ≤ n → 0 ≤ α n k)
+    (hα_sum : ∀ n, Finset.sum (Finset.range (n + 1)) (fun k ↦ α n k) = 1)
+    (hα_tendsto : ∀ k, Tendsto (fun n ↦ α n k) atTop (𝓝 0))
+    (hcluster :
+      ∀ z : H,
+        HasSubsequenceTendstoTo
+            (fun n ↦
+              toWeakSpace ℝ H
+                (Finset.sum (Finset.range (n + 1)) (fun k ↦ α n k • y k)))
+            (toWeakSpace ℝ H z) →
+          z ∈ C) :
+    ∃ z ∈ C,
+      Tendsto
+        (fun n ↦
+          toWeakSpace ℝ H
+            (Finset.sum (Finset.range (n + 1)) (fun k ↦ α n k • y k)))
+        atTop (𝓝 (toWeakSpace ℝ H z)) := by
+  let xBar : ℕ → H := fun n ↦ Finset.sum (Finset.range (n + 1)) (fun k ↦ α n k • y k)
+  have hy_bounded : Bornology.IsBounded (Set.range y) := by
+    rcases hC with ⟨z, hz⟩
+    exact bounded_range_of_convergent_distance_to_point (hy.norm_tendsto hz)
+  exact QuasiFejerMonotone.exists_tendsto_weakly_of_infDist_tailHull hC xBar y hy
+    (tendsto_infDist_weightedAverage_tailClosedConvexHull
+      hy_bounded hα_nonneg hα_sum hα_tendsto) hcluster
 
 end

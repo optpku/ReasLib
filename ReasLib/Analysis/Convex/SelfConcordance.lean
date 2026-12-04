@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.NNReal.Basic
 import ReasLib.Analysis.Calculus.Gradient.Add
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -59,6 +60,26 @@ theorem hessianLocalNorm_nonneg (f : E₁ → ℝ) (x u : E₁) :
     0 ≤ ‖u‖[f; x] := by
   rw [hessianLocalNorm_def]
   exact Real.sqrt_nonneg _
+
+/-- For a positive Hessian, the absolute mixed pairing of two directions is bounded by
+the product of their Hessian local norms. -/
+theorem abs_inner_hessian_le_localNorm_mul
+    {f : E₁ → ℝ} {x u v : E₁} (hH : (hessian f x).IsPositive) :
+    |inner ℝ (hessian f x u) v| ≤ ‖u‖[f; x] * ‖v‖[f; x] := by
+  let B : LinearMap.BilinForm ℝ E₁ := ((innerSL ℝ).comp (hessian f x)).toBilinForm
+  have hB_nonneg (a : E₁) : 0 ≤ B a a := hH.inner_nonneg_left a
+  have hB_symm : LinearMap.IsSymm B := by
+    rw [← LinearMap.BilinForm.isSymm_iff]
+    exact ⟨fun a b ↦ (hH.isSymmetric a b).trans (real_inner_comm _ _)⟩
+  have hsq := B.apply_sq_le_of_symm hB_nonneg hB_symm u v
+  change inner ℝ (hessian f x u) v ^ 2 ≤
+    inner ℝ (hessian f x u) u * inner ℝ (hessian f x v) v at hsq
+  have hdiag (a : E₁) : ‖a‖[f; x] ^ 2 = inner ℝ (hessian f x a) a := by
+    rw [hessianLocalNorm_def, Real.sq_sqrt (hH.inner_nonneg_right a)]
+    exact real_inner_comm _ _
+  rw [← hdiag u, ← hdiag v, ← mul_pow] at hsq
+  exact le_of_sq_le_sq (by simpa only [sq_abs] using hsq)
+    (mul_nonneg (hessianLocalNorm_nonneg f x u) (hessianLocalNorm_nonneg f x v))
 
 /-- The local squared norm σ₃ of a direction at a point is the square of its Hessian local norm. -/
 abbrev sigmaThree (F : E₁ → ℝ) (x h : E₁) : ℝ :=

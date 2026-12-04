@@ -3,7 +3,7 @@ module
 public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Optimization.Proximal.Basic
 public import ReasLib.Optimization.Proximal.Defs
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 
 @[expose] public section
 

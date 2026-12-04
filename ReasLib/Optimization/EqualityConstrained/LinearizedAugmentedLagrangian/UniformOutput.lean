@@ -7,10 +7,12 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
 public import ReasLib.Optimization.EqualityConstrained.StochasticKKT
 
+import ReasLib.Probability.Distributions.Uniform.Finset
+
 public section
 
 open MeasureTheory
-open scoped ENNReal NNReal
+open scoped BigOperators ENNReal NNReal
 
 namespace LALM.StochasticRun.UniformOutput
 
@@ -50,6 +52,17 @@ theorem measure_def (K : ℕ) (hK : 2 ≤ K) (ℙ : Measure Ω) :
     measure K hK ℙ =
       (PMF.uniformOfFinset (Finset.Icc 1 (K - 1))
         (Finset.nonempty_Icc.mpr (Nat.le_sub_of_add_le hK))).toMeasure.prod ℙ := rfl
+
+/-- A lower integral under the uniform output law, restricted to an event in
+the run coordinate, is bounded by the average of its fixed-index lower integrals. -/
+theorem setLIntegral_le_uniformAverage
+    (K : ℕ) (hK : 2 ≤ K) (S : Set Ω) (g : ℕ × Ω → ℝ≥0∞) :
+    (∫⁻ output in Set.univ ×ˢ S, g output ∂measure K hK ℙ) ≤
+      (∑ k ∈ Finset.Icc 1 (K - 1), ∫⁻ ω in S, g (k, ω) ∂ℙ) /
+        (Finset.Icc 1 (K - 1)).card := by
+  rw [measure_def]
+  exact setLIntegral_prod_uniformOfFinset_le (Finset.Icc 1 (K - 1))
+    (Finset.nonempty_Icc.mpr (Nat.le_sub_of_add_le hK)) ℙ S g
 
 /-- The uniform-output product measure is a probability measure when the original measure is. -/
 noncomputable instance isProbabilityMeasure (K : ℕ) (hK : 2 ≤ K) :

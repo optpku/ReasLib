@@ -102,9 +102,9 @@ theorem IsPoissonPointProcess.hasLaw_toReal_eval
 /-- On a bounded measurable cell of finite intensity, a Poisson point-process count
 converted to the reals has exponential moment `exp (intensity * (exp u - 1))`. -/
 private theorem poissonCountToReal_expMul_expectation_onBoundedSet
-    (P : ProbabilityMeasure Ω) (ν : Measure NNReal) (X : Ω → Measure NNReal)
+    (P : ProbabilityMeasure Ω) (ν : Measure E) (X : Ω → Measure E)
     (hX : ProbabilityTheory.IsPoissonPointProcess ν P X)
-    {A : Set NNReal} (hA : MeasurableSet A) (hA_bdd : Bornology.IsBounded A)
+    {A : Set E} (hA : MeasurableSet A) (hA_bdd : Bornology.IsBounded A)
     (hA_finite : ν A ≠ ⊤) (u : ℝ) :
     ∫ ω, Real.exp (u * (X ω A).toReal) ∂(P : Measure Ω) =
       Real.exp ((ν A).toReal * (Real.exp u - 1)) := by
@@ -140,29 +140,29 @@ private theorem poissonCountToReal_expMul_expectation_onBoundedSet
     _ = Real.exp ((ν A).toReal * (Real.exp u - 1)) := by
           simp [ENNReal.coe_toNNReal_eq_toReal]
 
-/-- On `Fin n`, the Laplace transform of the Poisson counts of disjoint bounded measurable
-cells factors into the one-cell Poisson terms. -/
-private theorem disjointBoundedStepLaplaceTransformFinNNReal
-    (P : ProbabilityMeasure Ω) (ν : Measure NNReal) (X : Ω → Measure NNReal)
+/-- The joint Laplace transform of the real-converted counts on pairwise disjoint bounded
+measurable cells of finite intensity factors into the one-cell Poisson terms. -/
+theorem disjointBoundedStepLaplaceTransform
+    (P : ProbabilityMeasure Ω) (ν : Measure E) (X : Ω → Measure E)
     (hX : ProbabilityTheory.IsPoissonPointProcess ν P X)
-    {n : ℕ} (A : Fin n → Set NNReal) (a : Fin n → NNReal)
+    {ι : Type*} [Fintype ι] (A : ι → Set E) (a : ι → NNReal)
     (hA : ∀ i, MeasurableSet (A i)) (hA_bdd : ∀ i, Bornology.IsBounded (A i))
+    (hA_finite : ∀ i, ν (A i) ≠ ⊤)
     (hdisj : Pairwise (fun i j ↦ Disjoint (A i) (A j))) :
     ∫ ω, Real.exp (-∑ i, (a i : ℝ) * (X ω (A i)).toReal) ∂(P : Measure Ω) =
       Real.exp (∑ i, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)) := by
-  have hcompacts : IsFiniteMeasureOnCompacts ν :=
-    @isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure NNReal _ _ ν hX.2.2.1
-  have hA_finite : ∀ i, ν (A i) ≠ ⊤ := fun i ↦
-    (@Bornology.IsBounded.measure_lt_top NNReal _ _ _ ν hcompacts (A i) (hA_bdd i)).ne
   have hCountIndep :
-      iIndepFun (fun i ω ↦ X ω (A i)) (P : Measure Ω) :=
-    hX.2.1 _ A hA hdisj
+      iIndepFun (fun i ω ↦ X ω (A i)) (P : Measure Ω) := by
+    let e : Fin (Fintype.card ι) ≃ ι := (Fintype.equivFin ι).symm
+    apply iIndepFun.of_precomp e.surjective
+    exact hX.2.1 _ (fun i ↦ A (e i)) (fun i ↦ hA (e i))
+      (fun _ _ hij ↦ hdisj (fun h ↦ hij (e.injective h)))
   have hToRealIndep :
       iIndepFun (fun i ω ↦ (X ω (A i)).toReal) (P : Measure Ω) := by
     -- Move the independent bounded-cell count family through `ENNReal.toReal`
     -- once so the scalar exponential-moment route applies coordinatewise.
     exact hCountIndep.comp (fun _ ↦ ENNReal.toReal) (fun _ ↦ ENNReal.measurable_toReal)
-  let Y : Fin n → Ω → ℝ := fun i ω ↦ Real.exp ((-(a i : ℝ)) * (X ω (A i)).toReal)
+  let Y : ι → Ω → ℝ := fun i ω ↦ Real.exp ((-(a i : ℝ)) * (X ω (A i)).toReal)
   have hYIndep : iIndepFun Y (P : Measure Ω) := by
     -- Independence is preserved under the coordinatewise exponential kernels.
     refine hToRealIndep.comp (fun i x ↦ Real.exp ((-(a i : ℝ)) * x)) ?_
@@ -213,50 +213,11 @@ theorem disjointBoundedStepLaplaceTransformNNReal
     (hdisj : Pairwise (fun i j ↦ Disjoint (A i) (A j))) :
     ∫ ω, Real.exp (-∑ i, (a i : ℝ) * (X ω (A i)).toReal) ∂(P : Measure Ω) =
       Real.exp (∑ i, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)) := by
-  let e : Fin (Fintype.card ι) ≃ ι := (Fintype.equivFin ι).symm
-  have hmain :=
-    disjointBoundedStepLaplaceTransformFinNNReal P ν X hX
-      (A := fun i ↦ A (e i)) (a := fun i ↦ a (e i))
-      (hA := fun i ↦ hA (e i))
-      (hA_bdd := fun i ↦ hA_bdd (e i))
-      (hdisj := by
-        intro i j hij
-        exact hdisj (by
-          intro hEq
-          exact hij (e.injective hEq)))
-  have hSampleSum :
-      ∀ ω,
-        (∑ i : ι, (a i : ℝ) * (X ω (A i)).toReal) =
-          ∑ i : Fin (Fintype.card ι), (a (e i) : ℝ) * (X ω (A (e i))).toReal := by
-    intro ω
-    symm
-    exact Fintype.sum_equiv e
-      (fun i : Fin (Fintype.card ι) ↦ (a (e i) : ℝ) * (X ω (A (e i))).toReal)
-      (fun i : ι ↦ (a i : ℝ) * (X ω (A i)).toReal)
-      (fun _ ↦ rfl)
-  have hIntensitySum :
-      (∑ i : ι, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)) =
-        ∑ i : Fin (Fintype.card ι),
-          (ν (A (e i))).toReal * (Real.exp (-(a (e i) : ℝ)) - 1) := by
-    symm
-    exact Fintype.sum_equiv e
-      (fun i : Fin (Fintype.card ι) ↦
-        (ν (A (e i))).toReal * (Real.exp (-(a (e i) : ℝ)) - 1))
-      (fun i : ι ↦ (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1))
-      (fun _ ↦ rfl)
-  -- Reindex the `Fin` identity through `Fintype.equivFin` to retain the original index type.
-  calc
-    ∫ ω, Real.exp (-∑ i, (a i : ℝ) * (X ω (A i)).toReal) ∂(P : Measure Ω)
-      = ∫ ω,
-          Real.exp (-∑ i : Fin (Fintype.card ι), (a (e i) : ℝ) * (X ω (A (e i))).toReal)
-            ∂(P : Measure Ω) := by
-              refine integral_congr_ae (Filter.Eventually.of_forall fun ω ↦ ?_)
-              exact congrArg (fun s : ℝ ↦ Real.exp (-s)) (hSampleSum ω)
-    _ = Real.exp
-          (∑ i : Fin (Fintype.card ι),
-            (ν (A (e i))).toReal * (Real.exp (-(a (e i) : ℝ)) - 1)) := hmain
-    _ = Real.exp (∑ i, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)) := by
-          rw [← hIntensitySum]
+  have hcompacts : IsFiniteMeasureOnCompacts ν :=
+    @isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure NNReal _ _ ν hX.2.2.1
+  exact disjointBoundedStepLaplaceTransform P ν X hX A a hA hA_bdd
+    (fun i ↦ (@Bornology.IsBounded.measure_lt_top NNReal _ _ _ ν hcompacts (A i) (hA_bdd i)).ne)
+    hdisj
 
 end
 

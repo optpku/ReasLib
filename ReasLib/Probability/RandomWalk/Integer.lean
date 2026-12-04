@@ -9,6 +9,7 @@ import Mathlib.Tactic.NormNum
 
 public section
 
+open MeasureTheory
 open scoped ENNReal unitInterval
 open unitInterval
 
@@ -87,5 +88,85 @@ theorem conductanceTransitionMatrix_eq (x y : ℤ) :
   by_cases h₁ : y - x = 1 <;> by_cases h₂ : y - x = -1
   · omega
   all_goals simp [h₁, h₂]
+
+/-- The singleton transition mass from `x` is `p` at `x + 1`, `1 - p` at `x - 1`,
+and zero elsewhere. -/
+theorem stepKernel_apply_singleton (p : I) (x y : ℤ) :
+    Kernel.translate (stepPMF p).toMeasure x {y} =
+      if y = x + 1 then ENNReal.ofReal (p : ℝ)
+      else if y = x - 1 then ENNReal.ofReal (1 - (p : ℝ))
+      else 0 := by
+  rw [Kernel.translate_apply_singleton,
+    PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton (y - x))]
+  by_cases hy1 : y = x + 1
+  · have hy_sub : y - x = 1 := by
+      omega
+    have hp_nonneg : 0 ≤ (p : ℝ) := p.2.1
+    rw [hy_sub]
+    -- Proof comment: on the right-jump branch the singleton mass is the Bernoulli success
+    -- probability.
+    simp [stepPMF, PMF.map_apply, PMF.bernoulli_apply, hy1]
+    simpa [unitInterval.toNNReal] using! (ENNReal.ofReal_eq_coe_nnreal hp_nonneg).symm
+  · by_cases hy_left : y = x - 1
+    · have hy_sub : y - x = -1 := by
+        omega
+      have hp_nonneg : 0 ≤ (p : ℝ) := p.2.1
+      have hbranch : x - 1 ≠ x + 1 := by
+        omega
+      have hcoe : ENNReal.ofNNReal (unitInterval.toNNReal p) = ENNReal.ofReal (p : ℝ) := by
+        simpa [unitInterval.toNNReal] using! (ENNReal.ofReal_eq_coe_nnreal hp_nonneg).symm
+      rw [hy_sub]
+      -- Proof comment: on the left-jump branch the complementary Bernoulli mass is `1 - p`.
+      simp [stepPMF, PMF.map_apply, PMF.bernoulli_apply, hy_left]
+      rw [if_neg hbranch]
+      calc
+        1 - ENNReal.ofNNReal (unitInterval.toNNReal p)
+            = 1 - ENNReal.ofReal (p : ℝ) := by
+                rw [hcoe]
+        _ = ENNReal.ofReal (1 - (p : ℝ)) := by
+              symm
+              simpa using (ENNReal.ofReal_sub 1 hp_nonneg)
+    · have hy_sub_one : y - x ≠ 1 := by
+        omega
+      have hy_sub_negOne : y - x ≠ -1 := by
+        omega
+      have hpmf_zero : stepPMF p (y - x) = 0 := by
+        rw [stepPMF, PMF.map_apply]
+        apply ENNReal.tsum_eq_zero.2
+        intro b
+        cases b <;> simp [hy_sub_one, hy_sub_negOne]
+      -- Proof comment: away from the two support points, the step law assigns zero mass.
+      simp [hy1, hy_left, hpmf_zero]
+
+/-- At bias one the one-step row at `x` is the Dirac measure at `x + 1`. -/
+private lemma stepKernel_one_apply (x : ℤ) :
+    Kernel.translate (stepPMF (1 : I)).toMeasure x =
+      Measure.dirac (x + 1) := by
+  refine Measure.ext_of_singleton fun y ↦ ?_
+  by_cases hy : y = x + 1
+  · subst hy
+    -- Proof comment: at bias `1`, the only allowed step is the deterministic jump to `x + 1`.
+    rw [stepKernel_apply_singleton]
+    simp
+  · -- Proof comment: away from `x + 1`, the deterministic step law has zero singleton mass.
+    rw [stepKernel_apply_singleton]
+    simp [hy]
+
+/-- At bias one the `n`-step row at `x` is the Dirac measure at `x + n`. -/
+theorem stepKernel_one_pow_apply (x : ℤ) :
+    ∀ n : ℕ,
+      ((Kernel.translate (stepPMF (1 : I)).toMeasure ^ n) x) =
+        Measure.dirac (x + n) := by
+  intro n
+  induction n with
+  | zero =>
+      simpa using! (Kernel.id_apply x)
+  | succ n ih =>
+      refine Measure.ext_of_singleton fun y ↦ ?_
+      rw [Kernel.pow_succ_apply_eq_lintegral (Kernel.translate (stepPMF (1 : I)).toMeasure)
+        n x (measurableSet_singleton y), ih]
+      rw [lintegral_dirac' _ (Kernel.measurable_coe _ (measurableSet_singleton y)),
+        stepKernel_one_apply]
+      simp [add_assoc]
 
 end ProbabilityTheory.IntegerWalk

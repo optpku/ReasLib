@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
+public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondGradientGermTransport
 import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 
@@ -208,5 +209,19 @@ theorem PhysicalAmplitudeFramePathCertificate.uncurry_eventuallyEq_secondGradien
       (certificate.coordinateQ z) (certificate.coordinateU z)
       (certificate.rawAmplitude z) (certificate.frame z) (certificate.vector z)
       hraw hcoordinate hframe hsigned hq hqtarget)
+
+/-- A pathwise signed-frame certificate on `K` gives the physical amplitude ratio
+along the canonical input its three-term independent-radius quadratic germ, with constant
+coefficient one, linear coefficient zero, and the explicit quadratic coefficient below. -/
+theorem PhysicalAmplitudeFramePathCertificate.truncatedGerm
+    {K : Set (ℝ × ℝ × ℝ)}
+    (certificate : PhysicalAmplitudeFramePathCertificate K) :
+    IndependentRadiusTruncatedGerm
+      (fun θ r ↦ (observableMap θ.1 (input θ r)).amplitudeRatio) K 3
+      (fun n θ ↦
+        (![1, 0,
+          (θ.1 ^ 2 * (24 * θ.2.2 - 4 * θ.2.1 + 384) - 117) / 18] : Fin 3 → ℝ) n) := by
+  exact truncatedGerm_of_uncurryEq_secondGradientLow
+    certificate.uncurry_eventuallyEq_secondGradientLow
 
 end DFP.TwoLeg.Mixed

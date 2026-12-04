@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Order.Cofinal
+public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
@@ -10,6 +11,7 @@ public import Mathlib.Tactic.Choose
 @[expose] public section
 
 open Filter
+open scoped Topology
 
 namespace Real
 
@@ -183,5 +185,12 @@ lemma tendsto_subtype_atTop_atTop_iff {S : Set ℝ} {f : S → ℝ}
     have hle : N + 1 ≤ f x := hsub (hM (x : ℝ) hx)
     have hNlt : N < N + 1 := by linarith
     exact hNlt.trans_le hle
+
+/-- A map converges along the positive side of zero if and only if composing it with
+reciprocal gives convergence to the same filter at positive infinity. -/
+theorem tendsto_nhdsGT_zero_iff_comp_inv {α : Type*} (g : ℝ → α) {l : Filter α} :
+    Tendsto g (𝓝[>] (0 : ℝ)) l ↔ Tendsto (fun t : ℝ => g t⁻¹) atTop l :=
+  ⟨fun h => h.comp tendsto_inv_atTop_nhdsGT_zero,
+    tendsto_nhdsGT_zero_of_comp_inv_tendsto_atTop⟩
 
 end Real

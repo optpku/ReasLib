@@ -21,6 +21,18 @@ theorem UniformSpace.completeSpace_iff_cauchySeq_tendsto {X : Type*} [UniformSpa
     exact @CompleteSpace.complete X _ hX (atTop.map u) hu
   · exact UniformSpace.complete_of_cauchySeq_tendsto
 
+/-- An incomplete uniform space with countably generated uniformity has a Cauchy
+sequence that does not converge to any point of the space. -/
+theorem UniformSpace.exists_cauchySeq_not_tendsto_of_not_complete {X : Type*} [UniformSpace X]
+    [Filter.IsCountablyGenerated (𝓤 X)] (hX : ¬ CompleteSpace X) :
+    ∃ u : ℕ → X, CauchySeq u ∧ ¬ ∃ x : X, Tendsto u atTop (nhds x) := by
+  classical
+  by_contra h
+  apply hX
+  refine UniformSpace.completeSpace_iff_cauchySeq_tendsto.mpr fun u hu ↦ ?_
+  by_contra hlim
+  exact h ⟨u, hu, hlim⟩
+
 /-- A uniformly continuous function on a set maps every Cauchy sequence lying in that set
 to a Cauchy sequence. -/
 theorem UniformContinuousOn.comp_cauchySeq {α β ι : Type*}

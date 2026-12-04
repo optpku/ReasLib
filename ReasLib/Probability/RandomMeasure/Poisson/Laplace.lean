@@ -3,6 +3,7 @@ module
 public import ReasLib.Probability.RandomMeasure.Poisson
 public import ReasLib.MeasureTheory.Lebesgue.NNReal
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.MetricSpace.Polish
 import ReasLib.MeasureTheory.Function.TestFunction
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -569,7 +570,7 @@ theorem PoissonPointProcess.measurable_pointIntegral
 /-- A nonzero simple-function fiber lies inside the support of the
 simple function. -/
 private lemma simpleFuncFiber_subset_support
-    {β : Type*} [Zero β] {s : MeasureTheory.SimpleFunc NNReal β} {r : β} (hr : r ≠ 0) :
+    {E β : Type*} [MeasurableSpace E] [Zero β] {s : MeasureTheory.SimpleFunc E β} {r : β} (hr : r ≠ 0) :
     s ⁻¹' {r} ⊆ Function.support s := by
   intro x hx
   have hsx : s x = r := by
@@ -580,7 +581,7 @@ private lemma simpleFuncFiber_subset_support
 /-- A finite nonnegative step function integrates to the corresponding
 finite sum of cell masses. -/
 private lemma stepLintegral_eq_fintypeSum
-    {ι : Type*} [Fintype ι] {ν : Measure NNReal} (A : ι → Set NNReal) (a : ι → NNReal)
+    {E ι : Type*} [MeasurableSpace E] [Fintype ι] {ν : Measure E} (A : ι → Set E) (a : ι → NNReal)
     (hA : ∀ i, MeasurableSet (A i)) :
     ∫⁻ x, ∑ i, (A i).indicator (fun _ ↦ (a i : ℝ≥0∞)) x ∂ν =
       ∑ i, (a i : ℝ≥0∞) * ν (A i) := by
@@ -600,7 +601,7 @@ private lemma stepLintegral_eq_fintypeSum
 /-- A finite real step function with finite cell masses integrates to
 the corresponding finite real sum. -/
 private lemma stepIntegral_eq_fintypeSum
-    {ι : Type*} [Fintype ι] {ν : Measure NNReal} (A : ι → Set NNReal) (c : ι → ℝ)
+    {E ι : Type*} [MeasurableSpace E] [Fintype ι] {ν : Measure E} (A : ι → Set E) (c : ι → ℝ)
     (hA : ∀ i, MeasurableSet (A i)) (hA_finite : ∀ i, ν (A i) ≠ ⊤) :
     ∫ x, ∑ i, (A i).indicator (fun _ ↦ c i) x ∂ν =
       ∑ i, c i * (ν (A i)).toReal := by
@@ -611,22 +612,22 @@ private lemma stepIntegral_eq_fintypeSum
     simpa [smul_eq_mul, mul_comm]
   · intro i _
     have hAi_lt_top : ν (A i) < ∞ := lt_top_iff_ne_top.mpr (hA_finite i)
-    have hIntOn : IntegrableOn (fun _ : NNReal ↦ c i) (A i) ν := by
+    have hIntOn : IntegrableOn (fun _ : E ↦ c i) (A i) ν := by
       refine IntegrableOn.of_bound hAi_lt_top stronglyMeasurable_const.aestronglyMeasurable
         ‖c i‖ ?_
       exact Filter.Eventually.of_forall fun _ ↦ le_rfl
     -- finite mass on each cell makes the constant-on-cell summand integrable.
     exact hIntOn.integrable_indicator (hA i)
 
-/-- Bounded measurable cells of a Poisson point process have almost
-surely finite counts. -/
-private lemma poissonPointProcess_count_ae_ltTop
-    (P : ProbabilityMeasure Ω) (ν : Measure NNReal) (X : Ω → Measure NNReal)
+/-- Bounded measurable cells of finite intensity have almost surely finite
+Poisson point-process counts. -/
+private lemma count_ae_ltTop_of_finite_intensity
+    {E : Type*} [MeasurableSpace E] [TopologicalSpace E] [Bornology E]
+    (P : ProbabilityMeasure Ω) (ν : Measure E) (X : Ω → Measure E)
     (hX : ProbabilityTheory.IsPoissonPointProcess ν P X)
-    {A : Set NNReal} (hA : MeasurableSet A) (hA_bdd : Bornology.IsBounded A) :
+    {A : Set E} (hA : MeasurableSet A) (hA_bdd : Bornology.IsBounded A)
+    (hA_finite : ν A ≠ ∞) :
     ∀ᵐ ω ∂(P : Measure Ω), X ω A < ∞ := by
-  have hA_finite : ν A ≠ ∞ := (@Bornology.IsBounded.measure_lt_top _ _ _ _ ν
-    (@isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure _ _ _ ν hX.2.2.1) _ hA_bdd).ne
   have hLaw :
       HasLaw (fun ω ↦ X ω A)
         (Measure.map (fun n : ℕ ↦ (n : ℝ≥0∞)) (poissonMeasure (ν A).toNNReal))
@@ -646,31 +647,39 @@ private lemma poissonPointProcess_count_ae_ltTop
   -- transport finiteness from the explicit Poisson law back to the PPP count.
   exact (hLaw.ae_iff (p := fun x : ℝ≥0∞ ↦ x < ∞) (by fun_prop)).2 hFiniteMap
 
-/-- A bounded-support simple nonnegative integrand already satisfies the
-finite-cell Laplace transform formula over an arbitrary one-dimensional PPP. -/
-private lemma simpleFuncLaplaceTransformNNReal
+/-- Bounded measurable cells on the nonnegative half-line have almost surely finite counts. -/
+private lemma poissonPointProcess_count_ae_ltTop
     (P : ProbabilityMeasure Ω) (ν : Measure NNReal) (X : Ω → Measure NNReal)
     (hX : ProbabilityTheory.IsPoissonPointProcess ν P X)
-    (s : MeasureTheory.SimpleFunc NNReal NNReal)
-    (hsupport_bdd : Bornology.IsBounded (Function.support s)) :
+    {A : Set NNReal} (hA : MeasurableSet A) (hA_bdd : Bornology.IsBounded A) :
+    ∀ᵐ ω ∂(P : Measure Ω), X ω A < ∞ :=
+  count_ae_ltTop_of_finite_intensity P ν X hX hA hA_bdd
+    (@Bornology.IsBounded.measure_lt_top _ _ _ _ ν
+      (@isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure _ _ _ ν hX.2.2.1) _ hA_bdd).ne
+
+/-- A bounded-support simple nonnegative integrand already satisfies the
+finite-cell Laplace transform formula when its support has finite intensity. -/
+private lemma simpleFuncLaplaceTransformNNReal
+    {E : Type*} [MeasurableSpace E] [TopologicalSpace E] [Bornology E]
+    (P : ProbabilityMeasure Ω) (ν : Measure E) (X : Ω → Measure E)
+    (hX : ProbabilityTheory.IsPoissonPointProcess ν P X)
+    (s : MeasureTheory.SimpleFunc E NNReal)
+    (hsupport_bdd : Bornology.IsBounded (Function.support s))
+    (hsupport_finite : ν (Function.support s) < ∞) :
     ∫ ω, PoissonPointProcess.expNeg (∫⁻ y, (s y : ENNReal) ∂ X ω) ∂(P : Measure Ω) =
-      Real.exp (∫ y : NNReal, (Real.exp (-(s y : ℝ)) - 1) ∂ν) := by
+      Real.exp (∫ y : E, (Real.exp (-(s y : ℝ)) - 1) ∂ν) := by
   classical
   let values : Finset NNReal := s.range.filter fun r ↦ r ≠ 0
-  let A : values → Set NNReal := fun i ↦ s ⁻¹' {i.1}
+  let A : values → Set E := fun i ↦ s ⁻¹' {i.1}
   let a : values → NNReal := fun i ↦ i.1
   have hA : ∀ i : values, MeasurableSet (A i) := by
     intro i
     simpa [A] using s.measurableSet_preimage ({i.1} : Set NNReal)
-  have hA_bdd : ∀ i : values, Bornology.IsBounded (A i) := by
-    intro i
-    refine hsupport_bdd.subset ?_
-    intro x hx
-    exact simpleFuncFiber_subset_support (r := i.1) (Finset.mem_filter.mp i.2).2 hx
-  have hA_finite : ∀ i : values, ν (A i) ≠ ∞ := by
-    intro i
-    exact (@Bornology.IsBounded.measure_lt_top _ _ _ _ ν
-      (@isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure _ _ _ ν hX.2.2.1) _ (hA_bdd i)).ne
+  have hsubset (i : values) : A i ⊆ Function.support s :=
+    simpleFuncFiber_subset_support (r := i.1) (Finset.mem_filter.mp i.2).2
+  have hA_bdd (i : values) : Bornology.IsBounded (A i) := hsupport_bdd.subset (hsubset i)
+  have hA_finite (i : values) : ν (A i) ≠ ∞ :=
+    (lt_of_le_of_lt (measure_mono (hsubset i)) hsupport_finite).ne
   have hdisj : Pairwise (fun i j : values ↦ Disjoint (A i) (A j)) := by
     intro i j hij
     refine Set.disjoint_left.2 fun x hx hx' ↦ ?_
@@ -682,7 +691,7 @@ private lemma simpleFuncLaplaceTransformNNReal
       simpa [A] using hx'
     exact hxi.symm.trans hxj
   have hsampleFun :
-      (fun y : NNReal ↦ ∑ i : values, (A i).indicator (fun _ ↦ (a i : ℝ≥0∞)) y) =
+      (fun y : E ↦ ∑ i : values, (A i).indicator (fun _ ↦ (a i : ℝ≥0∞)) y) =
         fun y ↦ (s y : ℝ≥0∞) := by
     funext y
     by_cases hy0 : s y = 0
@@ -713,7 +722,7 @@ private lemma simpleFuncLaplaceTransformNNReal
           exact False.elim (hi0 (Finset.mem_univ i0))
       simpa [a, i0] using hsum
   have hcenteredFun :
-      (fun y : NNReal ↦
+      (fun y : E ↦
         ∑ i : values, (A i).indicator (fun _ ↦ Real.exp (-(a i : ℝ)) - 1) y) =
         fun y ↦ Real.exp (-(s y : ℝ)) - 1 := by
     funext y
@@ -749,7 +758,7 @@ private lemma simpleFuncLaplaceTransformNNReal
       ∀ᵐ ω ∂(P : Measure Ω), ∀ i : values, X ω (A i) < ∞ := by
     rw [ae_all_iff]
     intro i
-    exact poissonPointProcess_count_ae_ltTop P ν X hX (hA i) (hA_bdd i)
+    exact count_ae_ltTop_of_finite_intensity P ν X hX (hA i) (hA_bdd i) (hA_finite i)
   have hsampleSum :
       ∀ ω,
         ∫⁻ y, (s y : ℝ≥0∞) ∂ X ω =
@@ -762,23 +771,23 @@ private lemma simpleFuncLaplaceTransformNNReal
       _ = ∑ i : values, (a i : ℝ≥0∞) * X ω (A i) := stepLintegral_eq_fintypeSum A a hA
   have hIntensitySum :
       ∑ i : values, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1) =
-        ∫ y : NNReal, (Real.exp (-(s y : ℝ)) - 1) ∂ν := by
+        ∫ y : E, (Real.exp (-(s y : ℝ)) - 1) ∂ν := by
     calc
       ∑ i : values, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)
-          = ∫ y : NNReal,
+          = ∫ y : E,
               ∑ i : values, (A i).indicator (fun _ ↦ Real.exp (-(a i : ℝ)) - 1) y ∂ν := by
                 symm
                 simpa [mul_comm] using
                   stepIntegral_eq_fintypeSum A (fun i ↦ Real.exp (-(a i : ℝ)) - 1) hA hA_finite
-      _ = ∫ y : NNReal, (Real.exp (-(s y : ℝ)) - 1) ∂ν := by
+      _ = ∫ y : E, (Real.exp (-(s y : ℝ)) - 1) ∂ν := by
             rw [hcenteredFun]
   have hraw :
       ∫ ω, Real.exp (-∑ i : values, (a i : ℝ) * (X ω (A i)).toReal) ∂(P : Measure Ω) =
         Real.exp (∑ i : values, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)) := by
     -- apply the finite-cell Laplace identity to the finitely many nonzero fibers.
     simpa [A, a] using
-      ProbabilityTheory.disjointBoundedStepLaplaceTransformNNReal P ν X hX
-        A a hA hA_bdd hdisj
+      ProbabilityTheory.disjointBoundedStepLaplaceTransform P ν X hX
+        A a hA hA_bdd hA_finite hdisj
   calc
     ∫ ω, PoissonPointProcess.expNeg (∫⁻ y, (s y : ENNReal) ∂ X ω) ∂(P : Measure Ω)
         = ∫ ω, Real.exp (-∑ i : values, (a i : ℝ) * (X ω (A i)).toReal) ∂(P : Measure Ω) := by
@@ -798,7 +807,7 @@ private lemma simpleFuncLaplaceTransformNNReal
                 exact (ENNReal.mul_lt_top (by simp [a]) (hω i)).ne
             rw [hsampleSum ω, PoissonPointProcess.expNeg, if_neg hsum_ne_top, hsum_toReal]
     _ = Real.exp (∑ i : values, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)) := hraw
-    _ = Real.exp (∫ y : NNReal, (Real.exp (-(s y : ℝ)) - 1) ∂ν) := by
+    _ = Real.exp (∫ y : E, (Real.exp (-(s y : ℝ)) - 1) ∂ν) := by
           rw [hIntensitySum]
 
 /-- The standard cutoff `y ↦ if y ≤ n then min (g y) n else 0`
@@ -891,9 +900,9 @@ private lemma lintegral_ltTop_of_support_bounded_le_one
 /-- The Poisson exponent kernel vanishes whenever the underlying
 nonnegative kernel vanishes. -/
 private lemma support_poissonLaplaceKernel_subset_support
-    {g : NNReal → ℝ≥0∞} :
+    {E : Type*} {g : E → ℝ≥0∞} :
     Function.support
-        (fun y : NNReal ↦
+        (fun y : E ↦
           (1 : ℝ≥0∞) - ENNReal.ofReal (PoissonPointProcess.expNeg (g y))) ⊆
       Function.support g := by
   intro y hy
@@ -1050,21 +1059,40 @@ private lemma support_eapproxToNNReal_subset_support
     simp
   exact hy hmap0
 
+/-- A uniformly bounded nonnegative integrand supported on a measurable set of finite
+mass has finite lower integral. -/
+private lemma lintegral_ltTop_of_support_subset
+    {E : Type*} [MeasurableSpace E] {ν : Measure E} {B : Set E} {h : E → ℝ≥0∞}
+    (hB : MeasurableSet B) (hν : ν B < ∞) (hsupport : Function.support h ⊆ B)
+    {c : ℝ≥0∞} (hc : c < ∞) (hbound : ∀ y, h y ≤ c) :
+    ∫⁻ y, h y ∂ν < ∞ := by
+  classical
+  have hle : (∫⁻ y, h y ∂ν) ≤ ∫⁻ y, B.indicator (fun _ ↦ c) y ∂ν := by
+    refine lintegral_mono fun y ↦ ?_
+    by_cases hy : y ∈ B
+    · simpa [hy] using hbound y
+    · have hz : h y = 0 := by
+        by_contra hne
+        exact hy (hsupport hne)
+      simp [hy, hz]
+  rw [lintegral_indicator_const hB] at hle
+  exact hle.trans_lt (ENNReal.mul_lt_top hc hν)
+
 /-- A bounded-support simple `ℝ≥0∞`-valued kernel with finite values
-already satisfies the executable one-dimensional Laplace identity. -/
+satisfies the Laplace identity when its support has finite intensity. -/
 private lemma simpleFuncLaplaceTransformENNRealFiniteSupport
-    (P : ProbabilityMeasure Ω) (ν : Measure NNReal) (X : Ω → Measure NNReal)
+    {E : Type*} [MeasurableSpace E] [TopologicalSpace E] [Bornology E]
+    (P : ProbabilityMeasure Ω) (ν : Measure E) (X : Ω → Measure E)
     (hX : ProbabilityTheory.IsPoissonPointProcess ν P X)
-    (s : MeasureTheory.SimpleFunc NNReal ℝ≥0∞)
+    (s : MeasureTheory.SimpleFunc E ℝ≥0∞)
     (hsupport_bdd : Bornology.IsBounded (Function.support s))
+    (hsupport_finite : ν (Function.support s) < ∞)
     (hsfinite : ∀ y, s y ≠ ∞) :
     ∫ ω, PoissonPointProcess.expNeg (∫⁻ y, s y ∂ X ω) ∂(P : Measure Ω) =
       PoissonPointProcess.expNeg
         (∫⁻ y, (1 : ℝ≥0∞) - ENNReal.ofReal (PoissonPointProcess.expNeg (s y)) ∂ν) := by
-  let sNN : MeasureTheory.SimpleFunc NNReal NNReal := s.map ENNReal.toNNReal
-  have hsNN_support_bdd :
-      Bornology.IsBounded (Function.support sNN) := by
-    refine hsupport_bdd.subset ?_
+  let sNN : MeasureTheory.SimpleFunc E NNReal := s.map ENNReal.toNNReal
+  have hsNN_subset : Function.support sNN ⊆ Function.support s := by
     intro y hy
     by_contra hsy
     have hs0 : s y = 0 := by
@@ -1073,24 +1101,24 @@ private lemma simpleFuncLaplaceTransformENNRealFiniteSupport
       rw [MeasureTheory.SimpleFunc.map_apply, hs0]
       simp [sNN]
     exact hy hsNN0
-  have hsNN_eq : ∀ y, ((sNN y : NNReal) : ℝ≥0∞) = s y := by
+  have hsNN_eq : ∀ y, (sNN y : ℝ≥0∞) = s y := by
     intro y
     rw [MeasureTheory.SimpleFunc.map_apply]
     simpa [sNN] using ENNReal.coe_toNNReal (hsfinite y)
-  have hsNN_eq' : ∀ y, s y = ((sNN y : NNReal) : ℝ≥0∞) := by
+  have hsNN_eq' : ∀ y, s y = (sNN y : ℝ≥0∞) := by
     intro y
     symm
     exact hsNN_eq y
   have hkernel_nonneg :
-      0 ≤ᵐ[ν] fun y : NNReal ↦ 1 - Real.exp (-(sNN y : ℝ)) := by
+      0 ≤ᵐ[ν] fun y : E ↦ 1 - Real.exp (-(sNN y : ℝ)) := by
     filter_upwards with y
     have hle : Real.exp (-(sNN y : ℝ)) ≤ 1 := by
       refine Real.exp_le_one_iff.mpr ?_
       nlinarith [(sNN y).2]
     exact sub_nonneg.mpr hle
   have hkernel_meas :
-      AEStronglyMeasurable (fun y : NNReal ↦ 1 - Real.exp (-(sNN y : ℝ))) ν := by
-    have hmeas : Measurable (fun y : NNReal ↦ 1 - Real.exp (-(sNN y : ℝ))) := by
+      AEStronglyMeasurable (fun y : E ↦ 1 - Real.exp (-(sNN y : ℝ))) ν := by
+    have hmeas : Measurable (fun y : E ↦ 1 - Real.exp (-(sNN y : ℝ))) := by
       fun_prop
     exact hmeas.aestronglyMeasurable
   have hkernel_rewrite :
@@ -1108,14 +1136,10 @@ private lemma simpleFuncLaplaceTransformENNRealFiniteSupport
             exact poissonLaplaceKernel_eq_ofReal_of_neTop (hsfinite y)
   have hkernel_finite :
       ∫⁻ y, (1 : ℝ≥0∞) - ENNReal.ofReal (PoissonPointProcess.expNeg (s y)) ∂ν < ∞ := by
-    refine @lintegral_ltTop_of_support_bounded_le_one ν hX.2.2.1 _ ?_ ?_
-    · refine hsupport_bdd.subset ?_
-      intro y hy
-      exact support_poissonLaplaceKernel_subset_support hy
-    · intro y
-      exact tsub_le_self
+    refine lintegral_ltTop_of_support_subset s.measurableSet_support hsupport_finite
+      support_poissonLaplaceKernel_subset_support (c := 1) (by simp) fun _ ↦ tsub_le_self
   have hkernel_integral :
-      ∫ y : NNReal, (1 - Real.exp (-(sNN y : ℝ))) ∂ν =
+      ∫ y : E, (1 - Real.exp (-(sNN y : ℝ))) ∂ν =
         ENNReal.toReal
           (∫⁻ y, ENNReal.ofReal (1 - Real.exp (-(sNN y : ℝ))) ∂ν) :=
     MeasureTheory.integral_eq_lintegral_of_nonneg_ae hkernel_nonneg hkernel_meas
@@ -1124,20 +1148,20 @@ private lemma simpleFuncLaplaceTransformENNRealFiniteSupport
     rw [hkernel_rewrite]
     exact hkernel_finite
   have hkernel_int :
-      Integrable (fun y : NNReal ↦ 1 - Real.exp (-(sNN y : ℝ))) ν := by
+      Integrable (fun y : E ↦ 1 - Real.exp (-(sNN y : ℝ))) ν := by
     exact
       (MeasureTheory.lintegral_ofReal_ne_top_iff_integrable hkernel_meas hkernel_nonneg).mp
         hkernel_finite'.ne
   have hcentered_eq :
-      ∫ y : NNReal, (Real.exp (-(sNN y : ℝ)) - 1) ∂ν =
-        -∫ y : NNReal, (1 - Real.exp (-(sNN y : ℝ))) ∂ν := by
+      ∫ y : E, (Real.exp (-(sNN y : ℝ)) - 1) ∂ν =
+        -∫ y : E, (1 - Real.exp (-(sNN y : ℝ))) ∂ν := by
     calc
-      ∫ y : NNReal, (Real.exp (-(sNN y : ℝ)) - 1) ∂ν
-          = ∫ y : NNReal, -(1 - Real.exp (-(sNN y : ℝ))) ∂ν := by
+      ∫ y : E, (Real.exp (-(sNN y : ℝ)) - 1) ∂ν
+          = ∫ y : E, -(1 - Real.exp (-(sNN y : ℝ))) ∂ν := by
               refine integral_congr_ae <| Filter.Eventually.of_forall fun y ↦ ?_
               ring
-      _ = -∫ y : NNReal, (1 - Real.exp (-(sNN y : ℝ))) ∂ν := by
-            simpa using (integral_neg (f := fun y : NNReal ↦ 1 - Real.exp (-(sNN y : ℝ))) (μ := ν))
+      _ = -∫ y : E, (1 - Real.exp (-(sNN y : ℝ))) ∂ν := by
+            simpa using (integral_neg (f := fun y : E ↦ 1 - Real.exp (-(sNN y : ℝ))) (μ := ν))
   calc
     ∫ ω, PoissonPointProcess.expNeg (∫⁻ y, s y ∂ X ω) ∂(P : Measure Ω)
         = ∫ ω, PoissonPointProcess.expNeg (∫⁻ y, (sNN y : ℝ≥0∞) ∂ X ω) ∂(P : Measure Ω) := by
@@ -1145,9 +1169,11 @@ private lemma simpleFuncLaplaceTransformENNRealFiniteSupport
             funext ω
             congr 1
             exact lintegral_congr_ae <| Filter.Eventually.of_forall hsNN_eq'
-    _ = Real.exp (∫ y : NNReal, (Real.exp (-(sNN y : ℝ)) - 1) ∂ν) := by
-          simpa [sNN] using simpleFuncLaplaceTransformNNReal P ν X hX sNN hsNN_support_bdd
-    _ = Real.exp (-∫ y : NNReal, (1 - Real.exp (-(sNN y : ℝ))) ∂ν) := by
+    _ = Real.exp (∫ y : E, (Real.exp (-(sNN y : ℝ)) - 1) ∂ν) := by
+          simpa [sNN] using simpleFuncLaplaceTransformNNReal P ν X hX sNN
+            (hsupport_bdd.subset hsNN_subset)
+            (lt_of_le_of_lt (measure_mono hsNN_subset) hsupport_finite)
+    _ = Real.exp (-∫ y : E, (1 - Real.exp (-(sNN y : ℝ))) ∂ν) := by
           rw [hcentered_eq]
     _ = PoissonPointProcess.expNeg
           (∫⁻ y, ENNReal.ofReal (1 - Real.exp (-(sNN y : ℝ))) ∂ν) := by
@@ -1176,11 +1202,14 @@ private theorem boundedSupportLaplaceTransformENNReal
           PoissonPointProcess.expNeg
             (∫⁻ y, (1 : ℝ≥0∞) - ENNReal.ofReal (PoissonPointProcess.expNeg (s k y)) ∂ν) := by
     intro k
-    refine simpleFuncLaplaceTransformENNRealFiniteSupport P ν X hX (s k) ?_ ?_
-    · refine hsupport_bdd.subset ?_
+    have hsupport : Bornology.IsBounded (Function.support (s k)) := by
+      refine hsupport_bdd.subset ?_
       intro y hy
       simpa [gENN, support_coe_nnreal_ennreal g] using
         support_eapprox_subset_support hgENN_meas k hy
+    refine simpleFuncLaplaceTransformENNRealFiniteSupport P ν X hX (s k) hsupport ?_ ?_
+    · exact @Bornology.IsBounded.measure_lt_top _ _ _ _ ν
+        (@isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure _ _ _ ν hX.2.2.1) _ hsupport
     · intro y
       exact (MeasureTheory.SimpleFunc.eapprox_lt_top gENN k y).ne
   rcases hsupport_bdd.subset_closedBall (0 : NNReal) with ⟨r, hr⟩
@@ -1376,6 +1405,119 @@ private theorem boundedSupportLaplaceTransformENNReal
     simpa [v] using hsFormula k
   rw [hSeqEq] at hLeft_tendsto
   exact tendsto_nhds_unique hLeft_tendsto hRight_tendsto
+
+/-- The Laplace functional of a Poisson point process on a locally compact Polish
+pseudometric Borel space, evaluated at a measurable extended nonnegative test. The
+extended exponential takes the value zero at infinity. -/
+theorem PoissonPointProcess.laplaceFunctional
+    {E : Type*} [PseudoMetricSpace E] [MeasurableSpace E] [BorelSpace E]
+    [LocallyCompactSpace E] [PolishSpace E]
+    (P : ProbabilityMeasure Ω) (ν : Measure E) (X : Ω → Measure E)
+    (hX : IsPoissonPointProcess ν P X) (g : E → ℝ≥0∞) (hg : Measurable g) :
+    ∫ ω, PoissonPointProcess.expNeg (∫⁻ y, g y ∂X ω) ∂(P : Measure Ω) =
+      PoissonPointProcess.expNeg
+        (∫⁻ y, (1 : ℝ≥0∞) - ENNReal.ofReal (PoissonPointProcess.expNeg (g y)) ∂ν) := by
+  classical
+  let K := CompactExhaustion.choice E
+  have hK (n : ℕ) : MeasurableSet (K n) := (K.isCompact n).measurableSet
+  have hν (n : ℕ) : ν (K n) < ∞ :=
+    @IsCompact.measure_lt_top E _ _ ν
+      (@isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure E _ _ ν hX.2.2.1)
+      _ (K.isCompact n)
+  -- Restrict each finite-valued simple approximation to the matching compact piece.
+  let s (n : ℕ) := (SimpleFunc.eapprox g n).restrict (K n)
+  have hs (n : ℕ) (y : E) : s n y = (K n).indicator (SimpleFunc.eapprox g n) y :=
+    SimpleFunc.restrict_apply _ (hK n) _
+  have hsupport (n : ℕ) : Function.support (s n) ⊆ K n := by
+    intro y hy
+    by_contra hyn
+    exact hy (by rw [hs, Set.indicator_of_notMem hyn])
+  have hsfinite (n : ℕ) (y : E) : s n y < ∞ := by
+    by_cases hy : y ∈ K n
+    · rw [hs, Set.indicator_of_mem hy]
+      exact SimpleFunc.eapprox_lt_top g n y
+    · simp [hs, hy]
+  have hsmono : Monotone (fun n ↦ ⇑(s n)) := by
+    intro i j hij y
+    change s i y ≤ s j y
+    by_cases hy : y ∈ K i
+    · rw [hs, hs, Set.indicator_of_mem hy, Set.indicator_of_mem (K.subset hij hy)]
+      exact SimpleFunc.monotone_eapprox g hij y
+    · simp [hs i, hy]
+  have hsup (y : E) : (⨆ n, s n y) = g y := by
+    apply le_antisymm
+    · refine iSup_le fun n ↦ ?_
+      by_cases hy : y ∈ K n
+      · rw [hs, Set.indicator_of_mem hy, ← SimpleFunc.iSup_eapprox_apply hg y]
+        exact le_iSup (fun k ↦ (SimpleFunc.eapprox g k) y) n
+      · simp [hs, hy]
+    · obtain ⟨m, hm⟩ := K.exists_mem y
+      rw [← SimpleFunc.iSup_eapprox_apply hg y]
+      refine iSup_le fun n ↦ le_iSup_of_le (max n m) ?_
+      rw [hs, Set.indicator_of_mem (K.subset (le_max_right n m) hm)]
+      exact SimpleFunc.monotone_eapprox g (le_max_left n m) y
+  have hCount : ∀ᵐ ω ∂(P : Measure Ω), ∀ n, X ω (K n) < ∞ :=
+    ae_all_iff.2 fun n ↦ count_ae_ltTop_of_finite_intensity P ν X hX
+      (hK n) (K.isCompact n).isBounded (hν n).ne
+  let q (t : ℝ≥0∞) : ℝ≥0∞ := 1 - ENNReal.ofReal (PoissonPointProcess.expNeg t)
+  have hq_le (t : ℝ≥0∞) : q t ≤ 1 := tsub_le_self
+  have hqmeas : Measurable q :=
+    (ENNReal.continuous_sub_left (a := 1) (by simp)).measurable.comp
+      (ENNReal.continuous_ofReal.measurable.comp PoissonPointProcess.measurable_expNeg)
+  have hqmono (y : E) : Monotone (fun n ↦ q (s n y)) :=
+    fun i j hij ↦ poissonLaplaceKernel_mono (hsfinite i y).ne (hsfinite j y).ne (hsmono hij y)
+  have hqsup (y : E) : (⨆ n, q (s n y)) = q (g y) := by
+    have hlim := tendsto_ennrealExpNeg_of_monotone_iSup
+      (fun i j hij ↦ hsmono hij y) (fun n ↦ (hsfinite n y).ne) (hsup y)
+    have hcont : Continuous (fun r : ℝ ↦ (1 : ℝ≥0∞) - ENNReal.ofReal r) :=
+      (ENNReal.continuous_sub_left (a := 1) (by simp)).comp ENNReal.continuous_ofReal
+    exact tendsto_nhds_unique (tendsto_atTop_iSup (hqmono y))
+      (hcont.continuousAt.tendsto.comp hlim)
+  let U (n : ℕ) (ω : Ω) := ∫⁻ y, s n y ∂X ω
+  let V (n : ℕ) := ∫⁻ y, q (s n y) ∂ν
+  have hLeft : Filter.Tendsto
+      (fun n ↦ ∫ ω, PoissonPointProcess.expNeg (U n ω) ∂(P : Measure Ω))
+      Filter.atTop (nhds (∫ ω, PoissonPointProcess.expNeg (∫⁻ y, g y ∂X ω) ∂(P : Measure Ω))) := by
+    refine MeasureTheory.tendsto_integral_of_dominated_convergence
+      (fun _ : Ω ↦ (1 : ℝ)) (fun n ↦ ?_) (integrable_const 1) (fun n ↦ ?_) ?_
+    · exact (PoissonPointProcess.measurable_expNeg.comp
+        ((Measure.measurable_lintegral (s n).measurable).comp hX.1.measurable)).aestronglyMeasurable
+    · exact Filter.Eventually.of_forall fun ω ↦ by
+        rw [Real.norm_of_nonneg (PoissonPointProcess.expNeg_nonneg _)]
+        exact PoissonPointProcess.expNeg_le_one _
+    · filter_upwards [hCount] with ω hω
+      refine tendsto_ennrealExpNeg_of_monotone_iSup
+        (fun i j hij ↦ lintegral_mono (hsmono hij)) (fun n ↦ ?_) ?_
+      · let c := (s n).range.sup id
+        have hc : c < ∞ := (Finset.sup_lt_iff (by simp)).2 fun t ht ↦ by
+          obtain ⟨y, rfl⟩ := SimpleFunc.mem_range.mp ht
+          exact hsfinite n y
+        exact (lintegral_ltTop_of_support_subset (hK n) (hω n) (hsupport n) hc
+          (fun y ↦ Finset.le_sup (f := id) ((s n).mem_range_self y))).ne
+      · change (⨆ n, ∫⁻ y, s n y ∂X ω) = _
+        rw [← lintegral_iSup (f := fun n y ↦ s n y)
+          (fun n ↦ (s n).measurable) hsmono]
+        simp only [hsup]
+  have hRight : Filter.Tendsto (fun n ↦ PoissonPointProcess.expNeg (V n))
+      Filter.atTop (nhds (PoissonPointProcess.expNeg (∫⁻ y, q (g y) ∂ν))) := by
+    refine tendsto_ennrealExpNeg_of_monotone_iSup
+      (fun i j hij ↦ lintegral_mono fun y ↦ hqmono y hij) (fun n ↦ ?_) ?_
+    · exact (lintegral_ltTop_of_support_subset (hK n) (hν n)
+        (support_poissonLaplaceKernel_subset_support.trans (hsupport n))
+        (c := 1) (by simp) (fun y ↦ hq_le (s n y))).ne
+    · change (⨆ n, ∫⁻ y, q (s n y) ∂ν) = _
+      rw [← lintegral_iSup (f := fun n y ↦ q (s n y))
+        (fun n ↦ hqmeas.comp (s n).measurable)
+        (fun i j hij y ↦ hqmono y hij)]
+      simp only [hqsup]
+  have hSeq : (fun n ↦ ∫ ω, PoissonPointProcess.expNeg (U n ω) ∂(P : Measure Ω)) =
+      (fun n ↦ PoissonPointProcess.expNeg (V n)) := by
+    funext n
+    exact simpleFuncLaplaceTransformENNRealFiniteSupport P ν X hX (s n)
+      ((K.isCompact n).isBounded.subset (hsupport n))
+      ((measure_mono (hsupport n)).trans_lt (hν n)) (fun y ↦ (hsfinite n y).ne)
+  rw [hSeq] at hLeft
+  exact tendsto_nhds_unique hLeft hRight
 
 /-- The Laplace functional of a Poisson point process on the nonnegative half-line, evaluated
 at any measurable nonnegative kernel. The extended exponential vanishes at infinity. -/

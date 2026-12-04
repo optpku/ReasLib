@@ -5,7 +5,7 @@ public import ReasLib.Optimization.LinearProgramming
 import ReasLib.Optimization.Farkas
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
-open scoped Matrix
+open scoped BigOperators Matrix
 
 public section
 
@@ -32,6 +32,53 @@ theorem iff_exists_nonneg_row_multiplier
       _ = u ⬝ᵥ (A *ᵥ x) := by rw [Matrix.dotProduct_mulVec]
       _ ≤ u ⬝ᵥ b := dotProduct_le_dotProduct_of_nonneg_left hx hu_nonneg
       _ ≤ δ := hub
+
+/-- A nonnegative combination of rows that reproduces the target normal and gives
+a weighted bound at most the target bound certifies validity on the entire solution set. -/
+theorem of_nonneg_row_combination
+    {m n : Type*} [Fintype m] [Fintype n]
+    (c : n → ℝ) (δ : ℝ) (A : Matrix m n ℝ) (b : m → ℝ)
+    {u : m → ℝ} (hu : 0 ≤ u) (hrow : (∑ i, u i • A i) = c)
+    (hbound : (∑ i, u i * b i) ≤ δ) :
+    is_valid_inequality {x : n → ℝ | A *ᵥ x ≤ b} c δ := by
+  have hmul : u ᵥ* A = c := by
+    ext j
+    simpa [Matrix.vecMul, dotProduct, Finset.sum_apply] using congrFun hrow j
+  rw [is_valid_inequality_iff]
+  intro x hx
+  calc
+    c ⬝ᵥ x = (u ᵥ* A) ⬝ᵥ x := by rw [hmul]
+    _ = u ⬝ᵥ (A *ᵥ x) := by rw [Matrix.dotProduct_mulVec]
+    _ ≤ u ⬝ᵥ b := dotProduct_le_dotProduct_of_nonneg_left hx hu
+    _ ≤ δ := hbound
+
+/-- On a nonempty finite solution set, validity is equivalent to a nonnegative combination
+of the rows giving the target normal and a weighted bound at most the target bound. -/
+theorem iff_exists_nonneg_row_combination
+    {m n : Type*} [Fintype m] [Fintype n]
+    (c : n → ℝ) (δ : ℝ) (A : Matrix m n ℝ) (b : m → ℝ)
+    (hP : Set.Nonempty {x : n → ℝ | A *ᵥ x ≤ b}) :
+    is_valid_inequality {x : n → ℝ | A *ᵥ x ≤ b} c δ ↔
+      ∃ u : m → ℝ, 0 ≤ u ∧ (∑ i, u i • A i) = c ∧ (∑ i, u i * b i) ≤ δ := by
+  constructor
+  · intro h
+    obtain ⟨u, hu, hrow, hbound⟩ := (iff_exists_nonneg_row_multiplier A b c δ hP).mp h
+    refine ⟨u, hu, ?_, hbound⟩
+    ext j
+    simpa [Matrix.vecMul, dotProduct, Finset.sum_apply] using congrFun hrow j
+  · rintro ⟨u, hu, hrow, hbound⟩
+    exact of_nonneg_row_combination c δ A b hu hrow hbound
+
+/-- A homogeneous inequality is valid on the homogeneous solution set exactly when its
+normal is a nonnegative combination of the system's rows. -/
+theorem iff_exists_nonneg_row_combination_zero
+    {m n : Type*} [Fintype m] [Fintype n] (c : n → ℝ) (A : Matrix m n ℝ) :
+    is_valid_inequality {x : n → ℝ | A *ᵥ x ≤ 0} c 0 ↔
+      ∃ u : m → ℝ, 0 ≤ u ∧ (∑ i, u i • A i) = c := by
+  have hP : Set.Nonempty {x : n → ℝ | A *ᵥ x ≤ 0} := ⟨0, by
+    change A *ᵥ (0 : n → ℝ) ≤ 0
+    simp⟩
+  simpa using iff_exists_nonneg_row_combination c 0 A 0 hP
 
 /-- The one-variable real system `0 *ᵥ x ≤ -1` has an empty feasible set, so
 `x₀ ≤ 0` is vacuously valid. There is no nonnegative row multiplier with row

@@ -484,4 +484,38 @@ theorem cos_eq_zero_iff_div_pi_eq_int_add_half (x : ℝ) :
     ← exists_int_shifted_div_pi_eq_iff]
   simp only [div_eq_iff pi_ne_zero, eq_comm]
 
+/-- The cosine of `2π/5` is `(√5 - 1) / 4`, the inner product at distance two
+in the pentagon vector family with angle increment `4π/5`. -/
+lemma cos_two_pi_div_five :
+    Real.cos (2 * Real.pi / 5) = (Real.sqrt 5 - 1) / 4 := by
+  -- Reduce to the double-angle formula at `π / 5`.
+  have hangle : 2 * Real.pi / 5 = 2 * (Real.pi / 5) := by
+    ring
+  rw [hangle, Real.cos_two_mul, Real.cos_pi_div_five]
+  ring_nf
+  norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  ring
+
+/-- The cosine of `4π/5` is `-(1 + √5) / 4`, the inner product of consecutive
+pentagon vectors with angle increment `4π/5`. -/
+lemma cos_four_pi_div_five :
+    Real.cos (4 * Real.pi / 5) = -(1 + Real.sqrt 5) / 4 := by
+  -- Rewrite `4π/5` as `π - π/5` and use the exact value of `cos (π/5)`.
+  have hangle : 4 * Real.pi / 5 = Real.pi - Real.pi / 5 := by
+    ring
+  rw [hangle, Real.cos_pi_sub, Real.cos_pi_div_five]
+  ring
+
+/-- The cosine of `16π/5` equals the cosine of `4π/5`, namely `-(1 + √5) / 4`. -/
+lemma cos_sixteen_pi_div_five :
+    Real.cos (16 * Real.pi / 5) = -(1 + Real.sqrt 5) / 4 := by
+  -- Reduce `16π/5` to `6π/5 = π + π/5`, then use `cos (x + π) = -cos x`.
+  have hangle : 16 * Real.pi / 5 = (Real.pi + Real.pi / 5) + 2 * Real.pi := by
+    ring
+  rw [hangle, Real.cos_add_two_pi]
+  have hangle' : Real.pi + Real.pi / 5 = Real.pi / 5 + Real.pi := by
+    ring
+  rw [hangle', Real.cos_add_pi, Real.cos_pi_div_five]
+  ring
+
 end Real

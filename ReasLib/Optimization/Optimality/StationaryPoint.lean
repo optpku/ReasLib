@@ -10,7 +10,7 @@ public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Tactic.FunProp
 public import ReasLib.Analysis.Convex.Subdifferential.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.Gradient
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 
 @[expose] public section
 

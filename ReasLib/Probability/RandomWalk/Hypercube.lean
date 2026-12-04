@@ -3,6 +3,7 @@ module
 public import ReasLib.Probability.Kernel.Matrix
 public import ReasLib.Probability.Kernel.Period
 public import ReasLib.Probability.TransitionMatrix
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -91,6 +92,55 @@ theorem flipAt_right_injective (x : Vertex N) :
     have htoggle : !(x i) = x i := by
       simpa [flipAt, Function.update_of_ne h] using hcoord
     cases hxi : x i <;> simp [hxi] at htoggle
+
+/-- The Boolean cube graph, with an edge for each single-coordinate flip. -/
+@[expose] def graph (N : ℕ) : SimpleGraph (Vertex N) where
+  Adj x y := ∃ i : Fin N, y = flipAt x i
+  symm := ⟨by
+    intro x y hxy
+    rcases hxy with ⟨i, rfl⟩
+    have hN : NeZero N := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩
+    exact ⟨i, (@flipAt_involutive N hN x i).symm⟩⟩
+  loopless := ⟨fun x ⟨i, hi⟩ ↦ by
+    have hN : NeZero N := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩
+    exact @flipAt_ne_self N hN x i hi.symm⟩
+
+/-- A cube vertex is adjacent to another exactly when one coordinate flip takes it there. -/
+theorem graph_adj_iff {n : ℕ} {x y : Vertex n} :
+    (graph n).Adj x y ↔ ∃ i : Fin n, y = flipAt x i := Iff.rfl
+
+/-- The all-false corner of the Boolean cube. -/
+@[expose] def zeroVertex (N : ℕ) : Vertex N := fun _ ↦ false
+
+/-- The all-true corner of the Boolean cube. -/
+@[expose] def oneVertex (N : ℕ) : Vertex N := fun _ ↦ true
+
+open scoped Classical in
+/-- A sum supported on the neighbors of `x` equals the sum over its coordinate flips. -/
+theorem sum_flipNeighbors {n : ℕ} {α : Type*} [AddCommMonoid α]
+    (x : Vertex n) (F : Vertex n → α) :
+    (∑ y : Vertex n, if (graph n).Adj x y then F y else 0) =
+      ∑ i : Fin n, F (flipAt x i) := by
+  let s : Finset (Vertex n) := Finset.univ.image (flipAt x)
+  have hmem (y : Vertex n) : y ∈ s ↔ (graph n).Adj x y := by
+    simp [s, graph_adj_iff, eq_comm]
+  calc
+    (∑ y : Vertex n, if (graph n).Adj x y then F y else 0) =
+        ∑ y ∈ s, if (graph n).Adj x y then F y else 0 := by
+      symm
+      apply Finset.sum_subset (Finset.subset_univ s)
+      intro y _ hy
+      exact if_neg (fun h ↦ hy ((hmem y).mpr h))
+    _ = ∑ y ∈ s, F y := by
+      apply Finset.sum_congr rfl
+      intro y hy
+      exact if_pos ((hmem y).mp hy)
+    _ = ∑ i : Fin n, F (flipAt x i) := by
+      dsimp [s]
+      rw [Finset.sum_image]
+      intro i _ j _ hij
+      have hn : NeZero n := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩
+      exact @flipAt_right_injective n hn x i j hij
 
 /-- Flipping coordinate `i` is symmetric between source and target. -/
 private theorem hypercubeFlipAt_eq_iff (x y : Vertex N) (i : Fin N) :
@@ -191,6 +241,23 @@ private theorem hypercubeFlipList_differingCoords_eq (x y : Vertex N) :
   · have hj : j ∈ hypercubeDifferingCoords (N := N) x y := by
       exact (mem_hypercubeDifferingCoords (N := N) x y j).2 hxy
     cases hxj : x j <;> cases hyj : y j <;> simp [hj, hxj, hyj] at hxy ⊢
+
+/-- Any two cube vertices are joined by a walk that flips their differing coordinates. -/
+theorem graph_preconnected (n : ℕ) : (graph n).Preconnected := by
+  have reachable_flipList (x : Vertex n) (l : List (Fin n)) :
+      (graph n).Reachable x (hypercubeFlipList (N := n) x l) := by
+    induction l generalizing x with
+    | nil => exact SimpleGraph.Reachable.refl x
+    | cons i l ih =>
+        have hedge : (graph n).Adj x (flipAt x i) := graph_adj_iff.mpr ⟨i, rfl⟩
+        exact hedge.reachable.trans (ih (flipAt x i))
+  intro x y
+  cases n with
+  | zero =>
+      rw [Subsingleton.elim y x]
+  | succ n =>
+      simpa only [hypercubeFlipList_differingCoords_eq] using
+        reachable_flipList x (hypercubeDifferingCoords (N := n + 1) x y)
 
 /-- Every prescribed one-coordinate flip has positive singleton mass.
 -/

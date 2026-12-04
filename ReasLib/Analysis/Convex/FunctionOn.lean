@@ -1,8 +1,10 @@
 module
 
+public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Algebra.BigOperators.Field
 public import ReasLib.Data.EReal.Function
+public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Data.EReal.FiniteSum
 public import ReasLib.Data.EReal.RealBounds
 
@@ -698,6 +700,14 @@ lemma effectiveDomain_eq {n : Nat} (S : Set (Fin n -> Real)) (f : (Fin n -> Real
     refine And.intro hxS ?_
     simpa using (EReal.le_coe_toReal (x := f x) hne)
 
+/-- On the whole coordinate space, the epigraph effective domain is the set where
+the function value is strictly below positive infinity. -/
+theorem effectiveDomain_univ_eq_effective_domain {n : ℕ} (f : (Fin n → ℝ) → EReal) :
+    effectiveDomain Set.univ f = effective_domain f := by
+  rw [effectiveDomain_eq]
+  ext x
+  simp [effective_domain]
+
 /-- Points outside the effective domain on `univ` must take value `⊤`. -/
 lemma not_mem_effectiveDomain_univ_imp_eq_top {n : Nat}
     {f : (Fin n → Real) → EReal} {x : Fin n → Real}
@@ -892,3 +902,138 @@ theorem convexFunctionOn_iSup {n : Nat} {ι : Sort _}
   unfold ConvexFunctionOn
   rw [epigraph_iSup_eq_iInter_univ]
   exact convex_iInter_epigraph hf
+
+/-- For a real-valued function, coercion to `EReal` is finite everywhere, hence its effective
+domain over `univ` is `univ`. -/
+lemma effectiveDomain_univ_coe_real {n : Nat} (f : (Fin n → Real) → Real) :
+    effectiveDomain (Set.univ : Set (Fin n → Real)) (fun x => (f x : EReal)) = Set.univ := by
+  ext x
+  constructor
+  · intro hx
+    simp
+  · intro hx
+    simp [effectiveDomain_eq, lt_top_iff_ne_top]
+
+open scoped BigOperators
+
+/-- For a convex extended-real function on the whole coordinate space and nonnegative
+weights summing to one, the value at the affine combination is bounded by the same weighted sum
+of any real upper bounds on the point values. -/
+lemma ConvexFunctionOn.le_affineCombination_real {n : ℕ} {ι : Type*}
+    {f : (Fin n → Real) → EReal} (hf : ConvexFunctionOn (Set.univ : Set (Fin n → Real)) f)
+    (s : Finset ι) (x : ι → Fin n → Real) (μ w : ι → Real)
+    (hμ : ∀ i ∈ s, f (x i) ≤ (μ i : EReal)) (hw0 : ∀ i ∈ s, 0 ≤ w i) (hw1 : s.sum w = 1) :
+    f (s.affineCombination ℝ x w) ≤ ((∑ i ∈ s, w i * μ i : Real) : EReal) := by
+  have hconv : Convex ℝ (realEpigraph f) := by
+    simpa only [ConvexFunctionOn, epigraph_univ_eq_realEpigraph] using hf
+  rw [Finset.affineCombination_eq_linear_combination _ _ _ hw1]
+  exact ERealFunction.weighted_sum_mem_epigraph_of_convex_epigraph f hconv s w x μ hw0 hw1 hμ
+
+/-- The `toReal` of a convex `EReal` function is convex on any convex set where it is finite. -/
+lemma convexOn_toReal_on_affine_of_finite {n : Nat} {f : (Fin n → Real) → EReal}
+    (hf : ConvexFunction f) {M : Set (Fin n → Real)} (hMconv : Convex ℝ M)
+    (hfinite : ∀ x ∈ M, f x ≠ (⊥ : EReal) ∧ f x ≠ (⊤ : EReal)) :
+    ConvexOn ℝ M (fun x => (f x).toReal) := by
+  classical
+  have hconv_epi_univ : Convex ℝ (epigraph (Set.univ : Set (Fin n → Real)) f) := by
+    simpa [ConvexFunction, ConvexFunctionOn] using hf
+  have hconv_fst :
+      Convex ℝ ((LinearMap.fst ℝ (Fin n → Real) Real) ⁻¹' M) :=
+    (Convex.linear_preimage (s := M) hMconv (LinearMap.fst ℝ (Fin n → Real) Real))
+  have hEq :
+      epigraph M f =
+        ((LinearMap.fst ℝ (Fin n → Real) Real) ⁻¹' M) ∩
+          epigraph (Set.univ : Set (Fin n → Real)) f := by
+    ext p
+    constructor
+    · intro hp
+      have hp' : p.1 ∈ M ∧ f p.1 ≤ (p.2 : EReal) := by
+        simpa [epigraph] using! hp
+      refine ⟨?_, ?_⟩
+      · simpa using hp'.1
+      · change (p.1 ∈ (Set.univ : Set (Fin n → Real)) ∧ f p.1 ≤ (p.2 : EReal))
+        exact ⟨by simp, hp'.2⟩
+    · rintro ⟨hpM, hpE⟩
+      have hpE' : f p.1 ≤ (p.2 : EReal) := by
+        rcases (by simpa [epigraph] using hpE) with ⟨_, hpE'⟩
+        exact hpE'
+      change (p.1 ∈ M ∧ f p.1 ≤ (p.2 : EReal))
+      exact ⟨hpM, hpE'⟩
+  have hconvf : ConvexFunctionOn M f := by
+    have hconv_epi :
+        Convex ℝ (epigraph M f) := by
+      have hconv_inter :
+          Convex ℝ
+            (((LinearMap.fst ℝ (Fin n → Real) Real) ⁻¹' M) ∩
+              epigraph (Set.univ : Set (Fin n → Real)) f) :=
+        hconv_fst.inter hconv_epi_univ
+      simpa [hEq] using hconv_inter
+    simpa [ConvexFunctionOn] using hconv_epi
+  have hnotbot : ∀ x ∈ M, f x ≠ (⊥ : EReal) := by
+    intro x hx
+    exact (hfinite x hx).1
+  have hseg :=
+    (convexFunctionOn_iff_segment_inequality (C := M) (f := f) hMconv hnotbot).1 hconvf
+  refine (convexOn_iff_forall_pos).2 ?_
+  refine ⟨hMconv, ?_⟩
+  intro x hx y hy a b ha hb hab
+  have hb_lt : b < 1 := by linarith
+  have ha_eq : a = 1 - b := by linarith
+  have hseg' :
+      f ((1 - b) • x + b • y) ≤
+        ((1 - b : Real) : EReal) * f x + ((b : Real) : EReal) * f y :=
+    hseg x hx y hy b hb hb_lt
+  have hx' : (1 - b) • x + b • y ∈ M := by
+    have h1 : 0 ≤ (1 - b) := by linarith
+    have hsum : (1 - b) + b = 1 := by ring
+    exact hMconv hx hy h1 hb.le hsum
+  have hbot :
+      f ((1 - b) • x + b • y) ≠ (⊥ : EReal) :=
+    (hfinite _ hx').1
+  have hfx_bot : f x ≠ (⊥ : EReal) := (hfinite x hx).1
+  have hfy_bot : f y ≠ (⊥ : EReal) := (hfinite y hy).1
+  have hfx_top : f x ≠ (⊤ : EReal) := (hfinite x hx).2
+  have hfy_top : f y ≠ (⊤ : EReal) := (hfinite y hy).2
+  have hfx_coe : ((f x).toReal : EReal) = f x :=
+    EReal.coe_toReal hfx_top hfx_bot
+  have hfy_coe : ((f y).toReal : EReal) = f y :=
+    EReal.coe_toReal hfy_top hfy_bot
+  have hsum :
+      ((1 - b : Real) : EReal) * f x + ((b : Real) : EReal) * f y =
+        (( (1 - b) * (f x).toReal + b * (f y).toReal : Real) : EReal) := by
+    calc
+      ((1 - b : Real) : EReal) * f x + ((b : Real) : EReal) * f y =
+          ((1 - b : Real) : EReal) * ((f x).toReal : EReal) +
+            ((b : Real) : EReal) * ((f y).toReal : EReal) := by
+            simp [hfx_coe, hfy_coe]
+      _ = (( (1 - b) * (f x).toReal : Real) : EReal) +
+            ((b * (f y).toReal : Real) : EReal) := by
+            simp [EReal.coe_mul]
+      _ = (( (1 - b) * (f x).toReal + b * (f y).toReal : Real) : EReal) := by
+            simp
+  have hsum_not_top :
+      ((1 - b : Real) : EReal) * f x + ((b : Real) : EReal) * f y ≠ (⊤ : EReal) := by
+    rw [hsum]
+    exact EReal.coe_ne_top _
+  have hsum_toReal :
+      (((1 - b : Real) : EReal) * f x + ((b : Real) : EReal) * f y).toReal =
+        (1 - b) * (f x).toReal + b * (f y).toReal := by
+    have hsum' := congrArg EReal.toReal hsum
+    simpa using! hsum'
+  have hineq :
+      (f ((1 - b) • x + b • y)).toReal ≤
+        ( (1 - b) * (f x).toReal + b * (f y).toReal ) := by
+    have hsum_toReal' :
+        (((1 - (b : EReal)) * f x + (b : EReal) * f y).toReal =
+          (1 - b) * (f x).toReal + b * (f y).toReal) := by
+      simpa [EReal.coe_sub] using hsum_toReal
+    have h := EReal.toReal_le_toReal hseg' hbot hsum_not_top
+    simpa [hsum_toReal'] using h
+  simpa [ha_eq] using hineq
+
+/-- The real-height epigraph of a lower semicontinuous function on a finite real coordinate space is closed. -/
+lemma isClosed_epigraph_univ_of_lowerSemicontinuous {n : Nat} {f : (Fin n → Real) → EReal}
+    (hf : LowerSemicontinuous f) :
+    IsClosed (epigraph (S := (Set.univ : Set (Fin n → Real))) f) := by
+  rw [epigraph_univ_eq_realEpigraph]
+  exact hf.isClosed_real_epigraph

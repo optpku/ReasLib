@@ -1,11 +1,15 @@
 module
 
+public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.Subgradient
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Tactic.Ring
 
 open scoped Matrix
 
@@ -60,6 +64,21 @@ theorem integer_program_value_eq_sSup
         ((fun x : Fin n → ℝ ↦ ((c ⬝ᵥ x : ℝ) : EReal)) ''
           lagrangian_integer_feasible_set A₁ b₁ Q) :=
   rfl
+
+/-- Enlarging the base set from `Q` to `R` can only increase the extended-real
+integer-program value for fixed constraints `A₁ x ≤ b₁` and objective `c`. -/
+theorem LagrangianRelaxation.integerProgramValue_mono
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (c : Fin n → ℝ)
+    {Q R : Set (Fin n → ℝ)}
+    (hQR : Q ⊆ R) :
+    integer_program_value A₁ b₁ c Q ≤ integer_program_value A₁ b₁ c R := by
+  rw [integer_program_value_eq_sSup, integer_program_value_eq_sSup]
+  refine sSup_le ?_
+  rintro _ ⟨x, hx, rfl⟩
+  obtain ⟨hxQ, hxA⟩ := mem_lagrangian_integer_feasible_set_iff.mp hx
+  exact le_sSup ⟨x, mem_lagrangian_integer_feasible_set_iff.mpr ⟨hQR hxQ, hxA⟩, rfl⟩
 
 /-- The value `z_LR(λ)` of the Lagrangian relaxation
 `max { c x + λ (b¹ - A₁ x) | x ∈ Q }`, represented in `EReal` so that unbounded-above
@@ -374,5 +393,208 @@ theorem lagrangian_relaxation_slack_is_subgradient
       hobjectiveAffine
 
 end
+
+namespace LagrangianRelaxation
+
+/-- At a fixed multiplier, the relaxation value is `⊤` if the penalized objective along a
+sequence in `Q` is bounded below by an affine function of the index with positive slope. -/
+theorem relaxationValue_eq_top_of_linear_growth
+    {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ)) (lam : Fin m → ℝ) (u : ℕ → (Fin n → ℝ))
+    (a d : ℝ) (ha : 0 < a) (hu : ∀ N, u N ∈ Q)
+    (hgrowth : ∀ N : ℕ, a * (N : ℝ) + d ≤ lagrangian_relaxation_objective A b c lam (u N)) :
+    lagrangian_relaxation_value A b c Q lam = ⊤ := by
+  rw [EReal.eq_top_iff_forall_lt]
+  intro y
+  obtain ⟨N, hN⟩ := exists_nat_gt ((y - d) / a)
+  have hlt : y < a * (N : ℝ) + d := by
+    have hmul := (div_lt_iff₀ ha).mp hN
+    rw [mul_comm (N : ℝ) a] at hmul
+    exact sub_lt_iff_lt_add.mp hmul
+  exact lt_of_lt_of_le
+    (EReal.coe_lt_coe_iff.mpr (hlt.trans_le (hgrowth N)))
+    (lagrangian_objective_le_lagrangian_relaxation_value A b c Q lam (hu N))
+
+/-- The extended-real value of maximizing the linear objective over the points of `Q`
+satisfying `A *ᵥ x ≤ b` is `⊥` exactly when that feasible set is empty. -/
+theorem integerProgramValue_eq_bot_iff
+    {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ)) :
+    integer_program_value A b c Q = ⊥ ↔ lagrangian_integer_feasible_set A b Q = ∅ := by
+  rw [integer_program_value_eq_sSup]
+  constructor
+  · intro h
+    refine Set.eq_empty_iff_forall_notMem.mpr ?_
+    intro x hx
+    have hle : ((c ⬝ᵥ x : ℝ) : EReal) ≤
+        sSup ((fun x : Fin n → ℝ ↦ ((c ⬝ᵥ x : ℝ) : EReal)) ''
+          lagrangian_integer_feasible_set A b Q) :=
+      le_sSup ⟨x, hx, rfl⟩
+    rw [h] at hle
+    exact (EReal.bot_lt_coe _).not_ge hle
+  · intro h
+    simp [h]
+
+section
+
+variable {m₁ n : ℕ}
+
+/-- The feasible region obtained by imposing `A₁ x ≤ b₁` on the convex hull of `Q`. -/
+abbrev convexHullFeasibleSet
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (Q : Set (Fin n → ℝ)) : Set (Fin n → ℝ) :=
+  lagrangian_integer_feasible_set A₁ b₁ (convexHull ℝ Q)
+
+/-- Membership in the convexified feasible region means belonging to `convexHull ℝ Q`
+and satisfying the complicating inequalities `A₁ x ≤ b₁`. -/
+theorem mem_convexHullFeasibleSet_iff
+    {A₁ : Matrix (Fin m₁) (Fin n) ℝ}
+    {b₁ : Fin m₁ → ℝ}
+    {Q : Set (Fin n → ℝ)}
+    {x : Fin n → ℝ} :
+    x ∈ convexHullFeasibleSet A₁ b₁ Q ↔
+      x ∈ convexHull ℝ Q ∧ A₁ *ᵥ x ≤ b₁ := by
+  rw [convexHullFeasibleSet, mem_lagrangian_integer_feasible_set_iff]
+
+/-- The extended-real infimum of the Lagrangian relaxation values over nonnegative
+multipliers for `A₁ x ≤ b₁` with base set `Q`. Values in `EReal` include infeasible
+and unbounded-above relaxations. -/
+noncomputable def dualValue
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ)) : EReal :=
+  sInf
+    ((fun lam : Fin m₁ → ℝ ↦
+        lagrangian_relaxation_value A₁ b₁ c Q lam) ''
+      Set.Ici (0 : Fin m₁ → ℝ))
+
+/-- The Lagrangian dual value unfolds to the infimum of the relaxation values over
+nonnegative multipliers, evaluated on the original base set `Q`. -/
+theorem dualValue_eq_sInf
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ)) :
+    dualValue A₁ b₁ c Q =
+      sInf
+        ((fun lam : Fin m₁ → ℝ ↦
+            lagrangian_relaxation_value A₁ b₁ c Q lam) ''
+          Set.Ici (0 : Fin m₁ → ℝ)) :=
+  rfl
+
+/-- At any multiplier, the penalized objective at a point of `convexHull ℝ Q` is
+bounded above by the relaxation value over `Q`. -/
+theorem objective_le_relaxationValue_of_mem_convexHull
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ))
+    (lam : Fin m₁ → ℝ)
+    {x : Fin n → ℝ}
+    (hx : x ∈ convexHull ℝ Q) :
+    ((c ⬝ᵥ x + lam ⬝ᵥ (b₁ - A₁ *ᵥ x) : ℝ) : EReal) ≤
+      lagrangian_relaxation_value A₁ b₁ c Q lam := by
+  let α : Fin n → ℝ := c - lam ᵥ* A₁
+  let linearObjective : (Fin n → ℝ) →ₗ[ℝ] ℝ := dotProductBilin ℝ ℝ α
+  have hlinearObjectiveConvex : ConvexOn ℝ Set.univ linearObjective := by
+    simpa [linearObjective] using
+      (LinearMap.convexOn linearObjective (s := Set.univ) convex_univ)
+  have hpenalizedConvex :
+      ConvexOn ℝ Set.univ (fun y : Fin n → ℝ ↦ linearObjective y + lam ⬝ᵥ b₁) := by
+    simpa using! hlinearObjectiveConvex.add_const (lam ⬝ᵥ b₁)
+  -- A convex objective on `conv(Q)` is bounded above by one of its values on `Q`.
+  obtain ⟨y, hyQ, hxy⟩ :=
+    ConvexOn.exists_ge_of_mem_convexHull hpenalizedConvex
+      (show Q ⊆ Set.univ by intro z hz; trivial)
+      hx
+  have hx_penalized :
+      linearObjective x + lam ⬝ᵥ b₁ =
+        c ⬝ᵥ x + lam ⬝ᵥ (b₁ - A₁ *ᵥ x) := by
+    calc
+      linearObjective x + lam ⬝ᵥ b₁ =
+          (c - lam ᵥ* A₁) ⬝ᵥ x + lam ⬝ᵥ b₁ := by
+            rfl
+      _ = (c ⬝ᵥ x - (lam ᵥ* A₁) ⬝ᵥ x) + lam ⬝ᵥ b₁ := by
+            rw [sub_dotProduct]
+      _ = c ⬝ᵥ x + (lam ⬝ᵥ b₁ - lam ⬝ᵥ (A₁ *ᵥ x)) := by
+            rw [Matrix.dotProduct_mulVec]
+            ring
+      _ = c ⬝ᵥ x + lam ⬝ᵥ (b₁ - A₁ *ᵥ x) := by
+            rw [dotProduct_sub]
+  have hy_penalized :
+      linearObjective y + lam ⬝ᵥ b₁ =
+        c ⬝ᵥ y + lam ⬝ᵥ (b₁ - A₁ *ᵥ y) := by
+    calc
+      linearObjective y + lam ⬝ᵥ b₁ =
+          (c - lam ᵥ* A₁) ⬝ᵥ y + lam ⬝ᵥ b₁ := by
+            rfl
+      _ = (c ⬝ᵥ y - (lam ᵥ* A₁) ⬝ᵥ y) + lam ⬝ᵥ b₁ := by
+            rw [sub_dotProduct]
+      _ = c ⬝ᵥ y + (lam ⬝ᵥ b₁ - lam ⬝ᵥ (A₁ *ᵥ y)) := by
+            rw [Matrix.dotProduct_mulVec]
+            ring
+      _ = c ⬝ᵥ y + lam ⬝ᵥ (b₁ - A₁ *ᵥ y) := by
+            rw [dotProduct_sub]
+  have hy_relax :
+      ((linearObjective y + lam ⬝ᵥ b₁ : ℝ) : EReal) ≤
+        lagrangian_relaxation_value A₁ b₁ c Q lam := by
+    -- Reinsert the witness `y ∈ Q` into the defining supremum for `z_LR(λ)`.
+    rw [hy_penalized]
+    exact lagrangian_objective_le_lagrangian_relaxation_value A₁ b₁ c Q lam hyQ
+  -- Cast the convexity comparison to `EReal`, then rewrite back to the penalized objective.
+  have hx_relax :
+      ((linearObjective x + lam ⬝ᵥ b₁ : ℝ) : EReal) ≤
+        lagrangian_relaxation_value A₁ b₁ c Q lam := by
+    exact
+      (show ((linearObjective x + lam ⬝ᵥ b₁ : ℝ) : EReal) ≤
+          ((linearObjective y + lam ⬝ᵥ b₁ : ℝ) : EReal) by
+        exact_mod_cast hxy).trans hy_relax
+  simpa [hx_penalized] using hx_relax
+
+/-- Convexifying the base set preserves the Lagrangian relaxation value because the
+penalized objective is affine. -/
+theorem relaxationValue_eq_convexHull
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ))
+    (lam : Fin m₁ → ℝ) :
+    lagrangian_relaxation_value A₁ b₁ c Q lam =
+      lagrangian_relaxation_value A₁ b₁ c (convexHull ℝ Q) lam := by
+  apply le_antisymm
+  · -- Enlarging the candidate set can only increase the supremum.
+    rw [lagrangian_relaxation_value_eq_sSup, lagrangian_relaxation_value_eq_sSup]
+    refine sSup_le ?_
+    rintro _ ⟨x, hx, rfl⟩
+    exact le_sSup ⟨x, subset_convexHull ℝ Q hx, rfl⟩
+  · -- Every convexified candidate is already bounded by the original relaxation value.
+    rw [lagrangian_relaxation_value_eq_sSup]
+    refine sSup_le ?_
+    rintro _ ⟨x, hx, rfl⟩
+    exact
+      objective_le_relaxationValue_of_mem_convexHull
+        A₁ b₁ c Q lam hx
+
+/-- The supremum of the objective over the convexified feasible region is bounded
+above by the Lagrangian dual value on `Q`. -/
+theorem convexHullValue_le_dualValue
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ)) :
+    integer_program_value A₁ b₁ c (convexHull ℝ Q) ≤
+      dualValue A₁ b₁ c Q := by
+  rw [dualValue_eq_sInf]
+  refine le_sInf ?_
+  rintro _ ⟨lam, hlam, rfl⟩
+  change _ ≤ lagrangian_relaxation_value A₁ b₁ c Q lam
+  rw [relaxationValue_eq_convexHull A₁ b₁ c Q lam]
+  exact integer_program_value_le_lagrangian_relaxation_value A₁ b₁ c (convexHull ℝ Q) lam hlam
+
+end
+
+end LagrangianRelaxation
 
 end

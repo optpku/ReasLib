@@ -4,6 +4,7 @@ public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Analysis.Convex.Polytope
 import Mathlib.Analysis.Convex.KreinMilman
 import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Data.Set.Card
 
 universe u
 
@@ -112,3 +113,91 @@ public theorem polytope_finite_facets
   refine (polytope_finite_exposed_faces hQ).subset ?_
   intro F hF
   exact (isFacetOf_iff.mp hF).2.1
+
+/-- `faceCount Q` counts the nonempty exposed faces of `Q` using `Set.ncard`. -/
+@[expose] public noncomputable def faceCount
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Q : Set E) : Nat :=
+  {F : Set E | IsExposed ℝ Q F ∧ F.Nonempty}.ncard
+
+/-- The face count is the cardinality of the family of nonempty exposed faces. -/
+public theorem faceCount_eq
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Q : Set E) :
+    faceCount Q = {F : Set E | IsExposed ℝ Q F ∧ F.Nonempty}.ncard :=
+  rfl
+
+/-- A continuous linear equivalence preserves the number of nonempty exposed faces. -/
+public theorem faceCount_image_continuousLinearEquiv
+    {E F : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (e : E ≃L[ℝ] F) (Q : Set E) :
+    faceCount (e '' Q) = faceCount Q := by
+  have himage :
+      (fun G : Set E ↦ e '' G) '' {G | IsExposed ℝ Q G ∧ G.Nonempty} =
+        {H | IsExposed ℝ (e '' Q) H ∧ H.Nonempty} := by
+    ext H
+    constructor
+    · rintro ⟨G, ⟨hG, hn⟩, rfl⟩
+      exact ⟨isExposed_image_continuousLinearEquiv e hG, hn.image e⟩
+    · rintro ⟨hH, hn⟩
+      refine ⟨e.symm '' H, ⟨?_, hn.image e.symm⟩, by simp⟩
+      simpa using isExposed_image_continuousLinearEquiv e.symm hH
+  rw [faceCount_eq, faceCount_eq, ← himage]
+  exact Set.ncard_image_of_injective _
+    (fun G H h ↦ (Equiv.image_eq_iff_eq e.toEquiv G H).mp h)
+
+/-- A continuous linear equivalence between finite-dimensional real normed spaces preserves
+the number of facets. -/
+public theorem facetCount_image_continuousLinearEquiv
+    {E F : Type}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (e : E ≃L[ℝ] F) (Q : Set E) :
+    {H : Set F | IsFacetOf (e '' Q) H}.ncard = {G : Set E | IsFacetOf Q G}.ncard := by
+  have himage :
+      (fun G : Set E ↦ e '' G) '' {G | IsFacetOf Q G} =
+        {H | IsFacetOf (e '' Q) H} := by
+    ext H
+    constructor
+    · rintro ⟨G, hG, rfl⟩
+      exact (isFacetOf_image_continuousLinearEquiv e).1 hG
+    · intro hH
+      refine ⟨e.symm '' H, ?_, by simp⟩
+      simpa using (isFacetOf_image_continuousLinearEquiv e.symm).1 hH
+  rw [← himage]
+  exact Set.ncard_image_of_injective _
+    (fun G H h ↦ (Equiv.image_eq_iff_eq e.toEquiv G H).mp h)
+
+/-- An exposed face of a continuous real linear image lifts to the intersection of the source
+set with its preimage. This lifted face is exposed and maps onto the original face. -/
+public theorem IsExposed.preimage_inter_of_image
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E →L[ℝ] F) {Q : Set E} {G : Set F} (hG : IsExposed ℝ (f '' Q) G) :
+    IsExposed ℝ Q (Q ∩ f ⁻¹' G) ∧ f '' (Q ∩ f ⁻¹' G) = G := by
+  constructor
+  · intro hLift
+    obtain ⟨x, hx⟩ := hLift
+    obtain ⟨l, hl⟩ := hG ⟨f x, hx.2⟩
+    refine ⟨l.comp f, ?_⟩
+    ext y
+    constructor
+    · rintro ⟨hyQ, hyG⟩
+      change f y ∈ G at hyG
+      rw [hl] at hyG
+      exact ⟨hyQ, fun z hzQ ↦ hyG.2 (f z) ⟨z, hzQ, rfl⟩⟩
+    · intro hy
+      refine ⟨hy.1, ?_⟩
+      change f y ∈ G
+      rw [hl]
+      refine ⟨⟨y, hy.1, rfl⟩, ?_⟩
+      rintro _ ⟨z, hzQ, rfl⟩
+      exact hy.2 z hzQ
+  · ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact hx.2
+    · intro hy
+      obtain ⟨x, hxQ, rfl⟩ := hG.subset hy
+      exact ⟨x, ⟨hxQ, hy⟩, rfl⟩

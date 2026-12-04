@@ -9,7 +9,7 @@ public import ReasLib.Analysis.Convex.Subdifferential.Existence
 public import ReasLib.Analysis.Convex.SubdifferentialBounded
 public import ReasLib.Analysis.Convex.SubgradientNormBound
 public import ReasLib.Analysis.Normed.Dual
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 
 /-!
 Compatibility interface for subdifferential bounds. The reusable results are provided by

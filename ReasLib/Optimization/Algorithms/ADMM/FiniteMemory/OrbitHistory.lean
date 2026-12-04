@@ -3,6 +3,7 @@ module
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.History
 public import ReasLib.Optimization.Problems.ADMM.SubgradientGraph
 import Mathlib.Data.Fin.Rev
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
@@ -89,6 +90,77 @@ theorem generatedHistory_normal {m ℓ : ℕ} (γ : ℝ) (η w : ℕ → Fin m �
   cases b <;>
     simp [graphNormal, graphPosition, FiniteMemory.residual, generatedHistory, generatedNormal,
       generatedPosition, Fin.rev_castSucc, Fin.rev_succ, Nat.add_assoc]
+
+/-- The newest-first history stores the negated second image and the multiplier
+divided by the relaxation parameter at time `k + i.1.rev.val`. -/
+@[expose] noncomputable def reducedHistory {m ℓ : ℕ}
+    (v u : ℕ → Fin m → ℝ) (γ : ℝ) (k : ℕ) :
+    (Fin (ℓ + 2) × Fin 2) → Fin m → ℝ :=
+  generatedHistory (fun t ↦ -v t) (fun t ↦ γ⁻¹ • u t) k
+
+/-- The residual of a reduced newest-first history is the current feasibility
+residual when the multiplier satisfies the reduced ADMM recurrence with nonzero
+relaxation. -/
+theorem reducedHistory_residual {m ℓ : ℕ}
+    (q v u : ℕ → Fin m → ℝ) {γ : ℝ} (hγ : γ ≠ 0)
+    (hrec : ∀ k, u (k + 1) = u k + γ • (q (k + 1) + v (k + 1)))
+    (k : ℕ) (j : Fin (ℓ + 1)) :
+    ADMM.FiniteMemory.residual (reducedHistory v u γ k) j =
+      q (k + j.rev.val + 1) + v (k + j.rev.val + 1) := by
+  simp only [reducedHistory, generatedHistory_residual]
+  rw [← smul_sub, hrec (k + j.rev.val), add_sub_cancel_left, smul_smul,
+    inv_mul_cancel₀ hγ, one_smul]
+
+/-- The first graph position of a reduced newest-first history is the current
+first image under the reduced multiplier recurrence and nonzero relaxation. -/
+theorem reducedHistory_firstPosition {m ℓ : ℕ}
+    (q v u : ℕ → Fin m → ℝ) {γ : ℝ} (hγ : γ ≠ 0)
+    (hrec : ∀ k, u (k + 1) = u k + γ • (q (k + 1) + v (k + 1)))
+    (k : ℕ) (j : Fin (ℓ + 1)) :
+    ADMM.FiniteMemory.graphPosition .F (reducedHistory v u γ k) j =
+      q (k + j.rev.val + 1) := by
+  have hres := reducedHistory_residual q v u hγ hrec k j
+  simp only [reducedHistory, generatedHistory_residual] at hres
+  simp only [reducedHistory, generatedHistory_position, generatedPosition]
+  rw [hres]
+  abel
+
+/-- The second graph position of a reduced newest-first history is the negated
+current second image. -/
+theorem reducedHistory_secondPosition {m ℓ : ℕ}
+    (v u : ℕ → Fin m → ℝ) (γ : ℝ) (k : ℕ) (j : Fin (ℓ + 1)) :
+    ADMM.FiniteMemory.graphPosition .J (reducedHistory v u γ k) j =
+      -v (k + j.rev.val + 1) := by
+  simp only [reducedHistory, generatedHistory_position, generatedPosition]
+
+/-- The first graph normal of a reduced newest-first history is the first
+proximal center minus its graph position. The formula uses the reduced
+multiplier recurrence and nonzero relaxation. -/
+theorem reducedHistory_firstNormal {m ℓ : ℕ}
+    (q v u : ℕ → Fin m → ℝ) {γ : ℝ} (hγ : γ ≠ 0)
+    (hrec : ∀ k, u (k + 1) = u k + γ • (q (k + 1) + v (k + 1)))
+    (k : ℕ) (j : Fin (ℓ + 1)) :
+    ADMM.FiniteMemory.graphNormal γ .F (reducedHistory v u γ k) j =
+      -v (k + j.rev.val) - u (k + j.rev.val) - q (k + j.rev.val + 1) := by
+  have hpos := reducedHistory_firstPosition q v u hγ hrec k j
+  simp only [reducedHistory, generatedHistory_position] at hpos
+  simp only [reducedHistory, generatedHistory_normal, generatedNormal]
+  rw [hpos, smul_smul, mul_inv_cancel₀ hγ, one_smul]
+
+/-- The second graph normal of a reduced newest-first history is the transformed
+second proximal center minus its graph position. The formula uses the reduced
+multiplier recurrence and nonzero relaxation. -/
+theorem reducedHistory_secondNormal {m ℓ : ℕ}
+    (q v u : ℕ → Fin m → ℝ) {γ : ℝ} (hγ : γ ≠ 0)
+    (hrec : ∀ k, u (k + 1) = u k + γ • (q (k + 1) + v (k + 1)))
+    (k : ℕ) (j : Fin (ℓ + 1)) :
+    ADMM.FiniteMemory.graphNormal γ .J (reducedHistory v u γ k) j =
+      u (k + j.rev.val) +
+        (q (k + j.rev.val + 1) + v (k + j.rev.val + 1)) := by
+  have hres := reducedHistory_residual q v u hγ hrec k j
+  simp only [reducedHistory, generatedHistory_residual] at hres
+  simp only [reducedHistory, generatedHistory_normal, generatedNormal]
+  rw [hres, smul_smul, mul_inv_cancel₀ hγ, one_smul]
 
 /-- The predecessor interpolation position is a generated position, after
 selecting one coordinate. -/

@@ -53,6 +53,14 @@ theorem endpointCorrection_def (orbit : DFP.TwoPhaseOrbit)
       orbit.endpointGradient k - (orbit.endpoint k - C) := by
   rw [endpointCorrection]
 
+/-- Adding the endpoint correction to the centered quadratic gradient
+recovers the prescribed endpoint gradient. -/
+theorem correctedEndpointGradient (orbit : DFP.TwoPhaseOrbit)
+    (C : EuclideanSpace ℝ (Fin 2)) (k : ℕ) :
+    orbit.endpoint k - C + orbit.endpointCorrection C k = orbit.endpointGradient k := by
+  rw [DFP.TwoPhaseOrbit.endpointCorrection_def]
+  abel
+
 /-- The endpoint correction is the reference center minus the endpoint center. -/
 theorem endpointCorrection_eq_center (orbit : DFP.TwoPhaseOrbit)
     (C : EuclideanSpace ℝ (Fin 2)) (k : ℕ) :

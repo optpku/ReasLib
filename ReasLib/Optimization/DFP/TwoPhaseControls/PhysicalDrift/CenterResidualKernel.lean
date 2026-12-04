@@ -11,6 +11,7 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawCenterR
 public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterResidualCertificate
 import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.QuotientBounds
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 public section
 
@@ -239,5 +240,255 @@ noncomputable def CenterResidualKernelCertificate.toSourceCertificate
     punctured_factorization := certificate.source_punctured_factorization
     kernel_continuous := certificate.kernel_continuous
     quotient_eq_kernel := certificate.source_quotient_eq_kernel }
+
+/-- A quadratic raw bracket remainder gives the denominator-cleared cubic factorization
+of the physical center residual at nonzero control scale and radius. -/
+theorem centerResidual_factorization_of_rawBracketKernel
+    (K : (ℝ × ℝ × ℝ) → ℝ → ℝ)
+    (hbracket : ∀ θ r, θ.1 ≠ 0 → r ≠ 0 →
+      ∃ certificate : CenterRaw.BracketCertificate θ.1 r (input θ r),
+        certificate.bracket 0 - centerBracketCoefficient θ * r = r ^ 2 * K θ r)
+    : ∀ θ r, θ.1 ≠ 0 → r ≠ 0 →
+      physicalCenterResidual θ r =
+        physicalCenterCubicWeight θ r • K θ r := by
+  intro θ r hθ hr
+  obtain ⟨certificate, hkernel⟩ := hbracket θ r hθ hr
+  exact certificate.centerResidual_eq_cubicKernel hkernel
+
+/-- If the physical center residual vanishes at zero scale on `S`, it equals the cubic
+weight times its zero-filled quotient throughout `S`, including at zero radius. -/
+theorem centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on
+    (S : Set (ℝ × ℝ × ℝ))
+    (hscale : ∀ θ ∈ S, ∀ r, θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∀ θ ∈ S, ∀ r,
+      physicalCenterResidual θ r =
+        physicalCenterCubicWeight θ r •
+          centerBracketZeroFilledQuotient physicalCenterResidual θ r := by
+  intro θ hθS r
+  by_cases hweight : physicalCenterCubicWeight θ r = 0
+  · have hweight' : θ.1 * r ^ (3 : ℕ) = 0 := by
+      simpa only [physicalCenterCubicWeight] using hweight
+    have hres : physicalCenterResidual θ r = 0 := by
+      rcases mul_eq_zero.mp hweight' with hθ | hrpow
+      · exact hscale θ hθS r hθ
+      · have hr : r = 0 := by
+          exact eq_zero_of_pow_eq_zero hrpow
+        rw [hr]
+        change
+          (observableMap θ.1 (input θ 0)).fullCenterDisplacement 0 -
+              centerDriftCoefficient θ * 0 ^ (2 : ℕ) = 0
+        exact centerResidual_zeroRadius θ
+    have hquot_zero :
+        centerBracketZeroFilledQuotient physicalCenterResidual θ r = 0 := by
+      simp only [centerBracketZeroFilledQuotient, hweight', if_pos]
+    rw [hres, hquot_zero]
+    simp [hweight]
+  · have hweight' : θ.1 * r ^ (3 : ℕ) ≠ 0 := by
+      intro hzero
+      apply hweight
+      simpa only [physicalCenterCubicWeight] using hzero
+    have hquot :
+        centerBracketZeroFilledQuotient physicalCenterResidual θ r =
+          physicalCenterResidual θ r / (θ.1 * r ^ (3 : ℕ)) := by
+      simp only [centerBracketZeroFilledQuotient, hweight', if_false]
+    rw [hquot, smul_eq_mul]
+    exact (mul_div_cancel₀ (physicalCenterResidual θ r) hweight').symm
+
+/-- Global scale-zero vanishing gives the cubic factorization of the physical center
+residual by its zero-filled quotient at every parameter and radius. -/
+theorem centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_of_scaleZero
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∀ θ r,
+      physicalCenterResidual θ r =
+        physicalCenterCubicWeight θ r •
+          centerBracketZeroFilledQuotient physicalCenterResidual θ r := by
+  intro θ r
+  exact centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on
+    Set.univ (fun η _ s hη ↦ hscale η s hη) θ (Set.mem_univ θ) r
+
+/-- On a region with scale-zero vanishing, raw bracket witnesses with a quadratic
+remainder on the punctured branch give the cubic kernel identity throughout the region. -/
+theorem centerResidual_eq_cubicKernel_of_bracketCertificateCover
+    {K W : (ℝ × ℝ × ℝ) → ℝ → ℝ}
+    {P : (ℝ × ℝ × ℝ) → ℝ → Prop}
+    (hscale : ∀ θ r, P θ r → θ.1 = 0 → physicalCenterResidual θ r = 0)
+    (hcover : ∀ θ r, P θ r →
+      θ.1 = 0 ∨ r = 0 ∨
+        ∃ certificate : CenterRaw.BracketCertificate θ.1 r (input θ r),
+          certificate.bracket 0 = W θ r)
+    (hkernel : ∀ θ r, P θ r → θ.1 ≠ 0 → r ≠ 0 →
+      W θ r - centerBracketCoefficient θ * r = r ^ 2 * K θ r)
+    {θ : ℝ × ℝ × ℝ} {r : ℝ} (hP : P θ r) :
+    physicalCenterResidual θ r = physicalCenterCubicWeight θ r • K θ r := by
+  by_cases hθ : θ.1 = 0
+  · have hres := hscale θ r hP hθ
+    have hweight : physicalCenterCubicWeight θ r = 0 := by
+      simp only [physicalCenterCubicWeight, hθ, zero_mul]
+    rw [hres, hweight, zero_smul]
+  · by_cases hr : r = 0
+    · subst r
+      have hres : physicalCenterResidual θ 0 = 0 := by
+        simpa only [physicalCenterResidual] using centerResidual_zeroRadius θ
+      rw [hres]
+      simp [physicalCenterCubicWeight]
+    · rcases hcover θ r hP with hθzero | hrzero | hcertificate
+      · exact (hθ hθzero).elim
+      · exact (hr hrzero).elim
+      · obtain ⟨certificate, hbracket⟩ := hcertificate
+        have hkernel' : certificate.bracket 0 - centerBracketCoefficient θ * r =
+            r ^ 2 * K θ r := by
+          rw [hbracket]
+          exact hkernel θ r hP hθ hr
+        exact certificate.centerResidual_eq_cubicKernel hkernel'
+
+/-- A raw bracket cover with a quadratic remainder and scale-zero vanishing expresses
+coordinate-zero displacement as quadratic drift plus the cubic kernel on the covered region. -/
+theorem fullCenterDisplacement_zero_eq_drift_add_kernel_of_bracketCover
+    {K W : (ℝ × ℝ × ℝ) → ℝ → ℝ}
+    {P : (ℝ × ℝ × ℝ) → ℝ → Prop}
+    (hscale : ∀ θ r, P θ r → θ.1 = 0 → physicalCenterResidual θ r = 0)
+    (hcover : ∀ θ r, P θ r →
+      θ.1 = 0 ∨ r = 0 ∨
+        ∃ certificate : CenterRaw.BracketCertificate θ.1 r (input θ r),
+          certificate.bracket 0 = W θ r)
+    (hkernel : ∀ θ r, P θ r → θ.1 ≠ 0 → r ≠ 0 →
+      W θ r - centerBracketCoefficient θ * r = r ^ 2 * K θ r)
+    {θ : ℝ × ℝ × ℝ} {r : ℝ} (hP : P θ r) :
+    (observableMap θ.1 (input θ r)).fullCenterDisplacement 0 =
+      centerDriftCoefficient θ * r ^ 2 +
+        physicalCenterCubicWeight θ r • K θ r := by
+  have hres := centerResidual_eq_cubicKernel_of_bracketCertificateCover
+    hscale hcover hkernel hP
+  unfold physicalCenterResidual at hres
+  linarith
+
+/-- Construct a center residual certificate from a quadratic raw bracket remainder at
+nonzero scale and radius, global scale-zero vanishing, and continuity on the closed
+parameter tube of the prescribed positive radius. -/
+@[expose]
+def CenterResidualKernelCertificate.of_rawBracketKernel
+    {β B : ℝ}
+    (K : (ℝ × ℝ × ℝ) → ℝ → ℝ)
+    (radius : ℝ)
+    (hradius : 0 < radius)
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0)
+    (hbracket : ∀ θ r, θ.1 ≠ 0 → r ≠ 0 →
+      ∃ certificate : CenterRaw.BracketCertificate θ.1 r (input θ r),
+        certificate.bracket 0 - centerBracketCoefficient θ * r = r ^ 2 * K θ r)
+    (hK : ContinuousOn
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ K z.1 z.2)
+      (parameterSet β B ×ˢ Set.Icc (-radius) radius)) :
+    CenterResidualKernelCertificate β B :=
+  { kernel := K
+    radius := radius
+    radius_pos := hradius
+    scale_zero := hscale
+    punctured_factorization :=
+      centerResidual_factorization_of_rawBracketKernel K hbracket
+    kernel_continuous := hK }
+
+/-- The local-cover quotient fills only the removable
+branches with the supplied kernel, while retaining the raw residual quotient
+on the punctured branch. -/
+@[expose]
+def centerResidualKernelFilledQuotient
+    (K : (ℝ × ℝ × ℝ) → ℝ → ℝ)
+    (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ :=
+  if physicalCenterCubicWeight θ r = 0 then K θ r
+  else centerBracketZeroFilledQuotient physicalCenterResidual θ r
+
+/-- Global zero-scale vanishing factors the physical residual as the cubic weight times the
+kernel-filled quotient at every parameter and radius. -/
+theorem centerResidual_eq_cubicWeight_smul_kernelFilledQuotient_of_scaleZero
+    (K : (ℝ × ℝ × ℝ) → ℝ → ℝ)
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∀ θ r,
+      physicalCenterResidual θ r =
+        physicalCenterCubicWeight θ r •
+          centerResidualKernelFilledQuotient K θ r := by
+  intro θ r
+  have hzero :=
+    centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_of_scaleZero hscale θ r
+  by_cases hweight : physicalCenterCubicWeight θ r = 0
+  · have hres : physicalCenterResidual θ r = 0 := by
+      simpa only [hweight, zero_smul] using hzero
+    simp only [centerResidualKernelFilledQuotient, hweight, if_pos,
+      hres, zero_smul]
+  · simpa only [centerResidualKernelFilledQuotient, hweight, if_false] using hzero
+
+/-- Global zero-scale vanishing expresses the full displacement minus quadratic drift as
+the cubic weight times the kernel-filled quotient. -/
+theorem centerResidual_source_factorization_of_scaleZero
+    (K : (ℝ × ℝ × ℝ) → ℝ → ℝ)
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∀ θ r,
+      (observableMap θ.1 (input θ r)).fullCenterDisplacement 0 -
+          centerDriftCoefficient θ * r ^ (2 : ℕ) =
+        physicalCenterCubicWeight θ r •
+          centerResidualKernelFilledQuotient K θ r := by
+  intro θ r
+  simpa only [physicalCenterResidual] using
+    centerResidual_eq_cubicWeight_smul_kernelFilledQuotient_of_scaleZero K hscale θ r
+
+/-- If the physical residual vanishes at zero control scale, the full displacement equals
+the quadratic drift there. -/
+theorem centerResidual_source_scale_zero_of_scaleZero
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∀ θ r, θ.1 = 0 →
+      (observableMap θ.1 (input θ r)).fullCenterDisplacement 0 -
+          centerDriftCoefficient θ * r ^ (2 : ℕ) = 0 := by
+  intro θ r hθ
+  simpa only [physicalCenterResidual] using hscale θ r hθ
+
+/-- Global zero-scale vanishing gives the filled-quotient factorization of the full
+displacement minus quadratic drift at nonzero control scale and radius. -/
+theorem centerResidual_source_punctured_factorization_of_scaleZero
+    (K : (ℝ × ℝ × ℝ) → ℝ → ℝ)
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∀ θ r, θ.1 ≠ 0 → r ≠ 0 →
+      (observableMap θ.1 (input θ r)).fullCenterDisplacement 0 -
+          centerDriftCoefficient θ * r ^ (2 : ℕ) =
+        (θ.1 * r ^ (3 : ℕ)) •
+          centerResidualKernelFilledQuotient K θ r := by
+  intro θ r hθ hr
+  simpa only [physicalCenterCubicWeight] using
+    centerResidual_source_factorization_of_scaleZero K hscale θ r
+
+/-- Zero-scale vanishing on an open parameter-radius tube gives the zero-filled cubic
+factorization throughout that tube. -/
+theorem centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on_radius
+    (S : Set (ℝ × ℝ × ℝ)) (radius : ℝ)
+    (hscale : ∀ θ ∈ S, ∀ r : ℝ, |r| < radius →
+      θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∀ θ ∈ S, ∀ r : ℝ, |r| < radius →
+      physicalCenterResidual θ r =
+        physicalCenterCubicWeight θ r •
+          centerBracketZeroFilledQuotient physicalCenterResidual θ r := by
+  intro θ hθS r hradius
+  by_cases hweight : physicalCenterCubicWeight θ r = 0
+  · have hweight' : θ.1 * r ^ (3 : ℕ) = 0 := by
+      simpa only [physicalCenterCubicWeight] using hweight
+    have hres : physicalCenterResidual θ r = 0 := by
+      rcases mul_eq_zero.mp hweight' with hθ | hrpow
+      · exact hscale θ hθS r hradius hθ
+      · have hr : r = 0 := by
+          exact eq_zero_of_pow_eq_zero hrpow
+        rw [hr]
+        simpa only [physicalCenterResidual] using centerResidual_zeroRadius θ
+    have hquot_zero :
+        centerBracketZeroFilledQuotient physicalCenterResidual θ r = 0 := by
+      simp only [centerBracketZeroFilledQuotient, hweight', if_pos]
+    rw [hres, hquot_zero]
+    simp [hweight]
+  · have hweight' : θ.1 * r ^ (3 : ℕ) ≠ 0 := by
+      intro hzero
+      apply hweight
+      simpa only [physicalCenterCubicWeight] using hzero
+    have hquot :
+        centerBracketZeroFilledQuotient physicalCenterResidual θ r =
+          physicalCenterResidual θ r / (θ.1 * r ^ (3 : ℕ)) := by
+      simp only [centerBracketZeroFilledQuotient, hweight', if_false]
+    rw [hquot, smul_eq_mul]
+    exact (mul_div_cancel₀ (physicalCenterResidual θ r) hweight').symm
 
 end DFP.TwoLeg.Mixed

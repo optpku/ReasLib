@@ -4,6 +4,8 @@ public import ReasLib.Geometry.Convex.Cone.Closed
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Group.Constructions
+public import ReasLib.Analysis.Convex.RecessionCone.BoundedSum
+import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -756,3 +758,18 @@ theorem closure_convexHull_iUnion_eq_convexHull_add_coneHull
       simpa [Q, C] using hReverse)
 
 end ReasLib.Analysis.Convex
+
+/-- The recession cone of a finite vertex–ray presentation with at least one vertex is its ray cone. -/
+lemma recessionCone_convexHull_add_pointedConeHull_finset
+    {n : ℕ}
+    (s t : Finset (Fin n → ℝ))
+    (hs : s.Nonempty) :
+    recessionCone ℝ
+        (convexHull ℝ (s : Set (Fin n → ℝ)) +
+          (PointedCone.hull ℝ (t : Set (Fin n → ℝ)) : Set (Fin n → ℝ))) =
+      (PointedCone.hull ℝ (t : Set (Fin n → ℝ)) : Set (Fin n → ℝ)) := by
+  apply recessionCone_add_eq_of_isBounded_of_isClosed
+  · exact isBounded_convexHull.mpr s.finite_toSet.isBounded
+  · obtain ⟨x, hx⟩ := hs
+    exact ⟨x, subset_convexHull ℝ _ hx⟩
+  · simpa only [Set.image_id] using PointedCone.isClosed_hull_finset_image t id

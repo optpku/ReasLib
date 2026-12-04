@@ -5,7 +5,7 @@ public import ReasLib.Analysis.Matrix.SingularValues
 public import ReasLib.Analysis.Matrix.VonNeumann
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 public import ReasLib.Data.Fin.Rearrangement
-import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
+public import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Tactic.Linarith
 
@@ -406,7 +406,7 @@ lemma trace_orthogonalRectangularDiagonal_pair
 
 /-- Extend the sign pattern by `1` outside the common diagonal block on
 the row index set. -/
-private def rectangularSignPattern
+def rectangularSignPattern
     (x : Fin (min m n) → ℝ) : Fin m → ℝ :=
   fun i ↦
     if h : i.1 < min m n then
@@ -415,7 +415,7 @@ private def rectangularSignPattern
 
 /-- The rectangularly extended sign pattern defines an orthogonal row
 matrix. -/
-private noncomputable def rectangularSignOrthogonal
+noncomputable def rectangularSignOrthogonal
     (x : Fin (min m n) → ℝ) : Matrix.orthogonalGroup (Fin m) ℝ := by
   let s : Fin m → ℝ := rectangularSignPattern (m := m) (n := n) x
   have hsq : ∀ i : Fin m, s i * s i = 1 := by
@@ -621,7 +621,7 @@ private lemma rectangularDiagonal_perm_extension_apply
 
 /-- Extending the same permutation to the row and column index sets
 reindexes the rectangular diagonal profile by that permutation. -/
-private lemma rectangularDiagonal_perm_extension_eq
+lemma rectangularDiagonal_perm_extension_eq
     (σ : Equiv.Perm (Fin (min m n))) (z : Fin (min m n) → ℝ) :
     let σm : Equiv.Perm (Fin m) :=
       σ.viaFintypeEmbedding (Fin.castLEEmb (Nat.min_le_left m n))
@@ -641,7 +641,7 @@ private lemma rectangularDiagonal_perm_extension_eq
 
 /-- The rectangularly extended sign matrix restores the signs of the
 diagonal profile while leaving the column factor trivial. -/
-private lemma rectangularDiagonal_left_sign_eq
+lemma rectangularDiagonal_left_sign_eq
     (x : Fin (min m n) → ℝ) :
     orthogonalRectangularDiagonal (rectangularSignOrthogonal (m := m) (n := n) x) 1
         (fun i ↦ |x i|) =
@@ -660,7 +660,7 @@ private lemma rectangularDiagonal_left_sign_eq
 
 /-- The raw rectangular diagonal profile is an orthogonal image of the
 canonical sorted absolute-value profile `|x|↓`. -/
-private lemma rectangularDiagonal_eq_orthogonalMap_abs_descending
+lemma rectangularDiagonal_eq_orthogonalMap_abs_descending
     (x : Fin (min m n) → ℝ) :
     ∃ U : Matrix.orthogonalGroup (Fin m) ℝ,
       ∃ V : Matrix.orthogonalGroup (Fin n) ℝ,
@@ -784,4 +784,239 @@ theorem singularValues_rectangularDiagonal_abs
     (Function.descendingRearrangement_nonneg _ (fun i ↦ abs_nonneg (x i)))
     (Function.descendingRearrangement_antitone _)
 
+/-- Every real profile `x : Fin (min m n) → ℝ` gives an ordered singular-value vector of a
+real `m × n` matrix by taking the decreasing rearrangement of its absolute coordinates. -/
+theorem exists_matrix_singular_value_eq_abs_descendingRearrangement
+    (x : Fin (min m n) → ℝ) :
+    ∃ X : Matrix (Fin m) (Fin n) ℝ,
+      singular_value_function X = Function.descendingRearrangement (fun i ↦ |x i|) :=
+  ⟨rectangularDiagonal x, singularValues_rectangularDiagonal_abs x⟩
+
+/-- Changing the row and column bases of a rectangular diagonal realization composes
+its factors with the inverses of the respective basis changes. -/
+theorem orthogonalRectangularDiagonal_transport
+    (U U₁ : orthogonalGroup (Fin m) ℝ) (V V₁ : orthogonalGroup (Fin n) ℝ)
+    (x : Fin (min m n) → ℝ) :
+    (U : Matrix (Fin m) (Fin m) ℝ)ᵀ * orthogonalRectangularDiagonal U₁ V₁ x *
+        (V : Matrix (Fin n) (Fin n) ℝ) =
+      orthogonalRectangularDiagonal (U⁻¹ * U₁) (V⁻¹ * V₁) x := by
+  simp [orthogonalRectangularDiagonal_apply, Matrix.transpose_mul, Matrix.mul_assoc,
+    Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
+
+/-- Transporting a rectangular diagonal realization back through its own bases recovers
+the rectangular diagonal. -/
+theorem orthogonalRectangularDiagonal_cancel
+    (U : orthogonalGroup (Fin m) ℝ) (V : orthogonalGroup (Fin n) ℝ)
+    (x : Fin (min m n) → ℝ) :
+    (U : Matrix (Fin m) (Fin m) ℝ)ᵀ * orthogonalRectangularDiagonal U V x *
+        (V : Matrix (Fin n) (Fin n) ℝ) =
+      rectangularDiagonal x := by
+  simpa [orthogonalRectangularDiagonal_apply] using
+    orthogonalRectangularDiagonal_transport U U V V x
+
+/-- Orthogonal changes of row and column bases preserve the ordered singular values of a
+real rectangular matrix. -/
+theorem singularValues_orthogonal_transport
+    (U : orthogonalGroup (Fin m) ℝ) (V : orthogonalGroup (Fin n) ℝ)
+    (Z : Matrix (Fin m) (Fin n) ℝ) :
+    singular_value_function ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ * Z *
+        (V : Matrix (Fin n) (Fin n) ℝ)) = singular_value_function Z := by
+  obtain ⟨U₁, V₁, hZ⟩ := exists_orthogonal_svd Z
+  rw [show (U : Matrix (Fin m) (Fin m) ℝ)ᵀ * Z * (V : Matrix (Fin n) (Fin n) ℝ) =
+      orthogonalRectangularDiagonal (U⁻¹ * U₁) (V⁻¹ * V₁) (singular_value_function Z) by
+    exact (congrArg (fun A ↦ (U : Matrix (Fin m) (Fin m) ℝ)ᵀ * A *
+      (V : Matrix (Fin n) (Fin n) ℝ)) hZ).trans
+        (orthogonalRectangularDiagonal_transport U U₁ V V₁ (singular_value_function Z))]
+  exact singularValues_orthogonalRectangularDiagonal _ _ _
+    (singular_value_function_nonneg Z) (singular_value_function_antitone Z)
+
+/-- The ordered singular values of an orthogonal rectangular diagonal realization are the
+decreasing rearrangement of the absolute values of its real profile. -/
+theorem singularValues_orthogonalDiagonal_eq_abs_descending
+    (U : orthogonalGroup (Fin m) ℝ) (V : orthogonalGroup (Fin n) ℝ)
+    (z : Fin (min m n) → ℝ) :
+    singular_value_function (orthogonalRectangularDiagonal U V z) =
+      Function.descendingRearrangement (fun i ↦ |z i|) := by
+  have h := singularValues_orthogonal_transport U V (orthogonalRectangularDiagonal U V z)
+  rw [orthogonalRectangularDiagonal_cancel] at h
+  exact h.symm.trans (singularValues_rectangularDiagonal_abs z)
+
 end Matrix
+
+section
+
+variable {m n : ℕ}
+
+/-- The row sign is `-1` at common diagonal coordinate `i` and `1` elsewhere. -/
+def row_coordinate_sign_pattern (i : Fin (min m n)) : Fin m → ℝ :=
+  fun j ↦ if j.1 = i.1 then -1 else 1
+
+/-- The column sign is `-1` at common diagonal coordinate `i` and `1` elsewhere. -/
+def column_coordinate_sign_pattern (i : Fin (min m n)) : Fin n → ℝ :=
+  fun j ↦ if j.1 = i.1 then -1 else 1
+
+/-- The diagonal matrix of the row signs at coordinate `i` is orthogonal. -/
+lemma rowCoordinateSignFlip_mem_orthogonalGroup
+    (i : Fin (min m n)) :
+    Matrix.diagonal (row_coordinate_sign_pattern (m := m) (n := n) i) ∈
+      Matrix.orthogonalGroup (Fin m) ℝ := by
+  let s : Fin m → ℝ := row_coordinate_sign_pattern (m := m) (n := n) i
+  have hsq : ∀ j : Fin m, s j * s j = 1 := by
+    -- Every row sign is either `-1` or `1`, so its square is `1`.
+    intro j
+    by_cases hj : j.1 = i.1
+    · simp [s, row_coordinate_sign_pattern, hj]
+    · simp [s, row_coordinate_sign_pattern, hj]
+  simpa only [Matrix.diagonalOrthogonalOfSqEqOne_coe] using
+    (Matrix.diagonalOrthogonalOfSqEqOne s hsq).property
+
+/-- The orthogonal diagonal matrix that flips row coordinate `i`. -/
+def rowCoordinateSignFlip
+    (i : Fin (min m n)) : Matrix.orthogonalGroup (Fin m) ℝ :=
+  ⟨Matrix.diagonal (row_coordinate_sign_pattern (m := m) (n := n) i),
+    rowCoordinateSignFlip_mem_orthogonalGroup (m := m) (n := n) i⟩
+
+/-- The diagonal matrix of the column signs at coordinate `i` is orthogonal. -/
+lemma columnCoordinateSignFlip_mem_orthogonalGroup
+    (i : Fin (min m n)) :
+    Matrix.diagonal (column_coordinate_sign_pattern (m := m) (n := n) i) ∈
+      Matrix.orthogonalGroup (Fin n) ℝ := by
+  let s : Fin n → ℝ := column_coordinate_sign_pattern (m := m) (n := n) i
+  have hsq : ∀ j : Fin n, s j * s j = 1 := by
+    -- Every column sign is either `-1` or `1`, so its square is `1`.
+    intro j
+    by_cases hj : j.1 = i.1
+    · simp [s, column_coordinate_sign_pattern, hj]
+    · simp [s, column_coordinate_sign_pattern, hj]
+  simpa only [Matrix.diagonalOrthogonalOfSqEqOne_coe] using
+    (Matrix.diagonalOrthogonalOfSqEqOne s hsq).property
+
+/-- The orthogonal diagonal matrix that flips column coordinate `i`. -/
+def columnCoordinateSignFlip
+    (i : Fin (min m n)) : Matrix.orthogonalGroup (Fin n) ℝ :=
+  ⟨Matrix.diagonal (column_coordinate_sign_pattern (m := m) (n := n) i),
+    columnCoordinateSignFlip_mem_orthogonalGroup (m := m) (n := n) i⟩
+
+/-- Paired row/column coordinate sign flips act entrywise by multiplying
+the corresponding row and column signs. -/
+lemma pairedCoordinateSignFlip_conjugate_apply
+    (i : Fin (min m n)) (W : Matrix (Fin m) (Fin n) ℝ) (j : Fin m) (k : Fin n) :
+    (((rowCoordinateSignFlip (m := m) (n := n) i : Matrix (Fin m) (Fin m) ℝ) * W *
+      ((columnCoordinateSignFlip (m := m) (n := n) i : Matrix (Fin n) (Fin n) ℝ)ᵀ)) j k) =
+      row_coordinate_sign_pattern (m := m) (n := n) i j * W j k *
+        column_coordinate_sign_pattern (m := m) (n := n) i k := by
+  -- Both sign-flip matrices are diagonal, so left multiplication rescales rows and right
+  -- multiplication rescales columns.
+  calc
+    (((rowCoordinateSignFlip (m := m) (n := n) i : Matrix (Fin m) (Fin m) ℝ) * W *
+        ((columnCoordinateSignFlip (m := m) (n := n) i : Matrix (Fin n) (Fin n) ℝ)ᵀ)) j k)
+      = (((Matrix.diagonal (row_coordinate_sign_pattern (m := m) (n := n) i)) * W) *
+          Matrix.diagonal (column_coordinate_sign_pattern (m := m) (n := n) i)) j k := by
+            simp [rowCoordinateSignFlip, columnCoordinateSignFlip]
+    _ = (((Matrix.diagonal (row_coordinate_sign_pattern (m := m) (n := n) i)) * W) j k) *
+          column_coordinate_sign_pattern (m := m) (n := n) i k := by
+            rw [Matrix.mul_diagonal]
+    _ = row_coordinate_sign_pattern (m := m) (n := n) i j * W j k *
+          column_coordinate_sign_pattern (m := m) (n := n) i k := by
+            rw [Matrix.diagonal_mul]
+
+/-- The paired coordinate sign flips fix every rectangular diagonal
+matrix. -/
+lemma pairedCoordinateSignFlip_fixes_rectangularDiagonal
+    (i : Fin (min m n)) (d : Fin (min m n) → ℝ) :
+    Matrix.orthogonalRectangularDiagonal
+        (rowCoordinateSignFlip (m := m) (n := n) i)
+        (columnCoordinateSignFlip (m := m) (n := n) i) d =
+      Matrix.rectangularDiagonal d := by
+  ext j k
+  by_cases hjk : j.1 = k.1
+  · -- On the common diagonal, the paired row and column signs cancel.
+    rw [Matrix.orthogonalRectangularDiagonal_apply, pairedCoordinateSignFlip_conjugate_apply]
+    by_cases hji : j.1 = i.1
+    · have hki : k.1 = i.1 := by
+          simpa [hjk] using hji
+      simp [Matrix.rectangularDiagonal_apply, row_coordinate_sign_pattern,
+        column_coordinate_sign_pattern, hjk, hki]
+    · have hki : ¬ k.1 = i.1 := by
+          simpa [hjk] using hji
+      simp [Matrix.rectangularDiagonal_apply, row_coordinate_sign_pattern,
+        column_coordinate_sign_pattern, hjk, hki]
+  · -- Away from the common diagonal, the rectangular diagonal profile is already zero.
+    rw [Matrix.orthogonalRectangularDiagonal_apply, pairedCoordinateSignFlip_conjugate_apply]
+    simp [Matrix.rectangularDiagonal_apply, row_coordinate_sign_pattern,
+      column_coordinate_sign_pattern, hjk]
+
+/-- If a rectangular matrix is fixed by every paired row/column coordinate
+sign flip, then it is rectangular diagonal. -/
+lemma eq_rectangularDiagonal_of_fixed_by_pairedCoordinateSignFlip
+    (W : Matrix (Fin m) (Fin n) ℝ)
+    (hfix : ∀ i : Fin (min m n),
+      ((rowCoordinateSignFlip (m := m) (n := n) i : Matrix (Fin m) (Fin m) ℝ) * W *
+        ((columnCoordinateSignFlip (m := m) (n := n) i : Matrix (Fin n) (Fin n) ℝ)ᵀ)) = W) :
+    ∃ w : Fin (min m n) → ℝ, W = Matrix.rectangularDiagonal w := by
+  let w : Fin (min m n) → ℝ :=
+    fun i ↦
+      W ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩
+        ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_right m n)⟩
+  refine ⟨w, ?_⟩
+  ext j k
+  by_cases hjk : j.1 = k.1
+  · let i : Fin (min m n) := ⟨j.1, Nat.lt_min.mpr ⟨j.2, hjk ▸ k.2⟩⟩
+    have hj :
+        (⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩ : Fin m) = j := by
+      ext
+      rfl
+    have hk :
+        (⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_right m n)⟩ : Fin n) = k := by
+      ext
+      exact hjk
+    -- On the common diagonal, the surviving entry is exactly the corresponding profile entry of `w`.
+    calc
+      W j k
+          = W ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩ k := by
+              have hleft :
+                  W j k = W ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩ k := by
+                simpa using congrArg (fun jj : Fin m ↦ W jj k) hj.symm
+              exact hleft
+      _ = W ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩
+            ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_right m n)⟩ := by
+              have hright :
+                  W ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩ k =
+                    W ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩
+                      ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_right m n)⟩ := by
+                simpa using
+                  congrArg
+                    (fun kk : Fin n ↦
+                      W ⟨i.1, Nat.lt_of_lt_of_le i.2 (Nat.min_le_left m n)⟩ kk)
+                    hk.symm
+              exact hright
+      _ = Matrix.rectangularDiagonal w j k := by
+            simp [w, Matrix.rectangularDiagonal_apply, hjk, i]
+  · have hchoice : j.1 < min m n ∨ k.1 < min m n := by
+      by_cases hmn : m ≤ n
+      · rw [Nat.min_eq_left hmn]
+        exact Or.inl j.2
+      · have hnm : n ≤ m := Nat.le_of_not_ge hmn
+        rw [Nat.min_eq_right hnm]
+        exact Or.inr k.2
+    have hzero : W j k = 0 := by
+      rcases hchoice with hjlt | hklt
+      · let i : Fin (min m n) := ⟨j.1, hjlt⟩
+        have hentry := congrArg (fun A : Matrix (Fin m) (Fin n) ℝ ↦ A j k) (hfix i)
+        have hk_ne : ¬ k.1 = j.1 := by
+          simpa [eq_comm] using hjk
+        have hneg : -W j k = W j k := by
+          simpa [i, pairedCoordinateSignFlip_conjugate_apply, row_coordinate_sign_pattern,
+            column_coordinate_sign_pattern, hk_ne] using hentry
+        linarith
+      · let i : Fin (min m n) := ⟨k.1, hklt⟩
+        have hentry := congrArg (fun A : Matrix (Fin m) (Fin n) ℝ ↦ A j k) (hfix i)
+        have hj_ne : ¬ j.1 = k.1 := hjk
+        have hneg : -W j k = W j k := by
+          simpa [i, pairedCoordinateSignFlip_conjugate_apply, row_coordinate_sign_pattern,
+            column_coordinate_sign_pattern, hj_ne] using hentry
+        linarith
+    -- Away from the common diagonal, the fixed-point condition forces the entry to vanish.
+    simp [Matrix.rectangularDiagonal_apply, hjk, hzero]
+
+end

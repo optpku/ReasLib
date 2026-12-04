@@ -7,6 +7,9 @@ import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Convex.Segment
 import ReasLib.Order.FiniteFamily
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 /-! # Intrinsic interior and convex combinations -/
 
@@ -395,3 +398,163 @@ public theorem exists_isOpen_intrinsicInterior_eq_inter_affineSpan
   have hrange : Set.range f = (A : Set P) := Subtype.range_coe
   change f '' interior (f ⁻¹' s) = U ∩ (A : Set P)
   rw [← hpre, Set.image_preimage_eq_inter_range, hrange]
+
+/-- Intrinsic-interior membership pulls back along a continuous linear equivalence. -/
+public theorem mem_intrinsicInterior_preimage_of_continuousLinearEquiv
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (e : V ≃L[ℝ] W) {s : Set W} {x : V}
+    (hx : e x ∈ intrinsicInterior ℝ s) :
+    x ∈ intrinsicInterior ℝ (e ⁻¹' s) := by
+  rw [← e.image_symm_eq_preimage, e.symm.image_intrinsicInterior]
+  exact ⟨e x, hx, e.symm_apply_apply x⟩
+
+/-- Coordinatewise intrinsic-interior membership implies membership in the intrinsic interior
+of the finite Cartesian product, including the empty product. -/
+public theorem mem_intrinsicInterior_univ_pi_of_forall
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {p : ℕ}
+    {s : Fin p → Set E} {v : Fin p → E}
+    (hv : ∀ i : Fin p, v i ∈ intrinsicInterior ℝ (s i)) :
+    v ∈ intrinsicInterior ℝ (Set.pi Set.univ s) := by
+  classical
+  induction p with
+  | zero =>
+      have hpi : Set.pi Set.univ s = (Set.univ : Set (Fin 0 → E)) := by
+        ext w
+        constructor
+        · intro _
+          trivial
+        · intro _
+          rw [Set.mem_pi]
+          intro i _
+          exact Fin.elim0 i
+      -- In the zero-block case, the product set is the whole singleton function space.
+      simp [hpi]
+  | succ p ih =>
+      let e : (Fin (p + 1) → E) ≃L[ℝ] E × (Fin p → E) :=
+        (Fin.consLinearEquiv ℝ (fun _ : Fin (p + 1) ↦ E)).symm.toContinuousLinearEquiv
+      have hhead : v 0 ∈ intrinsicInterior ℝ (s 0) := hv 0
+      have htail :
+          (fun i : Fin p ↦ v i.succ) ∈
+            intrinsicInterior ℝ (Set.pi Set.univ (fun i : Fin p ↦ s i.succ)) :=
+        ih (fun i ↦ hv i.succ)
+      have hprod :
+          e v ∈
+            intrinsicInterior ℝ
+              (s 0 ×ˢ Set.pi Set.univ (fun i : Fin p ↦ s i.succ)) := by
+        -- Split the finite product into its head coordinate and tail block family.
+        rw [intrinsicInterior_prod_eq]
+        exact ⟨hhead, htail⟩
+      have hpre :
+          v ∈ intrinsicInterior ℝ (e ⁻¹' (s 0 ×ˢ Set.pi Set.univ (fun i : Fin p ↦ s i.succ))) :=
+        mem_intrinsicInterior_preimage_of_continuousLinearEquiv e hprod
+      have hset :
+          e ⁻¹' (s 0 ×ˢ Set.pi Set.univ (fun i : Fin p ↦ s i.succ)) = Set.pi Set.univ s := by
+        ext w
+        constructor
+        · intro hw
+          have hw' : w 0 ∈ s 0 ∧ ∀ i : Fin p, w i.succ ∈ s i.succ := by
+            simpa [e, Fin.tail] using hw
+          rw [Set.mem_pi]
+          intro i _
+          refine Fin.cases ?_ ?_ i
+          · simpa using hw'.1
+          · intro j
+            simpa using hw'.2 j
+        · intro hw
+          rw [Set.mem_pi] at hw
+          have hhead' : w 0 ∈ s 0 := hw 0 (by simp)
+          have htail' : ∀ i : Fin p, w i.succ ∈ s i.succ := fun i ↦ hw i.succ (by simp)
+          simpa [e, Fin.tail] using And.intro hhead' htail'
+      -- Rewrite the product-set pullback back to the original finite product owner.
+      rwa [hset] at hpre
+
+/-- If `a ∉ C`, then `{a}` and `C` have disjoint intrinsic interiors. -/
+public lemma disjoint_intrinsicInterior_singleton_of_notMem {n : Nat} {a : Fin n → Real}
+    {C : Set (Fin n → Real)} (ha : a ∉ C) :
+    Disjoint (intrinsicInterior Real ({a} : Set (Fin n → Real))) (intrinsicInterior Real C) := by
+  classical
+  refine Set.disjoint_left.2 ?_
+  intro x hx_single hxC
+  have hx_eq : x = a := by
+    simpa [intrinsicInterior_singleton] using hx_single
+  have hx_memC : x ∈ C := (intrinsicInterior_subset (𝕜 := Real) (s := C)) hxC
+  exact ha (by simpa [hx_eq] using hx_memC)
+
+/-- For a nonempty convex subset `D` of a convex set `C`, the relative interior of `D`
+is disjoint from the relative interior of `C` if and only if `D` itself is disjoint from
+the relative interior of `C`. -/
+public lemma disjoint_intrinsicInterior_left_iff_disjoint_of_subset {n : Nat} {C D : Set (Fin n → Real)}
+    (hCconv : Convex Real C) (hDne : D.Nonempty) (hDconv : Convex Real D) (hDC : D ⊆ C) :
+    Disjoint (intrinsicInterior ℝ D) (intrinsicInterior ℝ C) ↔ Disjoint D (intrinsicInterior ℝ C) := by
+  constructor
+  · intro hdisj
+    refine Set.disjoint_left.2 ?_
+    intro x hxD hxC
+    obtain ⟨y, hyD⟩ := Set.Nonempty.intrinsicInterior hDconv hDne
+    have hyC : y ∈ C := hDC (intrinsicInterior_subset hyD)
+    have ht_pos : (0 : ℝ) < 1 / 2 := by norm_num
+    have ht_le_one : (1 : ℝ) / 2 ≤ 1 := by norm_num
+    have hDmid := hDconv.combo_intrinsicInterior_closure_mem_intrinsicInterior
+      hyD (subset_closure hxD) ht_pos ht_le_one
+    have hCmid := hCconv.combo_intrinsicInterior_closure_mem_intrinsicInterior
+      hxC (subset_closure hyC) ht_pos ht_le_one
+    have hhalf : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
+    rw [hhalf] at hDmid hCmid
+    rw [add_comm] at hCmid
+    exact Set.disjoint_left.1 hdisj hDmid hCmid
+  · intro hdisj
+    exact Set.disjoint_left.2 fun _ hxD hxC =>
+      Set.disjoint_left.1 hdisj (intrinsicInterior_subset hxD) hxC
+
+/-- The intrinsic interior of a set with full affine span equals its ambient interior. -/
+lemma intrinsicInterior_eq_interior_of_affineSpan_eq_top (𝕜 : Type*) {V P : Type*}
+    [Ring 𝕜] [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace P] [AddTorsor V P]
+    (C : Set P) (hspan : affineSpan 𝕜 C = ⊤) :
+    intrinsicInterior 𝕜 C = interior C := by
+  classical
+  -- Reduce the affine span to `⊤`, so the intrinsic interior is taken in the subtype `Set.univ`.
+  have h₁ :
+      intrinsicInterior 𝕜 C =
+        ((↑) : (↥(Set.univ : Set P) → P)) ''
+          interior (((↑) : (↥(Set.univ : Set P) → P)) ⁻¹' C) := by
+    rw [intrinsicInterior]
+    rw [hspan]
+    rfl
+  -- Transport `interior` along the homeomorphism `(Set.univ : Set X) ≃ₜ X`.
+  let e : (Set.univ : Set P) ≃ₜ P :=
+    Homeomorph.Set.univ P
+  have hpre :
+      interior (e ⁻¹' C) = e ⁻¹' interior C := by
+    simpa using (e.preimage_interior C).symm
+  -- Finish by rewriting everything in terms of `e` and using `Equiv.image_preimage`.
+  have h₂ :
+      ((↑) : (↥(Set.univ : Set P) → P)) ''
+          interior (((↑) : (↥(Set.univ : Set P) → P)) ⁻¹' C) =
+        interior C := by
+    -- `e.toEquiv` is `Equiv.Set.univ`, whose `toFun` is `Subtype.val`.
+    calc
+      ((↑) : (↥(Set.univ : Set P) → P)) ''
+          interior (((↑) : (↥(Set.univ : Set P) → P)) ⁻¹' C)
+          =
+          e '' interior (e ⁻¹' C) := by
+            rfl
+      _ = e '' (e ⁻¹' interior C) := by simp [hpre]
+      _ = interior C := by
+            simp
+  simpa [h₁] using h₂
+
+/-- A maximizer of a continuous real linear functional is outside the intrinsic interior
+of a set on which the functional takes a strictly smaller value. -/
+lemma IsMaxOn.not_mem_intrinsicInterior_of_exists_lt {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E} {x : E} {l : StrongDual ℝ E}
+    (hexists : ∃ y, y ∈ C ∧ l y < l x) (hxmax : IsMaxOn (fun y => l y) C x) :
+    x ∉ intrinsicInterior ℝ C := by
+  intro hx
+  obtain ⟨y, hy, hylt⟩ := hexists
+  obtain ⟨t, ht, hz⟩ := exists_lineMap_mem_of_mem_intrinsicInterior hx hy
+  have hle := isMaxOn_iff.mp hxmax _ hz
+  rw [AffineMap.lineMap_apply_module', map_add, map_smul, map_sub, smul_eq_mul] at hle
+  have hpos := mul_pos (sub_pos.mpr ht) (sub_pos.mpr hylt)
+  linarith

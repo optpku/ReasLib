@@ -31,6 +31,20 @@ theorem seq_le_iterate_of_succ
     simp [y', Function.iterate_succ_apply']
   simpa [x', y', Function.iterate_succ_apply, Nat.add_comm] using hf.seq_le_seq k h0 hx hy
 
+/-- Applying a monotone interior operator after a monotone closure operator is idempotent. -/
+theorem interior_comp_closure_idempotent {α : Type*} [PartialOrder α] {c i : α → α}
+    (hc : Monotone c) (hi : Monotone i) (hc_ext : ∀ x, x ≤ c x)
+    (hi_red : ∀ x, i x ≤ x) (hc_idem : ∀ x, c (c x) = c x)
+    (hi_idem : ∀ x, i (i x) = i x) (x : α) :
+    i (c (i (c x))) = i (c x) := by
+  apply le_antisymm
+  · calc
+      i (c (i (c x))) ≤ i (c (c x)) := hi (hc (hi_red _))
+      _ = i (c x) := congrArg i (hc_idem x)
+  · calc
+      i (c x) = i (i (c x)) := (hi_idem _).symm
+      _ ≤ i (c (i (c x))) := hi (hc_ext _)
+
 end Monotone
 
 end

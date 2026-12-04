@@ -42,6 +42,18 @@ the escape probabilities to cofinite sets avoiding `x₁`. -/
   conductance C x₁ *
     sInf (escapeToSetProbability P X x₁ '' {A₀ : Set E | A₀ᶜ.Finite ∧ x₁ ∉ A₀})
 
+/-- The effective conductance to infinity is the outgoing conductance times the indexed
+infimum of escape probabilities over cofinite targets avoiding the starting state. -/
+theorem effectiveConductanceToInfinity_eq_iInf_cofiniteTargets
+    {C : E → E → ℝ≥0∞}
+    {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E} (x : E) :
+    effectiveConductanceToInfinity C P X x =
+      conductance C x *
+        ⨅ A : {A : Set E // Aᶜ.Finite ∧ x ∉ A},
+          escapeToSetProbability P X x A.1 := by
+  unfold effectiveConductanceToInfinity
+  simp only [sInf_image, iInf_subtype', Set.mem_setOf_eq]
+
 end
 
 -- Proof sketch: unfold `effectiveConductanceToInfinity`; it is defined exactly as `conductance C

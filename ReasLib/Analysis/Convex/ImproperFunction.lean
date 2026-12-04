@@ -618,3 +618,42 @@ theorem convexFunctionClosure_agrees_on_ri_and_same_epigraph_closure {n : Nat}
           closure (epigraph (S := (Set.univ : Set (Fin n → Real))) f) := by
       simp [h_epi]
     exact ⟨hri, hclosure⟩
+
+/-- An improper convex function is `-∞` at every intrinsic-relative-interior point of its
+effective domain, in `Fin` coordinates. -/
+lemma improperConvexFunctionOn_eq_bot_on_intrinsicInterior_fin
+    {m : Nat} {f : (Fin m → ℝ) → EReal}
+    (himproper : ImproperConvexFunctionOn (Set.univ : Set (Fin m → ℝ)) f)
+    {u : Fin m → ℝ}
+    (hu : u ∈ intrinsicInterior ℝ
+      (effectiveDomain (Set.univ : Set (Fin m → ℝ)) f)) :
+    f u = (⊥ : EReal) := by
+  have huFin :
+      u ∈ euclideanRelativeInterior_fin m
+        (effectiveDomain (Set.univ : Set (Fin m → ℝ)) f) := by
+    rw [euclideanRelativeInterior_fin_eq_intrinsicInterior]
+    exact hu
+  let e : EuclideanSpace ℝ (Fin m) ≃L[ℝ] (Fin m → ℝ) :=
+    EuclideanSpace.equiv (ι := Fin m) (𝕜 := ℝ)
+  have hPreimage :
+      ((fun x : EuclideanSpace ℝ (Fin m) => (x : Fin m → ℝ)) ⁻¹'
+          effectiveDomain (Set.univ : Set (Fin m → ℝ)) f) =
+        e.symm '' effectiveDomain (Set.univ : Set (Fin m → ℝ)) f := by
+    ext y
+    constructor
+    · intro hy
+      exact ⟨e y, hy, by simp [e]⟩
+    · rintro ⟨x, hx, rfl⟩
+      simpa [e] using hx
+  have huE :
+      e.symm u ∈ euclideanRelativeInterior m
+        ((fun x : EuclideanSpace ℝ (Fin m) => (x : Fin m → ℝ)) ⁻¹'
+          effectiveDomain (Set.univ : Set (Fin m → ℝ)) f) := by
+    have huImage :=
+      (mem_euclideanRelativeInterior_fin_iff
+        (n := m) (C := effectiveDomain (Set.univ : Set (Fin m → ℝ)) f)
+        (x := u)).1 huFin
+    simpa [e, hPreimage] using huImage
+  simpa [e] using
+    improperConvexFunctionOn_eq_bot_on_ri_effectiveDomain
+      (f := f) himproper (e.symm u) huE

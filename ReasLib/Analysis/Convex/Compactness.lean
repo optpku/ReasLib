@@ -1,8 +1,14 @@
 module
 
 public import Mathlib.Analysis.Convex.Join
+import ReasLib.Analysis.Convex.ClosedConvexHull
+import ReasLib.Analysis.Convex.FiniteCombination
+import ReasLib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 public section
 
@@ -75,3 +81,134 @@ theorem isCompact_convexHull_iUnion_of_finite
   classical
   simpa using isCompact_convexHull_iUnion_finset
     (@Finset.univ ι (Fintype.ofFinite ι)) C hconv hcompact
+
+/-- The convex hull of the union of a finite family of closed bounded convex sets
+in a finite-dimensional real normed space is closed and bounded. -/
+theorem convexHull_iUnion_closed_and_bounded
+    {ι E : Type*} [Finite ι] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (C : ι → Set E) (hCclosed : ∀ i, IsClosed (C i))
+    (hCbdd : ∀ i, Bornology.IsBounded (C i)) (hCconv : ∀ i, Convex ℝ (C i)) :
+    IsClosed (convexHull ℝ (⋃ i, C i)) ∧ Bornology.IsBounded (convexHull ℝ (⋃ i, C i)) := by
+  have hcompact := isCompact_convexHull_iUnion_of_finite C hCconv
+    (fun i => Metric.isCompact_iff_isClosed_bounded.mpr ⟨hCclosed i, hCbdd i⟩)
+  exact ⟨hcompact.isClosed, hcompact.isBounded⟩
+
+open scoped BigOperators
+
+namespace ReasLib.Analysis.Convex
+
+/-- The set of convex combinations of exactly `m` entries from `T`, allowing zero weights
+and repeated points. -/
+@[expose] def convexCombinations {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (T : Set E) (m : ℕ) : Set E :=
+  {y | ∃ (x : Fin m → E) (w : Fin m → ℝ),
+    (∀ i, x i ∈ T) ∧ w ∈ stdSimplex ℝ (Fin m) ∧ y = ∑ i, w i • x i}
+
+/-- Membership in the fixed-length combination set is witnessed by points of `T`
+and a weight vector in the standard simplex. -/
+theorem mem_convexCombinations_iff {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {T : Set E} {m : ℕ} {y : E} :
+    y ∈ convexCombinations T m ↔
+      ∃ (x : Fin m → E) (w : Fin m → ℝ),
+        (∀ i, x i ∈ T) ∧ w ∈ stdSimplex ℝ (Fin m) ∧ y = ∑ i, w i • x i :=
+  Iff.rfl
+
+/-- Fixed-length convex combinations from a compact set form a compact set. -/
+theorem isCompact_convexCombinations {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
+    {T : Set E} (hT : IsCompact T) (m : ℕ) :
+    IsCompact (convexCombinations T m) := by
+  let f : (Fin m → ℝ) × (Fin m → E) → E := fun p => ∑ i, p.1 i • p.2 i
+  have hf : Continuous f := by
+    apply continuous_finsetSum
+    intro i _
+    exact ((continuous_apply i).comp continuous_fst).smul
+      ((continuous_apply i).comp continuous_snd)
+  have himage : convexCombinations T m =
+      f '' (stdSimplex ℝ (Fin m) ×ˢ Set.univ.pi (fun _ : Fin m => T)) := by
+    ext y
+    constructor
+    · rintro ⟨x, w, hx, hw, rfl⟩
+      exact ⟨(w, x), ⟨hw, fun i _ => hx i⟩, rfl⟩
+    · rintro ⟨⟨w, x⟩, ⟨hw, hx⟩, rfl⟩
+      exact ⟨x, w, fun i => hx i (Set.mem_univ i), hw, rfl⟩
+  rw [himage]
+  exact (IsCompact.prod (isCompact_stdSimplex ℝ (Fin m))
+    (isCompact_univ_pi fun _ => hT)).image hf
+
+/-- In a finite-dimensional real module, a convex hull is the union of the sets of
+combinations of length at most one more than the ambient dimension. -/
+theorem convexHull_eq_iUnion_convexCombinations {E : Type*}
+    [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (T : Set E) :
+    convexHull ℝ T = ⋃ m : Fin (Module.finrank ℝ E + 2), convexCombinations T m := by
+  classical
+  ext y
+  constructor
+  · intro hy
+    obtain ⟨t, ht, _, hyt, hcard⟩ :=
+      exists_affineIndependent_convexCombination_of_mem_convexHull hy
+    have hdim : Module.finrank ℝ (affineSpan ℝ T).direction ≤ Module.finrank ℝ E := by
+      simpa using Submodule.finrank_mono
+        (le_top : (affineSpan ℝ T).direction ≤ (⊤ : Submodule ℝ E))
+    let e : Fin t.card ≃ t := (Finset.equivFinOfCardEq rfl).symm
+    let x : Fin t.card → E := fun i => e i
+    have hrange : Set.range x = (t : Set E) := by
+      ext z
+      constructor
+      · rintro ⟨i, rfl⟩
+        exact (e i).property
+      · intro hz
+        exact ⟨e.symm ⟨z, hz⟩, by simp [x]⟩
+    rw [← hrange] at hyt
+    obtain ⟨w, hw, hsum, hy_eq⟩ :=
+      mem_convexHull_range_iff_exists_barycentric_weights_fintype.mp hyt
+    refine Set.mem_iUnion.mpr ⟨⟨t.card, Nat.lt_succ_of_le
+      (hcard.trans (Nat.add_le_add_right hdim 1))⟩, x, w, fun i => ht (e i).property,
+      ⟨hw, hsum⟩, ?_⟩
+    exact hy_eq
+  · intro hy
+    obtain ⟨m, x, w, hx, ⟨hw, hsum⟩, hy_eq⟩ := Set.mem_iUnion.mp hy
+    apply convexHull_mono (Set.range_subset_iff.mpr hx)
+    exact mem_convexHull_range_iff_exists_barycentric_weights_fintype.mpr
+      ⟨w, hw, hsum, hy_eq⟩
+
+/-- The convex hull of a compact set in a finite-dimensional real normed space is compact. -/
+theorem isCompact_convexHull_of_isCompact {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {S : Set E} (hS : IsCompact S) : IsCompact (convexHull ℝ S) := by
+  rw [convexHull_eq_iUnion_convexCombinations]
+  exact isCompact_iUnion fun m => isCompact_convexCombinations hS m
+
+section FiniteDimensionalNormed
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {S : Set E}
+
+/-- The convex hull of the closure of a bounded set is closed in a finite-dimensional
+real normed space. -/
+theorem isClosed_convexHull_closure_of_isBounded (hS : Bornology.IsBounded S) :
+    IsClosed (convexHull ℝ (closure S)) :=
+  (isCompact_convexHull_of_isCompact hS.isCompact_closure).isClosed
+
+/-- For a bounded set in a finite-dimensional real normed space, every limit of points
+in its convex hull lies in the convex hull of its closure. -/
+private theorem closure_convexHull_subset_convexHull_closure_of_isBounded
+    (hS : Bornology.IsBounded S) :
+    closure (convexHull ℝ S) ⊆ convexHull ℝ (closure S) :=
+  closure_minimal (convexHull_mono subset_closure) (isClosed_convexHull_closure_of_isBounded hS)
+
+/-- Closure and convex hull commute on bounded sets in finite-dimensional real normed spaces. -/
+theorem closure_convexHull_eq_convexHull_closure_of_isBounded (hS : Bornology.IsBounded S) :
+    closure (convexHull ℝ S) = convexHull ℝ (closure S) :=
+  Set.Subset.antisymm (closure_convexHull_subset_convexHull_closure_of_isBounded hS)
+    (convexHull_closure_subset_closure_convexHull S)
+
+/-- The convex hull of a closed bounded set in a finite-dimensional real normed space
+is closed and bounded. -/
+theorem isClosed_bounded_convexHull (hclosed : IsClosed S) (hbounded : Bornology.IsBounded S) :
+    IsClosed (convexHull ℝ S) ∧ Bornology.IsBounded (convexHull ℝ S) := by
+  have hcompact := isCompact_convexHull_of_isCompact (Metric.isCompact_of_isClosed_isBounded hclosed hbounded)
+  exact ⟨hcompact.isClosed, hcompact.isBounded⟩
+
+end FiniteDimensionalNormed
+
+end ReasLib.Analysis.Convex

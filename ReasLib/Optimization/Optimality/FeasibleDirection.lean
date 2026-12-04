@@ -1,12 +1,13 @@
 module
 
 public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 
 public section
 
 open Filter
-open scoped Topology
+open scoped NNReal Topology
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
@@ -29,6 +30,15 @@ theorem isFeasibleDirectionAt_iff
     exact ⟨h.ne, h.small_segment_mem⟩
   · rintro ⟨hne, hsmall_segment_mem⟩
     exact ⟨hne, hsmall_segment_mem⟩
+
+/-- For distinct points `x` and `y` in a convex set `X`, the chord `y - x` is a
+feasible direction at `x`: the full segment, parametrized by `[0, 1]`, stays in `X`. -/
+theorem Convex.isFeasibleDirectionAt_sub
+    {x y : E} {X : Set E} (hx : x ∈ X) (hy : y ∈ X) (hyx : y ≠ x) (hX : Convex ℝ X) :
+    IsFeasibleDirectionAt X x (y - x) := by
+  refine ⟨sub_ne_zero.mpr hyx, ⟨1, zero_lt_one, ?_⟩⟩
+  intro t ht
+  exact hX.add_smul_sub_mem hx hy ht
 
 /-- A feasible direction is based at a feasible point. -/
 theorem IsFeasibleDirectionAt.mem
@@ -77,3 +87,24 @@ theorem feasibleDirections_subset_tangentConeAt
     feasibleDirections xStar X ⊆ tangentConeAt ℝ X xStar := by
   intro d hd
   exact (mem_feasibleDirections_iff xStar d X).mp hd |>.mem_tangentConeAt
+
+/-- A feasible ray direction belongs to the positive tangent cone: all sufficiently small
+strictly positive steps in that fixed direction stay in `X`. -/
+theorem IsFeasibleDirectionAt.mem_posTangentConeAt
+    {X : Set E} {xStar d : E}
+    (h : IsFeasibleDirectionAt X xStar d) :
+    d ∈ posTangentConeAt X xStar := by
+  rcases h.small_segment_mem with ⟨δ, hδ, hmem⟩
+  let radius : ℝ≥0 := ⟨δ, hδ.le⟩
+  have hradius : 0 < radius := hδ
+  refine mem_tangentConeAt_of_add_smul_mem (tendsto_id'.2 <| nhdsGT_le_nhdsNE (0 : ℝ≥0)) ?_
+  filter_upwards [Ioo_mem_nhdsGT hradius] with t ht
+  rw [NNReal.smul_def]
+  exact hmem (t : ℝ) ⟨t.property, ht.2.le⟩
+
+/-- The feasible directions of `X` at `xStar` lie in its positive tangent cone there. -/
+theorem feasibleDirections_subset_posTangentConeAt
+    (xStar : E) (X : Set E) :
+    feasibleDirections xStar X ⊆ posTangentConeAt X xStar := by
+  intro d hd
+  exact ((mem_feasibleDirections_iff xStar d X).1 hd).mem_posTangentConeAt

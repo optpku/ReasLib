@@ -13,7 +13,7 @@ import Mathlib.Tactic.Ring
 public section
 
 open Filter MeasureTheory
-open scoped BigOperators ProbabilityTheory Pointwise RealInnerProductSpace
+open scoped ComplexConjugate BigOperators ProbabilityTheory Pointwise RealInnerProductSpace
 
 noncomputable section
 
@@ -27,20 +27,18 @@ private lemma latticeEmbedding_zero (d : ℕ) :
   ext i
   simp
 
-/-- The coordinatewise lattice embedding preserves addition. -/
-private lemma latticeEmbedding_add {d : ℕ} (x y : LatticePoint d) :
-    latticeEmbedding (x + y) = latticeEmbedding x + latticeEmbedding y := by
-  -- Proof comment: the embedding acts coordinatewise, so addition is checked coordinatewise.
-  ext i
-  simp
-
-/-- The lattice embedding is available as an additive homomorphism for
-convolution-to-characteristic-function rewrites. -/
-private def latticeEmbeddingAddMonoidHom (d : ℕ) :
+/-- The coordinatewise embedding of the integer lattice into Euclidean space
+is an additive homomorphism. -/
+@[expose] def latticeEmbeddingAddMonoidHom (d : ℕ) :
     LatticePoint d →+ EuclideanSpace ℝ (Fin d) :=
   { toFun := latticeEmbedding
-    map_zero' := latticeEmbedding_zero d
-    map_add' := latticeEmbedding_add }
+    map_zero' := by
+      ext i
+      simp
+    map_add' := by
+      intro x y
+      ext i
+      simp }
 
 /-- The characteristic function of the `n`-step origin law is the
 `n`th power of the one-step characteristic function. -/
@@ -377,5 +375,69 @@ private lemma simpleWalkSymbol_sub_pi_evenPow
   -- Proof comment: the shift only changes the sign, and the exponent `2 * n` is even.
   rw [simpleWalkSymbol_sub_pi]
   simp
+
+/-- The open cube `(-ε, ε)^d` in the Euclidean frequency space
+attached to `ℤ^d`. -/
+@[expose] def latticeOpenCube (ε : ℝ) (d : ℕ) : Set (EuclideanSpace ℝ (Fin d)) :=
+  {t | ∀ i, |t i| < ε}
+
+/-- Membership in `latticeOpenCube ε d` is the defining
+coordinatewise bound. -/
+theorem mem_latticeOpenCube_iff {ε : ℝ} {d : ℕ} {t : EuclideanSpace ℝ (Fin d)} :
+    t ∈ latticeOpenCube ε d ↔ ∀ i, |t i| < ε := by
+  -- Proof comment: `latticeOpenCube` was defined by these coordinate inequalities.
+  rfl
+
+/-- The characteristic function of the difference step law is
+`φ(t) * conj φ(t)` for the base characteristic function `φ`. -/
+lemma differenceStepPMF_charFun_eq_mul_conj
+    {d : ℕ} (ν : PMF (LatticePoint d))
+    (t : EuclideanSpace ℝ (Fin d)) :
+    charFun ((differenceStepPMF ν).toMeasure.map latticeEmbedding) t =
+      charFun (ν.toMeasure.map latticeEmbedding) t *
+        conj (charFun (ν.toMeasure.map latticeEmbedding) t) := by
+  have hnegMap :
+      ((ν.toMeasure.map (fun x : LatticePoint d ↦ -x)).map latticeEmbedding) =
+        ((ν.toMeasure.map latticeEmbedding).map fun x : EuclideanSpace ℝ (Fin d) ↦ (-1 : ℝ) • x) := by
+    -- Proof comment: negating a lattice point and then embedding is the same as embedding first
+    -- and then scaling by `-1` in the Euclidean target.
+    have hcomp :
+        latticeEmbedding ∘ (fun x : LatticePoint d ↦ -x) =
+          (fun x : EuclideanSpace ℝ (Fin d) ↦ (-1 : ℝ) • x) ∘ latticeEmbedding := by
+      funext x
+      ext i
+      simp [latticeEmbedding]
+    rw [Measure.map_map (by fun_prop) (by fun_prop)]
+    rw [Measure.map_map (by fun_prop) (by fun_prop)]
+    rw [hcomp]
+  -- Proof comment: transport the convolution identity through the additive lattice embedding,
+  -- then use `charFun_conv` and identify the reflected factor with the complex conjugate.
+  rw [differenceStepPMF_toMeasure_eq_conv_map_neg]
+  have hmapconv :
+      Measure.map latticeEmbedding (ν.toMeasure ∗ Measure.map (fun x : LatticePoint d ↦ -x) ν.toMeasure) =
+        (Measure.map latticeEmbedding ν.toMeasure) ∗
+          Measure.map latticeEmbedding (Measure.map (fun x : LatticePoint d ↦ -x) ν.toMeasure) := by
+    simpa [latticeEmbeddingAddMonoidHom] using
+      (Measure.map_conv_addMonoidHom
+        (μ := ν.toMeasure)
+        (ν := Measure.map (fun x : LatticePoint d ↦ -x) ν.toMeasure)
+        (latticeEmbeddingAddMonoidHom d) (by fun_prop))
+  rw [hmapconv]
+  rw [MeasureTheory.charFun_conv]
+  congr 1
+  calc
+    charFun (((ν.toMeasure.map (fun x : LatticePoint d ↦ -x)).map latticeEmbedding)) t =
+        charFun
+          (((ν.toMeasure.map latticeEmbedding).map
+            fun x : EuclideanSpace ℝ (Fin d) ↦ (-1 : ℝ) • x)) t := by
+              rw [hnegMap]
+    _ = charFun (ν.toMeasure.map latticeEmbedding) ((-1 : ℝ) • t) := by
+          simpa using
+            (MeasureTheory.charFun_map_smul
+              (μ := ν.toMeasure.map latticeEmbedding) (-1) t)
+    _ = charFun (ν.toMeasure.map latticeEmbedding) (-t) := by
+          simp
+    _ = conj (charFun (ν.toMeasure.map latticeEmbedding) t) := by
+          exact MeasureTheory.charFun_neg t
 
 end ProbabilityTheory

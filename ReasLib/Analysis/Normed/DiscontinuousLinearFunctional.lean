@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Data.Fintype.EquivFin
@@ -49,3 +50,24 @@ theorem exists_functional_with_nonclosed_ker
   exact fun hker ↦ hf ((LinearMap.continuous_iff_isClosed_ker f).mpr hker)
 
 end LinearMap
+
+
+open Set in
+open scoped Topology in
+/-- A real linear functional that is discontinuous everywhere has no interior point in any
+sublevel set. An interior point would provide a local upper bound and hence continuity. -/
+theorem LinearMap.interior_sublevel_eq_empty_of_nowhere_continuous
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E →ₗ[ℝ] ℝ)
+    (hdisc : ∀ x : E, ¬ ContinuousAt f x) (a : ℝ) :
+    interior {x : E | f x ≤ a} = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  have hbounded : Filter.IsBoundedUnder (· ≤ ·) (𝓝 x) f := by
+    refine BddAbove.isBoundedUnder (mem_interior_iff_mem_nhds.mp hx) ?_
+    exact ⟨a, by rintro _ ⟨y, hy, rfl⟩; exact hy⟩
+  have hconv := f.convexOn (convex_univ : Convex ℝ (Set.univ : Set E))
+  have hlocal : ∃ x₀ ∈ (univ : Set E), Filter.IsBoundedUnder (· ≤ ·) (𝓝 x₀) f :=
+    ⟨x, mem_univ x, hbounded⟩
+  have hcontOn : ContinuousOn (f : E → ℝ) univ :=
+    ((hconv.continuousOn_tfae isOpen_univ univ_nonempty).out 3 1).mp hlocal
+  exact hdisc x (hcontOn.continuousAt (isOpen_univ.mem_nhds (mem_univ x)))

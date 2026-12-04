@@ -1214,9 +1214,23 @@ lemma sumIncidentEdgesOnSet_eq_twiceInducedEdges_add_subtour
           subtourValue S x := by
           rw [← Finset.mul_sum, subtourValue_eq_sum]
 
+/-- For a real edge vector with incident-edge sum two at each vertex, the weight of
+the edges induced by `S` equals `|S|` minus half the weight of its boundary. -/
+theorem inducedEdgeSum_eq_card_sub_half_subtour
+    {n : ℕ} (S : Finset (Fin n))
+    {x : complete_graph_edges n → ℝ}
+    (hx_degree : x ∈ travelingSalesmanDegreeConstraintSet n) :
+    (inducedEdges S).sum x = (S.card : ℝ) - subtourValue S x / 2 := by
+  have hdegree := mem_travelingSalesmanDegreeConstraintSet_iff.mp hx_degree
+  have hsum :
+      ∑ v ∈ S, ((incidentEdgeFinset (completeGraph (Fin n)) v).map
+          completeGraphEdgeEquiv.symm.toEmbedding).sum x = 2 * (S.card : ℝ) := by
+    simp [hdegree, mul_comm]
+  linarith [sumIncidentEdgesOnSet_eq_twiceInducedEdges_add_subtour S x]
+
 /-- Summing the tour indicator over any edge finset counts exactly the
 tour edges lying in that finset. -/
-private theorem edgeIndicatorSum_eq_card_inter_of_tour
+theorem edgeIndicatorSum_eq_card_inter_of_tour
     {n : ℕ} (T : Finset (complete_graph_edges n))
     (σ : Equiv.Perm (Fin n)) :
     T.sum (hamiltonian_tour_incidence_vector σ) =
@@ -1240,14 +1254,11 @@ private theorem edgeIndicatorSum_eq_card_inter_of_tour
             simp [Finset.mem_inter]
           rw [hfilter]
 
-/-- Every Hamiltonian-tour vertex lies in the traveling-salesman degree
-slice from Theorem 7.18. -/
-private theorem hamiltonianTourIncidenceVector_mem_degreeConstraintSet
-    {n : ℕ} (hn : 4 ≤ n) (σ : Equiv.Perm (Fin n)) :
+/-- For `n ≥ 3`, a Hamiltonian tour has incident-edge sum two at every vertex. -/
+theorem hamiltonianTourIncidenceVector_mem_degreeConstraintSet
+    {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm (Fin n)) :
     hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanDegreeConstraintSet n := by
   -- The affine hull of the tour polytope is the degree slice.
-  have hn3 : 3 ≤ n := by
-    omega
   have hx_poly :
       hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanPolytope n := by
     rw [travelingSalesmanPolytope_eq_convexHull]
@@ -1258,7 +1269,7 @@ private theorem hamiltonianTourIncidenceVector_mem_degreeConstraintSet
   have hspan :
       (affineSpan ℝ (travelingSalesmanPolytope n) : Set (complete_graph_edges n → ℝ)) =
         travelingSalesmanDegreeConstraintSet n := by
-    simpa using affineSpan_travelingSalesmanPolytope_eq_degreeConstraintSet n hn3
+    simpa using affineSpan_travelingSalesmanPolytope_eq_degreeConstraintSet n hn
   show hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanDegreeConstraintSet n
   rw [← hspan]
   exact hx_aff
@@ -1382,6 +1393,44 @@ private theorem hamiltonianTourCutCard_pos
     exact (hsame (σ.symm v).1 (σ.symm v).2).mpr hzero_mem
   exact hv (by simpa using hv')
 
+/-- On at least three vertices, every Hamiltonian tour crosses the cut of
+a nonempty proper vertex set at least twice. -/
+theorem hamiltonianTour_subtourValue_ge_two_of_nonempty_proper
+    {n : ℕ} (hn : 3 ≤ n)
+    (S : Finset (Fin n)) (σ : Equiv.Perm (Fin n))
+    (hS_nonempty : S.Nonempty) (hS_proper : S.card < n) :
+    2 ≤ subtourValue S (hamiltonian_tour_incidence_vector σ) := by
+  have hdegree := hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn σ
+  have hsum := inducedEdgeSum_eq_card_sub_half_subtour S hdegree
+  rw [inducedEdgeSum_eq_inducedCard, subtourEliminationValue_eq_cutCard] at hsum
+  -- The degree equation makes the positive cut cardinality even.
+  have hcount :
+      2 * (((inducedEdges S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) +
+          (((CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) =
+        2 * (S.card : ℝ) := by
+    linarith
+  have hcount_nat :
+      2 * (inducedEdges S ∩ hamiltonian_tour_edge_finset σ).card +
+          (CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card =
+        2 * S.card := by
+    exact_mod_cast hcount
+  have hpos := hamiltonianTourCutCard_pos (by omega) S σ hS_nonempty hS_proper
+  have htwo : 2 ≤ (CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card := by
+    omega
+  rw [subtourEliminationValue_eq_cutCard]
+  exact_mod_cast htwo
+
+/-- On a Hamiltonian tour on at least three vertices, a nonempty proper set
+`S` induces at most `|S| - 1` tour edges. -/
+theorem hamiltonianTourInducedEdgeSum_le_card_sub_one
+    {n : ℕ} (hn : 3 ≤ n)
+    (S : Finset (Fin n)) (σ : Equiv.Perm (Fin n))
+    (hS_nonempty : S.Nonempty) (hS_proper : S.card < n) :
+    (inducedEdges S).sum (hamiltonian_tour_incidence_vector σ) ≤ (S.card : ℝ) - 1 := by
+  have hdegree := hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn σ
+  rw [inducedEdgeSum_eq_card_sub_half_subtour S hdegree]
+  linarith [hamiltonianTour_subtourValue_ge_two_of_nonempty_proper hn S σ hS_nonempty hS_proper]
+
 /-- A proper subtour set induces at most `|S| - 1` edges of a
 Hamiltonian tour. -/
 private lemma hamiltonianTourInducedEdgeCard_le_card_sub_one
@@ -1392,51 +1441,14 @@ private lemma hamiltonianTourInducedEdgeCard_le_card_sub_one
     (hS_upper : S.card ≤ n - 2)
     (σ : Equiv.Perm (Fin n)) :
     ((inducedEdges S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) ≤ S.card - 1 := by
-  -- The degree double count and a positive cut cardinality bound the internal edge count.
-  have hS_nonempty : S.Nonempty := by
-    exact Finset.card_pos.mp (by omega)
-  have hS_proper : S.card < n := by
-    omega
-  have hx_degree :
-      hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanDegreeConstraintSet n :=
-    hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn σ
-  have hx_degree' := mem_travelingSalesmanDegreeConstraintSet_iff.mp hx_degree
-  have hdegree_sum :
-      Finset.sum S
-          (fun v ↦
-            (completeGraphIncidentEdgeFinset v).sum
-              (hamiltonian_tour_incidence_vector σ)) =
-        2 * (S.card : ℝ) := by
-    calc
-      Finset.sum S
-          (fun v ↦
-            (completeGraphIncidentEdgeFinset v).sum
-              (hamiltonian_tour_incidence_vector σ)) =
-          ∑ v ∈ S, (2 : ℝ) := by
-            refine Finset.sum_congr rfl ?_
-            intro v hv
-            simpa [completeGraphIncidentEdgeFinset_eq] using hx_degree' v
-      _ = 2 * (S.card : ℝ) := by
-            simp [mul_comm]
-  have hcount :=
-    sumIncidentEdgesOnSet_eq_twiceInducedEdges_add_subtour
-      (S := S) (x := hamiltonian_tour_incidence_vector σ)
-  simp only [← completeGraphIncidentEdgeFinset_eq] at hcount
-  rw [inducedEdgeSum_eq_inducedCard, subtourEliminationValue_eq_cutCard] at hcount
-  have hcountCard :
-      2 * (((inducedEdges S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) +
-          (((CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) =
-        2 * (S.card : ℝ) := by
-    linarith
-  have hcountNat :
-      2 * ((inducedEdges S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) +
-          ((CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) =
-        2 * S.card := by
-    exact_mod_cast hcountCard
-  have hcutPos :
-      0 < (CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card :=
-    hamiltonianTourCutCard_pos (hn := by omega) S σ hS_nonempty hS_proper
-  omega
+  have hS_nonempty : S.Nonempty := Finset.card_pos.mp (by omega)
+  have hS_proper : S.card < n := by omega
+  have hbound := hamiltonianTourInducedEdgeSum_le_card_sub_one
+    (by omega) S σ hS_nonempty hS_proper
+  rw [inducedEdgeSum_eq_inducedCard] at hbound
+  have hcard : 1 ≤ S.card := by omega
+  rw [← Nat.cast_one, ← Nat.cast_sub hcard] at hbound
+  exact_mod_cast hbound
 
 /-- Every Hamiltonian-tour vertex crosses a proper subtour cut at least
 twice. -/
@@ -1448,57 +1460,10 @@ theorem hamiltonianTour_subtourValue_ge_two
     (hS_upper : S.card ≤ n - 2)
     (σ : Equiv.Perm (Fin n)) :
     2 ≤ subtourValue S (hamiltonian_tour_incidence_vector σ) := by
-  -- The degree double count makes the positive cut cardinality even.
-  have hS_nonempty : S.Nonempty := by
-    exact Finset.card_pos.mp (by omega)
-  have hS_proper : S.card < n := by
-    omega
-  have hx_degree :
-      hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanDegreeConstraintSet n :=
-    hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn σ
-  have hx_degree' := mem_travelingSalesmanDegreeConstraintSet_iff.mp hx_degree
-  have hdegree_sum :
-      Finset.sum S
-          (fun v ↦
-            (completeGraphIncidentEdgeFinset v).sum
-              (hamiltonian_tour_incidence_vector σ)) =
-        2 * (S.card : ℝ) := by
-    calc
-      Finset.sum S
-          (fun v ↦
-            (completeGraphIncidentEdgeFinset v).sum
-              (hamiltonian_tour_incidence_vector σ)) =
-          ∑ v ∈ S, (2 : ℝ) := by
-            refine Finset.sum_congr rfl ?_
-            intro v hv
-            simpa [completeGraphIncidentEdgeFinset_eq] using hx_degree' v
-      _ = 2 * (S.card : ℝ) := by
-            simp [mul_comm]
-  have hcount :=
-    sumIncidentEdgesOnSet_eq_twiceInducedEdges_add_subtour
-      (S := S) (x := hamiltonian_tour_incidence_vector σ)
-  simp only [← completeGraphIncidentEdgeFinset_eq] at hcount
-  rw [inducedEdgeSum_eq_inducedCard, subtourEliminationValue_eq_cutCard] at hcount
-  have hsubtourCard :
-      2 * (((inducedEdges S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) +
-          (((CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) =
-        2 * (S.card : ℝ) := by
-    linarith
-  have hsubtourCard_nat :
-      2 * ((inducedEdges S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) +
-          ((CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) =
-        2 * S.card := by
-    exact_mod_cast hsubtourCard
-  have hcutPos :
-      0 < (CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card :=
-    hamiltonianTourCutCard_pos (hn := by omega) S σ hS_nonempty hS_proper
-  have hcut_nat :
-      2 ≤ ((CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) := by
-    omega
-  have hcut :
-      (2 : ℝ) ≤ (((CompleteGraphCut.edgeBoundary S ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) := by
-    exact_mod_cast hcut_nat
-  simpa [subtourEliminationValue_eq_cutCard] using hcut
+  have hS_nonempty : S.Nonempty := Finset.card_pos.mp (by omega)
+  have hS_proper : S.card < n := by omega
+  exact hamiltonianTour_subtourValue_ge_two_of_nonempty_proper
+    (by omega) S σ hS_nonempty hS_proper
 
 /-- For `S ⊆ V = Fin n` with `2 ≤ |S| ≤ n - 2`, the subtour-elimination
 constraint `∑_{e ∈ δ(S)} x_e ≥ 2` is valid on the traveling salesman polytope on `n ≥ 4`
@@ -1575,7 +1540,7 @@ private theorem travelingSalesmanPolytope_subset_degreeConstraintSet
   rw [travelingSalesmanPolytope_eq_convexHull]
   refine convexHull_min ?_ (travelingSalesmanDegreeConstraintSet_convex n)
   rintro _ ⟨σ, rfl⟩
-  exact hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn σ
+  exact hamiltonianTourIncidenceVector_mem_degreeConstraintSet (by omega) σ
 
 /-- Every point of the traveling salesman polytope satisfies the degree
 double-count identity `2 * x(E[S]) + x(δ(S)) = 2 |S|`. -/
@@ -1587,27 +1552,8 @@ theorem inducedEdgeSum_two_mul_add_subtour_eq_two_card
     (hx : x ∈ travelingSalesmanPolytope n) :
     2 * Finset.sum (inducedEdges S) x + subtourValue S x =
       2 * (S.card : ℝ) := by
-  -- Move `x` into the degree slice, sum the degree equations on `S`, and then rewrite the left
-  -- side with the induced-edge/cut double-count identity.
-  have hx_degree :
-      x ∈ travelingSalesmanDegreeConstraintSet n := by
-    exact travelingSalesmanPolytope_subset_degreeConstraintSet (hn := hn) hx
-  have hx_degree' := mem_travelingSalesmanDegreeConstraintSet_iff.mp hx_degree
-  have hdegree_sum :
-      Finset.sum S (fun v ↦ (completeGraphIncidentEdgeFinset v).sum x) =
-        2 * (S.card : ℝ) := by
-    calc
-      Finset.sum S (fun v ↦ (completeGraphIncidentEdgeFinset v).sum x) =
-          ∑ v ∈ S, (2 : ℝ) := by
-            refine Finset.sum_congr rfl ?_
-            intro v hv
-            simpa [completeGraphIncidentEdgeFinset_eq] using hx_degree' v
-      _ = 2 * (S.card : ℝ) := by
-            simp [mul_comm]
-  have hcount :=
-    sumIncidentEdgesOnSet_eq_twiceInducedEdges_add_subtour (S := S) (x := x)
-  simp only [← completeGraphIncidentEdgeFinset_eq] at hcount
-  linarith
+  have hx_degree := travelingSalesmanPolytope_subset_degreeConstraintSet hn hx
+  linarith [inducedEdgeSum_eq_card_sub_half_subtour S hx_degree]
 
 /-- On the traveling salesman polytope, the subtour equality
 `x(δ(S)) = 2` is equivalent to the induced-edge equality `x(E[S]) = |S| - 1`. -/

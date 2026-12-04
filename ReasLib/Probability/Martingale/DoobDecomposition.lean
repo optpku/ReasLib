@@ -1,8 +1,14 @@
 module
 
 public import Mathlib.Probability.Martingale.Centering
+public import ReasLib.Probability.Process.Stopping
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.Linarith
+public import ReasLib.MeasureTheory.Function.UniformIntegrable
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Ring
 
 open MeasureTheory ProbabilityTheory
 open scoped ProbabilityTheory
@@ -26,6 +32,49 @@ public theorem canonical_doobDecomposition [SigmaFiniteFiltration μ ℱ] {X : �
   ⟨isPredictable_predictablePart, predictablePart_zero,
     martingale_martingalePart hX_adapted.stronglyAdapted hX_int,
     martingalePart_add_predictablePart ℱ μ X⟩
+
+/-- For a timewise integrable real process, taking the predictable part commutes
+almost surely at each time with stopping at a stopping time for the sigma-finite filtration. -/
+public lemma predictablePart_stoppedProcess_ae_eq [SigmaFiniteFiltration μ ℱ]
+    {Y : ℕ → Ω → ℝ} (hY : ∀ n, Integrable (Y n) μ) (τ : Ω → ℕ∞)
+    (hτ : IsStoppingTime ℱ τ) :
+    ∀ n, predictablePart (stoppedProcess Y τ) ℱ μ n =ᵐ[μ]
+      stoppedProcess (predictablePart Y ℱ μ) τ n := by
+  intro n
+  induction n with
+  | zero =>
+      -- both predictable parts start at `0`, so the stopped process also starts
+      -- at `0`.
+      filter_upwards with ω
+      simp [stoppedProcess]
+  | succ n ih =>
+      -- compare the one-step predictable increments after rewriting the stopped
+      -- increment as an indicator of the original increment.
+      have hcond :
+          μ[stoppedProcess Y τ (n + 1) - stoppedProcess Y τ n | ℱ n] =ᵐ[μ]
+            Set.indicator {ω | τ ω ≤ n}ᶜ (μ[Y (n + 1) - Y n | ℱ n]) := by
+        rw [stoppedProcess_succ_sub_eq_indicator]
+        exact condExp_indicator ((hY (n + 1)).sub (hY n)) ((hτ.measurableSet_le n).compl)
+      calc
+        predictablePart (stoppedProcess Y τ) ℱ μ (n + 1)
+            = predictablePart (stoppedProcess Y τ) ℱ μ n +
+                μ[stoppedProcess Y τ (n + 1) - stoppedProcess Y τ n | ℱ n] := by
+                  rw [predictablePart_add_one]
+        _ =ᵐ[μ] stoppedProcess (predictablePart Y ℱ μ) τ n +
+              Set.indicator {ω | τ ω ≤ n}ᶜ (μ[Y (n + 1) - Y n | ℱ n]) := by
+              simpa using ih.add hcond
+        _ = stoppedProcess (predictablePart Y ℱ μ) τ n +
+              Set.indicator {ω | τ ω ≤ n}ᶜ
+                (predictablePart Y ℱ μ (n + 1) - predictablePart Y ℱ μ n) := by
+              congr 2
+              ext ω
+              simp [predictablePart_add_one]
+        _ = stoppedProcess (predictablePart Y ℱ μ) τ (n + 1) := by
+              ext ω
+              have hω := congrFun
+                (stoppedProcess_succ_sub_eq_indicator τ (predictablePart Y ℱ μ) n) ω
+              have hω' := sub_eq_iff_eq_add.mp hω
+              simpa [add_comm] using hω'.symm
 
 variable {X M A : ℕ → Ω → ℝ}
 
@@ -153,5 +202,177 @@ public theorem Submartingale.integral_predictablePart_le [IsFiniteMeasure μ]
     rw [hsplit_integral]
     exact htriangle
   exact hfirst.trans hsum_bound
+
+open scoped ENNReal
+
+/-- The predictable part of a supermartingale is almost surely
+nonpositive at every deterministic time. -/
+private theorem predictablePart_nonpos_ae
+    (hX : Supermartingale X ℱ μ) :
+    ∀ n, predictablePart X ℱ μ n ≤ᵐ[μ] 0 := by
+  intro n
+  -- Compare the predictable part at time `n` with its initial value `0`.
+  filter_upwards [supermartingale_ae_antitone_predictablePart hX] with
+    ω hω
+  simpa [predictablePart_zero] using hω (Nat.zero_le n)
+
+/-- The predictable part of a uniformly integrable supermartingale is
+almost surely dominated in absolute value by one integrable random variable. -/
+public theorem Supermartingale.exists_integrable_bound_predictablePart
+    (hX : Supermartingale X ℱ μ) (hX_UI : UniformIntegrable X 1 μ) :
+    ∃ g : Ω → ℝ, Integrable g μ ∧ ∀ n, |predictablePart X ℱ μ n| ≤ᵐ[μ] g := by
+  let A := predictablePart X ℱ μ
+  let M := martingalePart X ℱ μ
+  have hA_strong : StronglyAdapted ℱ A := by
+    simpa [A] using (stronglyAdapted_predictablePart' : StronglyAdapted ℱ A)
+  obtain ⟨R, hR⟩ := hX_UI.2.2
+  have hA_meas : ∀ n, Measurable (A n) := by
+    intro n
+    exact ((hA_strong n).mono (ℱ.le n)).measurable
+  have hA_nonpos : ∀ n, A n ≤ᵐ[μ] 0 :=
+    predictablePart_nonpos_ae hX
+  have hB_nonneg : ∀ n, 0 ≤ᵐ[μ] fun ω ↦ -A n ω := by
+    intro n
+    -- The predictable part is a.s. nonpositive, so its negative is a.s. nonnegative.
+    filter_upwards [hA_nonpos n] with ω hω
+    exact neg_nonneg.mpr hω
+  have hB_mono : ∀ᵐ ω ∂μ, Monotone fun n ↦ ENNReal.ofReal (-A n ω) := by
+    -- Negating the a.s. antitone predictable part produces an a.s. monotone increasing family.
+    filter_upwards [supermartingale_ae_antitone_predictablePart hX] with ω hω
+    intro i j hij
+    exact ENNReal.ofReal_le_ofReal (neg_le_neg (hω hij))
+  have hM : Martingale M ℱ μ := martingale_martingalePart hX.stronglyAdapted hX.integrable
+  have hM0 : M 0 = X 0 := by
+    -- At time `0`, the predictable part vanishes.
+    ext ω
+    simp [M, martingalePart, predictablePart_zero]
+  have hA_int : ∀ n, Integrable (A n) μ := by
+    intro n
+    -- Each deterministic predictable value is a finite sum of conditional expectations.
+    dsimp [A, predictablePart]
+    rw [show (∑ i ∈ Finset.range n, μ[X (i + 1) - X i | ℱ i]) =
+        (fun ω ↦ ∑ i ∈ Finset.range n, μ[X (i + 1) - X i | ℱ i] ω) by
+      ext ω
+      simp [Finset.sum_apply]]
+    exact integrable_finset_sum (Finset.range n) fun i _ ↦ (integrable_condExp : Integrable
+      (μ[X (i + 1) - X i | ℱ i]) μ)
+  have hB_int : ∀ n, Integrable (fun ω ↦ -A n ω) μ := by
+    intro n
+    exact (hA_int n).neg
+  have hX_l1_bound : ∀ n, ∫ ω, |X n ω| ∂μ ≤ R := by
+    intro n
+    -- Convert the uniform `eLpNorm` bound from uniform integrability into a real `L¹` bound.
+    have hRn := hR n
+    rw [eLpNorm_one_eq_lintegral_enorm,
+      ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)] at hRn
+    exact_mod_cast hRn
+  have hM_integral_eq : ∀ n, ∫ ω, M n ω ∂μ = ∫ ω, X 0 ω ∂μ := by
+    intro n
+    -- A martingale has constant expectations at deterministic times.
+    calc
+      ∫ ω, M n ω ∂μ = ∫ ω, M 0 ω ∂μ := by
+        symm
+        simpa using hM.setIntegral_eq (Nat.zero_le n) MeasurableSet.univ
+      _ = ∫ ω, X 0 ω ∂μ := by simp [hM0]
+  have hB_integral_le : ∀ n, ∫ ω, -A n ω ∂μ ≤ (2 : ℝ) * R := by
+    intro n
+    -- Decompose `-A n` as `M n - X n` and bound the two expectations by the uniform `L¹` bound.
+    have hsplit : (fun ω ↦ -A n ω) = M n - X n := by
+      ext ω
+      have hω : M n ω + A n ω = X n ω := by
+        simpa [M, A] using congrFun (congrFun (martingalePart_add_predictablePart ℱ μ X) n) ω
+      change -A n ω = M n ω - X n ω
+      linarith
+    calc
+      ∫ ω, -A n ω ∂μ = ∫ ω, M n ω ∂μ - ∫ ω, X n ω ∂μ := by
+        rw [hsplit]
+        exact integral_sub (hM.integrable n) (hX.integrable n)
+      _ ≤ |∫ ω, M n ω ∂μ| + |∫ ω, X n ω ∂μ| := by
+        have hleft : ∫ ω, M n ω ∂μ ≤ |∫ ω, M n ω ∂μ| := le_abs_self _
+        have hright : -∫ ω, X n ω ∂μ ≤ |∫ ω, X n ω ∂μ| := by
+          simpa using neg_le_abs (∫ ω, X n ω ∂μ)
+        linarith
+      _ = |∫ ω, X 0 ω ∂μ| + |∫ ω, X n ω ∂μ| := by rw [hM_integral_eq n]
+      _ ≤ ∫ ω, |X 0 ω| ∂μ + ∫ ω, |X n ω| ∂μ := by
+        gcongr
+        · simpa [Real.norm_eq_abs] using (norm_integral_le_integral_norm (X 0))
+        · simpa [Real.norm_eq_abs] using (norm_integral_le_integral_norm (X n))
+      _ ≤ R + R := add_le_add (hX_l1_bound 0) (hX_l1_bound n)
+      _ = (2 : ℝ) * R := by ring
+  let G : Ω → ENNReal := fun ω ↦ ⨆ n : ℕ, ENNReal.ofReal (-A n ω)
+  have hG_meas : Measurable G := by
+    -- The monotone envelope is measurable as a countable supremum of measurable functions.
+    refine Measurable.iSup fun n ↦ ?_
+    exact (hA_meas n).neg.ennreal_ofReal
+  have hG_lintegral :
+      ∫⁻ ω, G ω ∂μ = ⨆ n, ∫⁻ ω, ENNReal.ofReal (-A n ω) ∂μ := by
+    simpa [G] using MeasureTheory.lintegral_iSup'
+      (fun n ↦ ((hA_meas n).neg.aemeasurable).ennreal_ofReal) hB_mono
+  have hG_lintegral_le : ∫⁻ ω, G ω ∂μ ≤ ENNReal.ofReal ((2 : ℝ) * R) := by
+    -- Monotone convergence reduces the envelope bound to the deterministic-time integral bounds.
+    rw [hG_lintegral]
+    refine iSup_le fun n ↦ ?_
+    have hnorm_eq :
+        ∫⁻ ω, ENNReal.ofReal (-A n ω) ∂μ =
+          ENNReal.ofReal (∫ ω, -A n ω ∂μ) := by
+      have hnorm_integral :
+          ENNReal.ofReal (∫ ω, ‖-A n ω‖ ∂μ) = ∫⁻ ω, ENNReal.ofReal (-A n ω) ∂μ := by
+        calc
+          ENNReal.ofReal (∫ ω, ‖-A n ω‖ ∂μ) = ∫⁻ ω, ‖-A n ω‖ₑ ∂μ := by
+            exact ofReal_integral_norm_eq_lintegral_enorm (hB_int n)
+          _ = ∫⁻ ω, ENNReal.ofReal (-A n ω) ∂μ := by
+            rw [lintegral_enorm_of_ae_nonneg (hB_nonneg n)]
+      have habs :
+          ∫ ω, ‖-A n ω‖ ∂μ = ∫ ω, -A n ω ∂μ := by
+        refine integral_congr_ae ?_
+        filter_upwards [hB_nonneg n] with ω hω
+        simpa using (Real.norm_of_nonneg hω)
+      calc
+        ∫⁻ ω, ENNReal.ofReal (-A n ω) ∂μ = ENNReal.ofReal (∫ ω, ‖-A n ω‖ ∂μ) := by
+          exact hnorm_integral.symm
+        _ = ENNReal.ofReal (∫ ω, -A n ω ∂μ) := by rw [habs]
+    rw [hnorm_eq]
+    exact ENNReal.ofReal_le_ofReal (hB_integral_le n)
+  have hG_ne_top : ∫⁻ ω, G ω ∂μ ≠ ⊤ :=
+    (lt_of_le_of_lt hG_lintegral_le ENNReal.ofReal_lt_top).ne
+  let g : Ω → ℝ := fun ω ↦ (G ω).toReal
+  have hg_int : Integrable g μ := by
+    -- Finite `ℝ≥0∞`-mass of the envelope turns into integrability of its real-valued `toReal`.
+    exact integrable_toReal_of_lintegral_ne_top hG_meas.aemeasurable hG_ne_top
+  have hG_lt_top : ∀ᵐ ω ∂μ, G ω < ⊤ := ae_lt_top hG_meas hG_ne_top
+  refine ⟨g, hg_int, ?_⟩
+  intro n
+  -- Compare the deterministic predictable part with the `toReal` of the monotone envelope.
+  filter_upwards [hA_nonpos n, hG_lt_top] with ω hω hGω
+  have hle_enn : ENNReal.ofReal (-A n ω) ≤ G ω := by
+    exact le_iSup (fun m ↦ ENNReal.ofReal (-A m ω)) n
+  have hle : -A n ω ≤ g ω := by
+    change -A n ω ≤ (G ω).toReal
+    exact (ENNReal.ofReal_le_iff_le_toReal hGω.ne).1 hle_enn
+  simpa [A, g, abs_of_nonpos hω] using hle
+
+/-- The martingale part of a uniformly integrable supermartingale is
+again uniformly integrable. -/
+public theorem Supermartingale.uniformIntegrable_martingalePart
+    (hX : Supermartingale X ℱ μ) (hX_UI : UniformIntegrable X 1 μ) :
+    UniformIntegrable (martingalePart X ℱ μ) 1 μ := by
+  obtain ⟨g, hg_int, hg_dom⟩ :=
+    Supermartingale.exists_integrable_bound_predictablePart hX hX_UI
+  have hA_strong : StronglyAdapted ℱ (predictablePart X ℱ μ) := by
+    simpa using (stronglyAdapted_predictablePart' :
+      StronglyAdapted ℱ (predictablePart X ℱ μ))
+  have hA_UI : UniformIntegrable (predictablePart X ℱ μ) 1 μ := by
+    -- Dominate the predictable part by one integrable envelope and apply the general UI transfer
+    -- lemma for exponent `1`.
+    have hconst : UniformIntegrable (fun _ : Unit ↦ g) 1 μ :=
+      uniformIntegrable_const le_rfl (by simp) (memLp_one_iff_integrable.2 hg_int)
+    refine hconst.of_ae_norm_le
+      (fun n ↦ ((hA_strong n).mono (ℱ.le n)).aestronglyMeasurable) fun n ↦ ?_
+    refine ⟨(), ?_⟩
+    filter_upwards [hg_dom n] with ω hω
+    simpa only [Real.norm_eq_abs, Pi.abs_apply] using hω.trans (le_abs_self (g ω))
+  -- The martingale part is definitionally `X - predictablePart X ℱ μ`, so UI is stable under
+  -- subtraction once the predictable part has been dominated.
+  exact hX_UI.sub hA_UI le_rfl
 
 end MeasureTheory

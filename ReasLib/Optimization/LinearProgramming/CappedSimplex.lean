@@ -607,4 +607,31 @@ lemma exists_primal_eq_dualObjective_of_optimal
             exact recoveredDual_objective (n := n) (x := x) wStar
     _ = dualObjective x u v := hDualEq
 
+/-- The capped unit simplex consists of nonnegative rows of mass one with coordinate caps `x`. -/
+@[expose] def feasibleSet
+    (x : Fin n → ℝ) : Set (Fin n → ℝ) :=
+  {yi |
+    (∑ j, yi j = 1) ∧
+      (∀ j, yi j ≤ x j) ∧
+      ∀ j, 0 ≤ yi j}
+
+/-- Membership in `feasibleSet x` means
+precisely that the row vector sums to `1`, respects the opening bounds `x`, and is nonnegative. -/
+theorem mem_feasibleSet_iff
+    {x : Fin n → ℝ}
+    {yi : Fin n → ℝ} :
+    yi ∈ feasibleSet x ↔
+      (∑ j, yi j = 1) ∧
+        (∀ j, yi j ≤ x j) ∧
+        ∀ j, 0 ≤ yi j :=
+  Iff.rfl
+
+/-- The coordinate-level capped simplex is the feasible region of its matrix LP. -/
+theorem feasibleSet_eq_primalFeasibleRegion (x : Fin n → ℝ) :
+    feasibleSet x = primal_feasible_region (primalMatrix (n := n)) (primalRhs x) := by
+  ext y
+  rw [mem_feasibleSet_iff, mem_primalFeasible_iff]
+  exact ⟨fun ⟨hsum, hcap, hnonneg⟩ ↦ ⟨hsum, hnonneg, hcap⟩,
+    fun ⟨hsum, hnonneg, hcap⟩ ↦ ⟨hsum, hcap, hnonneg⟩⟩
+
 end CappedSimplexLP

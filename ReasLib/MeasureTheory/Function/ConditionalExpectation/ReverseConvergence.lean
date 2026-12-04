@@ -7,6 +7,7 @@ public import Mathlib.Probability.Martingale.Basic
 import Mathlib.Probability.StrongLaw
 import Mathlib.Probability.Martingale.OptionalStopping
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 
 public section
 
@@ -18,6 +19,8 @@ open scoped ProbabilityTheory Topology
 universe u
 
 variable {Ω : Type u} [mΩ : MeasurableSpace Ω]
+section FiniteMeasure
+
 variable {μ : Measure Ω} [IsFiniteMeasure μ]
 
 /-- A square-integrable reverse conditional-expectation sequence
@@ -788,5 +791,469 @@ private lemma aeExistsPointwiseLimit_condExp_iInf_of_antitone {m : ℕ → Measu
     ∀ᵐ ω ∂μ, ∃ c, Tendsto (fun n ↦ μ[g | m n] ω) atTop (𝓝 c) := by
   filter_upwards [tendsto_ae_condExp_iInf_of_antitone hm_le hm_anti hg] with ω hω
   exact ⟨μ[g | ⨅ n : ℕ, m n] ω, hω⟩
+
+end FiniteMeasure
+
+section SigmaFinite
+
+open Set
+open scoped ENNReal
+
+variable {μ : Measure Ω}
+
+/-- A spanning slice of a trimmed measure has finite ambient measure. -/
+private lemma finiteSpanningSlice_measure_lt_top
+    {mInf : MeasurableSpace Ω} (hmInf : mInf ≤ mΩ)
+    (S : (μ.trim hmInf).FiniteSpanningSetsIn {s | MeasurableSet[mInf] s}) (k : ℕ) :
+    μ (S.set k) < ∞ := by
+  -- Proof comment: each spanning slice is finite for the trimmed measure, and on
+  -- `mInf`-measurable sets the trimmed and ambient measures coincide.
+  have hs_mInf : MeasurableSet[mInf] (S.set k) := S.set_mem k
+  simpa [trim_measurableSet_eq hmInf hs_mInf] using S.finite k
+
+/-- Finite spanning slices of the limiting `σ`-algebra inherit the
+restricted reverse-Lévy `L¹` convergence. -/
+private theorem finiteSpanningSlice_condExp_tendstoL1
+    {g : Ω → ℝ} (hInt : Integrable g μ)
+    {mInf : MeasurableSpace Ω} (hmInf : mInf ≤ mΩ)
+    {m : ℕ → MeasurableSpace Ω}
+    (hm_le : ∀ n, m n ≤ mΩ) (hm_anti : Antitone m)
+    (hiInf : (⨅ n : ℕ, m n) = mInf)
+    (S : (μ.trim hmInf).FiniteSpanningSetsIn {s | MeasurableSet[mInf] s}) :
+    ∀ k : ℕ,
+      Tendsto
+        (fun n ↦
+          eLpNorm
+            (((μ.restrict (S.set k))[g | m n]) -
+              ((μ.restrict (S.set k))[g | mInf]))
+            1 (μ.restrict (S.set k)))
+        atTop (𝓝 0) := by
+  have hiInf' : mInf = ⨅ n : ℕ, m n := hiInf.symm
+  subst mInf
+  intro k
+  have hs_fin : μ (S.set k) < ∞ :=
+    finiteSpanningSlice_measure_lt_top hmInf S k
+  exact @tendsto_eLpNorm_condExp_iInf_of_antitone Ω mΩ (μ.restrict (S.set k))
+    (isFiniteMeasure_restrict.2 hs_fin.ne) m hm_le hm_anti g hInt.restrict
+
+/-- Finite partial unions of a trimmed finite spanning family are
+ambient measurable. -/
+private lemma finiteSpanningPartialUnion_measurable
+    {mTrim : MeasurableSpace Ω} (hm : mTrim ≤ mΩ)
+    (S : (μ.trim hm).FiniteSpanningSetsIn {s | MeasurableSet[mTrim] s}) :
+    ∀ N : ℕ, MeasurableSet[mΩ] (⋃ k ∈ Finset.range (N + 1), S.set k) := by
+  intro N
+  -- Proof comment: every partial union uses only finitely many `mTrim`-measurable sets, and
+  -- `hm` transports that measurability to the ambient space.
+  exact Finset.measurableSet_biUnion _ fun k _ ↦ hm _ (S.set_mem k)
+
+/-- The complements of the finite partial unions of a finite spanning
+family carry asymptotically no `|g|`-mass. -/
+private lemma tendsto_setIntegral_abs_compl_finiteSpanning
+    {mTrim : MeasurableSpace Ω} (hm : mTrim ≤ mΩ)
+    (S : (μ.trim hm).FiniteSpanningSetsIn {s | MeasurableSet[mTrim] s})
+    {g : Ω → ℝ} (hg : Integrable g μ) :
+    Tendsto
+      (fun N : ℕ ↦ ∫ ω in (⋃ k ∈ Finset.range (N + 1), S.set k)ᶜ, |g ω| ∂μ)
+      atTop (𝓝 0) := by
+  let U : ℕ → Set Ω := fun N ↦ ⋃ k ∈ Finset.range (N + 1), S.set k
+  have hU_meas : ∀ N : ℕ, MeasurableSet[mΩ] (U N) := by
+    intro N
+    exact Finset.measurableSet_biUnion _ fun k _ ↦ hm _ (S.set_mem k)
+  have h_meas :
+      ∀ N : ℕ, AEStronglyMeasurable[mΩ] ((U N)ᶜ.indicator fun ω ↦ |g ω|) μ := by
+    intro N
+    exact hg.norm.aestronglyMeasurable.indicator (hU_meas N).compl
+  have h_bound :
+      ∀ N : ℕ, ∀ᵐ ω ∂μ, ‖((U N)ᶜ.indicator fun ω' ↦ |g ω'|) ω‖ ≤ |g ω| := by
+    intro N
+    -- Proof comment: the complement indicator either keeps `|g|` or replaces it by `0`.
+    exact Filter.Eventually.of_forall fun ω ↦ by
+      by_cases hω : ω ∈ (U N)ᶜ <;> simp [hω, abs_nonneg]
+  have h_lim :
+      ∀ᵐ ω ∂μ, Tendsto (fun N : ℕ ↦ ((U N)ᶜ.indicator fun ω' ↦ |g ω'|) ω) atTop (𝓝 0) := by
+    refine Filter.Eventually.of_forall fun ω ↦ ?_
+    have hω_cover : ω ∈ ⋃ i : ℕ, S.set i := by
+      simpa [S.spanning] using (show ω ∈ (Set.univ : Set Ω) from trivial)
+    rcases mem_iUnion.mp hω_cover with ⟨k, hk⟩
+    have hmem : ∀ᶠ N : ℕ in atTop, ω ∈ U N := by
+      refine (Filter.eventually_ge_atTop k).mono fun N hN ↦ ?_
+      refine mem_iUnion.2 ⟨k, ?_⟩
+      refine mem_iUnion.2 ⟨Finset.mem_range.2 (Nat.lt_succ_of_le hN), hk⟩
+    have hzero :
+        (fun N : ℕ ↦ ((U N)ᶜ.indicator fun ω' ↦ |g ω'|) ω) =ᶠ[atTop] fun _ ↦ 0 := by
+      filter_upwards [hmem] with N hN
+      rw [Set.indicator_of_notMem]
+      exact fun hωc ↦ hωc hN
+    exact Tendsto.congr' hzero.symm tendsto_const_nhds
+  have h_indicator :
+      Tendsto
+        (fun N : ℕ ↦ ∫ ω, ((U N)ᶜ.indicator fun ω' ↦ |g ω'|) ω ∂μ)
+        atTop (𝓝 0) := by
+    -- Proof comment: dominated convergence now runs on the ambient indicator family without any
+    -- restricted-measure transport.
+    simpa using
+      (MeasureTheory.tendsto_integral_of_dominated_convergence
+        (fun ω ↦ |g ω|) h_meas hg.norm h_bound h_lim)
+  -- Proof comment: rewrite the ambient indicator integrals back to the desired set integrals.
+  have hrewrite :
+      (fun N : ℕ ↦ ∫ ω, ((U N)ᶜ.indicator fun ω' ↦ |g ω'|) ω ∂μ) =
+        fun N : ℕ ↦ ∫ ω in (U N)ᶜ, |g ω| ∂μ := by
+    funext N
+    rw [MeasureTheory.integral_indicator (hU_meas N).compl]
+  rw [hrewrite] at h_indicator
+  simpa [U] using h_indicator
+
+/-- On exponent `1`, the `L¹` seminorm of an indicator is the
+corresponding set integral of the absolute value. -/
+private lemma eLpNorm_indicator_eq_ofReal_setIntegral_abs
+    {s : Set Ω} (hs : MeasurableSet s) {f : Ω → ℝ} (hf : Integrable f μ) :
+    eLpNorm (s.indicator f) 1 μ = ENNReal.ofReal (∫ ω in s, |f ω| ∂μ) := by
+  -- Proof comment: move the indicator into the restricted measure and then use the `p = 1`
+  -- seminorm formula there.
+  rw [MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hs,
+    MeasureTheory.eLpNorm_one_eq_lintegral_enorm,
+    ← MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm hf.restrict]
+  simp [Real.norm_eq_abs]
+
+/-- The `L¹` mass of `g` on the complements of the finite partial
+unions tends to zero. -/
+private lemma tendsto_eLpNorm_indicator_compl_finiteSpanning
+    {mTrim : MeasurableSpace Ω} (hm : mTrim ≤ mΩ)
+    (S : (μ.trim hm).FiniteSpanningSetsIn {s | MeasurableSet[mTrim] s})
+    {g : Ω → ℝ} (hg : Integrable g μ) :
+    Tendsto
+      (fun N : ℕ ↦
+        eLpNorm (((⋃ k ∈ Finset.range (N + 1), S.set k)ᶜ).indicator g) 1 μ)
+      atTop (𝓝 0) := by
+  have hRewrite :
+      ∀ N : ℕ,
+        eLpNorm (((⋃ k ∈ Finset.range (N + 1), S.set k)ᶜ).indicator g) 1 μ =
+          ENNReal.ofReal
+            (∫ ω in (⋃ k ∈ Finset.range (N + 1), S.set k)ᶜ, |g ω| ∂μ) := by
+    intro N
+    -- Proof comment: rewrite the `L¹` norm of the complement indicator back to the
+    -- corresponding set integral of `|g|`.
+    simpa using
+      (eLpNorm_indicator_eq_ofReal_setIntegral_abs (mΩ := mΩ) (μ := μ)
+        (s := (⋃ k ∈ Finset.range (N + 1), S.set k)ᶜ) (f := g)
+        ((finiteSpanningPartialUnion_measurable
+          (mΩ := mΩ) (μ := μ) (mTrim := mTrim) hm S N).compl) hg)
+  -- Proof comment: the set-integral tail already tends to `0`, and `ENNReal.ofReal` is
+  -- continuous at the origin.
+  refine Tendsto.congr' (Filter.Eventually.of_forall fun N ↦ (hRewrite N).symm) ?_
+  simpa [Function.comp_def] using
+    (ENNReal.continuous_ofReal.tendsto 0).comp
+      (tendsto_setIntegral_abs_compl_finiteSpanning
+        (mΩ := mΩ) (μ := μ) (mTrim := mTrim) hm S hg)
+
+/-- On each finite spanning slice, the ambient indicator form of the
+conditional-expectation difference inherits the restricted reverse-Lévy `L¹` convergence. -/
+private lemma finiteSpanningSlice_indicator_condExp_tendstoL1
+    {g : Ω → ℝ} (hInt : Integrable g μ)
+    {mInf : MeasurableSpace Ω} (hmInf : mInf ≤ mΩ)
+    {m : ℕ → MeasurableSpace Ω}
+    (hm_le : ∀ n, m n ≤ mΩ) (hm_anti : Antitone m)
+    (hiInf : (⨅ n : ℕ, m n) = mInf)
+    (S : (μ.trim hmInf).FiniteSpanningSetsIn {s | MeasurableSet[mInf] s}) :
+    ∀ k : ℕ,
+      Tendsto
+        (fun n ↦
+          eLpNorm ((S.set k).indicator (μ[g | m n] - μ[g | mInf])) 1 μ)
+        atTop (𝓝 0) := by
+  intro k
+  let s : Set Ω := S.set k
+  have hs_mInf : MeasurableSet[mInf] s := S.set_mem k
+  have hs : MeasurableSet[mΩ] s := hmInf _ hs_mInf
+  change Tendsto (fun n ↦ eLpNorm (s.indicator (μ[g | m n] - μ[g | mInf])) 1 μ) atTop (𝓝 0)
+  have hmInf_le : ∀ n, mInf ≤ m n := by
+    intro n
+    rw [← hiInf]
+    exact iInf_le m n
+  have hs_m : ∀ n, MeasurableSet[m n] s := by
+    intro n
+    exact hmInf_le n _ hs_mInf
+  have hRewrite :
+      ∀ n : ℕ,
+        eLpNorm (s.indicator (μ[g | m n] - μ[g | mInf])) 1 μ =
+          eLpNorm (((μ.restrict s)[g | m n]) - ((μ.restrict s)[g | mInf])) 1
+            (μ.restrict s) := by
+    intro n
+    -- Proof comment: rewrite the ambient indicator norm to the restricted slice norm and then
+    -- transport both conditional expectations across restriction.
+    calc
+      eLpNorm (s.indicator (μ[g | m n] - μ[g | mInf])) 1 μ
+          = eLpNorm (μ[g | m n] - μ[g | mInf]) 1 (μ.restrict s) := by
+              simpa using
+                (MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := μ) (p := (1 : ℝ≥0∞))
+                  (f := μ[g | m n] - μ[g | mInf]) hs)
+      _ = eLpNorm (((μ.restrict s)[g | m n]) - ((μ.restrict s)[g | mInf])) 1 (μ.restrict s) := by
+            refine eLpNorm_congr_ae ?_
+            exact
+              ((@condExp_restrict_ae_eq_restrict Ω ℝ (m n) mΩ _ _ _ μ g s (hm_le n)
+                  (@sigmaFiniteTrim_mono Ω (m n) mInf mΩ μ (hm_le n) (hmInf_le n) S.sigmaFinite)
+                  (hs_m n) hInt).symm.sub
+                (@condExp_restrict_ae_eq_restrict Ω ℝ mInf mΩ _ _ _ μ g s hmInf
+                  S.sigmaFinite hs_mInf hInt).symm)
+  refine Tendsto.congr' (Filter.Eventually.of_forall fun n ↦ (hRewrite n).symm) ?_
+  -- Proof comment: the restricted slice theorem now applies directly.
+  simpa [s] using
+    (finiteSpanningSlice_condExp_tendstoL1
+      (mΩ := mΩ) (μ := μ) (mInf := mInf) hInt hmInf hm_le hm_anti hiInf S k)
+
+/-- The `L¹` mass on a finite partial union is bounded by the sum of
+the `L¹` masses on its spanning slices. -/
+private lemma finiteSpanningPartialUnion_indicator_le_sum
+    {mTrim : MeasurableSpace Ω} (hm : mTrim ≤ mΩ)
+    (S : (μ.trim hm).FiniteSpanningSetsIn {s | MeasurableSet[mTrim] s})
+    (N : ℕ) {f : Ω → ℝ} (hf : Integrable f μ) :
+    eLpNorm ((⋃ k ∈ Finset.range (N + 1), S.set k).indicator f) 1 μ ≤
+      Finset.sum (Finset.range (N + 1)) (fun k ↦ eLpNorm ((S.set k).indicator f) 1 μ) := by
+  induction N with
+  | zero =>
+      -- Proof comment: the first partial union consists of the single slice `S.set 0`.
+      simp
+  | succ N hN =>
+      let U : Set Ω := ⋃ k ∈ Finset.range (N + 1), S.set k
+      let A : Set Ω := S.set (N + 1)
+      have hU : MeasurableSet[mΩ] U :=
+        finiteSpanningPartialUnion_measurable (mΩ := mΩ) (μ := μ) (mTrim := mTrim) hm S N
+      have hA : MeasurableSet[mΩ] A := hm _ (S.set_mem (N + 1))
+      have hUnion :
+          (⋃ k ∈ Finset.range (N + 2), S.set k) = U ∪ (A \ U) := by
+        -- Proof comment: the next partial union is the old union plus the new slice, with the
+        -- overlap removed to make the triangle-inequality step disjoint.
+        have hRange :
+            Finset.range (N + 2) = insert (N + 1) (Finset.range (N + 1)) := by
+          simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+            (Finset.range_add_one (n := N + 1))
+        calc
+          (⋃ k ∈ Finset.range (N + 2), S.set k) = A ∪ U := by
+            rw [hRange]
+            simp [U, A, Finset.notMem_range_self, union_comm, union_left_comm, union_assoc]
+          _ = U ∪ (A \ U) := by
+            ext ω
+            by_cases hωU : ω ∈ U <;> by_cases hωA : ω ∈ A <;> simp [hωU, hωA]
+      calc
+        eLpNorm ((⋃ k ∈ Finset.range (N + 2), S.set k).indicator f) 1 μ
+            = eLpNorm (U.indicator f + (A \ U).indicator f) 1 μ := by
+                rw [hUnion, Set.indicator_union_of_disjoint Set.disjoint_sdiff_right]
+                rfl
+        _ ≤ eLpNorm (U.indicator f) 1 μ + eLpNorm ((A \ U).indicator f) 1 μ := by
+              exact eLpNorm_add_le
+                (hf.aestronglyMeasurable.indicator hU)
+                (hf.aestronglyMeasurable.indicator (hA.diff hU))
+                (by norm_num)
+        _ ≤ eLpNorm (U.indicator f) 1 μ + eLpNorm (A.indicator f) 1 μ := by
+              refine add_le_add le_rfl ?_
+              exact eLpNorm_mono fun ω ↦ norm_indicator_le_of_subset Set.diff_subset f ω
+        _ ≤
+            Finset.sum (Finset.range (N + 1)) (fun k ↦ eLpNorm ((S.set k).indicator f) 1 μ) +
+              eLpNorm (A.indicator f) 1 μ := by
+                exact add_le_add hN le_rfl
+        _ =
+            Finset.sum (Finset.range (N + 2)) (fun k ↦ eLpNorm ((S.set k).indicator f) 1 μ) := by
+                simp [A, Finset.sum_range_succ, add_comm, add_left_comm, add_assoc]
+
+/-- Finite partial unions of the limiting `σ`-algebra inherit the
+restricted reverse-Lévy `L¹` convergence. -/
+private lemma finiteSpanningPartialUnion_condExp_tendstoL1
+    {g : Ω → ℝ} (hInt : Integrable g μ)
+    {mInf : MeasurableSpace Ω} (hmInf : mInf ≤ mΩ)
+    {m : ℕ → MeasurableSpace Ω}
+    (hm_le : ∀ n, m n ≤ mΩ) (hm_anti : Antitone m)
+    (hiInf : (⨅ n : ℕ, m n) = mInf)
+    (S : (μ.trim hmInf).FiniteSpanningSetsIn {s | MeasurableSet[mInf] s}) :
+    ∀ N : ℕ,
+      Tendsto
+        (fun n ↦
+          eLpNorm
+            ((⋃ k ∈ Finset.range (N + 1), S.set k).indicator
+              (μ[g | m n] - μ[g | mInf]))
+            1 μ)
+        atTop (𝓝 0) := by
+  intro N
+  let bound : ℕ → ℝ≥0∞ := fun n ↦
+    Finset.sum (Finset.range (N + 1)) fun k ↦
+      eLpNorm ((S.set k).indicator (μ[g | m n] - μ[g | mInf])) 1 μ
+  have hBound :
+      ∀ n,
+        eLpNorm
+            ((⋃ k ∈ Finset.range (N + 1), S.set k).indicator
+              (μ[g | m n] - μ[g | mInf]))
+            1 μ ≤ bound n := by
+    intro n
+    have hDiffInt : Integrable (μ[g | m n] - μ[g | mInf]) μ :=
+      integrable_condExp.sub integrable_condExp
+    -- Proof comment: the finite-union term is controlled by the sum of the slice terms by the
+    -- preceding partial-union domination lemma.
+    simpa [bound] using
+      (finiteSpanningPartialUnion_indicator_le_sum
+        (mΩ := mΩ) (μ := μ) (mTrim := mInf) hmInf S N hDiffInt)
+  have hBoundTendsto : Tendsto bound atTop (𝓝 0) := by
+    -- Proof comment: each slice term tends to `0`, and finite sums preserve that convergence.
+    simpa [bound] using
+      (tendsto_finset_sum (Finset.range (N + 1)) fun k hk ↦
+        finiteSpanningSlice_indicator_condExp_tendstoL1
+          (mΩ := mΩ) (μ := μ) hInt hmInf hm_le hm_anti hiInf S k)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le
+    (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (0 : ℝ≥0∞)) atTop (𝓝 0)) hBoundTendsto
+    ?_ ?_
+  · intro n
+    exact bot_le
+  · exact hBound
+
+/-- Conditioning cannot increase the `L¹` mass on an
+ambient-measurable indicator slice. -/
+private lemma eLpNorm_indicator_condExp_le
+    {g : Ω → ℝ} (hInt : Integrable g μ)
+    {m : MeasurableSpace Ω} (hm : m ≤ mΩ) {s : Set Ω} (hs : MeasurableSet[m] s) :
+    eLpNorm (s.indicator (μ[g | m])) 1 μ ≤ eLpNorm (s.indicator g) 1 μ := by
+  have hsΩ : MeasurableSet[mΩ] s := hm _ hs
+  have hIntCond : Integrable (μ[g | m]) μ := by
+    simpa using (integrable_condExp : Integrable (μ[g | m]) μ)
+  -- Proof comment: rewrite both sides as set integrals of absolute values and apply the
+  -- conditional-expectation set-integral contraction.
+  calc
+    eLpNorm (s.indicator (μ[g | m])) 1 μ
+        = ENNReal.ofReal (∫ ω in s, |μ[g | m] ω| ∂μ) := by
+            simpa using
+              (eLpNorm_indicator_eq_ofReal_setIntegral_abs (mΩ := mΩ) (μ := μ)
+                (s := s) (f := μ[g | m]) hsΩ hIntCond)
+    _ ≤ ENNReal.ofReal (∫ ω in s, |g ω| ∂μ) := by
+          exact ENNReal.ofReal_le_ofReal (MeasureTheory.setIntegral_abs_condExp_le hs g)
+    _ = eLpNorm (s.indicator g) 1 μ := by
+          simpa using
+            (eLpNorm_indicator_eq_ofReal_setIntegral_abs (mΩ := mΩ) (μ := μ)
+              (s := s) (f := g) hsΩ hInt).symm
+
+/-- For a decreasing sequence of sub-σ-algebras with σ-finite limit trim, the
+conditional expectations of an integrable real function converge in `L¹` to
+its conditional expectation onto the infimum. -/
+theorem tendsto_eLpNorm_condExp_iInf_of_antitone_of_sigmaFinite
+    {m : ℕ → MeasurableSpace Ω} (hm_le : ∀ n, m n ≤ mΩ) (hm_anti : Antitone m)
+    (hmInf : (⨅ n : ℕ, m n) ≤ mΩ) [SigmaFinite (μ.trim hmInf)]
+    {g : Ω → ℝ} (hInt : Integrable g μ) :
+    Tendsto (fun n ↦ eLpNorm (μ[g | m n] - μ[g | ⨅ n : ℕ, m n]) 1 μ) atTop (𝓝 0) := by
+  let mInf := ⨅ n : ℕ, m n
+  let S := (μ.trim hmInf).toFiniteSpanningSetsIn
+  have hiInf : (⨅ n : ℕ, m n) = mInf := rfl
+  rw [ENNReal.tendsto_atTop_zero]
+  intro ε hε
+  have hε_third : 0 < ε / 3 := by
+    exact ENNReal.div_pos hε.ne' (by norm_num)
+  obtain ⟨N, hN⟩ :=
+    (ENNReal.tendsto_atTop_zero.mp
+      (tendsto_eLpNorm_indicator_compl_finiteSpanning
+        (mΩ := mΩ) (μ := μ) (mTrim := mInf) hmInf S hInt)) (ε / 3) hε_third
+  obtain ⟨M, hM⟩ :=
+    (ENNReal.tendsto_atTop_zero.mp
+      (finiteSpanningPartialUnion_condExp_tendstoL1
+        (mΩ := mΩ) (μ := μ) (mInf := mInf) hInt hmInf hm_le hm_anti hiInf S N))
+      (ε / 3) hε_third
+  refine ⟨M, fun n hn ↦ ?_⟩
+  let U : Set Ω := ⋃ k ∈ Finset.range (N + 1), S.set k
+  have hU_mInf : MeasurableSet[mInf] U := by
+    -- Proof comment: the fixed main part is a finite union of `mInf`-measurable spanning slices.
+    exact Finset.measurableSet_biUnion _ fun k hk ↦ S.set_mem k
+  have hU : MeasurableSet[mΩ] U := hmInf _ hU_mInf
+  have hmInf_le : ∀ n, mInf ≤ m n := by
+    intro n
+    rw [← hiInf]
+    exact iInf_le m n
+  have hDiffInt :
+      ∀ n, Integrable (μ[g | m n] - μ[g | mInf]) μ := by
+    intro n
+    exact integrable_condExp.sub integrable_condExp
+  have hMainSmall :
+      eLpNorm (U.indicator (μ[g | m n] - μ[g | mInf])) 1 μ ≤ ε / 3 :=
+    hM n hn
+  have hTailSmall : eLpNorm (Uᶜ.indicator g) 1 μ ≤ ε / 3 := by
+    exact hN N le_rfl
+  have hCond_n_small :
+      eLpNorm (Uᶜ.indicator (μ[g | m n])) 1 μ ≤ ε / 3 := by
+    exact
+      (eLpNorm_indicator_condExp_le (mΩ := mΩ) (μ := μ) hInt
+        (hm_le n) (hmInf_le n _ hU_mInf.compl)).trans
+        hTailSmall
+  have hCond_inf_small :
+      eLpNorm (Uᶜ.indicator (μ[g | mInf])) 1 μ ≤ ε / 3 := by
+    exact
+      (eLpNorm_indicator_condExp_le (mΩ := mΩ) (μ := μ) hInt hmInf hU_mInf.compl).trans
+        hTailSmall
+  have hTailDiff :
+      eLpNorm (Uᶜ.indicator (μ[g | m n] - μ[g | mInf])) 1 μ ≤ ε / 3 + ε / 3 := by
+    have hIntCond_n : Integrable (μ[g | m n]) μ := by
+      simpa using (integrable_condExp : Integrable (μ[g | m n]) μ)
+    have hIntCond_inf : Integrable (μ[g | mInf]) μ := by
+      simpa using (integrable_condExp : Integrable (μ[g | mInf]) μ)
+    have hAsm_n :
+        AEStronglyMeasurable[mΩ] (Uᶜ.indicator (μ[g | m n])) μ :=
+      hIntCond_n.aestronglyMeasurable.indicator hU.compl
+    have hAsm_inf :
+        AEStronglyMeasurable[mΩ] (Uᶜ.indicator (μ[g | mInf])) μ :=
+      hIntCond_inf.aestronglyMeasurable.indicator hU.compl
+    -- Proof comment: on the complement, the conditional-expectation difference is controlled by
+    -- the sum of the two conditional-expectation tails.
+    rw [Uᶜ.indicator_sub' (μ[g | m n]) (μ[g | mInf])]
+    exact (eLpNorm_sub_le hAsm_n hAsm_inf le_rfl).trans
+      (add_le_add hCond_n_small hCond_inf_small)
+  have hAsm_tail :
+      AEStronglyMeasurable[mΩ] (Uᶜ.indicator (μ[g | m n] - μ[g | mInf])) μ :=
+    (hDiffInt n).aestronglyMeasurable.indicator hU.compl
+  have hAsm_main :
+      AEStronglyMeasurable[mΩ] (U.indicator (μ[g | m n] - μ[g | mInf])) μ :=
+    (hDiffInt n).aestronglyMeasurable.indicator hU
+  -- Proof comment: split the global difference into the fixed finite main part and the small
+  -- complement tail, then combine the two estimates.
+  calc
+    eLpNorm (μ[g | m n] - μ[g | mInf]) 1 μ
+        =
+          eLpNorm
+            (Uᶜ.indicator (μ[g | m n] - μ[g | mInf]) +
+              U.indicator (μ[g | m n] - μ[g | mInf])) 1 μ := by
+      congr
+      exact (U.indicator_compl_add_self (μ[g | m n] - μ[g | mInf])).symm
+    _ ≤
+        eLpNorm (Uᶜ.indicator (μ[g | m n] - μ[g | mInf])) 1 μ +
+          eLpNorm (U.indicator (μ[g | m n] - μ[g | mInf])) 1 μ := by
+      exact eLpNorm_add_le hAsm_tail hAsm_main le_rfl
+    _ ≤ (ε / 3 + ε / 3) + ε / 3 := add_le_add hTailDiff hMainSmall
+    _ = ε := by simp only [ENNReal.add_thirds]
+
+/-- For a decreasing sequence of sub-σ-algebras with σ-finite limit trim, the
+conditional expectations of an integrable real function converge almost surely to
+its conditional expectation onto the infimum. -/
+theorem tendsto_ae_condExp_iInf_of_antitone_of_sigmaFinite
+    {m : ℕ → MeasurableSpace Ω} (hm_le : ∀ n, m n ≤ mΩ) (hm_anti : Antitone m)
+    (hmInf : (⨅ n : ℕ, m n) ≤ mΩ) [SigmaFinite (μ.trim hmInf)]
+    {g : Ω → ℝ} (hInt : Integrable g μ) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n ↦ μ[g | m n] ω) atTop (𝓝 (μ[g | ⨅ n : ℕ, m n] ω)) := by
+  let mInf := ⨅ n : ℕ, m n
+  let S := (μ.trim hmInf).toFiniteSpanningSetsIn
+  have hPiece (k : ℕ) :
+      ∀ᵐ ω ∂μ.restrict (S.set k),
+        Tendsto (fun n ↦ μ[g | m n] ω) atTop (𝓝 (μ[g | mInf] ω)) := by
+    let s := S.set k
+    have hs : MeasurableSet[mInf] s := S.set_mem k
+    have hs_fin : μ s < ∞ :=
+      finiteSpanningSlice_measure_lt_top (mΩ := mΩ) (μ := μ) hmInf S k
+    have hEq (n : ℕ) : (μ.restrict s)[g | m n] =ᵐ[μ.restrict s] μ[g | m n] :=
+      @condExp_restrict_ae_eq_restrict Ω ℝ (m n) mΩ _ _ _ μ g s (hm_le n)
+        (sigmaFiniteTrim_mono (hm_le n) (iInf_le m n)) (iInf_le m n _ hs) hInt
+    have hLimit : (μ.restrict s)[g | mInf] =ᵐ[μ.restrict s] μ[g | mInf] :=
+      condExp_restrict_ae_eq_restrict hmInf hs hInt
+    have hAe := @tendsto_ae_condExp_iInf_of_antitone Ω mΩ (μ.restrict s)
+      (isFiniteMeasure_restrict.2 hs_fin.ne) m hm_le hm_anti g hInt.restrict
+    filter_upwards [hAe, ae_all_iff.2 hEq, hLimit] with ω hω hωeq hωlim
+    rw [← hωlim]
+    exact hω.congr' (Filter.Eventually.of_forall hωeq)
+  have hGlobal :
+      ∀ᵐ ω ∂μ.restrict (⋃ k : ℕ, S.set k),
+        Tendsto (fun n ↦ μ[g | m n] ω) atTop (𝓝 (μ[g | mInf] ω)) :=
+    (ae_restrict_iUnion_iff (fun k : ℕ ↦ S.set k) _).2 hPiece
+  simpa [S.spanning] using hGlobal
+
+end SigmaFinite
 
 end MeasureTheory

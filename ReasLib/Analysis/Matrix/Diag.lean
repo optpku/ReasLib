@@ -8,6 +8,8 @@ public import Mathlib.Data.Real.Star
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
@@ -38,6 +40,29 @@ and column coordinates agree, and zero elsewhere. -/
       if h : i.1 = j.1 then
         d ⟨i.1, Nat.lt_min.mpr ⟨i.2, h ▸ j.2⟩⟩
       else 0 := rfl
+
+/-- A rectangular matrix is diagonal when entries at unequal row and column coordinates vanish. -/
+@[expose] public def IsRectangularDiagonal {m n : ℕ} {R : Type*} [Zero R]
+    (D : Matrix (Fin m) (Fin n) R) : Prop :=
+  ∀ i j, i.1 ≠ j.1 → D i j = 0
+
+/-- A rectangular matrix is diagonal exactly when it is obtained by inserting a profile on the
+common diagonal. -/
+public theorem isRectangularDiagonal_iff_exists_rectangularDiagonal
+    {m n : ℕ} {R : Type*} [Zero R] (D : Matrix (Fin m) (Fin n) R) :
+    IsRectangularDiagonal D ↔ ∃ d : Fin (min m n) → R, D = rectangularDiagonal d := by
+  constructor
+  · intro hD
+    let d : Fin (min m n) → R := fun k ↦
+      D ⟨k.1, (Nat.lt_min.mp k.2).1⟩ ⟨k.1, (Nat.lt_min.mp k.2).2⟩
+    refine ⟨d, Matrix.ext fun i j ↦ ?_⟩
+    by_cases h : i.1 = j.1
+    · rw [rectangularDiagonal_apply, dif_pos h]
+      exact congrArg (D i) (Fin.ext h.symm)
+    · rw [rectangularDiagonal_apply, dif_neg h]
+      exact hD i j h
+  · rintro ⟨d, rfl⟩ i j hij
+    rw [rectangularDiagonal_apply, dif_neg hij]
 
 /-- Rectangular diagonal insertion is a real linear map. -/
 @[expose] public def rectangularDiagonalLinearMap (m n : ℕ) :
@@ -131,6 +156,48 @@ public theorem rectangularDiagonal_gram {m n : ℕ}
         simpa using hsum
     rw [if_neg hij]
     exact hmul
+
+/-- The trace of the Gram matrix of a real rectangular diagonal is the sum of the squares of
+the common diagonal entries. -/
+public theorem rectangularDiagonal_trace_sum_sq {m n : ℕ}
+    (x : Fin (min m n) → ℝ) :
+    Matrix.trace ((rectangularDiagonal (m := m) (n := n) x)ᵀ * rectangularDiagonal x) = ∑ i, x i ^ 2 := by
+  let f : ℕ → ℝ := fun j ↦ if h : j < min m n then x ⟨j, h⟩ ^ 2 else 0
+  have hgram := rectangularDiagonal_gram (m := m) (n := n) x
+  rw [Matrix.conjTranspose_eq_transpose_of_trivial] at hgram
+  rw [hgram, Matrix.trace_diagonal]
+  have hmin : min m n ≤ n := Nat.min_le_right _ _
+  have hhead :
+      (∑ j ∈ Finset.range (min m n), f j) = ∑ i : Fin (min m n), x i ^ 2 := by
+    have hfin : (∑ i : Fin (min m n), f i) = ∑ i : Fin (min m n), x i ^ 2 := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      show f i = x i ^ 2
+      dsimp [f]
+      rw [if_pos i.2]
+    calc
+      (∑ j ∈ Finset.range (min m n), f j) = ∑ i : Fin (min m n), f i := by
+        exact (Fin.sum_univ_eq_sum_range f (min m n)).symm
+      _ = ∑ i : Fin (min m n), x i ^ 2 := hfin
+  have htail :
+      (∑ j ∈ Finset.Ico (min m n) n, f j) = 0 := by
+    apply Finset.sum_eq_zero
+    intro j hj
+    have hj' : ¬ j < min m n := by
+      exact not_lt_of_ge (Finset.mem_Ico.mp hj).1
+    change (if h : j < min m n then x ⟨j, h⟩ ^ 2 else 0) = 0
+    simpa [f] using
+      (dif_neg hj' :
+        (if h : j < min m n then x ⟨j, h⟩ ^ 2 else 0) = 0)
+  calc
+    (∑ i : Fin n, if h : i.1 < min m n then x ⟨i.1, h⟩ ^ 2 else 0)
+      = ∑ j ∈ Finset.range n, f j := by
+          exact Fin.sum_univ_eq_sum_range f n
+    _ = (∑ j ∈ Finset.range (min m n), f j) + (∑ j ∈ Finset.Ico (min m n) n, f j) := by
+          symm
+          exact Finset.sum_range_add_sum_Ico _ hmin
+    _ = ∑ i : Fin (min m n), x i ^ 2 := by
+          rw [hhead, htail, add_zero]
 
 /-- A real `m × n` matrix is generalized diagonal when every entry outside the
 main diagonal vanishes. -/

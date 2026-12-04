@@ -156,6 +156,34 @@ end LinearMap
 
 namespace ContinuousLinearMap
 
+section
+
+variable {E : Type u} {F : Type v}
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- The normalized operator-apply ratio for a continuous linear map always belongs to `[0, 1]`. -/
+theorem norm_apply_div_norm_mul_norm_mem_Icc
+    (A : E →L[ℝ] F) (u : E) :
+    ‖A u‖ / (‖A‖ * ‖u‖) ∈ Set.Icc (0 : ℝ) 1 := by
+  by_cases hden : ‖A‖ * ‖u‖ = 0
+  · -- If the denominator vanishes, either `A = 0` or `u = 0`, so the ratio is exactly `0`.
+    rcases mul_eq_zero.mp hden with hA | hu
+    · have hA0 : A = 0 := norm_eq_zero.mp hA
+      subst hA0
+      simp
+    · have hu0 : u = 0 := norm_eq_zero.mp hu
+      subst hu0
+      simp
+  · -- Otherwise use the operator norm estimate and divide through by the positive denominator.
+    have hden_nonneg : 0 ≤ ‖A‖ * ‖u‖ := mul_nonneg (norm_nonneg A) (norm_nonneg u)
+    have hden_pos : 0 < ‖A‖ * ‖u‖ := lt_of_le_of_ne hden_nonneg (Ne.symm hden)
+    constructor
+    · exact div_nonneg (norm_nonneg (A u)) hden_nonneg
+    · exact (div_le_one₀ hden_pos).2 (A.le_opNorm u)
+
+end
+
 /-- A continuous real-linear map into a real seminormed space attains its operator norm on the
 unit sphere of its finite-dimensional, nontrivial real normed domain. -/
 theorem exists_norm_eq_on_unitSphere {E : Type u} {F : Type v}

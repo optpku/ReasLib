@@ -23,6 +23,27 @@ theorem block_square_eq {m : ℕ} (x : EuclideanSpace ℝ (Fin m)) :
   rw [EuclideanSpace.real_norm_sq_eq]
   simp [coordinateSquare, dotProduct, pow_two]
 
+/-- For a positive discount `α`, ℓ² membership at sampling time `k + 1`
+with weights `α ^ (k + 1)` implies coordinate square summability of the
+same shifted history with time weights `α ^ (2 * k)`. Removing the common
+factor `α` gives the discount convention used in supply sums. -/
+theorem squareSummable_of_discounted_succ_memℓp {m : ℕ} {α : ℝ} (hα : 0 < α)
+    (x : ℕ → EuclideanSpace ℝ (Fin m))
+    (hx : Memℓp (fun k ↦ α ^ (k + 1) • x (k + 1)) 2) :
+    Initialized.SquareSummable α (fun k ↦ WithLp.ofLp (x (k + 1))) := by
+  have hx0 : Memℓp (fun k ↦ α ^ k • x (k + 1)) 2 := by
+    convert! hx.const_smul α⁻¹ using 1
+    funext k
+    simp only [Pi.smul_apply, smul_smul, pow_succ]
+    rw [mul_comm (α ^ k) α, ← mul_assoc, inv_mul_cancel₀ hα.ne', one_mul]
+  have hs : Summable (fun k ↦ ‖α ^ k • x (k + 1)‖ ^ 2) := by
+    simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using hx0.summable (by norm_num)
+  apply hs.congr
+  intro k
+  rw [← block_square_eq]
+  simp only [WithLp.ofLp_smul, Initialized.coordinateSquare_smul,
+    Supply.timeWeight, ← pow_mul, Nat.mul_comm k 2]
+
 /-- Each block of a temporal ℓ² sequence has summable coordinate squares. -/
 theorem block_square_summable {m : ℕ} (v : ℕ → BlockVector m) (hv : Memℓp v 2)
     (b : Fin 2) : Summable (fun k ↦ coordinateSquare (WithLp.ofLp (v k b))) := by
@@ -50,6 +71,75 @@ noncomputable def coordinateLp {m : ℕ} (v : ℕ → BlockVector m) (hv : Mem�
     (b : Fin 2) (a : Fin m) (k : ℕ) :
     coordinateLp v hv b a (-(k + 1 : ℤ)) = 0 :=
   Supply.complexSequence_negSucc 1 (fun j ↦ WithLp.ofLp (v j b)) a k
+
+/-- Weighted summability follows from an exact discounting identity and
+already established vector `ℓ₂` membership. -/
+theorem squareSummable_of_discount_eq {m : ℕ} (α : ℝ)
+    (v : ℕ → BlockVector m) (hv : Memℓp v 2) (b : Fin 2)
+    (x : ℕ → Fin m → ℝ) (h : ∀ k, α ^ k • x k = WithLp.ofLp (v k b)) :
+    Initialized.SquareSummable α x := by
+  apply (block_square_summable v hv b).congr
+  intro k
+  rw [← h k, Initialized.coordinateSquare_smul]
+  simp only [Supply.timeWeight, ← pow_mul, Nat.mul_comm k 2]
+
+/-- When discounting a real block signal gives a block of a temporal ℓ₂ sequence,
+its scalar Fourier sequence is exactly the bilateral coordinate of that block. -/
+theorem complexLp_of_discount_eq {m : ℕ} (α : ℝ)
+    (v : ℕ → BlockVector m) (hv : Memℓp v 2) (b : Fin 2)
+    (x : ℕ → Fin m → ℝ) (h : ∀ k, α ^ k • x k = WithLp.ofLp (v k b)) (a : Fin m) :
+    Supply.complexLp α x (squareSummable_of_discount_eq α v hv b x h) a =
+      coordinateLp v hv b a := by
+  ext z
+  cases z with
+  | ofNat k =>
+    change Supply.complexSequence α x a (k : ℤ) = coordinateLp v hv b a (k : ℤ)
+    rw [Supply.complexSequence_nat, coordinateLp_nat]
+    have hc := congrArg (fun t : Fin m → ℝ ↦ (t a : ℂ)) (h k)
+    simpa only [Pi.smul_apply, smul_eq_mul, Complex.ofReal_mul] using hc
+  | negSucc k =>
+    change Supply.complexSequence α x a (-(k + 1 : ℤ)) =
+      coordinateLp v hv b a (-(k + 1 : ℤ))
+    rw [Supply.complexSequence_negSucc, coordinateLp_negSucc]
+
+/-- Bilateral coordinate extraction commutes with subtraction of two square-summable signals. -/
+theorem coordinateLp_sub {m : ℕ} (v y : ℕ → BlockVector m)
+    (hv : Memℓp v 2) (hy : Memℓp y 2) (b : Fin 2) (a : Fin m) :
+    coordinateLp (v - y) (hv.sub hy) b a = coordinateLp v hv b a - coordinateLp y hy b a := by
+  ext z
+  change coordinateLp (v - y) (hv.sub hy) b a z = coordinateLp v hv b a z - coordinateLp y hy b a z
+  cases z with
+  | ofNat k => simp [Complex.ofReal_sub]
+  | negSucc k =>
+    change coordinateLp (v - y) (hv.sub hy) b a (-(k + 1 : ℤ)) =
+      coordinateLp v hv b a (-(k + 1 : ℤ)) - coordinateLp y hy b a (-(k + 1 : ℤ))
+    rw [coordinateLp_negSucc, coordinateLp_negSucc, coordinateLp_negSucc, sub_self]
+
+/-- Coordinate zero extension commutes exactly with real vector addition. -/
+theorem coordinateLp_add {m : ℕ} (v w : ℕ → BlockVector m)
+    (hv : Memℓp v 2) (hw : Memℓp w 2) (b : Fin 2) (a : Fin m) :
+    coordinateLp (v + w) (hv.add hw) b a = coordinateLp v hv b a + coordinateLp w hw b a := by
+  ext k
+  cases k with
+  | ofNat k => simp [Complex.ofReal_add]
+  | negSucc k =>
+      change coordinateLp (v + w) (hv.add hw) b a (-(k + 1 : ℤ)) =
+        coordinateLp v hv b a (-(k + 1 : ℤ)) + coordinateLp w hw b a (-(k + 1 : ℤ))
+      simp only [coordinateLp_negSucc, zero_add]
+
+/-- Coordinate zero extension commutes with real scalar multiplication. -/
+theorem coordinateLp_smul {m : ℕ} (v : ℕ → BlockVector m)
+    (hv : Memℓp v 2) (r : ℝ) (b : Fin 2) (a : Fin m) :
+    coordinateLp (r • v) (hv.const_smul r) b a = (r : ℂ) • coordinateLp v hv b a := by
+  ext k
+  change coordinateLp (r • v) (hv.const_smul r) b a k =
+    (r : ℂ) * coordinateLp v hv b a k
+  cases k with
+  | ofNat k => simp [Complex.ofReal_mul]
+  | negSucc k =>
+      change coordinateLp (r • v) (hv.const_smul r) b a (-(k + 1 : ℤ)) =
+        (r : ℂ) * coordinateLp v hv b a (-(k + 1 : ℤ))
+      simp only [coordinateLp_negSucc, mul_zero]
 
 /-- The true bilateral delay restricts to the zero-initial one-sided delay. -/
 theorem coordinateLp_delay_nat {m : ℕ} (v : ℕ → BlockVector m) (hv : Memℓp v 2)

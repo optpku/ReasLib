@@ -7,6 +7,7 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Analysis.Normed.Group.Real
 
 @[expose] public section
 
@@ -116,3 +117,27 @@ lemma extendByZero_of_notMem {X : Type*} (Ω : Set X) (f : Ω → ENNReal)
   simp [extendByZero, hx]
 
 end MeasureTheory
+
+namespace ProbabilityTheory
+
+/-- The real indicator of a set has bounded range because it takes only the values zero and one. -/
+lemma isBounded_range_indicator_one {α : Type*} (A : Set α) :
+    Bornology.IsBounded (Set.range (Set.indicator A fun _ : α ↦ (1 : ℝ))) := by
+  -- Proof comment: the indicator can only output `0` or `1`, so its range sits inside the union
+  -- of those two singleton sets.
+  have h01 :
+      Set.range (Set.indicator A fun _ : α ↦ (1 : ℝ)) ⊆
+        ({(0 : ℝ)} ∪ ({(1 : ℝ)} : Set ℝ)) := by
+    intro r hr
+    rcases hr with ⟨x, rfl⟩
+    by_cases hx : x ∈ A
+    · right
+      simp [hx]
+    · left
+      simp [hx]
+  have hBound01 :
+      Bornology.IsBounded (({(0 : ℝ)} : Set ℝ) ∪ ({(1 : ℝ)} : Set ℝ)) :=
+    Bornology.IsBounded.union Bornology.isBounded_singleton Bornology.isBounded_singleton
+  exact hBound01.subset h01
+
+end ProbabilityTheory

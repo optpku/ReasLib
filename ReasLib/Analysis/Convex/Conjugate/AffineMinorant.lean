@@ -391,4 +391,324 @@ lemma conjugate_domain_nonempty_of_proper_convex_lsc [TopologicalSpace E]
   refine ⟨xStar, ?_⟩
   simpa [effective_domain] using hxStarFin
 
+/-- A proper convex lower semicontinuous function on a locally convex real topological
+vector space that is strictly positive at the origin has a nonempty conjugate zero
+sublevel set under the evaluation pairing. -/
+theorem conjugate_zeroSublevel_nonempty [TopologicalSpace E] [IsTopologicalAddGroup E]
+    [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] {f : E → EReal}
+    (hf : IsProperExtendedRealFunction f) (hfconv : IsConvex f)
+    (hf_closed : LowerSemicontinuous f) (hf0 : (0 : EReal) < f 0) :
+    ({φ : Module.Dual ℝ E |
+      fenchelConjugateBilin (LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ)) f φ ≤ 0} :
+      Set (Module.Dual ℝ E)).Nonempty := by
+  obtain ⟨φ, β, hminor, hstrict, -⟩ :=
+    exists_affine_minorant_strict_below hf hfconv hf_closed (x0 := 0) (μ0 := 0)
+      (by simpa only [EReal.coe_zero] using hf0)
+  have hβ : β ≤ 0 := neg_nonneg.mp (by simpa only [map_zero, zero_sub] using hstrict.le)
+  refine ⟨φ, (fenchelConjugateBilin_le_zero_iff _ f φ).mpr fun x => ?_⟩
+  change (φ x : EReal) ≤ f x
+  exact (EReal.coe_le_coe_iff.mpr (show φ x ≤ φ x - β by linarith)).trans (hminor x)
+/-- If `ψ₁ + c₁` minorizes `k`, then the continuous functional `(x, r) ↦ ψ₁ x - r` is
+bounded above by `-c₁` on the closure of the real epigraph. -/
+private theorem linearPerturb_le_on_closure_realEpigraph
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [T2Space E]
+    [FiniteDimensional ℝ E]
+    {k : E → EReal} {ψ₁ : Module.Dual ℝ E} {c₁ : ℝ}
+    (hminor : ∀ x, (ψ₁ x : EReal) + (c₁ : EReal) ≤ k x) :
+    let epi : Set (E × ℝ) := realEpigraph k
+    let g : StrongDual ℝ (E × ℝ) :=
+      (ψ₁.toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ E ℝ)) -
+        (ContinuousLinearMap.snd ℝ E ℝ)
+    ∀ p ∈ closure epi, g p ≤ -c₁ := by
+  intro epi g p hp
+  -- First show the bound on `epi`, then extend it to `closure epi` by continuity.
+  have hsubset : epi ⊆ {q : E × ℝ | g q ≤ -c₁} := by
+    intro q hq
+    rcases q with ⟨x, r⟩
+    have hq' : k x ≤ (r : EReal) := hq
+    have hleE : (ψ₁ x : EReal) + (c₁ : EReal) ≤ (r : EReal) := (hminor x).trans hq'
+    have hleR : ψ₁ x + c₁ ≤ r := by
+      have : ((ψ₁ x + c₁ : ℝ) : EReal) ≤ (r : EReal) := by
+        simpa [EReal.coe_add] using hleE
+      exact (EReal.coe_le_coe_iff.1 this)
+    have : ψ₁ x - r ≤ -c₁ := by linarith [hleR]
+    have hg' : g (x, r) = ψ₁ x - r := by
+      simp [g, LinearMap.coe_toContinuousLinearMap']
+    simpa [hg'] using this
+  have hclosed : IsClosed {q : E × ℝ | g q ≤ -c₁} := by
+    have hcont : Continuous fun q : E × ℝ => g q := by
+      simpa using g.continuous
+    simpa [Set.preimage, Set.mem_Iic] using (isClosed_Iic.preimage hcont)
+  have hcl : closure epi ⊆ {q : E × ℝ | g q ≤ -c₁} := closure_minimal hsubset hclosed
+  exact hcl hp
+
+/-- For a proper convex function with value zero at the origin and a global real affine
+minorant, a point outside the closure of the real epigraph admits a real affine minorant
+whose value at that point strictly exceeds its height. -/
+theorem exists_affine_minorant_of_not_mem_closure_realEpigraph
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [T2Space E]
+    [FiniteDimensional ℝ E] [LocallyConvexSpace ℝ E]
+    {k : E → EReal} (hk : IsProperExtendedRealFunction k) (hkconv : IsConvex k) (hk0 : k 0 = 0)
+    (hminor : ∃ (ψ₁ : Module.Dual ℝ E) (c₁ : ℝ), ∀ x, (ψ₁ x : EReal) + (c₁ : EReal) ≤ k x)
+    {y : E} {r0 : ℝ} :
+    let epi : Set (E × ℝ) := realEpigraph k
+    (y, r0) ∉ closure epi →
+      ∃ (ψ : Module.Dual ℝ E) (c : ℝ),
+        (r0 : EReal) < (ψ y : EReal) + (c : EReal) ∧
+          ∀ x, (ψ x : EReal) + (c : EReal) ≤ k x := by
+  intro epi hnot
+  classical
+  -- Work with the closed convex set `C = closure epi`.
+  let C : Set (E × ℝ) := closure epi
+
+  -- Convexity of the real epigraph of `k`.
+  have hEpiConvex : Convex ℝ epi := by
+    intro p hp q hq a b ha hb hab
+    have hp' : k p.1 ≤ (p.2 : EReal) := hp
+    have hq' : k q.1 ≤ (q.2 : EReal) := hq
+    have hweights := (isConvex_iff_two_weights k).mp hkconv
+    have hkconv' := hweights (x := p.1) (y := q.1) (a := a) (b := b) ha hb hab
+    have haE : (0 : EReal) ≤ (a : EReal) := by simpa [EReal.coe_nonneg] using ha
+    have hbE : (0 : EReal) ≤ (b : EReal) := by simpa [EReal.coe_nonneg] using hb
+    have hmul_p : (a : EReal) * k p.1 ≤ (a : EReal) * (p.2 : EReal) :=
+      mul_le_mul_of_nonneg_left hp' haE
+    have hmul_q : (b : EReal) * k q.1 ≤ (b : EReal) * (q.2 : EReal) :=
+      mul_le_mul_of_nonneg_left hq' hbE
+    have hsum :
+        (a : EReal) * k p.1 + (b : EReal) * k q.1 ≤
+          (a : EReal) * (p.2 : EReal) + (b : EReal) * (q.2 : EReal) :=
+      add_le_add hmul_p hmul_q
+    have hfst : (a • p + b • q).1 = a • p.1 + b • q.1 := by rfl
+    have hsnd : (a • p + b • q).2 = a • p.2 + b • q.2 := by rfl
+    have hle :
+        k (a • p.1 + b • q.1) ≤
+          (a : EReal) * (p.2 : EReal) + (b : EReal) * (q.2 : EReal) :=
+      hkconv'.trans hsum
+    have hrhs :
+        (a : EReal) * (p.2 : EReal) + (b : EReal) * (q.2 : EReal) =
+          ((a • p.2 + b • q.2 : ℝ) : EReal) := by
+      simp [smul_eq_mul]
+    have hle' : k (a • p.1 + b • q.1) ≤ ((a • p.2 + b • q.2 : ℝ) : EReal) :=
+      hle.trans_eq hrhs
+    have : k ((a • p + b • q).1) ≤ ((a • p + b • q).2 : EReal) := by
+      simpa [hfst, hsnd] using hle'
+    exact this
+
+  have hCconv : Convex ℝ C := (hEpiConvex.closure)
+  have hCclosed : IsClosed C := isClosed_closure
+
+  -- Separate the point `(y,r0)` from the closed convex set `C`.
+  obtain ⟨L0, u0, hL0u0C, hu0⟩ :=
+    geometric_hahn_banach_closed_point (E := E × ℝ) (s := C) (x := (y, r0))
+      hCconv hCclosed (by simpa [C] using hnot)
+
+  -- Build a perturbation direction that is bounded above on `C` and strictly decreases in the
+  -- `ℝ`-coordinate.
+  rcases hminor with ⟨ψ₁, c₁, hψ₁⟩
+  let M : ℝ := -c₁
+  let g : StrongDual ℝ (E × ℝ) :=
+    (ψ₁.toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ E ℝ)) -
+      (ContinuousLinearMap.snd ℝ E ℝ)
+
+  have hgC : ∀ p ∈ C, g p ≤ M := by
+    intro p hp
+    have : g p ≤ -c₁ := by
+      simpa [g, LinearMap.coe_toContinuousLinearMap'] using
+        (linearPerturb_le_on_closure_realEpigraph (E := E) (k := k) (ψ₁ := ψ₁) (c₁ := c₁) hψ₁
+          p hp)
+    simpa [M] using this
+
+  have hg01 : g ((0 : E), (1 : ℝ)) = -1 := by
+    simp [g, LinearMap.coe_toContinuousLinearMap']
+
+  -- The vertical ray `(0,μ)` lies in `C`, forcing `L0 (0,1) ≤ 0`.
+  have ht0_le : L0 ((0 : E), (1 : ℝ)) ≤ 0 := by
+    by_contra ht
+    have htpos : 0 < L0 ((0 : E), (1 : ℝ)) := lt_of_not_ge ht
+    obtain ⟨n : ℕ, hn⟩ :
+        ∃ n : ℕ, (u0 / L0 ((0 : E), (1 : ℝ))) < n :=
+      exists_nat_gt (u0 / L0 ((0 : E), (1 : ℝ)))
+    have hn_mul : u0 < (n : ℝ) * L0 ((0 : E), (1 : ℝ)) := by
+      have htne : L0 ((0 : E), (1 : ℝ)) ≠ 0 := ne_of_gt htpos
+      have :
+          (u0 / L0 ((0 : E), (1 : ℝ))) * L0 ((0 : E), (1 : ℝ)) <
+            (n : ℝ) * L0 ((0 : E), (1 : ℝ)) :=
+        (mul_lt_mul_of_pos_right hn htpos)
+      simpa [div_eq_mul_inv, mul_assoc, inv_mul_cancel₀ htne] using this
+    have hn0 : (0 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (Nat.cast_nonneg n)
+    have hmemEpi : ((0 : E), (n : ℝ)) ∈ epi := by
+      simp [epi, hk0]
+    have hmemC : ((0 : E), (n : ℝ)) ∈ C := subset_closure hmemEpi
+    have hlt : L0 ((0 : E), (n : ℝ)) < u0 := hL0u0C ((0 : E), (n : ℝ)) hmemC
+    have hL0r : L0 ((0 : E), (n : ℝ)) = (n : ℝ) * L0 ((0 : E), (1 : ℝ)) := by
+      have hr : (n : ℝ) • ((0 : E), (1 : ℝ)) = ((0 : E), (n : ℝ)) := by
+        ext <;> simp [Prod.smul_mk, smul_eq_mul]
+      calc
+        L0 ((0 : E), (n : ℝ)) = L0 ((n : ℝ) • ((0 : E), (1 : ℝ))) := by simp [hr]
+        _ = (n : ℝ) • L0 ((0 : E), (1 : ℝ)) := by
+              simpa using (map_smul L0 (n : ℝ) ((0 : E), (1 : ℝ)))
+        _ = (n : ℝ) * L0 ((0 : E), (1 : ℝ)) := by simp [smul_eq_mul]
+    have hlt' : (n : ℝ) * L0 ((0 : E), (1 : ℝ)) < u0 := by simpa [hL0r] using hlt
+    exact (not_lt_of_gt hn_mul) hlt'
+
+  -- Choose a small positive `ε` so strict separation survives after perturbing by `g`.
+  set x0 : E × ℝ := (y, r0)
+  have hΔ : 0 < L0 x0 - u0 := sub_pos.2 hu0
+  set denom : ℝ := 2 * (|M - g x0| + 1)
+  have hdenom_pos : 0 < denom := by
+    have : 0 < |M - g x0| + 1 := by linarith [abs_nonneg (M - g x0)]
+    have : 0 < (2 : ℝ) * (|M - g x0| + 1) := mul_pos (by norm_num) this
+    simpa [denom, mul_assoc] using this
+  set ε : ℝ := (L0 x0 - u0) / denom
+  have hε_pos : 0 < ε := div_pos hΔ hdenom_pos
+  have hε_nonneg : 0 ≤ ε := le_of_lt hε_pos
+
+  let L : StrongDual ℝ (E × ℝ) := L0 + ε • g
+  let u : ℝ := u0 + ε * M
+
+  have hLuC : ∀ a ∈ C, L a < u := by
+    intro a ha
+    have hL0 : L0 a < u0 := hL0u0C a ha
+    have hg : g a ≤ M := hgC a ha
+    have hgmul : ε * g a ≤ ε * M := mul_le_mul_of_nonneg_left hg hε_nonneg
+    have : L0 a + ε * g a < u0 + ε * M := add_lt_add_of_lt_of_le hL0 hgmul
+    simpa [L, u] using this
+
+  have hu : u < L x0 := by
+    -- First bound the perturbation error by `ε * |M - g x0|`.
+    have habs_lt : |M - g x0| < |M - g x0| + 1 := by
+      linarith [abs_nonneg (M - g x0)]
+    have hmul_lt : ε * |M - g x0| < ε * (|M - g x0| + 1) :=
+      mul_lt_mul_of_pos_left habs_lt hε_pos
+    have hmul_eq : ε * (|M - g x0| + 1) = (L0 x0 - u0) / 2 := by
+      have habs1_ne : |M - g x0| + 1 ≠ 0 := by linarith [abs_nonneg (M - g x0)]
+      calc
+        ε * (|M - g x0| + 1)
+            = ((L0 x0 - u0) / (2 * (|M - g x0| + 1))) * (|M - g x0| + 1) := by
+                simp [ε, denom]
+        _ = (L0 x0 - u0) / 2 := by
+              field_simp [habs1_ne, mul_assoc]
+    have hmul_half : ε * |M - g x0| < (L0 x0 - u0) / 2 := by simpa [hmul_eq] using hmul_lt
+    have hpos_lower : 0 < (L0 x0 - u0) - ε * |M - g x0| := by
+      have : 0 < (L0 x0 - u0) / 2 := by linarith
+      linarith
+    have hbound :
+        (L0 x0 - u0) - ε * |M - g x0| ≤ (L0 x0 - u0) + ε * (g x0 - M) := by
+      -- Use `- |a| ≤ a` with `a = g x0 - M = -(M - g x0)`.
+      have hnegabs : -|M - g x0| ≤ g x0 - M := by
+        have : -( |M - g x0| ) ≤ -(M - g x0) := by
+          simpa using (neg_le_neg (le_abs_self (M - g x0)))
+        simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using this
+      have hmul_le : -ε * |M - g x0| ≤ ε * (g x0 - M) := by
+        have := mul_le_mul_of_nonneg_left hnegabs hε_nonneg
+        simpa [mul_assoc, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using this
+      linarith
+    have hsubpos : 0 < (L0 x0 - u0) + ε * (g x0 - M) := lt_of_lt_of_le hpos_lower hbound
+    have :
+        0 < (L0 x0 + ε * g x0) - (u0 + ε * M) := by
+      have : (L0 x0 + ε * g x0) - (u0 + ε * M) = (L0 x0 - u0) + ε * (g x0 - M) := by ring
+      simpa [this] using hsubpos
+    have : u0 + ε * M < L0 x0 + ε * g x0 := sub_pos.1 this
+    simpa [L, u] using this
+
+  -- Decompose `L` into an `E`-part and a scalar coefficient on the `ℝ`-coordinate.
+  let φ0 : Module.Dual ℝ E :=
+    { toFun := fun x => L (x, (0 : ℝ))
+      map_add' := by
+        intro x y
+        simpa using (map_add L (x, (0 : ℝ)) (y, (0 : ℝ)))
+      map_smul' := by
+        intro c x
+        simpa [Prod.smul_mk, smul_eq_mul] using (map_smul L c (x, (0 : ℝ))) }
+
+  set t : ℝ := L ((0 : E), (1 : ℝ))
+
+  have hL0r : ∀ r : ℝ, L ((0 : E), r) = r * t := by
+    intro r
+    have hr : (r : ℝ) • ((0 : E), (1 : ℝ)) = ((0 : E), r) := by
+      ext <;> simp [Prod.smul_mk, smul_eq_mul]
+    calc
+      L ((0 : E), r) = L (r • ((0 : E), (1 : ℝ))) := by simp [hr]
+      _ = r • L ((0 : E), (1 : ℝ)) := by simpa using (map_smul L r ((0 : E), (1 : ℝ)))
+      _ = r * t := by simp [t, smul_eq_mul]
+
+  have hLxr : ∀ x : E, ∀ r : ℝ, L (x, r) = φ0 x + r * t := by
+    intro x r
+    calc
+      L (x, r) = L ((x, (0 : ℝ)) + ((0 : E), r)) := by simp
+      _ = L (x, (0 : ℝ)) + L ((0 : E), r) := by
+            simpa using (map_add L (x, (0 : ℝ)) ((0 : E), r))
+      _ = φ0 x + r * t := by simp [φ0, hL0r]
+
+  -- The perturbation makes the `ℝ`-coefficient strictly negative.
+  have ht_lt : t < 0 := by
+    have ht0_le' : L0 ((0 : E), (1 : ℝ)) + ε * g ((0 : E), (1 : ℝ)) < 0 := by
+      -- `L0(0,1) ≤ 0` and `g(0,1) = -1`.
+      have : L0 ((0 : E), (1 : ℝ)) + ε * g ((0 : E), (1 : ℝ)) = L0 ((0 : E), (1 : ℝ)) - ε := by
+        simp [hg01, sub_eq_add_neg]
+      -- Any positive `ε` makes it strictly negative.
+      linarith [ht0_le, hε_pos, this]
+    have :
+        t = L0 ((0 : E), (1 : ℝ)) + ε * g ((0 : E), (1 : ℝ)) := by
+      simp [t, L]
+    exact by simpa [this] using ht0_le'
+
+  have htpos : 0 < -t := by linarith [ht_lt]
+
+  -- Normalize the separator to an affine minorant.
+  let ψ : Module.Dual ℝ E := (1 / (-t)) • φ0
+  let c : ℝ := (-u) / (-t)
+
+  have hψc_eq_div (x : E) : ψ x + c = (φ0 x - u) / (-t) := by
+    -- Expand definitions and combine terms with a common denominator.
+    have : (ψ x : ℝ) = (φ0 x) / (-t) := by
+      have hψx : (ψ x : ℝ) = (1 / (-t)) * φ0 x := by
+        simp [ψ, smul_eq_mul]
+      calc
+        (ψ x : ℝ) = (1 / (-t)) * φ0 x := hψx
+        _ = φ0 x * (1 / (-t)) := by rw [mul_comm]
+        _ = (φ0 x) / (-t) := by simp [div_eq_mul_inv]
+    -- `a/(-t) + (-u)/(-t) = (a-u)/(-t)`.
+    calc
+      ψ x + c = (φ0 x) / (-t) + (-u) / (-t) := by simp [this, c]
+      _ = (φ0 x + (-u)) / (-t) := by simpa using (add_div (φ0 x) (-u) (-t)).symm
+      _ = (φ0 x - u) / (-t) := by simp [sub_eq_add_neg]
+
+  have hr0_lt : (r0 : ℝ) < ψ y + c := by
+    have hu' : u < φ0 y + r0 * t := by simpa [hLxr] using hu
+    have : (r0 : ℝ) * (-t) < φ0 y - u := by
+      -- Rearrangement of `u < φ0 y + r0*t`.
+      linarith [hu']
+    have : (r0 : ℝ) < (φ0 y - u) / (-t) := (lt_div_iff₀ htpos).2 this
+    simpa [hψc_eq_div (x := y)] using this
+
+  refine ⟨ψ, c, ?_, ?_⟩
+  · -- Cast the real strict inequality to `EReal`.
+    simpa [EReal.coe_add] using (EReal.coe_lt_coe_iff.2 hr0_lt)
+  · intro x
+    by_cases hxTop : k x = ⊤
+    · simp [hxTop]
+    · let r := (k x).toReal
+      have hr : k x = (r : EReal) := (EReal.coe_toReal hxTop (hk.ne_bot x)).symm
+      have hxmem : (x, r) ∈ epi := by
+        change (x, r) ∈ realEpigraph k
+        rw [mem_realEpigraph, hr]
+      have hxmemC : (x, r) ∈ C := subset_closure hxmem
+      have hL_lt : L (x, r) < u := hLuC (x, r) hxmemC
+      have hL_lt' : φ0 x + r * t < u := by simpa [hLxr] using hL_lt
+      have : φ0 x - u < r * (-t) := by
+        -- Rearrange `φ0 x + r*t < u`.
+        linarith [hL_lt']
+      have hreal : (φ0 x - u) / (-t) < r := (div_lt_iff₀ htpos).2 this
+      have hreal_le : (φ0 x - u) / (-t) ≤ r := le_of_lt hreal
+      have hreal_le' : ψ x + c ≤ r := by
+        simpa [hψc_eq_div (x := x)] using hreal_le
+      have hE : ((ψ x + c : ℝ) : EReal) ≤ (r : EReal) := by
+        exact_mod_cast hreal_le'
+      -- Rewrite in the required `EReal` form.
+      have : (ψ x : EReal) + (c : EReal) ≤ (r : EReal) := by
+        simpa [EReal.coe_add] using hE
+      simpa [hr] using this
+
+
 end ERealFunction

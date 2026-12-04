@@ -7,6 +7,7 @@ public import Mathlib.Data.ENNReal.Real
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.IntegerProgramming.CornerPolyhedron
+public import ReasLib.Optimization.MixedInteger
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Data.ENNReal.Operations
 import Mathlib.Tactic.Continuity
@@ -14,6 +15,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.Homeomorph.Lemmas
 import ReasLib.Data.Real.Supremum
 
 open scoped BigOperators Matrix
@@ -42,6 +44,23 @@ theorem corner_point_def
     (rays : Fin k → Fin n → ℝ)
     (coeffs : Fin k → ℝ) :
     corner_point xbar rays coeffs = xbar + ∑ j : Fin k, coeffs j • rays j := rfl
+
+/-- Moving along one coefficient axis realizes the corresponding ambient ray. -/
+lemma cornerPoint_smul_single
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ)
+    (j : Fin k)
+    (t : ℝ) :
+    corner_point xbar rays (t • Pi.single j (1 : ℝ)) = xbar + t • rays j := by
+  classical
+  -- Collapse the finite ray sum to its chosen coordinate.
+  rw [corner_point_def]
+  congr 1
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro i _hi hij
+    simp [hij]
+  · simp
 
 /-- The corner-point map preserves affine combinations of coefficient vectors with two
 weights summing to one. -/
@@ -468,6 +487,84 @@ theorem intersection_cut_coeff_antitone_of_subset
     rw [inv_le_inv₀ hα2toReal_pos hα1toReal_pos]
     exact ENNReal.toReal_mono hα2top hαmono
 
+/-- The normalized intersection-cut region for `C` at apex `xbar` consists of nonnegative
+ray-coordinate vectors with intersection-cut value at least one. -/
+@[expose] def cutRegion
+    (C : Set (Fin n → ℝ))
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ) : Set (Fin k → ℝ) :=
+  {s | (∀ j : Fin k, 0 ≤ s j) ∧ 1 ≤ intersection_cut_coeff C xbar rays ⬝ᵥ s}
+
+/-- A ray-coordinate vector belongs to the cut region exactly when its coordinates are
+nonnegative and its dot product with the intersection-cut coefficients is at least one. -/
+theorem mem_cutRegion_iff
+    (C : Set (Fin n → ℝ))
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ)
+    (s : Fin k → ℝ) :
+    s ∈ cutRegion C xbar rays ↔
+      (∀ j : Fin k, 0 ≤ s j) ∧ 1 ≤ intersection_cut_coeff C xbar rays ⬝ᵥ s :=
+  Iff.rfl
+
+/-- If the apex lies in the interior of the smaller generating set, enlarging that set
+decreases the intersection-cut region in ray coordinates. -/
+theorem cutRegion_antitone_of_subset
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ)
+    {C1 C2 : Set (Fin n → ℝ)}
+    (hx1 : xbar ∈ interior C1)
+    (hsubset : C1 ⊆ C2) :
+    cutRegion C2 xbar rays ⊆ cutRegion C1 xbar rays := by
+  intro s hs
+  rw [mem_cutRegion_iff] at hs ⊢
+  rcases hs with ⟨hs_nonneg, hs_cut⟩
+  have hcoeff : intersection_cut_coeff C2 xbar rays ≤ intersection_cut_coeff C1 xbar rays :=
+    intersection_cut_coeff_antitone_of_subset xbar rays hx1 hsubset
+  -- Nonnegative ray weights preserve the comparison of the two cut values.
+  exact ⟨hs_nonneg, hs_cut.trans (dotProduct_le_dotProduct_of_nonneg_right hcoeff hs_nonneg)⟩
+
+/-- The mixed-space intersection-cut region in nonnegative ray coordinates is computed
+by concatenating the coordinate blocks of the generating set, apex, and rays. -/
+@[expose] def mixedCutRegion {p q : ℕ}
+    (C : Set (MixedRealPoint p q))
+    (xbar : MixedRealPoint p q)
+    (rays : Fin k → MixedRealPoint p q) : Set (Fin k → ℝ) :=
+  cutRegion (Fin.appendEquiv p q '' C) (Fin.appendEquiv p q xbar)
+    (fun j ↦ Fin.appendEquiv p q (rays j))
+
+/-- A vector belongs to the mixed-space intersection-cut region exactly when its ray
+coordinates are nonnegative and satisfy the normalized cut inequality computed in the
+concatenated coordinates. -/
+theorem mem_mixedCutRegion_iff {p q : ℕ}
+    (C : Set (MixedRealPoint p q))
+    (xbar : MixedRealPoint p q)
+    (rays : Fin k → MixedRealPoint p q)
+    (s : Fin k → ℝ) :
+    s ∈ mixedCutRegion C xbar rays ↔
+      (∀ j : Fin k, 0 ≤ s j) ∧
+        1 ≤ (fun j ↦ intersection_cut_coeff
+          (Fin.appendEquiv p q '' C) (Fin.appendEquiv p q xbar)
+          (fun i ↦ Fin.appendEquiv p q (rays i)) j) ⬝ᵥ s :=
+  mem_cutRegion_iff _ _ _ _
+
+/-- For a common apex in the interior of `C1` and a common ray family, the mixed
+intersection cut of a superset `C2` dominates that of `C1`. -/
+theorem mixedCutRegion_antitone_of_subset {p q : ℕ}
+    (xbar : MixedRealPoint p q)
+    (rays : Fin k → MixedRealPoint p q)
+    (C1 C2 : Set (MixedRealPoint p q))
+    (hx1 : xbar ∈ interior C1)
+    (hsubset : C1 ⊆ C2) :
+    mixedCutRegion C2 xbar rays ⊆ mixedCutRegion C1 xbar rays := by
+  have hflatInterior : Fin.appendEquiv p q xbar ∈ interior (Fin.appendEquiv p q '' C1) := by
+    -- Concatenation is a homeomorphism, so it carries interior points to interior points.
+    change (Fin.appendHomeomorph (X := ℝ) p q) xbar ∈
+      interior ((Fin.appendHomeomorph (X := ℝ) p q) '' C1)
+    rw [← (Fin.appendHomeomorph (X := ℝ) p q).image_interior C1]
+    exact ⟨xbar, hx1, rfl⟩
+  exact cutRegion_antitone_of_subset (Fin.appendEquiv p q xbar)
+    (fun j ↦ Fin.appendEquiv p q (rays j)) hflatInterior (Set.image_mono hsubset)
+
 /-- At an interior apex, nonnegative coefficients with cut value below `1` admit positive
 ray lengths in `C` such that the sum of coefficients divided by those lengths is below `1`. -/
 lemma existsAdmissibleParametersWithStrictWeightSum
@@ -704,6 +801,22 @@ theorem corner_point_mem_interior_of_cut_lt_one
   -- admissible parameters are nonnegative.
   intro j
   exact div_nonneg (hcoeffs_nonneg j) (ht_pos j).le
+
+/-- For a convex set with an interior apex, a point represented by nonnegative ray
+coefficients and lying outside the interior has intersection-cut value at least one. -/
+lemma one_le_cut_of_cornerPoint_not_mem_interior
+    (C : Set (Fin n → ℝ))
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ)
+    (hC_convex : Convex ℝ C)
+    (hxbar_mem : xbar ∈ interior C)
+    {coeffs : Fin k → ℝ}
+    (hcoeffs_nonneg : ∀ j : Fin k, 0 ≤ coeffs j)
+    (hnot_mem : corner_point xbar rays coeffs ∉ interior C) :
+    1 ≤ intersection_cut_coeff C xbar rays ⬝ᵥ coeffs :=
+  le_of_not_gt fun hcut_lt ↦ hnot_mem
+    (corner_point_mem_interior_of_cut_lt_one C xbar rays coeffs
+      hC_convex hxbar_mem hcoeffs_nonneg hcut_lt)
 
 /-- Let `C ⊆ ℝ^n` be a closed convex set whose interior contains `xbar` but no point
 in `ℤ^p × ℝ^(n - p)`. Then the intersection cut defined by `C`, expressed by the reciprocals of

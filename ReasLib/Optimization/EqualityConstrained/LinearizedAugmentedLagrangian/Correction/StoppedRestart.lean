@@ -173,22 +173,6 @@ theorem ae_outputIndex_mem_uniformRange
   exact ((restart.outputIndex_hasLaw i).ae_iff (measurable_of_countable _)).mpr
     hpSupport'
 
-/-- Lift the record-level success set to the selector-record
-product used by the restart independence hypothesis. -/
-def successRecordWithSelector
-    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))) :
-    Set (ℕ × stoppedAttemptFiniteObservableType Ξ n m K) :=
-  Prod.snd ⁻¹' successRecord (Ξ := Ξ) (n := n) (m := m) K X
-
-/-- The lifted finite success set is measurable. -/
-theorem measurableSet_successRecordWithSelector
-    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n)))
-    (hX : MeasurableSet X) :
-    MeasurableSet
-      (successRecordWithSelector (Ξ := Ξ) (n := n) (m := m) K X) :=
-  (measurableSet_successRecord (Ξ := Ξ) (n := n) (m := m) K X hX).preimage
-    measurable_snd
-
 /-- Pulling the finite record success set back to one attempt
 gives the stopped terminal success event. -/
 theorem successRecord_preimage
@@ -217,21 +201,6 @@ theorem successRecordWithSelector_preimage
       successEvent restart i := by
   simpa only [successRecordWithSelector, Function.comp_def, Set.preimage_preimage]
     using successRecord_preimage (restart := restart) i
-
-/-- The lifted record failure set is the measurable complement
-of the finite success set. -/
-def failureRecordWithSelector
-    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))) :
-    Set (ℕ × stoppedAttemptFiniteObservableType Ξ n m K) :=
-  (successRecordWithSelector (Ξ := Ξ) (n := n) (m := m) K X)ᶜ
-
-/-- The lifted record failure set is measurable. -/
-theorem measurableSet_failureRecordWithSelector
-    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n)))
-    (hX : MeasurableSet X) :
-    MeasurableSet
-      (failureRecordWithSelector (Ξ := Ξ) (n := n) (m := m) K X) :=
-  (measurableSet_successRecordWithSelector (Ξ := Ξ) (n := n) (m := m) K X hX).compl
 
 /-- Pulling the lifted record failure set back to an attempt
 gives the complement of its stopped success event. -/

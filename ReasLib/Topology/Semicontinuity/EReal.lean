@@ -13,9 +13,24 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Sequences
 public import ReasLib.Data.EReal.Function
 public import Mathlib.Data.List.TFAE
+import Mathlib.Tactic.TFAE
 import ReasLib.Order.Minimizer
 
 universe u
+
+/-- Coercing a real-valued lower semicontinuous function to extended real values preserves
+lower semicontinuity. -/
+public theorem lowerSemicontinuous_coe_real_toEReal {α : Type*} [TopologicalSpace α] {h : α → ℝ} :
+    LowerSemicontinuous h → LowerSemicontinuous (fun x => (h x : EReal)) :=
+  fun hh => continuous_coe_real_ereal.comp_lowerSemicontinuous hh EReal.coe_strictMono.monotone
+
+/-- Lower semicontinuity of `Real → EReal` coercions implies lower semicontinuity of the real map. -/
+public theorem lowerSemicontinuous_of_coe_real_toEReal {α : Type*} [TopologicalSpace α] {h : α → Real} :
+    LowerSemicontinuous (fun x => (h x : EReal)) → LowerSemicontinuous h := by
+  intro hh
+  rw [lowerSemicontinuous_iff_isOpen_preimage] at hh ⊢
+  intro r
+  simpa [Set.preimage, EReal.coe_lt_coe_iff] using hh (r : EReal)
 
 /-- An extended-real-valued function is upper semicontinuous at a point if and only if its
 pointwise negation is lower semicontinuous there. -/
@@ -270,6 +285,86 @@ theorem ereal_lowerSemicontinuous_tfae (f : X → EReal) :
       · exact (lowerSemicontinuous_iff_isClosed_real_sublevelSets f).symm
       · cases ha
 
+
+open Filter
+
+private lemma seq_lower_semicontinuous_implies_real_epigraph_seq_closed
+    (f : X → EReal)
+    (hseq : ∀ ⦃u : ℕ → X⦄ ⦃x : X⦄, Tendsto u atTop (nhds x) →
+      f x ≤ liminf (fun n ↦ f (u n)) atTop) :
+    IsSeqClosed (realEpigraph f) := by
+  intro u p hu_mem hu_tendsto
+  have hfst : Tendsto (fun n ↦ (u n).1) atTop (nhds p.1) := by
+    simpa only [Function.comp_def] using (continuous_fst.tendsto p).comp hu_tendsto
+  have hsnd : Tendsto (fun n ↦ (u n).2) atTop (nhds p.2) := by
+    simpa only [Function.comp_def] using (continuous_snd.tendsto p).comp hu_tendsto
+  have hsnd_ereal : Tendsto (fun n ↦ ((u n).2 : EReal)) atTop (nhds (p.2 : EReal)) := by
+    exact (continuous_coe_real_ereal.tendsto p.2).comp hsnd
+  have hlimsnd : liminf (fun n ↦ ((u n).2 : EReal)) atTop = (p.2 : EReal) := by
+    simpa using Filter.Tendsto.liminf_eq hsnd_ereal
+  have hlim_le :
+      liminf (fun n ↦ f ((u n).1)) atTop ≤ liminf (fun n ↦ ((u n).2 : EReal)) atTop := by
+    refine Filter.liminf_le_liminf <| Filter.Eventually.of_forall fun n ↦ ?_
+    exact mem_realEpigraph.mp (hu_mem n)
+  calc
+    f p.1 ≤ liminf (fun n ↦ f ((u n).1)) atTop := hseq hfst
+    _ ≤ liminf (fun n ↦ ((u n).2 : EReal)) atTop := hlim_le
+    _ = (p.2 : EReal) := hlimsnd
+
+private lemma real_epigraph_seq_closed_implies_lower_level_set_seq_closed
+    (f : X → EReal)
+    (hEpi : IsSeqClosed (realEpigraph f)) :
+    ∀ ξ : ℝ, IsSeqClosed (realSublevelSet f ξ) := by
+  intro ξ u x hu_mem hu_tendsto
+  have hprod_mem : ∀ n, (u n, ξ) ∈ realEpigraph f := by
+    intro n
+    simpa using hu_mem n
+  have hprod_tendsto : Tendsto (fun n ↦ (u n, ξ)) atTop (nhds (x, ξ)) := by
+    exact Filter.Tendsto.prodMk_nhds hu_tendsto tendsto_const_nhds
+  simpa using hEpi hprod_mem hprod_tendsto
+
+private lemma subseq_mem_lower_level_set_of_liminf_lt
+    (f : X → EReal) {u : ℕ → X} {x : X} {ξ : ℝ}
+    (hu : Tendsto u atTop (nhds x))
+    (hξ : liminf (fun n ↦ f (u n)) atTop < (ξ : EReal)) :
+    ∃ ns : ℕ → ℕ, Tendsto (fun n ↦ u (ns n)) atTop (nhds x) ∧
+      ∀ n, f (u (ns n)) ≤ (ξ : EReal) := by
+  let p : X → Prop := fun y ↦ f y < (ξ : EReal)
+  have hfreq : ∃ᶠ n in atTop, p (u n) := by
+    exact Filter.frequently_lt_of_liminf_lt (by isBoundedDefault) hξ
+  obtain ⟨ns, hns_tendsto, hns_mem⟩ := Filter.subseq_forall_of_frequently hu hfreq
+  exact ⟨ns, hns_tendsto, fun n ↦ le_of_lt (hns_mem n)⟩
+
+private lemma lower_level_set_seq_closed_implies_seq_lower_semicontinuous
+    (f : X → EReal)
+    (hLevel : ∀ ξ : ℝ, IsSeqClosed (realSublevelSet f ξ)) :
+    ∀ ⦃u : ℕ → X⦄ ⦃x : X⦄, Tendsto u atTop (nhds x) →
+      f x ≤ liminf (fun n ↦ f (u n)) atTop := by
+  intro u x hu
+  by_contra hnot
+  have hlt : liminf (fun n ↦ f (u n)) atTop < f x := lt_of_not_ge hnot
+  obtain ⟨ξ, hξ_left, hξ_right⟩ := EReal.lt_iff_exists_real_btwn.mp hlt
+  obtain ⟨ns, hns_tendsto, hns_mem⟩ :=
+    subseq_mem_lower_level_set_of_liminf_lt f hu hξ_left
+  have hx_mem : f x ≤ (ξ : EReal) := by
+    exact hLevel ξ hns_mem hns_tendsto
+  exact (not_le_of_gt hξ_right) hx_mem
+
+/-- Lemma 1.36: for an extended-real-valued function on a topological space, sequential lower
+semicontinuity, sequential closedness of the real-height epigraph, and sequential closedness of
+every real lower level set are equivalent. -/
+public theorem ereal_seqLowerSemicontinuous_tfae
+    (f : X → EReal) :
+    List.TFAE [
+      ∀ ⦃u : ℕ → X⦄ ⦃x : X⦄, Tendsto u atTop (nhds x) →
+        f x ≤ liminf (fun n ↦ f (u n)) atTop,
+      IsSeqClosed (realEpigraph f),
+      ∀ ξ : ℝ, IsSeqClosed (realSublevelSet f ξ)
+    ] := by
+  tfae_have 1 → 2 := seq_lower_semicontinuous_implies_real_epigraph_seq_closed f
+  tfae_have 2 → 3 := real_epigraph_seq_closed_implies_lower_level_set_seq_closed f
+  tfae_have 3 → 1 := lower_level_set_seq_closed_implies_seq_lower_semicontinuous f
+  tfae_finish
 
 end
 
@@ -585,3 +680,82 @@ public lemma ERealFunction.liminf_eq_const_outside_closure (f : X → EReal)
     _ = c := Filter.liminf_const c
 
 end
+
+open Filter
+
+/-- If `y` is outside the closure of the strict `ε`-sublevel, the point `(y, r)` is outside
+the closure of the real epigraph at every real height `r < ε`. -/
+theorem not_mem_closure_realEpigraph_of_not_mem_closure_strictSublevel
+    {F : Type*} [TopologicalSpace F] {k : F → EReal} {y : F} {r ε : ℝ} (hr : r < ε)
+    (hy : y ∉ closure {z : F | k z < (ε : EReal)}) :
+    (y, r) ∉ closure (realEpigraph k) := by
+  classical
+  -- Work with `U = (closure A)ᶜ` where `A = {k < ε}`.
+  let A : Set F := {z : F | k z < (ε : EReal)}
+  let U : Set F := (closure A)ᶜ
+  have hyU : y ∈ U := by simpa [U] using hy
+  have hU_nhds : U ∈ 𝓝 y := by
+    have hU_open : IsOpen U := by
+      simp [U]
+    exact hU_open.mem_nhds hyU
+  have hI_nhds : Set.Iio ε ∈ 𝓝 r := Iio_mem_nhds hr
+  have hprod_nhds : U ×ˢ Set.Iio ε ∈ 𝓝 (y, r) := by
+    refine (mem_nhds_prod_iff).2 ?_
+    exact ⟨U, hU_nhds, Set.Iio ε, hI_nhds, by intro p hp; exact hp⟩
+
+  intro hmem
+  rcases (mem_closure_iff_nhds).1 hmem (U ×ˢ Set.Iio ε) hprod_nhds with ⟨p, hp⟩
+  have hpU : p.1 ∈ U := hp.1.1
+  have hpI : p.2 < ε := hp.1.2
+  have hpEpi : k p.1 ≤ (p.2 : EReal) := hp.2
+  have hpA : p.1 ∈ A := by
+    have hpI' : (p.2 : EReal) < (ε : EReal) := by
+      simpa using (EReal.coe_lt_coe_iff.2 hpI)
+    exact lt_of_le_of_lt hpEpi hpI'
+  have hpcl : p.1 ∈ closure A := subset_closure hpA
+  exact hpU (by simpa [U] using hpcl)
+
+/-- The closure of a real epigraph is upward closed in the real height coordinate. -/
+theorem mem_closure_realEpigraph_of_le
+    {F : Type*} [TopologicalSpace F] {k : F → EReal} {x : F} {r r' : ℝ}
+    (hr : (x, r) ∈ closure (realEpigraph k)) (hrr' : r ≤ r') :
+    (x, r') ∈ closure (realEpigraph k) := by
+  classical
+  set epi : Set (F × ℝ) := realEpigraph k
+  have hshift : ∀ {s : ℝ}, 0 ≤ s → (fun p : F × ℝ => (p.1, p.2 + s)) '' epi ⊆ epi := by
+    intro s hs
+    rintro _ ⟨p, hp, rfl⟩
+    have hp' : k p.1 ≤ (p.2 : EReal) := hp
+    have hsE : (0 : EReal) ≤ (s : EReal) := by simpa [EReal.coe_nonneg] using hs
+    have : k p.1 ≤ (p.2 : EReal) + (s : EReal) := hp'.trans (le_add_of_nonneg_right hsE)
+    simpa [epi, realEpigraph, EReal.coe_add, add_assoc] using this
+  have hcont : Continuous fun p : F × ℝ => (p.1, p.2 + (r' - r)) := by
+    refine continuous_fst.prodMk ?_
+    exact continuous_snd.add continuous_const
+  have hmem :
+      (x, r') ∈ (fun p : F × ℝ => (p.1, p.2 + (r' - r))) '' closure epi := by
+    refine ⟨(x, r), hr, ?_⟩
+    ext <;> simp [sub_eq_add_neg]
+  have :
+      (fun p : F × ℝ => (p.1, p.2 + (r' - r))) '' closure epi ⊆ closure epi := by
+    have himg :
+        (fun p : F × ℝ => (p.1, p.2 + (r' - r))) '' closure epi ⊆
+          closure ((fun p : F × ℝ => (p.1, p.2 + (r' - r))) '' epi) :=
+      image_closure_subset_closure_image hcont
+    refine himg.trans ?_
+    have hsub :
+        (fun p : F × ℝ => (p.1, p.2 + (r' - r))) '' epi ⊆ epi := by
+      exact hshift (sub_nonneg.mpr hrr')
+    exact closure_mono hsub
+  simpa [epi] using this hmem
+
+/-- A continuous real-valued function, coerced to `EReal` and diminished by a fixed
+extended-real value, is lower semicontinuous. -/
+theorem Continuous.lowerSemicontinuous_coe_ereal_sub_const {X : Type*} [TopologicalSpace X]
+    {f : X → ℝ} (hf : Continuous f) (c : EReal) :
+    LowerSemicontinuous (fun x => (f x : EReal) - c) := by
+  have hcoe : Continuous (fun x => (f x : EReal)) := continuous_coe_real_ereal.comp hf
+  have hpair : Continuous (fun x => ((f x : EReal), -c)) :=
+    hcoe.prodMk continuous_const
+  simpa only [Function.comp_def, sub_eq_add_neg] using
+    EReal.lowerSemicontinuous_add.comp hpair

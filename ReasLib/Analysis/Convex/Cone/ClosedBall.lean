@@ -3,10 +3,14 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Geometry.Convex.Cone.Hull
 import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Sequences
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 public section
+
+open scoped Topology
 
 namespace PointedCone
 
@@ -66,5 +70,29 @@ theorem hull_closedBall_single_eq :
   simpa [PiLp.norm_single, EuclideanSpace.inner_single_left] using
     hull_closedBall_eq_halfspace_or_zero
       (PiLp.single 2 (0 : Fin 2) (1 : ℝ) : EuclideanSpace ℝ (Fin 2))
+
+/-- The pointed cone hull of the closed ball centered at `c` with radius `‖c‖` is
+not closed if `c` and a vector orthogonal to `c` are both nonzero. -/
+theorem not_isClosed_hull_closedBall_of_orthogonal {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] {c v : E}
+    (hc : c ≠ 0) (hv : v ≠ 0) (hcv : inner ℝ c v = 0) :
+    ¬ IsClosed (PointedCone.hull ℝ (Metric.closedBall c ‖c‖) : Set E) := by
+  rw [hull_closedBall_eq_halfspace_or_zero]
+  intro hclosed
+  have hv_closure : v ∈ closure ({x : E | 0 < inner ℝ c x} ∪ ({0} : Set E)) := by
+    refine mem_closure_iff_seq_limit.mpr
+      ⟨fun n : ℕ => v + (1 / ((n : ℝ) + 1)) • c, ?_, ?_⟩
+    · intro n
+      apply Set.mem_union_left
+      change 0 < inner ℝ c (v + (1 / ((n : ℝ) + 1)) • c)
+      rw [inner_add_right, real_inner_smul_right, hcv, zero_add]
+      exact mul_pos (one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one))
+        (real_inner_self_pos.mpr hc)
+    · have ht : Filter.Tendsto (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1))
+          Filter.atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+      simpa only [zero_smul, add_zero] using
+        (tendsto_const_nhds (x := v)).add (ht.smul (tendsto_const_nhds (x := c)))
+  rw [hclosed.closure_eq] at hv_closure
+  simp [hcv, hv] at hv_closure
 
 end PointedCone

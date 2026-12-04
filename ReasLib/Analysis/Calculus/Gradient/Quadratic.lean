@@ -6,6 +6,7 @@ Authors: Chenyi Li, Ziyu Wang, Zaiwen Wen
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.SMul
+import ReasLib.Analysis.Calculus.Gradient.Add
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -32,6 +33,16 @@ theorem hasGradientAt_const_mul_norm_sub_sq
 open scoped Gradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- If `f` has gradient `g` at `x`, then the quadratic shift
+`z ↦ f z - (c / 2) * ‖z‖ ^ 2` has gradient `g - c • x` there. -/
+theorem hasGradientAt_sub_half_mul_norm_sq {f : E → ℝ} {c : ℝ} {x g : E}
+    (hf : HasGradientAt f g x) :
+    HasGradientAt (fun z ↦ f z - (c / 2) * ‖z‖ ^ (2 : ℕ)) (g - c • x) x := by
+  have hc : 2 * (c / 2) = c := by ring
+  have hquad : HasGradientAt (fun z : E ↦ (c / 2) * ‖z‖ ^ (2 : ℕ)) (c • x) x := by
+    simpa only [sub_zero, hc] using hasGradientAt_const_mul_norm_sub_sq (c / 2) (0 : E) x
+  exact hf.sub hquad
 
 /-- The half squared norm `x ↦ ‖x‖² / 2` has gradient witness `x` at every point of a complete
 real inner product space. -/

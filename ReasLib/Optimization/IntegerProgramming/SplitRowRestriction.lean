@@ -2,10 +2,11 @@ module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitBasis
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
+public import ReasLib.Optimization.IntegerProgramming.SplitCuts
 public import ReasLib.Optimization.LinearProgramming.RowRestriction
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import ReasLib.Optimization.IntegerProgramming.SplitCuts
+import Mathlib.LinearAlgebra.Matrix.ToLin
 
 public section
 
@@ -91,43 +92,208 @@ private theorem supportBasisData_of_basicRowMultiplier
     by_contra hu_ne_zero
     exact hi ((mem_row_multiplier_support_iff u i).2 hu_ne_zero)
 
-/-- Reindexing the support of `u` preserves the dot product of `w` with `g` whenever
-`w` vanishes outside that support. -/
-private theorem reindexedSupportDot_eq
-    (u w g : Fin m → ℝ)
-    (hw_zero : ∀ i : Fin m, i ∉ row_multiplier_support u → w i = 0) :
-    let B : Finset (Fin m) := row_multiplier_support u
-    let e : {i // i ∈ B} ≃ Fin B.card := Finset.equivFin B
-    (fun k : Fin B.card ↦ w (e.symm k).1) ⬝ᵥ
-        (fun k : Fin B.card ↦ g (e.symm k).1) =
-      w ⬝ᵥ g := by
-  -- First undo the `Finset.equivFin` reindexing, then restore the dropped zero coordinates.
-  dsimp
-  change
-    Finset.sum Finset.univ
-      (fun k : Fin (row_multiplier_support u).card ↦
-        w ((Finset.equivFin (row_multiplier_support u)).symm k).1 *
-          g ((Finset.equivFin (row_multiplier_support u)).symm k).1) =
-      Finset.sum Finset.univ (fun i : Fin m ↦ w i * g i)
+/-- If the split normal `π` has a unique row multiplier supported on `B`,
+the rows indexed by `B` are linearly independent. -/
+theorem linearIndependent_rows_of_mem_splitBasisFamily
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (π : Fin n → ℤ)
+    (B : Finset (Fin m))
+    (hB : B ∈ splitBasisFamily A π) :
+    LinearIndependent ℝ (fun i : {i // i ∈ B} ↦ A i.1) := by
+  -- It suffices to show that the restricted left-multiplication map is injective.
+  change LinearIndependent ℝ (rowSubmatrix A B).row
+  apply (Matrix.vecMul_injective_iff).1
+  intro v w hvw
+  rcases (mem_splitBasisFamily_iff A π B).mp hB with ⟨u, hu, hu_unique⟩
+  let d : Fin m → ℝ :=
+    fun i ↦ if hi : i ∈ B then v ⟨i, hi⟩ - w ⟨i, hi⟩ else 0
+  have hdA : d ᵥ* A = 0 := by
+    calc
+      d ᵥ* A = (v - w) ᵥ* rowSubmatrix A B := by
+        simpa [d] using vecMul_zeroExtend_eq_rowSubmatrix A B (v - w)
+      _ = v ᵥ* rowSubmatrix A B - w ᵥ* rowSubmatrix A B := by
+        rw [Matrix.sub_vecMul]
+      _ = 0 := sub_eq_zero.mpr hvw
+  have hu_add_d : IsSupportedSplitRowMultiplier A π B (u + d) := by
+    -- Adding the restricted kernel vector preserves both the row equation and the support.
+    rw [isSupportedSplitRowMultiplier_iff]
+    constructor
+    · calc
+        (u + d) ᵥ* A = u ᵥ* A + d ᵥ* A := by rw [Matrix.add_vecMul]
+        _ = (fun j : Fin n ↦ (π j : ℝ)) + 0 := by rw [hu.1, hdA]
+        _ = fun j : Fin n ↦ (π j : ℝ) := add_zero _
+    · intro i hi
+      simp [hu.2 i hi, d, hi]
+  have hu_kernel : u + d = u := hu_unique (u + d) hu_add_d
+  -- Equality of the extended coefficients recovers equality on every index of `B`.
+  funext i
+  have hi := congrFun hu_kernel i.1
+  simp only [Pi.add_apply, d, dif_pos i.2] at hi
+  exact sub_eq_zero.mp (add_left_cancel (hi.trans (add_zero _).symm))
+
+/-- If the multiplier `u` vanishes outside `B`, restricting and canonically reindexing
+the matrix, right-hand side, and multiplier to `B` preserves the split-cut value at `x`. -/
+theorem split_cut_value_restrictRows_eq_of_zero_off
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (B : Finset (Fin m))
+    (u : Fin m → ℝ)
+    (π0 : ℤ)
+    (x : Fin n → ℝ)
+    (hu_zero : ∀ i : Fin m, i ∉ B → u i = 0) :
+    split_cut_value
+        ((rowSubmatrix A B).reindex (Finset.equivFin B) (Equiv.refl _))
+        (rowSubvector b B ∘ (Finset.equivFin B).symm)
+        (fun k : Fin B.card ↦ u ((Finset.equivFin B).symm k).1) π0 x =
+      split_cut_value A b u π0 x := by
+  -- First identify the reindexed slack vector and all three dot products in the formula.
+  have hslack :
+      (rowSubvector b B ∘ (Finset.equivFin B).symm) -
+          (rowSubmatrix A B).reindex (Finset.equivFin B) (Equiv.refl _) *ᵥ x =
+        fun k : Fin B.card ↦ (b - A *ᵥ x) ((Finset.equivFin B).symm k).1 := by
+    funext k
+    simp [rowSubvector, rowSubmatrix, Matrix.reindex_apply, Matrix.mulVec, dotProduct]
+  have hpos_zero : ∀ i : Fin m, i ∉ B → row_multiplier_pos u i = 0 := by
+    intro i hi
+    simp [row_multiplier_pos, hu_zero i hi]
+  have hneg_zero : ∀ i : Fin m, i ∉ B → row_multiplier_neg u i = 0 := by
+    intro i hi
+    simp [row_multiplier_neg, hu_zero i hi]
+  have hu_dot :
+      (fun k : Fin B.card ↦ u ((Finset.equivFin B).symm k).1) ⬝ᵥ
+          (rowSubvector b B ∘ (Finset.equivFin B).symm) =
+        u ⬝ᵥ b := by
+    exact dotProduct_restrictRows_eq_of_zero_off B u b hu_zero
+  have hpos_dot :
+      row_multiplier_pos (fun k : Fin B.card ↦ u ((Finset.equivFin B).symm k).1) ⬝ᵥ
+          ((rowSubvector b B ∘ (Finset.equivFin B).symm) -
+            (rowSubmatrix A B).reindex (Finset.equivFin B) (Equiv.refl _) *ᵥ x) =
+        row_multiplier_pos u ⬝ᵥ (b - A *ᵥ x) := by
+    rw [hslack]
+    exact dotProduct_restrictRows_eq_of_zero_off B (row_multiplier_pos u) (b - A *ᵥ x) hpos_zero
+  have hneg_dot :
+      row_multiplier_neg (fun k : Fin B.card ↦ u ((Finset.equivFin B).symm k).1) ⬝ᵥ
+          ((rowSubvector b B ∘ (Finset.equivFin B).symm) -
+            (rowSubmatrix A B).reindex (Finset.equivFin B) (Equiv.refl _) *ᵥ x) =
+        row_multiplier_neg u ⬝ᵥ (b - A *ᵥ x) := by
+    rw [hslack]
+    exact dotProduct_restrictRows_eq_of_zero_off B (row_multiplier_neg u) (b - A *ᵥ x) hneg_zero
+  -- Substitution into the two normalized slack terms now closes definitionally.
+  unfold split_cut_value
+  rw [hpos_dot, hneg_dot, hu_dot]
+
+/-- If `B` admits a unique supported multiplier `ubar` for the split normal `π` and its
+row-restricted polyhedron has a proper split hull, that hull is the intersection of the
+row-restricted polyhedron with the split-cut halfspace defined by the ambient multiplier `ubar`. -/
+theorem split_hull_rowRestrictedPolyhedron_eq_inter_cut
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (B : Finset (Fin m))
+    (π : Fin n → ℤ)
+    (π0 : ℤ)
+    (ubar : Fin m → ℝ)
+    (hubar : IsSupportedSplitRowMultiplier A π B ubar)
+    (hB : B ∈ splitBasisFamily A π)
+    (hproper : (rowRestrictedPolyhedron A b B)^(π, π0) ≠ rowRestrictedPolyhedron A b B) :
+    (rowRestrictedPolyhedron A b B)^(π, π0) =
+      rowRestrictedPolyhedron A b B ∩
+        (split_cut_value A b ubar π0) ⁻¹' Set.Ici (1 : ℝ) := by
+  -- Properness first rules out the degenerate zero split on the convex row-restricted polyhedron.
+  have hπ : π ≠ 0 := by
+    intro hzero
+    apply hproper
+    calc
+      (rowRestrictedPolyhedron A b B)^(π, π0) = convexHull ℝ (rowRestrictedPolyhedron A b B) := by
+        rw [hzero]
+        exact split_hull_zero_eq_convexHull (rowRestrictedPolyhedron A b B) π0
+      _ = rowRestrictedPolyhedron A b B :=
+        convexHull_eq_self.2 (is_polyhedron_rowRestrictedPolyhedron A b B).convex
+  let e : {i // i ∈ B} ≃ Fin B.card := Finset.equivFin B
+  let A_B : Matrix (Fin B.card) (Fin n) ℝ :=
+    (rowSubmatrix A B).reindex e (Equiv.refl _)
+  let b_B : Fin B.card → ℝ := rowSubvector b B ∘ e.symm
+  let u_B : Fin B.card → ℝ := fun k ↦ ubar (e.symm k).1
+  let s := Split.ofPureNormal ⟨π, hπ⟩ π0
+  have hPB_eq : rowRestrictedPolyhedron A b B = primal_feasible_region A_B b_B :=
+    rowRestrictedPolyhedron_eq_primal_feasible_region A b B
+  have hRows : LinearIndependent ℝ (fun i : {i // i ∈ B} ↦ A i.1) :=
+    linearIndependent_rows_of_mem_splitBasisFamily A π B hB
+  have hRows_reindexed : LinearIndependent ℝ (fun k : Fin B.card ↦ A_B k) := by
+    exact hRows.comp e.symm e.symm.injective
+  have huB_row : u_B ᵥ* A_B = fun j : Fin n ↦ (π j : ℝ) := by
+    -- The supported ambient multiplier retains its row equation after restriction and reindexing.
+    ext j
+    have hdot := dotProduct_restrictRows_eq_of_zero_off B ubar (fun i : Fin m ↦ A i j) hubar.2
+    calc
+      (u_B ᵥ* A_B) j = (ubar ᵥ* A) j := by
+        simpa [u_B, A_B, e, rowSubmatrix, Matrix.vecMul, dotProduct,
+          Matrix.reindex_apply] using hdot
+      _ = (π j : ℝ) := congrFun hubar.1 j
+  have huB_basic : u_B ∈ basic_row_multiplier_set A_B π := by
+    refine (mem_basic_row_multiplier_set_iff A_B π u_B).2 ⟨huB_row, ?_⟩
+    -- Independence of all reindexed rows passes to the subfamily on the support of `u_B`.
+    rw [RowMultiplierHasIndependentSupportRows]
+    exact hRows_reindexed.comp
+      (fun i : {k // k ∈ row_multiplier_support u_B} ↦ i.1)
+      (fun _ _ h ↦ Subtype.ext h)
+  have huB_unique :
+      ∀ v : Fin B.card → ℝ, v ∈ basic_row_multiplier_set A_B π → v = u_B := by
+    intro v hv
+    have hinjective : Function.Injective A_B.vecMul :=
+      (Matrix.vecMul_injective_iff).2 hRows_reindexed
+    apply hinjective
+    exact ((mem_basic_row_multiplier_set_iff A_B π v).mp hv).1.trans huB_row.symm
+  have hcut_eq :
+      split_cut_value A_B b_B u_B π0 = split_cut_value A b ubar π0 := by
+    -- Package the pointwise finite-sum calculation as equality of the two cut functions.
+    funext x
+    simpa [A_B, b_B, u_B, e] using
+      split_cut_value_restrictRows_eq_of_zero_off A b B ubar π0 x hubar.2
+  have hsplit_eq :
+      (rowRestrictedPolyhedron A b B)^(π, π0) = basic_split_cut_system A_B b_B π π0 := by
+    -- Use the basic split-cut system formula for the reindexed pure split.
+    rw [hPB_eq]
+    exact split_polyhedron_eq_basic_split_cut_system A_B b_B s
+  have hsystem :=
+    basic_split_cut_system_eq_ite_of_unique_multiplier
+      A_B b_B π π0 u_B huB_basic huB_unique
+  have hgap : (π0 : ℝ) < u_B ⬝ᵥ b_B ∧ u_B ⬝ᵥ b_B < (π0 : ℝ) + 1 := by
+    -- An inactive multiplier would make the split hull the whole row-restricted polyhedron.
+    by_contra hnot_gap
+    rw [if_neg hnot_gap] at hsystem
+    apply hproper
+    calc
+      (rowRestrictedPolyhedron A b B)^(π, π0) = basic_split_cut_system A_B b_B π π0 := hsplit_eq
+      _ = primal_feasible_region A_B b_B := hsystem
+      _ = rowRestrictedPolyhedron A b B := hPB_eq.symm
+  -- The active branch is the desired single halfspace; transport it back to the ambient rows.
+  rw [if_pos hgap] at hsystem
   calc
-    _ = Finset.sum (row_multiplier_support u).attach (fun i ↦ w i.1 * g i.1) := by
-          simpa using (Finset.equivFin (row_multiplier_support u)).symm.sum_comp
-            (fun i : {i // i ∈ row_multiplier_support u} ↦ w i.1 * g i.1)
-    _ = Finset.sum (row_multiplier_support u) (fun i : Fin m ↦ w i * g i) := by
-          simpa using
-            Finset.sum_attach (row_multiplier_support u) (fun i : Fin m ↦ w i * g i)
-    _ = Finset.sum Finset.univ (fun i : Fin m ↦ if u i ≠ 0 then w i * g i else 0) := by
-          rw [row_multiplier_support, Finset.sum_filter]
-    _ = Finset.sum Finset.univ (fun i : Fin m ↦ w i * g i) := by
-          refine Finset.sum_congr rfl ?_
-          intro i _hi
-          by_cases hiu : u i ≠ 0
-          · simp [hiu]
-          · have hi_support : i ∉ row_multiplier_support u := by
-              simp [row_multiplier_support, hiu]
-            simp [hiu, hw_zero i hi_support]
-    _ = Finset.sum Finset.univ (fun i : Fin m ↦ w i * g i) := by
-          rfl
+    (rowRestrictedPolyhedron A b B)^(π, π0) = basic_split_cut_system A_B b_B π π0 := hsplit_eq
+    _ = primal_feasible_region A_B b_B ∩
+        (split_cut_value A_B b_B u_B π0) ⁻¹' Set.Ici (1 : ℝ) := hsystem
+    _ = rowRestrictedPolyhedron A b B ∩
+        (split_cut_value A b ubar π0) ⁻¹' Set.Ici (1 : ℝ) := by
+      rw [← hPB_eq, hcut_eq]
+
+/-- For a row set `B` with unique supported multiplier `ubar` for `π` and a proper split hull,
+a point belongs to the hull exactly when it satisfies the selected row inequalities and
+the split-cut inequality defined by `ubar`. -/
+theorem mem_split_hull_rowRestrictedPolyhedron_iff
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (B : Finset (Fin m))
+    (π : Fin n → ℤ)
+    (π0 : ℤ)
+    (ubar : Fin m → ℝ)
+    (hubar : IsSupportedSplitRowMultiplier A π B ubar)
+    (hB : B ∈ splitBasisFamily A π)
+    (hproper : (rowRestrictedPolyhedron A b B)^(π, π0) ≠ rowRestrictedPolyhedron A b B)
+    (x : Fin n → ℝ) :
+    x ∈ (rowRestrictedPolyhedron A b B)^(π, π0) ↔
+      x ∈ rowRestrictedPolyhedron A b B ∧ 1 ≤ split_cut_value A b ubar π0 x := by
+  rw [split_hull_rowRestrictedPolyhedron_eq_inter_cut A b B π π0 ubar hubar hB hproper]
+  simp
 
 /-- For a nonempty feasible region `{x | A *ᵥ x ≤ b}`, its pure-integer split closure
 equals the intersection of the split closures obtained by restricting the inequalities
@@ -197,7 +363,7 @@ theorem split_closure_eq_iInter_rowRestrictedPolyhedron
           have huRow : u ᵥ* A = fun j : Fin n ↦ (π.1 j : ℝ) := hBasisData.2.1
           have huB_row :
               (u_B ᵥ* A_B) j = (u ᵥ* A) j := by
-            exact reindexedSupportDot_eq u u (fun i : Fin m ↦ A i j) hBasisData.2.2
+            exact dotProduct_restrictRows_eq_of_zero_off B u (fun i : Fin m ↦ A i j) hBasisData.2.2
           exact huB_row.trans (congrFun huRow j)
         · have hRows :
               LinearIndependent ℝ (fun i : {i // i ∈ B} ↦ rowSubmatrix A B i) := by
@@ -215,44 +381,12 @@ theorem split_closure_eq_iInter_rowRestrictedPolyhedron
           rw [RowMultiplierHasIndependentSupportRows, huB_support]
           exact hRows_reindexed.comp (fun i : {k // k ∈ (Finset.univ : Finset (Fin B.card))} ↦ i.1)
             (fun _ _ h => Subtype.ext h)
-      have huB_dot :
-          u_B ⬝ᵥ b_B = u ⬝ᵥ b := by
-        -- The restricted right-hand side is just the ambient one summed over the support of `u`.
-        change
-          (fun k : Fin B.card ↦ u (e.symm k).1) ⬝ᵥ (fun k : Fin B.card ↦ b (e.symm k).1) =
-            u ⬝ᵥ b
-        simpa [B, e] using
-          reindexedSupportDot_eq u u b (fun i hi ↦ hBasisData.2.2 i (by simpa [B] using hi))
+      have huB_dot : u_B ⬝ᵥ b_B = u ⬝ᵥ b :=
+        dotProduct_restrictRows_eq_of_zero_off B u b hBasisData.2.2
       have hcutRestricted :
           split_cut_value A_B b_B u_B s.π0 x =
-            split_cut_value A b u s.π0 x := by
-        -- Both normalized slack terms are unchanged by restricting to the actual support of `u`.
-        have hslack :
-            b_B - A_B *ᵥ x = fun k : Fin B.card ↦ (b - A *ᵥ x) ((e.symm k).1) := by
-          funext k
-          simp [b_B, A_B, e, rowSubvector, rowSubmatrix, Matrix.reindex_apply,
-            Matrix.mulVec, dotProduct]
-        have hpos_zero :
-            ∀ i : Fin m, i ∉ row_multiplier_support u → row_multiplier_pos u i = 0 := by
-          intro i hi
-          have hui : u i = 0 := hBasisData.2.2 i hi
-          simp [row_multiplier_pos, hui]
-        have hneg_zero :
-            ∀ i : Fin m, i ∉ row_multiplier_support u → row_multiplier_neg u i = 0 := by
-          intro i hi
-          have hui : u i = 0 := hBasisData.2.2 i hi
-          simp [row_multiplier_neg, hui]
-        have hpos_dot :
-            row_multiplier_pos u_B ⬝ᵥ (b_B - A_B *ᵥ x) =
-              row_multiplier_pos u ⬝ᵥ (b - A *ᵥ x) := by
-          rw [hslack]
-          exact reindexedSupportDot_eq u (row_multiplier_pos u) (b - A *ᵥ x) hpos_zero
-        have hneg_dot :
-            row_multiplier_neg u_B ⬝ᵥ (b_B - A_B *ᵥ x) =
-              row_multiplier_neg u ⬝ᵥ (b - A *ᵥ x) := by
-          rw [hslack]
-          exact reindexedSupportDot_eq u (row_multiplier_neg u) (b - A *ᵥ x) hneg_zero
-        simp [split_cut_value, hpos_dot, hneg_dot, huB_dot]
+            split_cut_value A b u s.π0 x :=
+        split_cut_value_restrictRows_eq_of_zero_off A b B u s.π0 x hBasisData.2.2
       have hcutB :
           1 ≤ split_cut_value A_B b_B u_B s.π0 x := by
         have hub_left_B : (s.π0 : ℝ) < u_B ⬝ᵥ b_B := by

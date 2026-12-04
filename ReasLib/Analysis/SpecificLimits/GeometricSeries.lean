@@ -824,3 +824,93 @@ theorem ReasLib.centeredGeometricSeries_summable_tsum
       (∑' n : ℕ, (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n)
           = 2 * (1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹ := hTsumAux
       _ = 1 / (1 - x) := hValueRewrite
+
+section
+
+open Filter
+open scoped Topology BigOperators
+
+noncomputable section
+
+namespace Real
+
+/-- For real `x` in `(-1, 1)`, the successor-indexed sum of `(n+1) * x^(n+1)` equals `x / (1 - x)^2`. -/
+lemma tsum_succ_mul_pow_succ {x : ℝ} (hx : x ∈ Set.Ioo (-1 : ℝ) 1) :
+    (∑' n : ℕ, (Nat.succ n : ℝ) * x ^ (Nat.succ n)) = x / (1 - x) ^ 2 := by
+  have hx' : -1 < x ∧ x < 1 := by simpa using hx
+  have hxabs : |x| < 1 := abs_lt.mpr hx'
+  have hr : ‖x‖ < 1 := by simpa [Real.norm_eq_abs] using hxabs
+  have hsum_geom : Summable (fun n : ℕ => x ^ n) :=
+    summable_geometric_of_abs_lt_one (by simpa using hxabs)
+  have hsum_n_mul : Summable (fun n : ℕ => (n : ℝ) * x ^ n) :=
+    (hasSum_coe_mul_geometric_of_norm_lt_one (𝕜 := ℝ)
+          (r := x) hr).summable
+  have htsum_nplus :
+      tsum (fun n : ℕ => ((n + 1 : ℝ) * x ^ n)) = 1 / (1 - x) ^ 2 := by
+    have htsum_add := hsum_n_mul.hasSum.add hsum_geom.hasSum
+    have hfun :
+        (fun n : ℕ => ((n + 1 : ℝ) * x ^ n)) =
+          fun n : ℕ => (n : ℝ) * x ^ n + x ^ n := by
+      funext n; ring
+    have htsum_add' :
+        tsum (fun n : ℕ => (n : ℝ) * x ^ n + x ^ n) =
+          tsum (fun n : ℕ => (n : ℝ) * x ^ n) +
+            tsum (fun n : ℕ => x ^ n) := htsum_add.tsum_eq
+    have htsum_n_mul :
+        tsum (fun n : ℕ => (n : ℝ) * x ^ n) = x / (1 - x) ^ 2 := by
+      simpa using
+        (tsum_coe_mul_geometric_of_norm_lt_one (𝕜 := ℝ)
+          (r := x) hr)
+    have htsum_geom :
+        tsum (fun n : ℕ => x ^ n) = 1 / (1 - x) := by
+      simpa using
+        (tsum_geometric_of_abs_lt_one (r := x) (by simpa using hxabs))
+    have hx1 : (1 - x) ≠ 0 := by
+      have hxlt : x < 1 := hx'.2
+      linarith
+    have hfrac : (1 : ℝ) / (1 - x) = (1 - x) / (1 - x) ^ 2 := by
+      field_simp [hx1]
+    calc
+      tsum (fun n : ℕ => ((n + 1 : ℝ) * x ^ n))
+          = tsum (fun n : ℕ => (n : ℝ) * x ^ n + x ^ n) := by
+              simp [hfun]
+      _ = tsum (fun n : ℕ => (n : ℝ) * x ^ n) +
+            tsum (fun n : ℕ => x ^ n) := htsum_add'
+      _ = x / (1 - x) ^ 2 + 1 / (1 - x) := by
+            simp [htsum_n_mul, htsum_geom]
+      _ = 1 / (1 - x) ^ 2 := by
+            calc
+              x / (1 - x) ^ 2 + 1 / (1 - x)
+                  = x / (1 - x) ^ 2 + (1 - x) / (1 - x) ^ 2 := by
+                      simp [hfrac]
+              _ = (x + (1 - x)) / (1 - x) ^ 2 := by ring
+              _ = 1 / (1 - x) ^ 2 := by ring
+  have hfun :
+      (fun n : ℕ => (Nat.succ n : ℝ) * x ^ (Nat.succ n)) =
+        fun n : ℕ => x * ((n + 1 : ℝ) * x ^ n) := by
+    funext n
+    calc
+      (Nat.succ n : ℝ) * x ^ (Nat.succ n)
+          = (n + 1 : ℝ) * (x ^ n * x) := by
+              simp [Nat.succ_eq_add_one, pow_succ]
+      _ = x * ((n + 1 : ℝ) * x ^ n) := by ring
+  have htsum_mul :
+      tsum (fun n : ℕ => x * ((n + 1 : ℝ) * x ^ n)) =
+        x * tsum (fun n : ℕ => ((n + 1 : ℝ) * x ^ n)) := by
+    simpa using
+      (tsum_mul_left (a := x) (f := fun n : ℕ => ((n + 1 : ℝ) * x ^ n)))
+  calc
+    (∑' n : ℕ, (Nat.succ n : ℝ) * x ^ (Nat.succ n))
+        = tsum (fun n : ℕ => x * ((n + 1 : ℝ) * x ^ n)) := by
+            refine tsum_congr ?_
+            intro n
+            exact congrArg (fun f => f n) hfun
+    _ = x * tsum (fun n : ℕ => ((n + 1 : ℝ) * x ^ n)) := htsum_mul
+    _ = x * (1 / (1 - x) ^ 2) := by simp [htsum_nplus]
+    _ = x / (1 - x) ^ 2 := by simp [div_eq_mul_inv]
+
+end Real
+
+end
+
+end

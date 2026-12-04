@@ -11,6 +11,8 @@ public import ReasLib.Data.EReal.SMul
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 @[expose] public section
 
@@ -788,3 +790,120 @@ lemma posHom_of_inf_section_of_cone {X : Type*} [MulAction ℝ X] {F : Set (X ×
   change sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (t • x, μ) ∈ F}) =
     t • sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (x, μ) ∈ F})
   rw [hfiber, EReal.real_smul_def, sInf_image_real_smul ht]
+
+/-- For `ε > 0`, there is a point in `C` whose translate is `ε`-close above the infimum. -/
+private lemma exists_mem_lt_sInf_image_add {E : Type*} [AddCommMonoid E] {f : (E) → Real} {C : Set (E)}
+    (hCne : C.Nonempty) (x : E) {ε : Real} (hε : 0 < ε) :
+    ∃ y ∈ C, f (y + x) < sInf (f '' ((fun y => y + x) '' C)) + ε := by
+  classical
+  set S : Set Real := f '' ((fun y => y + x) '' C)
+  have hSne : S.Nonempty := by
+    exact (hCne.image (fun y => y + x)).image f
+  rcases Real.lt_sInf_add_pos (s := S) hSne hε with ⟨v, hvS, hvlt⟩
+  rcases hvS with ⟨u, hu, rfl⟩
+  rcases hu with ⟨y, hyC, rfl⟩
+  refine ⟨y, hyC, ?_⟩
+  simpa [S] using hvlt
+
+/-- The pointwise infimum of translates of a convex function over a nonempty convex set
+is convex when each translated set of values is bounded below. -/
+lemma convexOn_sInf_image_add_of_bddBelow {E : Type*} [AddCommMonoid E] [Module ℝ E] {f : (E) → Real}
+    (hf : ConvexOn ℝ (Set.univ : Set (E)) f) {C : Set (E)}
+    (hCne : C.Nonempty) (hCconv : Convex ℝ C)
+    (hbdd : ∀ x, BddBelow (f '' ((fun y => y + x) '' C))) :
+    ConvexOn ℝ (Set.univ : Set (E))
+      (fun x => sInf (f '' ((fun y => y + x) '' C))) := by
+  refine ⟨convex_univ, ?_⟩
+  intro x1 _ x2 _ a b ha hb hab
+  -- Use an `ε`-approximation argument at `x1` and `x2`.
+  refine le_of_forall_pos_lt_add ?_
+  intro ε hε
+  have hε2 : 0 < ε / 2 := half_pos hε
+  rcases exists_mem_lt_sInf_image_add (f := f) (C := C) hCne x1 hε2 with ⟨y1, hy1C, hy1lt⟩
+  rcases exists_mem_lt_sInf_image_add (f := f) (C := C) hCne x2 hε2 with ⟨y2, hy2C, hy2lt⟩
+  set y : E := a • y1 + b • y2
+  have hyC : y ∈ C := hCconv hy1C hy2C ha hb hab
+  set z : E := a • x1 + b • x2
+  have hyz :
+      y + z = a • (y1 + x1) + b • (y2 + x2) := by
+    simp only [y, z, smul_add]
+    ac_rfl
+  have hzmem :
+      f (y + z) ∈ f '' ((fun t => t + z) '' C) := by
+    refine ⟨y + z, ?_, rfl⟩
+    exact ⟨y, hyC, rfl⟩
+  have hsz_le : sInf (f '' ((fun t => t + z) '' C)) ≤ f (y + z) :=
+    csInf_le (hbdd z) hzmem
+  have hf_le :
+      f (y + z) ≤ a * f (y1 + x1) + b * f (y2 + x2) := by
+    have hf' :=
+      hf.2 (by trivial : y1 + x1 ∈ (Set.univ : Set (E)))
+        (by trivial : y2 + x2 ∈ (Set.univ : Set (E))) ha hb hab
+    -- Rewrite `y + z` into the required convex combination and scalar actions as multiplication.
+    simpa [hyz, smul_eq_mul] using hf'
+  have hz_le :
+      sInf (f '' ((fun t => t + z) '' C)) ≤ a * f (y1 + x1) + b * f (y2 + x2) :=
+    le_trans hsz_le hf_le
+  have hx1le : f (y1 + x1) ≤ sInf (f '' ((fun t => t + x1) '' C)) + ε / 2 :=
+    le_of_lt hy1lt
+  have hx2le : f (y2 + x2) ≤ sInf (f '' ((fun t => t + x2) '' C)) + ε / 2 :=
+    le_of_lt hy2lt
+  have hmul1 :
+      a * f (y1 + x1) ≤ a * (sInf (f '' ((fun t => t + x1) '' C)) + ε / 2) :=
+    mul_le_mul_of_nonneg_left hx1le ha
+  have hmul2 :
+      b * f (y2 + x2) ≤ b * (sInf (f '' ((fun t => t + x2) '' C)) + ε / 2) :=
+    mul_le_mul_of_nonneg_left hx2le hb
+  have hadd :
+      a * f (y1 + x1) + b * f (y2 + x2) ≤
+        a * (sInf (f '' ((fun t => t + x1) '' C)) + ε / 2) +
+          b * (sInf (f '' ((fun t => t + x2) '' C)) + ε / 2) :=
+    add_le_add hmul1 hmul2
+  have hεbound :
+      a * (sInf (f '' ((fun t => t + x1) '' C)) + ε / 2) +
+          b * (sInf (f '' ((fun t => t + x2) '' C)) + ε / 2) =
+        (a * sInf (f '' ((fun t => t + x1) '' C)) +
+            b * sInf (f '' ((fun t => t + x2) '' C))) +
+          ε / 2 := by
+    -- Expand and use `a + b = 1`.
+    calc
+      a * (sInf (f '' ((fun t => t + x1) '' C)) + ε / 2) +
+          b * (sInf (f '' ((fun t => t + x2) '' C)) + ε / 2) =
+          (a * sInf (f '' ((fun t => t + x1) '' C)) +
+              b * sInf (f '' ((fun t => t + x2) '' C))) +
+            (a + b) * (ε / 2) := by
+            ring
+      _ = (a * sInf (f '' ((fun t => t + x1) '' C)) +
+              b * sInf (f '' ((fun t => t + x2) '' C))) +
+            ε / 2 := by
+            simp [hab]
+  have hz_le' :
+      sInf (f '' ((fun t => t + z) '' C)) ≤
+        (a * sInf (f '' ((fun t => t + x1) '' C)) + b * sInf (f '' ((fun t => t + x2) '' C))) +
+          ε / 2 := by
+    have := le_trans hz_le (le_trans hadd (le_of_eq hεbound))
+    simpa using this
+  have hlt :
+      (a * sInf (f '' ((fun t => t + x1) '' C)) + b * sInf (f '' ((fun t => t + x2) '' C))) +
+          ε / 2 <
+        (a * sInf (f '' ((fun t => t + x1) '' C)) + b * sInf (f '' ((fun t => t + x2) '' C))) +
+          ε := by
+    -- `ε/2 < ε` since `ε > 0`.
+    have hhalf : ε / 2 < ε := by linarith
+    exact add_lt_add_right hhalf
+      (a * sInf (f '' ((fun t => t + x1) '' C)) + b * sInf (f '' ((fun t => t + x2) '' C)))
+  exact lt_of_le_of_lt hz_le' hlt
+
+
+/-- In a finite-dimensional real normed space, taking the infimum of an everywhere convex
+real-valued function on translates of a fixed nonempty convex set gives a convex and
+continuous function if the values on each translate are bounded below. -/
+theorem convexOn_continuous_sInf_image_add {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {C : Set E}
+    (hCne : C.Nonempty) (hCconv : Convex ℝ C)
+    (hbdd : ∀ x, BddBelow (f '' ((fun y => y + x) '' C))) :
+    (let h : E → ℝ := fun x => sInf (f '' ((fun y => y + x) '' C))
+    ConvexOn ℝ Set.univ h ∧ Continuous h) := by
+  have hh := convexOn_sInf_image_add_of_bddBelow hf hCne hCconv hbdd
+  exact ⟨hh, continuousOn_univ.mp (ConvexOn.continuousOn isOpen_univ hh)⟩

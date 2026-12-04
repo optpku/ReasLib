@@ -44,6 +44,19 @@ all `u : E`. -/
 public lemma infimal_convolution_apply (h1 h2 : E → EReal) (x : E) :
     (h1 □ h2) x = ⨅ u : E, h1 u + h2 (x - u) := rfl
 
+/-- At a point where the infimal convolution is `⊤`, the decomposition with second
+summand zero attains the infimum. -/
+theorem infimal_convolution.exists_minimizer_of_eq_top
+    {f g : E → EReal} {x : E} (htop : infimal_convolution f g x = ⊤) :
+    ∃ y : E, infimal_convolution f g x = f (x - y) + g y := by
+  have hle : infimal_convolution f g x ≤ f x + g 0 := by
+    change (⨅ u : E, f u + g (x - u)) ≤ f x + g 0
+    simpa only [sub_self] using (iInf_le (fun u => f u + g (x - u)) x)
+  rw [htop] at hle
+  refine ⟨0, ?_⟩
+  rw [sub_zero, htop]
+  exact (top_unique hle).symm
+
 namespace ERealFunction.infimalConvolution
 
 /-- For functions taking values strictly above `⊥`, infimal convolution is exact at `x`
@@ -368,6 +381,34 @@ lemma infimal_convolution_eq_sInf_param (f g : X → EReal) (x : X) :
 
 end
 
+/-- The infimal convolution of the extended indicator of `-C` with a bottom-free
+function `f` is the infimum of `f` over the translate `C + x` at each point `x`. -/
+theorem infimal_convolution_extendedIndicator_neg_eq_sInf_translate
+    {X : Type*} [AddCommGroup X] {f : X → EReal} {C : Set X}
+    (hbot : ∀ y, f y ≠ ⊥) (x : X) :
+    infimal_convolution (extendedIndicator (-C)) f x =
+      sInf {r : EReal | ∃ y ∈ Set.image (fun c => c + x) C, r = f y} := by
+  trans sInf {r : EReal | ∃ y, r = f y + extendedIndicator (-C) (x - y)}
+  · exact infimal_convolution_eq_sInf_param (extendedIndicator (-C)) f x
+  · apply le_antisymm
+    · apply le_sInf
+      rintro r ⟨_, ⟨c, hc, rfl⟩, rfl⟩
+      apply sInf_le
+      have hmem : x - (c + x) ∈ -C := by
+        change -(x - (c + x)) ∈ C
+        rwa [neg_sub, add_sub_cancel_right]
+      exact ⟨c + x, by rw [extendedIndicator_of_mem hmem, add_zero]⟩
+    · apply le_sInf
+      rintro r ⟨y, rfl⟩
+      by_cases hy : x - y ∈ -C
+      · have hyC : y - x ∈ C := by
+          change -(x - y) ∈ C at hy
+          simpa only [neg_sub] using hy
+        rw [extendedIndicator_of_mem hy, add_zero]
+        exact sInf_le ⟨y, ⟨y - x, hyC, sub_add_cancel y x⟩, rfl⟩
+      · rw [extendedIndicator_of_not_mem hy, EReal.add_top_of_ne_bot (hbot y)]
+        exact le_top
+
 /-- Finite-family infimal convolution is the infimum of sums of the values
 `f i (u i)` over all indexed decompositions `u` whose sum is `x`. -/
 noncomputable def infimalConvolutionFamily {ι X : Type*} [Fintype ι] [AddCommMonoid X]
@@ -381,6 +422,176 @@ lemma infimalConvolutionFamily_apply {ι X : Type*} [Fintype ι] [AddCommMonoid 
     infimalConvolutionFamily f x =
       sInf {z : EReal | ∃ u : ι → X, Finset.univ.sum u = x ∧ z = Finset.univ.sum (fun i => f i (u i))} :=
   rfl
+
+/-- A nonzero target cannot be written as a sum over an empty index type. -/
+private lemma no_split_of_isEmpty_of_ne_zero {ι X : Type*} [Fintype ι] [IsEmpty ι]
+    [AddCommMonoid X] {x : X} (hx : x ≠ 0) :
+    ¬ ∃ u : ι → X, (∑ i, u i) = x := by
+  rintro ⟨u, hu⟩
+  exact hx (by simpa using hu.symm)
+
+/-- The infimal convolution of an empty finite family is the extended indicator of zero. -/
+theorem infimalConvolutionFamily_eq_indicator_of_isEmpty
+    {ι X : Type*} [Fintype ι] [IsEmpty ι] [AddCommMonoid X] (f : ι → X → EReal) :
+    infimalConvolutionFamily f = extendedIndicator ({0} : Set X) := by
+  funext x
+  rw [infimalConvolutionFamily_apply]
+  by_cases hx : x = 0
+  · subst x
+    rw [extendedIndicator_of_mem (Set.mem_singleton (0 : X))]
+    apply le_antisymm
+    · exact sInf_le ⟨fun _ => 0, by simp, by simp⟩
+    · apply le_sInf
+      rintro z ⟨u, _, rfl⟩
+      simp
+  · rw [extendedIndicator_of_not_mem (fun h => hx (Set.mem_singleton_iff.mp h))]
+    apply top_unique
+    apply le_sInf
+    rintro z ⟨u, hu, _⟩
+    exact (no_split_of_isEmpty_of_ne_zero hx ⟨u, hu⟩).elim
+
+/-- An empty finite family's infimal convolution has value `⊤` away from zero. -/
+theorem infimalConvolutionFamily_eq_top_of_isEmpty_of_ne_zero
+    {ι X : Type*} [Fintype ι] [IsEmpty ι] [AddCommMonoid X]
+    (f : ι → X → EReal) {x : X} (hx : x ≠ 0) :
+    infimalConvolutionFamily f x = ⊤ := by
+  rw [infimalConvolutionFamily_eq_indicator_of_isEmpty f]
+  exact extendedIndicator_of_not_mem (fun h => hx (Set.mem_singleton_iff.mp h))
+
+/-- The infimum of an empty finite family has an attaining split exactly at zero. -/
+theorem infimalConvolutionFamily_attains_iff_of_isEmpty
+    {ι X : Type*} [Fintype ι] [IsEmpty ι] [AddCommMonoid X]
+    (f : ι → X → EReal) (x : X) :
+    (∃ u : ι → X, (∑ i, u i) = x ∧ infimalConvolutionFamily f x = ∑ i, f i (u i)) ↔
+      x = 0 := by
+  constructor
+  · rintro ⟨u, hu, _⟩
+    simpa using hu.symm
+  · rintro rfl
+    refine ⟨fun _ => 0, by simp, ?_⟩
+    rw [infimalConvolutionFamily_eq_indicator_of_isEmpty f]
+    simp
+
+/-- A positive-dimensional real coordinate space contains a nonzero vector. -/
+private lemma exists_ne_zero_coordinate_vector
+    {n : ℕ} (hn : 0 < n) :
+    ∃ xStar : Fin n → ℝ, xStar ≠ 0 := by
+  classical
+  let i : Fin n := ⟨0, hn⟩
+  refine ⟨Pi.single i 1, ?_⟩
+  intro h
+  have hi := congrFun h i
+  simpa using hi
+
+/-- An empty sum cannot decompose every vector in positive dimension. -/
+private lemma not_forall_exists_empty_split
+    {n : ℕ} (hn : 0 < n) :
+    ¬ (∀ xStar : Fin n → ℝ,
+        ∃ xStarFamily : Fin 0 → Fin n → ℝ, (∑ i, xStarFamily i) = xStar) := by
+  intro hall
+  obtain ⟨x, hx⟩ := exists_ne_zero_coordinate_vector hn
+  exact no_split_of_isEmpty_of_ne_zero hx (hall x)
+
+/-- The infimal convolution of an empty family cannot attain at every vector in
+a positive-dimensional real coordinate space. -/
+private lemma not_forall_attains_empty_family
+    {n : ℕ} (hn : 0 < n) (g : Fin 0 → (Fin n → ℝ) → EReal) :
+    ¬ (∀ xStar : Fin n → ℝ,
+        ∃ xStarFamily : Fin 0 → Fin n → ℝ,
+          (∑ i, xStarFamily i) = xStar ∧
+            infimalConvolutionFamily g xStar =
+              ∑ i, g i (xStarFamily i)) := by
+  intro hall
+  apply not_forall_exists_empty_split hn
+  intro x
+  obtain ⟨u, hu, _⟩ := hall x
+  exact ⟨u, hu⟩
+
+/-- For an empty family in positive dimension there is a vector without an attaining split. -/
+private lemma exists_nonattaining_empty_family
+    {n : ℕ} (hn : 0 < n) (g : Fin 0 → (Fin n → ℝ) → EReal) :
+    ∃ xStar : Fin n → ℝ,
+      ¬ ∃ xStarFamily : Fin 0 → Fin n → ℝ,
+        (∑ i, xStarFamily i) = xStar ∧
+          infimalConvolutionFamily g xStar =
+            ∑ i, g i (xStarFamily i) := by
+  obtain ⟨x, hx⟩ := exists_ne_zero_coordinate_vector hn
+  exact ⟨x, fun h => hx ((infimalConvolutionFamily_attains_iff_of_isEmpty g x).mp h)⟩
+
+/-- The alternative between value `⊤` and an attaining split gives a split at
+every point whose infimal-convolution value is below `⊤`. -/
+private lemma attains_of_ne_top_of_top_or_attains
+    {n m : ℕ} (g : Fin m → (Fin n → ℝ) → EReal) (xStar : Fin n → ℝ)
+    (hTopOrAttained :
+      infimalConvolutionFamily g xStar = ⊤ ∨
+        ∃ xStarFamily : Fin m → Fin n → ℝ,
+          (∑ i, xStarFamily i) = xStar ∧
+            (∑ i, g i (xStarFamily i)) = infimalConvolutionFamily g xStar)
+    (htop : infimalConvolutionFamily g xStar ≠ (⊤ : EReal)) :
+    ∃ xStarFamily : Fin m → Fin n → ℝ,
+      (∑ i, xStarFamily i) = xStar ∧
+        infimalConvolutionFamily g xStar = ∑ i, g i (xStarFamily i) := by
+  rcases hTopOrAttained with htopEq | hAttained
+  · exact (htop htopEq).elim
+  · rcases hAttained with ⟨xStarFamily, hsum, hval⟩
+    refine ⟨xStarFamily, hsum, ?_⟩
+    simpa using hval.symm
+
+/-- A head vector and a tail split assemble into a full split, with objective
+equal to the sum of the head value and the tail objective. -/
+private lemma exists_split_succ_of_head_tail {k : ℕ} {X : Type*} [AddCommMonoid X]
+    (f : Fin (k + 1) → X → EReal) {x u v : X} (tail : Fin k → X)
+    (huv : u + v = x) (htail : (∑ j, tail j) = v) :
+    ∃ w : Fin (k + 1) → X, (∑ i, w i) = x ∧
+      (∑ i, f i (w i)) = f 0 u + ∑ j : Fin k, f j.succ (tail j) := by
+  refine ⟨Fin.cases u tail, ?_, ?_⟩
+  · simpa only [Fin.sum_univ_succ, Fin.cases_zero, Fin.cases_succ, htail] using huv
+  · rw [Fin.sum_univ_succ]
+    simp only [Fin.cases_zero, Fin.cases_succ]
+
+/-- The binary infimal convolution of a head function and the finite convolution
+of the tail is bounded above by the full finite-family infimal convolution. -/
+theorem infimal_convolution_le_family_succ {k : ℕ} {X : Type*} [AddCommGroup X]
+    (f : Fin (k + 1) → X → EReal) (x : X) :
+    (f 0 □ infimalConvolutionFamily (fun j : Fin k => f j.succ)) x ≤
+      infimalConvolutionFamily f x := by
+  rw [infimal_convolution_eq_sInf_add, infimalConvolutionFamily_apply f x]
+  refine le_sInf ?_
+  rintro _ ⟨w, hw, rfl⟩
+  let v := ∑ j : Fin k, w j.succ
+  have huv : w 0 + v = x := (Fin.sum_univ_succ w).symm.trans hw
+  have htail : infimalConvolutionFamily (fun j : Fin k => f j.succ) v ≤
+      ∑ j : Fin k, f j.succ (w j.succ) :=
+    sInf_le ⟨fun j => w j.succ, rfl, rfl⟩
+  obtain ⟨u, _, hvalue⟩ :=
+    exists_split_succ_of_head_tail f (fun j => w j.succ) huv rfl
+  have hsums : (∑ i, f i (u i)) = ∑ i, f i (w i) := by
+    rw [hvalue, Fin.sum_univ_succ (f := fun i => f i (w i))]
+  refine le_trans (b := f 0 (w 0) + infimalConvolutionFamily (fun j : Fin k => f j.succ) v) ?_ ?_
+  · exact sInf_le ⟨w 0, v, huv, rfl⟩
+  · rw [← hsums, hvalue]
+    exact add_le_add_right htail _
+
+/-- If a finite family has a nonempty index type and its infimal convolution at `x`
+equals `⊤`, there is a decomposition of `x` whose sum of function values equals `⊤`. -/
+lemma infimalConvolutionFamily_attains_of_eq_top {ι X : Type*} [Fintype ι] [AddCommMonoid X]
+    (hι : Nonempty ι) {f : ι → X → EReal} (x : X)
+    (htop : infimalConvolutionFamily f x = ⊤) :
+    ∃ u : ι → X, Finset.univ.sum u = x ∧
+      infimalConvolutionFamily f x = Finset.univ.sum (fun i => f i (u i)) := by
+  classical
+  obtain ⟨i₀⟩ := hι
+  let u : ι → X := fun i => if i = i₀ then x else 0
+  have hsum : Finset.univ.sum u = x := by
+    calc
+      Finset.univ.sum u = u i₀ := Finset.sum_eq_single i₀
+        (fun i _ hi => if_neg hi) (by simp)
+      _ = x := by simp [u]
+  refine ⟨u, hsum, le_antisymm ?_ ?_⟩
+  · rw [infimalConvolutionFamily_apply]
+    exact sInf_le ⟨u, hsum, rfl⟩
+  · rw [htop]
+    exact le_top
 
 /-- The finite-family convolution on `Fin 2` agrees with binary infimal
 convolution, with `f` at index zero and `g` at index one. -/

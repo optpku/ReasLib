@@ -99,3 +99,26 @@ theorem recessionCone_eq_inner_ge_zero {ι : Type*} (I : Set ι)
       have hnonneg : 0 ≤ t * ⟪y, b i⟫ := mul_nonneg ht hy_i
       linarith
     simpa [inner_add_smul_eq] using hsum
+
+/-- The recession cone of a nonempty set defined by indexed linear upper bounds consists of the
+directions on which every defining linear functional is nonpositive. -/
+theorem Set.rayRecessionCone_eq_of_linear_le
+    {F : Type*} [AddCommGroup F] [Module ℝ F] {ι : Type*}
+    (ℓ : ι → F →ₗ[ℝ] ℝ) (b : ι → ℝ) (hC : {x : F | ∀ i, ℓ i x ≤ b i}.Nonempty) :
+    Set.rayRecessionCone ℝ {x : F | ∀ i, ℓ i x ≤ b i} = {y : F | ∀ i, ℓ i y ≤ 0} := by
+  obtain ⟨x₀, hx₀⟩ := hC
+  ext y
+  constructor
+  · intro hy i
+    have hs : 0 ≤ -(ℓ i y) := by
+      apply nonneg_of_forall_add_smul_ge (a := -(ℓ i x₀)) (c := -(b i))
+      intro t ht
+      have hstep := Set.mem_rayRecessionCone_iff.mp hy hx₀ t ht
+      have hi : ℓ i (x₀ + t • y) ≤ b i := hstep i
+      rw [map_add, map_smul, smul_eq_mul] at hi
+      linarith only [hi]
+    exact neg_nonneg.mp hs
+  · intro hy
+    refine Set.mem_rayRecessionCone_iff.mpr fun x hx t ht i => ?_
+    rw [map_add, map_smul, smul_eq_mul]
+    exact add_le_of_le_of_nonpos (hx i) (mul_nonpos_of_nonneg_of_nonpos ht (hy i))

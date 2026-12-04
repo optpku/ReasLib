@@ -17,6 +17,38 @@ theorem mulVec_injective_iff_rank_eq_card {K ι κ : Type*} [Field K] [Fintype �
     ← Matrix.rank_eq_finrank_span_cols]
   exact eq_comm
 
+/-- A finite matrix has linearly independent columns exactly
+when the number of columns equals its rank. -/
+lemma linearIndependent_col_iff_card_eq_rank {R : Type*} [Field R] {m n : Type*} [Fintype n]
+    (A : Matrix m n R) :
+    LinearIndependent R A.col ↔ Fintype.card n = A.rank := by
+  -- Rewrite column independence into the standard finrank-of-span formula once and for all.
+  rw [linearIndependent_iff_card_eq_finrank_span, Matrix.rank_eq_finrank_span_cols, Set.finrank]
+
+/-- Deleting rows that are identically zero outside a chosen set
+does not change the matrix rank. -/
+lemma rank_submatrix_rows_eq_of_zero_outside {K : Type*} [Field K] {m n : Type*}
+    [Finite m] [Fintype n] (A : Matrix m n K) (S : Set m)
+    (hzero : ∀ i, i ∉ S → A.row i = 0) :
+    (A.submatrix (Subtype.val : ↥S → m) id).rank = A.rank := by
+  have hspan_eq :
+      Submodule.span K (Set.range (A.submatrix (Subtype.val : ↥S → m) id).row) =
+        Submodule.span K (Set.range A.row) := by
+    apply le_antisymm
+    · refine Submodule.span_le.2 ?_
+      rintro _ ⟨i, rfl⟩
+      exact Submodule.subset_span ⟨i.1, rfl⟩
+    · refine Submodule.span_le.2 ?_
+      rintro _ ⟨i, rfl⟩
+      by_cases hi : i ∈ S
+      · exact Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
+      · have hrow_zero : A.row i = 0 := hzero i hi
+        simpa [hrow_zero] using
+          (Submodule.zero_mem
+            (Submodule.span K (Set.range (A.submatrix (Subtype.val : ↥S → m) id).row)))
+  -- Once the row spans agree, the two rank computations are literally the same finrank.
+  rw [Matrix.rank_eq_finrank_span_row, Matrix.rank_eq_finrank_span_row, hspan_eq]
+
 end Matrix
 
 universe u v w

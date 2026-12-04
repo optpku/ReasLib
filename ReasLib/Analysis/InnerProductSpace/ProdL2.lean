@@ -1,4 +1,6 @@
 module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 public section
@@ -20,7 +22,7 @@ namespace L2Prod
   WithLp.normedAddCommGroupToProd 2 E F
 
 /-- The normed-space structure on a raw product transported from its `L²` model. -/
-@[reducible] noncomputable def normedSpaceToProd (E F R : Type*)
+@[expose, reducible] noncomputable def normedSpaceToProd (E F R : Type*)
     [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
     [NormedField R] [NormedSpace R E] [NormedSpace R F] :
     let _ := seminormedAddCommGroupToProd E F
@@ -31,7 +33,7 @@ namespace L2Prod
   exact WithLp.normedSpaceSeminormedAddCommGroupToProd 2 E F (R := R)
 
 /-- The real inner-product structure on a raw product transported from its `L²` model. -/
-@[reducible] noncomputable def innerProductSpaceToProd (E F : Type*)
+@[expose, reducible] noncomputable def innerProductSpaceToProd (E F : Type*)
     [NormedAddCommGroup E] [NormedAddCommGroup F]
     [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] :
     let _ := seminormedAddCommGroupToProd E F
@@ -73,6 +75,18 @@ namespace L2Prod
   -- Local instance justification (defeq pin): completeness is for the transported product topology.
   letI := seminormedAddCommGroupToProd E F
   infer_instance
+
+/-- The coordinate map to `WithLp 2 (E × F)` is a real linear isometry when the raw
+product carries the transported `L²` norm. -/
+@[expose] noncomputable def toLpLinearIsometryEquiv (E F : Type*)
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] :
+    @LinearIsometryEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _ (E × F) (WithLp 2 (E × F))
+      (seminormedAddCommGroupToProd E F) _ Prod.instModule _ :=
+  @LinearIsometryEquiv.mk ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _ (E × F) (WithLp 2 (E × F))
+    (seminormedAddCommGroupToProd E F) _ Prod.instModule _
+    (WithLp.linearEquiv 2 ℝ (E × F)).symm
+    (fun x ↦ (WithLp.norm_seminormedAddCommGroupToProd 2 E F x).symm)
 
 end L2Prod
 
@@ -150,3 +164,25 @@ theorem inner_mk {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   simp only [mk, WithLp.prod_inner_apply, Real.inner_apply]
 
 end HilbertProd2
+
+/-- Reflecting the first factor of an L² product in either argument gives the
+same real inner product. -/
+theorem WithLp.inner_neg_fst {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] (p q : WithLp 2 (E × F)) :
+    ⟪WithLp.toLp 2 (-(WithLp.ofLp p).1, (WithLp.ofLp p).2), q⟫_ℝ =
+      ⟪p, WithLp.toLp 2 (-(WithLp.ofLp q).1, (WithLp.ofLp q).2)⟫_ℝ := by
+  simp [WithLp.prod_inner_apply, inner_neg_left, inner_neg_right]
+
+/-- Negating the Euclidean coordinate of the L² product with the real line is an involution. -/
+lemma signflip_H2_involutive {n : ℕ} :
+    let E₂ := EuclideanSpace ℝ (Fin n)
+    let H₂ := WithLp 2 (E₂ × ℝ)
+    let σ₂ : H₂ → H₂ := fun p => WithLp.toLp 2 (- (WithLp.ofLp p).1, (WithLp.ofLp p).2)
+    ∀ p : H₂, σ₂ (σ₂ p) = p := by
+  dsimp
+  intro p
+  cases p with
+  | toLp p =>
+      cases p with
+      | mk x μ =>
+          simp

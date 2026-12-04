@@ -10,7 +10,7 @@ public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 public import ReasLib.Analysis.Normed.Convex
 public import ReasLib.Analysis.Series.SummationByParts
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Algorithms.ADMM.EnergyConvergence
 public import ReasLib.Optimization.Algorithms.ADMM.PotentialDescent
 public import ReasLib.Optimization.Algorithms.ADMM.Scheme

@@ -90,3 +90,14 @@ lemma linealitySubmodule_le_direction_of_nonempty_set {S : Set E} (hS_nonempty :
     AffineSubspace.vsub_mem_direction
       (subset_affineSpan ℝ S hx0_add) (subset_affineSpan ℝ S hx0S)
   simpa [vsub_eq_sub, add_comm x0] using hdir
+
+/-- The recession cone of a real submodule is the submodule itself. -/
+theorem Submodule.rayRecessionCone_coe (L : Submodule ℝ E) :
+    Set.rayRecessionCone ℝ (L : Set E) = (L : Set E) := by
+  ext y
+  rw [Set.mem_rayRecessionCone_iff]
+  constructor
+  · intro hy
+    simpa using hy L.zero_mem 1 zero_le_one
+  · intro hy x hx t _
+    exact L.add_mem hx (L.smul_mem t hy)

@@ -4,8 +4,13 @@ public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Util.Notation3
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Data.Fintype.Defs
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
 @[expose] public section
+
+open scoped BigOperators
 
 noncomputable section
 
@@ -133,3 +138,10 @@ theorem block_coordinate_update_affine_combination
   · simp only [block_coordinate_update_apply_ne _ _ hji, ← add_smul, hab, one_smul]
 
 end
+
+/-- Summing a single-coordinate additive update increases the total by the displacement. -/
+theorem sum_block_coordinate_update
+    {ι A : Type*} [Fintype ι] [AddCommMonoid A] (w : ι → A) (i : ι) (d : A) :
+    (∑ j, block_coordinate_update w i d j) = (∑ j, w j) + d := by
+  classical
+  simp [block_coordinate_update, Finset.sum_add_distrib]

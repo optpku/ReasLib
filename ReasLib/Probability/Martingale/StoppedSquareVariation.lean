@@ -4,6 +4,7 @@ public import ReasLib.Probability.Martingale.SquareVariation
 public import ReasLib.Probability.Martingale.OptionalStopping
 public import ReasLib.MeasureTheory.Function.LpConvergence
 import ReasLib.MeasureTheory.Function.L2
+public import Mathlib.Probability.Process.HittingTime
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
@@ -14,6 +15,82 @@ public section
 
 open Filter ProbabilityTheory
 open scoped ENNReal ProbabilityTheory Topology
+
+namespace ProbabilityTheory
+
+open MeasureTheory
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
+variable {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → ℝ}
+
+/-- The first index `n` at which the square variation at time `n + 1` reaches the natural
+threshold `K`. The search starts at zero and returns `⊤` if the threshold is never reached. -/
+@[expose]
+noncomputable def squareVariationHit (K : ℕ) : Ω → ℕ∞ :=
+  hittingAfter (fun n ω ↦ ⟨X⟩[ℱ, μ] (n + 1) ω) (Set.Ici (K : ℝ)) 0
+
+/-- The first threshold hit of the shifted square variation is a stopping time for `ℱ`. -/
+theorem isStoppingTime_squareVariationHit (K : ℕ) :
+    IsStoppingTime ℱ (squareVariationHit (X := X) (ℱ := ℱ) (μ := μ) K) := by
+  have hadapt : Adapted ℱ (fun n ω ↦ ⟨X⟩[ℱ, μ] (n + 1) ω) := by
+    intro n
+    exact ((squareVariation_predictable (X := X) (ℱ := ℱ) (μ := μ)).measurable_add_one n).measurable
+  simpa [squareVariationHit] using
+    hadapt.isStoppingTime_hittingAfter (s := Set.Ici (K : ℝ)) measurableSet_Ici
+
+/-- At each deterministic horizon the square variation stopped at its shifted threshold
+time is bounded pointwise by that threshold. -/
+theorem stoppedSquareVariation_le_threshold (K n : ℕ) :
+    ∀ ω, stoppedProcess (⟨X⟩[ℱ, μ])
+      (squareVariationHit (X := X) (ℱ := ℱ) (μ := μ) K) n ω ≤ K := by
+  intro ω
+  let τK := squareVariationHit (X := X) (ℱ := ℱ) (μ := μ) K
+  let m := truncateStoppingTimeToNat τK n ω
+  have hEval :
+      stoppedProcess (⟨X⟩[ℱ, μ]) τK n ω = ⟨X⟩[ℱ, μ] m ω := by
+    rw [← stoppedValue_truncateStoppingTimeToNat_eq_stoppedProcess]
+    exact congrFun (stoppedValue_coe_eq_eval (⟨X⟩[ℱ, μ]) (truncateStoppingTimeToNat τK n)) ω
+  cases hm : m with
+  | zero =>
+      -- Proof comment: the square variation starts from `0`, so the zero truncation is trivial.
+      rw [hEval, hm, predictablePart_zero]
+      positivity
+  | succ k =>
+      have hcast :
+          ((Nat.succ k : ℕ) : ℕ∞) = min (n : ℕ∞) (τK ω) := by
+        simpa [m, hm] using
+          congrFun (coe_truncateStoppingTimeToNat_eq_min (τ := τK) n) ω
+      have hk_lt_min : (k : ℕ∞) < min (n : ℕ∞) (τK ω) := by
+        rw [← hcast]
+        exact_mod_cast Nat.lt_succ_self k
+      have hk_lt_tau : (k : ℕ∞) < τK ω :=
+        lt_of_lt_of_le hk_lt_min (min_le_right (n : ℕ∞) (τK ω))
+      have hNotMem :
+          ⟨X⟩[ℱ, μ] (k + 1) ω ∉ Set.Ici (K : ℝ) := by
+        -- Proof comment: if the process had already reached `K` at time `k + 1`, then the hit
+        -- would have occurred no later than `k`.
+        simpa [squareVariationHit, Set.mem_Ici] using
+          (notMem_of_lt_hittingAfter
+            (u := fun j ω ↦ ⟨X⟩[ℱ, μ] (j + 1) ω)
+            (s := Set.Ici (K : ℝ)) (n := 0) (ω := ω) hk_lt_tau (by simp))
+      have hlt : ⟨X⟩[ℱ, μ] (k + 1) ω < K := by
+        simpa [Set.mem_Ici, not_le] using hNotMem
+      rw [hEval, hm]
+      exact le_of_lt hlt
+
+/-- If every squared slice of a real process is integrable, the square variation
+of the stopped process agrees almost surely at each time with the stopped square variation. -/
+lemma squareVariation_stoppedProcess_ae_eq [SigmaFiniteFiltration μ ℱ]
+    (hXsq : ∀ n, Integrable (fun ω ↦ (X n ω) ^ 2) μ)
+    (τ : Ω → ℕ∞) (hτ : IsStoppingTime ℱ τ) :
+    ∀ n, ⟨stoppedProcess X τ⟩[ℱ, μ] n =ᵐ[μ]
+      stoppedProcess (⟨X⟩[ℱ, μ]) τ n := by
+  intro n
+  change predictablePart (stoppedProcess (fun n ω ↦ (X n ω) ^ 2) τ) ℱ μ n =ᵐ[μ]
+    stoppedProcess (predictablePart (fun n ω ↦ (X n ω) ^ 2) ℱ μ) τ n
+  exact predictablePart_stoppedProcess_ae_eq (μ := μ) (ℱ := ℱ) hXsq τ hτ n
+
+end ProbabilityTheory
 
 namespace MeasureTheory.Martingale
 

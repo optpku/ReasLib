@@ -3,6 +3,8 @@ module
 public import ReasLib.Analysis.Convex.FiniteCombination
 public import ReasLib.Analysis.Convex.NormalCone.InnerProduct
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
+public import ReasLib.Analysis.Convex.HyperplaneSeparation
+public import ReasLib.Optimization.Constraints.ExposedFace
 public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
@@ -11,6 +13,8 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.Algebra.AffineSubspace
 import ReasLib.Analysis.Convex.TangentCone.Polar
+import ReasLib.Analysis.AffineSpace.Hyperplane
+import ReasLib.Analysis.Normed.CoordinateDual
 
 public section
 
@@ -468,3 +472,292 @@ theorem supportPoints_eq_frontier_of_interior_or_affine_or_finiteDim
       hC_closed hC_convex hfd
 
 end Set
+
+open scoped Matrix
+
+/-- If `D` is a nonempty subset of `C`, a nontrivial supporting hyperplane to `C`
+containing `D` exists exactly when a hyperplane properly separates `D` from `C`. -/
+lemma IsNontrivialSupportingHyperplane.exists_containing_iff_properSeparation
+    {n : Nat} {C D : Set (Fin n → Real)} (hDne : D.Nonempty) (hDC : D ⊆ C) :
+    (∃ H, IsNontrivialSupportingHyperplane n C H ∧ D ⊆ H) ↔
+      (∃ H, HyperplaneSeparatesProperly n H D C) := by
+  classical
+  constructor
+  · rintro ⟨H, hHnontriv, hDH⟩
+    rcases hHnontriv with ⟨hHsupport, hCnot⟩
+    rcases hHsupport with ⟨b, β, hb0, hHdef, hC_le, _hx_touch⟩
+    have hCne : C.Nonempty := hDne.mono hDC
+    refine ⟨H, ?_, ?_⟩
+    · -- `H` separates `D` and `C` (with `C` in the `≤ β` half-space).
+      refine ⟨hDne, hCne, b, β, hb0, hHdef, ?_⟩
+      refine Or.inr ?_
+      refine ⟨?_, ?_⟩
+      · intro x hxC
+        exact hC_le x hxC
+      · intro x hxD
+        have hxH : x ∈ H := hDH hxD
+        have hxEq : x ⬝ᵥ b = β := by simpa [hHdef] using hxH
+        simp [hxEq]
+    · -- properness: since `C` is not contained in `H`.
+      intro hboth
+      exact hCnot hboth.2
+  · rintro ⟨H, hsep⟩
+    rcases hyperplaneSeparatesProperly_oriented n H D C hsep with
+      ⟨b, β, hb0, hHdef, hD_ge, hC_le, hnot⟩
+    have hDH : D ⊆ H := by
+      intro x hxD
+      have hxC : x ∈ C := hDC hxD
+      have h₁ : β ≤ x ⬝ᵥ b := hD_ge x hxD
+      have h₂ : x ⬝ᵥ b ≤ β := hC_le x hxC
+      have hxEq : x ⬝ᵥ b = β := le_antisymm h₂ h₁
+      simpa [hHdef] using hxEq
+    have hCnot : ¬ C ⊆ H := fun hCH => hnot ⟨hDH, hCH⟩
+    refine ⟨H, ⟨?_, hCnot⟩, hDH⟩
+    rcases hDne with ⟨x0, hx0D⟩
+    have hx0C : x0 ∈ C := hDC hx0D
+    have hx0H : x0 ∈ H := hDH hx0D
+    have hx0Eq : x0 ⬝ᵥ b = β := by simpa [hHdef] using hx0H
+    refine ⟨b, β, hb0, hHdef, ?_, ⟨x0, hx0C, hx0Eq⟩⟩
+    intro x hxC
+    exact hC_le x hxC
+
+/-- A nonempty convex subset `D` of a convex set `C` is contained in a nontrivial
+supporting hyperplane to `C` if and only if `D` is disjoint from the relative interior of
+`C`. In particular, `D` may be a singleton. -/
+theorem IsNontrivialSupportingHyperplane.exists_containing_iff_disjoint_intrinsicInterior (n : Nat)
+    (C D : Set (Fin n → Real)) (hCconv : Convex Real C) (hDne : D.Nonempty) (hDconv : Convex Real D)
+    (hDC : D ⊆ C) :
+    (∃ H, IsNontrivialSupportingHyperplane n C H ∧ D ⊆ H) ↔
+      Disjoint D (intrinsicInterior ℝ C) := by
+  have hCne : C.Nonempty := hDne.mono hDC
+  calc
+    (∃ H, IsNontrivialSupportingHyperplane n C H ∧ D ⊆ H) ↔
+        (∃ H, HyperplaneSeparatesProperly n H D C) := by
+          simpa using
+            (IsNontrivialSupportingHyperplane.exists_containing_iff_properSeparation
+              (n := n) (C := C) (D := D) hDne hDC)
+    _ ↔ Disjoint (intrinsicInterior ℝ D) (intrinsicInterior ℝ C) := by
+          simpa using
+            (exists_hyperplaneSeparatesProperly_iff_disjoint_intrinsicInterior (n := n) (C₁ := D)
+              (C₂ := C) (hC₁ne := hDne) (hC₂ne := hCne) (hC₁conv := hDconv) (hC₂conv := hCconv))
+    _ ↔ Disjoint D (intrinsicInterior ℝ C) := by
+          simpa using
+            (disjoint_intrinsicInterior_left_iff_disjoint_of_subset (n := n) (C := C) (D := D)
+              hCconv hDne hDconv hDC)
+
+/-- If `affineSpan ℝ C ≠ ⊤` and `0 < n`, then every point of `C` admits a nonzero normal
+vector coming from a hyperplane containing `C`. -/
+lemma exists_normal_of_affineSpan_ne_top {n : Nat} (hn : 0 < n)
+    {C : Set (Fin n → Real)} (hspan : affineSpan ℝ C ≠ ⊤) :
+    ∀ x, x ∈ C → ∃ b : Fin n → Real, b ≠ 0 ∧ ∀ y, y ∈ C → y ⬝ᵥ b ≤ x ⬝ᵥ b := by
+  intro x hxC
+  rcases
+      exists_hyperplane_superset_affineSpan_of_affineSpan_ne_top (n := n) hn C hspan with
+    ⟨b, β, hb0, hCsub, _hAsub⟩
+  refine ⟨b, hb0, ?_⟩
+  intro y hyC
+  have hyEq : y ⬝ᵥ b = β := by simpa using hCsub hyC
+  have hxEq : x ⬝ᵥ b = β := by simpa using hCsub hxC
+  simp [hyEq, hxEq]
+
+/-- If `affineSpan ℝ C = ⊤`, then a point in the (ambient) boundary of `C` is disjoint from the
+intrinsic interior of `C` (as a singleton set). -/
+private lemma disjoint_singleton_intrinsicInterior_of_mem_frontier
+    {n : Nat} {C : Set (Fin n → Real)} (hspan : affineSpan ℝ C = ⊤) {x : Fin n → Real}
+    (hxfr : x ∈ frontier C) :
+    Disjoint ({x} : Set (Fin n → Real)) (intrinsicInterior ℝ C) := by
+  classical
+  have hri :
+      intrinsicInterior ℝ C = interior C :=
+    intrinsicInterior_eq_interior_of_affineSpan_eq_top ℝ C hspan
+  have hxnot : x ∉ intrinsicInterior ℝ C := by
+    intro hxri
+    have : x ∈ interior C := by simpa [hri] using hxri
+    exact hxfr.2 this
+  refine Set.disjoint_left.2 ?_
+  intro z hz hxz
+  have hz' : z = x := by simpa [Set.mem_singleton_iff] using hz
+  subst hz'
+  exact hxnot hxz
+
+/-- A point of a convex set whose singleton is disjoint from its intrinsic interior admits a
+nonzero supporting normal. -/
+lemma exists_normal_of_disjoint_singleton_intrinsicInterior {n : Nat}
+    {C : Set (Fin n → Real)} (hC : Convex Real C) {x : Fin n → Real} (hxC : x ∈ C)
+    (hdisj : Disjoint ({x} : Set (Fin n → Real)) (intrinsicInterior ℝ C)) :
+    ∃ b : Fin n → Real, b ≠ 0 ∧ ∀ y, y ∈ C → y ⬝ᵥ b ≤ x ⬝ᵥ b := by
+  classical
+  have hsubset : ({x} : Set (Fin n → Real)) ⊆ C := by
+    intro z hz
+    have hz' : z = x := by simpa [Set.mem_singleton_iff] using hz
+    simpa [hz'] using hxC
+  have hiff :=
+    IsNontrivialSupportingHyperplane.exists_containing_iff_disjoint_intrinsicInterior (n := n)
+      (C := C) (D := ({x} : Set (Fin n → Real))) hC (Set.singleton_nonempty x)
+      (convex_singleton x) hsubset
+  rcases (hiff.2 hdisj) with ⟨H, hHnontriv, hDH⟩
+  rcases hHnontriv with ⟨hHsupport, _hCnot⟩
+  rcases hHsupport with ⟨b, β, hb0, hHdef, hC_le, _hx_touch⟩
+  have hxH : x ∈ H := hDH (by simp)
+  have hxEq : x ⬝ᵥ b = β := by simpa [hHdef] using hxH
+  have hxEq' : β = x ⬝ᵥ b := hxEq.symm
+  refine ⟨b, hb0, ?_⟩
+  intro y hyC
+  have hyLe : y ⬝ᵥ b ≤ β := hC_le y hyC
+  simpa [hxEq'] using hyLe
+
+/-- A point of a convex set on its ambient frontier admits a nonzero supporting normal. -/
+theorem Convex.exists_dotProduct_normal_of_mem_frontier (n : Nat) (C : Set (Fin n → Real))
+    (hC : Convex Real C) :
+    ∀ x, x ∈ C → x ∈ frontier C → ∃ b : Fin n → Real, b ≠ 0 ∧ ∀ y, y ∈ C → y ⬝ᵥ b ≤ x ⬝ᵥ b := by
+  classical
+  cases n with
+  | zero =>
+      intro x hxC hxfr
+      have hCuniv : C = (Set.univ : Set (Fin 0 → Real)) := by
+        ext y
+        constructor
+        · intro _hy
+          trivial
+        · intro _hy
+          have hyx : y = x := funext fun i => Fin.elim0 i
+          simpa [hyx] using hxC
+      simp [hCuniv] at hxfr
+  | succ n =>
+      intro x hxC hxfr
+      have hn : 0 < Nat.succ n := Nat.succ_pos n
+      by_cases hspan : affineSpan ℝ C = ⊤
+      · have hdisj :
+            Disjoint ({x} : Set (Fin (Nat.succ n) → Real)) (_root_.intrinsicInterior ℝ C) :=
+          disjoint_singleton_intrinsicInterior_of_mem_frontier
+            (n := Nat.succ n) (C := C) hspan hxfr
+        exact
+          exists_normal_of_disjoint_singleton_intrinsicInterior (n := Nat.succ n)
+            (C := C) hC (x := x) hxC hdisj
+      · exact
+          exists_normal_of_affineSpan_ne_top (n := Nat.succ n) hn (C := C)
+            (hspan := hspan) x hxC
+
+/-- If `x ∈ intrinsicFrontier ℝ C`, then the singleton `{x}` is disjoint from `intrinsicInterior ℝ C`. -/
+private lemma disjoint_singleton_intrinsicInterior_of_mem_intrinsicFrontier {n : Nat}
+    {C : Set (Fin n → Real)} {x : Fin n → Real} (hx : x ∈ intrinsicFrontier ℝ C) :
+    Disjoint ({x} : Set (Fin n → Real)) (_root_.intrinsicInterior ℝ C) := by
+  classical
+  refine Set.disjoint_singleton_left.2 ?_
+  intro hxint
+  have hx' := hx
+  -- Rewrite `intrinsicFrontier` as `intrinsicClosure \ intrinsicInterior` to extract the contradiction.
+  rw [← intrinsicClosure_diff_intrinsicInterior (𝕜 := ℝ) (s := C)] at hx'
+  exact hx'.2 hxint
+
+/-- A nontrivial supporting hyperplane gives a point of `C` where the defining linear functional is
+strictly smaller than its boundary value. -/
+lemma Rockafellar.IsSupportingHyperplane.exists_strict_dotProduct {n : Nat}
+    {C H : Set (Fin n → Real)} (hH : Rockafellar.IsSupportingHyperplane n C H) (hCnot : ¬ C ⊆ H) :
+    ∃ (b : Fin n → Real) (β : Real),
+      b ≠ 0 ∧ H = {x : Fin n → Real | x ⬝ᵥ b = β} ∧ (∀ x, x ∈ C → x ⬝ᵥ b ≤ β) ∧
+        ∃ y0, y0 ∈ C ∧ y0 ⬝ᵥ b < β := by
+  classical
+  rcases hH with ⟨b, β, hb0, hHdef, hC_le, _hx⟩
+  rcases Set.not_subset.1 hCnot with ⟨y0, hy0C, hy0notH⟩
+  have hy0ne : y0 ⬝ᵥ b ≠ β := by
+    intro hEq
+    have : y0 ∈ H := by simp [hHdef, hEq]
+    exact hy0notH this
+  have hy0lt : y0 ⬝ᵥ b < β := lt_of_le_of_ne (hC_le y0 hy0C) hy0ne
+  exact ⟨b, β, hb0, hHdef, hC_le, ⟨y0, hy0C, hy0lt⟩⟩
+
+/-- A point of a convex set belongs to its intrinsic frontier exactly when a continuous real
+linear functional attains a maximum there and has a strictly smaller value elsewhere in the set. -/
+theorem Convex.mem_intrinsicFrontier_iff_exists_isMaxOn (n : Nat)
+    (C : Set (Fin n → Real)) (hC : Convex Real C) (x : Fin n → Real) :
+    x ∈ C ∧ x ∈ intrinsicFrontier ℝ C ↔
+      ∃ l : StrongDual ℝ (Fin n → Real),
+        (∃ y, y ∈ C ∧ l y < l x) ∧ IsMaxOn (fun y => l y) C x ∧ x ∈ C := by
+  classical
+  constructor
+  · rintro ⟨hxC, hxfr⟩
+    have hdisj :
+        Disjoint ({x} : Set (Fin n → Real)) (_root_.intrinsicInterior ℝ C) :=
+      disjoint_singleton_intrinsicInterior_of_mem_intrinsicFrontier (n := n)
+        (C := C) (x := x) hxfr
+    have hsubset : ({x} : Set (Fin n → Real)) ⊆ C := by
+      intro z hz
+      have hz' : z = x := by simpa [Set.mem_singleton_iff] using hz
+      simpa [hz'] using hxC
+    have hiff :=
+      IsNontrivialSupportingHyperplane.exists_containing_iff_disjoint_intrinsicInterior (n := n)
+        (C := C) (D := ({x} : Set (Fin n → Real))) hC (Set.singleton_nonempty x)
+        (convex_singleton x) hsubset
+    rcases (hiff.2 hdisj) with ⟨H, hHnontriv, hDH⟩
+    rcases hHnontriv with ⟨hHsupport, hCnot⟩
+    rcases
+        Rockafellar.IsSupportingHyperplane.exists_strict_dotProduct (n := n) (C := C) (H := H)
+          hHsupport hCnot with
+      ⟨b, β, hb0, hHdef, hC_le, ⟨y0, hy0C, hy0ltβ⟩⟩
+    have hxH : x ∈ H := hDH (by simp)
+    have hxEq : x ⬝ᵥ b = β := by simpa [hHdef] using hxH
+    have happly (z : Fin n → Real) : dotProductStrongDual b z = z ⬝ᵥ b :=
+      (dotProductStrongDual_apply b z).trans (dotProduct_comm b z)
+    refine ⟨dotProductStrongDual b, ?_, ?_, hxC⟩
+    · refine ⟨y0, hy0C, ?_⟩
+      simpa [happly, hxEq] using hy0ltβ
+    · refine (isMaxOn_iff).2 ?_
+      intro y hyC
+      have hyLe : y ⬝ᵥ b ≤ β := hC_le y hyC
+      simpa [happly, hxEq] using hyLe
+  · rintro ⟨l, ⟨y0, hy0C, hy0lt⟩, hxmax, hxC⟩
+    have hxnot :
+        x ∉ _root_.intrinsicInterior ℝ C :=
+      IsMaxOn.not_mem_intrinsicInterior_of_exists_lt (C := C) (x := x)
+        (l := l) ⟨y0, hy0C, hy0lt⟩ hxmax
+    have hxcl : x ∈ intrinsicClosure ℝ C := subset_intrinsicClosure (𝕜 := ℝ) (s := C) hxC
+    refine ⟨hxC, ?_⟩
+    have : x ∈ intrinsicClosure ℝ C \ _root_.intrinsicInterior ℝ C := ⟨hxcl, hxnot⟩
+    -- Rewrite `intrinsicFrontier` as `intrinsicClosure \ intrinsicInterior`.
+    rw [← intrinsicClosure_diff_intrinsicInterior (𝕜 := ℝ) (s := C)]
+    exact this
+
+/-- If a properly separating hyperplane misses some point of the convex right set,
+then the left set is disjoint from the intrinsic interior of the right set. -/
+lemma inter_intrinsicInterior_eq_empty_of_properSeparation
+    {n : ℕ} {C₁ C₂ : Set (Fin n → ℝ)}
+    {hC₂conv : Convex ℝ C₂}
+    (hsep :
+      ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ ¬ C₂ ⊆ H) :
+    C₁ ∩ intrinsicInterior ℝ C₂ = (∅ : Set (Fin n → ℝ)) := by
+  refine Set.eq_empty_iff_forall_notMem.mpr ?_
+  intro x hxInter
+  rcases hsep with ⟨H, hHsep, hC₂notSubsetH⟩
+  rcases hyperplaneSeparatesProperly_oriented n H C₁ C₂ hHsep with
+    ⟨b, β, hb0, hHdef, hC₁ge, hC₂le, _hnotBoth⟩
+  have hxC₁ : x ∈ C₁ := hxInter.1
+  have hxriC₂ : x ∈ intrinsicInterior ℝ C₂ := hxInter.2
+  have hxC₂ : x ∈ C₂ := intrinsicInterior_subset hxriC₂
+  have hxGe : β ≤ x ⬝ᵥ b := hC₁ge x hxC₁
+  have hxLe : x ⬝ᵥ b ≤ β := hC₂le x hxC₂
+  have hxEq : x ⬝ᵥ b = β := le_antisymm hxLe hxGe
+  have hxH : x ∈ H := by simpa [hHdef, hxEq]
+  have hHsupport : Rockafellar.IsSupportingHyperplane n C₂ H := by
+    refine ⟨b, β, hb0, hHdef, ?_, ?_⟩
+    · intro y hyC₂
+      exact hC₂le y hyC₂
+    · exact ⟨x, hxC₂, hxEq⟩
+  have hHnontriv : IsNontrivialSupportingHyperplane n C₂ H := ⟨hHsupport, hC₂notSubsetH⟩
+  have hSingleSub : ({x} : Set (Fin n → ℝ)) ⊆ C₂ := by
+    intro y hy
+    have hyEq : y = x := by simpa [Set.mem_singleton_iff] using hy
+    simpa [hyEq] using hxC₂
+  have hDisjSingle :
+      Disjoint ({x} : Set (Fin n → ℝ)) (intrinsicInterior ℝ C₂) := by
+    have hiff :=
+      IsNontrivialSupportingHyperplane.exists_containing_iff_disjoint_intrinsicInterior
+        (n := n) (C := C₂) (D := ({x} : Set (Fin n → ℝ)))
+        hC₂conv (Set.singleton_nonempty x) (convex_singleton x) hSingleSub
+    refine hiff.1 ?_
+    refine ⟨H, hHnontriv, ?_⟩
+    intro y hy
+    have hyEq : y = x := by simpa [Set.mem_singleton_iff] using hy
+    simpa [hyEq] using hxH
+  have hxNotRi : x ∉ intrinsicInterior ℝ C₂ := (Set.disjoint_singleton_left).1 hDisjSingle
+  exact hxNotRi hxriC₂

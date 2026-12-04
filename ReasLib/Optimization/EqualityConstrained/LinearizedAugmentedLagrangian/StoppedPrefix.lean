@@ -1,7 +1,11 @@
 module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedSemantics
+import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseStep
+import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.Positivity
 
 public section
 
@@ -220,6 +224,271 @@ theorem norm_baseStep_le_of_prefixInvariant
       attempt k omega hactive
     rw [hfrozen.2.2]
     simp
+
+open LALM.FiniteStopped
+open scoped InnerProductSpace LALM
+
+/-- Every finite base-step observable is the
+displacement in the corresponding point recurrence. -/
+theorem point_succ_eq_add_baseStep
+    (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X)
+    (k : Fin K) (omega : Ω) :
+    attempt.point k.succ omega =
+      attempt.point k.castSucc omega + attempt.baseStep k omega := by
+  unfold StoppedAttempt.baseStep
+  module
+
+/-- An active stopped base step globally minimizes the
+explicit-gradient quadratic model at its current state. -/
+theorem activeBaseStep_minimizes_model_of_active
+    (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X)
+    (k : Fin K) (omega : Ω)
+    (hactive : attempt.activeAt k.castSucc omega) :
+    IsMinOn
+      (LALM.stepModelWithGradient c
+        (clippedEstimateAt h oracle Q B b k.1
+          (attempt.state k.castSucc omega, attempt.batch k.1 omega))
+        params.rho params.beta
+        (attempt.point k.castSucc omega)
+        (attempt.multiplier k.castSucc omega)) Set.univ
+      (attempt.baseStep k omega) := by
+  have hpoint : attempt.point k.castSucc omega ∈ h.region :=
+    StoppedAttemptAnalysis.point_mem_region_of_active attempt k.castSucc omega
+      (by simpa only [Fin.castSucc_mk] using hactive)
+  have hcanonical := LALM.Run.modelStep_minimizes c params.rho params.beta
+    (attempt.point k.castSucc omega)
+    (clippedEstimateAt h oracle Q B b k.1
+      (attempt.state k.castSucc omega, attempt.batch k.1 omega))
+    (attempt.multiplier k.castSucc omega)
+    params.spec.1.2.2.1 params.spec.1.2.1
+  have hbase := StoppedAttempt.baseStep_eq_activeModelStep attempt k omega hactive
+  rw [hbase]
+  have hstepEq :
+      baseStepAt h oracle params Q B b k.1
+          (attempt.state k.castSucc omega, attempt.batch k.1 omega) =
+        LALM.Run.modelStep c params.rho params.beta
+          (attempt.point k.castSucc omega)
+          (clippedEstimateAt h oracle Q B b k.1
+            (attempt.state k.castSucc omega, attempt.batch k.1 omega))
+          (attempt.multiplier k.castSucc omega) := by
+    unfold baseStepAt
+    rw [Function.comp_apply]
+    rw [LALM.Run.modelStepExtension_eq h params.rho params.beta]
+    · rfl
+    simpa only [modelInputAt, StoppedAttempt.point, StoppedAttempt.multiplier]
+      using hpoint
+  rw [hstepEq]
+  exact hcanonical
+
+/-- A point in the localization set and a bounded step
+give a whole regularity segment, including a possible exit endpoint. -/
+theorem segment_subset_region_of_mem_X_of_step_bound
+    (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X)
+    (x p : EuclideanSpace ℝ (Fin n))
+    (hx : x ∈ X) (hstep : ‖p‖ ≤ params.delta) :
+    segment ℝ x (x + p) ⊆ h.region := by
+  intro y hy
+  apply attempt.region_condition.thickening_subset
+  apply Metric.mem_cthickening_of_dist_le y x params.delta X hx
+  have hdist : dist x (x + p) ≤ params.delta := by
+    rw [dist_eq_norm, norm_sub_rev, add_sub_cancel_left]
+    exact hstep
+  exact (Metric.mem_closedBall.mp
+    (segment_subset_closedBall_left x (x + p) hy)).trans hdist
+
+/-- Earlier finite-prefix bounds control the effective
+multiplier appearing in the current base-model normal equation. -/
+theorem norm_effectiveMultiplier_le_of_prefix_bounds
+    (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X)
+    (omega : Ω) (k : Fin K)
+    (hkPrefix : k.1 < canonicalPrefixLength attempt omega)
+    (hstepBound : ∀ j : Fin K, j.1 < k.1 →
+      ‖attempt.baseStep j omega‖ ≤ params.delta)
+    (hmultiplierBound : ∀ j : Fin (K + 1), j.1 ≤ k.1 →
+      ‖attempt.multiplier j omega‖ ≤ params.multiplierBound) :
+    ‖attempt.multiplier k.castSucc omega +
+        (params.rho : ℝ) • c (attempt.point k.castSucc omega)‖ ≤
+      3 * (params.multiplierBound : ℝ) := by
+  by_cases hkZero : k.1 = 0
+  · have hindex : k.castSucc =
+        (⟨0, Nat.zero_lt_succ K⟩ : Fin (K + 1)) := by
+      apply Fin.ext
+      exact hkZero
+    rw [hindex]
+    unfold StoppedAttempt.multiplier StoppedAttempt.point
+    rw [attempt.state_zero]
+    change ‖multiplier₀ + (params.rho : ℝ) • c x₀‖ ≤
+      3 * (params.multiplierBound : ℝ)
+    calc
+      ‖multiplier₀ + (params.rho : ℝ) • c x₀‖ ≤
+          ‖multiplier₀‖ + ‖(params.rho : ℝ) • c x₀‖ := norm_add_le _ _
+      _ = ‖multiplier₀‖ + params.rho * ‖c x₀‖ := by
+        rw [norm_smul, Real.norm_eq_abs,
+          abs_of_pos params.spec.1.2.2.1]
+      _ ≤ 3 * params.multiplierBound := by
+        have hboundNonneg : (0 : ℝ) ≤ params.multiplierBound := by positivity
+        linarith [params.norm_multiplier₀_le, params.initialResidual_le]
+  · let previous : Fin K := ⟨k.1 - 1, by omega⟩
+    have hkPos : 1 ≤ k.1 := Nat.one_le_iff_ne_zero.mpr hkZero
+    have hpreviousPrefix :
+        previous.1 < canonicalPrefixLength attempt omega := by
+      dsimp only [previous]
+      omega
+    have hpreviousActive : attempt.activeAt previous.castSucc omega :=
+      (activeAt_iff_lt_canonicalPrefixLength attempt omega previous.1
+        previous.isLt).2 hpreviousPrefix
+    have hpreviousStep : ‖attempt.baseStep previous omega‖ ≤ params.delta :=
+      hstepBound previous (by
+        dsimp only [previous]
+        omega)
+    have hupdate := multiplier_succ_eq_actual_of_active_of_step_bound attempt
+      previous omega hpreviousActive hpreviousStep
+    have hindex : previous.succ = k.castSucc := by
+      apply Fin.ext
+      change (k.1 - 1) + 1 = k.1
+      omega
+    have heffective :
+        attempt.multiplier k.castSucc omega +
+            (params.rho : ℝ) • c (attempt.point k.castSucc omega) =
+          (2 : ℝ) • attempt.multiplier k.castSucc omega -
+            attempt.multiplier previous.castSucc omega := by
+      rw [← hindex, hupdate]
+      module
+    rw [heffective]
+    calc
+      ‖(2 : ℝ) • attempt.multiplier k.castSucc omega -
+          attempt.multiplier previous.castSucc omega‖ ≤
+          ‖(2 : ℝ) • attempt.multiplier k.castSucc omega‖ +
+            ‖attempt.multiplier previous.castSucc omega‖ := norm_sub_le _ _
+      _ = 2 * ‖attempt.multiplier k.castSucc omega‖ +
+          ‖attempt.multiplier previous.castSucc omega‖ := by
+        rw [norm_smul, Real.norm_ofNat]
+      _ ≤ 3 * params.multiplierBound := by
+        have hcurrent := hmultiplierBound k.castSucc (by exact le_rfl)
+        have hprevious := hmultiplierBound previous.castSucc (by
+          change k.1 - 1 ≤ k.1
+          exact Nat.sub_le _ _)
+        have hboundNonneg : (0 : ℝ) ≤ params.multiplierBound := by positivity
+        linarith
+
+/-- The clipped stochastic base recursion satisfies the
+step and multiplier bounds on every finite stopped prefix. -/
+theorem canonicalPrefix_normBounds
+    (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X)
+    (omega : Ω) (N : ℕ)
+    (hN : N ≤ canonicalPrefixLength attempt omega) :
+    (∀ k : Fin K, k.1 < N →
+      ‖attempt.baseStep k omega‖ ≤ params.delta) ∧
+    (∀ k : Fin (K + 1), k.1 ≤ N →
+      ‖attempt.multiplier k omega‖ ≤ params.multiplierBound) := by
+  induction N with
+  | zero =>
+      constructor
+      · intro k hk
+        omega
+      · intro k hk
+        have hkzero : k.1 = 0 := by omega
+        have hindex : k = (⟨0, Nat.zero_lt_succ K⟩ : Fin (K + 1)) := by
+          apply Fin.ext
+          exact hkzero
+        rw [hindex]
+        unfold StoppedAttempt.multiplier
+        rw [attempt.state_zero]
+        exact params.norm_multiplier₀_le
+  | succ N ih =>
+      have hprefixN : N ≤ canonicalPrefixLength attempt omega := by omega
+      have hbounds := ih hprefixN
+      have hprefixLe : canonicalPrefixLength attempt omega ≤ K :=
+        canonicalPrefixLength_le attempt omega
+      have hNK : N < K := by omega
+      let k : Fin K := ⟨N, hNK⟩
+      have hkPrefix : k.1 < canonicalPrefixLength attempt omega := by
+        dsimp only [k]
+        omega
+      have hactive : attempt.activeAt k.castSucc omega :=
+        (activeAt_iff_lt_canonicalPrefixLength attempt omega k.1 k.isLt).2
+          hkPrefix
+      have hx : attempt.point k.castSucc omega ∈ h.region :=
+        point_mem_region_of_active attempt k.castSucc omega hactive
+      have hxX : attempt.point k.castSucc omega ∈ X :=
+        point_mem_of_active attempt k.castSucc omega hactive
+      have hgradient :
+          ‖clippedEstimateAt h oracle Q B b k.1
+              (attempt.state k.castSucc omega, attempt.batch k.1 omega)‖ ≤
+            h.gradientBound := by
+        unfold clippedEstimateAt
+        exact SPIDER.norm_clip_le h.gradientBound _
+      have heffective := norm_effectiveMultiplier_le_of_prefix_bounds attempt
+        omega k hkPrefix
+        (fun j hj ↦ hbounds.1 j (by
+          exact hj))
+        (fun j hj ↦ hbounds.2 j (by
+          exact hj))
+      have hminimizes := activeBaseStep_minimizes_model_of_active attempt
+        k omega hactive
+      have hnewStep : ‖attempt.baseStep k omega‖ ≤ params.delta :=
+        normBaseStep_le_of_minimizes h params
+          (attempt.point k.castSucc omega)
+          (clippedEstimateAt h oracle Q B b k.1
+            (attempt.state k.castSucc omega, attempt.batch k.1 omega))
+          (attempt.multiplier k.castSucc omega)
+          (attempt.baseStep k omega) hx hgradient heffective hminimizes
+      have hsegment := segment_subset_region_of_mem_X_of_step_bound attempt
+        (attempt.point k.castSucc omega) (attempt.baseStep k omega) hxX hnewStep
+      have hnewMultiplierBase := normBaseNextMultiplier_le_of_minimizes h params
+        (attempt.point k.castSucc omega)
+        (clippedEstimateAt h oracle Q B b k.1
+          (attempt.state k.castSucc omega, attempt.batch k.1 omega))
+        (attempt.baseStep k omega)
+        (attempt.multiplier k.castSucc omega) hsegment hnewStep hgradient
+        hminimizes
+      have hupdate := multiplier_succ_eq_actual_of_active_of_step_bound attempt
+        k omega hactive hnewStep
+      have hpoint := point_succ_eq_add_baseStep attempt k omega
+      have hnewMultiplier :
+          ‖attempt.multiplier k.succ omega‖ ≤ params.multiplierBound := by
+        have hbridge :
+            attempt.multiplier k.succ omega =
+              baseNextMultiplier c params.rho
+                (attempt.point k.castSucc omega)
+                (attempt.multiplier k.castSucc omega)
+                (attempt.baseStep k omega) := by
+          rw [hupdate, baseNextMultiplier_def, ← hpoint]
+        rw [hbridge]
+        exact hnewMultiplierBase
+      constructor
+      · intro j hj
+        by_cases hjold : j.1 < N
+        · exact hbounds.1 j hjold
+        · have hjeq : j = k := by
+            apply Fin.ext
+            dsimp only [k]
+            omega
+          simpa only [hjeq] using hnewStep
+      · intro j hj
+        by_cases hjold : j.1 ≤ N
+        · exact hbounds.2 j hjold
+        · have hjeq : j = k.succ := by
+            apply Fin.ext
+            change j.1 = N + 1
+            omega
+          simpa only [hjeq] using hnewMultiplier
+
+/-- Safe parameters, the localization buffer, and clipped
+stochastic gradients imply the canonical finite stopped-prefix invariant. -/
+theorem finiteStoppedPrefixInvariant
+    (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X) :
+    FiniteStoppedPrefixInvariant attempt := by
+  refine {
+    step_bound := ?_
+    multiplier_bound := ?_
+  }
+  · intro omega k hk
+    exact (canonicalPrefix_normBounds attempt omega
+      (canonicalPrefixLength attempt omega) le_rfl).1 k hk
+  · intro omega k hk
+    exact (canonicalPrefix_normBounds attempt omega
+      (canonicalPrefixLength attempt omega) le_rfl).2 k hk
 
 end LALM.FiniteStopped.StoppedAttemptAnalysis
 

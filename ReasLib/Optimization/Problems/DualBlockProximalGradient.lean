@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
+public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
 public import ReasLib.Optimization.Algorithms.ProximalGradient.DualBlock
 public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Analysis.Convex.Conjugate
@@ -13,6 +14,14 @@ public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Normed.Lp.PiLp
 import ReasLib.Data.EReal.FiniteSum
+import ReasLib.Analysis.Convex.SubdifferentialAffine
+public import ReasLib.Analysis.Convex.IntrinsicInterior
+public import ReasLib.Analysis.Convex.Conjugate.Smooth
+public import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
+public import ReasLib.Optimization.Problems.DualProximalGradient
+public import ReasLib.Order.Minimizer
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 
 @[expose] public section
@@ -821,5 +830,565 @@ lemma dual_block_primal_y_step_mem_finite_domain
       g
       h_problem
       hcoords
+
+end
+
+open scoped Gradient ENNReal RealInnerProductSpace
+
+section
+
+variable {E : Type u} {p : ℕ}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable (σ : PosReal) (f : E → EReal) (g : Fin p → E → EReal)
+variable (y0 yStar : Fin p → E)
+
+/-- For a dual block proximal-gradient problem, evaluation at an identity-coupled primal argmax
+is a conjugate subgradient at the dual functional represented by v. -/
+lemma eval_mem_conjugate_subdifferential_of_mem_dual_primal_x_argmax
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    {v xBar : E}
+    (hx : xBar ∈ dual_proximal_gradient_primal_x_argmax f LinearMap.id v) :
+    Module.Dual.eval ℝ E xBar ∈
+      subdifferential (conjugate_function f)
+        (InnerProductSpace.toDualMap ℝ E v) := by
+  have hf_convex_toReal :
+      ConvexOn ℝ (effective_domain f) (fun z : E ↦ (f z).toReal) := by
+    -- Strong convexity of `f` on its effective domain implies convexity of its real-valued part.
+    exact (h_problem.f_strongly_convex.strictConvexOn σ.2).convexOn
+  have hf_convex : is_convex_function f := by
+    -- Convert the domainwise convexity statement back to the project owner `is_convex_function`.
+    rw [is_convex_function_iff_convexOn_toReal (fun z _ ↦ h_problem.toIsProperExtendedRealFunction.ne_bot z)]
+    exact hf_convex_toReal
+  have hmax :
+      IsMaxOn
+        (fun x' : E ↦
+          (((InnerProductSpace.toDualMap ℝ E v) x' : EReal) - f x'))
+        Set.univ xBar := by
+    -- Unfold the source argmax owner and rewrite the dual pairing as the Hilbert inner product.
+    simpa [mem_dual_proximal_gradient_primal_x_argmax_iff,
+      InnerProductSpace.toDualMap_apply_apply, real_inner_comm] using hx
+  -- The argmax characterization of the conjugate subdifferential gives the evaluation functional.
+  rw [subdifferential_conjugate_eq_eval_image_argmax_affine_minus
+    f
+    h_problem.toIsProperExtendedRealFunction
+    h_problem.f_closed
+    hf_convex
+    (InnerProductSpace.toDualMap ℝ E v)]
+  exact ⟨xBar, hmax, rfl⟩
+
+/-- For a dual block proximal-gradient problem, a conjugate subgradient given by evaluation
+at xBar identifies xBar with the gradient of the real-valued primal conjugate at v. -/
+lemma conjugate_subgradient_eval_eq_gradient_point
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    {v xBar : E}
+    (hx :
+      Module.Dual.eval ℝ E xBar ∈
+        subdifferential (conjugate_function f) (InnerProductSpace.toDualMap ℝ E v)) :
+    xBar = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) v := by
+  let φ : E →ₗ[ℝ] Module.Dual ℝ E :=
+    ((LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E).symm).toLinearMap.comp
+      ((InnerProductSpace.toDual ℝ E).toLinearEquiv.toLinearMap)
+  let xDual : Module.Dual ℝ E :=
+    (LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E).symm
+      (InnerProductSpace.toDual ℝ E xBar)
+  have hconj_finite :
+      ∀ z : E, (conjugate_function_primal f) z ≠ ⊥ ∧ (conjugate_function_primal f) z < ⊤ := by
+    intro z
+    -- Strong convexity of `f` makes its conjugate finite-valued everywhere.
+    simpa using
+      dual_based_proximal_gradient_dual_F_primal_finite_valued
+        (σ := σ)
+        (f := f)
+        (A := (LinearMap.id : E →ₗ[ℝ] E))
+        h_problem.toIsProperExtendedRealFunction
+        h_problem.f_closed
+        h_problem.f_strongly_convex
+        z
+  have hconj_convex : is_convex_function (conjugate_function_primal f) := by
+    -- The conjugate objective is convex on the primal space.
+    simpa using
+      dual_based_proximal_gradient_dual_F_primal_convex
+        (f := f)
+        (A := (LinearMap.id : E →ₗ[ℝ] E))
+  have hconj_diff :
+      DifferentiableAt ℝ (fun z : E ↦ (conjugate_function_primal f z).toReal) v := by
+    -- The conjugate is differentiable everywhere by strong convexity.
+    exact
+      (conjugate_function_primal.isLSmoothOn_of_strongConvexOn
+        σ f
+        h_problem.toIsProperExtendedRealFunction
+        h_problem.f_closed
+        h_problem.f_strongly_convex).1 v (by simp)
+  have hv_interior : v ∈ interior (finite_domain (conjugate_function_primal f)) := by
+    have hfinite_domain_univ : finite_domain (conjugate_function_primal f) = Set.univ := by
+      ext z
+      constructor
+      · intro _
+        simp
+      · intro _
+        rcases hconj_finite z with ⟨hz_ne_bot, hz_lt_top⟩
+        exact ⟨hz_lt_top, hz_ne_bot⟩
+    -- Finite-valuedness everywhere identifies the interior with `Set.univ`.
+    simpa [hfinite_domain_univ]
+  have hx_primal : xDual ∈ subdifferential (conjugate_function_primal f) v := by
+    have hφ_apply (z : E) : φ z = (InnerProductSpace.toDualMap ℝ E z : Module.Dual ℝ E) := by
+      ext w
+      simp [φ, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
+    have hφdual :
+        φ.dualMap (Module.Dual.eval ℝ E xBar) = xDual := by
+      ext z
+      simp [xDual, φ, InnerProductSpace.toDual_apply_eq_toDualMap_apply, real_inner_comm]
+    have hpullback :
+        φ.dualMap (Module.Dual.eval ℝ E xBar) ∈
+          subdifferential (fun z : E ↦ conjugate_function f (φ z)) v := by
+      -- Pull the given conjugate subgradient back through the Riesz identification.
+      exact
+        (subdifferential_precompose_affineMap_subset
+          (f := conjugate_function f)
+          (φ := φ.toAffineMap)
+          (x := v))
+          ⟨Module.Dual.eval ℝ E xBar, hx, rfl⟩
+    have hsubset :
+        (fun z : E ↦ conjugate_function f (φ z)) = (conjugate_function_primal f) := by
+      funext z
+      simpa [hφ_apply z] using (conjugate_function_primal_apply f z).symm
+    simpa [hsubset, hφdual] using hpullback
+  have hx_strong :
+      InnerProductSpace.toDual ℝ E xBar ∈ strongDualSubdifferential (conjugate_function_primal f) v := by
+    have hx_image :
+        InnerProductSpace.toDual ℝ E xBar ∈
+          (LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E) ''
+            subdifferential (conjugate_function_primal f) v := by
+      refine ⟨xDual, hx_primal, ?_⟩
+      ext z
+      simp [xDual, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
+    simpa [strongDualSubdifferential_eq_image_subdifferential] using hx_image
+  have hsingleton :=
+    subdifferential_eq_singleton_gradient_of_differentiableAt
+      (f := (conjugate_function_primal f))
+      v
+      hconj_convex
+      ⟨hv_interior, hconj_diff⟩
+  have hx_eq_dual :
+      InnerProductSpace.toDual ℝ E xBar =
+        InnerProductSpace.toDual ℝ E
+          (∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) v) := by
+    have :
+        InnerProductSpace.toDual ℝ E xBar ∈
+          ({InnerProductSpace.toDual ℝ E
+              (∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) v)} : Set (StrongDual ℝ E)) := by
+      simpa [hsingleton] using hx_strong
+    simpa using this
+  -- Injectivity of the Riesz map identifies the primal point with the canonical gradient point.
+  exact (InnerProductSpace.toDual ℝ E).injective hx_eq_dual
+
+/-- For a dual block proximal-gradient problem, an identity-coupled primal argmax at v is the
+gradient of the real-valued primal conjugate at v. -/
+lemma dual_primal_argmax_eq_conjugate_gradient
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    {v xBar : E}
+    (hx : xBar ∈ dual_proximal_gradient_primal_x_argmax f LinearMap.id v) :
+    xBar = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) v := by
+  -- Follow the source route: argmax gives a conjugate subgradient, and differentiability of `f∗`
+  -- collapses that subgradient to the singleton gradient point.
+  exact
+    conjugate_subgradient_eval_eq_gradient_point
+      (f := f)
+      (g := g)
+      (σ := σ)
+      h_problem
+      (eval_mem_conjugate_subdifferential_of_mem_dual_primal_x_argmax
+        (f := f)
+        (g := g)
+        (σ := σ)
+        h_problem
+        hx)
+
+/-- For a dual block problem, a maximizer of the dual objective minimizes its sign-reversed view. -/
+lemma optimal_dual_point_mem_unconstrained_problem_solutions_minimization_view
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    {yStar : Fin p → E}
+    (hyStar : yStar ∈ Λ*(f, g)) :
+    yStar ∈
+      unconstrained_problem_solutions (DualBlockMinimizationView.objective f g) := by
+  -- Rewrite the minimization surface to `-q`, then use the global maximality of
+  -- `yStar` for the dual objective.
+  rw [mem_unconstrained_problem_solutions_iff_forall_le]
+  intro yBar
+  have hmax_all : ∀ yBar' : Fin p → E, q(f, g) yBar' ≤ q(f, g) yStar := by
+    simpa [mem_dual_block_proximal_gradient_dual_optimal_set, isMaxOn_univ_iff] using hyStar
+  have hmax : q(f, g) yBar ≤ q(f, g) yStar := by
+    exact hmax_all yBar
+  -- Replace the objective by `-q` on both points and negate the source inequality.
+  rw [dual_block_dual_minimization_view_apply
+      f g h_problem.toIsProperExtendedRealFunction h_problem.g_proper yStar,
+    dual_block_dual_minimization_view_apply
+      f g h_problem.toIsProperExtendedRealFunction h_problem.g_proper yBar]
+  simpa using (EReal.neg_le_neg_iff.mpr hmax)
+
+/-- For a dual block problem with finite initial and optimal dual values, the negative of the
+real dual optimum is the greatest lower bound of the minimization-view objective. -/
+lemma dual_block_minimization_view_optimal_value_isGLB
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    (hyStar : yStar ∈ Λ*(f, g))
+    (hy0_finite : y0 ∈ finite_domain (q(f, g)))
+    (hyStar_finite : yStar ∈ finite_domain (q(f, g))) :
+    IsGLB
+      (Set.range (DualBlockMinimizationView.objective f g))
+      (((-EReal.toReal (q_opt(f, g)) : ℝ)) : EReal) := by
+  have hqOpt_ne_bot : q_opt(f, g) ≠ ⊥ := by
+    intro hqOpt_bot
+    have hle : q(f, g) y0 ≤ q_opt(f, g) :=
+      dual_objective_le_dual_problem_value (f := f) (g := g) y0
+    have hy0_ne_bot : q(f, g) y0 ≠ ⊥ := (mem_finite_domain.mp hy0_finite).2
+    exact hy0_ne_bot (by simpa [hqOpt_bot] using hle)
+  have hqOpt_ne_top : q_opt(f, g) ≠ ⊤ := by
+    rw [← dual_objective_eq_of_mem_optimal_set
+      f g hyStar]
+    exact (mem_finite_domain.mp hyStar_finite).1.ne
+  have hqOpt_coe :
+      (((EReal.toReal (q_opt(f, g)) : ℝ)) : EReal) = q_opt(f, g) :=
+    EReal.coe_toReal hqOpt_ne_top hqOpt_ne_bot
+  have hneg_qOpt_coe :
+      (((-EReal.toReal (q_opt(f, g)) : ℝ)) : EReal) = -q_opt(f, g) := by
+    -- Coerce the finite optimal value to `ℝ`, then negate on both sides.
+    simpa using congrArg Neg.neg hqOpt_coe
+  constructor
+  · rintro _ ⟨yBar, rfl⟩
+    have hmax : q(f, g) yBar ≤ q_opt(f, g) :=
+      dual_objective_le_dual_problem_value (f := f) (g := g) yBar
+    -- Rewrite the minimization-view value to `-q(yBar)` and compare it against `-q_opt`.
+    calc
+      (((-EReal.toReal (q_opt(f, g)) : ℝ)) : EReal) = -q_opt(f, g) := hneg_qOpt_coe
+      _ ≤ -q(f, g) yBar := by
+        simpa using (EReal.neg_le_neg_iff.mpr hmax)
+      _ = DualBlockMinimizationView.objective f g yBar := by
+            rw [dual_block_dual_minimization_view_apply
+              f g h_problem.toIsProperExtendedRealFunction h_problem.g_proper yBar]
+  · intro b hb
+    have hyStar_lb :
+        b ≤ DualBlockMinimizationView.objective f g yStar :=
+      hb ⟨yStar, rfl⟩
+    -- Evaluate the lower bound at the chosen optimizer and rewrite the value back to `-q_opt`.
+    calc
+      b ≤ DualBlockMinimizationView.objective f g yStar := hyStar_lb
+      _ = -q(f, g) yStar := by
+            rw [dual_block_dual_minimization_view_apply
+              f g h_problem.toIsProperExtendedRealFunction h_problem.g_proper yStar]
+      _ = -q_opt(f, g) := by
+            rw [dual_objective_eq_of_mem_optimal_set
+              f g hyStar]
+      _ = (((-EReal.toReal (q_opt(f, g)) : ℝ)) : EReal) := hneg_qOpt_coe.symm
+
+/-- A point in the effective domain of every proper block function maps under duplication into
+the effective domain of the separable sum on the L² block space. -/
+lemma constant_block_mem_effective_domain_piLp_separableSum
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    {xHat : E}
+    (hxHat_g : ∀ i : Fin p, xHat ∈ effective_domain (g i)) :
+    (dual_block_duplication E p).toLinearMap xHat ∈ effective_domain (PiLp.separableSum g) := by
+  -- The duplicated block vector has every coordinate equal to `xHat`, so the coordinatewise
+  -- effective-domain criterion closes immediately.
+  rw [PiLp.mem_effective_domain_separableSum_iff g hg_proper]
+  simpa [dual_block_duplication_apply] using hxHat_g
+
+/-- If a point lies in the intrinsic interior of every proper block function’s effective domain,
+its duplication lies in the intrinsic interior of the L² separable sum’s effective domain. -/
+lemma dual_block_duplication_mem_intrinsicInterior_separableSum
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    {xHat : E}
+    (hxHat_g : ∀ i : Fin p, xHat ∈ intrinsicInterior ℝ (effective_domain (g i))) :
+    (dual_block_duplication E p).toLinearMap xHat ∈
+      intrinsicInterior ℝ (effective_domain (PiLp.separableSum g)) := by
+  let e := PiLp.continuousLinearEquiv (2 : ENNReal) ℝ (fun _ : Fin p ↦ E)
+  have hraw :
+      e ((dual_block_duplication E p).toLinearMap xHat) ∈
+        intrinsicInterior ℝ (Set.pi Set.univ (fun i ↦ effective_domain (g i))) := by
+    -- First build the raw product intrinsic-interior witness from the coordinatewise data.
+    simpa [e, dual_block_duplication_apply] using!
+      (mem_intrinsicInterior_univ_pi_of_forall hxHat_g)
+  -- Then transport that raw witness back to the `PiLp` owner through the coordinate equivalence.
+  rw [PiLp.effective_domain_separableSum_eq_preimage g hg_proper]
+  exact mem_intrinsicInterior_preimage_of_continuousLinearEquiv e hraw
+
+/-- A dual block proximal-gradient problem induces a linearly coupled problem with the same
+primal function and modulus, the duplication map, and the separable sum of the block terms. -/
+lemma dual_block_problem_to_dual_based_problem :
+    IsDualBlockProximalGradientProblem f g σ →
+    IsDualBasedProximalGradientProblem
+      f
+      (PiLp.separableSum g)
+      (dual_block_duplication E p).toLinearMap
+      σ := by
+  intro h_problem
+  -- Transport the block problem data and qualification witness to the L² product.
+  let e := PiLp.continuousLinearEquiv (2 : ENNReal) ℝ (fun _ : Fin p ↦ E)
+  have hsum_proper :
+      IsProperExtendedRealFunction (separableSum g) :=
+    separableSum_proper g h_problem.g_proper
+  have hsum_closed :
+      LowerSemicontinuous (separableSum g) :=
+    separableSum_closed g h_problem.g_closed
+  have hsum_convex :
+      is_convex_function (separableSum g) :=
+    separableSum_convex g h_problem.g_proper h_problem.g_convex
+  refine
+    { toIsProperExtendedRealFunction := h_problem.toIsProperExtendedRealFunction
+      f_closed := h_problem.f_closed
+      f_strongly_convex := h_problem.f_strongly_convex
+      g_proper := by
+        refine
+          { ne_bot := ?_
+            effective_domain_nonempty := ?_ }
+        · intro z
+          simpa [PiLp.separableSum, e] using hsum_proper.ne_bot (e z)
+        · rcases hsum_proper.effective_domain_nonempty with ⟨z, hz⟩
+          refine ⟨e.symm z, ?_⟩
+          simpa [PiLp.separableSum, e, mem_effective_domain] using hz
+      g_closed := by
+        -- Lower semicontinuity transports along the coordinate equivalence to the `PiLp` owner.
+        simpa [Function.comp, PiLp.separableSum, e] using! hsum_closed.comp e.continuous
+      g_convex := by
+        -- Convexity is invariant under precomposition with the coordinate linear equivalence.
+        simpa [PiLp.separableSum, e] using
+          is_convex_function_precompose_linearMap_add hsum_convex e.toLinearMap 0
+      qualification := ?_ }
+  rcases IsDualBlockProximalGradientProblem.exists_mem_intrinsicInterior h_problem with
+    ⟨xHat, hxHat_f, hxHat_g⟩
+  refine ⟨xHat, hxHat_f, ?_⟩
+  exact dual_block_duplication_mem_intrinsicInterior_separableSum
+    g h_problem.g_proper hxHat_g
+
+/-- For a dual block problem, the optimized dual value equals the Lagrange dual value of the
+linearly coupled problem with block duplication and the L² separable sum. -/
+lemma dual_block_problem_value_eq_duplicated_dual_problem_value
+    (h_problem : IsDualBlockProximalGradientProblem f g σ) :
+    dual_based_proximal_gradient_lagrange_dual_problem_value
+        f
+        (PiLp.separableSum g)
+        (dual_block_duplication E p) =
+      q_opt(f, g) := by
+  let Y := PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)
+  -- Compare the two optimal values as suprema of the same pointwise objective, viewed once on the
+  -- duplicated-owner dual space and once on the source block-dual owner.
+  rw [dual_based_proximal_gradient_lagrange_dual_problem_value,
+    dual_block_proximal_gradient_dual_problem_value_eq_sSup]
+  apply le_antisymm
+  · refine sSup_le ?_
+    rintro z ⟨φ, rfl⟩
+    let φc : StrongDual ℝ Y := LinearMap.toContinuousLinearMap φ
+    rcases (InnerProductSpace.toDual ℝ Y).surjective φc with ⟨v, hv⟩
+    have hφ : φ = InnerProductSpace.toDualMap ℝ Y v := by
+      ext w
+      have hw := congrArg (fun ψ : StrongDual ℝ Y ↦ ψ w) hv.symm
+      simpa [φc, Y, InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hw
+    rw [hφ]
+    have hobj :
+        dual_based_proximal_gradient_lagrange_dual_objective
+            f
+            (PiLp.separableSum g)
+            (dual_block_duplication E p)
+            (InnerProductSpace.toDualMap ℝ Y v) =
+          q(f, g) v := by
+      calc
+        dual_based_proximal_gradient_lagrange_dual_objective
+            f
+            (PiLp.separableSum g)
+            (dual_block_duplication E p)
+            (InnerProductSpace.toDualMap ℝ Y v) =
+          dual_based_proximal_gradient_lagrange_dual_objective_primal
+            f
+            (PiLp.separableSum g)
+            (dual_block_duplication E p)
+            v := by
+              simpa [Y] using
+                (primalDualObjective_eq_dualOwner
+                  (f := f)
+                  (g := PiLp.separableSum g)
+                  (A := dual_block_duplication E p)
+                  (y := v)).symm
+        _ = q(f, g) v := by
+              simpa [Y] using
+                (dual_block_proximal_gradient_lagrange_dual_objective_primal_eq_dual_objective
+                  (f := f)
+                  (g := g)
+                  (hg_proper := h_problem.g_proper)
+                  v)
+    have hs :
+        q(f, g) v ≤ sSup (Set.range (q(f, g))) :=
+      le_sSup ⟨v, rfl⟩
+    exact hobj.le.trans hs
+  · refine sSup_le ?_
+    rintro z ⟨v, rfl⟩
+    have hobj :
+        dual_based_proximal_gradient_lagrange_dual_objective
+            f
+            (PiLp.separableSum g)
+            (dual_block_duplication E p)
+            (InnerProductSpace.toDualMap ℝ Y (WithLp.toLp 2 v)) =
+          q(f, g) v := by
+      calc
+        dual_based_proximal_gradient_lagrange_dual_objective
+            f
+            (PiLp.separableSum g)
+            (dual_block_duplication E p)
+            (InnerProductSpace.toDualMap ℝ Y (WithLp.toLp 2 v)) =
+          dual_based_proximal_gradient_lagrange_dual_objective_primal
+            f
+            (PiLp.separableSum g)
+            (dual_block_duplication E p)
+            (WithLp.toLp 2 v) := by
+              simpa [Y] using
+                (primalDualObjective_eq_dualOwner
+                  (f := f)
+                  (g := PiLp.separableSum g)
+                  (A := dual_block_duplication E p)
+                  (y := WithLp.toLp 2 v)).symm
+        _ = q(f, g) v := by
+              simpa [PiLp.toLp_apply] using
+                (dual_block_proximal_gradient_lagrange_dual_objective_primal_eq_dual_objective
+                  (f := f)
+                  (g := g)
+                  (hg_proper := h_problem.g_proper)
+                  (WithLp.toLp 2 v))
+    have hs :
+        q(f, g) v ≤
+          sSup
+            (Set.range
+              (dual_based_proximal_gradient_lagrange_dual_objective
+                f
+                (PiLp.separableSum g)
+                (dual_block_duplication E p))) := by
+      calc
+        q(f, g) v =
+            dual_based_proximal_gradient_lagrange_dual_objective
+              f
+              (PiLp.separableSum g)
+              (dual_block_duplication E p)
+              (InnerProductSpace.toDualMap ℝ Y (WithLp.toLp 2 v)) := hobj.symm
+        _ ≤
+            sSup
+              (Set.range
+                (dual_based_proximal_gradient_lagrange_dual_objective
+                  f
+                  (PiLp.separableSum g)
+                  (dual_block_duplication E p))) := by
+              exact le_sSup ⟨InnerProductSpace.toDualMap ℝ Y (WithLp.toLp 2 v), rfl⟩
+    exact hs
+
+/-- Under the dual block problem assumptions, the derivative of the minimization-view smooth
+term at zero block displacement is given by the conjugate gradient at the block sum. -/
+lemma dual_block_minimization_view_block_partial_gradient_spec
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    (i : Fin p) (w : Fin p → E) :
+    HasFDerivAt
+      (block_coordinate_slice (DualBlockMinimizationView.smoothTerm f) w i)
+      (InnerProductSpace.toDualMap ℝ E
+        (gradient (fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, w j)))
+      0 := by
+  let φ : E → ℝ := fun z ↦ (conjugate_function_primal f z).toReal
+  have hdiffAt : DifferentiableAt ℝ φ (∑ j : Fin p, w j) := by
+    -- Strong convexity gives differentiability of the conjugate real lift at every aggregated dual sum.
+    exact
+      (conjugate_function_primal.isLSmoothOn_of_strongConvexOn
+        σ f
+        h_problem.toIsProperExtendedRealFunction
+        h_problem.f_closed
+        h_problem.f_strongly_convex).1
+        (∑ j : Fin p, w j)
+        (by simp)
+  have hbase :
+      HasFDerivAt
+        φ
+        (InnerProductSpace.toDualMap ℝ E (gradient φ (∑ j : Fin p, w j)))
+        (∑ j : Fin p, w j) := by
+    -- Rewrite differentiability into the Fréchet derivative shape used by the chain rule.
+    convert! hdiffAt.hasGradientAt.hasFDerivAt using 1
+  have hshift :
+      HasFDerivAt
+        (fun d : E ↦ (∑ j : Fin p, w j) + d)
+        (ContinuousLinearMap.id ℝ E)
+        0 := by
+    -- The affine re-centering map `d ↦ ∑ w_j + d` has derivative `id`.
+    simpa using
+      ((ContinuousLinearMap.id ℝ E).hasFDerivAt.const_add (∑ j : Fin p, w j) :
+        HasFDerivAt
+          (fun d : E ↦ (∑ j : Fin p, w j) + (ContinuousLinearMap.id ℝ E d))
+          (ContinuousLinearMap.id ℝ E)
+          0)
+  have hbase0 :
+      HasFDerivAt
+        φ
+        (InnerProductSpace.toDualMap ℝ E (gradient φ (∑ j : Fin p, w j)))
+        ((∑ j : Fin p, w j) + 0) := by
+    simpa using hbase
+  have hcomp := hbase0.comp 0 hshift
+  have hslice :
+      block_coordinate_slice (DualBlockMinimizationView.smoothTerm f) w i =
+        fun d : E ↦ φ ((∑ j : Fin p, w j) + d) := by
+    funext d
+    simp [block_coordinate_slice_apply, DualBlockMinimizationView.smoothTerm_apply, φ,
+      sum_block_coordinate_update, add_comm, add_left_comm, add_assoc]
+  -- Route correction: rewrite the block slice through the aggregated block-sum normal form before
+  -- consuming the composed derivative.
+  rw [hslice]
+  simpa using! hcomp
+
+/-- Under the dual block problem assumptions, changing one block by d changes the conjugate
+gradient at the block sum by at most σ⁻¹ * ‖d‖. -/
+lemma dual_block_minimization_view_block_partial_gradient_lipschitz
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    (i : Fin p) (w : Fin p → E) (d : E) :
+    ‖(gradient (fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, w j)) -
+        (gradient (fun z : E ↦ (conjugate_function_primal f z).toReal)
+          (∑ j : Fin p, block_coordinate_update w i d j))‖ ≤
+      (σ⁻¹ : ℝ) * ‖d‖ := by
+  let φ : E → ℝ := fun z ↦ (conjugate_function_primal f z).toReal
+  have hsmooth :
+      is_l_smooth_on φ Set.univ (Real.toNNReal (1 / (σ : ℝ))) := by
+    -- Strong convexity gives the global `1 / σ` smoothness of the conjugate term on the primal space.
+    simpa [φ] using
+      conjugate_function_primal.isLSmoothOn_of_strongConvexOn
+        σ
+        f
+        h_problem.toIsProperExtendedRealFunction
+        h_problem.f_closed
+        h_problem.f_strongly_convex
+  have hgrad :=
+    (is_l_smooth_on_iff_forall_norm_sub_le.mp hsmooth).2
+      (∑ j : Fin p, w j)
+      (by simp)
+      (∑ j : Fin p, block_coordinate_update w i d j)
+      (by simp)
+  have hσ_nonneg : 0 ≤ 1 / (σ : ℝ) := by
+    exact div_nonneg (by norm_num) (le_of_lt σ.2)
+  have hgrad' :
+      ‖(gradient (fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, w j)) -
+          (gradient (fun z : E ↦ (conjugate_function_primal f z).toReal)
+            (∑ j : Fin p, block_coordinate_update w i d j))‖ ≤
+        (1 / (σ : ℝ)) * ‖∑ j : Fin p, w j - ∑ j : Fin p, block_coordinate_update w i d j‖ := by
+    calc
+      ‖(gradient (fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, w j)) -
+          (gradient (fun z : E ↦ (conjugate_function_primal f z).toReal)
+            (∑ j : Fin p, block_coordinate_update w i d j))‖
+          ≤ ((Real.toNNReal (1 / (σ : ℝ)) : NNReal) : ℝ) *
+              ‖∑ j : Fin p, w j - ∑ j : Fin p, block_coordinate_update w i d j‖ :=
+        hgrad
+      _ = (1 / (σ : ℝ)) * ‖∑ j : Fin p, w j - ∑ j : Fin p, block_coordinate_update w i d j‖ := by
+          have hσ_cast :
+              (((Real.toNNReal (1 / (σ : ℝ)) : NNReal) : ℝ)) = 1 / (σ : ℝ) := by
+            exact congrArg (fun x : NNReal => (x : ℝ)) (Real.toNNReal_of_nonneg hσ_nonneg)
+          rw [hσ_cast]
+  -- After rewriting the updated aggregated sum as `∑ w_j + d`, the global smoothness bound
+  -- collapses to the desired one-block estimate.
+  calc
+    ‖(gradient (fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, w j)) -
+        (gradient (fun z : E ↦ (conjugate_function_primal f z).toReal)
+          (∑ j : Fin p, block_coordinate_update w i d j))‖
+        ≤ (1 / (σ : ℝ)) * ‖∑ j : Fin p, w j - ∑ j : Fin p, block_coordinate_update w i d j‖ :=
+      hgrad'
+    _ = (σ⁻¹ : ℝ) * ‖d‖ := by
+      simp [sum_block_coordinate_update, sub_eq_add_neg, add_comm, add_left_comm, add_assoc,
+        norm_neg]
 
 end

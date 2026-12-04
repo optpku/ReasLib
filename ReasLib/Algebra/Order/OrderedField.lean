@@ -126,4 +126,16 @@ public theorem one_div_pos_and_lt_one_div_of_lt {F : Type u} [Field F] [LinearOr
     0 < 1 / y ∧ 1 / y < 1 / x :=
   ⟨one_div_pos.mpr (hx.trans hxy), one_div_lt_one_div_of_lt hx hxy⟩
 
+/-- If `a + t * b ≤ 0` for every positive `t` in an ordered field, then `a ≤ 0`. -/
+public theorem le_zero_of_forall_pos_add_mul_le_zero {F : Type u} [Field F] [LinearOrder F]
+    [IsStrictOrderedRing F] {a b : F} (h : ∀ t > 0, a + t * b ≤ 0) : a ≤ 0 := by
+  by_contra! ha
+  obtain ⟨t, ht, hsmall⟩ := exists_pos_mul_lt ha |b|
+  have habs : |t * b| < a := by
+    simpa only [abs_mul, abs_of_pos ht, mul_comm t |b|] using hsmall
+  have hpos : 0 < a + t * b := by
+    simpa only [neg_add_cancel, add_comm (t * b) a] using
+      add_lt_add_left (abs_lt.mp habs).1 a
+  exact (not_lt_of_ge (h t ht)) hpos
+
 end OrderedFieldAxioms

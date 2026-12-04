@@ -9,7 +9,7 @@ import Mathlib.Probability.Kernel.Integral
 public section
 
 open MeasureTheory
-open scoped ProbabilityTheory
+open scoped ENNReal ProbabilityTheory
 
 noncomputable section
 
@@ -179,7 +179,7 @@ lemma IsMarkovProcessRealization.setIntegral_succ_eq_kernelIntegral
 
 /-- Every restricted future marginal at time `s + t` is obtained by
 applying the `t`-step kernel power to the restricted law at time `s`. -/
-private lemma restrictMap_add_eq_kernelPowComp
+lemma restrictMap_add_eq_kernelPowComp
     (κ₁ : Kernel E E) [IsMarkovKernel κ₁]
     (P : E → ProbabilityMeasure Ω) (X : ℕ → Ω → E)
     (hmeas : ∀ n : ℕ, Measurable (X n))
@@ -286,7 +286,7 @@ lemma kernelPow_setIntegral_eq_on_history
 
 /-- The one-step conditional law upgrades to the full arbitrary-gap
 Markov property with transition kernel `κ₁ ^ t`. -/
-private lemma markovProperty_eq_kernelPow_of_oneStep
+lemma markovProperty_eq_kernelPow_of_oneStep
     (κ₁ : Kernel E E) [IsMarkovKernel κ₁]
     (P : E → ProbabilityMeasure Ω) (X : ℕ → Ω → E)
     (hmeas : ∀ n : ℕ, Measurable (X n))
@@ -334,7 +334,7 @@ private lemma markovProperty_eq_kernelPow_of_oneStep
 
 /-- The one-step conditional law determines every time-`n` marginal as
 the `n`-fold kernel power applied to the starting state. -/
-private lemma map_eq_kernelPow_of_oneStep
+lemma map_eq_kernelPow_of_oneStep
     (κ₁ : Kernel E E) [IsMarkovKernel κ₁]
     (P : E → ProbabilityMeasure Ω) (X : ℕ → Ω → E)
     (hmeas : ∀ n : ℕ, Measurable (X n))
@@ -376,5 +376,83 @@ theorem isMarkovProcessRealization_of_oneStepKernel
     exact
       markovProperty_eq_kernelPow_of_oneStep
         (κ₁ := κ₁) (P := P) (X := X) hmeas hstep x hA s t
+
+/-- On a history event `A` where the present state at time `n` is fixed at `y`, the
+joint mass of `A` and a measurable target `B` at time `n + t` is the mass of `A`
+times the `t`-step kernel mass of `B` from `y`. -/
+lemma IsMarkovProcessRealization.measure_inter_eq_mul_of_state
+    {κ : Kernel E E}
+    {P : E → ProbabilityMeasure Ω}
+    {X : ℕ → Ω → E}
+    [IsMarkovProcessRealization (fun n ↦ κ ^ n) P X]
+    (x y : E) (n t : ℕ) (A : Set Ω) {B : Set E}
+    (hB : MeasurableSet B)
+    (hA_meas : MeasurableSet A)
+    (hA_measFiltration : MeasurableSet[generatedFiltrationSpace X n] A)
+    (hA_state : ∀ ⦃ω : Ω⦄, ω ∈ A → X n ω = y) :
+    (P x : Measure Ω) (A ∩ X (n + t) ⁻¹' B) =
+      ((κ ^ t) y B) * (P x : Measure Ω) A := by
+  let μ : Measure Ω := (P x : Measure Ω)
+  let hReal : IsMarkovProcessRealization (fun n ↦ κ ^ n) P X := inferInstance
+  have hκ : IsMarkovKernel κ := by
+    simpa using hReal.semigroup.isMarkovKernel 1
+  have hstep :
+      ∀ x' : E, ∀ ⦃B : Set E⦄, MeasurableSet B → ∀ s : ℕ,
+        (P x')⟦X (s + 1) ⁻¹' B | generatedFiltrationSpace X s⟧ =ᵐ[(P x' : Measure Ω)]
+          fun ω ↦ (κ (X s ω)).real B := by
+    intro x' B hB s
+    -- Proof comment: specialize the owner Markov property to one step and simplify `^ 1`.
+    simpa [Nat.add_comm] using hReal.markov_property x' (A := B) hB s 1
+  have hfuture_meas : MeasurableSet (X (n + t) ⁻¹' B) := by
+    exact (hReal.measurable_process (n + t)) hB
+  have hslice_real :
+      μ.real (A ∩ X (n + t) ⁻¹' B) =
+        (((κ ^ t) y) B).toReal * μ.real A := by
+    calc
+      μ.real (A ∩ X (n + t) ⁻¹' B) =
+          ∫ ω in A,
+            Set.indicator (X (n + t) ⁻¹' B) (fun _ ↦ (1 : ℝ)) ω ∂μ := by
+              rw [← MeasureTheory.integral_indicator hA_meas]
+              -- Proof comment: rewrite the sliced future event as the restricted indicator on the
+              -- history event `A`.
+              simpa [Set.indicator_indicator, Set.inter_assoc, Set.inter_left_comm,
+                Set.inter_comm, smul_eq_mul] using
+                (MeasureTheory.integral_indicator_const (μ := μ) (1 : ℝ)
+                  (hA_meas.inter hfuture_meas)).symm
+      _ =
+          ∫ ω in A, ((κ ^ t) (X n ω)).real B ∂μ := by
+            symm
+            -- Proof comment: the arbitrary-gap history bridge identifies the restricted future
+            -- event with the `t`-step kernel mass from the present state.
+            simpa [Nat.add_comm] using
+              @kernelPow_setIntegral_eq_on_history _ _ _ _ κ hκ P X
+                hReal.measurable_process hstep x (A := B)
+                hB n t (B := A) hA_measFiltration
+      _ = ∫ ω in A, ((κ ^ t) y).real B ∂μ := by
+            -- Proof comment: on `A`, the time-`n` state is fixed, so the `t`-step row is constant.
+            refine integral_congr_ae ?_
+            filter_upwards [ae_restrict_mem hA_meas] with ω hω
+            rw [hA_state hω]
+      _ = (((κ ^ t) y) B).toReal * μ.real A := by
+            rw [show ((κ ^ t) y).real B =
+                (((κ ^ t) y) B).toReal by rfl]
+            rw [MeasureTheory.setIntegral_const, Measure.real_def, smul_eq_mul, mul_comm]
+  have hslice_enn :
+      μ (A ∩ X (n + t) ⁻¹' B) =
+        ((κ ^ t) y B) * μ A := by
+    refine
+      (ENNReal.toReal_eq_toReal_iff'
+        (measure_lt_top μ _).ne
+        (ENNReal.mul_ne_top
+          (by
+            have hrow := (hReal.semigroup.isMarkovKernel t).isProbabilityMeasure y
+            have hfinite : (κ ^ t) y B < ⊤ := calc
+              (κ ^ t) y B ≤ (κ ^ t) y Set.univ := measure_mono (Set.subset_univ B)
+              _ = 1 := hrow.measure_univ
+              _ < ⊤ := ENNReal.one_lt_top
+            exact hfinite.ne)
+          (by exact (measure_lt_top μ A).ne))).mp ?_
+    simpa [μ, Measure.real_def, ENNReal.toReal_mul, mul_comm] using hslice_real
+  simpa [μ] using hslice_enn
 
 end ProbabilityTheory

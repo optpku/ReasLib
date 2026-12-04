@@ -3528,113 +3528,262 @@ theorem dirichletVectorMeasure_def {n : ℕ} (θ : Fin n → ℝ) :
       (Measure.pi fun i ↦ gammaMeasure (θ i) 1).map (fun y i ↦ y i / ∑ j, y j) :=
   rfl
 
-private theorem map_dirichletVector_normalize_sum {n : ℕ} (θ : Fin (n + 1) → ℝ)
+/-- In dimension one, a positive-shape Dirichlet measure is the Dirac mass at the
+constant vector `1`. -/
+theorem dirichletVectorMeasure_finOne_eq_dirac {η : Fin 1 → ℝ}
+    (hη : ∀ i : Fin 1, 0 < η i) :
+    dirichletVectorMeasure η = Measure.dirac (fun _ : Fin 1 ↦ 1) := by
+  let ν : Measure ℝ := ProbabilityTheory.gammaMeasure (η 0) 1
+  let e : (Fin 1 → ℝ) ≃ᵐ ℝ := MeasurableEquiv.funUnique (Fin 1) ℝ
+  let constOne : Fin 1 → ℝ := fun _ ↦ 1
+  have : IsProbabilityMeasure ν := by
+    simpa [ν] using isProbabilityMeasure_gammaMeasure (hη 0) zero_lt_one
+  have hgammaFamily :
+      (fun i : Fin 1 ↦ ProbabilityTheory.gammaMeasure (η i) 1) = fun _ : Fin 1 ↦ ν := by
+    funext i
+    fin_cases i
+    simp [ν]
+  have hsource :
+      (Measure.pi fun i : Fin 1 ↦ gammaMeasure (η i) 1) =
+        Measure.map e.symm ν := by
+    rw [hgammaFamily]
+    exact (measurePreserving_funUnique ν (Fin 1)).symm.map_eq.symm
+  have hpos : ∀ᵐ x ∂ ν, 0 < x := by
+    -- Proof comment: the one-dimensional Gamma source is almost surely strictly positive.
+    simpa [ν] using ae_pos_gammaMeasure_unitRate (η 0) (hη 0)
+  calc
+    dirichletVectorMeasure η = Measure.map (fun _ : ℝ ↦ constOne) ν := by
+      -- Proof comment: normalizing a single positive Gamma coordinate yields the constant vector
+      -- `1`.
+      rw [dirichletVectorMeasure_def, hsource, Measure.map_map (by fun_prop) e.symm.measurable]
+      refine Measure.map_congr ?_
+      filter_upwards [hpos] with x hx
+      funext i
+      simp [constOne, e, hx.ne']
+    _ = Measure.dirac constOne := by
+          rw [Measure.map_const]
+          simp
+
+/-- With positive shape in dimension one, the normalized vector is almost surely the
+constant vector one, and the total retains its unit-rate Gamma law. -/
+private theorem normalizedGammaTransportEqDirichletProdGammaZero
+    (η : Fin 1 → ℝ) (hη : ∀ i, 0 < η i) :
+    Measure.map
+      (fun y : Fin 1 → ℝ ↦ ((fun i ↦ y i / ∑ j, y j), ∑ j, y j))
+      (Measure.pi fun i : Fin 1 ↦ ProbabilityTheory.gammaMeasure (η i) 1) =
+      (dirichletVectorMeasure η).prod
+        (ProbabilityTheory.gammaMeasure (∑ i : Fin 1, η i) 1) := by
+  let ν : Measure ℝ := ProbabilityTheory.gammaMeasure (η 0) 1
+  let e : (Fin 1 → ℝ) ≃ᵐ ℝ := MeasurableEquiv.funUnique (Fin 1) ℝ
+  let constOne : Fin 1 → ℝ := fun _ ↦ 1
+  have : IsProbabilityMeasure ν := by
+    simpa [ν] using isProbabilityMeasure_gammaMeasure (hη 0) zero_lt_one
+  have hgammaFamily :
+      (fun i : Fin 1 ↦ ProbabilityTheory.gammaMeasure (η i) 1) = fun _ : Fin 1 ↦ ν := by
+    funext i
+    fin_cases i
+    simp [ν]
+  have hsource :
+      (Measure.pi fun i : Fin 1 ↦ gammaMeasure (η i) 1) =
+        Measure.map e.symm ν := by
+    rw [hgammaFamily]
+    exact (measurePreserving_funUnique ν (Fin 1)).symm.map_eq.symm
+  have hpos : ∀ᵐ x ∂ ν, 0 < x := by
+    -- Proof comment: the one-dimensional Gamma source is almost surely strictly positive.
+    simpa [ν] using ae_pos_gammaMeasure_unitRate (η 0) (hη 0)
+  have hPair :
+      Measure.map
+        (fun y : Fin 1 → ℝ ↦ ((fun i ↦ y i / ∑ j, y j), ∑ j, y j))
+        (Measure.pi fun i : Fin 1 ↦ ProbabilityTheory.gammaMeasure (η i) 1) =
+      Measure.map (fun x : ℝ ↦ (constOne, x)) ν := by
+    -- Proof comment: after identifying the unique Gamma coordinate, the pair map becomes
+    -- `(const 1, id)` almost surely on the positive support.
+    rw [hsource, Measure.map_map (by fun_prop) e.symm.measurable]
+    refine Measure.map_congr ?_
+    filter_upwards [hpos] with x hx
+    ext i <;> simp [constOne, e, hx.ne']
+  -- Proof comment: the joint one-dimensional law is exactly the product of the constant
+  -- Dirichlet marginal with the original Gamma marginal.
+  calc
+    Measure.map
+        (fun y : Fin 1 → ℝ ↦ ((fun i ↦ y i / ∑ j, y j), ∑ j, y j))
+        (Measure.pi fun i : Fin 1 ↦ ProbabilityTheory.gammaMeasure (η i) 1)
+      = Measure.map (fun x : ℝ ↦ (constOne, x)) ν := hPair
+    _ = (Measure.dirac constOne).prod ν := by
+          simpa using (Measure.dirac_prod (ν := ν) (x := constOne)).symm
+    _ = (dirichletVectorMeasure η).prod ν := by
+          rw [dirichletVectorMeasure_finOne_eq_dirac hη]
+    _ = (dirichletVectorMeasure η).prod
+          (ProbabilityTheory.gammaMeasure (∑ i : Fin 1, η i) 1) := by
+          simp [ν]
+
+/-- For a nonempty product of unit-rate Gamma measures with positive shapes, the normalized
+vector and the coordinate sum have joint law given by the ambient Dirichlet measure times the
+unit-rate Gamma law with the summed shape. -/
+theorem map_dirichletVector_normalize_sum {n : ℕ} (θ : Fin (n + 1) → ℝ)
     (hθ : ∀ i, 0 < θ i) :
     Measure.map (fun y : Fin (n + 1) → ℝ ↦ ((fun i ↦ y i / ∑ j, y j), ∑ j, y j))
-      (dirichletGammaProduct θ hθ : Measure (Fin (n + 1) → ℝ)) =
+      (Measure.pi fun i ↦ gammaMeasure (θ i) 1) =
       (dirichletVectorMeasure θ).prod (gammaMeasure (∑ i, θ i) 1) := by
-  let μ := dirichletGammaProduct θ hθ
-  let normalize : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ := fun y i ↦ y i / ∑ j, y j
-  let total : (Fin (n + 1) → ℝ) → ℝ := fun y ↦ ∑ j, y j
-  let joint : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) × ℝ := fun y ↦ (normalize y, total y)
-  let γ : ProbabilityMeasure ℝ :=
-    ⟨gammaMeasure (∑ i, θ i) 1,
-      isProbabilityMeasure_gammaMeasure (Finset.sum_pos (fun i _ ↦ hθ i) Finset.univ_nonempty)
-        zero_lt_one⟩
-  have hnormalize : Measurable normalize := by
-    exact measurable_pi_iff.2 fun i ↦
-      (measurable_pi_apply i).div (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
-  have hjoint : Measurable joint :=
-    hnormalize.prodMk (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
-  change Measure.map joint μ = (dirichletVectorMeasure θ).prod γ
-  have hprod : ∃ ν : Measure (Fin (n + 1) → ℝ), Measure.map joint μ = ν.prod γ := by
-    cases n with
-    | zero =>
-        let ν : ProbabilityMeasure ℝ :=
-          ⟨gammaMeasure (θ 0) 1, isProbabilityMeasure_gammaMeasure (hθ 0) zero_lt_one⟩
-        let e : (Fin 1 → ℝ) ≃ᵐ ℝ := MeasurableEquiv.funUnique (Fin 1) ℝ
-        let one : Fin 1 → ℝ := fun _ ↦ 1
-        have hfamily :
-            (fun i : Fin 1 ↦ gammaMeasure (θ i) 1) = fun _ : Fin 1 ↦ (ν : Measure ℝ) := by
-          funext i
-          rw [Subsingleton.elim i 0]
-          rfl
-        have hsource : (μ : Measure (Fin 1 → ℝ)) = Measure.map e.symm ν := by
-          have hmap : Measure.map e.symm ν = Measure.pi (fun _ : Fin 1 ↦ (ν : Measure ℝ)) :=
-            (measurePreserving_funUnique (ν : Measure ℝ) (Fin 1)).symm.map_eq
-          rw [hmap]
-          simp only [μ, dirichletGammaProduct, ProbabilityMeasure.toMeasure_pi,
-            ProbabilityMeasure.coe_mk, hfamily]
-        have hγ : (γ : Measure ℝ) = ν := by
-          change gammaMeasure (∑ i : Fin 1, θ i) 1 = gammaMeasure (θ 0) 1
-          rw [Fin.sum_univ_one]
-        refine ⟨Measure.dirac one, ?_⟩
-        rw [hsource, Measure.map_map hjoint e.symm.measurable, hγ, Measure.dirac_prod]
-        apply Measure.map_congr
-        filter_upwards [ae_pos_gammaMeasure_unitRate (θ 0) (hθ 0)] with x hx
-        refine Prod.ext (funext fun i ↦ ?_) ?_
-        · change x / (∑ _ : Fin 1, x) = 1
-          simp [hx.ne']
-        · change (∑ _ : Fin 1, x) = x
-          simp
-    | succ n =>
-        let simplexJoint (y : Fin (n + 2) → ℝ) :=
-          (dirichletNormalize (n + 2) (by omega) y, dirichletPositivePartSum y)
-        let ν : Measure (stdSimplex ℝ (Fin (n + 2))) :=
-          (dirichletSimplexVolume (n + 2) (by omega)).withDensity
-            (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))
-        let forget :=
-          Prod.map (Subtype.val : stdSimplex ℝ (Fin (n + 2)) → Fin (n + 2) → ℝ) (id : ℝ → ℝ)
-        have hsum : Measurable (dirichletPositivePartSum (n := n + 2)) := by
-          unfold dirichletPositivePartSum
-          exact Finset.measurable_sum _ fun i _ ↦ (measurable_pi_apply i).max measurable_const
-        have hsimplex : Measurable simplexJoint :=
-          (measurable_dirichletNormalize _ (by omega)).prodMk hsum
-        have hforget : Measurable forget := measurable_subtype_coe.prodMap measurable_id
-        have hmap : Measure.map simplexJoint μ = ν.prod γ :=
-          map_dirichletGammaProduct_normalize_sum θ hθ
-        have hν : Measure.map Prod.fst (Measure.map simplexJoint μ) = ν := by
-          rw [hmap, (measurePreserving_fst (μ := ν) (ν := (γ : Measure ℝ))).map_eq]
-        have : IsFiniteMeasure ν := by
-          let jointLaw := μ.map hsimplex.aemeasurable
-          let marginal := jointLaw.map measurable_fst.aemeasurable
-          have hMarginal : (marginal : Measure (stdSimplex ℝ (Fin (n + 2)))) = ν := by
-            simpa only [marginal, jointLaw, ProbabilityMeasure.toMeasure_map] using hν
-          rw [← hMarginal]
-          infer_instance
-        refine ⟨Measure.map Subtype.val ν, ?_⟩
-        have hae : joint =ᵐ[(μ : Measure (Fin (n + 2) → ℝ))] forget ∘ simplexJoint := by
-          filter_upwards [ae_dirichletGammaProductCore_pos θ hθ,
-            dirichletPositivePartSum_ae_eq_sum θ hθ] with y hy htotal
-          refine Prod.ext (funext fun i ↦ ?_) htotal.symm
-          exact (dirichletNormalize_apply_eq_div_sum_of_nonneg (by omega)
-            (fun j ↦ (hy j).le) (Finset.sum_pos (fun j _ ↦ hy j) Finset.univ_nonempty) i).symm
-        rw [Measure.map_congr hae, ← Measure.map_map hforget hsimplex, hmap]
-        change Measure.map (Prod.map Subtype.val id) (ν.prod (γ : Measure ℝ)) =
-          (Measure.map Subtype.val ν).prod (γ : Measure ℝ)
-        rw [← Measure.map_prod_map ν (γ : Measure ℝ) measurable_subtype_coe measurable_id,
-          Measure.map_id]
-  obtain ⟨ν, hν⟩ := hprod
-  have hfst := congrArg (Measure.map Prod.fst) hν
-  rw [Measure.map_map measurable_fst hjoint,
-    (measurePreserving_fst (μ := ν) (ν := (γ : Measure ℝ))).map_eq] at hfst
-  have hraw : dirichletVectorMeasure θ = ν := by
-    rw [dirichletVectorMeasure_def]
-    change Measure.map normalize (Measure.pi fun i ↦ gammaMeasure (θ i) 1) = ν
-    simpa only [show Prod.fst ∘ joint = normalize from rfl, μ, dirichletGammaProduct,
-      ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk] using hfst
-  rw [hν, hraw]
+  cases n with
+  | zero => exact normalizedGammaTransportEqDirichletProdGammaZero θ hθ
+  | succ n =>
+    let μ := dirichletGammaProduct θ hθ
+    let normalize : (Fin (n + 2) → ℝ) → Fin (n + 2) → ℝ := fun y i ↦ y i / ∑ j, y j
+    let total : (Fin (n + 2) → ℝ) → ℝ := fun y ↦ ∑ j, y j
+    let joint : (Fin (n + 2) → ℝ) → (Fin (n + 2) → ℝ) × ℝ := fun y ↦ (normalize y, total y)
+    let γ : ProbabilityMeasure ℝ :=
+      ⟨gammaMeasure (∑ i, θ i) 1,
+        isProbabilityMeasure_gammaMeasure (Finset.sum_pos (fun i _ ↦ hθ i) Finset.univ_nonempty)
+          zero_lt_one⟩
+    have hnormalize : Measurable normalize := by
+      exact measurable_pi_iff.2 fun i ↦
+        (measurable_pi_apply i).div (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
+    have hjoint : Measurable joint :=
+      hnormalize.prodMk (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
+    have hμ : (μ : Measure (Fin (n + 2) → ℝ)) =
+        Measure.pi fun i ↦ gammaMeasure (θ i) 1 := by
+      simp only [μ, dirichletGammaProduct, ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk]
+    rw [← hμ]
+    change Measure.map joint μ = (dirichletVectorMeasure θ).prod γ
+    have hprod : ∃ ν : Measure (Fin (n + 2) → ℝ), Measure.map joint μ = ν.prod γ := by
+      let simplexJoint (y : Fin (n + 2) → ℝ) :=
+        (dirichletNormalize (n + 2) (by omega) y, dirichletPositivePartSum y)
+      let ν : Measure (stdSimplex ℝ (Fin (n + 2))) :=
+        (dirichletSimplexVolume (n + 2) (by omega)).withDensity
+          (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))
+      let forget :=
+        Prod.map (Subtype.val : stdSimplex ℝ (Fin (n + 2)) → Fin (n + 2) → ℝ) (id : ℝ → ℝ)
+      have hsum : Measurable (dirichletPositivePartSum (n := n + 2)) := by
+        unfold dirichletPositivePartSum
+        exact Finset.measurable_sum _ fun i _ ↦ (measurable_pi_apply i).max measurable_const
+      have hsimplex : Measurable simplexJoint :=
+        (measurable_dirichletNormalize _ (by omega)).prodMk hsum
+      have hforget : Measurable forget := measurable_subtype_coe.prodMap measurable_id
+      have hmap : Measure.map simplexJoint μ = ν.prod γ :=
+        map_dirichletGammaProduct_normalize_sum θ hθ
+      have hν : Measure.map Prod.fst (Measure.map simplexJoint μ) = ν := by
+        rw [hmap, (measurePreserving_fst (μ := ν) (ν := (γ : Measure ℝ))).map_eq]
+      have : IsFiniteMeasure ν := by
+        let jointLaw := μ.map hsimplex.aemeasurable
+        let marginal := jointLaw.map measurable_fst.aemeasurable
+        have hMarginal : (marginal : Measure (stdSimplex ℝ (Fin (n + 2)))) = ν := by
+          simpa only [marginal, jointLaw, ProbabilityMeasure.toMeasure_map] using hν
+        rw [← hMarginal]
+        infer_instance
+      refine ⟨Measure.map Subtype.val ν, ?_⟩
+      have hae : joint =ᵐ[(μ : Measure (Fin (n + 2) → ℝ))] forget ∘ simplexJoint := by
+        filter_upwards [ae_dirichletGammaProductCore_pos θ hθ,
+          dirichletPositivePartSum_ae_eq_sum θ hθ] with y hy htotal
+        refine Prod.ext (funext fun i ↦ ?_) htotal.symm
+        exact (dirichletNormalize_apply_eq_div_sum_of_nonneg (by omega)
+          (fun j ↦ (hy j).le) (Finset.sum_pos (fun j _ ↦ hy j) Finset.univ_nonempty) i).symm
+      rw [Measure.map_congr hae, ← Measure.map_map hforget hsimplex, hmap]
+      change Measure.map (Prod.map Subtype.val id) (ν.prod (γ : Measure ℝ)) =
+        (Measure.map Subtype.val ν).prod (γ : Measure ℝ)
+      rw [← Measure.map_prod_map ν (γ : Measure ℝ) measurable_subtype_coe measurable_id,
+        Measure.map_id]
+    obtain ⟨ν, hν⟩ := hprod
+    have hfst := congrArg (Measure.map Prod.fst) hν
+    rw [Measure.map_map measurable_fst hjoint,
+      (measurePreserving_fst (μ := ν) (ν := (γ : Measure ℝ))).map_eq] at hfst
+    have hraw : dirichletVectorMeasure θ = ν := by
+      rw [dirichletVectorMeasure_def]
+      change Measure.map normalize (Measure.pi fun i ↦ gammaMeasure (θ i) 1) = ν
+      simpa only [show Prod.fst ∘ joint = normalize from rfl, μ, dirichletGammaProduct,
+        ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk] using hfst
+    rw [hν, hraw]
 
-/-- With positive Dirichlet shapes, the tail divided by the mass remaining after the first
-coordinate is independent of that coordinate. The joint law is the tail Dirichlet measure
-times the Beta measure with shapes given by the first shape and the sum of the tail shapes. -/
-theorem hasLaw_dirichletVector_headTail {m : ℕ} {η : Fin (m + 2) → ℝ}
+/-- With positive head and tail sum, normalizing the tail and scaling it by the complement
+of the head share recovers the normalized vector, together with the original total. -/
+theorem dirichletVector_reassemble_headTail_normalize_sum {m : ℕ} (y : Fin (m + 2) → ℝ)
+    (hhead : 0 < y 0) (htail : 0 < ∑ i : Fin (m + 1), y i.succ) :
+    let tailNorm := fun i : Fin (m + 1) ↦ y i.succ / ∑ j : Fin (m + 1), y j.succ
+    let b := y 0 / (y 0 + ∑ j : Fin (m + 1), y j.succ)
+    let t := y 0 + ∑ j : Fin (m + 1), y j.succ
+    (Fin.cons b (fun i ↦ (1 - b) * tailNorm i), t) =
+      ((fun i ↦ y i / ∑ j, y j), ∑ j, y j) := by
+  -- Proof comment: first rewrite the total mass as head plus tail mass, then compare the
+  -- reassembled coordinates one by one.
+  dsimp
+  have hsum : (∑ j : Fin (m + 2), y j) = y 0 + ∑ j : Fin (m + 1), y j.succ := by
+    simpa using (Fin.sum_univ_succ (f := y))
+  refine Prod.ext ?_ ?_
+  · funext i
+    refine Fin.cases ?_ ?_ i
+    · simp [hsum]
+    · intro j
+      have htotal_ne : y 0 + ∑ k : Fin (m + 1), y k.succ ≠ 0 := (add_pos hhead htail).ne'
+      have hb :
+          1 - y 0 / (y 0 + ∑ k : Fin (m + 1), y k.succ) =
+            (∑ k : Fin (m + 1), y k.succ) / (y 0 + ∑ k : Fin (m + 1), y k.succ) := by
+        field_simp [htotal_ne]
+        ring_nf
+      simp [Fin.cons, hsum, hb]
+      field_simp [htotal_ne, htail.ne']
+  · simp [hsum]
+
+/-- Splitting a finite product of unit-rate Gamma measures with positive shapes at zero
+gives the first-coordinate marginal times the tail product. -/
+private theorem mapPiGammaSplitHeadEqProd {m : ℕ} (η : Fin (m + 1) → ℝ)
     (hη : ∀ i, 0 < η i) :
-    HasLaw
-      (fun x : Fin (m + 2) → ℝ ↦ (fun i : Fin (m + 1) ↦ x i.succ / (1 - x 0), x 0))
-      ((dirichletVectorMeasure (η ∘ Fin.succ)).prod
-        (betaMeasure (η 0) (∑ i : Fin (m + 1), η i.succ)))
-      (dirichletVectorMeasure η) := by
+    ((Measure.pi fun i : Fin (m + 1) ↦ gammaMeasure (η i) 1).map
+      (fun x ↦ (x 0, fun i : Fin m ↦ x i.succ))) =
+      (gammaMeasure (η 0) 1).prod
+        (Measure.pi fun i : Fin m ↦ gammaMeasure (η i.succ) 1) := by
+  let μ : Fin (m + 1) → Measure ℝ := fun i ↦ gammaMeasure (η i) 1
+  have : ∀ i, IsProbabilityMeasure (μ i) := fun i ↦
+    isProbabilityMeasure_gammaMeasure (hη i) zero_lt_one
+  let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) ↦ ℝ) 0
+  have he : (e : (Fin (m + 1) → ℝ) → ℝ × (Fin m → ℝ)) =
+      (fun x ↦ (x 0, fun i : Fin m ↦ x i.succ)) := by
+    funext x
+    change (x 0, fun i : Fin m ↦ x (Fin.succAbove 0 i)) = _
+    simp only [Fin.zero_succAbove]
+  have h := (measurePreserving_piFinSuccAbove μ (0 : Fin (m + 1))).map_eq
+  change Measure.map e (Measure.pi μ) = _ at h
+  rw [he] at h
+  simpa only [μ, Fin.zero_succAbove] using h
+
+/-- For a vector with positive head and tail sum, decomposing its normalization gives the
+tail normalized by its own sum and the head divided by the full sum. -/
+private theorem headTailDecomposeNormalizeEq {m : ℕ} (y : Fin (m + 2) → ℝ)
+    (hhead : 0 < y 0) (htail : 0 < ∑ i : Fin (m + 1), y i.succ) :
+    (fun i : Fin (m + 1) ↦
+      (y i.succ / ∑ j : Fin (m + 2), y j) / (1 - y 0 / ∑ j : Fin (m + 2), y j),
+      y 0 / ∑ j : Fin (m + 2), y j) =
+      (fun i : Fin (m + 1) ↦ y i.succ / ∑ j : Fin (m + 1), y j.succ,
+        y 0 / (y 0 + ∑ j : Fin (m + 1), y j.succ)) := by
+  have hsum :
+      ∑ j : Fin (m + 2), y j = y 0 + ∑ j : Fin (m + 1), y j.succ := by
+    simpa using (Fin.sum_univ_succ (f := y))
+  have htotal : 0 < ∑ j : Fin (m + 2), y j := by
+    rw [hsum]
+    exact add_pos hhead htail
+  have hb :
+      1 - y 0 / ∑ j : Fin (m + 2), y j =
+        (∑ j : Fin (m + 1), y j.succ) / ∑ j : Fin (m + 2), y j := by
+    rw [hsum]
+    field_simp [htotal.ne']
+    ring_nf
+  refine Prod.ext ?_ ?_
+  · funext i
+    rw [hb]
+    field_simp [htail.ne', htotal.ne']
+  · simp [hsum]
+
+/-- In a product of positive-shape unit-rate Gamma laws, the normalized tail and head share
+have joint law given by the tail Dirichlet measure times the Beta measure with head shape and
+summed tail shape. -/
+private theorem mapGammaHeadTailToDirichletBeta {m : ℕ} (η : Fin (m + 2) → ℝ)
+    (hη : ∀ i, 0 < η i) :
+    Measure.map
+      (fun y : Fin (m + 2) → ℝ ↦
+        (fun i : Fin (m + 1) ↦ y i.succ / ∑ j : Fin (m + 1), y j.succ,
+          y 0 / (y 0 + ∑ j : Fin (m + 1), y j.succ)))
+      (Measure.pi fun i : Fin (m + 2) ↦ gammaMeasure (η i) 1) =
+      (dirichletVectorMeasure fun i : Fin (m + 1) ↦ η i.succ).prod
+        (betaMeasure (η 0) (∑ i : Fin (m + 1), η i.succ)) := by
   let θ : Fin (m + 1) → ℝ := η ∘ Fin.succ
   let a := η 0
   let b := ∑ i, θ i
@@ -3647,7 +3796,6 @@ theorem hasLaw_dirichletVector_headTail {m : ℕ} {η : Fin (m + 2) → ℝ}
     isProbabilityMeasure_gammaMeasure hb zero_lt_one⟩
   let total : ProbabilityMeasure ℝ := ⟨gammaMeasure (a + b) 1,
     isProbabilityMeasure_gammaMeasure (add_pos ha hb) zero_lt_one⟩
-  let μ := dirichletGammaProduct η hη
   let tail := dirichletGammaProduct θ hθ
   let normalizeTail : (Fin (m + 1) → ℝ) → Fin (m + 1) → ℝ := fun z i ↦ z i / ∑ j, z j
   have hnormalizeTail : Measurable normalizeTail := by
@@ -3664,16 +3812,18 @@ theorem hasLaw_dirichletVector_headTail {m : ℕ} {η : Fin (m + 2) → ℝ}
     hnormalizeTail.prodMk (Finset.measurable_sum _ fun i _ ↦ measurable_pi_apply i)
   have htail : Measure.map jointTail tail = (ν : Measure (Fin (m + 1) → ℝ)).prod tailTotal := by
     rw [hν]
-    exact map_dirichletVector_normalize_sum θ hθ
-  let split := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 2) ↦ ℝ) 0
-  have hsplit : Measure.map split μ = (head : Measure ℝ).prod tail := by
-    let factors : Fin (m + 2) → ProbabilityMeasure ℝ :=
-      fun i ↦ ⟨gammaMeasure (η i) 1, isProbabilityMeasure_gammaMeasure (hη i) zero_lt_one⟩
-    have h := (measurePreserving_piFinSuccAbove (fun i ↦ (factors i : Measure ℝ))
-      (0 : Fin (m + 2))).map_eq
-    change Measure.map split (Measure.pi fun i ↦ (factors i : Measure ℝ)) =
-      (factors 0 : Measure ℝ).prod (Measure.pi fun i : Fin (m + 1) ↦ (factors i.succ : Measure ℝ))
-    simpa only [Fin.zero_succAbove] using h
+    simpa only [jointTail, normalizeTail, tail, dirichletGammaProduct,
+      ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk, tailTotal, b] using
+      map_dirichletVector_normalize_sum θ hθ
+  let split : (Fin (m + 2) → ℝ) → ℝ × (Fin (m + 1) → ℝ) :=
+    fun y ↦ (y 0, fun i ↦ y i.succ)
+  have hsplit_meas : Measurable split :=
+    (measurable_pi_apply 0).prodMk (measurable_pi_iff.2 fun i ↦ measurable_pi_apply i.succ)
+  have hsplit : Measure.map split (Measure.pi fun i ↦ gammaMeasure (η i) 1) =
+      (head : Measure ℝ).prod (tail : Measure (Fin (m + 1) → ℝ)) := by
+    simpa only [split, head, a, tail, θ, Function.comp_apply, dirichletGammaProduct,
+      ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk] using
+      mapPiGammaSplitHeadEqProd η hη
   let liftTail := Prod.map (id : ℝ → ℝ) jointTail
   let swap : ℝ × ((Fin (m + 1) → ℝ) × ℝ) → ((Fin (m + 1) → ℝ) × ℝ) × ℝ := Prod.swap
   let assoc : (((Fin (m + 1) → ℝ) × ℝ) × ℝ) ≃ᵐ ((Fin (m + 1) → ℝ) × (ℝ × ℝ)) :=
@@ -3693,6 +3843,36 @@ theorem hasLaw_dirichletVector_headTail {m : ℕ} {η : Fin (m + 2) → ℝ}
   let liftRatio := Prod.map (id : (Fin (m + 1) → ℝ) → Fin (m + 1) → ℝ) ratio
   have hLiftRatio : Measurable liftRatio := measurable_id.prodMap hratio
   have hLiftTail : Measurable liftTail := measurable_id.prodMap hjointTail
+  change Measure.map (liftRatio ∘ assoc ∘ swap ∘ liftTail ∘ split)
+    (Measure.pi fun i ↦ gammaMeasure (η i) 1) =
+    (dirichletVectorMeasure θ).prod (betaMeasure a b)
+  rw [← Measure.map_map hLiftRatio (assoc.measurable.comp (measurable_swap.comp
+      (hLiftTail.comp hsplit_meas))),
+    ← Measure.map_map assoc.measurable (measurable_swap.comp (hLiftTail.comp hsplit_meas)),
+    ← Measure.map_map measurable_swap (hLiftTail.comp hsplit_meas),
+    ← Measure.map_map hLiftTail hsplit_meas, hsplit]
+  change Measure.map liftRatio (Measure.map assoc (Measure.map Prod.swap
+    (Measure.map (Prod.map id jointTail) ((head : Measure ℝ).prod tail)))) = _
+  rw [← Measure.map_prod_map (head : Measure ℝ) (tail : Measure (Fin (m + 1) → ℝ))
+    measurable_id hjointTail, Measure.map_id, htail, Measure.prod_swap]
+  rw [(measurePreserving_prodAssoc (ν : Measure (Fin (m + 1) → ℝ))
+    (tailTotal : Measure ℝ) (head : Measure ℝ)).map_eq]
+  change Measure.map (Prod.map id ratio) ((ν : Measure (Fin (m + 1) → ℝ)).prod
+    ((tailTotal : Measure ℝ).prod head)) = _
+  rw [← Measure.map_prod_map (ν : Measure (Fin (m + 1) → ℝ))
+    ((tailTotal : Measure ℝ).prod head) measurable_id hratio, Measure.map_id, hratioLaw]
+  rw [hν]
+
+/-- With positive Dirichlet shapes, the tail divided by the mass remaining after the first
+coordinate is independent of that coordinate. The joint law is the tail Dirichlet measure
+times the Beta measure with shapes given by the first shape and the sum of the tail shapes. -/
+theorem hasLaw_dirichletVector_headTail {m : ℕ} {η : Fin (m + 2) → ℝ}
+    (hη : ∀ i, 0 < η i) :
+    HasLaw
+      (fun x : Fin (m + 2) → ℝ ↦ (fun i : Fin (m + 1) ↦ x i.succ / (1 - x 0), x 0))
+      ((dirichletVectorMeasure (η ∘ Fin.succ)).prod
+        (betaMeasure (η 0) (∑ i : Fin (m + 1), η i.succ)))
+      (dirichletVectorMeasure η) := by
   let normalize : (Fin (m + 2) → ℝ) → Fin (m + 2) → ℝ := fun y i ↦ y i / ∑ j, y j
   let decompose : (Fin (m + 2) → ℝ) → (Fin (m + 1) → ℝ) × ℝ :=
     fun x ↦ (fun i ↦ x i.succ / (1 - x 0), x 0)
@@ -3704,52 +3884,169 @@ theorem hasLaw_dirichletVector_headTail {m : ℕ} {η : Fin (m + 2) → ℝ}
       (measurable_pi_apply i.succ).div (measurable_const.sub (measurable_pi_apply 0))).prodMk
       (measurable_pi_apply 0)
   refine ⟨hdecompose.aemeasurable, ?_⟩
-  have hsource : dirichletVectorMeasure η = Measure.map normalize μ := by
-    simp only [dirichletVectorMeasure_def, μ, dirichletGammaProduct,
-      ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk]
-    rfl
-  change Measure.map decompose (dirichletVectorMeasure η) = _
-  rw [hsource, Measure.map_map hdecompose hnormalize, ← hν]
-  have hae : decompose ∘ normalize =ᵐ[(μ : Measure (Fin (m + 2) → ℝ))]
-      liftRatio ∘ assoc ∘ swap ∘ liftTail ∘ split := by
-    filter_upwards [ae_dirichletGammaProductCore_pos η hη] with y hy
-    have hsum := Fin.sum_univ_succ y
-    have htailPos : 0 < ∑ i : Fin (m + 1), y i.succ :=
-      Finset.sum_pos (fun i _ ↦ hy i.succ) Finset.univ_nonempty
-    have htotalPos : 0 < ∑ j, y j := hsum ▸ add_pos (hy 0) htailPos
-    have hremaining : 1 - y 0 / (∑ j, y j) =
-        (∑ i : Fin (m + 1), y i.succ) / (∑ j, y j) := by
-      rw [hsum]
-      field_simp [(add_pos (hy 0) htailPos).ne']
-      ring
-    have hsplit_y : split y = (y 0, fun i : Fin (m + 1) ↦ y i.succ) := by
-      change (y 0, fun i : Fin (m + 1) ↦ y (Fin.succAbove 0 i)) = _
-      simp only [Fin.zero_succAbove]
-    simp only [Function.comp_apply, liftTail, hsplit_y]
-    refine Prod.ext (funext fun i ↦ ?_) ?_
-    · change (y i.succ / (∑ j, y j)) / (1 - y 0 / (∑ j, y j)) =
-        y i.succ / (∑ j : Fin (m + 1), y j.succ)
-      rw [hremaining]
-      field_simp [htailPos.ne', htotalPos.ne']
-    · change y 0 / (∑ j, y j) = y 0 / (y 0 + ∑ j : Fin (m + 1), y j.succ)
-      rw [hsum]
-  rw [Measure.map_congr hae,
-    ← Measure.map_map hLiftRatio (assoc.measurable.comp (measurable_swap.comp
-      (hLiftTail.comp split.measurable))),
-    ← Measure.map_map assoc.measurable (measurable_swap.comp (hLiftTail.comp split.measurable)),
-    ← Measure.map_map measurable_swap (hLiftTail.comp split.measurable),
-    ← Measure.map_map hLiftTail split.measurable, hsplit]
-  change Measure.map liftRatio (Measure.map assoc (Measure.map Prod.swap
-    (Measure.map (Prod.map id jointTail) ((head : Measure ℝ).prod tail)))) = _
-  rw [← Measure.map_prod_map (head : Measure ℝ) (tail : Measure (Fin (m + 1) → ℝ))
-    measurable_id hjointTail, Measure.map_id, htail, Measure.prod_swap]
-  rw [(measurePreserving_prodAssoc (ν : Measure (Fin (m + 1) → ℝ))
-    (tailTotal : Measure ℝ) (head : Measure ℝ)).map_eq]
-  change Measure.map (Prod.map id ratio) ((ν : Measure (Fin (m + 1) → ℝ)).prod
-    ((tailTotal : Measure ℝ).prod head)) = _
-  rw [← Measure.map_prod_map (ν : Measure (Fin (m + 1) → ℝ))
-    ((tailTotal : Measure ℝ).prod head) measurable_id hratio, Measure.map_id, hratioLaw]
-  rfl
+  rw [dirichletVectorMeasure_def, Measure.map_map hdecompose hnormalize]
+  refine (Measure.map_congr ?_).trans (mapGammaHeadTailToDirichletBeta η hη)
+  have hpos : ∀ᵐ y ∂ (Measure.pi fun i ↦ gammaMeasure (η i) 1), ∀ i, 0 < y i := by
+    simpa only [dirichletGammaProduct, ProbabilityMeasure.toMeasure_pi,
+      ProbabilityMeasure.coe_mk] using ae_dirichletGammaProductCore_pos η hη
+  filter_upwards [hpos] with y hy
+  exact headTailDecomposeNormalizeEq y (hy 0)
+    (Finset.sum_pos (fun i _ ↦ hy i.succ) Finset.univ_nonempty)
+
+/-- Reassembling the head and normalized tail of a positive-shape Dirichlet vector
+recovers the original vector almost surely. -/
+private theorem dirichletHeadTailReassemble_ae {m : ℕ} {η : Fin (m + 2) → ℝ}
+    (hη : ∀ i : Fin (m + 2), 0 < η i) :
+    (fun x : Fin (m + 2) → ℝ ↦
+      Fin.cons (x 0) (fun i ↦ (1 - x 0) * (x i.succ / (1 - x 0)))) =ᵐ[
+        dirichletVectorMeasure η] id := by
+  let normalize : (Fin (m + 2) → ℝ) → Fin (m + 2) → ℝ := fun y i ↦ y i / ∑ j, y j
+  let decompose : (Fin (m + 2) → ℝ) → (Fin (m + 1) → ℝ) × ℝ :=
+    fun x ↦ (fun i ↦ x i.succ / (1 - x 0), x 0)
+  let assemble : (Fin (m + 1) → ℝ) × ℝ → Fin (m + 2) → ℝ :=
+    fun p ↦ Fin.cons p.2 (fun i ↦ (1 - p.2) * p.1 i)
+  have hnormalize : Measurable normalize :=
+    measurable_pi_iff.2 fun i ↦
+      (measurable_pi_apply i).div (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
+  have hdecompose : Measurable decompose :=
+    (measurable_pi_iff.2 fun i ↦
+      (measurable_pi_apply i.succ).div (measurable_const.sub (measurable_pi_apply 0))).prodMk
+      (measurable_pi_apply 0)
+  have hassemble : Measurable assemble := by
+    refine measurable_pi_iff.2 fun i ↦ Fin.cases ?_ (fun j ↦ ?_) i
+    · simpa only [assemble, Fin.cons_zero] using measurable_snd
+    · simp only [assemble, Fin.cons_succ]
+      exact (measurable_const.sub measurable_snd).mul
+        ((measurable_pi_apply j).comp measurable_fst)
+  change assemble ∘ decompose =ᵐ[dirichletVectorMeasure η] id
+  rw [dirichletVectorMeasure_def]
+  refine (ae_map_iff hnormalize.aemeasurable (measurableSet_eq_fun
+    (hassemble.comp hdecompose) measurable_id)).2 ?_
+  have hpos : ∀ᵐ y ∂ (Measure.pi fun i ↦ gammaMeasure (η i) 1), ∀ i, 0 < y i := by
+    simpa only [dirichletGammaProduct, ProbabilityMeasure.toMeasure_pi,
+      ProbabilityMeasure.coe_mk] using ae_dirichletGammaProductCore_pos η hη
+  filter_upwards [hpos] with y hy
+  have htail : 0 < ∑ i : Fin (m + 1), y i.succ :=
+    Finset.sum_pos (fun i _ ↦ hy i.succ) Finset.univ_nonempty
+  change assemble (decompose (normalize y)) = normalize y
+  have hsplit : decompose (normalize y) =
+      (fun i : Fin (m + 1) ↦ y i.succ / ∑ j : Fin (m + 1), y j.succ,
+        y 0 / (y 0 + ∑ j : Fin (m + 1), y j.succ)) :=
+    headTailDecomposeNormalizeEq y (hy 0) htail
+  rw [hsplit]
+  exact congrArg Prod.fst (dirichletVector_reassemble_headTail_normalize_sum y (hy 0) htail)
+
+/-- With positive shapes, reassemble an independent tail Dirichlet vector and a head Beta
+variable by scaling the tail by the head complement. The Beta shapes are the head shape
+and the sum of the tail shapes, and the reassembled vector has the full Dirichlet law. -/
+theorem map_dirichletTailBeta_eq_dirichletVectorMeasure {m : ℕ} {η : Fin (m + 2) → ℝ}
+    (hη : ∀ i : Fin (m + 2), 0 < η i) :
+    Measure.map
+      (fun p : (Fin (m + 1) → ℝ) × ℝ ↦ Fin.cons p.2 (fun i ↦ (1 - p.2) * p.1 i))
+      ((dirichletVectorMeasure fun i : Fin (m + 1) ↦ η i.succ).prod
+        (betaMeasure (η 0) (∑ i : Fin (m + 1), η i.succ))) =
+      dirichletVectorMeasure η := by
+  -- Compose the forward head/tail law with almost-sure reassembly.
+  let decompose : (Fin (m + 2) → ℝ) → (Fin (m + 1) → ℝ) × ℝ :=
+    fun x ↦ (fun i : Fin (m + 1) ↦ x i.succ / (1 - x 0), x 0)
+  let assemble : (Fin (m + 1) → ℝ) × ℝ → Fin (m + 2) → ℝ :=
+    fun p ↦ Fin.cons p.2 (fun i ↦ (1 - p.2) * p.1 i)
+  have hassemble_meas : Measurable assemble := by
+    refine measurable_pi_lambda _ ?_
+    intro i
+    refine Fin.cases ?_ ?_ i
+    · simpa [assemble] using measurable_snd
+    · intro j
+      simp only [assemble, Fin.cons_succ]
+      exact (measurable_const.sub measurable_snd).mul
+        ((measurable_pi_apply j).comp measurable_fst)
+  have hDecompose :
+      HasLaw decompose
+        ((dirichletVectorMeasure fun i : Fin (m + 1) ↦ η i.succ).prod
+          (betaMeasure (η 0) (∑ i : Fin (m + 1), η i.succ)))
+        (dirichletVectorMeasure η) :=
+    hasLaw_dirichletVector_headTail (η := η) hη
+  calc
+    Measure.map assemble
+        ((dirichletVectorMeasure fun i : Fin (m + 1) ↦ η i.succ).prod
+          (betaMeasure (η 0) (∑ i : Fin (m + 1), η i.succ)))
+      = Measure.map assemble (Measure.map decompose (dirichletVectorMeasure η)) := by
+          rw [← hDecompose.map_eq]
+    _ = Measure.map (assemble ∘ decompose) (dirichletVectorMeasure η) := by
+          rw [Measure.map_map hassemble_meas (by fun_prop)]
+    _ = Measure.map id (dirichletVectorMeasure η) := by
+          refine Measure.map_congr ?_
+          change (fun x ↦ Fin.cons (x 0) (fun i ↦ (1 - x 0) * (x i.succ / (1 - x 0)))) =ᵐ[
+            dirichletVectorMeasure η] id
+          exact dirichletHeadTailReassemble_ae hη
+    _ = dirichletVectorMeasure η := by
+          simp
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- The first coordinate of a Dirichlet random vector with positive shapes and a nonempty
+tail has Beta law with the first shape and the sum of the tail shapes. -/
+theorem hasLaw_dirichletVector_head_beta
+    {n : ℕ} {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → Fin (n + 1) → ℝ}
+    {θ : Fin (n + 1) → ℝ} (hn : 0 < n) (hθ : ∀ i, 0 < θ i)
+    (hX : HasLaw X (dirichletVectorMeasure θ) μ) :
+    HasLaw (fun ω ↦ X ω 0) (betaMeasure (θ 0) (∑ i : Fin n, θ i.succ)) μ := by
+  rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn) with ⟨m, rfl⟩
+  let η := θ ∘ Fin.succ
+  have hη (i : Fin (m + 1)) : 0 < η i := hθ i.succ
+  let tail := dirichletGammaProduct η hη
+  have hmeas : Measurable (fun y : Fin (m + 1) → ℝ ↦ fun i ↦ y i / ∑ j, y j) :=
+    measurable_pi_iff.2 fun i ↦
+      (measurable_pi_apply i).div (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
+  let ν := tail.map hmeas.aemeasurable
+  have hν : (ν : Measure (Fin (m + 1) → ℝ)) = dirichletVectorMeasure η := by
+    simp only [ν, ProbabilityMeasure.toMeasure_map, tail, dirichletGammaProduct,
+      ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk, dirichletVectorMeasure_def]
+  have : IsProbabilityMeasure (betaMeasure (θ 0) (∑ i : Fin (m + 1), θ i.succ)) :=
+    isProbabilityMeasureBeta (hθ 0) (Finset.sum_pos (fun i _ ↦ hθ i.succ) Finset.univ_nonempty)
+  have hproj := (measurePreserving_snd (μ := (ν : Measure (Fin (m + 1) → ℝ)))
+    (ν := betaMeasure (θ 0) (∑ i : Fin (m + 1), θ i.succ))).hasLaw
+  rw [hν] at hproj
+  exact hproj.comp ((hasLaw_dirichletVector_headTail hθ).comp hX)
+
+/-- For a Dirichlet random vector with positive shapes and a nonempty tail, dividing the
+tail by one minus the first coordinate gives a Dirichlet vector with the tail shapes. -/
+theorem hasLaw_dirichletVector_tail
+    {n : ℕ} {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → Fin (n + 1) → ℝ}
+    {θ : Fin (n + 1) → ℝ} (hn : 0 < n) (hθ : ∀ i, 0 < θ i)
+    (hX : HasLaw X (dirichletVectorMeasure θ) μ) :
+    HasLaw (fun ω ↦ fun i : Fin n ↦ X ω i.succ / (1 - X ω 0))
+      (dirichletVectorMeasure fun i : Fin n ↦ θ i.succ) μ := by
+  rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn) with ⟨m, rfl⟩
+  have : IsProbabilityMeasure (betaMeasure (θ 0) (∑ i : Fin (m + 1), θ i.succ)) :=
+    isProbabilityMeasureBeta (hθ 0) (Finset.sum_pos (fun i _ ↦ hθ i.succ) Finset.univ_nonempty)
+  have hproj := (measurePreserving_fst (μ := dirichletVectorMeasure (θ ∘ Fin.succ))
+    (ν := betaMeasure (θ 0) (∑ i : Fin (m + 1), θ i.succ))).hasLaw
+  exact hproj.comp ((hasLaw_dirichletVector_headTail hθ).comp hX)
+
+/-- The first coordinate of a Dirichlet random vector with positive shapes and a nonempty
+tail is independent of the tail divided by one minus the first coordinate. -/
+theorem indepFun_dirichletVector_head_tail
+    {n : ℕ} {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → Fin (n + 1) → ℝ}
+    {θ : Fin (n + 1) → ℝ} (hn : 0 < n) (hθ : ∀ i, 0 < θ i)
+    (hX : HasLaw X (dirichletVectorMeasure θ) μ) :
+    IndepFun (fun ω ↦ X ω 0) (fun ω ↦ fun i : Fin n ↦ X ω i.succ / (1 - X ω 0)) μ := by
+  have hhead := hasLaw_dirichletVector_head_beta hn hθ hX
+  have htail := hasLaw_dirichletVector_tail hn hθ hX
+  apply (indepFun_iff_hasLaw_prodMk_prod hhead htail).2
+  rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn) with ⟨m, rfl⟩
+  have : IsProbabilityMeasure (dirichletVectorMeasure (θ ∘ Fin.succ)) :=
+    htail.isProbabilityMeasure_iff.mp inferInstance
+  have : IsProbabilityMeasure (betaMeasure (θ 0) (∑ i : Fin (m + 1), θ i.succ)) :=
+    hhead.isProbabilityMeasure_iff.mp inferInstance
+  have hswap : HasLaw
+      (Prod.swap : (Fin (m + 1) → ℝ) × ℝ → ℝ × (Fin (m + 1) → ℝ))
+      ((betaMeasure (θ 0) (∑ i : Fin (m + 1), θ i.succ)).prod
+        (dirichletVectorMeasure (θ ∘ Fin.succ)))
+      ((dirichletVectorMeasure (θ ∘ Fin.succ)).prod
+        (betaMeasure (θ 0) (∑ i : Fin (m + 1), θ i.succ))) :=
+    ⟨measurable_swap.aemeasurable, Measure.prod_swap⟩
+  exact hswap.comp ((hasLaw_dirichletVector_headTail hθ).comp hX)
 
 end VectorMeasure
 

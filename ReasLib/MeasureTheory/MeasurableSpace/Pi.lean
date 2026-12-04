@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Stream.Defs
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
@@ -53,6 +54,27 @@ is an evaluation map on the product path space. -/
 theorem measurable_finiteCoordinateProjectionFin {n : ℕ} (times : Fin (n + 1) → I) :
     Measurable (finiteCoordinateProjectionFin times : (I → E) → Fin (n + 1) → E) :=
   measurable_pi_lambda _ fun i ↦ measurable_pi_apply (times i)
+
+/-- Reindexing the coordinates of a path along the sorted enumeration of `J`
+recovers the restriction of the path to `J`. -/
+lemma piCongrLeft_orderEmb_eq_restrict [LinearOrder I] [MeasurableSpace E]
+    (J : Finset I) (y : I → E) :
+    let e : Fin J.card ≃ J := (J.orderIsoOfFin rfl).toEquiv
+    let t : Fin J.card → I := J.orderEmbOfFin rfl
+    (MeasurableEquiv.piCongrLeft (fun _ : J ↦ E) e) (fun i ↦ y (t i)) = J.restrict y := by
+  -- Proof comment: the order isomorphism `Fin J.card ≃ J` turns the sorted tuple coordinates back
+  -- into the canonical finite restriction map.
+  dsimp
+  ext j
+  have hindex :
+      J.orderEmbOfFin rfl ((J.orderIsoOfFin rfl).symm j) = j.1 := by
+    exact congrArg Subtype.val ((J.orderIsoOfFin rfl).apply_symm_apply j)
+  change
+    ((Equiv.piCongrLeft (fun _ : J ↦ E) ((J.orderIsoOfFin rfl).toEquiv))
+        (fun i ↦ y (J.orderEmbOfFin rfl i)) j) =
+      J.restrict y j
+  rw [Equiv.piCongrLeft_apply]
+  simp [hindex]
 
 section CoordinateRestriction
 

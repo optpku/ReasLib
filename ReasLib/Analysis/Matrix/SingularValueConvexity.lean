@@ -135,3 +135,29 @@ theorem absolutely_symmetric_spectral_function_closed_convex_iff
   · rintro ⟨hf_closed, hf_convex⟩
     -- The forward direction is the stabilized conjugate-biconjugate proof skeleton above.
     exact absolutely_symmetric_spectral_closed_convex_forward f hf hf_closed hf_convex
+
+/-- The matrix spectral lift of an absolutely permutation symmetric,
+closed, convex profile is proper, closed, and convex on the ambient matrix space. -/
+lemma matrixSpectralLift_proper_closed_convex
+    (f : (Fin (min m n) → ℝ) → EReal) (hf_symm : Function.IsAbsolutelyPermutationSymmetric f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
+    IsProperExtendedRealFunction (f ∘ singular_value_function) ∧
+      LowerSemicontinuous (f ∘ singular_value_function) ∧
+      is_convex_function (f ∘ singular_value_function) := by
+  have hproper : IsProperExtendedRealFunction (f ∘ singular_value_function) := by
+    refine ⟨?_, ?_⟩
+    · intro X
+      exact hf_symm.ne_bot (singular_value_function X)
+    · rcases hf_symm.effective_domain_nonempty with ⟨x, hx⟩
+      refine ⟨Matrix.rectangularDiagonal x, ?_⟩
+      have hpull : (f ∘ singular_value_function) (Matrix.rectangularDiagonal x) = f x := by
+        simpa only [Function.comp_apply] using
+          absolutely_symmetric_rectangular_diagonal_pullback_eq (m := m) (n := n) f hf_symm x
+      rw [mem_effective_domain, hpull]
+      simpa [mem_effective_domain] using hx
+  have hclosedconv :=
+    (absolutely_symmetric_spectral_function_closed_convex_iff f hf_symm).2
+      ⟨hf_closed, hf_convex⟩
+  -- Diagonal evaluation supplies a finite value, and spectral transfer gives closedness
+  -- and convexity.
+  exact ⟨hproper, hclosedconv.1, hclosedconv.2⟩

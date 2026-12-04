@@ -138,6 +138,13 @@ lemma convexity_inequality_analysis {n : Nat} {f : (Fin n → Real) → EReal}
 
 namespace ERealFunction
 
+/-- The weak sublevel set at a real threshold strictly below the infimum is empty. -/
+theorem realSublevelSet_eq_empty_of_lt_iInf {X : Type*} (f : X → EReal) {α : ℝ}
+    (hα : (α : EReal) < iInf f) : realSublevelSet f α = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  exact (not_le_of_gt (hα.trans_le (iInf_le f x))) (mem_realSublevelSet.mp hx)
+
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
 /-- If a function with values above bottom is Jensen convex on its effective domain and has a

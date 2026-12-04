@@ -1,8 +1,10 @@
 module
 
+public import ReasLib.Optimization.MixedInteger
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Logic.Function.Iterate
+public import ReasLib.NumberTheory.IntegerFamily
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.LinearProgramming
 
@@ -10,6 +12,8 @@ import Mathlib.Analysis.Convex.Join
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+import ReasLib.Data.Int.Division
+import ReasLib.LinearAlgebra.PrimitiveIntegerVector
 
 open scoped BigOperators Matrix
 
@@ -66,6 +70,15 @@ theorem split_dot_eq_sum
     split_dot π x = ∑ j : Fin n, (π j : ℝ) * x j := by
   -- Unfold the dot product once to expose the coordinate sum formula.
   simp [split_dot, dotProduct]
+
+/-- The real dot product with an integer row `π` is linear along the affine ray
+`x + a • y`. -/
+lemma integerDot_add_smul
+    (π : Fin n → ℤ)
+    (x y : Fin n → ℝ)
+    (a : ℝ) :
+    split_dot π (x + a • y) = split_dot π x + a * split_dot π y := by
+  simp only [split_dot, dotProduct_add, dotProduct_smul, smul_eq_mul]
 
 /-- The open strip `π₀ < π x < π₀ + 1` associated with integral split data `(π, π₀)`. -/
 @[expose] def split_strip
@@ -178,6 +191,269 @@ theorem split_hull_subset_of_convex
     x ∈ P^split ↔ ∀ π : {π : Fin n → ℤ // π ≠ 0}, ∀ π0 : ℤ, x ∈ P^(π, π0) := by
   simp [split_closure]
 
+/-- For every integer threshold, the split hull cut out by the zero normal is the convex
+hull of `P`, because one of the two split branches is all of `P`. -/
+theorem split_hull_zero_eq_convexHull
+    (P : Set (Fin n → ℝ))
+    (π0 : ℤ) :
+    split_hull P (fun _ : Fin n ↦ 0) π0 = convexHull ℝ P := by
+  -- The two zero branches cover `P`, since either `0 ≤ π₀` or `π₀ + 1 ≤ 0`.
+  have hbranches :
+      split_branch_lower P (fun _ : Fin n ↦ 0) π0 ∪
+          split_branch_upper P (fun _ : Fin n ↦ 0) π0 =
+        P := by
+    ext x
+    constructor
+    · intro hx
+      rcases hx with hx | hx
+      · exact (mem_split_branch_lower_iff.mp hx).1
+      · exact (mem_split_branch_upper_iff.mp hx).1
+    · intro hxP
+      have hdot : split_dot (fun _ : Fin n ↦ 0) x = 0 := by
+        rw [split_dot_eq_sum]
+        simp
+      by_cases hπ0 : 0 ≤ π0
+      · left
+        refine (mem_split_branch_lower_iff).2 ?_
+        constructor
+        · exact hxP
+        · rw [hdot]
+          exact_mod_cast hπ0
+      · right
+        have hπ0' : π0 + 1 ≤ 0 := by
+          omega
+        refine (mem_split_branch_upper_iff).2 ?_
+        constructor
+        · exact hxP
+        · rw [hdot]
+          exact_mod_cast hπ0'
+  -- Rewriting the union gives the desired split-hull identity.
+  simp [split_hull, hbranches]
+
+/-- For a nonzero integer normal, the original split functional is the gcd of the coordinate
+absolute values times the split functional of the coordinatewise Euclidean quotient. -/
+theorem split_dot_eq_gcd_mul_ediv
+    (π : Fin n → ℤ)
+    (_hπ : π ≠ 0)
+    (x : Fin n → ℝ) :
+    let g : ℕ := Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i))
+    split_dot π x = (g : ℝ) * split_dot (fun j : Fin n ↦ π j / g) x := by
+  set gN : ℕ := Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i))
+  with hgN
+  have hg_dvd : ∀ j : Fin n, (gN : ℤ) ∣ π j := by
+    intro j
+    rw [Int.natCast_dvd]
+    simpa [hgN] using (Finset.gcd_dvd (b := j) (f := fun i : Fin n ↦ Int.natAbs (π i)) (by simp))
+  -- Rewrite each coefficient as the gcd times its normalized quotient, then factor the gcd out.
+  simpa [hgN] using
+    calc
+    split_dot π x = ∑ j : Fin n, (π j : ℝ) * x j := by
+      rw [split_dot_eq_sum]
+    _ = ∑ j : Fin n, ((((gN : ℤ) * (π j / gN)) : ℤ) : ℝ) * x j := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [Int.mul_ediv_cancel' (hg_dvd j)]
+    _ = ∑ j : Fin n, ((gN : ℝ) * ((π j / gN : ℤ) : ℝ)) * x j := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [Int.cast_mul]
+      norm_num
+    _ = ∑ j : Fin n, (gN : ℝ) * (((π j / gN : ℤ) : ℝ) * x j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [mul_assoc]
+    _ = (gN : ℝ) * ∑ j : Fin n, ((π j / gN : ℤ) : ℝ) * x j := by
+      rw [Finset.mul_sum]
+    _ = (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / gN) x := by
+      rw [split_dot_eq_sum]
+
+/-- Let `g` be the gcd of the absolute values of the coordinates of an integral split normal
+`π`. Dividing the normal and threshold by `g` using integer Euclidean division yields a
+split hull contained in the original split hull. This holds also for the zero normal. -/
+theorem split_hull_ediv_gcd_subset
+    (P : Set (Fin n → ℝ))
+    (π : Fin n → ℤ)
+    (π0 : ℤ) :
+    let g : ℤ := Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i))
+    split_hull P (fun j : Fin n ↦ π j / g) (π0 / g) ⊆ split_hull P π π0 := by
+  dsimp
+  by_cases hπ : π = 0
+  · -- In the zero-vector case both split hulls collapse to the same convex hull.
+    subst hπ
+    have hzero_vec :
+        (fun j : Fin n ↦
+          (0 : Fin n → ℤ) j /
+            Finset.univ.gcd (fun i : Fin n ↦ (((0 : Fin n → ℤ) i).natAbs : ℤ))) =
+          (fun _ : Fin n ↦ (0 : ℤ)) := by
+      ext j
+      simp
+    have hleft :
+        split_hull P
+            (fun j : Fin n ↦
+              (0 : Fin n → ℤ) j /
+                Finset.univ.gcd (fun i : Fin n ↦ (((0 : Fin n → ℤ) i).natAbs : ℤ)))
+            (π0 / Finset.univ.gcd (fun i : Fin n ↦ (((0 : Fin n → ℤ) i).natAbs : ℤ))) =
+          convexHull ℝ P := by
+      rw [hzero_vec]
+      exact split_hull_zero_eq_convexHull P _
+    have hright0 : split_hull P (fun _ : Fin n ↦ (0 : ℤ)) π0 = convexHull ℝ P := by
+      exact split_hull_zero_eq_convexHull P π0
+    intro x hx
+    have hx' : x ∈ convexHull ℝ P := by
+      rw [hleft] at hx
+      exact hx
+    change x ∈ split_hull P (fun _ : Fin n ↦ (0 : ℤ)) π0
+    rw [hright0]
+    exact hx'
+  · -- In the nonzero case, normalize by the positive coordinate gcd.
+    set gN : ℕ := Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i))
+    with hgN
+    have hg_pos : 0 < gN := by
+      simpa [hgN] using PrimitiveIntegerVector.coordinate_gcd_pos π hπ
+    have hlower :
+        split_branch_lower P (fun j : Fin n ↦ π j / (gN : ℤ)) (π0 / (gN : ℤ)) ⊆
+          split_branch_lower P π π0 := by
+      intro x hx
+      rcases (mem_split_branch_lower_iff.mp hx) with ⟨hxP, hxlower⟩
+      refine (mem_split_branch_lower_iff).2 ?_
+      constructor
+      · exact hxP
+      · -- Rescale the normalized inequality and compare the right endpoint via the floor window.
+        have hscale := split_dot_eq_gcd_mul_ediv π hπ x
+        have hscaled_lower :
+            (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x ≤
+              (gN : ℝ) * ((π0 / (gN : ℤ) : ℤ) : ℝ) := by
+          have hg_nonneg : 0 ≤ (gN : ℝ) := by
+            exact_mod_cast (Nat.zero_le gN)
+          exact mul_le_mul_of_nonneg_left hxlower hg_nonneg
+        have hwindow_real_gN :
+            (gN : ℝ) * ((π0 / (gN : ℤ) : ℤ) : ℝ) ≤ (π0 : ℝ) := by
+          exact_mod_cast (Int.mul_ediv_bounds hg_pos π0).1
+        have hscale' :
+            split_dot π x =
+              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
+          simpa [hgN] using hscale
+        calc
+          split_dot π x =
+              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := hscale'
+          _ ≤ (gN : ℝ) * ((π0 / (gN : ℤ) : ℤ) : ℝ) := hscaled_lower
+          _ ≤ (π0 : ℝ) := hwindow_real_gN
+    have hupper :
+        split_branch_upper P (fun j : Fin n ↦ π j / (gN : ℤ)) (π0 / (gN : ℤ)) ⊆
+          split_branch_upper P π π0 := by
+      intro x hx
+      rcases (mem_split_branch_upper_iff.mp hx) with ⟨hxP, hxupper⟩
+      refine (mem_split_branch_upper_iff).2 ?_
+      constructor
+      · exact hxP
+      · -- The normalized upper inequality rescales to the original upper branch.
+        have hscale := split_dot_eq_gcd_mul_ediv π hπ x
+        have hscaled_upper :
+            (gN : ℝ) * (((π0 / (gN : ℤ) : ℤ) : ℝ) + 1) ≤
+              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
+          have hg_nonneg : 0 ≤ (gN : ℝ) := by
+            exact_mod_cast (Nat.zero_le gN)
+          exact mul_le_mul_of_nonneg_left hxupper hg_nonneg
+        have hwindow_real_gN :
+            (π0 : ℝ) + 1 ≤ (gN : ℝ) * ((((π0 / (gN : ℤ) : ℤ) : ℝ) + 1)) := by
+          exact_mod_cast (Int.mul_ediv_bounds hg_pos π0).2
+        have hscale' :
+            split_dot π x =
+              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
+          simpa [hgN] using hscale
+        calc
+          (π0 : ℝ) + 1 ≤ (gN : ℝ) * ((((π0 / (gN : ℤ) : ℤ) : ℝ) + 1)) :=
+            hwindow_real_gN
+          _ ≤ (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x :=
+            hscaled_upper
+          _ = split_dot π x := by
+            simpa using hscale'.symm
+    have hlower' :
+        split_branch_lower
+            P
+            (fun j : Fin n ↦ π j / Finset.univ.gcd (fun i : Fin n ↦ ((π i).natAbs : ℤ)))
+            (π0 / Finset.univ.gcd (fun i : Fin n ↦ ((π i).natAbs : ℤ))) ⊆
+          split_branch_lower P π π0 := by
+      have hlower' := hlower
+      rw [hgN, ← IntegerFamily.finset_gcd_natAbs_natCast] at hlower'
+      exact hlower'
+    have hupper' :
+        split_branch_upper
+            P
+            (fun j : Fin n ↦ π j / Finset.univ.gcd (fun i : Fin n ↦ ((π i).natAbs : ℤ)))
+            (π0 / Finset.univ.gcd (fun i : Fin n ↦ ((π i).natAbs : ℤ))) ⊆
+          split_branch_upper P π π0 := by
+      have hupper' := hupper
+      rw [hgN, ← IntegerFamily.finset_gcd_natAbs_natCast] at hupper'
+      exact hupper'
+    -- Once each branch is contained in the corresponding original branch, convex hull monotonicity
+    -- gives the split-hull inclusion.
+    rw [split_hull, split_hull]
+    apply convexHull_mono
+    intro x hx
+    rcases hx with hx | hx
+    · exact Or.inl (hlower' hx)
+    · exact Or.inr (hupper' hx)
+
+/-- The pure-integer split closure is the intersection of the split hulls over primitive
+integer normals, whose coordinate absolute values have gcd one, and all integer thresholds. -/
+theorem split_closure_eq_iInter_gcd_eq_one
+    (P : Set (Fin n → ℝ)) :
+    split_closure P =
+      ⋂ π : {π : Fin n → ℤ //
+          Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i)) = 1},
+        ⋂ π0 : ℤ, split_hull P π.1 π0 := by
+  ext x
+  constructor
+  · intro hx
+    refine Set.mem_iInter.mpr ?_
+    intro π
+    refine Set.mem_iInter.mpr ?_
+    intro π0
+    -- A primitive vector cannot be the zero vector, so the split-closure membership applies.
+    have hπ_nonzero : π.1 ≠ 0 := by
+      intro hzero
+      have hgcd_zero :
+          Finset.univ.gcd (fun i : Fin _ ↦ Int.natAbs (π.1 i)) = 0 := by
+        apply Finset.gcd_eq_zero_iff.mpr
+        intro i hi
+        simp [hzero]
+      have hprimitive_zero := π.2
+      rw [hgcd_zero] at hprimitive_zero
+      norm_num at hprimitive_zero
+    exact (mem_split_closure_iff P x).mp hx ⟨π.1, hπ_nonzero⟩ π0
+  · intro hx
+    apply (mem_split_closure_iff P x).mpr
+    intro π π0
+    -- Normalize the current nonzero split vector to a primitive one, then push back through the
+    -- inclusion of the normalized split hull in the original split hull.
+    have hprimitive :
+        Finset.univ.gcd
+            (fun i : Fin n ↦
+              Int.natAbs (π.1 i / Finset.univ.gcd (fun j : Fin n ↦ Int.natAbs (π.1 j)))) = 1 := by
+      exact PrimitiveIntegerVector.gcd_ediv_eq_one π.1 π.2
+    let πprimitive :
+        {π : Fin n → ℤ //
+          Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i)) = 1} :=
+      ⟨fun j : Fin n ↦ π.1 j / Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π.1 i)),
+        hprimitive⟩
+    have hxprimitive : x ∈ ⋂ π0 : ℤ, split_hull P πprimitive.1 π0 := by
+      exact Set.mem_iInter.mp hx πprimitive
+    have hnormalized :
+        x ∈ split_hull P πprimitive.1
+          (π0 / Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π.1 i))) := by
+      exact Set.mem_iInter.mp hxprimitive
+        (π0 / Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π.1 i)))
+    have hsubset :
+        split_hull P πprimitive.1
+            (π0 / Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π.1 i))) ⊆
+          split_hull P π.1 π0 := by
+      have hsubset' := split_hull_ediv_gcd_subset P π.1 π0
+      dsimp at hsubset'
+      rw [IntegerFamily.finset_gcd_natAbs_natCast] at hsubset'
+      simpa [πprimitive] using hsubset'
+    exact hsubset hnormalized
+
 /-- The mixed-integer split closure relative to `I` is the intersection of `P` with all
 split hulls whose nonzero integral normals vanish on the coordinates outside `I`. -/
 @[expose] def mixed_integer_split_closure (P : Set (Fin n → ℝ)) (I : Finset (Fin n)) :
@@ -226,10 +502,67 @@ lemma split_dot_lineMap
 
 namespace Split
 
+/-- The coefficients of a split are relatively prime on the integer-variable indices,
+equivalently on all coordinates because they vanish on the continuous-variable indices. -/
+@[expose] def IsPrimitive {I : Finset (Fin n)} (s : Split I) : Prop :=
+  Finset.univ.gcd (fun j : Fin n ↦ Int.natAbs (s.π j)) = 1
+
 /-- Form a split from a nonzero integer normal supported on `I` and an integer threshold. -/
 @[expose]
 def ofSupportedNormal {I : Finset (Fin n)} (π : {v : Fin n → ℤ // v ≠ 0 ∧ ∀ j ∈ Iᶜ, v j = 0}) (π0 : ℤ) : Split I :=
   ⟨π.1, π0, π.2.1, π.2.2⟩
+
+/-- The coordinate split over `I` at `j ∈ I`, namely `(e^j, 0)`. -/
+@[expose] def coordinate
+    (I : Finset (Fin n))
+    (j : Fin n)
+    (hj : j ∈ I) : Split I :=
+  ofSupportedNormal ⟨(fun k ↦ if k = j then 1 else 0), by
+    constructor
+    · intro h
+      have hj' : (1 : ℤ) = 0 := by
+        simpa using congrArg (fun π : Fin n → ℤ ↦ π j) h
+      exact one_ne_zero hj'
+    · intro k hk
+      have hkj : k ≠ j := fun h ↦ Finset.mem_compl.mp hk (h ▸ hj)
+      simp [hkj]⟩ 0
+
+/-- The coordinate split has right-hand side `0`. -/
+@[simp] theorem coordinate_pi0
+    (I : Finset (Fin n))
+    (j : Fin n)
+    (hj : j ∈ I) :
+    (coordinate I j hj).π0 = 0 :=
+  rfl
+
+/-- The coordinate split coefficient vector is `1` at its distinguished coordinate. -/
+@[simp] theorem coordinate_apply_self
+    (I : Finset (Fin n))
+    (j : Fin n)
+    (hj : j ∈ I) :
+    (coordinate I j hj).π j = 1 := by
+  simp [coordinate, ofSupportedNormal]
+
+/-- The coordinate split coefficient vector vanishes away from its distinguished coordinate. -/
+theorem coordinate_apply_of_ne
+    (I : Finset (Fin n))
+    {j k : Fin n}
+    (hj : j ∈ I)
+    (hkj : k ≠ j) :
+    (coordinate I j hj).π k = 0 := by
+  change (if k = j then (1 : ℤ) else 0) = 0
+  simp [hkj]
+
+/-- The split scalar product for the coordinate split `(e^j, 0)` is the `j`th coordinate. -/
+theorem coordinate_dot_eq
+    (I : Finset (Fin n))
+    (j : Fin n)
+    (hj : j ∈ I)
+    (x : Fin n → ℝ) :
+    split_dot (coordinate I j hj).π x = x j := by
+  rw [split_dot_eq_sum]
+  classical
+  simp [coordinate, ofSupportedNormal]
 
 /-- A pure split uses every coordinate as an integer coordinate, so its normal
 vacuously vanishes on the complement of the integer index set. -/
@@ -1120,3 +1453,209 @@ theorem IntegerCoordinateSet.mem_splitClosure_primal_feasible_region_iff
     x ∈ IntegerCoordinateSet.splitClosure I (primal_feasible_region A b) ↔
       x ∈ _root_.splitClosure A b I.toFinite.toFinset := by
   rw [IntegerCoordinateSet.splitClosure_primal_feasible_region]
+
+open scoped IntegerVectorNotation
+
+/-- The split functional evaluates a translated ray affinely in its scalar parameter. -/
+lemma split_dot_apply_add_smul
+    (π : Fin n → ℤ)
+    (x r : Fin n → ℝ)
+    (a : ℝ) :
+    split_dot π (x + a • r) = split_dot π x + a * split_dot π r := by
+  simp [split_dot, dotProduct_add, dotProduct_smul, smul_eq_mul]
+
+/-- The lower split branch of a convex set is convex. -/
+lemma convex_split_branch_lower
+    (P : Set (Fin n → ℝ))
+    (hP_convex : Convex ℝ P)
+    (π : Fin n → ℤ)
+    (π0 : ℤ) :
+    Convex ℝ (split_branch_lower P π π0) := by
+  intro x hx y hy a b ha hb hab
+  rcases (mem_split_branch_lower_iff.mp hx) with ⟨hxP, hxLower⟩
+  rcases (mem_split_branch_lower_iff.mp hy) with ⟨hyP, hyLower⟩
+  refine (mem_split_branch_lower_iff).2 ⟨hP_convex hxP hyP ha hb hab, ?_⟩
+  -- Rewrite the split functional on the affine combination and combine the branch inequalities.
+  have hsplit :
+      split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := by
+    rw [split_dot_apply_add_smul]
+    simp [split_dot, dotProduct_smul, smul_eq_mul]
+  calc
+    split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := hsplit
+    _ ≤ a * (π0 : ℝ) + b * (π0 : ℝ) := by
+          gcongr
+    _ = (π0 : ℝ) := by
+          calc
+            a * (π0 : ℝ) + b * (π0 : ℝ) = (a + b) * (π0 : ℝ) := by ring
+            _ = (π0 : ℝ) := by rw [hab, one_mul]
+
+/-- The upper split branch of a convex set is convex. -/
+lemma convex_split_branch_upper
+    (P : Set (Fin n → ℝ))
+    (hP_convex : Convex ℝ P)
+    (π : Fin n → ℤ)
+    (π0 : ℤ) :
+    Convex ℝ (split_branch_upper P π π0) := by
+  intro x hx y hy a b ha hb hab
+  rcases (mem_split_branch_upper_iff.mp hx) with ⟨hxP, hxUpper⟩
+  rcases (mem_split_branch_upper_iff.mp hy) with ⟨hyP, hyUpper⟩
+  refine (mem_split_branch_upper_iff).2 ⟨hP_convex hxP hyP ha hb hab, ?_⟩
+  -- Rewrite the split functional on the affine combination and combine the branch inequalities.
+  have hsplit :
+      split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := by
+    rw [split_dot_apply_add_smul]
+    simp [split_dot, dotProduct_smul, smul_eq_mul]
+  calc
+    split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := hsplit
+    _ ≥ a * ((π0 : ℝ) + 1) + b * ((π0 : ℝ) + 1) := by
+          gcongr
+    _ = (π0 : ℝ) + 1 := by
+          calc
+            a * ((π0 : ℝ) + 1) + b * ((π0 : ℝ) + 1) = (a + b) * ((π0 : ℝ) + 1) := by ring
+            _ = (π0 : ℝ) + 1 := by rw [hab, one_mul]
+
+/-- A point of the integer lattice has an integral split value for every integer normal. -/
+lemma split_dot_integral_of_mem_integerVectors
+    (π : Fin n → ℤ)
+    {x : Fin n → ℝ}
+    (hx : x ∈ ℤ^n) :
+    ∃ k : ℤ, split_dot π x = (k : ℝ) := by
+  -- Unpack the integer-vector witness and rewrite the split dot product as an integer sum.
+  rcases mem_integerVectors_iff.mp hx with ⟨z, rfl⟩
+  refine ⟨∑ j : Fin n, π j * z j, ?_⟩
+  rw [split_dot_eq_sum]
+  simp [Int.cast_sum, Int.cast_mul]
+
+/-- The open split strip `π₀ < π x < π₀ + 1` contains no lattice point. -/
+lemma not_mem_integerVectors_of_mem_split_strip
+    (π : Fin n → ℤ)
+    (π0 : ℤ)
+    {x : Fin n → ℝ}
+    (hx_strip : x ∈ split_strip π π0) :
+    x ∉ ℤ^n := by
+  intro hx_int
+  rcases split_dot_integral_of_mem_integerVectors π hx_int with ⟨k, hk⟩
+  rcases mem_split_strip_iff.mp hx_strip with ⟨hleft, hright⟩
+  rw [hk] at hleft hright
+  have hleft_int : π0 < k := by
+    exact_mod_cast hleft
+  have hright_int : k < π0 + 1 := by
+    exact_mod_cast hright
+  omega
+
+/-- A set contained in an open split strip is disjoint from the integer lattice. -/
+lemma disjoint_integerVectors_of_subset_split_strip
+    {F : Set (Fin n → ℝ)}
+    (π : Fin n → ℤ)
+    (π0 : ℤ)
+    (hF_strip : F ⊆ split_strip π π0) :
+    Disjoint F (ℤ^n) := by
+  -- Reduce disjointness to the pointwise strip-vs-integrality contradiction.
+  rw [Set.disjoint_left]
+  intro x hxF hx_int
+  exact not_mem_integerVectors_of_mem_split_strip π π0 (hF_strip hxF) hx_int
+
+/-- A subset of `P` disjoint from its split hull lies in the open split strip,
+since both split branches belong to the hull. -/
+lemma subset_split_strip_of_disjoint_split_hull
+    {P E : Set (Fin n → ℝ)}
+    (π : Fin n → ℤ)
+    (π0 : ℤ)
+    (hEP : E ⊆ P)
+    (hdisj : Disjoint E (P^(π, π0))) :
+    E ⊆ split_strip π π0 := by
+  intro x hxE
+  have hxP : x ∈ P := hEP hxE
+  have hx_not_splitHull : x ∉ P^(π, π0) := by
+    intro hxHull
+    exact Set.disjoint_left.mp hdisj hxE hxHull
+  rw [mem_split_strip_iff]
+  constructor
+  · -- Otherwise `x` lies in the lower branch, hence already in the split hull.
+    by_contra hx_not_left
+    have hxLower : x ∈ split_branch_lower P π π0 := by
+      exact (mem_split_branch_lower_iff).2 ⟨hxP, le_of_not_gt hx_not_left⟩
+    apply hx_not_splitHull
+    rw [split_hull]
+    exact subset_convexHull ℝ _ (Or.inl hxLower)
+  · -- Likewise, failing the upper-strip inequality would place `x` in the upper branch.
+    by_contra hx_not_right
+    have hxUpperBound : (π0 : ℝ) + 1 ≤ split_dot π x := by
+      linarith
+    have hxUpper : x ∈ split_branch_upper P π π0 := by
+      exact (mem_split_branch_upper_iff).2 ⟨hxP, hxUpperBound⟩
+    apply hx_not_splitHull
+    rw [split_hull]
+    exact subset_convexHull ℝ _ (Or.inr hxUpper)
+
+/-- A point in the ambient set outside its split hull lies in the open split strip. -/
+lemma mem_split_strip_of_not_mem_split_hull
+    {P : Set (Fin n → ℝ)}
+    {π : Fin n → ℤ}
+    {π0 : ℤ}
+    {x : Fin n → ℝ}
+    (hxP : x ∈ P)
+    (hx_not_splitHull : x ∉ P^(π, π0)) :
+    x ∈ split_strip π π0 := by
+  -- Apply the disjointness-to-strip bridge to the singleton witness set `{x}`.
+  have hsubset : ({x} : Set (Fin n → ℝ)) ⊆ P := by
+    intro y hy
+    simpa using hy ▸ hxP
+  have hdisj : Disjoint ({x} : Set (Fin n → ℝ)) (P^(π, π0)) := by
+    rw [Set.disjoint_singleton_left]
+    exact hx_not_splitHull
+  have hxStrip :=
+    subset_split_strip_of_disjoint_split_hull π π0 hsubset hdisj
+  simpa using hxStrip (by simp)
+
+/-- The integer hull of a set is contained in each split hull, since its lattice points
+have integral split values. -/
+lemma integerHull_subset_split_hull
+    (P : Set (Fin n → ℝ))
+    (π : Fin n → ℤ)
+    (π0 : ℤ) :
+    convexHull ℝ (P ∩ ℤ^n) ⊆ P^(π, π0) := by
+  refine convexHull_min ?_ (convex_convexHull ℝ _)
+  rintro x ⟨hxP, hxInt⟩
+  obtain ⟨k, hk⟩ := split_dot_integral_of_mem_integerVectors π hxInt
+  exact integral_split_value_mem_split_hull (π0 := π0) hxP hk
+
+/-- The split closure of a convex set is a proper subset precisely when one of its split
+hulls for a nonzero normal is a proper subset. -/
+lemma split_closure_ssubset_iff_exists_split_hull_ssubset
+    (P : Set (Fin n → ℝ))
+    (hP : Convex ℝ P) :
+    P^split ⊂ P ↔
+      ∃ π : {π : Fin n → ℤ // π ≠ 0}, ∃ π0 : ℤ, P^(π.1, π0) ⊂ P := by
+  constructor
+  · intro hsplit
+    have hx_exists : ∃ x, x ∈ P ∧ x ∉ P^split := by
+      by_contra hx_exists
+      have hP_subset : P ⊆ P^split := by
+        intro x hxP
+        by_contra hxSplit
+        exact hx_exists ⟨x, hxP, hxSplit⟩
+      exact hsplit.2 hP_subset
+    rcases hx_exists with ⟨x, hxP, hxSplit⟩
+    rw [mem_split_closure_iff] at hxSplit
+    have hxSplit' :
+        ∃ π : {π : Fin n → ℤ // π ≠ 0}, ∃ π0 : ℤ, x ∉ P^(π.1, π0) := by
+      simpa only [not_forall] using hxSplit
+    rcases hxSplit' with ⟨π, π0, hxSplit⟩
+    refine ⟨π, π0, ?_⟩
+    rw [Set.ssubset_iff_subset_ne]
+    constructor
+    · exact split_hull_subset_of_convex P hP π.1 π0
+    · intro hEq
+      exact hxSplit (hEq.symm ▸ hxP)
+  · rintro ⟨π, π0, hsplit⟩
+    rw [Set.ssubset_iff_subset_ne]
+    constructor
+    · intro x hxSplitClosure
+      exact hsplit.1 ((mem_split_closure_iff P x).mp hxSplitClosure π π0)
+    · intro hEq
+      have hP_subset_splitHull : P ⊆ P^(π.1, π0) := by
+        intro x hxP
+        have hxClosure : x ∈ P^split := by simpa [hEq] using hxP
+        exact (mem_split_closure_iff P x).mp hxClosure π π0
+      exact hsplit.2 hP_subset_splitHull

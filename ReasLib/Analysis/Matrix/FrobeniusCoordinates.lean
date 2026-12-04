@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.InnerProductSpace.Convex
+import Mathlib.Tactic.NormNum
 
 public section
 
@@ -89,5 +91,26 @@ theorem frobenius_norm_sq_eq_entries_inner (M : Matrix m n ℝ) :
     ‖M‖ ^ 2 = inner ℝ entries entries := by
   change ‖M‖ ^ 2 = inner ℝ (frobeniusEuclidean M) (frobeniusEuclidean M)
   rw [real_inner_self_eq_norm_sq, LinearIsometryEquiv.norm_map]
+
+/-- The midpoint of two distinct real matrices at equal Frobenius distances from `B`
+is strictly closer to `B` in the Frobenius norm. -/
+theorem frobenius_norm_midpoint_sub_lt
+    {A₁ A₂ B : Matrix m n ℝ}
+    (hNorm : ‖A₁ - B‖ = ‖A₂ - B‖) (hne : A₁ ≠ A₂) :
+    ‖((1 / 2 : ℝ) • A₁ + (1 / 2 : ℝ) • A₂) - B‖ < ‖A₁ - B‖ := by
+  let e : Matrix m n ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (m × n) := frobeniusEuclidean
+  have hNormVec : ‖e (A₁ - B)‖ = ‖e (A₂ - B)‖ := by
+    simpa only [e.norm_map] using hNorm
+  have hNeVec : e (A₁ - B) ≠ e (A₂ - B) := by
+    intro h
+    exact hne (sub_left_inj.mp (e.injective h))
+  have hMid :
+      ((1 / 2 : ℝ) • A₁ + (1 / 2 : ℝ) • A₂) - B =
+        (1 / 2 : ℝ) • ((A₁ - B) + (A₂ - B)) := by
+    rw [smul_add, smul_sub, smul_sub, sub_add_sub_comm, ← add_smul,
+      show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num, one_smul]
+  rw [hMid, ← e.norm_map ((1 / 2 : ℝ) • ((A₁ - B) + (A₂ - B))),
+    ← e.norm_map (A₁ - B), e.map_smul, e.map_add]
+  exact (norm_midpoint_lt_iff hNormVec).2 hNeVec
 
 end Matrix

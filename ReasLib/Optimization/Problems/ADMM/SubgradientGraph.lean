@@ -192,6 +192,24 @@ theorem tiltedValue_tendsto_zero {m : ℕ} {f : (Fin m → ℝ) → EReal}
   simpa only [sub_self, dotProduct_zero] using
     tendsto_dotProduct (hp.sub hpc) (hx.sub hxc)
 
+/-- When points and subgradients converge to a reference subgradient graph pair, the
+extended-real gap above its supporting affine plane tends to zero by the real tilt squeeze. -/
+theorem tiltedERealValue_tendsto_zero {m : ℕ} {f : (Fin m → ℝ) → EReal}
+    {xStar pStar : Fin m → ℝ} {x p : ℕ → Fin m → ℝ}
+    (hStar : IsSubgradientAt f pStar xStar)
+    (hgraph : ∀ k, IsSubgradientAt f (p k) (x k))
+    (hx : Tendsto x atTop (nhds xStar)) (hp : Tendsto p atTop (nhds pStar)) :
+    Tendsto (fun k ↦ f (x k) - f xStar -
+      ((dotProduct pStar (x k - xStar) : ℝ) : EReal)) atTop (nhds 0) := by
+  have h : Tendsto (fun k ↦ (tiltedValue f xStar pStar (x k) : EReal)) atTop (nhds 0) := by
+    simpa only [Function.comp_def, EReal.coe_zero] using
+      continuous_coe_real_ereal.continuousAt.tendsto.comp
+        (tiltedValue_tendsto_zero hStar hgraph hx hp)
+  apply h.congr
+  intro k
+  rw [tiltedValue, EReal.coe_sub, EReal.coe_sub,
+    ← subgradient_value_real (hgraph k), ← subgradient_value_real hStar]
+
 end ADMM.ConvergenceProof
 
 namespace ADMM.IsSubgradientAt
@@ -271,6 +289,14 @@ theorem graphValue_bounds {m : ℕ} {f : (Fin m → ℝ) → EReal}
   have h₁ := subgradient_support_real hx hzero
   simp only [zero_dotProduct, add_zero, zero_sub, dotProduct_neg] at h₀ h₁
   constructor <;> dsimp only [graphValue] <;> linarith
+
+/-- Finite subgradient graph values identify the real graph height with the
+extended-real objective difference, without a continuity assumption. -/
+theorem graphValue_coe_eq {m : ℕ} {f : (Fin m → ℝ) → EReal}
+    (hzero : IsSubgradientAt f 0 0) {x g : Fin m → ℝ}
+    (hx : IsSubgradientAt f g x) : (graphValue f x : EReal) = f x - f 0 := by
+  rw [graphValue, EReal.coe_sub, ← ADMM.ConvergenceProof.subgradient_value_real hx,
+    ← ADMM.ConvergenceProof.subgradient_value_real hzero]
 
 /-- Two directed lag comparisons have the signed potential difference used
 in the discounted multiplier inequality. -/

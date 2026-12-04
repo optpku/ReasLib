@@ -3,6 +3,10 @@ module
 public import ReasLib.Analysis.InnerProductSpace.ClosedBox
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import Mathlib.Topology.MetricSpace.Lipschitz
+public import ReasLib.Analysis.MetricSpace.Lipschitz
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 public section
 
@@ -84,3 +88,79 @@ theorem abs_sub_le_mul_linftyNorm
     (hy : y ∈ EuclideanSpace.zeroOneBox n) :
     |f x - f y| ≤ (L : ℝ) * EuclideanSpace.lInfNorm (x - y) := by
   exact mem_linftyLipschitzClass_iff.mp hf x hx y hy
+
+section
+
+open scoped BigOperators Topology
+
+variable {E : Type*} [PseudoMetricSpace E]
+
+/-- Coordinatewise Lipschitz control on a set gives a single
+Euclidean-valued Lipschitz bound with constant `∑ i, K i`. -/
+lemma lipschitzOnWith_euclidean_of_components
+    {s : Set E} (h : E → EuclideanSpace ℝ (Fin n)) (K : Fin n → NNReal)
+    (hK : ∀ i : Fin n, LipschitzOnWith (K i) (fun y ↦ h y i) s) :
+    LipschitzOnWith (∑ i, K i) h s := by
+  refine LipschitzOnWith.of_dist_le_mul ?_
+  intro y hy z hz
+  have hcoord : ∀ i : Fin n, dist (h y i) (h z i) ≤ (K i : ℝ) * dist y z := by
+    intro i
+    exact (hK i).dist_le_mul y hy z hz
+  have hsq :
+      ∑ i : Fin n, dist (h y i) (h z i) ^ 2 ≤
+        (((∑ i : Fin n, (K i : ℝ)) * dist y z) ^ 2) := by
+    have hsq_coord :
+        ∑ i : Fin n, dist (h y i) (h z i) ^ 2 ≤
+          ∑ i : Fin n, (((K i : ℝ) * dist y z) ^ 2) := by
+      refine Finset.sum_le_sum fun i _ ↦ ?_
+      have hleft_nonneg : 0 ≤ dist (h y i) (h z i) := dist_nonneg
+      have hright_nonneg : 0 ≤ (K i : ℝ) * dist y z := by positivity
+      nlinarith [hcoord i, hleft_nonneg, hright_nonneg]
+    have hnonneg : ∀ i ∈ (Finset.univ : Finset (Fin n)), 0 ≤ (K i : ℝ) * dist y z := by
+      intro i _
+      positivity
+    have hsq_sum :
+        ∑ i : Fin n, (((K i : ℝ) * dist y z) ^ 2) ≤
+          (∑ i : Fin n, (K i : ℝ) * dist y z) ^ 2 := by
+      simpa using
+        (Finset.sum_sq_le_sq_sum_of_nonneg
+          (s := Finset.univ) (f := fun i : Fin n ↦ (K i : ℝ) * dist y z) hnonneg)
+    calc
+      ∑ i : Fin n, dist (h y i) (h z i) ^ 2
+          ≤ ∑ i : Fin n, (((K i : ℝ) * dist y z) ^ 2) := hsq_coord
+      _ ≤ (∑ i : Fin n, (K i : ℝ) * dist y z) ^ 2 := hsq_sum
+      _ = (((∑ i : Fin n, (K i : ℝ)) * dist y z) ^ 2) := by
+        rw [Finset.sum_mul]
+  rw [EuclideanSpace.dist_eq]
+  have hnonneg_rhs : 0 ≤ ((↑(∑ i : Fin n, K i) : ℝ) * dist y z) := by
+    positivity
+  have hsq' :
+      ∑ i : Fin n, dist (h y i) (h z i) ^ 2 ≤
+        (↑(∑ i : Fin n, K i) * dist y z) ^ 2 := by
+    simpa [NNReal.coe_sum] using hsq
+  -- Compare the Euclidean distance to the square of the summed coordinatewise bound.
+  exact Real.sqrt_le_iff.mpr ⟨hnonneg_rhs, hsq'⟩
+
+/-- Finitely many locally Lipschitz coordinate maps assemble
+to a locally Lipschitz map into Euclidean space. -/
+lemma locallyLipschitzAt_euclidean_of_components
+    (h : E → EuclideanSpace ℝ (Fin n)) (x : E)
+    (h_local_h : ∀ i : Fin n, LocallyLipschitzAt (fun y ↦ h y i) x) :
+    LocallyLipschitzAt h x := by
+  choose K s hs hK using fun i ↦
+    locallyLipschitzAt_iff_exists_lipschitzOnWith_nhds.mp (h_local_h i)
+  have hS : (⋂ i, s i) ∈ 𝓝 x := Filter.iInter_mem.mpr hs
+  refine locallyLipschitzAt_iff_exists_lipschitzOnWith_nhds.mpr ⟨∑ i, K i, ⋂ i, s i, hS, ?_⟩
+  exact lipschitzOnWith_euclidean_of_components h K fun i ↦
+    (hK i).mono (Set.iInter_subset s i)
+
+/-- If every component of `h : E → ℝ^n` is Lipschitz near `x` and
+`g : ℝ^n → ℝ` is Lipschitz near `h x`, then the composite `g ∘ h` is Lipschitz near `x`. -/
+theorem locallyLipschitzAt_comp_of_components
+    (g : EuclideanSpace ℝ (Fin n) → ℝ) (h : E → EuclideanSpace ℝ (Fin n)) (x : E)
+    (h_local_h : ∀ i : Fin n, LocallyLipschitzAt (fun y ↦ h y i) x)
+    (h_local_g : LocallyLipschitzAt g (h x)) :
+    LocallyLipschitzAt (fun y ↦ g (h y)) x := by
+  exact h_local_g.comp (locallyLipschitzAt_euclidean_of_components h x h_local_h)
+
+end

@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Conjugate
+public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 public import ReasLib.Analysis.Convex.Softmax
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import ReasLib.LinearAlgebra.Matrix.Dual
@@ -213,6 +214,16 @@ theorem negative_entropy_on_stdSimplex_conjugate_eq_log_sum_exp
 end
 
 end
+
+/-- In positive dimension, the coordinate Fenchel conjugate of the sum of `x i * log (x i)`
+on the standard simplex, extended by `⊤` off the simplex, is log-sum-exp. The entropy
+sum uses the convention `0 * log 0 = 0`. -/
+theorem ERealConvex.fenchelConjugate_negativeEntropy_eq_logSumExp {n : ℕ} (hn : 0 < n) :
+    ERealConvex.fenchelConjugate (negative_entropy_on_stdSimplex n) =
+      fun y : Fin n → ℝ => (Real.log (∑ j, Real.exp (y j)) : EReal) := by
+  funext y
+  rw [ERealConvex.fenchelConjugate_eq_conjugate_function]
+  exact @negative_entropy_on_stdSimplex_conjugate_eq_log_sum_exp n ⟨ne_of_gt hn⟩ y
 
 section
 

@@ -51,6 +51,13 @@ theorem discreteMatrixKernel_singleton [MeasurableSingletonClass Ω₂]
   rw [discreteMatrixKernel_apply]
   exact Measure.sum_smul_dirac_singleton
 
+/-- A kernel with discrete input and countable output with measurable singletons is
+reconstructed from the singleton masses of its rows. -/
+theorem discreteMatrixKernel_singletonMass [Countable Ω₂] [MeasurableSingletonClass Ω₂]
+    (κ : Kernel Ω₁ Ω₂) :
+    discreteMatrixKernel (fun x y ↦ κ x {y}) = κ :=
+  Kernel.ext fun x ↦ Measure.ext_of_singleton fun y ↦ discreteMatrixKernel_singleton _ x y
+
 section Singleton
 
 variable {E : Type u} [MeasurableSpace E] [DiscreteMeasurableSpace E]

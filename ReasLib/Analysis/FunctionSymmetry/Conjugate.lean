@@ -3,7 +3,7 @@ module
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.FunctionSymmetry.SymmetricFunction
-public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
+public import ReasLib.LinearAlgebra.Matrix.OrthogonalDiagonal
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.FunctionSymmetry.AbsoluteSymmetry
 import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
@@ -108,27 +108,6 @@ theorem conjugate_function_eq_conjugate_function_orthogonal_mulVec
     _ = conjugate_function f (dotProductEquiv ℝ ι y) := by
           rw [hpre]
 
-/-- The diagonal matrix of the sign pattern is orthogonal. -/
-private noncomputable def signDiagonalOrthogonal {n : ℕ}
-    (x : Fin n → ℝ) : Matrix.orthogonalGroup (Fin n) ℝ := by
-  let s : Fin n → ℝ := sign_pattern x
-  have hsq : ∀ i : Fin n, s i * s i = 1 := by
-    intro i
-    by_cases hxi : x i < 0
-    · simp [s, sign_pattern, hxi]
-    · simp [s, sign_pattern, hxi]
-  exact Matrix.diagonalOrthogonalOfSqEqOne s hsq
-
-/-- The sign orthogonal acts by coordinatewise multiplication. -/
-private lemma signDiagonalOrthogonal_mulVec {n : ℕ}
-    (x z : Fin n → ℝ) :
-    (((signDiagonalOrthogonal x : Matrix.orthogonalGroup (Fin n) ℝ) :
-        Matrix (Fin n) (Fin n) ℝ)).mulVec z =
-      fun i ↦ sign_pattern x i * z i := by
-  -- A diagonal matrix acts coordinatewise on vectors.
-  ext i
-  simp [signDiagonalOrthogonal, Matrix.diagonalOrthogonalOfSqEqOne_coe, Matrix.mulVec_diagonal]
-
 /-- If an orthogonal precomposition preserves the canonical
 absolute-sorted representative `|x|↓`, then an absolutely permutation symmetric function is
 invariant under that precomposition. -/
@@ -184,7 +163,7 @@ theorem conjugate_function.isAbsolutelyPermutationSymmetric {n : ℕ}
     let σ : Equiv.Perm (Fin n) :=
       (Tuple.sort (fun i ↦ |x i|) * Fin.revPerm).symm
     let A : Matrix.orthogonalGroup (Fin n) ℝ :=
-      signDiagonalOrthogonal x * permutationOrthogonalMatrix σ
+      Matrix.signDiagonalOrthogonal x * permutationOrthogonalMatrix σ
     let xdesc : Fin n → ℝ :=
       Function.descendingRearrangement (fun i ↦ |x i|)
     have hperm :
@@ -233,20 +212,20 @@ theorem conjugate_function.isAbsolutelyPermutationSymmetric {n : ℕ}
       -- Unsort `|x|↓` to `|x|`, then restore the signs coordinatewise.
       calc
         ((A : Matrix (Fin n) (Fin n) ℝ)).mulVec xdesc =
-            ((signDiagonalOrthogonal x :
+            ((Matrix.signDiagonalOrthogonal x :
               Matrix.orthogonalGroup (Fin n) ℝ) :
               Matrix (Fin n) (Fin n) ℝ).mulVec
                 ((((permutationOrthogonalMatrix σ :
                   Matrix.orthogonalGroup (Fin n) ℝ) :
                   Matrix (Fin n) (Fin n) ℝ)).mulVec xdesc) := by
                   simp [A, Matrix.mulVec_mulVec]
-        _ = ((signDiagonalOrthogonal x :
+        _ = ((Matrix.signDiagonalOrthogonal x :
               Matrix.orthogonalGroup (Fin n) ℝ) :
               Matrix (Fin n) (Fin n) ℝ).mulVec (fun i ↦ |x i|) := by
                 rw [hperm]
         _ = x := by
               ext i
-              rw [signDiagonalOrthogonal_mulVec]
+              rw [Matrix.signDiagonalOrthogonal_mulVec]
               exact sign_pattern_mul_abs x i
     have hA_preserves :
         ∀ z : Fin n → ℝ,
@@ -263,7 +242,7 @@ theorem conjugate_function.isAbsolutelyPermutationSymmetric {n : ℕ}
         -- Split the action into the sign diagonal followed by the inverse sorting permutation.
         calc
           (((A : Matrix (Fin n) (Fin n) ℝ)).mulVec z) i =
-              (((signDiagonalOrthogonal x :
+              (((Matrix.signDiagonalOrthogonal x :
                 Matrix.orthogonalGroup (Fin n) ℝ) :
                 Matrix (Fin n) (Fin n) ℝ).mulVec
                   ((((permutationOrthogonalMatrix σ :
@@ -274,7 +253,7 @@ theorem conjugate_function.isAbsolutelyPermutationSymmetric {n : ℕ}
                 ((((permutationOrthogonalMatrix σ :
                   Matrix.orthogonalGroup (Fin n) ℝ) :
                   Matrix (Fin n) (Fin n) ℝ)).mulVec z) i := by
-                  rw [signDiagonalOrthogonal_mulVec]
+                  rw [Matrix.signDiagonalOrthogonal_mulVec]
           _ = sign_pattern x i * z (σ i) := by
                 calc
                   sign_pattern x i *

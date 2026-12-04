@@ -1,10 +1,12 @@
 module
 
 public import Mathlib.Probability.Kernel.Invariance
+import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
 public import ReasLib.Probability.Kernel.Reachability
 import ReasLib.Probability.Kernel.MeasureComp
+public import ReasLib.Probability.Kernel.MarkovSemigroup
 
 public section
 
@@ -47,6 +49,16 @@ theorem Kernel.Invariant.pow {κ : Kernel E E} {μ : Measure E}
       rw [Kernel.pow_add, pow_one]
       exact ih.comp hμ
 
+/-- On a countable space with measurable singletons, an invariant measure's mass at
+`{y}` is the sum of its singleton masses weighted by the `n`-step masses into `{y}`. -/
+theorem Kernel.Invariant.apply_singleton_eq_tsum_pow [Countable E] [MeasurableSingletonClass E]
+    {κ : Kernel E E} {μ : Measure E}
+    (hμ : Kernel.Invariant κ μ) (n : ℕ) (y : E) :
+    μ {y} = ∑' z : E, μ {z} * (κ ^ n) z {y} := by
+  conv_lhs => rw [← (hμ.pow n).def]
+  rw [Measure.comp_eq_sum_of_countable, Measure.sum_apply _ (measurableSet_singleton y)]
+  exact tsum_congr fun z ↦ by rw [Measure.smul_apply]; rfl
+
 /-- An invariant probability measure for a count-irreducible Markov kernel assigns strictly
 positive mass to every singleton, provided singletons are measurable. -/
 theorem Kernel.Invariant.apply_singleton_pos [MeasurableSingletonClass E]
@@ -70,5 +82,38 @@ theorem Kernel.Invariant.apply_singleton_pos [MeasurableSingletonClass E]
       simpa only [Measure.restrict_univ] using
         lintegral_mono_set (μ := (π : Measure E)) (f := fun z ↦ (κ ^ n) z {x})
           (Set.subset_univ ({y} : Set E))
+
+/-- A measure invariant under the one-step kernel of a discrete-time Markov semigroup is
+invariant under every time kernel of the semigroup. -/
+theorem IsMarkovSemigroup.invariant_nat
+    {κ : ℕ → Kernel E E} (hκ : IsMarkovSemigroup κ)
+    {ν : Measure E} (hν : Kernel.Invariant (κ 1) ν) (n : ℕ) :
+    Kernel.Invariant (κ n) ν := by
+  induction n with
+  | zero =>
+      rw [hκ.zero_eq]
+      exact Measure.id_comp
+  | succ n ih =>
+      rw [← hκ.comp_eq n 1]
+      exact hν.comp ih
+
+/-- If a one-step invariant measure charges a singleton `{x}`, and a positive-time kernel
+assigns positive mass from `x` to `{y}`, then the measure also charges `{y}`. -/
+theorem singletonMass_pos_of_invariant_of_posStepMass [MeasurableSingletonClass E]
+    {κ : ℕ → Kernel E E} {x y : E} (hκ : IsMarkovSemigroup κ)
+    {ν : Measure E} (hν : Kernel.Invariant (κ 1) ν) (hxmass : 0 < ν ({x} : Set E))
+    (hstep : ∃ n : ℕ, 0 < n ∧ 0 < (κ n) x ({y} : Set E)) :
+    0 < ν ({y} : Set E) := by
+  obtain ⟨n, -, hxy⟩ := hstep
+  rw [← (IsMarkovSemigroup.invariant_nat hκ hν n).def,
+    Measure.bind_kernel_apply _ _ (measurableSet_singleton y)]
+  calc
+    0 < ∫⁻ z in ({x} : Set E), (κ n) z {y} ∂ν := by
+      rw [lintegral_singleton]
+      exact ENNReal.mul_pos hxy.ne' hxmass.ne'
+    _ ≤ ∫⁻ z, (κ n) z {y} ∂ν := by
+      simpa only [Measure.restrict_univ] using
+        lintegral_mono_set (μ := ν) (f := fun z ↦ (κ n) z {y})
+          (Set.subset_univ ({x} : Set E))
 
 end ProbabilityTheory

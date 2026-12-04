@@ -6,7 +6,7 @@ import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Ru
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedTransition
 import ReasLib.Optimization.Algorithms.SPIDER.BatchMoments
 import ReasLib.Probability.Independence.IntegralBound
-import Mathlib.Probability.Independence.Integration
+public import Mathlib.Probability.Independence.Integration
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr

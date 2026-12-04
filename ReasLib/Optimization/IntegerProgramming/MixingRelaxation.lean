@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
+public import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -96,6 +97,27 @@ lemma exercise_3_29_ray_succ_offsupport_coordinate_effect
   · simp [Pi.sub_apply, Pi.smul_apply, exercise_3_29_ray, ht, hsucc_ne_zero, hzero_ne_succ]
 
 namespace MixingRelaxation
+
+open scoped Matrix
+
+/-- A successor mixing relaxation ray pairs with a coefficient vector by
+reading off the matching successor coordinate. -/
+lemma dotProduct_ray_succ {n : ℕ}
+    (c : Fin (n + 1) → ℝ) (i : Fin n) :
+    c ⬝ᵥ exercise_3_29_ray i.succ = c i.succ := by
+  have hray : exercise_3_29_ray i.succ = Pi.single i.succ (1 : ℝ) := by
+    ext j
+    simp [exercise_3_29_ray_apply, Pi.single_apply]
+  rw [hray, dotProduct_single_one]
+
+/-- The head mixing relaxation ray pairs with a coefficient vector by
+subtracting the successor coordinates from the head coordinate. -/
+lemma dotProduct_ray_zero {n : ℕ}
+    (c : Fin (n + 1) → ℝ) :
+    c ⬝ᵥ exercise_3_29_ray (0 : Fin (n + 1)) = c 0 - ∑ i : Fin n, c i.succ := by
+  rw [dotProduct, Fin.sum_univ_succ]
+  simp [exercise_3_29_ray_apply]
+  ring
 
 /-- Every distinguished generator of the mixing relaxation is nonzero. -/
 theorem ray_ne_zero {n : ℕ} (s : Fin (n + 1)) :

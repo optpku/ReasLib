@@ -1,6 +1,12 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -170,6 +176,100 @@ lemma norm_expMulIRemainder_le (n : ℕ) (t : ℝ) :
               rw [pow_succ, Nat.factorial_succ, Nat.cast_mul, div_eq_mul_inv]
               field_simp [hn1, hfact]
               rw [Nat.cast_add, Nat.cast_one]
+
+open Filter in
+open scoped Topology in
+/-- If `a n → w`, then the scaled exponential increments
+`n * (exp (a n / n) - 1)` converge to `w`. -/
+theorem tendsto_nat_mul_exp_div_sub_one
+    {a : ℕ → ℂ} {w : ℂ}
+    (ha : Tendsto a atTop (𝓝 w)) :
+    Tendsto (fun n : ℕ ↦ (n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1)) atTop (𝓝 w) := by
+  have hboundEventually : ∀ᶠ n : ℕ in atTop, ‖a n‖ ≤ ‖w‖ + 1 := by
+    have hcloseEventually :
+        ∀ᶠ n : ℕ in atTop, ‖a n - w‖ < 1 := by
+      simpa [Metric.mem_ball, dist_eq_norm] using
+        ha.eventually (Metric.ball_mem_nhds w zero_lt_one)
+    filter_upwards [hcloseEventually] with n hn
+    calc
+      ‖a n‖ = ‖(a n - w) + w‖ := by ring_nf
+      _ ≤ ‖a n - w‖ + ‖w‖ := norm_add_le _ _
+      _ ≤ ‖w‖ + 1 := by nlinarith
+  let N : ℕ := max 1 (Nat.ceil (‖w‖ + 1))
+  have hbound :
+      ∀ᶠ n : ℕ in atTop,
+        ‖(n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1) - a n‖ ≤ (‖w‖ + 1) ^ 2 / n := by
+    filter_upwards [Filter.eventually_ge_atTop N, Filter.eventually_gt_atTop 0, hboundEventually]
+      with n hnN hn0 hna
+    have hn0C : (n : ℂ) ≠ 0 := by
+      exact_mod_cast Nat.ne_of_gt hn0
+    have hn0R : (n : ℝ) ≠ 0 := by
+      exact_mod_cast Nat.ne_of_gt hn0
+    have hnpos : (0 : ℝ) < n := by
+      exact_mod_cast hn0
+    have hwle : ‖w‖ + 1 ≤ n := by
+      have hceil : ‖w‖ + 1 ≤ Nat.ceil (‖w‖ + 1) := Nat.le_ceil _
+      have hceilN : (Nat.ceil (‖w‖ + 1) : ℝ) ≤ N := by
+        exact_mod_cast le_max_right 1 (Nat.ceil (‖w‖ + 1))
+      have hNn : (N : ℝ) ≤ n := by
+        exact_mod_cast hnN
+      exact le_trans hceil (le_trans hceilN hNn)
+    have hnormDiv : ‖a n / (n : ℂ)‖ = ‖a n‖ / n := by
+      rw [norm_div, Complex.norm_natCast]
+    have hsmall : ‖a n / (n : ℂ)‖ ≤ 1 := by
+      rw [hnormDiv]
+      have hdiv :
+          ‖a n‖ / (n : ℝ) ≤ (‖w‖ + 1) / n := by
+        exact div_le_div_of_nonneg_right hna hnpos.le
+      have hdiv' :
+          (‖w‖ + 1) / (n : ℝ) ≤ (n : ℝ) / n := by
+        exact div_le_div_of_nonneg_right hwle hnpos.le
+      exact le_trans hdiv (by simpa [hn0R] using hdiv')
+    have hrew :
+        (n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1) - a n =
+          (n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1 - a n / (n : ℂ)) := by
+      field_simp [hn0C]
+    have hstep :
+        ‖(n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1) - a n‖ ≤ ‖a n‖ ^ 2 / n := by
+      rw [hrew, norm_mul]
+      calc
+        ‖(n : ℂ)‖ * ‖Complex.exp (a n / (n : ℂ)) - 1 - a n / (n : ℂ)‖
+            ≤ ‖(n : ℂ)‖ * ‖a n / (n : ℂ)‖ ^ 2 := by
+              exact mul_le_mul_of_nonneg_left
+                (Complex.norm_exp_sub_one_sub_id_le hsmall) (norm_nonneg _)
+        _ = (n : ℝ) * (‖a n‖ / n) ^ 2 := by rw [Complex.norm_natCast, hnormDiv]
+        _ = ‖a n‖ ^ 2 / n := by
+              field_simp [hn0R]
+    calc
+      ‖(n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1) - a n‖ ≤ ‖a n‖ ^ 2 / n := hstep
+      _ ≤ (‖w‖ + 1) ^ 2 / n := by
+            have hsquare : ‖a n‖ ^ 2 ≤ (‖w‖ + 1) ^ 2 := by
+              nlinarith [hna, norm_nonneg (a n)]
+            exact div_le_div_of_nonneg_right hsquare hnpos.le
+  have hzero :
+      Tendsto (fun n : ℕ ↦ (‖w‖ + 1) ^ 2 / n) atTop (𝓝 0) := by
+    have hinv : Tendsto (fun n : ℕ ↦ ((n : ℝ)⁻¹)) atTop (𝓝 0) := by
+      exact tendsto_inv_atTop_nhds_zero_nat
+    simpa [div_eq_mul_inv] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (‖w‖ + 1) ^ 2) atTop
+        (𝓝 ((‖w‖ + 1) ^ 2))).mul hinv
+  have hdiff :
+      Tendsto
+        (fun n : ℕ ↦ ‖(n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1) - a n‖)
+        atTop
+        (𝓝 0) :=
+    squeeze_zero' (Eventually.of_forall fun _ ↦ norm_nonneg _)
+      hbound hzero
+  have hdiffZero :
+      Tendsto
+        (fun n : ℕ ↦ (n : ℂ) * (Complex.exp (a n / (n : ℂ)) - 1) - a n)
+        atTop
+        (𝓝 0) := by
+    exact tendsto_zero_iff_norm_tendsto_zero.mpr hdiff
+  -- Proof comment: the exponential remainder is `o(1)` after scaling by `n`, so adding back the
+  -- convergent main term `a n` gives the claimed limit.
+  have hsum := hdiffZero.add ha
+  simpa [zero_add] using hsum
 
 end Complex
 

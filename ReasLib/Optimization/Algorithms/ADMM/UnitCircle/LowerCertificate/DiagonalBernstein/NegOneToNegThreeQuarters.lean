@@ -5,7 +5,10 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.D
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.FactorialCache
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
+import ReasLib.Data.List.GetD
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -273,4 +276,229 @@ theorem coefficient_eq_block10 : ∀ i : Fin 8,
     Leaves.diagonalAffine00.getD (i.val + 80) 0 = Leaves.diagonalExpansion00.getD (i.val + 80) 0 := by
   decide +kernel
 
+/-- For the first diagonal interval, the scaled affine and Bernstein power coefficients
+for the substitution `t ↦ -1 + t / 4` agree in degrees 88 through 95. -/
+theorem coefficient_eq_block11 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 88) 0 = Leaves.diagonalExpansion00.getD (i.val + 88) 0 := by
+  decide +kernel
+
+/-- The scaled affine coefficients for `t ↦ -1 + t / 4` and the scaled Bernstein
+power coefficients agree in degrees 96 through 103. -/
+theorem coefficient_eq_block12 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 96) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 96) 0 := by
+  decide +kernel
+
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein power
+coefficients agree in degrees 104 through 111. -/
+theorem coefficient_eq_block13 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 104) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 104) 0 := by
+  decide +kernel
+
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein power
+coefficients agree in degrees 112 through 119. -/
+theorem coefficient_eq_block14 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 112) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 112) 0 := by
+  decide +kernel
+
+
+/-- The cached affine transform for `t ↦ -1 + t / 4` and the cached Bernstein
+expansion give the same scaled list of 257 integer coefficients. -/
+theorem cached_affine_eq_expansion : Leaves.diagonalAffine00 = Leaves.diagonalExpansion00 := by
+  apply List.ext_getD _ _ 0 257 Leaves.diagonalAffine00_length Leaves.diagonalExpansion00_length
+  intro i
+  by_cases h0 : i.val < 8
+  · exact coefficient_eq_block0 ⟨i.val, h0⟩
+  ·
+    by_cases h1 : i.val < 16
+    · have he := coefficient_eq_block1 ⟨i.val - 8, by omega⟩
+      simpa only [Nat.sub_add_cancel (show 8 ≤ i.val by omega)] using he
+    ·
+      by_cases h2 : i.val < 24
+      · have he := coefficient_eq_block2 ⟨i.val - 16, by omega⟩
+        simpa only [Nat.sub_add_cancel (show 16 ≤ i.val by omega)] using he
+      ·
+        by_cases h3 : i.val < 32
+        · have he := coefficient_eq_block3 ⟨i.val - 24, by omega⟩
+          simpa only [Nat.sub_add_cancel (show 24 ≤ i.val by omega)] using he
+        ·
+          by_cases h4 : i.val < 40
+          · have he := coefficient_eq_block4 ⟨i.val - 32, by omega⟩
+            simpa only [Nat.sub_add_cancel (show 32 ≤ i.val by omega)] using he
+          ·
+            by_cases h5 : i.val < 48
+            · have he := coefficient_eq_block5 ⟨i.val - 40, by omega⟩
+              simpa only [Nat.sub_add_cancel (show 40 ≤ i.val by omega)] using he
+            ·
+              by_cases h6 : i.val < 56
+              · have he := coefficient_eq_block6 ⟨i.val - 48, by omega⟩
+                simpa only [Nat.sub_add_cancel (show 48 ≤ i.val by omega)] using he
+              ·
+                by_cases h7 : i.val < 64
+                · have he := coefficient_eq_block7 ⟨i.val - 56, by omega⟩
+                  simpa only [Nat.sub_add_cancel (show 56 ≤ i.val by omega)] using he
+                ·
+                  by_cases h8 : i.val < 72
+                  · have he := coefficient_eq_block8 ⟨i.val - 64, by omega⟩
+                    simpa only [Nat.sub_add_cancel (show 64 ≤ i.val by omega)] using he
+                  ·
+                    by_cases h9 : i.val < 80
+                    · have he := coefficient_eq_block9 ⟨i.val - 72, by omega⟩
+                      simpa only [Nat.sub_add_cancel (show 72 ≤ i.val by omega)] using he
+                    ·
+                      by_cases h10 : i.val < 88
+                      · have he := coefficient_eq_block10 ⟨i.val - 80, by omega⟩
+                        simpa only [Nat.sub_add_cancel (show 80 ≤ i.val by omega)] using he
+                      ·
+                        by_cases h11 : i.val < 96
+                        · have he := coefficient_eq_block11
+                            ⟨i.val - 88, by omega⟩
+                          simpa only [Nat.sub_add_cancel (show 88 ≤ i.val by omega)] using he
+                        ·
+                          by_cases h12 : i.val < 104
+                          · have he := coefficient_eq_block12
+                              ⟨i.val - 96, by omega⟩
+                            simpa only [Nat.sub_add_cancel (show 96 ≤ i.val by omega)] using he
+                          ·
+                            by_cases h13 : i.val < 112
+                            · have he := coefficient_eq_block13
+                                ⟨i.val - 104, by omega⟩
+                              simpa only [Nat.sub_add_cancel (show 104 ≤ i.val by omega)] using he
+                            ·
+                              by_cases h14 : i.val < 120
+                              · have he := coefficient_eq_block14
+                                  ⟨i.val - 112, by omega⟩
+                                simpa only [Nat.sub_add_cancel (show 112 ≤ i.val by omega)] using he
+                              ·
+                                by_cases h15 : i.val < 128
+                                · have he := coefficient_eq_block15 ⟨i.val - 120, by omega⟩
+                                  simpa only [Nat.sub_add_cancel (show 120 ≤ i.val by omega)] using he
+                                ·
+                                  by_cases h16 : i.val < 136
+                                  · have he :=
+                                      coefficient_eq_block16
+                                        ⟨i.val - 128, by omega⟩
+                                    simpa only [Nat.sub_add_cancel (show 128 ≤ i.val by omega)] using he
+                                  ·
+                                    by_cases h17 : i.val < 144
+                                    · have he :=
+                                        coefficient_eq_block17
+                                          ⟨i.val - 136, by omega⟩
+                                      simpa only [Nat.sub_add_cancel (show 136 ≤ i.val by omega)] using he
+                                    ·
+                                      by_cases h18 : i.val < 152
+                                      · have he :=
+                                          coefficient_eq_block18
+                                            ⟨i.val - 144, by omega⟩
+                                        simpa only [Nat.sub_add_cancel (show 144 ≤ i.val by omega)] using he
+                                      ·
+                                        by_cases h19 : i.val < 160
+                                        · have he :=
+                                            coefficient_eq_block19
+                                              ⟨i.val - 152, by omega⟩
+                                          simpa only [Nat.sub_add_cancel (show 152 ≤ i.val by omega)] using he
+                                        ·
+                                          by_cases h20 : i.val < 168
+                                          · have he := coefficient_eq_block20 ⟨i.val - 160, by omega⟩
+                                            simpa only [Nat.sub_add_cancel (show 160 ≤ i.val by omega)] using he
+                                          ·
+                                            by_cases h21 : i.val < 176
+                                            · have he := coefficient_eq_block21 ⟨i.val - 168, by omega⟩
+                                              simpa only [Nat.sub_add_cancel (show 168 ≤ i.val by omega)] using he
+                                            ·
+                                              by_cases h22 : i.val < 184
+                                              · have he := coefficient_eq_block22 ⟨i.val - 176, by omega⟩
+                                                simpa only [Nat.sub_add_cancel (show 176 ≤ i.val by omega)] using he
+                                              ·
+                                                by_cases h23 : i.val < 192
+                                                · have he := coefficient_eq_block23 ⟨i.val - 184, by omega⟩
+                                                  simpa only [Nat.sub_add_cancel (show 184 ≤ i.val by omega)] using he
+                                                ·
+                                                  by_cases h24 : i.val < 200
+                                                  · have he := Leaves.diagonal00Chunk24 ⟨i.val - 192, by omega⟩
+                                                    simpa only [Nat.sub_add_cancel (show 192 ≤ i.val by omega)] using he
+                                                  ·
+                                                    by_cases h25 : i.val < 208
+                                                    · have he := Leaves.diagonal00Chunk25 ⟨i.val - 200, by omega⟩
+                                                      simpa only [Nat.sub_add_cancel (show 200 ≤ i.val by omega)] using he
+                                                    ·
+                                                      by_cases h26 : i.val < 216
+                                                      · have he := coefficient_eq_block26 ⟨i.val - 208, by omega⟩
+                                                        simpa only [Nat.sub_add_cancel (show 208 ≤ i.val by omega)] using he
+                                                      ·
+                                                        by_cases h27 : i.val < 224
+                                                        · have he :=
+                                                            coefficient_eq_block27
+                                                              ⟨i.val - 216, by omega⟩
+                                                          simpa only [Nat.sub_add_cancel (show 216 ≤ i.val by omega)] using he
+                                                        ·
+                                                          by_cases h28 : i.val < 232
+                                                          · have he := coefficient_eq_block28 ⟨i.val - 224, by omega⟩
+                                                            simpa only [Nat.sub_add_cancel (show 224 ≤ i.val by omega)] using he
+                                                          ·
+                                                            by_cases h29 : i.val < 240
+                                                            · have he :=
+                                                                coefficient_eq_block29 ⟨i.val - 232, by omega⟩
+                                                              simpa only [Nat.sub_add_cancel (show 232 ≤ i.val by omega)] using he
+                                                            ·
+                                                              by_cases h30 : i.val < 248
+                                                              · have he := coefficient_eq_block30 ⟨i.val - 240, by omega⟩
+                                                                simpa only [Nat.sub_add_cancel (show 240 ≤ i.val by omega)] using he
+                                                              ·
+                                                                by_cases h31 : i.val < 256
+                                                                · have he := Leaves.diagonal00Chunk31 ⟨i.val - 248, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 248 ≤ i.val by omega)] using he
+                                                                ·
+                                                                  have he := coefficient_eq_block32
+                                                                    ⟨i.val - 256, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 256 ≤ i.val by omega)] using he
+
+/-- The cached evaluator gives the integer power of `-4` for every natural exponent `m`. -/
+theorem powerA_correct (m : ℕ) : Leaves.diagonalPA00 m = (-4) ^ m :=
+  Int.cachedPower_sound Leaves.diagonalPowersA00_valid m
+
+/-- The degree-256 affine coefficients of the diagonal numerator polynomial under
+`t ↦ -1 + t / 4`, scaled by the Bernstein denominator, equal the Bernstein power
+coefficients from the stored weights scaled by `4 ^ 256`. -/
+theorem scaled_affine_eq_expansion :
+    Polynomial.Int.scale Leaves.diagonalBernsteinDenominator00
+      (Polynomial.Int.affine 256 (fun i ↦ Leaves.diagonalTree.get i) (-4) 1 4) =
+    Polynomial.Int.scale (4 ^ 256)
+      (Polynomial.Int.expansion 256 (fun i ↦ Leaves.diagonalBernsteinTree00.get i)) := by
+  have h := cached_affine_eq_expansion
+  rw [Leaves.diagonalAffine00, Leaves.diagonalExpansion00,
+    Polynomial.Int.fastAffine_sound Data.choose Leaves.diagonalPA00 (fun _ ↦ 1)
+      Leaves.diagonalPS00 (-4) 1 4 Data.choose_correct powerA_correct
+      (fun m ↦ (one_pow m).symm) Diagonal01.powerS_correct,
+    Polynomial.Int.fastExpansion_sound Data.choose Leaves.diagonalPSign00
+      Data.choose_correct Leaves.diagonalPSign00_correct] at h
+  exact h
+
 end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal00
+
+/-- The rational diagonal polynomial is strictly positive throughout `[-1, -3/4]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc (-1) (-3 / 4)) :
+    0 < Polynomial.Rat.evaluate Data.Diagonal x := by
+  let t : unitInterval := ⟨4 * (x + 1), by constructor <;> linarith [hx.1, hx.2]⟩
+  have h := Polynomial.Int.positive_affine 256
+    (fun i ↦ Leaves.diagonalTree.get i) (fun i ↦ Leaves.diagonalBernsteinTree00.get i)
+    (-4) 1 4 Leaves.diagonalBernsteinDenominator00 (by decide +kernel)
+    (by decide +kernel) Leaves.diagonalBernstein00_pos
+    _root_.ADMM.UnitCircle.LowerCertificate.Diagonal00.scaled_affine_eq_expansion t
+  have ht : ((((-4 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Leaves.diagonalCachedRoundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hd : (0 : ℤ) < Leaves.diagonalDenominator := by decide +kernel
+  have hdq : (0 : ℚ) < Leaves.diagonalDenominator := by exact_mod_cast hd
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
+
+end ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal00

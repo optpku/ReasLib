@@ -7,6 +7,8 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Module.Pi
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Rat.Lemmas
+public import Mathlib.Data.PNat.Defs
+public import Mathlib.Data.Real.Basic
 public import ReasLib.InformationTheory.EncodingSize
 
 public section
@@ -35,6 +37,18 @@ theorem common_denominator_scaled_vector_eq_smul {n : ℕ} (v : Fin n → ℚ) :
   rw [hk, Nat.cast_mul]
   rw [mul_comm ((v i).den : ℚ) (k : ℚ), mul_assoc, Rat.den_mul_eq_num]
   norm_cast
+
+/-- Casting a denominator-cleared integer vector to `ℝ` gives the original rational
+vector cast to `ℝ` and scaled by its common denominator. -/
+theorem common_denominator_scaled_vector_eq_smul_real {n : ℕ} (v : Fin n → ℚ) :
+    (fun i ↦ (common_denominator_scaled_vector v i : ℝ)) =
+      (rational_vector_common_denominator v : ℝ) • (fun i ↦ (v i : ℝ)) := by
+  -- Cast the coordinatewise rational identity supplied by the common-denominator API.
+  ext i
+  have hi := congrFun (common_denominator_scaled_vector_eq_smul v) i
+  change ((common_denominator_scaled_vector v i : ℤ) : ℝ) =
+    (rational_vector_common_denominator v : ℝ) * (v i : ℝ)
+  exact_mod_cast hi
 
 private lemma natSizeMul_le (a b : ℕ) : Nat.size (a * b) ≤ Nat.size a + Nat.size b := by
   refine Nat.size_le.2 ?_
@@ -122,3 +136,26 @@ theorem common_denominator_scaled_vector_encoding_size_le {n : ℕ} (v : Fin n �
         ∑ _i : Fin n, EncodingSize.rationalVector v :=
       Finset.sum_le_sum fun i _ ↦ scaledCoordinateEncoding_le_rationalVector v i
     _ = n * EncodingSize.rationalVector v := by simp
+
+/-- The common denominator of a
+rational vector is nonzero. -/
+theorem rational_vector_common_denominator_ne_zero {n : ℕ} (v : Fin n → ℚ) :
+    rational_vector_common_denominator v ≠ 0 := by
+  -- Every rational denominator is positive, including in the empty-dimensional case.
+  have hden : ∀ i ∈ (Finset.univ : Finset (Fin n)), (v i).den ≠ 0 := by
+    intro i _
+    exact Nat.ne_of_gt (Rat.den_pos (v i))
+  rw [rational_vector_common_denominator, Finset.lcm_ne_zero_iff]
+  exact hden
+
+/-- Multiplying a rational vector by a positive common denominator gives an integer vector
+after casting both vectors to `ℝ`. -/
+theorem exists_posNat_int_multiple_of_ratVector {n : ℕ} (v : Fin n → ℚ) :
+    ∃ k : ℕ+, ∃ z : Fin n → ℤ,
+      (fun j ↦ (z j : ℝ)) = fun j ↦ ((k : ℕ) : ℝ) * (v j : ℝ) := by
+  refine ⟨⟨rational_vector_common_denominator v,
+    Nat.pos_of_ne_zero (rational_vector_common_denominator_ne_zero v)⟩,
+    common_denominator_scaled_vector v, ?_⟩
+  funext j
+  simpa only [PNat.mk_coe, Pi.smul_apply, smul_eq_mul] using
+    congrFun (common_denominator_scaled_vector_eq_smul_real v) j

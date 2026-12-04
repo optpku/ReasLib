@@ -1,11 +1,22 @@
 module
 
+public import ReasLib.Analysis.Convex.QuadraticForm
+import ReasLib.Data.EReal.RealBounds
+import ReasLib.LinearAlgebra.Matrix.Dual
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import ReasLib.Analysis.Convex.Conjugate
+public import ReasLib.Analysis.Convex.Conjugate.Coordinate
+import ReasLib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.Analysis.Normed.Dual
+public import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import ReasLib.Algebra.Order.Ring.Quadratic
 import Mathlib.Tactic.FieldSimp
+public import ReasLib.Analysis.Convex.FunctionClosure
+public import ReasLib.Analysis.Convex.ProperFunctionOn
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+import ReasLib.Analysis.Convex.QuadraticAffine
 
 @[expose] public section
 
@@ -218,3 +229,527 @@ theorem quadraticPayoff_sSup {E : Type*} [NormedAddCommGroup E]
   exact (quadraticPayoff_isGreatest g h L hL).csSup_eq.symm
 
 end Module.Dual
+
+/-- The quadratic function on finite real coordinate space given by half the
+self-dot product, viewed as an extended-real value. -/
+def quadraticHalfInner (n : ℕ) : (Fin n → ℝ) → EReal :=
+  fun x => (((1 / 2 : ℝ) * (x ⬝ᵥ x) : ℝ) : EReal)
+
+/-- The coordinate quadratic evaluates to half the self-dot product at every vector. -/
+theorem quadraticHalfInner_apply (n : ℕ) (x : Fin n → ℝ) :
+    quadraticHalfInner n x = (((1 / 2 : ℝ) * (x ⬝ᵥ x) : ℝ) : EReal) := rfl
+
+open scoped Matrix
+
+namespace ERealConvex
+
+/-- For real coordinate vectors `x` and `xStar`, the quadratic Fenchel objective
+`⟪x, xStar⟫ - (1/2)⟪x,x⟫` is bounded by `(1/2)⟪xStar,xStar⟫`. -/
+lemma quadraticHalfInner_objective_le (n : Nat) (x xStar : Fin n → Real) :
+    ((x ⬝ᵥ xStar : Real) : EReal) - quadraticHalfInner n x ≤ quadraticHalfInner n xStar := by
+  classical
+  -- First prove the real inequality `⟪x,x*⟫ ≤ (1/2)⟪x,x⟫ + (1/2)⟪x*,x*⟫` by summing
+  -- `2ab ≤ a^2 + b^2` componentwise.
+  have h2 :
+      2 * (x ⬝ᵥ xStar : Real) ≤ (x ⬝ᵥ x) + (xStar ⬝ᵥ xStar) := by
+    have hsum :
+        (Finset.univ.sum fun i : Fin n => 2 * (x i * xStar i)) ≤
+          Finset.univ.sum fun i : Fin n => x i * x i + xStar i * xStar i := by
+      refine Finset.sum_le_sum ?_
+      intro i _hi
+      have : 0 ≤ (x i - xStar i) ^ 2 := sq_nonneg (x i - xStar i)
+      nlinarith [this]
+    -- Rewrite both sides back into dot products.
+    -- Left: `∑ 2*(x_i*x*_i) = 2 * ∑ (x_i*x*_i)`.
+    -- Right: `∑ (x_i^2 + (x*_i)^2) = ∑ x_i^2 + ∑ (x*_i)^2`.
+    simpa [dotProduct, Finset.mul_sum, Finset.sum_add_distrib, mul_assoc, add_assoc, add_comm,
+      add_left_comm] using hsum
+  have hreal :
+      (x ⬝ᵥ xStar : Real) - (1 / 2 : Real) * (x ⬝ᵥ x) ≤
+        (1 / 2 : Real) * (xStar ⬝ᵥ xStar) := by
+    linarith [h2]
+  -- Cast the real inequality into `EReal` and normalize the expression.
+  have hE :
+      (((x ⬝ᵥ xStar : Real) - (1 / 2 : Real) * (x ⬝ᵥ x) : Real) : EReal) ≤
+        (((1 / 2 : Real) * (xStar ⬝ᵥ xStar) : Real) : EReal) := by
+    exact_mod_cast hreal
+  -- Rewrite the goal into the coerced real inequality above.
+  simpa [quadraticHalfInner, EReal.coe_sub, EReal.coe_mul, mul_assoc, mul_left_comm, mul_comm] using
+    hE
+
+end ERealConvex
+
+/-- The Fenchel conjugate of `w(x) = (1/2)⟪x,x⟫` is itself. -/
+lemma fenchelConjugate_quadraticHalfInner (n : Nat) :
+    ERealConvex.fenchelConjugate (quadraticHalfInner n) = quadraticHalfInner n := by
+  classical
+  ext xStar
+  unfold ERealConvex.fenchelConjugate
+  refine le_antisymm ?_ ?_
+  · -- Upper bound: every range term is bounded by `w(x*)`.
+    refine sSup_le ?_
+    rintro y ⟨x, rfl⟩
+    exact ERealConvex.quadraticHalfInner_objective_le n x xStar
+  · -- Lower bound: evaluate the supremum at the maximizer `x = x*`.
+    have hle :
+        ((xStar ⬝ᵥ xStar : Real) : EReal) - quadraticHalfInner n xStar ≤
+          sSup
+            (Set.range fun x : Fin n → Real =>
+              ((x ⬝ᵥ xStar : Real) : EReal) - quadraticHalfInner n x) :=
+      le_sSup ⟨xStar, rfl⟩
+    have hterm :
+        ((xStar ⬝ᵥ xStar : Real) : EReal) - quadraticHalfInner n xStar =
+          quadraticHalfInner n xStar := by
+      -- `⟪x*,x*⟫ - (1/2)⟪x*,x*⟫ = (1/2)⟪x*,x*⟫`.
+      set a : Real := (xStar ⬝ᵥ xStar : Real)
+      have ha : a - (1 / 2 : Real) * a = (1 / 2 : Real) * a := by ring
+      calc
+        ((xStar ⬝ᵥ xStar : Real) : EReal) - quadraticHalfInner n xStar
+            = ((a : Real) : EReal) - (((1 / 2 : Real) * a : Real) : EReal) := by
+                simp [quadraticHalfInner, a]
+        _ = ((a - (1 / 2 : Real) * a : Real) : EReal) := by
+              exact (EReal.coe_sub a ((1 / 2 : Real) * a)).symm
+        _ = (((1 / 2 : Real) * a : Real) : EReal) := by
+              exact_mod_cast ha
+        _ = quadraticHalfInner n xStar := by simp [quadraticHalfInner, a]
+    -- Conclude by rewriting with `hterm`.
+    simpa [hterm] using hle
+
+namespace ERealConvex
+
+/-- The quadratic function `w(x) = (1/2)⟪x,x⟫` is convex on `ℝ^n`. -/
+lemma convexFunction_quadraticHalfInner (n : Nat) : ConvexFunction (quadraticHalfInner n) := by
+  classical
+  -- Use the segment-inequality characterization on `Set.univ`.
+  have hnotbot :
+      ∀ x ∈ (Set.univ : Set (Fin n → Real)), quadraticHalfInner n x ≠ (⊥ : EReal) := by
+    intro x _hx
+    dsimp [quadraticHalfInner]
+    exact EReal.coe_ne_bot _
+  -- `ConvexFunction` is `ConvexFunctionOn Set.univ`.
+  have hseg :=
+    (convexFunctionOn_iff_segment_inequality (C := (Set.univ : Set (Fin n → Real)))
+        (f := quadraticHalfInner n) (hC := (by simpa using (convex_univ : Convex ℝ (Set.univ))))
+        hnotbot).2
+  -- Provide the segment inequality.
+  refine hseg (fun x _hx y _hy t ht0 ht1 => ?_)
+  -- Reduce to a real inequality since `quadraticHalfInner` is finite everywhere.
+  have ht0' : 0 < (t : Real) := ht0
+  have ht1' : 0 < (1 - t : Real) := sub_pos.mpr ht1
+  -- Real inequality: `w((1-t)x+ty) ≤ (1-t)w(x) + t w(y)`.
+  have hreal :
+      (1 / 2 : Real) *
+            (((1 - t) • x + t • y) ⬝ᵥ ((1 - t) • x + t • y) : Real) ≤
+          (1 - t) * ((1 / 2 : Real) * (x ⬝ᵥ x)) + t * ((1 / 2 : Real) * (y ⬝ᵥ y)) := by
+    -- It suffices to show `z·z ≤ (1-t)(x·x) + t(y·y)`.
+    have hreal' :
+        (((1 - t) • x + t • y) ⬝ᵥ ((1 - t) • x + t • y) : Real) ≤
+          (1 - t) * (x ⬝ᵥ x) + t * (y ⬝ᵥ y) := by
+      -- Expand the left-hand side using bilinearity of `dotProduct`.
+      -- Then `RHS - LHS = t(1-t) * ((x-y)·(x-y)) ≥ 0`.
+      have hxmy_nonneg : 0 ≤ (x - y) ⬝ᵥ (x - y) := dotProduct_self_nonneg (v := x - y)
+      have ht_nonneg : 0 ≤ t * (1 - t) := by nlinarith [ht0.le, ht1.le]
+      have hdiff :
+          (1 - t) * (x ⬝ᵥ x) + t * (y ⬝ᵥ y) -
+              (((1 - t) • x + t • y) ⬝ᵥ ((1 - t) • x + t • y) : Real) =
+            t * (1 - t) * ((x - y) ⬝ᵥ (x - y)) := by
+        -- Normalize dot products and then `ring`.
+        -- The simp step uses bilinearity plus `dotProduct_comm`.
+        simp
+          [sub_eq_add_neg, add_assoc, add_comm, add_left_comm, mul_assoc, mul_comm, mul_left_comm,
+            dotProduct_add, dotProduct_smul, dotProduct_comm]
+        ring
+      have hge : 0 ≤
+          (1 - t) * (x ⬝ᵥ x) + t * (y ⬝ᵥ y) -
+              (((1 - t) • x + t • y) ⬝ᵥ ((1 - t) • x + t • y) : Real) := by
+        -- Rewrite using `hdiff`.
+        rw [hdiff]
+        exact mul_nonneg ht_nonneg hxmy_nonneg
+      linarith
+    -- Reinsert the factor `1/2`.
+    nlinarith [hreal']
+  -- Cast the real inequality into `EReal` and simplify.
+  have hE :
+      (((1 / 2 : Real) *
+              (((1 - t) • x + t • y) ⬝ᵥ ((1 - t) • x + t • y) : Real) : Real) : EReal) ≤
+        (((1 - t) * ((1 / 2 : Real) * (x ⬝ᵥ x)) + t * ((1 / 2 : Real) * (y ⬝ᵥ y)) : Real) :
+          EReal) := by
+    exact_mod_cast hreal
+  -- Match the statement expected by `convexFunctionOn_iff_segment_inequality`.
+  simpa [quadraticHalfInner, EReal.coe_add, EReal.coe_mul, mul_add, add_mul, add_assoc, add_comm,
+    add_left_comm, mul_assoc, mul_comm, mul_left_comm] using hE
+
+/-- If `f* = f`, then `f` is pointwise bounded below by `w(x) = (1/2)⟪x,x⟫`. -/
+private lemma quadraticHalfInner_le_of_fenchelConjugate_eq_self (n : Nat)
+    (f : (Fin n → Real) → EReal) (hf : ERealConvex.fenchelConjugate f = f) :
+    ∀ x : Fin n → Real, quadraticHalfInner n x ≤ f x := by
+  classical
+  intro x
+  have hfix : ERealConvex.fenchelConjugate f x = f x := by
+    simpa using congrArg (fun g => g x) hf
+  -- Use the defining inequality `range term ≤ sSup` at `xStar = x` and `x = x`.
+  have hx :
+      ((x ⬝ᵥ x : Real) : EReal) - f x ≤ f x := by
+    have hx' :
+        ((x ⬝ᵥ x : Real) : EReal) - f x ≤ ERealConvex.fenchelConjugate f x := by
+      unfold ERealConvex.fenchelConjugate
+      exact le_sSup ⟨x, rfl⟩
+    simpa [hfix] using hx'
+  by_cases htop : f x = ⊤
+  · simp [quadraticHalfInner, htop]
+  by_cases hbot : f x = ⊥
+  · -- `((x·x) : EReal) - ⊥ = ⊤`, contradicting `⊤ ≤ ⊥`.
+    have : ¬ (((⊤ : EReal) ≤ (⊥ : EReal))) := by simp
+    have hcontra : (⊤ : EReal) ≤ (⊥ : EReal) := by
+      have hx' := hx
+      simp [hbot] at hx'
+    exact (this hcontra).elim
+  -- Finite real value: convert to a real inequality.
+  have hcoe : ((f x).toReal : EReal) = f x := EReal.coe_toReal htop hbot
+  set r : Real := (f x).toReal
+  have hfr : f x = (r : EReal) := by simpa [r] using hcoe.symm
+  have hx' : ((x ⬝ᵥ x : Real) : EReal) - (r : EReal) ≤ (r : EReal) := by
+    simpa [hfr] using hx
+  have hx'' : (x ⬝ᵥ x : Real) - r ≤ r := by
+    -- Rewrite the subtraction in `EReal` back to `Real`.
+    have hxE : (((x ⬝ᵥ x : Real) : EReal) - (r : EReal)) ≤ (r : EReal) := hx'
+    have hxE' := hxE
+    rw [(EReal.coe_sub (x ⬝ᵥ x : Real) r).symm] at hxE'
+    exact (EReal.coe_le_coe_iff).1 hxE'
+  have hw : (1 / 2 : Real) * (x ⬝ᵥ x) ≤ r := by
+    linarith [hx'']
+  -- Cast back to `EReal` and rewrite `r` as `f x`.
+  have hwE :
+      (((1 / 2 : Real) * (x ⬝ᵥ x) : Real) : EReal) ≤ (r : EReal) := by
+    exact_mod_cast hw
+  simpa [quadraticHalfInner, hfr] using hwE
+
+/-- Half the self-dot product is convex and is the unique convex fixed point
+of Fenchel conjugation on finite real coordinate space. -/
+theorem fenchelConjugate_fixedPoint_unique (n : Nat) :
+    (ConvexFunction (quadraticHalfInner n) ∧
+        ERealConvex.fenchelConjugate (quadraticHalfInner n) = quadraticHalfInner n) ∧
+      ∀ f : (Fin n → Real) → EReal,
+        ConvexFunction f → ERealConvex.fenchelConjugate f = f → f = quadraticHalfInner n := by
+  refine ⟨?_, ?_⟩
+  · exact ⟨convexFunction_quadraticHalfInner n, fenchelConjugate_quadraticHalfInner n⟩
+  · intro f _hfConvex hfFix
+    -- First show `w ≤ f` from the fixed-point identity.
+    have hwle : ∀ x : Fin n → Real, quadraticHalfInner n x ≤ f x :=
+      quadraticHalfInner_le_of_fenchelConjugate_eq_self n f hfFix
+    -- Conjugation reverses order, so `f = f* ≤ w* = w`.
+    have hanti := fenchelConjugate_antitone (n := n)
+    have hfle : ∀ x : Fin n → Real, f x ≤ quadraticHalfInner n x := by
+      intro x
+      have := hanti (a := quadraticHalfInner n) (b := f) hwle x
+      -- Rewrite using `f* = f` and `w* = w`.
+      simpa [hfFix, fenchelConjugate_quadraticHalfInner n] using this
+    -- Conclude by pointwise antisymmetry.
+    funext x
+    exact le_antisymm (hfle x) (hwle x)
+
+end ERealConvex
+
+open scoped Matrix
+
+/-- If `P_L` acts as the identity on `L` and `Q ∘ Q' = P_L`, then `Q (Q' xStar) = xStar` on `L`. -/
+private lemma comp_apply_eq_self_of_mem {n : Nat}
+    (Q Q' P_L : (Fin n → Real) →ₗ[ℝ] (Fin n → Real)) (L : Submodule ℝ (Fin n → Real))
+    (hQQ' : Q.comp Q' = P_L) (hP_L_id : ∀ xStar : Fin n → Real, xStar ∈ L → P_L xStar = xStar)
+    {xStar : Fin n → Real} (hxStar : xStar ∈ L) : Q (Q' xStar) = xStar := by
+  have hcomp : Q (Q' xStar) = P_L xStar := by
+    simpa [LinearMap.comp_apply] using congrArg (fun T => T xStar) hQQ'
+  simpa [hP_L_id xStar hxStar] using hcomp
+
+/-- Completed-square inequality for the range term of the quadratic function
+`x ↦ (1/2) * (x ⬝ᵥ Q x)` when `xStar ∈ L = range(Q)`. -/
+private lemma quadraticHalfLinear_payoff_le_on_range {n : Nat}
+    (Q Q' P_L : (Fin n → Real) →ₗ[ℝ] (Fin n → Real)) (L : Submodule ℝ (Fin n → Real))
+    (hQQ' : Q.comp Q' = P_L) (hP_L_id : ∀ xStar : Fin n → Real, xStar ∈ L → P_L xStar = xStar)
+    (hQsymm : ∀ x y : Fin n → Real, (Q x) ⬝ᵥ y = x ⬝ᵥ Q y)
+    (hQpsd : ∀ x : Fin n → Real, 0 ≤ x ⬝ᵥ Q x) {xStar : Fin n → Real} (hxStar : xStar ∈ L) :
+    ∀ x : Fin n → Real,
+      ((x ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q x ≤ quadraticHalfLinear n Q' xStar := by
+  classical
+  intro x
+  set q : Fin n → Real := Q' xStar
+  have hQq : Q q = xStar := by
+    simpa [q] using
+      comp_apply_eq_self_of_mem (Q := Q) (Q' := Q') (P_L := P_L) (L := L) hQQ' hP_L_id hxStar
+  have hpsd : 0 ≤ (x - q) ⬝ᵥ Q (x - q) := hQpsd (x - q)
+  have hqx : (q ⬝ᵥ Q x : Real) = (x ⬝ᵥ Q q : Real) := by
+    calc
+      (q ⬝ᵥ Q x : Real) = (Q x ⬝ᵥ q : Real) := by simp [dotProduct_comm]
+      _ = (x ⬝ᵥ Q q : Real) := by simpa using (hQsymm x q)
+  have hEq :
+      (x - q) ⬝ᵥ Q (x - q) =
+        (x ⬝ᵥ Q x : Real) - 2 * (x ⬝ᵥ xStar : Real) + (xStar ⬝ᵥ q : Real) := by
+    calc
+      (x - q) ⬝ᵥ Q (x - q) =
+          (x ⬝ᵥ Q x : Real) - (x ⬝ᵥ Q q : Real) - (q ⬝ᵥ Q x : Real) + (q ⬝ᵥ Q q : Real) := by
+            simp [sub_eq_add_neg, add_dotProduct, dotProduct_add, map_add, map_neg, add_assoc,
+              add_comm, add_left_comm]
+      _ = (x ⬝ᵥ Q x : Real) - 2 * (x ⬝ᵥ Q q : Real) + (q ⬝ᵥ Q q : Real) := by
+            nlinarith [hqx]
+      _ = (x ⬝ᵥ Q x : Real) - 2 * (x ⬝ᵥ xStar : Real) + (xStar ⬝ᵥ q : Real) := by
+            simp [hQq, dotProduct_comm]
+  have hreal :
+      (x ⬝ᵥ xStar : Real) - (1 / 2 : Real) * (x ⬝ᵥ Q x) ≤ (1 / 2 : Real) * (xStar ⬝ᵥ q) := by
+    have h0 : 0 ≤ (x ⬝ᵥ Q x : Real) - 2 * (x ⬝ᵥ xStar : Real) + (xStar ⬝ᵥ q : Real) := by
+      have h0' := hpsd
+      rw [hEq] at h0'
+      exact h0'
+    have : 2 * (x ⬝ᵥ xStar : Real) ≤ (x ⬝ᵥ Q x : Real) + (xStar ⬝ᵥ q : Real) := by
+      nlinarith
+    linarith [h0]
+  have hE :
+      (((x ⬝ᵥ xStar : Real) - (1 / 2 : Real) * (x ⬝ᵥ Q x) : Real) : EReal) ≤
+        (((1 / 2 : Real) * (xStar ⬝ᵥ q) : Real) : EReal) := by
+    exact_mod_cast hreal
+  simpa [quadraticHalfLinear, q, EReal.coe_sub, EReal.coe_mul, sub_eq_add_neg, mul_assoc, mul_comm,
+    mul_left_comm, add_assoc, add_comm, add_left_comm] using hE
+
+/-- For a dot-product symmetric positive semidefinite linear map `Q`, the Fenchel conjugate
+of its half-quadratic equals the half-quadratic of `Q'` on `L = range Q` and is `⊤` off `L`.
+The maps satisfy `Q ∘ Q' = Q' ∘ Q = P_L`, with `P_L` acting as the identity on `L`. -/
+theorem fenchelConjugate_quadraticHalfLinear_pseudoinverse (n : Nat)
+    (Q Q' P_L : (Fin n → Real) →ₗ[ℝ] (Fin n → Real)) (L : Submodule ℝ (Fin n → Real))
+    (hL : L = LinearMap.range Q) (hQQ' : Q.comp Q' = P_L) (_hQ'Q : Q'.comp Q = P_L)
+    (hP_L_id : ∀ xStar : Fin n → Real, xStar ∈ L → P_L xStar = xStar)
+    (hQsymm : ∀ x y : Fin n → Real, (Q x) ⬝ᵥ y = x ⬝ᵥ Q y)
+    (hQpsd : ∀ x : Fin n → Real, 0 ≤ x ⬝ᵥ Q x) :
+    ERealConvex.fenchelConjugate (quadraticHalfLinear n Q) =
+      (by
+        classical
+        exact fun xStar =>
+          if xStar ∈ L then quadraticHalfLinear n Q' xStar else (⊤ : EReal)) := by
+  classical
+  ext xStar
+  unfold ERealConvex.fenchelConjugate
+  by_cases hxStar : xStar ∈ L
+  · -- On `L`, complete the square to get the exact value.
+    rw [if_pos hxStar]
+    refine le_antisymm ?_ ?_
+    · -- Upper bound by the completed-square inequality.
+      refine sSup_le ?_
+      rintro y ⟨x, rfl⟩
+      exact
+        quadraticHalfLinear_payoff_le_on_range (Q := Q) (Q' := Q') (P_L := P_L) (L := L) hQQ'
+          hP_L_id hQsymm hQpsd hxStar x
+    · -- Lower bound: evaluate the supremum at `x = Q' xStar`.
+      have hxQq : Q (Q' xStar) = xStar := by
+        simpa using
+          comp_apply_eq_self_of_mem (Q := Q) (Q' := Q') (P_L := P_L) (L := L) hQQ' hP_L_id hxStar
+      have hle :
+          (((Q' xStar ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q (Q' xStar)) ≤
+            sSup
+              (Set.range fun x : Fin n → Real =>
+                ((x ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q x) :=
+        le_sSup ⟨Q' xStar, rfl⟩
+      have hterm :
+          ((Q' xStar ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q (Q' xStar) =
+            quadraticHalfLinear n Q' xStar := by
+        -- `⟪Q' x*, x*⟫ - (1/2)⟪Q' x*, Q(Q' x*)⟫ = (1/2)⟪x*, Q' x*⟫`.
+        set a : Real := (Q' xStar ⬝ᵥ xStar : Real)
+        have ha : a - (1 / 2 : Real) * a = (1 / 2 : Real) * a := by ring
+        calc
+          ((Q' xStar ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q (Q' xStar) =
+              ((a : Real) : EReal) -
+                (((1 / 2 : Real) * (Q' xStar ⬝ᵥ Q (Q' xStar) : Real) : Real) : EReal) := by
+                  simp [quadraticHalfLinear, a]
+          _ = ((a : Real) : EReal) - (((1 / 2 : Real) * a : Real) : EReal) := by
+                -- Use `Q (Q' xStar) = xStar`.
+                simp [a, hxQq]
+          _ = ((a - (1 / 2 : Real) * a : Real) : EReal) := by
+                exact (EReal.coe_sub a ((1 / 2 : Real) * a)).symm
+          _ = (((1 / 2 : Real) * a : Real) : EReal) := by
+                exact_mod_cast ha
+          _ = quadraticHalfLinear n Q' xStar := by
+                simp [quadraticHalfLinear, a, dotProduct_comm]
+      simpa [hterm] using hle
+  · -- Off `L`, the range term is unbounded above.
+    rw [if_neg hxStar]
+    -- Reduce to showing the supremum is `⊤` by real upper bounds.
+    refine
+      EReal.eq_of_forall_le_coe_iff (a := _) (b := (⊤ : EReal)) (fun μ => ?_)
+    constructor
+    · intro hle
+      -- Construct a linear functional vanishing on `L` but sending `xStar` to `1`,
+      -- then represent it as a dot product with a vector `v`.
+      rcases
+          LinearMap.exists_extend_of_notMem (p := L) (v := xStar) (f := (0 : L →ₗ[ℝ] Real))
+            hxStar (1 : Real) with
+        ⟨g, hgL, hgxStar⟩
+      rcases linearMap_exists_dotProduct_representation (n := n) g with ⟨v, hv⟩
+      have hxStar_v : xStar ⬝ᵥ v = 1 := by
+        simpa [hv] using hgxStar
+      have hQx_v : ∀ x : Fin n → Real, (Q x) ⬝ᵥ v = 0 := by
+        intro x
+        have hxmem : Q x ∈ L := by
+          -- `Q x ∈ range Q = L`.
+          rw [hL]
+          exact ⟨x, rfl⟩
+        have : g (Q x) = 0 := by
+          have := congrArg (fun T : L →ₗ[ℝ] Real => T ⟨Q x, hxmem⟩) hgL
+          simpa using this
+        simpa [hv] using this
+      have hQv : Q v = 0 := by
+        -- From symmetry, `∀ x, x ⬝ᵥ Q v = 0`; take `x = Q v`.
+        have hforall : ∀ x : Fin n → Real, x ⬝ᵥ Q v = 0 := by
+          intro x
+          have hx : (Q x) ⬝ᵥ v = x ⬝ᵥ Q v := by simpa using (hQsymm x v)
+          simpa [hx] using hQx_v x
+        have : (Q v) ⬝ᵥ (Q v) = 0 := by simpa using hforall (Q v)
+        exact (dotProduct_self_eq_zero).1 this
+      -- Evaluate the range term at `x = (μ + 1) • v`.
+      set x : Fin n → Real := (μ + 1) • v
+      have hx_term :
+          ((x ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q x = ((μ + 1 : Real) : EReal) := by
+        have hQx : Q x = 0 := by simp [x, hQv]
+        have hdot : (x ⬝ᵥ xStar : Real) = μ + 1 := by
+          have hdot1 : (x ⬝ᵥ xStar : Real) = (μ + 1) * (v ⬝ᵥ xStar : Real) := by
+            simp [x, smul_dotProduct, smul_eq_mul]
+          have hvx : (v ⬝ᵥ xStar : Real) = 1 := by
+            simpa [dotProduct_comm] using hxStar_v
+          simpa [hvx] using hdot1
+        simp [quadraticHalfLinear, x, hdot, hQx, sub_eq_add_neg]
+      have hx_le_sSup :
+          ((μ + 1 : Real) : EReal) ≤
+            sSup
+              (Set.range fun x : Fin n → Real =>
+                ((x ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q x) := by
+        have hx_le :
+            (((x ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q x) ≤
+              sSup
+                (Set.range fun z : Fin n → Real =>
+                  ((z ⬝ᵥ xStar : Real) : EReal) - quadraticHalfLinear n Q z) :=
+          le_sSup ⟨x, rfl⟩
+        simpa [hx_term] using hx_le
+      have hcontra : ((μ + 1 : Real) : EReal) ≤ (μ : EReal) := le_trans hx_le_sSup hle
+      have : (μ + 1 : Real) ≤ μ := (EReal.coe_le_coe_iff).1 hcontra
+      have : False := by linarith
+      exact False.elim this
+    · intro htop
+      simp at htop
+
+open scoped Matrix
+
+/-- The quadratic form from a positive definite matrix is closed, convex, and proper. -/
+
+lemma Matrix.quadraticHalf_closedConvex_and_proper {n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ)
+    (hQpos : Matrix.PosDef Q) :
+    ERealFunction.ClosedConvexFunction (fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))) : EReal)) ∧
+      ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ))
+        (fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))) : EReal)) := by
+  classical
+  let g0 : (Fin n → ℝ) → ℝ := fun x ↦ (1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))
+  let g : EuclideanSpace ℝ (Fin n) → ℝ := fun x ↦ g0 (x : Fin n → ℝ)
+  let gLin : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] (Fin n → ℝ) :=
+    (WithLp.linearEquiv (p := (2 : ENNReal)) (K := ℝ) (V := Fin n → ℝ)).toLinearMap
+  have hconv0 :
+      ConvexOn ℝ (Set.univ : Set (Fin n → ℝ)) g0 := by
+    simpa [g0] using
+      (posSemidef_implies_convexity_quadratic (n := n) (Q := Q) (a := 0) (α := 0)
+        (hpos := hQpos.posSemidef))
+  have hconv :
+      ConvexOn ℝ (Set.univ : Set (EuclideanSpace ℝ (Fin n))) g := by
+    have hconv' :=
+      ConvexOn.comp_linearMap (s := (Set.univ : Set (Fin n → ℝ))) (f := g0) hconv0 gLin
+    rw [Set.preimage_univ] at hconv'
+    exact hconv'
+  let gEReal : (Fin n → ℝ) → EReal :=
+    fun x ↦ ((g (WithLp.toLp (p := (2 : ENNReal)) x) : ℝ) : EReal)
+  have hproper : ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) gEReal :=
+    ConvexOn.properConvexFunctionOn_coe_comp_toLp (f := g) hconv
+  have hclosed : ERealFunction.ClosedConvexFunction gEReal :=
+    ConvexOn.closedConvexFunction_coe_comp_toLp (f := g) hconv
+  have hsimpa :
+      gEReal = fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))) : EReal) := by
+    funext x
+    simp [gEReal, g, g0, EReal.coe_mul]
+  rw [hsimpa] at hclosed hproper
+  exact ⟨hclosed, hproper⟩
+
+/-- The Fenchel conjugate of the quadratic form under positive definiteness. -/
+
+lemma Matrix.fenchelConjugate_quadraticHalf {n : ℕ}
+    (Q : Matrix (Fin n) (Fin n) ℝ) (hQsymm : Q.IsSymm) (hQpos : Matrix.PosDef Q) :
+    ERealConvex.fenchelConjugate (fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))) : EReal)) =
+      fun xStar ↦ (((1 / 2 : ℝ) * (xStar ⬝ᵥ ((Q⁻¹).mulVec xStar))) : EReal) := by
+  classical
+  have hdet : IsUnit Q.det := (Matrix.isUnit_iff_isUnit_det Q).mp hQpos.isUnit
+  let Qlin : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) := Matrix.toLin' Q
+  let QlinInv : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) := Matrix.toLin' (Q⁻¹)
+  let L : Submodule ℝ (Fin n → ℝ) := LinearMap.range Qlin
+  let P_L : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) := LinearMap.id
+  have hQQ' : Qlin.comp QlinInv = P_L := by
+    simp [Qlin, QlinInv, P_L, (Matrix.toLin'_mul Q (Q⁻¹)).symm,
+      Matrix.mul_nonsing_inv Q hdet, Matrix.toLin'_one]
+  have hQ'Q : QlinInv.comp Qlin = P_L := by
+    simp [Qlin, QlinInv, P_L, (Matrix.toLin'_mul (Q⁻¹) Q).symm,
+      Matrix.nonsing_inv_mul Q hdet, Matrix.toLin'_one]
+  have hP_L_id :
+      ∀ xStar : Fin n → ℝ, xStar ∈ L → P_L xStar = xStar := by
+    intro xStar hxStar
+    simp [P_L]
+  have hQsymm' : ∀ x y : Fin n → ℝ, (Qlin x) ⬝ᵥ y = x ⬝ᵥ Qlin y := by
+    intro x y
+    calc
+      (Qlin x) ⬝ᵥ y = y ⬝ᵥ (Qlin x) := by simp [dotProduct_comm]
+      _ = (Matrix.vecMul y Q) ⬝ᵥ x := by
+        simp [Qlin, Matrix.dotProduct_mulVec]
+      _ = (Q.transpose.mulVec y) ⬝ᵥ x := by
+        simpa using congrArg (fun v ↦ v ⬝ᵥ x) (Matrix.mulVec_transpose Q y).symm
+      _ = (Q.mulVec y) ⬝ᵥ x := by
+        simp [Matrix.IsSymm.eq hQsymm]
+      _ = x ⬝ᵥ Qlin y := by simp [Qlin, dotProduct_comm]
+  have hQpsd : ∀ x : Fin n → ℝ, 0 ≤ x ⬝ᵥ Qlin x := by
+    intro x
+    by_cases hx : x = 0
+    · simp [hx, Qlin]
+    · have hpos : 0 < x ⬝ᵥ Qlin x := by
+        simpa [Qlin] using hQpos.dotProduct_mulVec_pos hx
+      exact le_of_lt hpos
+  have hconj :=
+    fenchelConjugate_quadraticHalfLinear_pseudoinverse (n := n) (Q := Qlin) (Q' := QlinInv)
+      (P_L := P_L) (L := L) (hL := rfl) hQQ' hQ'Q hP_L_id hQsymm' hQpsd
+  have hxStar_mem : ∀ xStar : Fin n → ℝ, xStar ∈ L := by
+    intro xStar
+    refine ⟨QlinInv xStar, ?_⟩
+    have hcomp := congrArg (fun T ↦ T xStar) hQQ'
+    dsimp [P_L, LinearMap.comp_apply] at hcomp
+    exact hcomp
+  have hconj' :
+      ERealConvex.fenchelConjugate (quadraticHalfLinear n Qlin) =
+        fun xStar ↦ quadraticHalfLinear n QlinInv xStar := by
+    ext xStar
+    have hxStar := hxStar_mem xStar
+    simp [hconj, hxStar]
+  have hQlin :
+      quadraticHalfLinear n Qlin =
+        fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))) : EReal) := by
+    simpa using (Matrix.quadraticHalf_eq_quadraticHalfLinear (Q := Q)).symm
+  have hQlinInv :
+      quadraticHalfLinear n QlinInv =
+        fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ ((Q⁻¹).mulVec x))) : EReal) := by
+    simpa using (Matrix.quadraticHalf_eq_quadraticHalfLinear (Q := Q⁻¹)).symm
+  simpa [hQlin, hQlinInv] using hconj'
+
+/-- For a symmetric positive definite matrix `Q`, the half-quadratic
+`x ↦ (1/2) * ⟪x, Q x⟫` is closed, proper and convex. Its Fenchel conjugate is the
+half-quadratic of the inverse matrix. -/
+theorem Matrix.quadraticHalf_closedProperConvex_and_conjugate {n : ℕ}
+    (Q : Matrix (Fin n) (Fin n) ℝ) (hQsymm : Q.IsSymm) (hQpos : Matrix.PosDef Q) :
+    let f : (Fin n → ℝ) → EReal := fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))) : EReal)
+    ERealFunction.ClosedConvexFunction f ∧
+      ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f ∧
+        ERealConvex.fenchelConjugate f =
+          fun xStar ↦ (((1 / 2 : ℝ) * (xStar ⬝ᵥ ((Q⁻¹).mulVec xStar))) : EReal) := by
+  set f : (Fin n → ℝ) → EReal :=
+    fun x ↦ (((1 / 2 : ℝ) * (x ⬝ᵥ (Q.mulVec x))) : EReal) with hf
+  have hf_closed_proper := Matrix.quadraticHalf_closedConvex_and_proper (Q := Q) hQpos
+  have hconj := Matrix.fenchelConjugate_quadraticHalf (Q := Q) hQsymm hQpos
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [hf] using hf_closed_proper.1
+  · simpa [hf] using hf_closed_proper.2
+  · simpa [hf] using hconj

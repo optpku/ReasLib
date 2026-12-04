@@ -91,21 +91,6 @@ theorem normalized_transverseIncrement_sub_eq_remainders
   · simp [scaleRemainder]
     field_simp [hε]
 
-/-- A fixed coefficient pair lies in the mixed parameter set for all sufficiently
-small signed controls. -/
-private theorem eventually_mem_parameterSet {β B P J : ℝ}
-    (hβ : 0 < β) (hz : dist (P, J) (0, 0) ≤ B) :
-    ∀ᶠ ε in 𝓝[≠] (0 : ℝ), (ε, P, J) ∈ parameterSet β B := by
-  have habs_tendsto : Tendsto (fun ε : ℝ => |ε|) (𝓝 0) (𝓝 0) := by
-    have hcont : ContinuousAt (fun ε : ℝ => |ε|) 0 :=
-      continuous_abs.continuousAt
-    simpa [ContinuousAt] using hcont
-  have hsmall : ∀ᶠ ε in 𝓝[≠] (0 : ℝ), |ε| < β :=
-    (habs_tendsto.eventually (Iio_mem_nhds hβ)).filter_mono inf_le_left
-  filter_upwards [hsmall] with ε hε
-  rw [mem_parameterSet]
-  exact ⟨abs_le.mp hε.le, Metric.mem_closedBall.mpr hz⟩
-
 /-- Uniform quadratic shape and scale expansions imply the normalized transverse
 little-o estimate along `b = ε`, `r = ε²`. -/
 theorem transverseIncrement_asymptotic_of_uniformRemainders

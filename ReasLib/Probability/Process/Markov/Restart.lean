@@ -78,9 +78,10 @@ private lemma measure_inter_prefix_stepEvent_eq_mul
     _ = ((κ m) y ({z} : Set E)).toReal * μ.real A := by
           rw [setIntegral_const, smul_eq_mul, mul_comm]
 
-/-- The one-step deterministic-time restart identity also holds at the
-level of `ENNReal` event masses. -/
-private lemma measure_inter_prefix_stepEvent_eq_mul_ennreal
+/-- On a history event fixing the state at time `n` to `y`, the mass of observing
+`z` at time `n + m` factors as the `m`-step mass from `y` to `z` times the history
+event mass. -/
+lemma measure_inter_futureState_eq_mul
     [IsMarkovProcessRealization κ P X]
     {x y z : E} {A : Set Ω} {n m : ℕ}
     (hA_meas : MeasurableSet[generatedFiltrationSpace X n] A)
@@ -108,9 +109,23 @@ private lemma measure_inter_prefix_stepEvent_eq_mul_ennreal
     simpa [Measure.real_def, ENNReal.toReal_mul, measure_ne_top _ _, measure_ne_top _ _] using
       hstep
 
+/-- Under `P x`, the joint mass of being at `y` at time `n` and at `z` at time
+`n + m` is the `m`-step transition mass from `y` to `z` times the mass of being at
+`y` at time `n`. -/
+theorem IsMarkovProcessRealization.measure_twoTime_singleton
+    (h : IsMarkovProcessRealization κ P X) (x : E) (n m : ℕ) (y z : E) :
+    (P x : Measure Ω) {ω | X n ω = y ∧ X (n + m) ω = z} =
+      κ m y ({z} : Set E) * (P x : Measure Ω) (X n ⁻¹' {y}) := by
+  have hPresent : Measurable[generatedFiltrationSpace X n] (X n) :=
+    Measurable.of_comap_le (present_le_generatedFiltrationSpace X n)
+  have hFiber : MeasurableSet[generatedFiltrationSpace X n] (X n ⁻¹' {y}) :=
+    hPresent (measurableSet_singleton y)
+  exact @measure_inter_futureState_eq_mul Ω _ E _ _ κ P X h
+    x y z (X n ⁻¹' {y}) n m hFiber Set.Subset.rfl
+
 /-- `noHitHorizon X y n M` records that the trajectory avoids `y`
 during the next `M` strictly positive times after time `n`. -/
-private def noHitHorizon (Y : ℕ → Ω → E) (y : E) (n M : ℕ) : Set Ω :=
+@[expose] def noHitHorizon (Y : ℕ → Ω → E) (y : E) (n M : ℕ) : Set Ω :=
   {ω | ∀ m : ℕ, 1 ≤ m → m ≤ M → Y (n + m) ω ≠ y}
 
 /-- `tailNoHit X y n` is the event of never hitting `y` again after
@@ -211,7 +226,7 @@ private lemma measurableSet_futurePrefixEvent_generated
   exact hXi (MeasurableSet.singleton (f i))
 
 /-- Finite-horizon no-hit events are measurable. -/
-private lemma measurableSet_noHitHorizon
+lemma measurableSet_noHitHorizon
     {κ : ℕ → Kernel E E} {P : E → ProbabilityMeasure Ω} [IsMarkovProcessRealization κ P X]
     (y : E) (n M : ℕ) :
     MeasurableSet (noHitHorizon X y n M) := by
@@ -847,23 +862,23 @@ private lemma measure_inter_prefix_futurePrefixEvent_eq_mul
 
 /-- Finite-horizon no-hit events factor against a history event that
 already fixes the current state. -/
-private lemma measure_inter_prefix_noHitHorizon_eq_mul
+lemma measure_inter_prefix_noHitHorizon_eq_mul
     {κ : ℕ → Kernel E E}
     [IsMarkovProcessRealization κ P X]
-    {x y : E} {A : Set Ω} {n M : ℕ}
+    {x y z : E} {A : Set Ω} {n M : ℕ}
     (hA_meas : MeasurableSet[generatedFiltrationSpace X n] A)
     (hA_sub : A ⊆ {ω | X n ω = y}) :
-    (P x : Measure Ω) (A ∩ noHitHorizon X y n M) =
-      (P y : Measure Ω) (noHitHorizon X y 0 M) * (P x : Measure Ω) A := by
+    (P x : Measure Ω) (A ∩ noHitHorizon X z n M) =
+      (P y : Measure Ω) (noHitHorizon X z 0 M) * (P x : Measure Ω) A := by
   -- Proof comment: the finite-horizon no-hit event is the preimage of the measurable tuple block
-  -- `noHitBlock y M`, so the general future-block factorization applies directly.
+  -- `noHitBlock z M`, so the general future-block factorization applies directly.
   have hblock :
-      (P x : Measure Ω) (A ∩ {ω | (fun i : Fin (M + 1) ↦ X (n + (i : ℕ)) ω) ∈ noHitBlock y M}) =
-        (P y : Measure Ω) {ω | (fun i : Fin (M + 1) ↦ X (i : ℕ) ω) ∈ noHitBlock y M} *
+      (P x : Measure Ω) (A ∩ {ω | (fun i : Fin (M + 1) ↦ X (n + (i : ℕ)) ω) ∈ noHitBlock z M}) =
+        (P y : Measure Ω) {ω | (fun i : Fin (M + 1) ↦ X (i : ℕ) ω) ∈ noHitBlock z M} *
           (P x : Measure Ω) A :=
     measure_inter_futureBlock_eq_mul
       (P := P) (X := X) (κ := κ) (x := x) (y := y) (A := A) (n := n)
-      (M := M) (C := noHitBlock y M) hA_meas hA_sub (measurableSet_noHitBlock y M)
+      (M := M) (C := noHitBlock z M) hA_meas hA_sub (measurableSet_noHitBlock z M)
   simpa [noHitHorizon_eq_futureTuple_preimage] using hblock
 
 /-- The finite-horizon factorization passes to the tail no-hit event by
@@ -871,18 +886,18 @@ continuity from above. -/
 private lemma measure_inter_prefix_tailNoHit_eq_mul
     {κ : ℕ → Kernel E E}
     [IsMarkovProcessRealization κ P X]
-    {x y : E} {A : Set Ω} {n : ℕ}
+    {x y z : E} {A : Set Ω} {n : ℕ}
     (hA_meas : MeasurableSet[generatedFiltrationSpace X n] A)
     (hA_sub : A ⊆ {ω | X n ω = y}) :
-    (P x : Measure Ω) (A ∩ tailNoHit X y n) =
-      (P y : Measure Ω) (tailNoHit X y 0) * (P x : Measure Ω) A := by
+    (P x : Measure Ω) (A ∩ tailNoHit X z n) =
+      (P y : Measure Ω) (tailNoHit X z 0) * (P x : Measure Ω) A := by
   let μx : Measure Ω := P x
   let hReal : IsMarkovProcessRealization κ P X := inferInstance
   have hA_ambient : MeasurableSet A := by
     -- Proof comment: the deterministic history sigma-algebra embeds into the ambient measurable
     -- space of the Markov realization.
     exact (generatedFiltrationSpace_le_ambient (X := X) hReal.measurable_process n) _ hA_meas
-  have htail_eq : A ∩ tailNoHit X y n = ⋂ M : ℕ, A ∩ noHitHorizon X y n M := by
+  have htail_eq : A ∩ tailNoHit X z n = ⋂ M : ℕ, A ∩ noHitHorizon X z n M := by
     -- Proof comment: expand the tail event as the intersection of the decreasing finite-horizon
     -- no-hit events and commute the fixed history event through the intersection.
     ext ω
@@ -895,85 +910,85 @@ private lemma measure_inter_prefix_tailNoHit_eq_mul
       refine ⟨(Set.mem_iInter.1 hω 0).1, Set.mem_iInter.2 ?_⟩
       intro M
       exact (Set.mem_iInter.1 hω M).2
-  have hleft_antitone : Antitone (fun M : ℕ ↦ A ∩ noHitHorizon X y n M) := by
+  have hleft_antitone : Antitone (fun M : ℕ ↦ A ∩ noHitHorizon X z n M) := by
     -- Proof comment: enlarging the horizon only strengthens the no-hit requirement.
     intro M N hMN
     intro ω hω
     refine ⟨hω.1, ?_⟩
     exact fun m hm hmM ↦ hω.2 m hm (hmM.trans hMN)
-  have hright_antitone : Antitone (fun M : ℕ ↦ noHitHorizon X y 0 M) := by
+  have hright_antitone : Antitone (fun M : ℕ ↦ noHitHorizon X z 0 M) := by
     -- Proof comment: the same monotonicity holds at time `0` for the restarted chain from `y`.
     intro M N hMN
     intro ω hω m hm hmM
     exact hω m hm (hmM.trans hMN)
   have hleft_tendsto :
-      Filter.Tendsto (fun M ↦ μx (A ∩ noHitHorizon X y n M)) Filter.atTop
-        (nhds (μx (A ∩ tailNoHit X y n))) := by
+      Filter.Tendsto (fun M ↦ μx (A ∩ noHitHorizon X z n M)) Filter.atTop
+        (nhds (μx (A ∩ tailNoHit X z n))) := by
     -- Proof comment: continuity from above turns the finite-horizon factorization into the tail
     -- factorization on the left-hand side.
     simpa [htail_eq, Function.comp_def] using
       tendsto_measure_iInter_atTop (μ := μx)
         (fun M ↦ (hA_ambient.inter
-          (measurableSet_noHitHorizon (P := P) (X := X) (κ := κ) y n M)).nullMeasurableSet)
+          (measurableSet_noHitHorizon (P := P) (X := X) (κ := κ) z n M)).nullMeasurableSet)
         hleft_antitone
         ⟨0, measure_ne_top _ _⟩
   have hright_base :
-      Filter.Tendsto (fun M ↦ (P y : Measure Ω) (noHitHorizon X y 0 M)) Filter.atTop
-        (nhds ((P y : Measure Ω) (tailNoHit X y 0))) := by
+      Filter.Tendsto (fun M ↦ (P y : Measure Ω) (noHitHorizon X z 0 M)) Filter.atTop
+        (nhds ((P y : Measure Ω) (tailNoHit X z 0))) := by
     -- Proof comment: the restarted right-hand side has the same decreasing intersection shape.
     simpa [tailNoHit, Function.comp_def] using
       tendsto_measure_iInter_atTop (μ := (P y : Measure Ω))
         (fun M ↦
-          (measurableSet_noHitHorizon (P := P) (X := X) (κ := κ) y 0 M).nullMeasurableSet)
+          (measurableSet_noHitHorizon (P := P) (X := X) (κ := κ) z 0 M).nullMeasurableSet)
         hright_antitone
         ⟨0, measure_ne_top _ _⟩
   have hEq :
-      (fun M ↦ μx (A ∩ noHitHorizon X y n M)) =
-        fun M ↦ (P y : Measure Ω) (noHitHorizon X y 0 M) * μx A := by
+      (fun M ↦ μx (A ∩ noHitHorizon X z n M)) =
+        fun M ↦ (P y : Measure Ω) (noHitHorizon X z 0 M) * μx A := by
     -- Proof comment: each finite horizon already factors by the previously proved block lemma.
     funext M
     exact measure_inter_prefix_noHitHorizon_eq_mul
       (P := P) (X := X) (κ := κ) hA_meas hA_sub
   have hleft_real_tendsto :
-      Filter.Tendsto (fun M ↦ (μx (A ∩ noHitHorizon X y n M)).toReal) Filter.atTop
-        (nhds ((μx (A ∩ tailNoHit X y n)).toReal)) := by
+      Filter.Tendsto (fun M ↦ (μx (A ∩ noHitHorizon X z n M)).toReal) Filter.atTop
+        (nhds ((μx (A ∩ tailNoHit X z n)).toReal)) := by
     -- Proof comment: the left continuity-from-above statement remains valid after passing to
     -- real-valued event masses because all measures are finite.
     exact
       (ENNReal.continuousAt_toReal (measure_ne_top _ _)).tendsto.comp hleft_tendsto
   have hright_real_base :
-      Filter.Tendsto (fun M ↦ ((P y : Measure Ω) (noHitHorizon X y 0 M)).toReal) Filter.atTop
-        (nhds (((P y : Measure Ω) (tailNoHit X y 0)).toReal)) := by
+      Filter.Tendsto (fun M ↦ ((P y : Measure Ω) (noHitHorizon X z 0 M)).toReal) Filter.atTop
+        (nhds (((P y : Measure Ω) (tailNoHit X z 0)).toReal)) := by
     -- Proof comment: the restarted horizon masses also converge after applying `toReal`.
     exact
       (ENNReal.continuousAt_toReal (measure_ne_top _ _)).tendsto.comp hright_base
   have hright_real_tendsto :
       Filter.Tendsto
-        (fun M ↦ ((P y : Measure Ω) (noHitHorizon X y 0 M)).toReal * (μx A).toReal)
+        (fun M ↦ ((P y : Measure Ω) (noHitHorizon X z 0 M)).toReal * (μx A).toReal)
         Filter.atTop
-        (nhds (((P y : Measure Ω) (tailNoHit X y 0)).toReal * (μx A).toReal)) := by
+        (nhds (((P y : Measure Ω) (tailNoHit X z 0)).toReal * (μx A).toReal)) := by
     -- Proof comment: multiplication by the fixed prefix mass is continuous on `ℝ`.
     exact hright_real_base.mul_const ((μx A).toReal)
   have hEqReal :
-      (fun M ↦ (μx (A ∩ noHitHorizon X y n M)).toReal) =
-        fun M ↦ ((P y : Measure Ω) (noHitHorizon X y 0 M)).toReal * (μx A).toReal := by
+      (fun M ↦ (μx (A ∩ noHitHorizon X z n M)).toReal) =
+        fun M ↦ ((P y : Measure Ω) (noHitHorizon X z 0 M)).toReal * (μx A).toReal := by
     -- Proof comment: this is the finite-horizon factorization rewritten in real event masses.
     funext M
     have hEqM :
-        μx (A ∩ noHitHorizon X y n M) =
-          (P y : Measure Ω) (noHitHorizon X y 0 M) * μx A := by
+        μx (A ∩ noHitHorizon X z n M) =
+          (P y : Measure Ω) (noHitHorizon X z 0 M) * μx A := by
       exact measure_inter_prefix_noHitHorizon_eq_mul
         (P := P) (X := X) (κ := κ) hA_meas hA_sub
     simpa [ENNReal.toReal_mul, measure_ne_top _ _, measure_ne_top _ _] using
       congrArg ENNReal.toReal hEqM
   rw [hEqReal] at hleft_real_tendsto
   have hreal_eq :
-      (μx (A ∩ tailNoHit X y n)).toReal =
-        ((P y : Measure Ω) (tailNoHit X y 0)).toReal * (μx A).toReal :=
+      (μx (A ∩ tailNoHit X z n)).toReal =
+        ((P y : Measure Ω) (tailNoHit X z 0)).toReal * (μx A).toReal :=
     tendsto_nhds_unique hleft_real_tendsto hright_real_tendsto
-  have hleft_ne_top : μx (A ∩ tailNoHit X y n) ≠ ⊤ := measure_ne_top _ _
+  have hleft_ne_top : μx (A ∩ tailNoHit X z n) ≠ ⊤ := measure_ne_top _ _
   have hright_ne_top :
-      (P y : Measure Ω) (tailNoHit X y 0) * μx A ≠ ⊤ := by
+      (P y : Measure Ω) (tailNoHit X z 0) * μx A ≠ ⊤ := by
     exact ENNReal.mul_ne_top (measure_ne_top _ _) (measure_ne_top _ _)
   exact (ENNReal.toReal_eq_toReal_iff' hleft_ne_top hright_ne_top).mp <| by
     simpa [ENNReal.toReal_mul, measure_ne_top _ _, measure_ne_top _ _] using hreal_eq
@@ -981,66 +996,94 @@ private lemma measure_inter_prefix_tailNoHit_eq_mul
 /-- The time-`0` tail no-hit mass is the complement of the one-point
 ever-hit probability. -/
 private lemma tailNoHitReal_zero_eq_one_sub_everHitsProbability
-    {κ : ℕ → Kernel E E} [IsMarkovProcessRealization κ P X] (y : E) :
-    (P y : Measure Ω).real (tailNoHit X y 0) = 1 - (everHitsProbability P X) y y := by
-  have htail_meas : MeasurableSet (tailNoHit X y 0) :=
-    measurableSet_tailNoHit (P := P) (X := X) (κ := κ) y 0
+    {κ : ℕ → Kernel E E} [IsMarkovProcessRealization κ P X] (y z : E) :
+    (P y : Measure Ω).real (tailNoHit X z 0) = 1 - (everHitsProbability P X) y z := by
+  have htail_meas : MeasurableSet (tailNoHit X z 0) :=
+    measurableSet_tailNoHit (P := P) (X := X) (κ := κ) z 0
   -- Proof comment: rewrite the time-`0` tail event as the complement of the positive-time hit
   -- event and then invoke the definition of `everHitsProbability P X`.
   calc
-    (P y : Measure Ω).real (tailNoHit X y 0) =
-        (P y : Measure Ω).real ((tailNoHit X y 0)ᶜ)ᶜ := by simp
-    _ = 1 - (P y : Measure Ω).real ((tailNoHit X y 0)ᶜ) := by
+    (P y : Measure Ω).real (tailNoHit X z 0) =
+        (P y : Measure Ω).real ((tailNoHit X z 0)ᶜ)ᶜ := by simp
+    _ = 1 - (P y : Measure Ω).real ((tailNoHit X z 0)ᶜ) := by
           simpa using
             (MeasureTheory.probReal_compl_eq_one_sub (μ := (P y : Measure Ω))
-              (s := (tailNoHit X y 0)ᶜ) htail_meas.compl)
-    _ = 1 - (everHitsProbability P X) y y := by
+              (s := (tailNoHit X z 0)ᶜ) htail_meas.compl)
+    _ = 1 - (everHitsProbability P X) y z := by
           rw [tailNoHit_zero_eq_compl_everHitsEvent]
           simp [everHitsProbability_def]
 
 /-- After a history event fixes the present state to `y`, the chance of
-seeing a future hit of `y` factors by the one-point ever-hit probability from `y`. -/
+seeing a future hit of `z` factors by the positive-time hit probability from `y` to `z`. -/
 private lemma measure_inter_prefix_futureHit_eq_mul
     {κ : ℕ → Kernel E E}
     [IsMarkovProcessRealization κ P X]
-    {x y : E} {A : Set Ω} {n : ℕ}
+    {x y z : E} {A : Set Ω} {n : ℕ}
     (hA_meas : MeasurableSet[generatedFiltrationSpace X n] A)
     (hA_sub : A ⊆ {ω | X n ω = y}) :
-    (P x : Measure Ω).real (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = y}) =
-      (everHitsProbability P X) y y * (P x : Measure Ω).real A := by
+    (P x : Measure Ω).real (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = z}) =
+      (everHitsProbability P X) y z * (P x : Measure Ω).real A := by
   let μx : Measure Ω := P x
-  have htail_meas : MeasurableSet (tailNoHit X y n) :=
-    measurableSet_tailNoHit (P := P) (X := X) (κ := κ) y n
+  have htail_meas : MeasurableSet (tailNoHit X z n) :=
+    measurableSet_tailNoHit (P := P) (X := X) (κ := κ) z n
   have htail_factor :
-      μx.real (A ∩ tailNoHit X y n) =
-        (P y : Measure Ω).real (tailNoHit X y 0) * μx.real A := by
+      μx.real (A ∩ tailNoHit X z n) =
+        (P y : Measure Ω).real (tailNoHit X z 0) * μx.real A := by
     -- Proof comment: first move the tail factorization from `ENNReal` masses to real
     -- probabilities.
     have htail_eq :
-        μx (A ∩ tailNoHit X y n) =
-          (P y : Measure Ω) (tailNoHit X y 0) * μx A :=
+        μx (A ∩ tailNoHit X z n) =
+          (P y : Measure Ω) (tailNoHit X z 0) * μx A :=
       measure_inter_prefix_tailNoHit_eq_mul
         (P := P) (X := X) (κ := κ) hA_meas hA_sub
     have := congrArg ENNReal.toReal htail_eq
     simpa [Measure.real_def, ENNReal.toReal_mul, measure_ne_top _ _, measure_ne_top _ _] using
       this
   have hsplit :
-      μx.real (A ∩ tailNoHit X y n) +
-        μx.real (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = y}) =
+      μx.real (A ∩ tailNoHit X z n) +
+        μx.real (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = z}) =
           μx.real A := by
     -- Proof comment: split the history event `A` into its tail-no-hit part and its complementary
     -- future-hit part.
     have hbase :=
       MeasureTheory.measureReal_inter_add_diff₀ (μ := μx) (s := A) htail_meas.nullMeasurableSet
     simpa [Set.diff_eq, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm,
-      tailNoHit_compl_eq_futureHitEvent (Y := X) (y := y) (n := n)] using hbase
+      tailNoHit_compl_eq_futureHitEvent (Y := X) (y := z) (n := n)] using hbase
   have htail_zero :
-      (P y : Measure Ω).real (tailNoHit X y 0) = 1 - (everHitsProbability P X) y y :=
-    tailNoHitReal_zero_eq_one_sub_everHitsProbability (P := P) (X := X) (κ := κ) y
+      (P y : Measure Ω).real (tailNoHit X z 0) = 1 - (everHitsProbability P X) y z :=
+    tailNoHitReal_zero_eq_one_sub_everHitsProbability (P := P) (X := X) (κ := κ) y z
   -- Proof comment: substitute the tail factor into the partition identity and solve the resulting
   -- scalar equation for the future-hit term.
   rw [htail_factor, htail_zero] at hsplit
   nlinarith
+
+/-- If a history event fixes the state at time `n` to `y`, the mass of its intersection
+with a later hit of `z` is its mass times the positive-time hit probability from `y` to `z`. -/
+theorem measure_inter_futureHit_eq_mul
+    {κ : ℕ → Kernel E E}
+    [IsMarkovProcessRealization κ P X]
+    {x y z : E} {A : Set Ω} {n : ℕ}
+    (hA_meas : MeasurableSet[generatedFiltrationSpace X n] A)
+    (hA_sub : A ⊆ {ω | X n ω = y}) :
+    (P x : Measure Ω) (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = z}) =
+      ENNReal.ofReal ((everHitsProbability P X) y z) * (P x : Measure Ω) A := by
+  have hreal :
+      (P x : Measure Ω).real (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = z}) =
+        (everHitsProbability P X) y z * (P x : Measure Ω).real A :=
+    measure_inter_prefix_futureHit_eq_mul
+      (P := P) (X := X) (κ := κ) hA_meas hA_sub
+  have hFy_nonneg : 0 ≤ (everHitsProbability P X) y z := by
+    rw [everHitsProbability_def]
+    exact MeasureTheory.measureReal_nonneg
+  have hleft_ne_top :
+      (P x : Measure Ω) (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = z}) ≠ ⊤ :=
+    measure_ne_top _ _
+  have hright_ne_top :
+      ENNReal.ofReal ((everHitsProbability P X) y z) * (P x : Measure Ω) A ≠ ⊤ := by
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)
+  exact (ENNReal.toReal_eq_toReal_iff' hleft_ne_top hright_ne_top).mp <| by
+    simpa [Measure.real_def, ENNReal.toReal_mul, hFy_nonneg, measure_ne_top _ _, measure_ne_top _ _]
+      using hreal
 
 /-- If a history event fixes the state at time `n` to `y`, its mass times the positive-time
 return probability from `y` is the mass of its intersection with a later visit to `y`. -/
@@ -1051,23 +1094,7 @@ theorem measure_inter_futureReturn_eq_mul
     (hA_meas : MeasurableSet[generatedFiltrationSpace X n] A)
     (hA_sub : A ⊆ {ω | X n ω = y}) :
     (P x : Measure Ω) (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = y}) =
-      ENNReal.ofReal ((everHitsProbability P X) y y) * (P x : Measure Ω) A := by
-  have hreal :
-      (P x : Measure Ω).real (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = y}) =
-        (everHitsProbability P X) y y * (P x : Measure Ω).real A :=
-    measure_inter_prefix_futureHit_eq_mul
-      (P := P) (X := X) (κ := κ) hA_meas hA_sub
-  have hFy_nonneg : 0 ≤ (everHitsProbability P X) y y := by
-    rw [everHitsProbability_def]
-    exact MeasureTheory.measureReal_nonneg
-  have hleft_ne_top :
-      (P x : Measure Ω) (A ∩ {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = y}) ≠ ⊤ :=
-    measure_ne_top _ _
-  have hright_ne_top :
-      ENNReal.ofReal ((everHitsProbability P X) y y) * (P x : Measure Ω) A ≠ ⊤ := by
-    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)
-  exact (ENNReal.toReal_eq_toReal_iff' hleft_ne_top hright_ne_top).mp <| by
-    simpa [Measure.real_def, ENNReal.toReal_mul, hFy_nonneg, measure_ne_top _ _, measure_ne_top _ _]
-      using hreal
+      ENNReal.ofReal ((everHitsProbability P X) y y) * (P x : Measure Ω) A :=
+  measure_inter_futureHit_eq_mul (κ := κ) hA_meas hA_sub
 
 end ProbabilityTheory

@@ -43,6 +43,28 @@ class IsMarkovProcessRealization {Ω : Type w} [MeasurableSpace Ω] (κ : I → 
       (P x)⟦X (t + s) ⁻¹' A | generatedFiltrationSpace X s⟧ =ᵐ[(P x : Measure Ω)]
         fun ω ↦ ((κ t) (X s ω)).real A
 
+/-- Under the starting law `P x` of a Markov-process realization, the process is at
+`x` at time zero with probability one. -/
+theorem IsMarkovProcessRealization.initial_singleton
+    {Ω : Type w} [MeasurableSpace Ω] [MeasurableSingletonClass E]
+    {κ : I → Kernel E E} {P : E → ProbabilityMeasure Ω} {X : I → Ω → E}
+    (h : IsMarkovProcessRealization κ P X) (x : E) :
+    (P x : Measure Ω) (X 0 ⁻¹' {x}) = 1 := by
+  have hInit := congrArg (fun ν : Measure E ↦ ν {x}) (h.initial_eq x)
+  simpa [Measure.map_apply (h.measurable_process 0) (measurableSet_singleton x)] using hInit
+
+/-- Under the starting law `P x` of a Markov-process realization, the time-zero
+state equals `x` almost surely. -/
+theorem IsMarkovProcessRealization.initialState_ae_eq_start
+    {Ω : Type w} [MeasurableSpace Ω] [MeasurableSingletonClass E]
+    {κ : I → Kernel E E} {P : E → ProbabilityMeasure Ω} {X : I → Ω → E}
+    (h : IsMarkovProcessRealization κ P X) (x : E) :
+    ∀ᵐ ω ∂(P x : Measure Ω), X 0 ω = x := by
+  have hmeas : MeasurableSet (X 0 ⁻¹' ({x} : Set E)) :=
+    h.measurable_process 0 (measurableSet_singleton x)
+  change X 0 ⁻¹' ({x} : Set E) ∈ ae (P x : Measure Ω)
+  exact (mem_ae_iff_prob_eq_one hmeas).2 (h.initial_singleton x)
+
 /-- The semigroup law, coordinate measurability, prescribed marginals, and conditional
 transition law determine a Markov process realization. The marginal at time zero is Dirac
 because the time-zero kernel is the identity. -/

@@ -295,6 +295,90 @@ theorem projectionPoint_eq_metricProjectionOfComplete [CompleteSpace E]
       (metricProjection_eq_metricProjectionOfComplete
         C hC_nonempty hC_complete hC_convex hC_closed x)
 
+variable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+
+/-- The ambient-valued nearest-point projection onto a nonempty complete convex subset `X` of a
+real inner product space sends `x` to the minimizer of `‖z - x‖` over `z ∈ X`. -/
+noncomputable def nearestPointProjection
+    (X : Set F) (hX_nonempty : X.Nonempty) (hX_complete : IsComplete X)
+    (hX_convex : Convex ℝ X) : F → F :=
+  fun x ↦ (metricProjectionOfComplete X hX_nonempty hX_complete hX_convex x : F)
+
+/-- The nearest-point projection of `x` onto `X` belongs to `X`. -/
+@[simp] theorem nearestPointProjection_mem
+    (X : Set F) (hX_nonempty : X.Nonempty) (hX_complete : IsComplete X)
+    (hX_convex : Convex ℝ X) (x : F) :
+    nearestPointProjection X hX_nonempty hX_complete hX_convex x ∈ X :=
+  (metricProjectionOfComplete X hX_nonempty hX_complete hX_convex x).property
+
+/-- The nearest-point projection of `x` onto `X` belongs to `X` and attains the infimum
+distance from `x` to points of `X`. -/
+theorem nearestPointProjection_spec
+    (X : Set F) (hX_nonempty : X.Nonempty) (hX_complete : IsComplete X)
+    (hX_convex : Convex ℝ X) (x : F) :
+    nearestPointProjection X hX_nonempty hX_complete hX_convex x ∈ X ∧
+      ‖x - nearestPointProjection X hX_nonempty hX_complete hX_convex x‖ =
+        ⨅ z : X, ‖x - z‖ :=
+  ⟨nearestPointProjection_mem X hX_nonempty hX_complete hX_convex x,
+    norm_sub_metricProjectionOfComplete_eq_iInf X hX_nonempty hX_complete hX_convex x⟩
+
+/-- If `p` is the nearest-point projection of `x` onto `X`, then the residual `x - p`
+has nonpositive real inner product with `z - p` for every `z ∈ X`. -/
+theorem real_inner_sub_nearestPointProjection_le_zero
+    (X : Set F) (hX_nonempty : X.Nonempty) (hX_complete : IsComplete X)
+    (hX_convex : Convex ℝ X) (x z : F) (hz : z ∈ X) :
+    inner ℝ
+        (x - nearestPointProjection X hX_nonempty hX_complete hX_convex x)
+        (z - nearestPointProjection X hX_nonempty hX_complete hX_convex x) ≤ 0 :=
+  inner_sub_metricProjectionOfComplete_le_zero X hX_nonempty hX_complete hX_convex x z hz
+
+/-- A point of `X` is fixed by the nearest-point projection onto `X`. -/
+@[simp] theorem nearestPointProjection_eq_self
+    (X : Set F) (hX_nonempty : X.Nonempty) (hX_complete : IsComplete X)
+    (hX_convex : Convex ℝ X) {x : F} (hx : x ∈ X) :
+    nearestPointProjection X hX_nonempty hX_complete hX_convex x = x := by
+  let projection := nearestPointProjection X hX_nonempty hX_complete hX_convex x
+  have hinner_le :
+      inner ℝ (x - projection) (x - projection) ≤ 0 := by
+    simpa [projection] using
+      real_inner_sub_nearestPointProjection_le_zero
+        X hX_nonempty hX_complete hX_convex x x hx
+  have hinner_nonneg :
+      0 ≤ inner ℝ (x - projection) (x - projection) := by
+    exact real_inner_self_nonneg
+  have hsub_eq_zero : x - projection = 0 := by
+    exact (inner_self_eq_zero (𝕜 := ℝ)).mp (le_antisymm hinner_le hinner_nonneg)
+  have hx_eq_projection : x = projection := sub_eq_zero.mp hsub_eq_zero
+  exact hx_eq_projection.symm
+
+/-- A point is fixed by the nearest-point projection onto `X` exactly when it belongs to `X`. -/
+@[simp] theorem nearestPointProjection_eq_self_iff
+    (X : Set F) (hX_nonempty : X.Nonempty) (hX_complete : IsComplete X)
+    (hX_convex : Convex ℝ X) {x : F} :
+    nearestPointProjection X hX_nonempty hX_complete hX_convex x = x ↔ x ∈ X := by
+  constructor
+  · intro hx
+    rw [← hx]
+    exact nearestPointProjection_mem X hX_nonempty hX_complete hX_convex x
+  · intro hx
+    exact nearestPointProjection_eq_self X hX_nonempty hX_complete hX_convex hx
+
+/-- Changing the proofs of nonemptiness, completeness, and convexity of `X` leaves its
+nearest-point projection unchanged at each point. -/
+theorem nearestPointProjection_congr
+    (X : Set F) (hX_nonempty : X.Nonempty) (hX_complete : IsComplete X)
+    (hX_convex : Convex ℝ X) (hX_nonempty' : X.Nonempty) (hX_complete' : IsComplete X)
+    (hX_convex' : Convex ℝ X) (x : F) :
+    nearestPointProjection X hX_nonempty hX_complete hX_convex x =
+      nearestPointProjection X hX_nonempty' hX_complete' hX_convex' x := by
+  have hh_nonempty : hX_nonempty = hX_nonempty' := Subsingleton.elim _ _
+  have hh_complete : hX_complete = hX_complete' := Subsingleton.elim _ _
+  have hh_convex : hX_convex = hX_convex' := Subsingleton.elim _ _
+  cases hh_nonempty
+  cases hh_complete
+  cases hh_convex
+  rfl
+
 end ProjectionOfComplete
 
 section Projection

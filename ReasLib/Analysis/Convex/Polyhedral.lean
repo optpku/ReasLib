@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.Equiv
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+public import Mathlib.Data.Set.Card
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -170,6 +173,138 @@ theorem isFacetOf_image_continuousLinearEquiv
     · simpa [hsymm_image_A, hsymm_image_B] using hB_exposed_preimage
     · rw [hsymm_image_B, hsymm_image_A] at hcodim_preimage
       exact hcodim_preimage
+
+/-- Exposed faces transport through affine equivalences of
+finite-dimensional real spaces. -/
+lemma isExposed_image_affineEquiv
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (e : E ≃ᵃ[ℝ] F)
+    {A B : Set E}
+    (hAB : IsExposed ℝ A B) :
+    IsExposed ℝ (e '' A) (e '' B) := by
+  intro hB
+  rcases hB with ⟨z, x, hxB, rfl⟩
+  obtain ⟨l, hl⟩ := hAB ⟨x, hxB⟩
+  let L : StrongDual ℝ F :=
+    l.comp e.linear.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have hcompare (u v : E) : L (e u) ≤ L (e v) ↔ l u ≤ l v := by
+    -- Affine translations cancel when the two functional values are compared.
+    have hdiff : L (e u) - L (e v) = l u - l v := by
+      calc
+        L (e u) - L (e v) = L (e u - e v) := by rw [map_sub]
+        _ = l (e.linear.symm (e u - e v)) := rfl
+        _ = l (u - v) := by
+          have hediff : e u - e v = e.linear (u - v) := by
+            symm
+            exact e.toAffineMap.linearMap_vsub u v
+          rw [hediff]
+          simp
+        _ = l u - l v := by rw [map_sub]
+    constructor <;> intro h <;> linarith
+  refine ⟨L, ?_⟩
+  ext y
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    rw [hl] at hu
+    refine ⟨⟨u, hu.1, rfl⟩, ?_⟩
+    rintro _ ⟨v, hvA, rfl⟩
+    exact (hcompare v u).2 (hu.2 v hvA)
+  · rintro ⟨⟨u, huA, huy⟩, hymax⟩
+    subst y
+    refine ⟨u, ?_, rfl⟩
+    rw [hl]
+    refine ⟨huA, ?_⟩
+    intro v hvA
+    exact (hcompare v u).1 (hymax (e v) ⟨v, hvA, rfl⟩)
+
+/-- Affine equivalences preserve affine-span direction dimension. -/
+private lemma finrank_affineSpan_image_affineEquiv
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (e : E ≃ᵃ[ℝ] F)
+    (S : Set E) :
+    Module.finrank ℝ (affineSpan ℝ (e '' S)).direction =
+      Module.finrank ℝ (affineSpan ℝ S).direction := by
+  have hmap : affineSpan ℝ (e '' S) = (affineSpan ℝ S).map e.toAffineMap := by
+    -- Push the affine span through the same equivalence used on the set.
+    symm
+    exact AffineSubspace.map_span e.toAffineMap S
+  rw [hmap, AffineSubspace.map_direction]
+  exact LinearEquiv.finrank_map_eq e.linear (affineSpan ℝ S).direction
+
+/-- A facet transports forward through an affine equivalence. -/
+private lemma isFacetOf_image_affineEquiv_forward
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (e : E ≃ᵃ[ℝ] F)
+    {A B : Set E}
+    (h : IsFacetOf A B) :
+    IsFacetOf (e '' A) (e '' B) := by
+  rcases h with ⟨hB, hE, hdim⟩
+  refine ⟨hB.image e, isExposed_image_affineEquiv e hE, ?_⟩
+  rw [finrank_affineSpan_image_affineEquiv e B,
+    finrank_affineSpan_image_affineEquiv e A]
+  exact hdim
+
+/-- Facets transport in both directions through an affine equivalence. -/
+lemma isFacetOf_image_affineEquiv
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (e : E ≃ᵃ[ℝ] F)
+    {A B : Set E} :
+    IsFacetOf A B ↔ IsFacetOf (e '' A) (e '' B) := by
+  refine ⟨isFacetOf_image_affineEquiv_forward e, ?_⟩
+  intro h
+  have h' := isFacetOf_image_affineEquiv_forward e.symm h
+  have hA : e.symm '' (e '' A) = A := by
+    ext x
+    simp
+  have hB : e.symm '' (e '' B) = B := by
+    ext x
+    simp
+  rw [hA, hB] at h'
+  exact h'
+
+/-- Affine equivalences inject the facet family into the facets of the
+image. -/
+lemma facetCount_le_affineImage
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (e : E ≃ᵃ[ℝ] F)
+    (A : Set E) :
+    {B : Set E | IsFacetOf A B}.encard ≤
+      {C : Set F | IsFacetOf (e '' A) C}.encard := by
+  let mapFace : Set E → Set F := fun B ↦ e '' B
+  have hmapFace_injective : Function.Injective mapFace := by
+    intro B C hBC
+    dsimp [mapFace] at hBC
+    ext x
+    constructor
+    · intro hx
+      have hex : e x ∈ e '' B := ⟨x, hx, rfl⟩
+      rw [hBC] at hex
+      simpa using hex
+    · intro hx
+      have hex : e x ∈ e '' C := ⟨x, hx, rfl⟩
+      rw [← hBC] at hex
+      simpa using hex
+  have himage_subset :
+      mapFace '' {B : Set E | IsFacetOf A B} ⊆
+        {C : Set F | IsFacetOf (e '' A) C} := by
+    rintro C ⟨B, hB, rfl⟩
+    exact (isFacetOf_image_affineEquiv e).1 hB
+  -- Count the injective image and then enlarge to the full image-facet family.
+  calc
+    {B : Set E | IsFacetOf A B}.encard =
+        (mapFace '' {B : Set E | IsFacetOf A B}).encard := by
+          exact (hmapFace_injective.injOn.encard_image).symm
+    _ ≤ {C : Set F | IsFacetOf (e '' A) C}.encard := Set.encard_mono himage_subset
 
 namespace LinearMap
 

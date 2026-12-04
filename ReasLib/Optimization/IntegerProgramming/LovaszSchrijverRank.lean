@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Logic.Function.Iterate
+public import ReasLib.Optimization.IntegerProgramming.CroppedCube
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -11,40 +12,6 @@ import Mathlib.Tactic.Ring
 namespace ReasLib.Optimization.IntegerProgramming
 
 variable {n : ℕ}
-
-/-- The region in the full real coordinate space defined by the inequalities
-`1 / 2 ≤ ∑ j ∈ J, x j + ∑ j ∉ J, (1 - x j)` for every subset `J` of the coordinates. The
-second sum runs over the complement of `J`. -/
-def vertexCutRegion
-    (n : ℕ) : Set (Fin n → ℝ) :=
-  {x | ∀ J : Finset (Fin n),
-      (1 / 2 : ℝ) ≤
-        Finset.sum J (fun j ↦ x j) +
-          Finset.sum (Finset.univ \ J) (fun j ↦ (1 - x j))}
-
-/-- Membership in `vertexCutRegion n` means satisfying the subset inequality for every
-`J : Finset (Fin n)`. -/
-theorem mem_vertexCutRegion_iff
-    (n : ℕ)
-    (x : Fin n → ℝ) :
-    x ∈ vertexCutRegion n ↔
-      ∀ J : Finset (Fin n),
-        (1 / 2 : ℝ) ≤
-          Finset.sum J (fun j ↦ x j) +
-            Finset.sum (Finset.univ \ J) (fun j ↦ (1 - x j)) :=
-  Iff.rfl
-
-/-- The point `(1 / 2, …, 1 / 2)` in `ℝ^n`. -/
-noncomputable def cubeCenter
-    (n : ℕ) : Fin n → ℝ :=
-  fun _ ↦ 1 / 2
-
-/-- Every coordinate of `cubeCenter n` is `1 / 2`. -/
-theorem cubeCenter_apply
-    (n : ℕ)
-    (i : Fin n) :
-    cubeCenter n i = 1 / 2 :=
-  rfl
 
 /-- A point with coordinates in `{0, 1/2, 1}` and at least one half coordinate belongs
 to the vertex-cut region. -/
@@ -215,35 +182,6 @@ theorem halfIntegral_mem_iterate_vertexCutRegion
       rw [mem_lovasz_schrijver_N_plus_iff]
       exact Exists.intro (bernoulliMomentMatrix x)
         (bernoulliMomentMatrix_spec Q x hxBounds hxHull hzeroHull honeHull)
-
-/-- The vertex-cut region has no binary points. -/
-private lemma zeroOnePoints_vertexCutRegion_eq_empty
-    (n : ℕ) :
-    zero_one_points (Nat.le_refl n) (vertexCutRegion n) = ∅ := by
-  -- A binary point violates the inequality indexed by precisely its zero coordinates.
-  apply Set.eq_empty_iff_forall_notMem.mpr
-  intro x hx
-  rw [mem_zero_one_points_iff] at hx
-  rcases hx with ⟨hxPolytope, hxBinaryRaw⟩
-  have hxBinary : ∀ i : Fin n, x i = 0 ∨ x i = 1 := by
-    simpa using hxBinaryRaw
-  let J : Finset (Fin n) := Finset.univ.filter (fun i ↦ x i = 0)
-  have hineq := (mem_vertexCutRegion_iff n x).1 hxPolytope J
-  have hleft : Finset.sum J (fun j ↦ x j) = 0 := by
-    apply Finset.sum_eq_zero
-    intro j hj
-    exact (Finset.mem_filter.mp hj).2
-  have hright : Finset.sum (Finset.univ \ J) (fun j ↦ 1 - x j) = 0 := by
-    apply Finset.sum_eq_zero
-    intro j hj
-    have hjNot : j ∉ J := (Finset.mem_sdiff.mp hj).2
-    rcases hxBinary j with hjZero | hjOne
-    · exfalso
-      apply hjNot
-      simp [J, hjZero]
-    · simp [hjOne]
-  rw [hleft, hright] at hineq
-  norm_num at hineq
 
 /-- For `n ≥ 2`, the center of the unit cube lies in the `(n - 1)`st semidefinite
 Lovász–Schrijver iterate of the vertex-cut region. -/

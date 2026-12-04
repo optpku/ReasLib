@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixArithmetic
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerPivots
+import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixPivots
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMoments
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateStorage
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMoments
@@ -9,6 +10,32 @@ import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalInterpolationWe
 import Mathlib.Tactic.SimpRw
 
 public section
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Lower.MatrixBridge
+
+open MatrixAssembly
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+/-- The reconstructed lower matrix at the lower endpoint `3 / 2` of the memory-two
+rational ADMM certificate equals the exact candidate matrix used in the LDL recurrence. -/
+theorem lowerMatrix_eq_candidate :
+    lowerMatrix caseOne .lower = CaseOne.Lower.Lower.candidateK := by
+  ext i j
+  rw [lowerMatrix_factored, storage_eq]
+  simp_rw [caseOne_reconstructMu_eq_literal]
+  rw [interpolation_gap_factored]
+  simp_rw [caseOneUpper_interpolationMoment_eq_literal]
+  exact lowerEntry_eq_candidate i j
+
+/-- Every pivot in the exact unpivoted LDL recurrence of the reconstructed lower matrix
+at `3 / 2` in the memory-two rational ADMM certificate strictly exceeds `1 / 10000000`. -/
+theorem lowerMatrix_positivePivots :
+    PositivePivots (1 / 10000000) (lowerMatrix caseOne .lower) := by
+  rw [lowerMatrix_eq_candidate]
+  exact CaseOne.Lower.Lower.candidatePositive
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Lower.MatrixBridge
 
 namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge
 
@@ -68,3 +95,32 @@ theorem lowerMatrix_positivePivots :
   exact CaseThree.Lower.Lower.positivePivots
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Lower.MatrixBridge
+
+open MatrixAssembly
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+/-- The reconstructed lower matrix at the lower endpoint `47 / 25` of the memory-eight
+rational ADMM certificate equals the exact candidate matrix used in the LDL recurrence. -/
+theorem lowerMatrix_eq_candidate :
+    lowerMatrix caseFour .lower = CaseFour.Lower.Lower.candidateK := by
+  ext i j
+  rw [lowerMatrix_factored, storage_eq]
+  simp_rw [caseFour_reconstructMu_eq_literal]
+  rw [interpolation_gap_factored]
+  have hMoment (b : Block) (d : Option (Fin 8)) (k : Fin 9 × Fin 2) :
+      interpolationMoment literalMu b d k = CaseFour.Upper.MatrixBridge.literalMoment b d k :=
+    caseFourUpper_interpolationMoment_eq_literal b d k
+  simp_rw [hMoment]
+  exact lowerEntry_eq_candidate i j
+
+/-- Every pivot in the exact unpivoted LDL recurrence of the reconstructed lower matrix at
+`47 / 25` in the memory-eight rational ADMM certificate strictly exceeds `1 / 10000000`. -/
+theorem lowerMatrix_positivePivots :
+    PositivePivots (1 / 10000000) (lowerMatrix caseFour .lower) := by
+  rw [lowerMatrix_eq_candidate]
+  exact CaseFour.Lower.Lower.candidate_positivePivots
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Lower.MatrixBridge

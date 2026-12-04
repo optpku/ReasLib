@@ -8,8 +8,14 @@ module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -405,3 +411,360 @@ theorem isSuperlinear_smul
     simpa only [QConvergence.error_smul, mul_div_mul_left _ _ habs] using hRatio
 
 end QConvergence
+
+section
+
+open Filter
+
+variable {E : Type u} [NormedAddCommGroup E]
+
+/-- The `Q`-error ratio of order `α` for `x` relative to `xStar`.
+As a raw function this uses Lean's totalized real division when the denominator vanishes; the
+quotient-limit predicates below add eventual nonvanishing hypotheses where needed. -/
+@[expose] noncomputable def qErrorRatio (x : ℕ → E) (xStar : E) (α : ℝ) : ℕ → ℝ :=
+  fun k ↦ ‖x (k + 1) - xStar‖ / Real.rpow ‖x k - xStar‖ α
+
+/-- The defining formula for `qErrorRatio`. -/
+@[simp] theorem qErrorRatio_apply (x : ℕ → E) (xStar : E) (α : ℝ) (k : ℕ) :
+    qErrorRatio x xStar α k = ‖x (k + 1) - xStar‖ / Real.rpow ‖x k - xStar‖ α := rfl
+
+/-- Denominator-safe `Q`-ratio convergence to `xStar` requires convergence of the sequence,
+eventual inequality to `xStar`, and convergence of the order-`α` error ratio to `β`. -/
+structure HasQRatioConvergenceTo (x : ℕ → E) (xStar : E) (α β : ℝ) : Prop where
+  /-- The sequence converges to `xStar`. -/
+  tendsto : Tendsto x atTop (nhds xStar)
+  /-- The quotient denominator is well-defined on a tail. -/
+  eventually_ne : ∀ᶠ k in atTop, x k ≠ xStar
+  /-- The `Q`-error ratio converges to `β`. -/
+  ratio_tendsto : Tendsto (qErrorRatio x xStar α) atTop (nhds β)
+
+/-- The defining characterization of `HasQRatioConvergenceTo`. -/
+theorem hasQRatioConvergenceTo_iff (x : ℕ → E) (xStar : E) (α β : ℝ) :
+    HasQRatioConvergenceTo x xStar α β ↔
+      Tendsto x atTop (nhds xStar) ∧
+        (∀ᶠ k in atTop, x k ≠ xStar) ∧
+        Tendsto (qErrorRatio x xStar α) atTop (nhds β) := by
+  constructor
+  · intro h
+    exact ⟨h.tendsto, h.eventually_ne, h.ratio_tendsto⟩
+  · rintro ⟨tendsto, eventually_ne, ratio_tendsto⟩
+    exact ⟨tendsto, eventually_ne, ratio_tendsto⟩
+
+/-- A sequence `x` has `α`-order `Q`-convergence to `xStar`
+with positive quotient limit `β` when `1 ≤ α`, `x` converges to `xStar`, and the ratio
+`‖x (k + 1) - xStar‖ / ‖x k - xStar‖^α` tends to `β`. The eventual nonvanishing forced by the
+positive limit is a derived property. -/
+structure HasQOrderConvergenceTo (x : ℕ → E) (xStar : E) (α β : ℝ) : Prop where
+  /-- The order parameter satisfies the lower bound for Q-order convergence. -/
+  one_le : 1 ≤ α
+  /-- The quotient limit is a positive constant, for positive-limit Q-order convergence. -/
+  beta_pos : 0 < β
+  /-- The sequence converges to `xStar`. -/
+  tendsto : Tendsto x atTop (nhds xStar)
+  /-- The `Q`-error ratio converges to `β`. -/
+  ratio_tendsto : Tendsto (qErrorRatio x xStar α) atTop (nhds β)
+
+/-- The defining characterization of `HasQOrderConvergenceTo`. -/
+theorem hasQOrderConvergenceTo_iff (x : ℕ → E) (xStar : E) (α β : ℝ) :
+    HasQOrderConvergenceTo x xStar α β ↔
+      1 ≤ α ∧ 0 < β ∧ Tendsto x atTop (nhds xStar) ∧
+        Tendsto (qErrorRatio x xStar α) atTop (nhds β) := by
+  constructor
+  · intro h
+    exact ⟨h.one_le, h.beta_pos, h.tendsto, h.ratio_tendsto⟩
+  · rintro ⟨one_le, beta_pos, tendsto, ratio_tendsto⟩
+    exact
+      { one_le := one_le
+        beta_pos := beta_pos
+        tendsto := tendsto
+        ratio_tendsto := ratio_tendsto }
+
+/-- Positive-limit `Q`-order convergence forces the denominator to be nonzero on a tail. -/
+theorem HasQOrderConvergenceTo.eventually_ne
+    {x : ℕ → E} {xStar : E} {α β : ℝ} (h : HasQOrderConvergenceTo x xStar α β) :
+    ∀ᶠ k in atTop, x k ≠ xStar := by
+  -- Use the positive quotient limit to force the ratio away from `0` on a tail.
+  have hHalf : β / 2 < β := by linarith [h.beta_pos]
+  have hαne : α ≠ 0 := by
+    have hαpos : 0 < α := lt_of_lt_of_le zero_lt_one h.one_le
+    exact ne_of_gt hαpos
+  filter_upwards [h.ratio_tendsto.eventually (Ioi_mem_nhds hHalf)] with k hk
+  intro hxk
+  -- If `x k = xStar`, then the denominator vanishes and the totalized ratio is `0`.
+  have hratio_zero : qErrorRatio x xStar α k = 0 := by
+    rw [qErrorRatio_apply, hxk, sub_self, norm_zero]
+    rw [show Real.rpow (0 : ℝ) α = 0 by simpa using Real.zero_rpow hαne, div_zero]
+  have : ¬ β / 2 < qErrorRatio x xStar α k := by
+    rw [hratio_zero]
+    linarith [h.beta_pos]
+  exact this hk
+
+/-- Positive-limit `Q`-order convergence gives denominator-safe ratio convergence at the same
+order and quotient limit. -/
+theorem HasQOrderConvergenceTo.toHasQRatioConvergenceTo
+    {x : ℕ → E} {xStar : E} {α β : ℝ} (h : HasQOrderConvergenceTo x xStar α β) :
+    HasQRatioConvergenceTo x xStar α β :=
+  { tendsto := h.tendsto
+    eventually_ne := h.eventually_ne
+    ratio_tendsto := h.ratio_tendsto }
+
+/-- Positive-limit `Q`-order convergence gives a positive constant `C` such that
+`‖x (k + 1) - xStar‖ ≤ C * ‖x k - xStar‖^α` on a tail. -/
+theorem HasQOrderConvergenceTo.hasEventualRpowErrorEstimateTo
+    {x : ℕ → E} {xStar : E} {α β : ℝ}
+    (h : HasQOrderConvergenceTo x xStar α β) :
+    ∃ C ∈ Set.Ioi (0 : ℝ),
+      ∀ᶠ k in atTop, ‖x (k + 1) - xStar‖ ≤ C * Real.rpow ‖x k - xStar‖ α := by
+  refine ⟨β + 1, show 0 < β + 1 by linarith [h.beta_pos], ?_⟩
+  -- Bound the quotient by a fixed constant and then clear the positive denominator.
+  have hUpper : β < β + 1 := by linarith
+  filter_upwards
+      [h.ratio_tendsto.eventually (Iio_mem_nhds hUpper), h.eventually_ne] with k hkRatio hkNe
+  have hnorm_pos : 0 < ‖x k - xStar‖ := by
+    exact norm_pos_iff.mpr (sub_ne_zero.mpr hkNe)
+  have hdenom_pos : 0 < Real.rpow ‖x k - xStar‖ α := Real.rpow_pos_of_pos hnorm_pos α
+  have hkRatio_le : qErrorRatio x xStar α k ≤ β + 1 := hkRatio.le
+  rw [qErrorRatio_apply] at hkRatio_le
+  exact (div_le_iff₀ hdenom_pos).1 hkRatio_le
+
+/-- At an index with nonzero error, an order-`α` error estimate bounds the first-order
+`Q`-error ratio by `C * ‖x k - xStar‖^(α - 1)`. -/
+private lemma qErrorRatio_one_le_of_rpowErrorEstimate
+    {x : ℕ → E} {xStar : E} {α C : ℝ} {k : ℕ}
+    (hxk : x k ≠ xStar)
+    (hestimate : ‖x (k + 1) - xStar‖ ≤ C * Real.rpow ‖x k - xStar‖ α) :
+    qErrorRatio x xStar 1 k ≤ C * Real.rpow ‖x k - xStar‖ (α - 1) := by
+  -- Rewrite the order-`α` estimate so that dividing by the first-order denominator is exact.
+  have hnorm_pos : 0 < ‖x k - xStar‖ := by
+    exact norm_pos_iff.mpr (sub_ne_zero.mpr hxk)
+  have hone : Real.rpow ‖x k - xStar‖ 1 = ‖x k - xStar‖ := by
+    simp
+  have hrpow_split :
+      Real.rpow ‖x k - xStar‖ α =
+        Real.rpow ‖x k - xStar‖ (α - 1) * ‖x k - xStar‖ := by
+    have hrpow_add :
+        Real.rpow ‖x k - xStar‖ ((α - 1) + 1) =
+          Real.rpow ‖x k - xStar‖ (α - 1) * Real.rpow ‖x k - xStar‖ 1 := by
+      simpa using (Real.rpow_add hnorm_pos (α - 1) 1)
+    calc
+      Real.rpow ‖x k - xStar‖ α = Real.rpow ‖x k - xStar‖ ((α - 1) + 1) := by
+        congr 2
+        linarith
+      _ = Real.rpow ‖x k - xStar‖ (α - 1) * Real.rpow ‖x k - xStar‖ 1 := hrpow_add
+      _ = Real.rpow ‖x k - xStar‖ (α - 1) * ‖x k - xStar‖ := by rw [hone]
+  rw [qErrorRatio_apply, hone]
+  have hmul :
+      ‖x (k + 1) - xStar‖ ≤
+        (C * Real.rpow ‖x k - xStar‖ (α - 1)) * ‖x k - xStar‖ := by
+    calc
+      ‖x (k + 1) - xStar‖ ≤ C * Real.rpow ‖x k - xStar‖ α := hestimate
+      _ = C * (Real.rpow ‖x k - xStar‖ (α - 1) * ‖x k - xStar‖) := by rw [hrpow_split]
+      _ = (C * Real.rpow ‖x k - xStar‖ (α - 1)) * ‖x k - xStar‖ := by
+            simp [mul_assoc]
+  -- Divide by the positive norm to obtain the desired first-order quotient bound.
+  exact (div_le_iff₀ hnorm_pos).2 hmul
+
+/-- A sequence converges `Q`-linearly to `xStar` when it has first-order `Q`-convergence with
+quotient limit `β` satisfying `β < 1`; positivity is part of `HasQOrderConvergenceTo`. -/
+@[expose] def HasQLinearConvergenceTo (x : ℕ → E) (xStar : E) : Prop :=
+  ∃ β : ℝ, β < 1 ∧ HasQOrderConvergenceTo x xStar 1 β
+
+/-- The defining characterization of `HasQLinearConvergenceTo`. -/
+theorem hasQLinearConvergenceTo_iff (x : ℕ → E) (xStar : E) :
+    HasQLinearConvergenceTo x xStar ↔
+      ∃ β : ℝ, β < 1 ∧ HasQOrderConvergenceTo x xStar 1 β := Iff.rfl
+
+/-- A sequence that converges `Q`-linearly to `xStar` converges to `xStar` in the
+norm topology. -/
+theorem HasQLinearConvergenceTo.tendsto
+    {x : ℕ → E} {xStar : E} (h : HasQLinearConvergenceTo x xStar) :
+    Tendsto x atTop (nhds xStar) := by
+  rcases (hasQLinearConvergenceTo_iff x xStar).mp h with ⟨_, _, hOrder⟩
+  exact hOrder.tendsto
+
+/-- A sequence converges `Q`-superlinearly to `xStar` when it converges to `xStar` and its
+first-order `Q`-error ratio tends to `0`. Denominator nonvanishing, when genuinely needed for a
+derived comparison, is supplied separately as an auxiliary hypothesis. -/
+structure HasQSuperlinearConvergenceTo (x : ℕ → E) (xStar : E) : Prop where
+  /-- The sequence converges to `xStar`. -/
+  tendsto : Tendsto x atTop (nhds xStar)
+  /-- The first-order `Q`-error ratio converges to `0`. -/
+  ratio_tendsto : Tendsto (qErrorRatio x xStar 1) atTop (nhds 0)
+
+/-- The defining characterization of `HasQSuperlinearConvergenceTo`. -/
+theorem hasQSuperlinearConvergenceTo_iff (x : ℕ → E) (xStar : E) :
+    HasQSuperlinearConvergenceTo x xStar ↔
+      Tendsto x atTop (nhds xStar) ∧
+        Tendsto (qErrorRatio x xStar 1) atTop (nhds 0) := by
+  constructor
+  · intro h
+    exact ⟨h.tendsto, h.ratio_tendsto⟩
+  · rintro ⟨tendsto, ratio_tendsto⟩
+    exact ⟨tendsto, ratio_tendsto⟩
+
+/-- A `Q`-superlinear sequence that eventually differs from its limit has denominator-safe
+ratio convergence of order one with quotient limit zero. -/
+def HasQSuperlinearConvergenceTo.toHasQRatioConvergenceTo
+    {x : ℕ → E} {xStar : E} (h : HasQSuperlinearConvergenceTo x xStar)
+    (eventually_ne : ∀ᶠ k in atTop, x k ≠ xStar) :
+    HasQRatioConvergenceTo x xStar 1 0 :=
+  { tendsto := h.tendsto
+    eventually_ne := eventually_ne
+    ratio_tendsto := h.ratio_tendsto }
+
+/-- Higher-order `Q`-convergence with order `α > 1` implies `Q`-superlinear convergence. -/
+def HasQOrderConvergenceTo.hasQSuperlinearConvergenceTo
+    {x : ℕ → E} {xStar : E} {α β : ℝ}
+    (h : HasQOrderConvergenceTo x xStar α β) (hα : 1 < α) :
+    HasQSuperlinearConvergenceTo x xStar := by
+  rcases h.hasEventualRpowErrorEstimateTo with ⟨C, hCpos, hEstimate⟩
+  refine
+    { tendsto := h.tendsto
+      ratio_tendsto := ?_ }
+  -- The base error norm tends to `0`, so its `(α - 1)`-power also tends to `0`.
+  have hαsub_pos : 0 < α - 1 := by linarith
+  have hnorm_tendsto : Tendsto (fun k ↦ ‖x k - xStar‖) atTop (nhds 0) := by
+    have hsub_tendsto :
+        Tendsto (fun k ↦ x k - xStar) atTop (nhds (xStar - xStar)) := by
+      exact h.tendsto.sub (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ xStar) atTop (nhds xStar))
+    simpa using hsub_tendsto.norm
+  have hpow_tendsto :
+      Tendsto (fun k ↦ Real.rpow ‖x k - xStar‖ (α - 1)) atTop (nhds 0) := by
+    exact Filter.Tendsto.rpow_const_nhds_zero hnorm_tendsto hαsub_pos
+  have hmajor_tendsto :
+      Tendsto (fun k ↦ C * Real.rpow ‖x k - xStar‖ (α - 1)) atTop (nhds 0) := by
+    simpa using (tendsto_const_nhds.mul hpow_tendsto)
+  -- Squeeze the first-order ratio between `0` and the vanishing majorant.
+  have hratio_nonneg : ∀ᶠ k in atTop, 0 ≤ qErrorRatio x xStar 1 k := by
+    exact Eventually.of_forall fun k ↦ by
+      rw [qErrorRatio_apply]
+      exact div_nonneg (norm_nonneg _) (Real.rpow_nonneg (norm_nonneg _) _)
+  have hratio_le :
+      ∀ᶠ k in atTop, qErrorRatio x xStar 1 k ≤ C * Real.rpow ‖x k - xStar‖ (α - 1) := by
+    filter_upwards [hEstimate, h.eventually_ne] with k hkEstimate hkNe
+    exact
+      qErrorRatio_one_le_of_rpowErrorEstimate
+        (x := x) (xStar := xStar) (α := α) (C := C) (k := k) hkNe hkEstimate
+  exact squeeze_zero' hratio_nonneg hratio_le hmajor_tendsto
+
+/-- A sequence converges `Q`-quadratically to `xStar` when it has second-order `Q`-convergence
+with a positive quotient limit. -/
+@[expose] def HasQQuadraticConvergenceTo (x : ℕ → E) (xStar : E) : Prop :=
+  ∃ β : ℝ, HasQOrderConvergenceTo x xStar 2 β
+
+/-- The defining characterization of `HasQQuadraticConvergenceTo`. -/
+theorem hasQQuadraticConvergenceTo_iff (x : ℕ → E) (xStar : E) :
+    HasQQuadraticConvergenceTo x xStar ↔
+      ∃ β : ℝ, HasQOrderConvergenceTo x xStar 2 β := Iff.rfl
+
+/-- A sequence that converges `Q`-quadratically to `xStar` converges to `xStar` in the
+norm topology. -/
+theorem HasQQuadraticConvergenceTo.tendsto
+    {x : ℕ → E} {xStar : E} (h : HasQQuadraticConvergenceTo x xStar) :
+    Tendsto x atTop (nhds xStar) := by
+  rcases (hasQQuadraticConvergenceTo_iff x xStar).mp h with ⟨_, hOrder⟩
+  exact hOrder.tendsto
+
+/-- `Q`-quadratic convergence implies `Q`-superlinear convergence. -/
+theorem hasQSuperlinearConvergenceTo_of_hasQQuadraticConvergenceTo
+    {x : ℕ → E} {xStar : E}
+    (h : HasQQuadraticConvergenceTo x xStar) :
+    HasQSuperlinearConvergenceTo x xStar := by
+  rcases h with ⟨β, hβ⟩
+  exact hβ.hasQSuperlinearConvergenceTo one_lt_two
+
+/-- Positive-limit `Q`-convergence of order `α` implies a lower `Q`-order bound at `α`. -/
+theorem HasQOrderConvergenceTo.hasOrderAtLeast
+    {x : ℕ → E} {xStar : E} {α β : ℝ} (h : HasQOrderConvergenceTo x xStar α β) :
+    QConvergence.HasOrderAtLeast x xStar α := by
+  obtain ⟨C, hC, hbound⟩ := h.hasEventualRpowErrorEstimateTo
+  exact (QConvergence.hasOrderAtLeast_iff x xStar α).mpr
+    ⟨h.tendsto, h.eventually_ne, h.one_le, C, hC, hbound⟩
+
+/-- `Q`-superlinear convergence in the little-o sense is equivalent to denominator-safe
+ratio convergence of order one with quotient limit zero. -/
+theorem QConvergence.isSuperlinear_iff_hasQRatioConvergenceTo (x : ℕ → E) (xStar : E) :
+    QConvergence.IsSuperlinear x xStar ↔ HasQRatioConvergenceTo x xStar 1 0 := by
+  have hratio : qErrorRatio x xStar 1 =
+      (fun k ↦ QConvergence.error x xStar (k + 1) / QConvergence.error x xStar k) := by
+    funext k
+    have hone : Real.rpow ‖x k - xStar‖ 1 = ‖x k - xStar‖ := Real.rpow_one _
+    rw [qErrorRatio_apply, hone, QConvergence.error_apply, QConvergence.error_apply]
+  rw [QConvergence.isSuperlinear_iff_ratio, hasQRatioConvergenceTo_iff, hratio]
+
+
+/-- For `C > 0` and `0 < β < 1`, the sequence `C * β^(k+1)` converges `Q`-linearly
+to zero with quotient limit `β`. -/
+theorem HasQLinearConvergenceTo.scaledGeometric
+    {C β : ℝ} (hC : 0 < C) (hβ0 : 0 < β) (hβ1 : β < 1) :
+    HasQLinearConvergenceTo (fun k : ℕ ↦ C * β ^ (k + 1)) 0 := by
+  refine ⟨β, hβ1, ?_⟩
+  refine
+    { one_le := ?_
+      beta_pos := ?_
+      tendsto := ?_
+      ratio_tendsto := ?_ }
+  · norm_num
+  · exact hβ0
+  · -- The geometric witness tends to zero because `β ^ n → 0`.
+    have hpow : Tendsto (fun n : ℕ ↦ β ^ n) atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one hβ0.le hβ1
+    simpa [pow_succ', mul_assoc, mul_left_comm, mul_comm] using hpow.const_mul (C * β)
+  · -- The first-order `Q`-ratio is constantly `β`.
+    have hratio :
+        qErrorRatio (fun k : ℕ ↦ C * β ^ (k + 1)) 0 1 = fun _ : ℕ ↦ β := by
+      funext k
+      have hkpow : C * β ^ (k + 1) ≠ 0 := by positivity
+      calc
+        qErrorRatio (fun k : ℕ ↦ C * β ^ (k + 1)) 0 1 k
+            = (C * β ^ (k + 2)) / (C * β ^ (k + 1)) := by
+                rw [qErrorRatio_apply]
+                simp [abs_of_nonneg, hC.le, hβ0.le]
+        _ = β := by
+          rw [pow_succ']
+          field_simp [hkpow]
+    rw [hratio]
+    simp
+
+/-- For `C > 0` and `0 < β < 1`, the sequence `C * β^(2^(k+1))` converges
+`Q`-quadratically to zero with quotient limit `C⁻¹`. -/
+theorem HasQQuadraticConvergenceTo.scaledDyadicGeometric
+    {C β : ℝ} (hC : 0 < C) (hβ0 : 0 < β) (hβ1 : β < 1) :
+    HasQQuadraticConvergenceTo (fun k : ℕ ↦ C * β ^ (2 ^ (k + 1 : ℕ))) 0 := by
+  refine ⟨C⁻¹, ?_⟩
+  refine
+    { one_le := by norm_num
+      beta_pos := by positivity
+      tendsto := ?_
+      ratio_tendsto := ?_ }
+  · -- The dyadic-geometric witness tends to zero because the exponent `2^(k+1)` diverges.
+    have hpow : Tendsto (fun n : ℕ ↦ β ^ n) atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one hβ0.le hβ1
+    have hexp : Tendsto (fun n : ℕ ↦ 2 ^ (n + 1 : ℕ)) atTop atTop := by
+      exact
+        (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℕ) < 2)).comp
+          (Filter.tendsto_add_atTop_nat 1)
+    simpa using (hpow.comp hexp).const_mul C
+  · -- The second-order `Q`-ratio is the positive constant `C⁻¹`.
+    have hratio :
+        qErrorRatio (fun k : ℕ ↦ C * β ^ (2 ^ (k + 1 : ℕ))) 0 2 =
+          fun _ : ℕ ↦ C⁻¹ := by
+      funext k
+      have hkpow : β ^ (2 ^ (k + 1 : ℕ)) ≠ 0 := by
+        positivity
+      calc
+        qErrorRatio (fun k : ℕ ↦ C * β ^ (2 ^ (k + 1 : ℕ))) 0 2 k
+            = (C * β ^ (2 ^ (k + 2 : ℕ))) /
+                ((C * β ^ (2 ^ (k + 1 : ℕ))) ^ 2) := by
+                  rw [qErrorRatio_apply]
+                  simp [abs_of_nonneg, hC.le, hβ0.le]
+        _ = C⁻¹ := by
+          rw [show 2 ^ (k + 2 : ℕ) = 2 ^ (k + 1 : ℕ) * 2 by
+            rw [pow_succ']
+            ring]
+          rw [pow_mul]
+          field_simp [hC.ne', hkpow]
+    rw [hratio]
+    simp
+
+end
