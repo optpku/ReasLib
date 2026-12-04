@@ -124,7 +124,6 @@ theorem not_totallyContinuous_volume_standardNormal :
 /-
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
 -/
 
 /-- The centered real Gaussian law with variance `ε` for `ε > 0`. The variance is
