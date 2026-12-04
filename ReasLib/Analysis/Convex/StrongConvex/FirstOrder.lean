@@ -9,6 +9,7 @@ module
 public import ReasLib.Analysis.Convex.StrongConvex.Seminorm
 public import ReasLib.Analysis.Convex.StrongConvex
 public import ReasLib.Analysis.Convex.FirstOrder.Gradient
+public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
 import ReasLib.Analysis.Calculus.Gradient
 import ReasLib.Analysis.Convex.Optimality
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
@@ -182,6 +183,56 @@ theorem StrongConvexOn.lower_tangent_quadratic_of_hasGradientAt
     f y ≥ f x + inner ℝ g (y - x) + (μ / 2) * ‖y - x‖ ^ (2 : ℕ) := by
   simpa only [InnerProductSpace.toDual_apply_apply] using
     hf.firstOrder_of_hasFDerivAt hgrad.hasFDerivAt hx hy
+
+/-- A function differentiable on an open convex set is strongly convex there with some
+positive modulus if and only if its ambient gradient gives a quadratic lower support
+at every base point, with a common positive modulus `c` and quadratic coefficient `c / 2`. -/
+theorem exists_strongConvexOn_iff_ge_gradient_inner_sub_add_sq
+    {S : Set E} {f : E → ℝ} (hS_open : IsOpen S) (hS_convex : Convex ℝ S) (hf : DifferentiableOn ℝ f S) :
+    (∃ c > 0, StrongConvexOn S c f) ↔
+      ∃ c > 0, ∀ x ∈ S, ∀ y ∈ S,
+        f y ≥ f x + inner ℝ (gradient f x) (y - x) + (c / 2) * ‖y - x‖ ^ (2 : ℕ) := by
+  have hgrad (x : E) (hx : x ∈ S) : HasGradientAt f (gradient f x) x :=
+    ((hf x hx).differentiableAt (hS_open.mem_nhds hx)).hasGradientAt
+  constructor
+  · rintro ⟨c, hc, hstrong⟩
+    exact ⟨c, hc, fun x hx y hy ↦
+      hstrong.lower_tangent_quadratic_of_hasGradientAt hx hy (hgrad x hx)⟩
+  · rintro ⟨c, hc, hsupport⟩
+    refine ⟨c, hc, (strongConvexOn_iff_monotone_fderiv hS_convex
+      (fun x hx ↦ (hgrad x hx).hasFDerivAt)).2 ?_⟩
+    intro x hx y hy
+    have hxy := hsupport x hx y hy
+    have hyx := hsupport y hy x hx
+    rw [← neg_sub x y, norm_neg, inner_neg_right] at hxy
+    simp only [sub_apply, InnerProductSpace.toDual_apply_apply]
+    linarith
+
+/-- A function differentiable on an open set `D` is strongly convex with some positive
+modulus on a convex subset `S` exactly when its ambient gradient restricted to `S` is
+strongly monotone. The same modulus times the squared distance is a lower bound
+for the pairing of each gradient difference with the corresponding displacement. -/
+theorem exists_strongConvexOn_iff_innerStrongMonotoneOn_gradient
+    {D S : Set E} {f : E → ℝ} (hD_open : IsOpen D) (hSD : S ⊆ D)
+    (hS_convex : Convex ℝ S) (hf : DifferentiableOn ℝ f D) :
+    (∃ c > 0, StrongConvexOn S c f) ↔
+      InnerStrongMonotoneOn (fun x : S ↦ gradient f x) Set.univ := by
+  have hgrad (x : E) (hx : x ∈ S) : HasGradientAt f (gradient f x) x :=
+    ((hf x (hSD hx)).differentiableAt (hD_open.mem_nhds (hSD hx))).hasGradientAt
+  have hcriterion (c : ℝ) := strongConvexOn_iff_monotone_fderiv (m := c) hS_convex
+    (fun x hx ↦ (hgrad x hx).hasFDerivAt)
+  rw [innerStrongMonotoneOn_iff]
+  constructor
+  · rintro ⟨c, hc, hstrong⟩
+    refine ⟨c, hc, ?_⟩
+    intro x y _ _
+    simpa only [sub_apply, InnerProductSpace.toDual_apply_apply,
+      inner_sub_left] using (hcriterion c).1 hstrong x x.property y y.property
+  · rintro ⟨c, hc, hmono⟩
+    refine ⟨c, hc, (hcriterion c).2 ?_⟩
+    intro x hx y hy
+    simpa only [sub_apply, InnerProductSpace.toDual_apply_apply,
+      inner_sub_left] using hmono (x := ⟨x, hx⟩) (y := ⟨y, hy⟩) (Set.mem_univ _) (Set.mem_univ _)
 
 /-- For a function that is `μ`-strongly convex on the whole space with respect to `p` and
 differentiable at `x` and `y`, the gradient-displacement pairing is at least `μ` times

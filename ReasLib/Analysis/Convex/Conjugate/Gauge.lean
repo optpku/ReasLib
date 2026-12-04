@@ -7,6 +7,7 @@ Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen
 module
 
 public import ReasLib.Analysis.Convex.Polar
+public import ReasLib.Analysis.Convex.Polar.Bipolar
 public import ReasLib.Analysis.Convex.Gauge
 
 /-!
@@ -223,5 +224,175 @@ theorem fenchelBiconjugate_gauge_eq_fenchelConjugate_indicator_polar {C : Set E}
   classical
   dsimp
   rw [fenchelConjugateBilin_gauge_eq_indicator_polar (C := C) hCabs]
+
+/-- The `EReal`-valued gauge of a closed convex set containing `0` agrees with the support function
+of its polar set. -/
+lemma minkowskiGauge_eq_conjugate_indicator_polar
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
+    {C : Set E} (hCclosed : IsClosed C) (hCconv : Convex ℝ C) (hC0 : (0 : E) ∈ C) :
+    let p := LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ)
+    (fun x : E => minkowskiGauge (H := E) C x) =
+      fenchelConjugateBilin p.flip
+        (extendedIndicator (polar (E := E) C)) := by
+  classical
+  intro p
+  funext x
+  -- Reduce both sides to `sSup {φ x | φ ∈ polar C}`.
+  have hbip : {x : E | ∀ φ ∈ polar (E := E) C, φ x ≤ 1} = C :=
+    section14_bipolar_eq_of_closed_convex (E := E) hCclosed hCconv hC0
+  have hEgauge :
+      minkowskiGauge (H := E) C x =
+        sSup ((fun φ : Module.Dual ℝ E => (φ x : EReal)) '' polar (E := E) C) := by
+    -- Set `μ := sSup {φ x | φ ∈ polar C}` and show `μ = egauge C x` by a `≤`-sandwich.
+    set μ : EReal :=
+      sSup ((fun φ : Module.Dual ℝ E => (φ x : EReal)) '' polar (E := E) C) with hμ
+    have hμle : μ ≤ minkowskiGauge (H := E) C x := by
+      -- Any admissible scaling `r` bounds all `φ x`, hence also `μ`.
+      refine le_sInf ?_
+      rintro _ ⟨r, ⟨hrpos, hxmem⟩, rfl⟩
+      have hall : ∀ b ∈ (fun φ : Module.Dual ℝ E => (φ x : EReal)) '' polar (E := E) C,
+          b ≤ (r : EReal) := by
+        rintro _ ⟨φ, hφ, rfl⟩
+        rcases hxmem with ⟨y, hyC, rfl⟩
+        have hφy : φ y ≤ 1 :=
+          (mem_polar_iff (E := E) (C := C) (φ := φ)).1 hφ y hyC
+        have hmul : r * φ y ≤ r * (1 : ℝ) :=
+          mul_le_mul_of_nonneg_left hφy (le_of_lt hrpos)
+        have : φ (r • y) ≤ r := by
+          simpa [smul_eq_mul, mul_assoc, mul_one] using hmul
+        exact EReal.coe_le_coe this
+      have : μ ≤ (r : EReal) := sSup_le hall
+      simpa [hμ] using this
+    have hleμ : minkowskiGauge (H := E) C x ≤ μ := by
+      -- For any real `z > μ`, we have `x ∈ z • C`, hence `egauge C x ≤ z`. Conclude by
+      -- `EReal.le_of_forall_lt_iff_le`.
+      have h0polar : (0 : Module.Dual ℝ E) ∈ polar (E := E) C :=
+        (convex_polar_and_zero_mem (E := E) (C := C)).2
+      have h0mem :
+          (0 : EReal) ∈ (fun φ : Module.Dual ℝ E => (φ x : EReal)) '' polar (E := E) C := by
+        refine ⟨0, h0polar, ?_⟩
+        simp
+      have h0leμ : (0 : EReal) ≤ μ := by simpa [hμ] using (le_sSup h0mem)
+      -- Use the real upper-approximation lemma for `EReal`.
+      have hz : ∀ z : ℝ, μ < z → minkowskiGauge (H := E) C x ≤ (z : EReal) := by
+        intro z hz
+        have hz0E : (0 : EReal) < (z : EReal) := lt_of_le_of_lt h0leμ hz
+        have hz0 : (0 : ℝ) < z := by
+          simpa using (EReal.coe_lt_coe_iff).1 (by simpa using hz0E)
+        have hforall : ∀ φ ∈ polar (E := E) C, φ x ≤ z := by
+          intro φ hφ
+          have hmem :
+              (φ x : EReal) ∈ (fun φ : Module.Dual ℝ E => (φ x : EReal)) '' polar (E := E) C :=
+            ⟨φ, hφ, rfl⟩
+          -- `φ x ≤ μ < z`, hence `φ x ≤ z`.
+          have : (φ x : EReal) ≤ (z : EReal) := (le_trans (le_sSup hmem) hz.le)
+          exact (EReal.coe_le_coe_iff).1 (by simpa using this)
+        have hxz : x ∈ z • C :=
+          (mem_smul_iff_forall_polar_le (E := E) (C := C) hbip (r := z) hz0
+              (x := x)).2 hforall
+        have hzmem : (z : EReal) ∈
+            (fun r : ℝ => (r : EReal)) '' {r : ℝ | 0 < r ∧ x ∈ r • C} := by
+          refine ⟨z, ⟨hz0, hxz⟩, rfl⟩
+        simpa [minkowskiGauge_eq_sInf] using (sInf_le hzmem)
+      -- Turn the `∀ z, μ < z → ...` into `egauge ≤ μ`.
+      exact
+        (EReal.le_of_forall_lt_iff_le (x := μ) (y := minkowskiGauge (H := E) C x)).1 hz
+    exact (hleμ.antisymm hμle)
+  rw [hEgauge]
+  exact (fenchelConjugateBilin_indicator_apply p.flip (polar C) x).symm
+
+/-- If `C` contains zero, the `EReal`-valued gauge of its polar agrees with the support
+function of `C`. -/
+lemma minkowskiGauge_polar_eq_conjugate_indicator
+    {C : Set E} (hC0 : (0 : E) ∈ C) :
+    let p := LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ)
+    (fun φ : Module.Dual ℝ E => minkowskiGauge (H := Module.Dual ℝ E) (polar (E := E) C) φ) =
+      fenchelConjugateBilin p (extendedIndicator C) := by
+  classical
+  intro p
+  funext φ
+  -- Reduce both sides to `sSup {φ x | x ∈ C}`.
+  have hEgauge :
+      minkowskiGauge (H := Module.Dual ℝ E) (polar (E := E) C) φ =
+        sSup ((fun x : E => (φ x : EReal)) '' C) := by
+    set μ : EReal := sSup ((fun x : E => (φ x : EReal)) '' C) with hμ
+    have hμle : μ ≤ minkowskiGauge (H := Module.Dual ℝ E) (polar (E := E) C) φ := by
+      refine le_sInf ?_
+      rintro _ ⟨r, ⟨hrpos, hφmem⟩, rfl⟩
+      have hall : ∀ x ∈ C, (φ x : EReal) ≤ (r : EReal) := by
+        intro x hx
+        have hxle : φ x ≤ r :=
+          (mem_smul_polar_iff_forall_le (E := E) (C := C) (r := r) hrpos (φ := φ)).1
+            hφmem x hx
+        exact EReal.coe_le_coe hxle
+      have : μ ≤ (r : EReal) := by
+        refine sSup_le ?_
+        rintro _ ⟨x, hx, rfl⟩
+        exact hall x hx
+      simpa [hμ] using this
+    have hleμ : minkowskiGauge (H := Module.Dual ℝ E) (polar (E := E) C) φ ≤ μ := by
+      -- Approximate `μ` from above by reals `z > μ`, as in the primal case.
+      have h0mem : (0 : EReal) ∈ (fun x : E => (φ x : EReal)) '' C := by
+        refine ⟨0, hC0, ?_⟩
+        simp
+      have h0leμ : (0 : EReal) ≤ μ := by simpa [hμ] using (le_sSup h0mem)
+      have hz :
+          ∀ z : ℝ, μ < z → minkowskiGauge (H := Module.Dual ℝ E) (polar (E := E) C) φ ≤
+            (z : EReal) := by
+        intro z hz
+        have hz0E : (0 : EReal) < (z : EReal) := lt_of_le_of_lt h0leμ hz
+        have hz0 : (0 : ℝ) < z := by
+          simpa using (EReal.coe_lt_coe_iff).1 (by simpa using hz0E)
+        have hall : ∀ x ∈ C, φ x ≤ z := by
+          intro x hx
+          have hmem : (φ x : EReal) ∈ (fun x : E => (φ x : EReal)) '' C := ⟨x, hx, rfl⟩
+          have : (φ x : EReal) ≤ (z : EReal) := (le_trans (le_sSup hmem) hz.le)
+          exact (EReal.coe_le_coe_iff).1 (by simpa using this)
+        have hφz : φ ∈ z • polar (E := E) C :=
+          (mem_smul_polar_iff_forall_le (E := E) (C := C) (r := z) hz0 (φ := φ)).2 hall
+        have hzmem :
+            (z : EReal) ∈
+              (fun r : ℝ => (r : EReal)) '' {r : ℝ | 0 < r ∧ φ ∈ r • polar (E := E) C} := by
+          refine ⟨z, ⟨hz0, hφz⟩, rfl⟩
+        simpa [minkowskiGauge_eq_sInf] using (sInf_le hzmem)
+      exact
+        (EReal.le_of_forall_lt_iff_le (x := μ)
+              (y := minkowskiGauge (H := Module.Dual ℝ E) (polar (E := E) C) φ)).1
+          hz
+    exact (hleμ.antisymm hμle)
+  rw [hEgauge]
+  exact (fenchelConjugateBilin_indicator_apply p C φ).symm
+
+/-- For a closed convex set `C` containing the origin, the polar `C^∘` is
+weakly closed, convex, and contains the origin, and the bipolar identity `C^{∘∘} = C` holds.
+The gauge function of `C` is the support function of `C^∘`. Dually, the gauge function of `C^∘`
+is the support function of `C`. -/
+theorem polar_bipolar_and_gauge_eq_support
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
+    {C : Set E} :
+    IsClosed C → Convex ℝ C → (0 : E) ∈ C →
+      (@IsClosed (Module.Dual.WeakEval E) (WeakBilin.instTopologicalSpace _) (polar C) ∧ Convex ℝ (polar (E := E) C) ∧
+          (0 : Module.Dual ℝ E) ∈ polar (E := E) C) ∧
+        {x : E | ∀ φ ∈ polar (E := E) C, φ x ≤ 1} = C ∧
+          (let p := LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ)
+          (fun x : E => minkowskiGauge (H := E) C x) =
+              fenchelConjugateBilin p.flip
+                (extendedIndicator (polar (E := E) C)) ∧
+            (fun φ : Module.Dual ℝ E =>
+                minkowskiGauge (H := Module.Dual ℝ E) (polar (E := E) C) φ) =
+              fenchelConjugateBilin p (extendedIndicator C)) := by
+  intro hCclosed hCconv hC0
+  refine ⟨?_, ?_⟩
+  ·
+    have hconv0 := convex_polar_and_zero_mem (E := E) (C := C)
+    refine ⟨isClosed_polar (E := E) C, hconv0.1, hconv0.2⟩
+  · refine ⟨section14_bipolar_eq_of_closed_convex (E := E) hCclosed hCconv hC0, ?_⟩
+    classical
+    dsimp
+    refine ⟨?_, ?_⟩
+    ·
+      simpa using
+        (minkowskiGauge_eq_conjugate_indicator_polar (E := E) (C := C) hCclosed hCconv hC0)
+    · simpa using (minkowskiGauge_polar_eq_conjugate_indicator (E := E) (C := C) hC0)
 
 end

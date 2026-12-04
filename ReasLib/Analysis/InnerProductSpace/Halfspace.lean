@@ -7,6 +7,7 @@ Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wa
 module
 
 public import ReasLib.Analysis.Convex.Cone
+public import ReasLib.Geometry.Convex.Cone.Nonempty
 public import ReasLib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -15,6 +16,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.InnerProductSpace.Orthogonal
+import Mathlib.Topology.Instances.Matrix
 
 /-!
 # Half-spaces in real inner product spaces
@@ -26,6 +28,37 @@ sublevel set of the associated inner-product functional.
 universe u
 
 open scoped RealInnerProductSpace
+
+namespace Set
+
+variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- The intersection of the closed homogeneous half-spaces `{x | ⟪x, b i⟫ ≤ 0}`
+for the indexed family of normals `b`. -/
+@[expose] public def innerNonposHalfspaceIntersection (b : ι → E) : Set E :=
+  { x | ∀ i, ⟪x, b i⟫ ≤ (0 : ℝ) }
+
+/-- Membership in the intersection means the inner product with each normal
+`b i` is nonpositive. -/
+public theorem mem_innerNonposHalfspaceIntersection_iff {b : ι → E} {x : E} :
+    x ∈ innerNonposHalfspaceIntersection b ↔ ∀ i, ⟪x, b i⟫ ≤ (0 : ℝ) :=
+  Iff.rfl
+
+/-- The intersection of an indexed family of closed homogeneous half-spaces is a nonempty
+convex cone containing zero. -/
+public theorem isNonemptyConvexCone_innerNonposHalfspaceIntersection (b : ι → E) :
+    IsNonemptyConvexCone ℝ (innerNonposHalfspaceIntersection b) := by
+  refine isNonemptyConvexCone_iff.2 ⟨⟨⟨0, ?_⟩, ?_⟩, ?_⟩
+  · intro i
+    simp
+  · intro a ha x hx i
+    have hxi : ⟪x, b i⟫ ≤ (0 : ℝ) := hx i
+    simpa [real_inner_smul_left] using
+      mul_nonpos_of_nonneg_of_nonpos ha.le hxi
+  · intro x y hx hy i
+    simpa [inner_add_left] using add_nonpos (hx i) (hy i)
+
+end Set
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -68,6 +101,35 @@ theorem mem_openHalfSpace_iff {u x : E} {η : ℝ} :
   rw [openHalfSpace]
   change (innerSLFlip ℝ u) x < η ↔ _
   rw [innerSLFlip_apply_apply]
+
+/-- Membership in the open lower half-space is the strict inequality `⟪u, x⟫ < η`. -/
+@[simp] theorem mem_openHalfSpace_iff_inner_left {u x : E} {η : ℝ} :
+    x ∈ openHalfSpace u η ↔ ⟪u, x⟫ < η := by
+  rw [mem_openHalfSpace_iff, real_inner_comm x u]
+
+namespace InnerProductSpace
+
+/-- The closed upper half-space with normal `u` and offset `η` consists of the points `x`
+with `η ≤ ⟪u, x⟫`. -/
+noncomputable def upperHalfSpace (u : E) (η : ℝ) : Set E :=
+  halfSpace (-u) (-η)
+
+/-- Membership in the closed upper half-space is the inequality `η ≤ ⟪u, x⟫`. -/
+@[simp] theorem mem_upperHalfSpace_iff {u x : E} {η : ℝ} :
+    x ∈ upperHalfSpace u η ↔ η ≤ ⟪u, x⟫ := by
+  rw [upperHalfSpace, mem_halfSpace_iff, inner_neg_left, neg_le_neg_iff]
+
+/-- The open upper half-space with normal `u` and offset `η` consists of the points `x`
+with `η < ⟪u, x⟫`. -/
+noncomputable def openUpperHalfSpace (u : E) (η : ℝ) : Set E :=
+  openHalfSpace (-u) (-η)
+
+/-- Membership in the open upper half-space is the strict inequality `η < ⟪u, x⟫`. -/
+@[simp] theorem mem_openUpperHalfSpace_iff {u x : E} {η : ℝ} :
+    x ∈ openUpperHalfSpace u η ↔ η < ⟪u, x⟫ := by
+  rw [openUpperHalfSpace, mem_openHalfSpace_iff_inner_left, inner_neg_left, neg_lt_neg_iff]
+
+end InnerProductSpace
 
 end
 
@@ -506,3 +568,223 @@ theorem dotProduct_halfspaces_zero_isConvexCone (n : Nat) (b : Fin n → Real) :
     convexCone_linearComparisonSet_zero n b .ge,
     convexCone_linearComparisonSet_zero n b .lt,
     convexCone_linearComparisonSet_zero n b .gt⟩
+
+/-- A single dot-product inequality defines a closed half-space. -/
+lemma isClosed_setOf_dotProduct_le {n : Nat} (b : Fin n → Real) (β : Real) :
+    IsClosed {x : Fin n → Real | x ⬝ᵥ b ≤ β} := by
+  have hcont : Continuous fun x : Fin n → Real => x ⬝ᵥ b := by
+    simpa using (continuous_id.dotProduct (continuous_const : Continuous fun _ : Fin n → Real => b))
+  simpa [Set.preimage, Set.mem_Iic] using (isClosed_Iic.preimage hcont)
+
+/-- The solution set of an arbitrary system of weak linear inequalities
+`x ⬝ᵥ b i ≤ β i` is closed and convex. -/
+theorem isClosed_and_convex_setOf_dotProduct_le (n : Nat) (I : Type*) (b : I → Fin n → Real)
+    (β : I → Real) :
+    IsClosed {x : Fin n → Real | ∀ i : I, x ⬝ᵥ b i ≤ β i} ∧
+      Convex Real {x : Fin n → Real | ∀ i : I, x ⬝ᵥ b i ≤ β i} := by
+  refine ⟨?_, convex_set_of_dotProduct_le n b β⟩
+  rw [← Set.iInter_setOf]
+  exact isClosed_iInter fun i => isClosed_setOf_dotProduct_le (b i) (β i)
+
+/-- A closed coordinate half-space is either side of the level set of a nonzero normal,
+including the boundary. -/
+@[expose] def IsClosedHalfspace (n : Nat) (H : Set (Fin n → Real)) : Prop :=
+  ∃ (b : Fin n → Real) (β : Real),
+    b ≠ 0 ∧ (H = {x : Fin n → Real | x ⬝ᵥ b ≤ β} ∨ H = {x : Fin n → Real | β ≤ x ⬝ᵥ b})
+
+/-- A supporting half-space to a convex set contains the set and meets it at a point
+on the frontier of the half-space. -/
+@[expose] def IsSupportingHalfspace (n : Nat) (C H : Set (Fin n → Real)) : Prop :=
+  Convex Real C ∧ IsClosedHalfspace n H ∧ C ⊆ H ∧ ∃ x, x ∈ C ∧ x ∈ frontier H
+
+/-- The homogeneous closed half-space `{x | x ⬝ᵥ b ≤ 0}` as a bundled `ConvexCone`. -/
+@[expose] def dotProductNonposCone {n : Nat} (b : Fin n → Real) :
+    ConvexCone Real (Fin n → Real) :=
+  (IsConvexCone_dotProduct_le_zero n b).toConvexCone
+
+/-- Membership in the homogeneous sublevel cone is the corresponding dot-product inequality. -/
+@[simp] theorem mem_dotProductNonposCone {n : Nat} {b x : Fin n → Real} :
+    x ∈ dotProductNonposCone b ↔ x ⬝ᵥ b ≤ 0 :=
+  Iff.rfl
+
+/-- A vertical half-space is the product of a closed coordinate half-space with the real line.
+Its horizontal normal `b` is nonzero. -/
+@[expose] def IsVerticalHalfSpace (n : Nat) (H : Set ((Fin n → Real) × Real)) : Prop :=
+  ∃ (b : Fin n → Real) (β : Real),
+    b ≠ 0 ∧ H = {p : (Fin n → Real) × Real | p.1 ⬝ᵥ b ≤ β}
+
+/-- An upper half-space is the epigraph of the affine function `x ↦ x ⬝ᵥ b - β`. -/
+@[expose] def IsUpperHalfSpace (n : Nat) (H : Set ((Fin n → Real) × Real)) : Prop :=
+  ∃ (b : Fin n → Real) (β : Real),
+    H = {p : (Fin n → Real) × Real | p.2 ≥ p.1 ⬝ᵥ b - β}
+
+/-- A lower half-space is the hypograph of the affine function `x ↦ x ⬝ᵥ b - β`. -/
+@[expose] def IsLowerHalfSpace (n : Nat) (H : Set ((Fin n → Real) × Real)) : Prop :=
+  ∃ (b : Fin n → Real) (β : Real),
+    H = {p : (Fin n → Real) × Real | p.2 ≤ p.1 ⬝ᵥ b - β}
+
+/-- For a nonzero vector `b`, there exists an `x` with `x ⬝ᵥ b ≤ β`. -/
+private lemma exists_dotProduct_le {n : Nat} (b : Fin n → Real) (hb : b ≠ 0) (β : Real) :
+    ∃ x : Fin n → Real, x ⬝ᵥ b ≤ β := by
+  obtain ⟨x, hx⟩ := exists_dotProduct_eq_of_ne_zero n b β hb
+  exact ⟨x, hx.le⟩
+
+/-- If `H` has a representation with `t = 0`, then it is a vertical half-space. -/
+private lemma closedHalfSpace_isVertical_of_repr_t_eq_zero {n : Nat} {H : Set ((Fin n → Real) × Real)}
+    {b : Fin n → Real} {t β : Real} (hnonzero : b ≠ 0 ∨ t ≠ 0) (ht : t = 0)
+    (hrepr : H = {p : (Fin n → Real) × Real | p.1 ⬝ᵥ b + p.2 * t ≤ β}) :
+    IsVerticalHalfSpace n H := by
+  have hb : b ≠ 0 := by
+    rcases hnonzero with hb | htne
+    · exact hb
+    · exfalso
+      exact htne ht
+  refine ⟨b, β, hb, ?_⟩
+  refine hrepr.trans ?_
+  ext p
+  simp [ht]
+
+/-- If `H = {p | p.1 ⬝ᵥ b + p.2 * t ≤ β}` with `t < 0`, then `H` is an upper half-space. -/
+private lemma closedHalfSpace_isUpper_of_repr_t_neg {n : Nat} {H : Set ((Fin n → Real) × Real)}
+    {b : Fin n → Real} {t β : Real} (ht : t < 0)
+    (hrepr : H = {p : (Fin n → Real) × Real | p.1 ⬝ᵥ b + p.2 * t ≤ β}) :
+    IsUpperHalfSpace n H := by
+  refine ⟨(-(t⁻¹)) • b, -(β / t), ?_⟩
+  ext p
+  have h_aff :
+      p.1 ⬝ᵥ ((-(t⁻¹)) • b) - (-(β / t)) = (β - p.1 ⬝ᵥ b) / t := by
+    simp [dotProduct_smul, div_eq_mul_inv, sub_eq_add_neg]
+    ring
+  constructor
+  · intro hp
+    have hp' : p.1 ⬝ᵥ b + p.2 * t ≤ β := by simpa [hrepr] using hp
+    have hp'' : p.2 * t ≤ β - p.1 ⬝ᵥ b := by linarith
+    have hdiv : (β - p.1 ⬝ᵥ b) / t ≤ p.2 := (div_le_iff_of_neg ht).2 hp''
+    have : p.1 ⬝ᵥ ((-(t⁻¹)) • b) - (-(β / t)) ≤ p.2 := by
+      rw [h_aff]
+      exact hdiv
+    have : p.2 ≥ p.1 ⬝ᵥ ((-(t⁻¹)) • b) - (-(β / t)) := by
+      simpa [ge_iff_le] using this
+    exact this
+  · intro hp
+    have hp_le : p.1 ⬝ᵥ ((-(t⁻¹)) • b) - (-(β / t)) ≤ p.2 := by
+      simpa [ge_iff_le] using hp
+    have hdiv : (β - p.1 ⬝ᵥ b) / t ≤ p.2 := by
+      rw [← h_aff]
+      exact hp_le
+    have hp'' : p.2 * t ≤ β - p.1 ⬝ᵥ b := (div_le_iff_of_neg ht).1 hdiv
+    have : p.1 ⬝ᵥ b + p.2 * t ≤ β := by linarith
+    simpa [hrepr] using this
+
+/-- If `H = {p | p.1 ⬝ᵥ b + p.2 * t ≤ β}` with `0 < t`, then `H` is a lower half-space. -/
+private lemma closedHalfSpace_isLower_of_repr_t_pos {n : Nat} {H : Set ((Fin n → Real) × Real)}
+    {b : Fin n → Real} {t β : Real} (ht : 0 < t)
+    (hrepr : H = {p : (Fin n → Real) × Real | p.1 ⬝ᵥ b + p.2 * t ≤ β}) :
+    IsLowerHalfSpace n H := by
+  refine ⟨(-(t⁻¹)) • b, -(β / t), ?_⟩
+  ext p
+  have h_aff :
+      p.1 ⬝ᵥ ((-(t⁻¹)) • b) - (-(β / t)) = (β - p.1 ⬝ᵥ b) / t := by
+    simp [dotProduct_smul, div_eq_mul_inv, sub_eq_add_neg]
+    ring
+  constructor
+  · intro hp
+    have hp' : p.1 ⬝ᵥ b + p.2 * t ≤ β := by simpa [hrepr] using hp
+    have hp'' : p.2 * t ≤ β - p.1 ⬝ᵥ b := by linarith
+    have hdiv : p.2 ≤ (β - p.1 ⬝ᵥ b) / t := (le_div_iff₀ ht).2 hp''
+    have : p.2 ≤ p.1 ⬝ᵥ ((-(t⁻¹)) • b) - (-(β / t)) := by
+      rw [h_aff]
+      exact hdiv
+    exact this
+  · intro hp
+    have hdiv : p.2 ≤ (β - p.1 ⬝ᵥ b) / t := by
+      rw [← h_aff]
+      exact hp
+    have hp'' : p.2 * t ≤ β - p.1 ⬝ᵥ b := (le_div_iff₀ ht).1 hdiv
+    have : p.1 ⬝ᵥ b + p.2 * t ≤ β := by linarith
+    simpa [hrepr] using this
+
+/-- The three half-space types (vertical, upper, lower) are pairwise incompatible. -/
+lemma halfSpaceTypes_pairwise_disjoint {n : Nat} {H : Set ((Fin n → Real) × Real)} :
+    (¬ (IsVerticalHalfSpace n H ∧ IsUpperHalfSpace n H)) ∧
+      (¬ (IsVerticalHalfSpace n H ∧ IsLowerHalfSpace n H)) ∧
+        (¬ (IsUpperHalfSpace n H ∧ IsLowerHalfSpace n H)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨hV, hU⟩
+    rcases hV with ⟨b, β, hb, hHb⟩
+    rcases hU with ⟨b', β', hHb'⟩
+    rcases exists_dotProduct_le b hb β with ⟨x, hx⟩
+    let μ : Real := (x ⬝ᵥ b' - β') - 1
+    have hin : ((x, μ) : (Fin n → Real) × Real) ∈ H := by
+      rw [hHb]
+      simpa using hx
+    have hout : ((x, μ) : (Fin n → Real) × Real) ∉ H := by
+      rw [hHb']
+      have : ¬ (μ ≥ x ⬝ᵥ b' - β') := by
+        dsimp [μ]
+        linarith
+      simpa [Set.mem_setOf_eq] using this
+    exact hout hin
+  · rintro ⟨hV, hL⟩
+    rcases hV with ⟨b, β, hb, hHb⟩
+    rcases hL with ⟨b', β', hHb'⟩
+    rcases exists_dotProduct_le b hb β with ⟨x, hx⟩
+    let μ : Real := (x ⬝ᵥ b' - β') + 1
+    have hin : ((x, μ) : (Fin n → Real) × Real) ∈ H := by
+      rw [hHb]
+      simpa using hx
+    have hout : ((x, μ) : (Fin n → Real) × Real) ∉ H := by
+      rw [hHb']
+      have : ¬ (μ ≤ x ⬝ᵥ b' - β') := by
+        dsimp [μ]
+        linarith
+      simpa [Set.mem_setOf_eq] using this
+    exact hout hin
+  · rintro ⟨hU, hL⟩
+    rcases hU with ⟨bU, βU, hHU⟩
+    rcases hL with ⟨bL, βL, hHL⟩
+    let g : Real := (0 : Fin n → Real) ⬝ᵥ bU - βU
+    let h : Real := (0 : Fin n → Real) ⬝ᵥ bL - βL
+    let μ : Real := max g (h + 1)
+    have hin : ((0, μ) : (Fin n → Real) × Real) ∈ H := by
+      rw [hHU]
+      dsimp [μ, g]
+      exact le_max_left _ _
+    have hout : ((0, μ) : (Fin n → Real) × Real) ∉ H := by
+      rw [hHL]
+      have h1 : h + 1 ≤ μ := by
+        dsimp [μ]
+        exact le_max_right _ _
+      have hhμ : h < μ := by linarith [h1]
+      have hhμ' := hhμ
+      dsimp [h] at hhμ'
+      have hhμ'' := hhμ'
+      simp at hhμ''
+      simp [Set.mem_setOf_eq]
+      exact hhμ''
+    exact hout hin
+
+/-- A closed half-space with a nonzero product normal is exactly one of vertical, upper,
+or lower relative to the real coordinate. -/
+theorem closedHalfSpace_trichotomy (n : Nat) (H : Set ((Fin n → Real) × Real))
+    (hH :
+      ∃ (b : Fin n → Real) (t β : Real),
+        (b ≠ 0 ∨ t ≠ 0) ∧
+          H = {p : (Fin n → Real) × Real | p.1 ⬝ᵥ b + p.2 * t ≤ β}) :
+    (IsVerticalHalfSpace n H ∨ IsUpperHalfSpace n H ∨ IsLowerHalfSpace n H) ∧
+      ¬ (IsVerticalHalfSpace n H ∧ IsUpperHalfSpace n H) ∧
+      ¬ (IsVerticalHalfSpace n H ∧ IsLowerHalfSpace n H) ∧
+      ¬ (IsUpperHalfSpace n H ∧ IsLowerHalfSpace n H) := by
+  rcases hH with ⟨b, t, β, hnonzero, hrepr⟩
+  have htypes : IsVerticalHalfSpace n H ∨ IsUpperHalfSpace n H ∨ IsLowerHalfSpace n H := by
+    rcases lt_trichotomy t 0 with ht | ht | ht
+    · exact Or.inr (Or.inl (closedHalfSpace_isUpper_of_repr_t_neg (n := n) (ht := ht) hrepr))
+    · exact Or.inl (closedHalfSpace_isVertical_of_repr_t_eq_zero (n := n)
+        (hnonzero := hnonzero) (ht := ht) hrepr)
+    · exact Or.inr (Or.inr (closedHalfSpace_isLower_of_repr_t_pos (n := n) (ht := ht) hrepr))
+  have hdisj := halfSpaceTypes_pairwise_disjoint (n := n) (H := H)
+  rcases hdisj with ⟨hVU, hrest⟩
+  rcases hrest with ⟨hVL, hUL⟩
+  refine ⟨htypes, ?_⟩
+  refine ⟨hVU, ?_⟩
+  exact ⟨hVL, hUL⟩

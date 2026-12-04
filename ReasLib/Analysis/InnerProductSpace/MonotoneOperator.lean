@@ -50,6 +50,81 @@ open scoped InnerProductSpace SetRel
 
 universe u
 
+section PointwiseMonotonicity
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {D : Set E} {D₀ : Set D}
+
+/-- A mapping `F : D → E` is monotone on `D₀ : Set D` when
+`⟪F x - F y, (x : E) - y⟫_ℝ ≥ 0` for every `x, y ∈ D₀`. -/
+def InnerMonotoneOn (F : D → E) (D₀ : Set D) : Prop :=
+  ∀ ⦃x y : D⦄, x ∈ D₀ → y ∈ D₀ → ⟪F x - F y, (x : E) - y⟫_ℝ ≥ 0
+
+/-- Monotonicity on `D₀` is equivalent to nonnegativity of the increment pairing
+for any two points of `D₀`. -/
+@[simp] theorem innerMonotoneOn_iff (F : D → E) (D₀ : Set D) :
+    InnerMonotoneOn F D₀ ↔
+      ∀ ⦃x y : D⦄, x ∈ D₀ → y ∈ D₀ → ⟪F x - F y, (x : E) - y⟫_ℝ ≥ 0 :=
+  Iff.rfl
+
+/-- Subtracting `c` times the identity from `F` gives a monotone map on `D₀` exactly
+when the increment pairing of `F` is bounded below by `c` times the squared input distance. -/
+theorem innerMonotoneOn_sub_smul_iff (F : D → E) (D₀ : Set D) (c : ℝ) :
+    InnerMonotoneOn (fun x : D ↦ F x - c • (x : E)) D₀ ↔
+      ∀ ⦃x y : D⦄, x ∈ D₀ → y ∈ D₀ →
+        c * ‖(x : E) - y‖ ^ 2 ≤ ⟪F x - F y, (x : E) - y⟫_ℝ := by
+  have hpair (x y : D) :
+      ⟪(F x - c • (x : E)) - (F y - c • (y : E)), (x : E) - y⟫_ℝ =
+        ⟪F x - F y, (x : E) - y⟫_ℝ - c * ‖(x : E) - y‖ ^ 2 := by
+    have hsub : (F x - c • (x : E)) - (F y - c • (y : E)) =
+        (F x - F y) - c • ((x : E) - y) := by
+      rw [smul_sub]
+      abel
+    rw [hsub, inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq]
+  simp only [innerMonotoneOn_iff, hpair, sub_nonneg]
+
+/-- A mapping `F : D → E` is strictly monotone on
+`D₀ : Set D` when `⟪F x - F y, (x : E) - y⟫_ℝ > 0` for every distinct
+`x, y ∈ D₀`. -/
+def InnerStrictMonotoneOn (F : D → E) (D₀ : Set D) : Prop :=
+  ∀ ⦃x y : D⦄, x ∈ D₀ → y ∈ D₀ → x ≠ y → ⟪F x - F y, (x : E) - y⟫_ℝ > 0
+
+/-- Strict monotonicity on `D₀` is equivalent to positivity of the increment pairing
+for distinct points of `D₀`. -/
+@[simp] theorem innerStrictMonotoneOn_iff (F : D → E) (D₀ : Set D) :
+    InnerStrictMonotoneOn F D₀ ↔
+      ∀ ⦃x y : D⦄, x ∈ D₀ → y ∈ D₀ → x ≠ y →
+        ⟪F x - F y, (x : E) - y⟫_ℝ > 0 :=
+  Iff.rfl
+
+/-- A mapping `F : D → E` is uniformly, equivalently strongly,
+monotone on `D₀ : Set D` when there exists `c > 0` such that
+`⟪F x - F y, (x : E) - y⟫_ℝ ≥ c * ‖(x : E) - y‖ ^ 2` for every
+`x, y ∈ D₀`. -/
+def InnerStrongMonotoneOn (F : D → E) (D₀ : Set D) : Prop :=
+  ∃ c : ℝ, 0 < c ∧
+    ∀ ⦃x y : D⦄, x ∈ D₀ → y ∈ D₀ →
+      ⟪F x - F y, (x : E) - y⟫_ℝ ≥ c * ‖(x : E) - y‖ ^ (2 : ℕ)
+
+/-- Strong monotonicity on `D₀` implies monotonicity on `D₀`. -/
+theorem InnerStrongMonotoneOn.innerMonotoneOn
+    (hF : InnerStrongMonotoneOn F D₀) :
+    InnerMonotoneOn F D₀ := by
+  rcases hF with ⟨c, hc, hF⟩
+  intro x y hx hy
+  exact le_trans (mul_nonneg hc.le (sq_nonneg ‖(x : E) - y‖)) (hF hx hy)
+
+/-- Strong monotonicity on `D₀` is equivalent to a uniform lower bound on the increment
+pairing by a positive multiple of the squared input displacement. -/
+@[simp] theorem innerStrongMonotoneOn_iff (F : D → E) (D₀ : Set D) :
+    InnerStrongMonotoneOn F D₀ ↔
+      ∃ c : ℝ, 0 < c ∧
+        ∀ ⦃x y : D⦄, x ∈ D₀ → y ∈ D₀ →
+          ⟪F x - F y, (x : E) - y⟫_ℝ ≥ c * ‖(x : E) - y‖ ^ (2 : ℕ) :=
+  Iff.rfl
+
+end PointwiseMonotonicity
+
 namespace SetRel
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -222,6 +297,18 @@ theorem ofFunction_isMonotone_iff {D : Set H} {T : D → H} :
     rcases hu with ⟨hx, rfl⟩
     rcases hv with ⟨hy, rfl⟩
     simpa using h ⟨x, hx⟩ ⟨y, hy⟩
+
+/-- The singleton-valued operator of a map `F : D → H` is monotone exactly when
+`F` is pointwise monotone on its entire subtype domain. -/
+theorem ofFunction_isMonotone_iff_innerMonotoneOn {D : Set H} {F : D → H} :
+    (ofFunction D F).IsMonotone ↔ InnerMonotoneOn F Set.univ := by
+  rw [ofFunction_isMonotone_iff, innerMonotoneOn_iff]
+  constructor
+  · intro h x y _ _
+    simpa only [real_inner_comm (F x - F y) ((x : H) - y)] using h x y
+  · intro h x y
+    simpa only [real_inner_comm ((x : H) - y) (F x - F y)] using
+      h (Set.mem_univ x) (Set.mem_univ y)
 
 /-- The singleton-valued operator attached to a nondecreasing function on a subset of
 `ℝ` is monotone in the real inner-product sense. -/

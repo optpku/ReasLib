@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
 -/
 
 module
@@ -28,9 +27,7 @@ with the full second Fréchet derivative in the corresponding coordinate directi
 -/
 
 /- ReasLib/Analysis/Calculus/ContDiff/ThirdMixedJet.lean: source module from
-DFP-ReasBook-4-32-1, by Zichen Wang. Project-level attribution:
-optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md
-(Contributors). -/
+DFP-ReasBook-4-32-1, by Zichen Wang. -/
 /-- For a real-valued function `f` that is `C³` at `c z`, local vanishing near `z` of
 its second derivative evaluated at fixed directions `u, v` along the continuous linear
 parameterization `c` implies that its third derivative at `c z` vanishes in directions

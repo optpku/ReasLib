@@ -7,6 +7,7 @@ Authors: ReasBook Team
 module
 
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Real.Star
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -270,6 +271,40 @@ theorem transpose_mulVec_mulVec {ι : Type u} [Fintype ι] [DecidableEq ι]
   rw [hA, Matrix.one_mulVec]
 
 end orthogonalGroup
+
+namespace unitaryGroup
+
+/-- A real unitary matrix preserves the Euclidean dot product of two vectors. -/
+theorem dotProduct_mulVec {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (U : Matrix.unitaryGroup ι ℝ) (y z : ι → ℝ) :
+    ((U : Matrix ι ι ℝ) *ᵥ y) ⬝ᵥ
+        ((U : Matrix ι ι ℝ) *ᵥ z) =
+      y ⬝ᵥ z := by
+  have htranspose :
+      ((U : Matrix ι ι ℝ)ᵀ) = star (U : Matrix ι ι ℝ) := by
+    ext i j
+    simp [Matrix.star_apply]
+  have hGram :
+      ((U : Matrix ι ι ℝ)ᵀ * (U : Matrix ι ι ℝ)) = 1 := by
+    rw [htranspose]
+    exact Unitary.coe_star_mul_self U
+  -- Rewrite the outer dot product into the Gram matrix of the unitary matrix.
+  calc
+    ((U : Matrix ι ι ℝ) *ᵥ y) ⬝ᵥ
+        ((U : Matrix ι ι ℝ) *ᵥ z) =
+        (((U : Matrix ι ι ℝ) *ᵥ y) ᵥ*
+            (U : Matrix ι ι ℝ)) ⬝ᵥ z := by
+      rw [Matrix.dotProduct_mulVec]
+    _ = (y ᵥ*
+          (((U : Matrix ι ι ℝ)ᵀ) *
+            (U : Matrix ι ι ℝ))) ⬝ᵥ z := by
+      rw [Matrix.vecMul_mulVec]
+    _ = (y ᵥ* (1 : Matrix ι ι ℝ)) ⬝ᵥ z := by
+      rw [hGram]
+    _ = y ⬝ᵥ z := by
+      rw [Matrix.vecMul_one]
+
+end unitaryGroup
 
 end Matrix
 

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-! # Continuity of gradients -/
 public section
@@ -21,3 +22,30 @@ theorem ContDiffAt.continuousAt_gradient
     (hf : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) : ContinuousAt (gradient f) x := by
   simpa only [gradient, Function.comp_def] using!
     (toDual 𝕜 E).symm.continuous.continuousAt.comp (hf.continuousAt_fderiv hn)
+
+namespace ReasLib
+
+open Filter
+
+/-- For a function that is twice continuously differentiable on an open domain, the gradient
+norms along a subsequence converging to a point of the domain with nonzero gradient have a
+positive lower bound on a tail. -/
+theorem subseq_gradient_norm_eventually_ge
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {f : E → ℝ} {D : Set E} {x : ℕ → E}
+    (hD_open : IsOpen D) (hC2 : ContDiffOn ℝ 2 f D) {xStar : E} {φ : ℕ → ℕ}
+    (hxStar_mem : xStar ∈ D) (hTendsto : Tendsto (x ∘ φ) atTop (nhds xStar))
+    (hGradient_ne : gradient f xStar ≠ 0) :
+    ∃ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ε ≤ ‖gradient f (x (φ n))‖ := by
+  have hGradCont : ContinuousAt (gradient f) xStar :=
+    (hC2.contDiffAt (hD_open.mem_nhds hxStar_mem)).continuousAt_gradient (by decide)
+  have hNormTendsto :
+      Tendsto (fun n ↦ ‖gradient f (x (φ n))‖) atTop (nhds ‖gradient f xStar‖) :=
+    (hGradCont.tendsto.comp hTendsto).norm
+  have hpos := norm_pos_iff.mpr hGradient_ne
+  have hevent : ∀ᶠ n in atTop, ‖gradient f xStar‖ / 2 < ‖gradient f (x (φ n))‖ :=
+    tendsto_const_nhds.eventually_lt hNormTendsto (half_lt_self hpos)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 hevent
+  exact ⟨_, half_pos hpos, N, fun n hn ↦ (hN n hn).le⟩
+
+end ReasLib

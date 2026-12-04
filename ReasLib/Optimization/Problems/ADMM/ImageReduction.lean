@@ -224,8 +224,8 @@ private lemma fenchelBiconjugate_le_coe_iff {n : ℕ}
     ERealConvex.fenchelConjugate_apply]
   constructor
   · intro h p
-    exact (affineDifference_le_fenchelConjugate
-      (ERealConvex.fenchelConjugate φ) p x).trans h
+    refine le_trans ?_ h
+    exact le_sSup ⟨p, rfl⟩
   · intro h
     refine sSup_le ?_
     intro r hr

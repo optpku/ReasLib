@@ -9,6 +9,7 @@ module
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
 public import ReasLib.Analysis.Order.LiminfAt
+public import ReasLib.Data.EReal.Function
 
 /-!
 # Lower semicontinuous envelopes and closures
@@ -155,6 +156,14 @@ theorem lowerSemicontinuousHull_isGreatest (f : X → EReal) :
     -- Any lower semicontinuous minorant appears in the indexing subtype.
     rw [hEnvelope_eq_iSup]
     exact le_iSup_of_le ⟨g, hg⟩ le_rfl
+
+/-- The nonpositive sublevel set of a function is contained in the nonpositive sublevel set of
+its lower semicontinuous envelope. -/
+theorem realSublevelSet_zero_subset_lscEnvelope (f : X → EReal) :
+    realSublevelSet f 0 ⊆ realSublevelSet (lowerSemicontinuousEnvelope f) 0 := by
+  intro x hx
+  rw [mem_realSublevelSet] at hx ⊢
+  exact ((lowerSemicontinuousHull_isGreatest f).1.2 x).trans hx
 
 /-- The lower semicontinuous hull agrees pointwise with the lower limit inferior of `f`. -/
 theorem lowerSemicontinuousHull_eq_liminfAt (f : X → EReal) (x : X) :

@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.Convex.Cone.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
+public import ReasLib.Analysis.Convex.Cone
 
 /-!
 # Closures of cones
@@ -47,3 +48,18 @@ theorem coe_closedConvexConeHull (C : Set 𝓗) (hC : C.Nonempty) :
   ConvexCone.coe_closure (ConvexCone.hull ℝ C)
 
 end ProperCone
+
+/-- The closure of a cone set (closed under positive scalar multiplication) is again a cone set. -/
+lemma IsConeSet.closure {n : Nat} {K : Set (Fin n → Real)} (hK : IsConeSet n K) :
+    IsConeSet n (_root_.closure K) := by
+  intro x hx t ht
+  have hcont : Continuous fun y : Fin n → Real => t • y := by
+    fun_prop
+  have hx' : t • x ∈ (fun y : Fin n → Real => t • y) '' _root_.closure K := ⟨x, hx, rfl⟩
+  have hx'' : t • x ∈ _root_.closure ((fun y : Fin n → Real => t • y) '' K) :=
+    (image_closure_subset_closure_image (f := fun y : Fin n → Real => t • y) (s := K) hcont) hx'
+  have himage : (fun y : Fin n → Real => t • y) '' K ⊆ K := by
+    intro z hz
+    rcases hz with ⟨y, hyK, rfl⟩
+    exact hK y hyK t ht
+  exact (closure_mono himage) hx''

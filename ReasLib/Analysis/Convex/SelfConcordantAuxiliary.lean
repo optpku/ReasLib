@@ -149,6 +149,18 @@ def selfConcordantOmegaStarArg (Mf : NNReal) (r : ℝ) (hr : (Mf : ℝ) * r < 1)
     ω'_* τ = τ / (1 - τ) :=
   rfl
 
+/-- The Fenchel equality for the self-concordant auxiliary function at its derivative. -/
+theorem selfConcordantOmega_eq_fenchelSupport_of_slope
+    (t : Set.Ioi (-1 : ℝ)) (τ : Set.Iio (1 : ℝ)) (hτ : (τ : ℝ) = ω' t) :
+    ω t = (t : ℝ) * ω' t - ω_* τ := by
+  have ht : -1 < (t : ℝ) := t.2
+  have hden : 0 < 1 + (t : ℝ) := by linarith
+  have hratio : 1 - (t : ℝ) / (1 + (t : ℝ)) = (1 + (t : ℝ))⁻¹ := by
+    field_simp [ne_of_gt hden] <;> ring
+  rw [selfConcordantOmega_apply, selfConcordantOmegaStar_apply, hτ,
+    selfConcordantOmegaDeriv_apply, hratio, Real.log_inv]
+  field_simp [ne_of_gt hden] <;> ring
+
 -- Proof sketch: use the elementary denominator comparison
 -- `1 + (2 / 3) t ≤ 1 + t` for `t ≥ 0`, then divide the common numerator `t^2` by the
 -- corresponding positive denominators.

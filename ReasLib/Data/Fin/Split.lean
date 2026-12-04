@@ -203,4 +203,79 @@ lemma succ_mem_rootedSubsetEmbedding_iff
     exact Finset.mem_insert.mpr <|
       Or.inr (Finset.mem_map.mpr ⟨u, hu, rfl⟩)
 
+/-- The sum of values defined piecewise at a threshold is the sum over the two
+subtypes of indices below and at or above the threshold. -/
+lemma sum_piecewise_lt_ge
+    {m k : ℕ} {α : Type*} [AddCommMonoid α]
+    (headVal : {i : Fin m // i.1 < k} → α)
+    (tailVal : {i : Fin m // k ≤ i.1} → α) :
+    (∑ i : Fin m,
+        if hi : i.1 < k then headVal ⟨i, hi⟩ else tailVal ⟨i, Nat.le_of_not_gt hi⟩) =
+      (∑ i : {i : Fin m // i.1 < k}, headVal i) +
+      (∑ i : {i : Fin m // k ≤ i.1}, tailVal i) := by
+  classical
+  let splitVal : Fin m → α := fun i =>
+    if hi : i.1 < k then headVal ⟨i, hi⟩ else tailVal ⟨i, Nat.le_of_not_gt hi⟩
+  have hsplit :
+      (∑ i : Fin m, splitVal i) =
+        (∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < k), splitVal i) +
+        (∑ i ∈ Finset.univ.filter (fun i : Fin m => ¬ i.1 < k), splitVal i) := by
+    simpa [splitVal] using
+      (Finset.sum_filter_add_sum_filter_not
+        (s := (Finset.univ : Finset (Fin m)))
+        (p := fun i : Fin m => i.1 < k) (f := splitVal)).symm
+  have hheadFilter :
+      (∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < k), splitVal i) =
+        ∑ i : {i : Fin m // i.1 < k}, headVal i := by
+    calc
+      (∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < k), splitVal i) =
+          ∑ i : {i : Fin m // i.1 < k}, splitVal i.1 := by
+            symm
+            simpa using
+              (Finset.sum_subtype_eq_sum_filter
+                (s := (Finset.univ : Finset (Fin m)))
+                (p := fun i : Fin m => i.1 < k) (f := splitVal))
+      _ = ∑ i : {i : Fin m // i.1 < k}, headVal i := by
+            refine Finset.sum_congr rfl ?_
+            intro i hi
+            simp [splitVal, i.2]
+  have hfilterTailEq :
+      Finset.univ.filter (fun i : Fin m => ¬ i.1 < k) =
+        Finset.univ.filter (fun i : Fin m => k ≤ i.1) := by
+    ext i
+    simp
+  have htailFilter :
+      (∑ i ∈ Finset.univ.filter (fun i : Fin m => ¬ i.1 < k), splitVal i) =
+        ∑ i : {i : Fin m // k ≤ i.1}, tailVal i := by
+    calc
+      (∑ i ∈ Finset.univ.filter (fun i : Fin m => ¬ i.1 < k), splitVal i) =
+          (∑ i ∈ Finset.univ.filter (fun i : Fin m => k ≤ i.1), splitVal i) := by
+            rw [hfilterTailEq]
+      _ = ∑ i : {i : Fin m // k ≤ i.1}, splitVal i.1 := by
+            symm
+            simpa using
+              (Finset.sum_subtype_eq_sum_filter
+                (s := (Finset.univ : Finset (Fin m)))
+                (p := fun i : Fin m => k ≤ i.1) (f := splitVal))
+      _ = ∑ i : {i : Fin m // k ≤ i.1}, tailVal i := by
+            refine Finset.sum_congr rfl ?_
+            intro i hi
+            have hnot : ¬ i.1.1 < k := Nat.not_lt_of_ge i.2
+            simp [splitVal, hnot]
+  calc
+    (∑ i : Fin m,
+        if hi : i.1 < k then headVal ⟨i, hi⟩ else tailVal ⟨i, Nat.le_of_not_gt hi⟩) =
+        ∑ i : Fin m, splitVal i := by
+          simp [splitVal]
+    _ =
+        (∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < k), splitVal i) +
+        (∑ i ∈ Finset.univ.filter (fun i : Fin m => ¬ i.1 < k), splitVal i) :=
+      hsplit
+    _ = (∑ i : {i : Fin m // i.1 < k}, headVal i) +
+          (∑ i ∈ Finset.univ.filter (fun i : Fin m => ¬ i.1 < k), splitVal i) := by
+      rw [hheadFilter]
+    _ = (∑ i : {i : Fin m // i.1 < k}, headVal i) +
+          (∑ i : {i : Fin m // k ≤ i.1}, tailVal i) := by
+      rw [htailFilter]
+
 end Fin

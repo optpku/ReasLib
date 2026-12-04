@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
 -/
 
 module
@@ -328,14 +327,14 @@ theorem compoundPoissonMeasure_map_restrictNeZero (ν : FiniteMeasure ℝ) :
             exact integral_add_measure hfIntCompl hfIntZero
     _ = ∫ x, f x ∂(ν : Measure ℝ) := by rw [hsplit]
 
-/-- For a probability jump law `ρ` and a natural rate `n`, the compound Poisson
-law with intensity `n` times `ρ` has characteristic function
-`exp (n * (charFun ρ t - 1))`. -/
-theorem charFun_compoundPoissonMeasure_nat_smul_probability
-    (ρ : ProbabilityMeasure ℝ) (n : ℕ) (t : ℝ) :
-    charFun (compoundPoissonMeasure (((n : NNReal) • ρ.toFiniteMeasure : FiniteMeasure ℝ) :
+/-- For a probability jump law `ρ` and a nonnegative real rate `a`, the compound Poisson
+law with intensity `Real.toNNReal a` times `ρ` has characteristic function
+`exp (a * (charFun ρ t - 1))`. -/
+theorem charFun_compoundPoissonMeasure_real_smul_probability
+    (ρ : ProbabilityMeasure ℝ) {a : ℝ} (ha : 0 ≤ a) (t : ℝ) :
+    charFun (compoundPoissonMeasure ((Real.toNNReal a • ρ.toFiniteMeasure : FiniteMeasure ℝ) :
       Measure ℝ) : Measure ℝ) t =
-      Complex.exp ((n : ℂ) * (charFun (ρ : Measure ℝ) t - 1)) := by
+      Complex.exp ((a : ℂ) * (charFun (ρ : Measure ℝ) t - 1)) := by
   have hcentered :
       ∫ x, (Complex.exp (t * x * Complex.I) - 1) ∂(ρ : Measure ℝ) =
         charFun (ρ : Measure ℝ) t - 1 := by
@@ -347,14 +346,25 @@ theorem charFun_compoundPoissonMeasure_nat_smul_probability
   rw [charFun_compoundPoissonMeasure]
   congr 1
   have hscaledMeasure :
-      (((n : NNReal) • ρ.toFiniteMeasure : FiniteMeasure ℝ) : Measure ℝ) =
-        ((n : NNReal) : ENNReal) • (ρ : Measure ℝ) := by
+      ((Real.toNNReal a • ρ.toFiniteMeasure : FiniteMeasure ℝ) : Measure ℝ) =
+        (Real.toNNReal a : ENNReal) • (ρ : Measure ℝ) := by
     rw [FiniteMeasure.toMeasure_smul, ProbabilityMeasure.toMeasure_comp_toFiniteMeasure_eq_toMeasure]
     rfl
   rw [hscaledMeasure, integral_smul_measure, hcentered]
-  change (((n : NNReal) : ENNReal).toReal : ℂ) * (charFun (ρ : Measure ℝ) t - 1) =
-    (n : ℂ) * (charFun (ρ : Measure ℝ) t - 1)
-  simp
+  change ((Real.toNNReal a : ENNReal).toReal : ℂ) * (charFun (ρ : Measure ℝ) t - 1) =
+    (a : ℂ) * (charFun (ρ : Measure ℝ) t - 1)
+  simp [Real.toNNReal_of_nonneg ha]
+
+/-- For a probability jump law `ρ` and a natural rate `n`, the compound Poisson
+law with intensity `n` times `ρ` has characteristic function
+`exp (n * (charFun ρ t - 1))`. -/
+theorem charFun_compoundPoissonMeasure_nat_smul_probability
+    (ρ : ProbabilityMeasure ℝ) (n : ℕ) (t : ℝ) :
+    charFun (compoundPoissonMeasure (((n : NNReal) • ρ.toFiniteMeasure : FiniteMeasure ℝ) :
+      Measure ℝ) : Measure ℝ) t =
+      Complex.exp ((n : ℂ) * (charFun (ρ : Measure ℝ) t - 1)) := by
+  simpa using charFun_compoundPoissonMeasure_real_smul_probability
+    ρ (a := (n : ℝ)) (Nat.cast_nonneg n) t
 
 -- Proof sketch: compare the characteristic functions of both sides using
 -- `charFun_compoundPoissonMeasure`, reduce the exponent for `μ + ν` to the sum of the separate

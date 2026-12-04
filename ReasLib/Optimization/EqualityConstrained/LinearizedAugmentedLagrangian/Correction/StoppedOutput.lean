@@ -4,7 +4,6 @@ module
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
 -/
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedObservables
@@ -294,6 +293,16 @@ function of one finite stopped output record. -/
   ((successfulOutputRecord (Ξ := Ξ) (n := n) (m := m) K X).indicator
       (fun _ ↦ 1) output,
     outputResidualIntegrand (h := h) K X output)
+
+/-- The success indicator and restricted residual form a measurable summary
+when the localization set is measurable. -/
+theorem measurable_stoppedOutputRecordSummary
+    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))) (hX : MeasurableSet X) :
+    Measurable (stoppedOutputRecordSummary
+      (Ξ := Ξ) (m := m) (h := h) K X) :=
+  (measurable_const.indicator
+      (measurableSet_successfulOutputRecord K X hX)).prodMk
+    (measurable_outputResidualIntegrand K X hX)
 
 /-- Evaluate the finite stopped primal record at its
 uniform output index. -/

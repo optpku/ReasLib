@@ -161,5 +161,42 @@ theorem mem_clique_relaxation_iff
         ∀ K : Finset V, G.IsClique K → K.sum x ≤ 1 :=
   Iff.rfl
 
+namespace SimpleGraph
+
+/-- If every finite clique has at most two vertices, the unit-box and edge constraints
+of the fractional stable-set relaxation are equivalent to the clique constraints. -/
+theorem frac_eq_clique_relaxation_of_clique_card_le_two
+    (hclique : ∀ K : Finset V, G.IsClique K → K.card ≤ 2) :
+    FRAC(G) = K(G) := by
+  classical
+  ext x
+  rw [mem_fractional_stable_set_polytope_iff, mem_clique_relaxation_iff]
+  constructor
+  · intro hx
+    refine ⟨fun v ↦ (hx.1 v).1, ?_⟩
+    intro K hK
+    rcases Nat.eq_or_lt_of_le (hclique K hK) with hcard2 | hlt2
+    · rcases Finset.card_eq_two.mp hcard2 with ⟨u, v, huv, rfl⟩
+      have huvAdj : G.Adj u v := isClique_pair.mp (by simpa only [Finset.coe_pair] using hK) huv
+      simpa [Finset.sum_pair huv] using hx.2 huvAdj
+    · rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hlt2) with hcard1 | hcard0
+      · rcases Finset.card_eq_one.mp hcard1 with ⟨v, rfl⟩
+        simpa using (hx.1 v).2
+      · have hKempty : K = ∅ := Finset.card_eq_zero.mp (Nat.lt_one_iff.mp hcard0)
+        simp [hKempty]
+  · intro hx
+    refine ⟨?_, ?_⟩
+    · intro v
+      have hsingle : G.IsClique ({v} : Finset V) := by
+        simpa only [Finset.coe_singleton] using (isClique_singleton (G := G) v)
+      exact ⟨hx.1 v, by simpa using hx.2 {v} hsingle⟩
+    · intro u v huv
+      have hpair : G.IsClique ({u, v} : Finset V) := by
+        rw [Finset.coe_pair, isClique_pair]
+        exact fun _ ↦ huv
+      simpa [Finset.sum_pair huv.ne] using hx.2 {u, v} hpair
+
+end SimpleGraph
+
 end StableSetRelaxations
 

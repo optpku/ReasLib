@@ -683,5 +683,75 @@ theorem bounded_nonzero_cardinality_relaxation_is_perfect {k : ℕ} (u : Fin k �
       hRelaxationImage.symm
 
 
+/-- The number of strictly positive coordinates of `x`. -/
+noncomputable def positiveEntryCount {n : ℕ} (x : Fin n → ℝ) : ℕ :=
+  (Finset.univ.filter fun i ↦ 0 < x i).card
+
+/-- The points of `P` with at least `k` strictly positive coordinates. -/
+def pointsWithAtLeastPositive
+    {n : ℕ} (P : Set (Fin n → ℝ)) (k : ℕ) : Set (Fin n → ℝ) :=
+  {x | x ∈ P ∧ k ≤ positiveEntryCount x}
+
+/-- The points of `P` with at most `k` strictly positive coordinates. -/
+def pointsWithAtMostPositive
+    {n : ℕ} (P : Set (Fin n → ℝ)) (k : ℕ) : Set (Fin n → ℝ) :=
+  {x | x ∈ P ∧ positiveEntryCount x ≤ k}
+
+/-- On a coordinatewise nonnegative vector, the positive and nonzero coordinate counts agree. -/
+lemma positiveEntryCount_eq_nonzero_of_nonneg
+    {n : ℕ}
+    (x : Fin n → ℝ)
+    (hx_nonneg : ∀ i, 0 ≤ x i) :
+    positiveEntryCount x = nonzero_coordinate_count x := by
+  -- Under coordinatewise nonnegativity, `x i ≠ 0` is equivalent to `0 < x i`.
+  unfold positiveEntryCount nonzero_coordinate_count
+  have hfilter :
+      Finset.univ.filter (fun i : Fin n ↦ 0 < x i) =
+        Finset.univ.filter (fun i : Fin n ↦ x i ≠ 0) := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro hi
+      exact ne_of_gt hi
+    · intro hi
+      exact lt_of_le_of_ne (hx_nonneg i) (Ne.symm hi)
+  simp [hfilter]
+
+/-- For a vector between zero and `M`, counting at most `k` positive coordinates
+is equivalent to bounded nonzero-cardinality feasibility. -/
+lemma positiveEntryCount_le_iff_bounded_feasible
+    {n : ℕ}
+    (x : Fin n → ℝ)
+    (k : ℕ)
+    (M : Fin n → ℝ)
+    (hx_nonneg : ∀ i, 0 ≤ x i)
+    (hx_le_M : ∀ i, x i ≤ M i) :
+    positiveEntryCount x ≤ k ↔
+      bounded_nonzero_cardinality_feasible M k x := by
+  -- Rewrite the support count, then the remaining data are exactly the coordinate bounds.
+  rw [bounded_nonzero_cardinality_feasible,
+    positiveEntryCount_eq_nonzero_of_nonneg x hx_nonneg]
+  constructor
+  · intro hx_count
+    exact ⟨fun i ↦ ⟨hx_nonneg i, hx_le_M i⟩, hx_count⟩
+  · intro hx
+    exact hx.2
+
+/-- For a vector between zero and `M`, the binary-activation mixed-integer formulation
+is feasible exactly when at most `k` coordinates are positive. -/
+lemma positiveEntryCount_le_iff_exists_bounded_milp
+    {n : ℕ}
+    (x : Fin n → ℝ)
+    (k : ℕ)
+    (M : Fin n → ℝ)
+    (hx_nonneg : ∀ i, 0 ≤ x i)
+    (hx_le_M : ∀ i, x i ≤ M i) :
+    positiveEntryCount x ≤ k ↔
+      ∃ z : Fin n → ℝ, bounded_nonzero_cardinality_milp M k z x := by
+  -- Binary activation applies once the upper bounds are known to be nonnegative.
+  have hM_nonneg : ∀ i, 0 ≤ M i := fun i ↦ le_trans (hx_nonneg i) (hx_le_M i)
+  rw [positiveEntryCount_le_iff_bounded_feasible x k M hx_nonneg hx_le_M]
+  exact exercise_2_32 M hM_nonneg k x
+
 end ReasLib.Optimization.IntegerProgramming
 end

@@ -6,6 +6,8 @@ Authors: the contributors to this file
 
 module
 
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -34,7 +36,7 @@ is the log-sum-exp of the scores, attained at the softmax point.
 
 @[expose] public section
 
-open scoped BigOperators
+open scoped BigOperators Matrix
 
 noncomputable section
 
@@ -410,5 +412,98 @@ theorem softmax_eq_of_min
     hmin' _ hsoft_mem
   exact softmax_eq_of_objective_eq (y := y) (x := xstar)
     hxstar_mem (le_antisymm hxstar_le hsoft_le)
+
+/-- In positive dimension, the softmax point lies in the standard simplex and its
+exponential normalizer is positive. -/
+theorem softmax_point_mem_stdSimplex_and_sum_exp_pos {n : ℕ} (hn : 0 < n) (y : Fin n → ℝ) :
+    softmax_point y ∈ stdSimplex ℝ (Fin n) ∧ 0 < ∑ j, Real.exp (y j) := by
+  refine ⟨@softmax_point_mem_stdSimplex n ⟨Nat.ne_of_gt hn⟩ y, ?_⟩
+  exact Finset.sum_pos (fun j _ => Real.exp_pos (y j))
+    ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+
+/-- For a nonnegative weight, the weighted exponential with the logarithm of the
+weight subtracted from its exponent is at most the unweighted exponential. -/
+lemma Real.mul_exp_sub_log_le_exp {ξ a : ℝ} (hξ : 0 ≤ ξ) :
+    ξ * Real.exp (a - Real.log ξ) ≤ Real.exp a := by
+  by_cases hξ0 : ξ = 0
+  · simpa [hξ0] using (le_of_lt (Real.exp_pos a))
+  · have hξpos : 0 < ξ := lt_of_le_of_ne hξ (Ne.symm hξ0)
+    have hrewrite : ξ * Real.exp (a - Real.log ξ) = Real.exp a := by
+      calc
+        ξ * Real.exp (a - Real.log ξ)
+            = ξ * (Real.exp a / Real.exp (Real.log ξ)) := by simp [Real.exp_sub]
+        _ = ξ * (Real.exp a / ξ) := by simp [Real.exp_log hξpos]
+        _ = Real.exp a := by
+            field_simp [hξ0]
+    simp [hrewrite]
+
+/-- On the simplex in positive dimension, the linear payoff minus the sum of
+`ξ j * log (ξ j)` is bounded above by log-sum-exp, including at zero coordinates. -/
+lemma entropy_payoff_le_log_sum_exp {n : Nat} (hn : 0 < n) (ξ : Fin n → ℝ)
+    (hξ : 0 ≤ ξ) (hsum : ∑ j, ξ j = (1 : ℝ)) (xStar : Fin n → ℝ) :
+    dotProduct ξ xStar - ∑ j, ξ j * Real.log (ξ j) ≤
+      Real.log (∑ j, Real.exp (xStar j)) := by
+  classical
+  have hξ' : ∀ j, 0 ≤ ξ j := by
+    simpa [Pi.le_def] using hξ
+  have hconv : ConvexOn ℝ (Set.univ : Set ℝ) Real.exp := convexOn_exp
+  have hJensen :
+      Real.exp (∑ j, ξ j * (xStar j - Real.log (ξ j))) ≤
+        ∑ j, ξ j * Real.exp (xStar j - Real.log (ξ j)) := by
+    have h0 : ∀ j ∈ (Finset.univ : Finset (Fin n)), 0 ≤ ξ j := by
+      intro j hj
+      exact hξ' j
+    have h1 : ∑ j ∈ (Finset.univ : Finset (Fin n)), ξ j = 1 := by
+      simpa using hsum
+    have hmem :
+        ∀ j ∈ (Finset.univ : Finset (Fin n)),
+          (xStar j - Real.log (ξ j)) ∈ (Set.univ : Set ℝ) := by
+      intro j hj
+      exact Set.mem_univ _
+    have hJ := ConvexOn.map_sum_le (t := (Finset.univ : Finset (Fin n)))
+      (w := ξ) (p := fun j => xStar j - Real.log (ξ j)) hconv h0 h1 hmem
+    simpa [smul_eq_mul] using hJ
+  have hsum_exp :
+      ∑ j, ξ j * Real.exp (xStar j - Real.log (ξ j)) ≤
+        ∑ j, Real.exp (xStar j) := by
+    refine Finset.sum_le_sum ?_
+    intro j hj
+    exact Real.mul_exp_sub_log_le_exp (ξ := ξ j) (a := xStar j) (hξ := hξ' j)
+  have hle_exp :
+      Real.exp (∑ j, ξ j * (xStar j - Real.log (ξ j))) ≤
+        ∑ j, Real.exp (xStar j) :=
+    le_trans hJensen hsum_exp
+  have hne : (Finset.univ : Finset (Fin n)).Nonempty := by
+    exact ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+  have hpos : 0 < ∑ j, Real.exp (xStar j) := by
+    have hpos' : ∀ j ∈ (Finset.univ : Finset (Fin n)), 0 < Real.exp (xStar j) := by
+      intro j hj
+      exact Real.exp_pos _
+    have hsum_pos : 0 < ∑ j ∈ (Finset.univ : Finset (Fin n)), Real.exp (xStar j) :=
+      Finset.sum_pos hpos' hne
+    simpa using hsum_pos
+  have hlog := (Real.le_log_iff_exp_le hpos).2 hle_exp
+  have hsum_eq :
+      dotProduct ξ xStar - ∑ j, ξ j * Real.log (ξ j) =
+        ∑ j, ξ j * (xStar j - Real.log (ξ j)) := by
+    calc
+      dotProduct ξ xStar - ∑ j, ξ j * Real.log (ξ j) =
+          (∑ j, ξ j * xStar j) - ∑ j, ξ j * Real.log (ξ j) := by
+        simp [dotProduct]
+      _ = ∑ j, (ξ j * xStar j - ξ j * Real.log (ξ j)) := by
+        symm
+        simp [Finset.sum_sub_distrib]
+      _ = ∑ j, ξ j * (xStar j - Real.log (ξ j)) := by
+        simp [mul_sub]
+  simpa [hsum_eq] using hlog
+
+/-- In positive dimension, the real entropy payoff attains log-sum-exp at the
+softmax point. -/
+theorem entropy_payoff_softmax_eq_log_sum_exp {n : ℕ} (hn : 0 < n) (y : Fin n → ℝ) :
+    dotProduct (softmax_point y) y -
+      ∑ j, softmax_point y j * Real.log (softmax_point y j) =
+      Real.log (∑ j, Real.exp (y j)) := by
+  have h := @entropyLinearObjective_softmax_eq_negLogSumExp n ⟨Nat.ne_of_gt hn⟩ y
+  simpa [entropy_linear_objective, dotProduct, neg_sub, mul_comm] using congrArg Neg.neg h
 
 end

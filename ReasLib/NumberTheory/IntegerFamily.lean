@@ -31,8 +31,13 @@ public section
 namespace IntegerFamily
 
 /-- For a finite integer family, the gcd is the gcd of the natural absolute values of its coordinates. -/
-public def gcd {n : ℕ} (a : Fin n → ℤ) : ℕ :=
+@[expose] public def gcd {n : ℕ} (a : Fin n → ℤ) : ℕ :=
   Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (a i))
+
+/-- Normalize an integer row by taking the Euclidean quotient of each coordinate by the gcd
+of the coordinate absolute values. This uses integer division on every row, including zero. -/
+@[expose] public def normalizeByGcd {n : ℕ} (a : Fin n → ℤ) : Fin n → ℤ :=
+  fun i ↦ a i / gcd a
 
 /-- A finite integer family is relatively prime when its gcd equals one. -/
 public def relativelyPrime {n : ℕ} (a : Fin n → ℤ) : Prop :=
@@ -80,6 +85,28 @@ public theorem gcd_spec {n : ℕ} (a : Fin n → ℤ) (ha : a ≠ 0) :
 public theorem relativelyPrime_iff {n : ℕ} (a : Fin n → ℤ) :
     relativelyPrime a ↔ gcd a = 1 := by
   rfl
+
+/-- The finite gcd of a natural-valued family, computed after casting its values to `ℤ`,
+equals the cast of its gcd computed in `ℕ`. -/
+theorem finset_gcd_natCast
+    {n : ℕ} (s : Finset (Fin n))
+    (f : Fin n → ℕ) :
+    s.gcd (fun i ↦ (f i : ℤ)) = ((Finset.gcd s f : ℕ) : ℤ) := by
+  classical
+  refine Finset.induction_on s ?_ ?_
+  · simp
+  · intro a s _ hs
+    rw [Finset.gcd_insert, Finset.gcd_insert, hs, ← Int.coe_gcd, Int.gcd_natCast_natCast]
+    rfl
+
+/-- The gcd in `ℤ` of the coordinate absolute values of an integer vector is the cast of
+the gcd of those absolute values in `ℕ`. -/
+theorem finset_gcd_natAbs_natCast
+    {n : ℕ} (π : Fin n → ℤ) :
+    Finset.univ.gcd (fun i : Fin n ↦ ((π i).natAbs : ℤ)) =
+      ((Finset.gcd Finset.univ (fun i : Fin n ↦ Int.natAbs (π i)) : ℕ) : ℤ) := by
+  simpa using
+    IntegerFamily.finset_gcd_natCast (n := n) Finset.univ (fun i : Fin n ↦ Int.natAbs (π i))
 
 end IntegerFamily
 

@@ -33,6 +33,22 @@ universe u
 
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
+/-- The lower Dini directional derivative is the liminf of the positive difference quotient
+`(f (x + t • d) - f x) / t` as `t → 0`, viewed in `EReal` so no finiteness hypothesis is
+silently imposed. -/
+def lowerDiniDirectionalDeriv (f : X → ℝ) (x d : X) : EReal :=
+  Filter.liminf
+    (fun t : ℝ ↦ (((f (x + t • d) - f x) / t : ℝ) : EReal))
+    (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+
+/-- The lower Dini directional derivative is the extended-real liminf of the forward
+difference quotient at zero. -/
+theorem lowerDiniDirectionalDeriv_eq_liminf (f : X → ℝ) (x d : X) :
+    lowerDiniDirectionalDeriv f x d =
+      Filter.liminf
+        (fun t : ℝ ↦ (((f (x + t • d) - f x) / t : ℝ) : EReal))
+        (nhdsWithin (0 : ℝ) (Set.Ioi 0)) := rfl
+
 /-- The upper Dini directional derivative is the extended-real limsup of the difference
 quotient as time tends to zero through positive scalars for which `x + t • d ∈ Y`. -/
 def upperDiniDirectionalDerivWithin (Y : Set X) (f : X → ℝ) (x : Y) (d : X) : EReal :=

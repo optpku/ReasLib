@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
@@ -54,6 +55,14 @@ lemma zero_mem_rayRecessionCone
   intro x hx a ha
   rw [smul_zero, add_zero]
   exact hx
+
+/-- Every recession direction of a set containing the origin belongs to the set. -/
+theorem rayRecessionCone_subset_of_zero_mem
+    [AddCommMonoid E] [Module ℝ E] {C : Set E} (hC0 : (0 : E) ∈ C) :
+    rayRecessionCone ℝ C ⊆ C := by
+  intro r hr
+  simpa only [zero_add, one_smul] using
+    (mem_rayRecessionCone_iff.mp hr hC0 1 zero_le_one)
 
 section Pointed
 
@@ -139,6 +148,14 @@ lemma mem_recessionCone_of_add_mem {C : Set E}
           simpa [mul_comm] using (mul_div_cancel_left₀ (b := t) (a := (m : ℝ)) hm0)
     simpa [smul_smul, hmul] using hxmem
 
+/-- A fixed-step translation in a convex set yields a recession direction. -/
+lemma mem_recessionCone_of_add_mem_fixed_t
+    {C : Set E} (hconv : Convex Real C) {v : E} {t : Real} (ht : 0 < t)
+    (hadd : ∀ x ∈ C, x + t • v ∈ C) : v ∈ Set.rayRecessionCone ℝ C := by
+  have hstep : t • v ∈ Set.rayRecessionCone ℝ C := mem_recessionCone_of_add_mem hconv hadd
+  have hscaled := Set.smul_mem_rayRecessionCone hstep (a := t⁻¹) (inv_nonneg.mpr ht.le)
+  simpa [smul_smul, inv_mul_cancel₀ ht.ne'] using hscaled
+
 /-- Characterization of the recession cone via unit translation. -/
 lemma Set.rayRecessionCone_eq_add_mem {C : Set E}
     (hconv : Convex Real C) :
@@ -170,3 +187,29 @@ theorem recessionCone_convexCone_and_eq {C : Set E}
   exact Set.smul_mem_rayRecessionCone hy ht.le
 
 end RealModule
+
+/-- Recession cones commute with linear equivalences. -/
+lemma Set.rayRecessionCone_image_linearEquiv {E F : Type*} [AddCommGroup E] [Module Real E]
+    [AddCommGroup F] [Module Real F] (e : E ≃ₗ[Real] F) (C : Set E) :
+    Set.rayRecessionCone ℝ (e '' C) = e '' Set.rayRecessionCone ℝ C := by
+  ext y
+  constructor
+  · intro hy
+    have hy' : e.symm y ∈ Set.rayRecessionCone ℝ C := by
+      intro x hx t ht
+      have hx' : e x ∈ e '' C := ⟨x, hx, rfl⟩
+      have hmem : e x + t • y ∈ e '' C := hy hx' t ht
+      have hmem' : e (x + t • e.symm y) ∈ e '' C := by
+        have hmap : e (x + t • e.symm y) = e x + t • y := by
+          simp
+        simpa [hmap] using hmem
+      rcases hmem' with ⟨x', hx', hx'eq⟩
+      have hx'eq' : x' = x + t • e.symm y := e.injective hx'eq
+      simpa [hx'eq'] using hx'
+    refine ⟨e.symm y, hy', by simp⟩
+  · rintro ⟨z, hz, rfl⟩
+    intro x hx t ht
+    rcases hx with ⟨x', hx', rfl⟩
+    have hmem : x' + t • z ∈ C := hz hx' t ht
+    refine ⟨x' + t • z, hmem, ?_⟩
+    simp

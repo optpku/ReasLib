@@ -6,6 +6,9 @@ Authors: the contributors to this file
 
 module
 
+public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
+public import ReasLib.Analysis.Convex.ProperFunctionOn
+public import ReasLib.Analysis.MetricSpace.Lipschitz
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.Jensen
 public import ReasLib.Analysis.Convex.RelativeInterior.Comparison
@@ -40,6 +43,13 @@ universe u
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- A real-valued convex function on a finite-dimensional real normed space is locally
+Lipschitz at every point. -/
+theorem convexOn_univ_locallyLipschitzAt
+    (h : E → ℝ) (y : E) (h_convex : ConvexOn ℝ Set.univ h) :
+    LocallyLipschitzAt h y :=
+  locallyLipschitzAt_iff_exists_lipschitzOnWith_nhds.mpr (h_convex.locallyLipschitz y)
 
 /-- If a real-valued function is convex on `C` in a finite-dimensional real normed space, each
 interior point of `C` admits a positive-radius open ball contained in `C` on which the function
@@ -1046,3 +1056,47 @@ theorem IsConvexOn.interior_realEpigraph_nonempty_of_le_on_ball
   exact interior_epigraph_nonempty_of_local_lipschitz hr hball_dom hLip
 
 end ERealFunction
+
+/-- The real-valued restriction of a proper convex function is Lipschitz on every closed
+bounded subset of the relative interior of its effective domain in Euclidean coordinates. -/
+theorem ProperConvexFunctionOn.lipschitzRelativeTo_toReal_on_ri
+    {n : ℕ} {f : (Fin n → Real) → EReal}
+    (hf : ProperConvexFunctionOn (Set.univ : Set (Fin n → Real)) f)
+    {S : Set (EuclideanSpace Real (Fin n))} (hSclosed : IsClosed S)
+    (hSbdd : Bornology.IsBounded S)
+    (hSsubset :
+      S ⊆
+        euclideanRelativeInterior n
+          ((fun x : EuclideanSpace Real (Fin n) => (x : Fin n → Real)) ⁻¹'
+            effectiveDomain (Set.univ : Set (Fin n → Real)) f)) :
+    Function.LipschitzRelativeTo
+        (fun x : EuclideanSpace Real (Fin n) => EReal.toReal (f (x : Fin n → Real))) S := by
+  let A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] (Fin n → ℝ) :=
+    (EuclideanSpace.equiv (Fin n) ℝ).toLinearMap
+  have hdom : effectiveDomain Set.univ f = effective_domain f := by
+    ext x
+    simp [effectiveDomain_eq]
+  have hconv := convexOn_toReal_of_is_convex_function
+    ((convexFunctionOn_univ_iff_is_convex_function f).mp hf.1)
+    (fun x _ => hf.2.2 x (Set.mem_univ x))
+  rw [← hdom] at hconv
+  rw [euclideanRelativeInterior_eq_intrinsicInterior] at hSsubset
+  exact LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
+    (Metric.isCompact_of_isClosed_isBounded hSclosed hSbdd)
+    ((hconv.comp_linearMap A).locallyLipschitzOn_intrinsicInterior.mono hSsubset)
+
+
+/-- A real-valued convex function on a finite-dimensional real normed space is uniformly
+continuous and Lipschitz on each bounded subset. -/
+theorem ConvexOn.uniformContinuousOn_and_lipschitzRelativeTo_of_bounded
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) (S : Set E) (hS : Bornology.IsBounded S) :
+    UniformContinuousOn f S ∧ Function.LipschitzRelativeTo f S := by
+  have hlocal : LocallyLipschitzOn (Set.univ : Set E) f := by
+    simpa only [interior_univ] using hf.locallyLipschitzOn_interior
+  have hcompact : IsCompact (closure S) :=
+    Metric.isCompact_of_isClosed_isBounded isClosed_closure hS.closure
+  have hLip : Function.LipschitzRelativeTo f (closure S) :=
+    LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hcompact (hlocal.mono (Set.subset_univ _))
+  have hS' := hLip.mono subset_closure
+  exact ⟨hS'.uniformContinuousOn, hS'⟩

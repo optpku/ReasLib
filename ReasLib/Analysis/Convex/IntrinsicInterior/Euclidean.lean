@@ -9,12 +9,17 @@ module
 public import ReasLib.Analysis.Convex.IntrinsicInterior
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
 public import ReasLib.Analysis.Normed.ClosedBall
+import ReasLib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
 import ReasLib.Algebra.Group.Pointwise.Set
 import ReasLib.Analysis.Convex.Topology
 import ReasLib.Data.Set.Fin
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Normed.Affine.AddTorsor
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Relative interior in Euclidean space
@@ -67,6 +72,50 @@ theorem euclideanRelativeInterior_eq_intrinsicInterior (n : Nat)
   · rwa [translate_smul_unitBall_eq_closedBall n x ε hε] at hsub
   · rwa [translate_smul_unitBall_eq_closedBall n x ε hε]
 
+/-- Relative interior in `Fin n → ℝ`, transported via `EuclideanSpace.equiv`. -/
+def euclideanRelativeInterior_fin (n : ℕ) (C : Set (Fin n → ℝ)) : Set (Fin n → ℝ) :=
+  let e := (EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ))
+  e '' euclideanRelativeInterior n (e.symm '' C)
+
+/-- Coordinate relative interior agrees with intrinsic interior in the usual topology on
+`Fin n → ℝ`. -/
+theorem euclideanRelativeInterior_fin_eq_intrinsicInterior (n : ℕ) (C : Set (Fin n → ℝ)) :
+    euclideanRelativeInterior_fin n C = intrinsicInterior ℝ C := by
+  let e := EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ)
+  change e '' euclideanRelativeInterior n (e.symm '' C) = intrinsicInterior ℝ C
+  rw [euclideanRelativeInterior_eq_intrinsicInterior, ← e.image_intrinsicInterior,
+    Set.image_image]
+  simp
+
+/-- A coordinate vector lies in the relative interior exactly when its inverse Euclidean
+image lies in the relative interior of the inverse image of the set. -/
+lemma mem_euclideanRelativeInterior_fin_iff {n : ℕ} {C : Set (Fin n → ℝ)} {x : Fin n → ℝ} :
+    x ∈ euclideanRelativeInterior_fin n C ↔
+      (EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ)).symm x ∈
+        euclideanRelativeInterior n
+          ((EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ)).symm '' C) := by
+  classical
+  let e := (EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ))
+  change x ∈ e '' euclideanRelativeInterior n (e.symm '' C) ↔ _
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    change e.symm (e y) ∈ euclideanRelativeInterior n (e.symm '' C)
+    rwa [e.symm_apply_apply]
+  · intro hx
+    refine ⟨e.symm x, hx, ?_⟩
+    simp
+
+/-- The coordinate relative interior of any set is contained in its closure. -/
+lemma euclideanRelativeInterior_fin_subset_closure {n : ℕ} {C : Set (Fin n → ℝ)} :
+    euclideanRelativeInterior_fin n C ⊆ closure C := by
+  rw [euclideanRelativeInterior_fin_eq_intrinsicInterior]
+  exact intrinsicInterior_subset.trans subset_closure
+
+/-- The relative interior of a singleton in coordinate space is the singleton itself. -/
+lemma euclideanRelativeInterior_fin_singleton (n : ℕ) (x : Fin n → ℝ) :
+    euclideanRelativeInterior_fin n ({x} : Set (Fin n → ℝ)) = {x} := by
+  rw [euclideanRelativeInterior_fin_eq_intrinsicInterior, intrinsicInterior_singleton]
+
 /-- The relative interior is contained in the set, which is contained in its closure. -/
 theorem euclideanRelativeInterior_subset_closure (n : Nat)
     (C : Set (EuclideanSpace Real (Fin n))) :
@@ -82,6 +131,12 @@ def euclideanRelativeBoundary (n : Nat) (C : Set (EuclideanSpace Real (Fin n))) 
 /-- A set is relatively open when it equals its relative interior. -/
 def euclideanRelativelyOpen (n : Nat) (C : Set (EuclideanSpace Real (Fin n))) : Prop :=
   euclideanRelativeInterior n C = C
+
+/-- A singleton in `ℝⁿ` is relatively open. -/
+lemma euclideanRelativelyOpen_singleton (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) :
+    euclideanRelativelyOpen n ({x} : Set (EuclideanSpace ℝ (Fin n))) := by
+  rw [euclideanRelativelyOpen, euclideanRelativeInterior_eq_intrinsicInterior]
+  exact intrinsicInterior_singleton x
 
 /-- If the affine span is the entire Euclidean space, the relative interior equals the interior. -/
 theorem euclideanRelativeInterior_eq_interior_of_affineSpan_eq_univ (n : Nat)
@@ -1211,6 +1266,90 @@ theorem euclideanRelativeInterior_mem_iff_relativeInterior_section (m p : Nat)
     have hzC : e (y, z) ∈ euclideanRelativeInterior (m + p) C := hzMri'.2
     simpa [happend] using hzC
 
+/-- The relative interior of the Minkowski sum of two convex sets in `Fin n → ℝ` is
+the Minkowski sum of their relative interiors. -/
+lemma euclideanRelativeInterior_fin_add_eq_and_closure_add_superset {n : ℕ}
+    {C1 C2 : Set (Fin n → ℝ)} (hC1 : Convex ℝ C1) (hC2 : Convex ℝ C2) :
+    euclideanRelativeInterior_fin n (C1 + C2) =
+      euclideanRelativeInterior_fin n C1 + euclideanRelativeInterior_fin n C2 := by
+  classical
+  let e := (EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ))
+  ext x
+  constructor
+  · intro hx
+    have hxE :
+        e.symm x ∈ euclideanRelativeInterior n (e.symm '' (C1 + C2)) :=
+      (mem_euclideanRelativeInterior_fin_iff (n := n) (C := C1 + C2) (x := x)).1 hx
+    have hxE' :
+        e.symm x ∈ euclideanRelativeInterior n (e.symm '' C1 + e.symm '' C2) := by
+      have hxE' := hxE
+      rw [Set.image_add e.symm] at hxE'
+      exact hxE'
+    have hC1' : Convex ℝ (e.symm '' C1) :=
+      Convex.affine_image (f := e.symm.toAffineMap) hC1
+    have hC2' : Convex ℝ (e.symm '' C2) :=
+      Convex.affine_image (f := e.symm.toAffineMap) hC2
+    have hri_add :
+        euclideanRelativeInterior n (e.symm '' C1 + e.symm '' C2) =
+          euclideanRelativeInterior n (e.symm '' C1) + euclideanRelativeInterior n (e.symm '' C2) :=
+      (euclideanRelativeInterior_add_eq_and_closure_add_superset (n := n)
+        (C1 := e.symm '' C1) (C2 := e.symm '' C2) hC1' hC2').1
+    have hxE'' :
+        e.symm x ∈ euclideanRelativeInterior n (e.symm '' C1) +
+          euclideanRelativeInterior n (e.symm '' C2) := by
+      have hxE'' := hxE'
+      simp [hri_add] at hxE''
+      exact hxE''
+    rcases hxE'' with ⟨u, hu, v, hv, hsum⟩
+    have hu' : e u ∈ euclideanRelativeInterior_fin n C1 := ⟨u, hu, rfl⟩
+    have hv' : e v ∈ euclideanRelativeInterior_fin n C2 := ⟨v, hv, rfl⟩
+    have hxsum : x = e u + e v := by
+      have hEq : e (e.symm x) = e (u + v) := by
+        simp [hsum]
+      have hEq' := hEq
+      simp [e.map_add] at hEq'
+      exact hEq'
+    refine ⟨e u, hu', e v, hv', ?_⟩
+    simp [hxsum]
+  · rintro ⟨x1, hx1, x2, hx2, rfl⟩
+    have hx1' :
+        e.symm x1 ∈ euclideanRelativeInterior n (e.symm '' C1) :=
+      (mem_euclideanRelativeInterior_fin_iff (n := n) (C := C1) (x := x1)).1 hx1
+    have hx2' :
+        e.symm x2 ∈ euclideanRelativeInterior n (e.symm '' C2) :=
+      (mem_euclideanRelativeInterior_fin_iff (n := n) (C := C2) (x := x2)).1 hx2
+    have hC1' : Convex ℝ (e.symm '' C1) :=
+      Convex.affine_image (f := e.symm.toAffineMap) hC1
+    have hC2' : Convex ℝ (e.symm '' C2) :=
+      Convex.affine_image (f := e.symm.toAffineMap) hC2
+    have hri_add :
+        euclideanRelativeInterior n (e.symm '' C1 + e.symm '' C2) =
+          euclideanRelativeInterior n (e.symm '' C1) + euclideanRelativeInterior n (e.symm '' C2) :=
+      (euclideanRelativeInterior_add_eq_and_closure_add_superset (n := n)
+        (C1 := e.symm '' C1) (C2 := e.symm '' C2) hC1' hC2').1
+    have hxE :
+        e.symm (x1 + x2) ∈ euclideanRelativeInterior n (e.symm '' C1 + e.symm '' C2) := by
+      have hxE' :
+          e.symm x1 + e.symm x2 ∈
+            euclideanRelativeInterior n (e.symm '' C1) +
+              euclideanRelativeInterior n (e.symm '' C2) :=
+        Set.add_mem_add hx1' hx2'
+      have hxE'' :
+          e.symm x1 + e.symm x2 ∈ euclideanRelativeInterior n (e.symm '' C1 + e.symm '' C2) := by
+        have hxE'' := hxE'
+        rw [← hri_add] at hxE''
+        exact hxE''
+      have hxE''' :
+          e.symm (x1 + x2) ∈ euclideanRelativeInterior n (e.symm '' C1 + e.symm '' C2) := by
+        simpa only [map_add] using hxE''
+      exact hxE'''
+    have hxE' :
+        e.symm (x1 + x2) ∈ euclideanRelativeInterior n (e.symm '' (C1 + C2)) := by
+      rw [Set.image_add e.symm]
+      exact hxE
+    exact
+      (mem_euclideanRelativeInterior_fin_iff (n := n) (C := C1 + C2) (x := x1 + x2)).2 hxE'
+
 /-- Relative interior distributes over the finite Minkowski sum of convex sets. -/
 lemma euclideanRelativeInterior_sum_eq (n m : Nat)
     (K : Fin (Nat.succ m) → Set (EuclideanSpace Real (Fin n)))
@@ -1390,3 +1529,483 @@ lemma disjoint_intrinsicInterior_iff_zero_not_mem_intrinsicInterior_sub (n : Nat
       (0 : Fin n → Real) ∉ intrinsicInterior Real (C₁ - C₂) := by
   rw [intrinsicInterior_sub_eq n C₁ C₂ hC₁ hC₂]
   exact Set.zero_notMem_sub_iff.symm
+
+/-- The whole Euclidean space is relatively open in itself (`ri univ = univ`). -/
+lemma euclideanRelativelyOpen_univ (n : Nat) :
+    euclideanRelativelyOpen n (Set.univ : Set (EuclideanSpace Real (Fin n))) := by
+  simpa [euclideanRelativelyOpen] using
+    (euclideanRelativeInterior_affineSubspace_eq n
+      (⊤ : AffineSubspace Real (EuclideanSpace Real (Fin n))))
+
+/-- A compact set included in the relative interior admits a uniform radius whose translated
+scaled unit ball (intersected with the affine span) stays in the relative interior. -/
+lemma IsCompact.exists_pos_uniform_ball_subset_euclideanRelativeInterior {n : ℕ}
+    {C S : Set (EuclideanSpace Real (Fin n))} (hS : IsCompact S)
+    (hSsubset : S ⊆ euclideanRelativeInterior n C) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ x ∈ S,
+        ((fun u => x + u) '' (ε • euclideanUnitBall n)) ∩
+            (affineSpan Real C : Set (EuclideanSpace Real (Fin n))) ⊆
+          euclideanRelativeInterior n C := by
+  classical
+  by_cases hSem : S = ∅
+  · subst hSem
+    refine ⟨1, by norm_num, ?_⟩
+    intro x hx
+    simp at hx
+  · have hSne : S.Nonempty := Set.nonempty_iff_ne_empty.2 hSem
+    let ι : Type := {x // x ∈ S}
+    have hεx :
+        ∀ x : ι,
+          ∃ ε : ℝ,
+            0 < ε ∧
+              ((fun u => x.1 + u) '' (ε • euclideanUnitBall n)) ∩
+                  (affineSpan Real C : Set (EuclideanSpace Real (Fin n))) ⊆
+                euclideanRelativeInterior n C := fun x =>
+          euclideanRelativeInterior_ball_subset n C (x := x.1) (hSsubset x.2)
+    classical
+    choose ε hεpos hεsub using hεx
+    -- Cover `S` by metric balls `ball x (ε x / 2)` and take a finite subcover.
+    have hcover : S ⊆ ⋃ x : ι, Metric.ball x.1 (ε x / 2) := by
+      intro y hyS
+      refine Set.mem_iUnion.2 ?_
+      refine ⟨⟨y, hyS⟩, ?_⟩
+      have : (0 : ℝ) < ε ⟨y, hyS⟩ / 2 := by exact half_pos (hεpos ⟨y, hyS⟩)
+      simpa [Metric.mem_ball, dist_self] using this
+    obtain ⟨t, htcover⟩ :=
+      hS.elim_finite_subcover (fun x : ι => Metric.ball x.1 (ε x / 2)) (fun _ => Metric.isOpen_ball)
+        hcover
+    have htne : t.Nonempty := by
+      rcases hSne with ⟨x0, hx0S⟩
+      rcases Set.mem_iUnion₂.1 (htcover hx0S) with ⟨i, hiT, hiBall⟩
+      exact ⟨i, hiT⟩
+    let fδ : ι → ℝ := fun x => ε x / 2
+    let sδ : Finset ℝ := t.image fδ
+    have hsδne : sδ.Nonempty := htne.image fδ
+    let δ : ℝ := sδ.min' hsδne
+    have hδpos : 0 < δ := by
+      have hmem : δ ∈ sδ := by
+        simpa [δ] using (Finset.min'_mem sδ hsδne)
+      rcases (Finset.mem_image.1 hmem) with ⟨i, hiT, hiEq⟩
+      have : 0 < fδ i := half_pos (hεpos i)
+      simpa [hiEq] using this
+    refine ⟨δ, hδpos, ?_⟩
+    intro x hxS
+    -- Choose a center `i ∈ t` such that `x ∈ ball i (ε i / 2)`.
+    rcases Set.mem_iUnion₂.1 (htcover hxS) with ⟨i, hiT, hxi⟩
+    have hxnorm : ‖x - i.1‖ ≤ ε i / 2 := by
+      have : dist x i.1 < ε i / 2 := by
+        simpa [Metric.mem_ball] using hxi
+      -- convert `dist` to `norm`
+      simpa [dist_eq_norm, sub_eq_add_neg, add_comm] using (le_of_lt this)
+    have hδle : δ ≤ ε i / 2 := by
+      have hleast : IsLeast (sδ : Set ℝ) δ := by
+        simpa [δ] using (Finset.isLeast_min' sδ hsδne)
+      have hi_mem : fδ i ∈ sδ := Finset.mem_image_of_mem fδ hiT
+      have hi_mem' : fδ i ∈ (sδ : Set ℝ) := by simpa using hi_mem
+      exact hleast.2 hi_mem'
+    intro y hy
+    rcases hy with ⟨hy_ball, hy_aff⟩
+    rcases hy_ball with ⟨u, hu, rfl⟩
+    have hu_norm : ‖u‖ ≤ δ := by
+      exact
+        norm_le_of_mem_smul_unitBall (n := n) (ε := δ) (le_of_lt hδpos) (v := u) hu
+    have hsum : ‖(x - i.1) + u‖ ≤ ε i := by
+      have hu_le : ‖u‖ ≤ ε i / 2 := le_trans hu_norm hδle
+      calc
+        ‖(x - i.1) + u‖ ≤ ‖x - i.1‖ + ‖u‖ := norm_add_le _ _
+        _ ≤ ε i / 2 + ε i / 2 := add_le_add hxnorm hu_le
+        _ = ε i := by ring
+    have huv : (x - i.1) + u ∈ ε i • euclideanUnitBall n :=
+      mem_smul_unitBall_of_norm_le (n := n) (ε := ε i) (hεpos i) hsum
+    have hy_ball' :
+        x + u ∈ (fun t => i.1 + t) '' (ε i • euclideanUnitBall n) := by
+      refine ⟨(x - i.1) + u, huv, ?_⟩
+      -- `i + ((x - i) + u) = x + u`
+      abel_nf
+    have hy' :
+        x + u ∈
+          ((fun t => i.1 + t) '' (ε i • euclideanUnitBall n)) ∩
+            (affineSpan Real C : Set (EuclideanSpace Real (Fin n))) :=
+      ⟨hy_ball', by simpa using hy_aff⟩
+    -- Apply the relative interior ball containment at `i`.
+    exact hεsub i hy'
+
+/-- The relative interior of the whole Euclidean space is the whole space. -/
+lemma euclideanRelativeInterior_univ (n : ℕ) :
+    euclideanRelativeInterior n (Set.univ : Set (EuclideanSpace Real (Fin n))) = Set.univ := by
+  simpa using
+    (euclideanRelativeInterior_affineSubspace_eq n
+      (⊤ : AffineSubspace Real (EuclideanSpace Real (Fin n))))
+
+/-- From `z ∈ ri D` and `x ∈ D`, `x ≠ z`, build `y ∈ D` with `z` in the open segment `x–y`. -/
+lemma exists_mem_openSegment_of_mem_euclideanRelativeInterior {n : ℕ}
+    {D : Set (EuclideanSpace ℝ (Fin n))} {z x : EuclideanSpace ℝ (Fin n)}
+    (hz : z ∈ euclideanRelativeInterior n D) (hx : x ∈ D) (hxz : x ≠ z) :
+    ∃ y ∈ D, z ∈ openSegment ℝ x y := by
+  clear hxz
+  obtain ⟨μ, hμ, hy⟩ := euclideanRelativeInterior_exists_lineMap_mem n D hz x hx
+  refine ⟨(1 - μ) • x + μ • z, hy, mem_openSegment_of_point_beyond (t := μ - 1) (by linarith) ?_⟩
+  simp only [smul_sub, sub_smul, one_smul]
+  abel
+
+/-- Relative interior of a nonempty convex set in `ℝⁿ` is nonempty. -/
+lemma euclideanRelativeInterior_nonempty_of_convex_of_nonempty {n : ℕ}
+    {C : Set (EuclideanSpace ℝ (Fin n))} (hC : Convex ℝ C) (hCne : C.Nonempty) :
+    (euclideanRelativeInterior n C).Nonempty := by
+  rw [euclideanRelativeInterior_eq_intrinsicInterior]
+  exact Set.Nonempty.intrinsicInterior hC hCne
+
+/-- Relative interior is monotone under inclusion when affine spans coincide. -/
+lemma euclideanRelativeInterior_mono_of_subset_of_affineSpan_eq {n : ℕ}
+    {A B : Set (EuclideanSpace ℝ (Fin n))} (hAB : A ⊆ B)
+    (haff : affineSpan ℝ A = affineSpan ℝ B) :
+    euclideanRelativeInterior n A ⊆ euclideanRelativeInterior n B := by
+  intro x hx
+  rcases hx with ⟨hx_aff, ε, hε, hxsub⟩
+  refine ⟨?_, ε, hε, ?_⟩
+  · simpa [haff] using hx_aff
+  · intro y hy
+    have hy' :
+        y ∈ ((fun y => x + y) '' (ε • euclideanUnitBall n)) ∩
+          (affineSpan ℝ A : Set (EuclideanSpace ℝ (Fin n))) := by
+      simpa [haff.symm] using hy
+    exact hAB (hxsub hy')
+
+/-- The intrinsic interior of a coordinate submodule is the submodule itself. -/
+lemma intrinsicInterior_coordinateSubmodule_eq {n : Nat} (L : Submodule ℝ (Fin n → ℝ)) :
+    intrinsicInterior ℝ (L : Set (Fin n → ℝ)) = (L : Set (Fin n → ℝ)) := by
+  classical
+  let E := EuclideanSpace ℝ (Fin n)
+  let e : E ≃L[ℝ] (Fin n → ℝ) := EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ)
+  let LE : Set E := e ⁻¹' (L : Set (Fin n → ℝ))
+  have hLE : e '' LE = (L : Set (Fin n → ℝ)) := by
+    simpa [LE] using (Equiv.image_preimage (e := e.toEquiv) (s := (L : Set (Fin n → ℝ))))
+  have hriLE : euclideanRelativeInterior n LE = LE := by
+    have hri' :
+        euclideanRelativeInterior n ((L.comap e.toLinearMap : Submodule ℝ E) : Set E) =
+          ((L.comap e.toLinearMap : Submodule ℝ E) : Set E) := by
+      exact euclideanRelativeInterior_affineSubspace_eq n ((L.comap e.toLinearMap).toAffineSubspace)
+    exact hri'
+  have hpre : intrinsicInterior ℝ LE = LE := by
+    calc
+      intrinsicInterior ℝ LE = euclideanRelativeInterior n LE := by
+        simpa using
+          (euclideanRelativeInterior_eq_intrinsicInterior n LE).symm
+      _ = LE := hriLE
+  have himage :
+      intrinsicInterior ℝ (e '' LE) = e '' intrinsicInterior ℝ LE :=
+    ContinuousLinearEquiv.image_intrinsicInterior (e := e) (s := LE)
+  simpa [hLE, hpre] using himage
+
+/-- A coordinate submodule meets the relative interior of a set in Euclidean coordinates
+exactly when their intrinsic interiors in coordinate space are not disjoint. -/
+lemma coordinateSubmodule_meets_ri_iff {n : Nat}
+    (L : Submodule ℝ (Fin n → ℝ)) (C : Set (Fin n → ℝ)) :
+    Set.Nonempty
+        (((fun x : EuclideanSpace ℝ (Fin n) => (x : Fin n → ℝ)) ⁻¹' (L : Set (Fin n → ℝ))) ∩
+          euclideanRelativeInterior n
+            ((fun x : EuclideanSpace ℝ (Fin n) => (x : Fin n → ℝ)) ⁻¹' C)) ↔
+      ¬ Disjoint (intrinsicInterior ℝ (L : Set (Fin n → ℝ))) (intrinsicInterior ℝ C) := by
+  classical
+  let E := EuclideanSpace ℝ (Fin n)
+  let e : E ≃L[ℝ] (Fin n → ℝ) := EuclideanSpace.equiv (ι := Fin n) (𝕜 := ℝ)
+  have hpreL :
+      ((fun x : E => (x : Fin n → ℝ)) ⁻¹' (L : Set (Fin n → ℝ))) = e ⁻¹' (L : Set (Fin n → ℝ)) := by
+    ext x
+    change x.ofLp ∈ L ↔ (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)) x ∈ L
+    simp [PiLp.coe_continuousLinearEquiv]
+  have hpreC :
+      ((fun x : E => (x : Fin n → ℝ)) ⁻¹' C) = e ⁻¹' C := by
+    ext x
+    change x.ofLp ∈ C ↔ (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)) x ∈ C
+    simp [PiLp.coe_continuousLinearEquiv]
+  have hriC :
+      euclideanRelativeInterior n (e ⁻¹' C) = intrinsicInterior ℝ (e ⁻¹' C) := by
+    simpa using
+      (euclideanRelativeInterior_eq_intrinsicInterior n (e ⁻¹' C))
+  have himage_inter :
+      e '' (e ⁻¹' (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ (e ⁻¹' C)) =
+        (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ C := by
+    have hLimage :
+        e '' (e ⁻¹' (L : Set (Fin n → ℝ))) = (L : Set (Fin n → ℝ)) := by
+      simpa using (Equiv.image_preimage (e := e.toEquiv) (s := (L : Set (Fin n → ℝ))))
+    have hCimage :
+        e '' intrinsicInterior ℝ (e ⁻¹' C) = intrinsicInterior ℝ C := by
+      have h :=
+        ContinuousLinearEquiv.image_intrinsicInterior (e := e) (s := e ⁻¹' C)
+      have hC : e '' (e ⁻¹' C) = C := by
+        simpa using (Equiv.image_preimage (e := e.toEquiv) (s := C))
+      have h' :
+          intrinsicInterior ℝ C = e '' intrinsicInterior ℝ (e ⁻¹' C) := by
+        simpa [hC] using h
+      simpa using h'.symm
+    have hinter :
+        e '' (e ⁻¹' (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ (e ⁻¹' C)) =
+          e '' (e ⁻¹' (L : Set (Fin n → ℝ))) ∩ e '' intrinsicInterior ℝ (e ⁻¹' C) :=
+      Set.image_inter (f := e) (s := e ⁻¹' (L : Set (Fin n → ℝ)))
+        (t := intrinsicInterior ℝ (e ⁻¹' C)) e.injective
+    simpa [hLimage, hCimage] using hinter
+  have hnonempty_image :
+      Set.Nonempty (e ⁻¹' (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ (e ⁻¹' C)) ↔
+        Set.Nonempty ((L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ C) := by
+    constructor
+    · intro h
+      have h' :
+          Set.Nonempty
+              (e '' (e ⁻¹' (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ (e ⁻¹' C))) :=
+        h.image e
+      simpa [himage_inter] using h'
+    · intro h
+      rcases h with ⟨y, hy⟩
+      have hy' :
+          y ∈
+            e '' (e ⁻¹' (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ (e ⁻¹' C)) := by
+        -- Rewrite the goal using the image-intersection identity.
+        rw [himage_inter]
+        exact hy
+      rcases hy' with ⟨x, hx, rfl⟩
+      exact ⟨x, hx⟩
+  have hnonempty_pre :
+      Set.Nonempty
+          (((fun x : E => (x : Fin n → ℝ)) ⁻¹' (L : Set (Fin n → ℝ))) ∩
+            euclideanRelativeInterior n ((fun x : E => (x : Fin n → ℝ)) ⁻¹' C)) ↔
+        Set.Nonempty (e ⁻¹' (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ (e ⁻¹' C)) := by
+    simp [hpreL, hpreC, hriC]
+  have hnonempty_L :
+      Set.Nonempty ((L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ C) ↔
+        Set.Nonempty
+          (intrinsicInterior ℝ (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ C) := by
+    simp [intrinsicInterior_coordinateSubmodule_eq (L := L)]
+  have hnonempty_disj :
+      Set.Nonempty
+          (intrinsicInterior ℝ (L : Set (Fin n → ℝ)) ∩ intrinsicInterior ℝ C) ↔
+        ¬ Disjoint (intrinsicInterior ℝ (L : Set (Fin n → ℝ))) (intrinsicInterior ℝ C) := by
+    constructor
+    · rintro ⟨x, hx⟩ hdis
+      exact (Set.disjoint_left.mp hdis) hx.1 hx.2
+    · intro hnot
+      by_contra hne
+      apply hnot
+      refine Set.disjoint_left.2 ?_
+      intro x hxL hxC
+      apply hne
+      exact ⟨x, ⟨hxL, hxC⟩⟩
+  exact hnonempty_pre.trans (hnonempty_image.trans (hnonempty_L.trans hnonempty_disj))
+
+/-- Points in an open segment lie in the relative interior of the closed segment. -/
+lemma openSegment_subset_euclideanRelativeInterior_segment {n : ℕ}
+    {u v : EuclideanSpace ℝ (Fin n)} (huv : u ≠ v) :
+    openSegment ℝ u v ⊆ euclideanRelativeInterior n (segment ℝ u v) := by
+  intro x hx
+  rcases (openSegment_eq_image_lineMap (𝕜 := ℝ) u v ▸ hx) with ⟨t, ht, rfl⟩
+  have ht0 : 0 < t := ht.1
+  have ht1 : t < 1 := ht.2
+  let m : ℝ := min t (1 - t)
+  have hmpos : 0 < m := by
+    have ht1' : 0 < 1 - t := by linarith
+    exact (lt_min_iff).2 ⟨ht0, ht1'⟩
+  let ε : ℝ := m * dist u v / 2
+  have hεpos : 0 < ε := by
+    have hdist : 0 < dist u v := (dist_pos.mpr huv)
+    have : 0 < m * dist u v := mul_pos hmpos hdist
+    have htwo : 0 < (2 : ℝ) := by norm_num
+    exact (div_pos this htwo)
+  refine ⟨?_, ε, hεpos, ?_⟩
+  ·
+    have hxseg : AffineMap.lineMap u v t ∈ segment ℝ u v := by
+      refine (segment_eq_image_lineMap (𝕜 := ℝ) u v).symm ▸ ?_
+      exact ⟨t, Set.mem_Icc_of_Ioo ht, rfl⟩
+    exact (subset_affineSpan (k := ℝ) (s := segment ℝ u v)) hxseg
+  · intro z hz
+    rcases hz with ⟨hzball, hzspan⟩
+    have hzball' : z ∈ Metric.closedBall (AffineMap.lineMap u v t) ε := by
+      have hball_eq :
+          (fun y => AffineMap.lineMap u v t + y) '' (ε • euclideanUnitBall n) =
+            Metric.closedBall (AffineMap.lineMap u v t) ε := by
+        simpa using
+          (translate_smul_unitBall_eq_closedBall (n := n) (a := AffineMap.lineMap u v t) (ε := ε)
+            hεpos)
+      simpa [hball_eq] using hzball
+    have hdist : dist z (AffineMap.lineMap u v t) ≤ ε := by
+      simpa [Metric.closedBall] using hzball'
+    have hzline : z ∈ line[ℝ, u, v] := by
+      simpa [affineSpan_segment_eq_line (u := u) (v := v)] using hzspan
+    have hzline' : (z -ᵥ u) +ᵥ u ∈ line[ℝ, u, v] := by
+      simpa using hzline
+    rcases
+        (vadd_left_mem_affineSpan_pair (k := ℝ) (p₁ := u) (p₂ := v) (v := z -ᵥ u)).1 hzline' with
+      ⟨r, hr⟩
+    have hz_eq : AffineMap.lineMap u v r = z := by
+      have hr' : r • (v - u) = z - u := by
+        simpa [vsub_eq_sub] using hr
+      have hz' : r • (v - u) + u = z := by
+        calc
+          r • (v - u) + u = (z - u) + u := by simp [hr']
+          _ = z := by
+            exact sub_add_cancel z u
+      simpa [AffineMap.lineMap_apply_module'] using hz'
+    have hdist' : dist r t * dist u v ≤ ε := by
+      have hdist'' : dist (AffineMap.lineMap u v r) (AffineMap.lineMap u v t) ≤ ε := by
+        simpa [hz_eq] using hdist
+      simpa [dist_lineMap_lineMap] using hdist''
+    have hε' : ε = (m / 2) * dist u v := by
+      simp [ε, mul_div_right_comm]
+    have hdist' : dist r t * dist u v ≤ (m / 2) * dist u v := by
+      simpa [hε'] using hdist'
+    have hdist_rt : dist r t ≤ m / 2 := by
+      have hdistuv : 0 < dist u v := (dist_pos.mpr huv)
+      exact (le_of_mul_le_mul_right hdist' hdistuv)
+    have hrIcc : r ∈ Set.Icc (t - m / 2) (t + m / 2) := by
+      have hclosed : r ∈ Metric.closedBall t (m / 2) := by
+        simpa [Metric.closedBall] using hdist_rt
+      simpa [Real.closedBall_eq_Icc] using hclosed
+    have hlow : 0 ≤ t - m / 2 := by
+      have hm_le : m ≤ t := min_le_left _ _
+      nlinarith [hm_le, ht0]
+    have hhigh : t + m / 2 ≤ 1 := by
+      have hm_le : m ≤ 1 - t := min_le_right _ _
+      nlinarith [hm_le, ht1]
+    have hrIcc01 : r ∈ Set.Icc (0 : ℝ) 1 := by
+      refine ⟨?_, ?_⟩
+      · exact le_trans hlow hrIcc.1
+      · exact le_trans hrIcc.2 hhigh
+    have hzmem : z ∈ AffineMap.lineMap u v '' Set.Icc (0 : ℝ) 1 := by
+      exact ⟨r, hrIcc01, hz_eq⟩
+    simpa [segment_eq_image_lineMap] using hzmem
+
+/-- From a segment whose relative interior contains `x,y`, build a relatively open convex subset. -/
+private lemma dir2_implies_dir1_take_D_eq_ri_segment {n : ℕ}
+    {C : Set (EuclideanSpace ℝ (Fin n))} {x y u v : EuclideanSpace ℝ (Fin n)}
+    (hsegC : segment ℝ u v ⊆ C)
+    (hxri : x ∈ euclideanRelativeInterior n (segment ℝ u v))
+    (hyri : y ∈ euclideanRelativeInterior n (segment ℝ u v)) :
+    ∃ D : Set (EuclideanSpace ℝ (Fin n)),
+      D ⊆ C ∧ Convex ℝ D ∧ euclideanRelativelyOpen n D ∧ x ∈ D ∧ y ∈ D := by
+  classical
+  refine ⟨euclideanRelativeInterior n (segment ℝ u v), ?_, ?_, ?_, ?_, ?_⟩
+  · exact Set.Subset.trans (euclideanRelativeInterior_subset_closure n (segment ℝ u v)).1 hsegC
+  · exact convex_euclideanRelativeInterior n (segment ℝ u v) (convex_segment (𝕜 := ℝ) u v)
+  ·
+    have hri :
+        euclideanRelativeInterior n (euclideanRelativeInterior n (segment ℝ u v)) =
+          euclideanRelativeInterior n (segment ℝ u v) :=
+      (euclidean_closure_closure_eq_and_relativeInterior_relativeInterior_eq n (segment ℝ u v)).2
+    simp [euclideanRelativelyOpen, hri]
+  · exact hxri
+  · exact hyri
+
+/-- From a relatively open convex `D`, extend past `x` and `y` to get a segment in `C`. -/
+private lemma dir1_implies_dir2_extend_past_x_and_y {n : ℕ}
+    {C D : Set (EuclideanSpace ℝ (Fin n))} {x y : EuclideanSpace ℝ (Fin n)}
+    (hDC : D ⊆ C) (hDconv : Convex ℝ D) (hDopen : euclideanRelativelyOpen n D)
+    (hxD : x ∈ D) (hyD : y ∈ D) (hxy : x ≠ y) :
+    ∃ u v : EuclideanSpace ℝ (Fin n),
+      u ≠ v ∧
+        segment ℝ u v ⊆ C ∧
+          x ∈ euclideanRelativeInterior n (segment ℝ u v) ∧
+            y ∈ euclideanRelativeInterior n (segment ℝ u v) := by
+  have hxri : x ∈ euclideanRelativeInterior n D := by
+    rw [hDopen]
+    exact hxD
+  have hyri : y ∈ euclideanRelativeInterior n D := by
+    rw [hDopen]
+    exact hyD
+  rcases
+      exists_mem_openSegment_of_mem_euclideanRelativeInterior (z := x) (x := y) hxri hyD
+        (by simpa [eq_comm] using hxy) with ⟨u, huD, hxyu⟩
+  rcases
+      exists_mem_openSegment_of_mem_euclideanRelativeInterior (z := y) (x := x) hyri hxD hxy with
+    ⟨v, hvD, hyxv⟩
+  rcases openSegment_of_two_between_relations hxyu hyxv with ⟨hxuv, hyuv⟩
+  have huv : u ≠ v := by
+    intro huv
+    subst huv
+    rcases (openSegment_eq_image_lineMap (𝕜 := ℝ) u u ▸ hxuv) with ⟨t, ht, htdef⟩
+    rcases (openSegment_eq_image_lineMap (𝕜 := ℝ) u u ▸ hyuv) with ⟨s, hs, hsdef⟩
+    have hx' : x = u := by
+      simpa [AffineMap.lineMap_apply_module] using htdef.symm
+    have hy' : y = u := by
+      simpa [AffineMap.lineMap_apply_module] using hsdef.symm
+    exact hxy (by simp [hx', hy'])
+  have hsegD : segment ℝ u v ⊆ D := hDconv.segment_subset huD hvD
+  have hsegC : segment ℝ u v ⊆ C := Set.Subset.trans hsegD hDC
+  have hxri' : x ∈ euclideanRelativeInterior n (segment ℝ u v) :=
+    openSegment_subset_euclideanRelativeInterior_segment (huv := huv) hxuv
+  have hyri' : y ∈ euclideanRelativeInterior n (segment ℝ u v) :=
+    openSegment_subset_euclideanRelativeInterior_segment (huv := huv) hyuv
+  exact ⟨u, v, huv, hsegC, hxri', hyri'⟩
+
+/-- Two distinct points belong to a common relatively open convex subset of `C` if and only if
+they both belong to the relative interior of a nondegenerate segment contained in `C`. -/
+theorem EuclideanRelativeInterior.exists_relativelyOpenConvex_iff_segment {n : ℕ}
+    {C : Set (EuclideanSpace ℝ (Fin n))} {x y : EuclideanSpace ℝ (Fin n)} (hxy : x ≠ y) :
+    (∃ D : Set (EuclideanSpace ℝ (Fin n)),
+        D ⊆ C ∧ Convex ℝ D ∧ euclideanRelativelyOpen n D ∧ x ∈ D ∧ y ∈ D) ↔
+      (∃ u v : EuclideanSpace ℝ (Fin n),
+        u ≠ v ∧
+          segment ℝ u v ⊆ C ∧
+            x ∈ euclideanRelativeInterior n (segment ℝ u v) ∧
+              y ∈ euclideanRelativeInterior n (segment ℝ u v)) := by
+  constructor
+  · rintro ⟨D, hDC, hDconv, hDopen, hxD, hyD⟩
+    exact dir1_implies_dir2_extend_past_x_and_y (C := C) (D := D) hDC hDconv hDopen hxD hyD hxy
+  · rintro ⟨u, v, _huv, hsegC, hxri, hyri⟩
+    exact dir2_implies_dir1_take_D_eq_ri_segment (C := C) (x := x) (y := y) hsegC hxri hyri
+
+/-- At a relative interior point, a single positive step along either sign of an affine-span
+direction stays in the set. -/
+lemma exists_add_sub_mem_of_mem_ri_of_mem_direction {n : ℕ}
+    {C : Set (EuclideanSpace ℝ (Fin n))} {x v : EuclideanSpace ℝ (Fin n)}
+    (hx : x ∈ euclideanRelativeInterior n C)
+    (hv : v ∈ (affineSpan ℝ C).direction) :
+    ∃ ε : ℝ, 0 < ε ∧ x + ε • v ∈ C ∧ x - ε • v ∈ C := by
+  rcases hx with ⟨hx_aff, ε, hε, hsub⟩
+  set δ : ℝ := ε / (‖v‖ + 1)
+  have hden : 0 < ‖v‖ + 1 := by linarith [norm_nonneg v]
+  have hδpos : 0 < δ := by exact div_pos hε hden
+  have hδnonneg : 0 ≤ δ := le_of_lt hδpos
+  have hnorm : ‖δ • v‖ ≤ ε := by
+    have hnorm_le : ‖v‖ ≤ ‖v‖ + 1 := by linarith [norm_nonneg v]
+    have hmul : δ * ‖v‖ ≤ δ * (‖v‖ + 1) :=
+      mul_le_mul_of_nonneg_left hnorm_le hδnonneg
+    have hδmul : δ * (‖v‖ + 1) = ε := by
+      have hden_ne : ‖v‖ + 1 ≠ 0 := by linarith [norm_nonneg v]
+      calc
+        δ * (‖v‖ + 1) = (ε / (‖v‖ + 1)) * (‖v‖ + 1) := by simp [δ]
+        _ = ε := by field_simp [hden_ne]
+    calc
+      ‖δ • v‖ = δ * ‖v‖ := by
+        simp [norm_smul, Real.norm_eq_abs, abs_of_nonneg hδnonneg]
+      _ ≤ δ * (‖v‖ + 1) := hmul
+      _ = ε := hδmul
+  have hnorm_neg : ‖(-δ) • v‖ ≤ ε := by
+    simpa [neg_smul, Real.norm_eq_abs, abs_of_nonneg hδnonneg] using hnorm
+  have hvball : δ • v ∈ ε • euclideanUnitBall n :=
+    mem_smul_unitBall_of_norm_le hε hnorm
+  have hvball_neg : (-δ) • v ∈ ε • euclideanUnitBall n :=
+    mem_smul_unitBall_of_norm_le hε hnorm_neg
+  have hxplus_aff : x + δ • v ∈ affineSpan ℝ C := by
+    have hdir : δ • v ∈ (affineSpan ℝ C).direction :=
+      (affineSpan ℝ C).direction.smul_mem δ hv
+    have hx' :
+        (δ • v) +ᵥ x ∈ affineSpan ℝ C :=
+      AffineSubspace.vadd_mem_of_mem_direction (s := affineSpan ℝ C) hdir hx_aff
+    simpa [vadd_eq_add, add_comm] using hx'
+  have hxminus_aff : x - δ • v ∈ affineSpan ℝ C := by
+    have hdir : (-δ) • v ∈ (affineSpan ℝ C).direction :=
+      (affineSpan ℝ C).direction.smul_mem (-δ) hv
+    have hx' :
+        ((-δ) • v) +ᵥ x ∈ affineSpan ℝ C :=
+      AffineSubspace.vadd_mem_of_mem_direction (s := affineSpan ℝ C) hdir hx_aff
+    simpa [vadd_eq_add, add_comm, sub_eq_add_neg] using hx'
+  have hxplus_mem :
+      x + δ • v ∈ (fun y => x + y) '' (ε • euclideanUnitBall n) :=
+    ⟨δ • v, hvball, by simp⟩
+  have hxminus_mem :
+      x - δ • v ∈ (fun y => x + y) '' (ε • euclideanUnitBall n) := by
+    refine ⟨(-δ) • v, hvball_neg, ?_⟩
+    simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+  have hxplus : x + δ • v ∈ C := hsub ⟨hxplus_mem, hxplus_aff⟩
+  have hxminus : x - δ • v ∈ C := hsub ⟨hxminus_mem, hxminus_aff⟩
+  exact ⟨δ, hδpos, hxplus, hxminus⟩

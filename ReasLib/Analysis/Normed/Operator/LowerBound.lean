@@ -6,7 +6,7 @@ Authors: Chenyi Li, Wanli Ma, Zichen Wang
 
 module
 
-public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 
@@ -28,6 +28,18 @@ bound of `γ₀ / 2` under a perturbation of operator norm at most `γ₀ / 2`.
 public section
 
 namespace ContinuousLinearMap
+
+/-- An invertible continuous linear map controls the norm of a vector by the norm of
+its image times the operator norm of the inverse. -/
+theorem norm_le_norm_inverse_mul_norm_apply
+    {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    (A : E →L[𝕜] F) (hA : A.IsInvertible) (z : E) :
+    ‖z‖ ≤ ‖A.inverse‖ * ‖A z‖ := by
+  calc
+    ‖z‖ = ‖A.inverse (A z)‖ := by rw [hA.inverse_apply_self]
+    _ ≤ ‖A.inverse‖ * ‖A z‖ := A.inverse.le_opNorm (A z)
 
 variable {Point Multiplier : Type*}
 variable [NormedAddCommGroup Point] [NormedSpace ℝ Point]
@@ -60,3 +72,29 @@ lemma half_mul_norm_le_of_norm_sub_le
   nlinarith only [hT y, hpert, htri, hγ0_pos]
 
 end ContinuousLinearMap
+
+namespace ContinuousLinearEquiv
+
+/-- The reciprocal of the inverse operator norm gives a lower norm bound for a
+continuous linear equivalence between real normed spaces. -/
+lemma inv_norm_symm_mul_norm_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : E ≃L[ℝ] F)
+    (z : E) :
+    (1 / ‖(A.symm : F →L[ℝ] E)‖) * ‖z‖ ≤ ‖A z‖ := by
+  -- Rewrite `z` through `A.symm (A z)` and then divide the operator-norm estimate by
+  -- `‖A.symm‖`.
+  rcases A.subsingleton_or_norm_symm_pos with hsub | hsymm_pos
+  · have hz : z = 0 := hsub.elim z 0
+    simp [hz]
+  · have hbound : ‖z‖ ≤ ‖(A.symm : F →L[ℝ] E)‖ * ‖A z‖ := by
+      calc
+        ‖z‖ = ‖(A.symm : F →L[ℝ] E) (A z)‖ := by
+          simpa using congrArg norm (A.symm_apply_apply z)
+        _ ≤ ‖(A.symm : F →L[ℝ] E)‖ * ‖A z‖ := (A.symm : F →L[ℝ] E).le_opNorm (A z)
+    have hdiv : ‖z‖ / ‖(A.symm : F →L[ℝ] E)‖ ≤ ‖A z‖ := by
+      exact (div_le_iff₀ hsymm_pos).2 (by simpa [mul_comm] using hbound)
+    simpa [one_div, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hdiv
+
+end ContinuousLinearEquiv

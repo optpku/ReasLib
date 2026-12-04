@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.ContinuousOn
 
 /-!
 # Continuity on neighborhoods and subspaces
@@ -94,3 +94,26 @@ theorem ContinuousAt.restrict_domain
     (E : Set X) {x : E} (hf : ContinuousAt f (x : X)) :
     ContinuousAt (E.domRestrict f) x :=
   hf.comp continuousAt_subtype_val
+
+/-- If f ∘ A is continuous on s and A has a continuous left inverse, then f is
+continuous on A '' s. -/
+lemma ContinuousOn.of_comp_leftInverse {α β γ : Type*} [TopologicalSpace α]
+    [TopologicalSpace β] [TopologicalSpace γ]
+    {A : α → β} {g : β → α} {f : β → γ} {s : Set α} {t : Set β}
+    (hcont : ContinuousOn (fun x => f (A x)) s)
+    (hleft : Function.LeftInverse g A)
+    (ht : t = A '' s)
+    (hg : Continuous g) :
+    ContinuousOn f t := by
+  have hmaps : Set.MapsTo g t s := by
+    intro y hy
+    rcases (by simpa [ht] using hy) with ⟨x, hx, rfl⟩
+    simpa [hleft x] using hx
+  have hcomp :
+      ContinuousOn (fun y => f (A (g y))) t :=
+    hcont.comp (s := t) hg.continuousOn hmaps
+  have hEq : Set.EqOn (fun y => f (A (g y))) f t := by
+    intro y hy
+    rcases (by simpa [ht] using hy) with ⟨x, hx, rfl⟩
+    simp [hleft x]
+  exact hcomp.congr hEq.symm

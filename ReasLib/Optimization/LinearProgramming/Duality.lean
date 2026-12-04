@@ -1202,4 +1202,25 @@ public theorem complementary_slackness
         uStar ⬝ᵥ b = c ⬝ᵥ xStar := hvalue.symm
         _ ≤ u ⬝ᵥ b := weak_duality_feasible_pair A b c hx hu'
 
+/-- For a finite real linear program with a nonempty dual feasible region, the primal objective
+supremum equals the dual objective infimum. If the primal region is empty, both real extrema
+are zero by the conventions for an empty supremum and an unbounded-below infimum. -/
+public theorem primalSup_eq_dualInf_of_dualNonempty
+    {r d : ℕ}
+    (A : Matrix (Fin r) (Fin d) ℝ)
+    (rhs : Fin r → ℝ)
+    (obj : Fin d → ℝ)
+    (hDual : (dual_feasible_region A obj).Nonempty) :
+    sSup (primal_objective_values A rhs obj) =
+      sInf (dual_objective_values A rhs obj) := by
+  by_cases hPrimal : (primal_feasible_region A rhs).Nonempty
+  · exact (linear_programming_strong_duality_iff A rhs obj).mp
+      (linear_programming_duality_optimal_value_eq A rhs obj) hPrimal hDual
+  · have hPrimalEmpty : primal_feasible_region A rhs = ∅ :=
+      Set.not_nonempty_iff_eq_empty.mp hPrimal
+    have hDualUnbounded : ¬ BddBelow (dual_objective_values A rhs obj) :=
+      dual_objective_values_not_bddBelow_of_primal_empty A rhs obj hPrimal hDual
+    rw [primal_objective_values, hPrimalEmpty, Set.image_empty, Real.sSup_empty,
+      Real.sInf_of_not_bddBelow hDualUnbounded]
+
 end LinearProgramming

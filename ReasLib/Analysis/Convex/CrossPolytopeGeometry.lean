@@ -26,7 +26,7 @@ public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix Pointwise
 
 namespace CrossPolytope
 
@@ -1536,5 +1536,111 @@ theorem dotProduct_valueSet_eq_signedSimplex {m : ℕ} (t : Fin (Nat.succ m) →
   · rintro ⟨u1, u2, hu1, hu2, hsum, rfl⟩
     refine ⟨fun j => u1 j - u2 j, ?_, rfl⟩
     exact sum_abs_sub_le_one_of_simplex_split hu1 hu2 hsum
+
+/-- Joining the positive and negative simplices gives the octahedron. -/
+lemma convexHull_neg_stdSimplex_union_eq_octahedron {r : ℕ} (hr : 0 < r) :
+    convexHull ℝ
+        (((fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r)) ∪
+          stdSimplex ℝ (Fin r)) =
+      octahedron r := by
+  let V : Set (Fin r → ℝ) := Set.range (fun i : Fin r ↦ Pi.single i (1 : ℝ))
+  have hsimplex : convexHull ℝ V = stdSimplex ℝ (Fin r) := by
+    exact convexHull_rangle_single_eq_stdSimplex ℝ (Fin r)
+  have hneg :
+      convexHull ℝ ((fun z : Fin r → ℝ ↦ -z) '' V) =
+        (fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r) := by
+    -- Transport the simplex hull through negation once, before joining the two sides.
+    simpa only [← Set.image_neg_eq_neg, hsimplex] using (convexHull_neg (𝕜 := ℝ) V)
+  calc
+    convexHull ℝ
+          (((fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r)) ∪
+            stdSimplex ℝ (Fin r)) =
+        convexHull ℝ
+          (convexHull ℝ ((fun z : Fin r → ℝ ↦ -z) '' V) ∪ convexHull ℝ V) := by
+            rw [hneg, hsimplex]
+    _ = convexHull ℝ (((fun z : Fin r → ℝ ↦ -z) '' V) ∪ V) := by
+          rw [convexHull_convexHull_union_left, convexHull_convexHull_union_right]
+    _ = octahedron r := by
+          rw [octahedron_eq_convexHull_vertices hr]
+          congr 1
+          ext x
+          constructor
+          · rintro (⟨y, ⟨i, rfl⟩, rfl⟩ | hxV)
+            · exact Or.inr ⟨i, rfl⟩
+            · exact Or.inl hxV
+          · rintro (hxV | ⟨i, rfl⟩)
+            · exact Or.inr hxV
+            · exact Or.inl ⟨Pi.single i (1 : ℝ), ⟨i, rfl⟩, rfl⟩
+
+/-- Different sign patterns cut out different signed facets of the
+octahedron. -/
+lemma signedFace_injective {r : ℕ} :
+    Function.Injective (fun S : Finset (Fin r) ↦ octahedron_signed_face r S) := by
+  classical
+  intro S T hST
+  by_cases hEq : S = T
+  · exact hEq
+  have hdiff :
+      ∃ i : Fin r, (i ∈ S ∧ i ∉ T) ∨ (i ∈ T ∧ i ∉ S) := by
+    by_contra hNoDiff
+    apply hEq
+    ext i
+    constructor
+    · intro hiS
+      by_contra hiT
+      exact hNoDiff ⟨i, Or.inl ⟨hiS, hiT⟩⟩
+    · intro hiT
+      by_contra hiS
+      exact hNoDiff ⟨i, Or.inr ⟨hiT, hiS⟩⟩
+  rcases hdiff with ⟨i, hiST | hiTS⟩
+  · have hmemS :
+        octahedron_signed_vertex S i ∈ octahedron_signed_face r S :=
+      octahedron_signed_vertex_mem_face S i
+    have hmemT :
+        octahedron_signed_vertex S i ∈ octahedron_signed_face r T := by
+      simpa [hST] using hmemS
+    rw [mem_octahedron_signed_face_iff] at hmemT
+    -- The sign-compatible vertex for `S` violates the `T`-face equality once `i` changes sign.
+    have hsum :
+        signed_coordinate_sum T (octahedron_signed_vertex S i) = -1 := by
+      simp [octahedron_signed_vertex, signed_coordinate_sum, hiST.1, hiST.2]
+    linarith [hmemT.2]
+  · have hmemT :
+        octahedron_signed_vertex T i ∈ octahedron_signed_face r T :=
+      octahedron_signed_vertex_mem_face T i
+    have hmemS :
+        octahedron_signed_vertex T i ∈ octahedron_signed_face r S := by
+      simpa [hST] using hmemT
+    rw [mem_octahedron_signed_face_iff] at hmemS
+    -- Swapping the roles of `S` and `T` gives the same separating witness.
+    have hsum :
+        signed_coordinate_sum S (octahedron_signed_vertex T i) = -1 := by
+      simp [octahedron_signed_vertex, signed_coordinate_sum, hiTS.1, hiTS.2]
+    linarith [hmemS.2]
+
+/-- The signed-facet family gives at least `2^r` facets of the
+`r`-dimensional octahedron. -/
+lemma facetCount_lowerBound {r : ℕ} (hr : 0 < r) :
+    ((2 ^ r : ℕ) : ℕ∞) ≤
+      {F : Set (Fin r → ℝ) | IsFacetOf (octahedron r) F}.encard := by
+  classical
+  let signedFace : Finset (Fin r) → Set (Fin r → ℝ) := fun S ↦ octahedron_signed_face r S
+  have hsignedFace_inj :
+      Set.InjOn signedFace (Set.univ : Set (Finset (Fin r))) := by
+    intro S _ T _ hEq
+    exact signedFace_injective hEq
+  have hsignedFace_subset :
+      signedFace '' (Set.univ : Set (Finset (Fin r))) ⊆
+        {F : Set (Fin r → ℝ) | IsFacetOf (octahedron r) F} := by
+    rintro F ⟨S, -, rfl⟩
+    -- Every signed equality face is already a facet of the octahedron.
+    exact octahedron_signed_face_isFacetOf hr S
+  calc
+    ((2 ^ r : ℕ) : ℕ∞) = (Set.univ : Set (Finset (Fin r))).encard := by
+          simp
+    _ = (signedFace '' (Set.univ : Set (Finset (Fin r)))).encard := by
+          simpa [signedFace] using hsignedFace_inj.encard_image.symm
+    _ ≤ {F : Set (Fin r → ℝ) | IsFacetOf (octahedron r) F}.encard :=
+          Set.encard_mono hsignedFace_subset
 
 end CrossPolytope

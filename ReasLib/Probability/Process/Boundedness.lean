@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.Probability.Process.Stopping
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 
@@ -28,7 +29,7 @@ continuous path before a fixed horizon makes it bounded.
 
 @[expose] public section
 
-open MeasureTheory
+open Filter MeasureTheory
 open scoped ENNReal NNReal
 
 namespace ProbabilityTheory
@@ -127,6 +128,54 @@ lemma integrable_at_time_of_boundedInTimeAe
   filter_upwards [hC] with ω hω
   simpa [Real.norm_eq_abs] using hω u
 
+variable {μ : Measure Ω}
+
+/-- A deterministic bound on every path gives a time-uniform almost-sure bound. -/
+lemma boundedInTimeAe_of_boundedProcess
+    {X : NNReal → Ω → ℝ} (hbounded : IsBoundedProcess X) :
+    BoundedInTimeAe μ X := by
+  rcases hbounded with ⟨C, _, hC⟩
+  exact ⟨C, Filter.Eventually.of_forall fun ω t ↦ hC t ω⟩
+
+/-- Over a finite measure, deterministically bounded time slices that are almost everywhere
+strongly measurable form a uniformly integrable family. -/
+lemma uniformIntegrable_of_boundedProcess
+    [IsFiniteMeasure μ] {X : NNReal → Ω → ℝ} (hX_meas : ∀ t : NNReal, AEStronglyMeasurable (X t) μ)
+    (hbounded : IsBoundedProcess X) :
+    UniformIntegrable X 1 μ := by
+  rcases hbounded with ⟨C, _, hC⟩
+  let g : Ω → ℝ := fun _ ↦ C
+  have hg : Integrable g μ := integrable_const C
+  have hdom : ∀ t : NNReal, ∀ᵐ ω ∂μ, |X t ω| ≤ g ω := by
+    intro t
+    exact Filter.Eventually.of_forall fun ω ↦ hC t ω
+  have hconst : UniformIntegrable (fun _ : NNReal ↦ g) 1 μ :=
+    uniformIntegrable_const le_rfl (by simp) (memLp_one_iff_integrable.2 hg)
+  refine ⟨hX_meas, ?_, ?_⟩
+  · intro ε hε
+    obtain ⟨δ, hδ, hδ_bound⟩ := hconst.2.1 hε
+    refine ⟨δ, hδ, fun t s hs hμs ↦ ?_⟩
+    refine (eLpNorm_mono_ae ?_).trans (hδ_bound t s hs hμs)
+    filter_upwards [hdom t] with ω hω
+    by_cases hmem : ω ∈ s
+    · simpa [Set.indicator_of_mem, hmem, Real.norm_eq_abs] using (show |X t ω| ≤ |g ω| from hω.trans (le_abs_self _))
+    · simp [Set.indicator_of_notMem, hmem]
+  · rcases hconst.2.2 with ⟨K, hK⟩
+    refine ⟨K, fun t ↦ ?_⟩
+    exact (eLpNorm_mono_ae ((hdom t).mono fun ω hω ↦ by
+      simpa only [Real.norm_eq_abs] using hω.trans (le_abs_self _))).trans (hK t)
+
 end
+
+/-- Stopping preserves a deterministic bound on every path at all times. -/
+lemma isBoundedProcess_stoppedProcess
+    {X : NNReal → Ω → ℝ} (hbounded : IsBoundedProcess X) {σ : Ω → ENNReal} :
+    IsBoundedProcess (stoppedProcess X σ) := by
+  rcases hbounded with ⟨C, hC_nonneg, hC⟩
+  refine ⟨C, hC_nonneg, ?_⟩
+  intro t ω
+  -- Proof comment: a stopped value is the original process at the clipped time
+  -- `min t σ(ω)`.
+  exact hC ((min (t : ENNReal) (σ ω)).untopA) ω
 
 end ProbabilityTheory

@@ -32,24 +32,23 @@ universe u v
 
 variable {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder β]
 
-/-- A function `f` has a strict local minimum at `a` if `a` is a local minimizer and
-`f a < f x` eventually holds on the punctured neighborhood `𝓝[≠] a`. -/
+/-- A function `f` has a strict local minimum at `a` when `f a < f x` eventually
+holds on the punctured neighborhood `𝓝[≠] a`. -/
 @[expose] def IsStrictLocalMin (f : α → β) (a : α) : Prop :=
-  IsLocalMin f a ∧ ∀ᶠ x in 𝓝[≠] a, f a < f x
+  ∀ᶠ x in 𝓝[≠] a, f a < f x
 
 namespace IsStrictLocalMin
 
 /-- A strict local minimizer is, in particular, a local minimizer. -/
 theorem isLocalMin {f : α → β} {a : α} (h : IsStrictLocalMin f a) :
     IsLocalMin f a := by
-  -- Unpack the first component of the defining conjunction.
-  exact h.1
+  rw [IsLocalMin, ← nhdsNE_sup_pure]
+  exact Filter.mem_sup.2 ⟨h.mono (fun _ hx ↦ le_of_lt hx), by simp⟩
 
 /-- A strict local minimizer satisfies a strict inequality on a punctured neighborhood. -/
 theorem eventually_lt {f : α → β} {a : α} (h : IsStrictLocalMin f a) :
     ∀ᶠ x in 𝓝[≠] a, f a < f x := by
-  -- Unpack the punctured-neighborhood part of the definition.
-  exact h.2
+  exact h
 
 end IsStrictLocalMin
 
@@ -57,7 +56,11 @@ end IsStrictLocalMin
 minimizer and `f a < f x` eventually holds on the punctured neighborhood `𝓝[≠] a`. -/
 theorem isStrictLocalMin_iff (f : α → β) (a : α) :
     IsStrictLocalMin f a ↔ IsLocalMin f a ∧ ∀ᶠ x in 𝓝[≠] a, f a < f x := by
-  -- This is exactly the definition unfolded once.
-  rfl
+  exact ⟨fun h ↦ ⟨h.isLocalMin, h.eventually_lt⟩, And.right⟩
+
+/-- Strict local minimality is equivalent to strict inequality on the punctured neighborhood. -/
+theorem isStrictLocalMin_iff_eventually_lt (f : α → β) (a : α) :
+    IsStrictLocalMin f a ↔ ∀ᶠ x in 𝓝[≠] a, f a < f x :=
+  Iff.rfl
 
 end ReasLib

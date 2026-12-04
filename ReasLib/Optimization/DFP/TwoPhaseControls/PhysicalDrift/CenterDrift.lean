@@ -24,6 +24,10 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.CenterResidualKernel
+import ReasLib.LinearAlgebra.Matrix.RealSymmetric2.Eigenframe
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 /-!
 # Quadratic drift of the two-leg center displacement
@@ -49,7 +53,7 @@ namespace DFP.TwoLeg.Mixed
 
 /-- The first oriented raw frame is orthogonal throughout the punctured normalized
     projection domain. -/
-private lemma mixedRawFirstFrame_mul_transpose_of_projectionDomain
+lemma mixedRawFirstFrame_mul_transpose_of_projectionDomain
     (θ : ℝ × ℝ × ℝ) (r : ℝ) (hdomain : mixedRawProjectionDomain θ r) :
     let H₀ : Matrix (Fin 2) (Fin 2) ℝ :=
       Matrix.diagonal ![(input θ r).2.2 * (input θ r).2.1 * r ^ 2,
@@ -176,7 +180,7 @@ lemma mixedCenterBracket_zero (θ : ℝ × ℝ × ℝ) :
 
 /-- The explicit second-leg denominator is positive on the punctured projection
     domain, by the abstract secant-step preconditioned energy. -/
-private lemma mixedSecondDisplacement_denominator_pos
+lemma MixedRaw.secondDenominator_pos
     {θ : ℝ × ℝ × ℝ} {r : ℝ}
     (hdomain : mixedRawProjectionDomain θ r) :
     0 < r * (independentRadiusFirstSpectral (θ, r)).1 *
@@ -231,7 +235,7 @@ private lemma mixedSecondDisplacement_denominator_pos
 
 /-- The physical first raw step has the canonical diagonal representation, up to
     the global orientation sign selected by the updated gradient. -/
-private lemma mixedRawFirstCanonicalFrameData
+lemma mixedRawFirstCanonicalFrameData
     (θ : ℝ × ℝ × ℝ) (r : ℝ)
     (hdomain : mixedRawProjectionDomain θ r) :
     let L := (independentRadiusFirstSpectral (θ, r)).1
@@ -393,7 +397,7 @@ private lemma mixedRawFirstCanonicalFrameData
 
 /-- The physical second displacement follows the same canonical formula, with the
     first-frame orientation determining whether both signs are negated. -/
-private lemma mixedRawSecondDisplacement_eq_signedCanonical
+lemma mixedRawSecondDisplacement_eq_signedCanonical
     (θ : ℝ × ℝ × ℝ) (r : ℝ)
     (hdomain : mixedRawProjectionDomain θ r) :
     let L := (independentRadiusFirstSpectral (θ, r)).1
@@ -416,7 +420,7 @@ private lemma mixedRawSecondDisplacement_eq_signedCanonical
   dsimp only at hfirst ⊢
   rcases hdomain with ⟨hr, hθ, hp, hh, hL, hH, hQ⟩
   rcases hfirst with ⟨hframe, hdiag, hgrad⟩ | ⟨hframe, hdiag, hgrad⟩
-  · have hβpos := mixedSecondDisplacement_denominator_pos
+  · have hβpos := MixedRaw.secondDenominator_pos
       (θ := θ) (r := r) ⟨hr, hθ, hp, hh, hL, hH, hQ⟩
     have hβne :
         r * (independentRadiusFirstSpectral (θ, r)).1 *
@@ -460,7 +464,7 @@ private lemma mixedRawSecondDisplacement_eq_signedCanonical
       (independentRadiusFirstGradient (θ, r)).2 1 (input θ r)
       hmetricSecond hgradientSecond hden
     exact Or.inl ⟨hframe, by simpa only [one_smul] using hdisp⟩
-  · have hβpos := mixedSecondDisplacement_denominator_pos
+  · have hβpos := MixedRaw.secondDenominator_pos
       (θ := θ) (r := r) ⟨hr, hθ, hp, hh, hL, hH, hQ⟩
     have hβne :
         r * (independentRadiusFirstSpectral (θ, r)).1 *
@@ -522,7 +526,7 @@ private lemma mixedRawSecondDisplacement_eq_signedCanonical
 
 /-- A zero-radius or punctured projection point admits a raw-frame bracket
     certificate whose bracket is the canonical mixed center bracket. -/
-private lemma mixedRawBracketCertificate_of_projectionTube
+lemma mixedRawBracketCertificate_of_projectionTube
     (θ : ℝ × ℝ × ℝ) (r : ℝ)
     (hbranch : r = 0 ∨ mixedRawProjectionDomain θ r) :
     ∃ certificate : CenterRaw.BracketCertificate θ.1 r (input θ r),
@@ -639,7 +643,7 @@ private lemma mixedRawBracketCertificate_of_projectionTube
       exact hbracket
 
 /-- The explicit mixed bracket is definitionally the canonical weighted bracket. -/
-private lemma mixedCenterBracket_eq_canonicalCenterBracket
+lemma mixedCenterBracket_eq_canonicalCenterBracket
     (θ : ℝ × ℝ × ℝ) (r : ℝ) :
     mixedCenterBracket θ r = canonicalCenterBracket θ r := by
   unfold mixedCenterBracket canonicalCenterBracket canonicalFirstFrame
@@ -651,199 +655,494 @@ private lemma mixedCenterBracket_eq_canonicalCenterBracket
     CenterRaw.secondNormalizedDisplacement,
     input]
 
-/-- The zero-filled mixed cubic quotient of the physical center residual is uniformly
-    bounded on a common parameter-radius tube. -/
-private lemma mixedCenterResidual_zeroFilledQuotient_uniformBound
-    (β B : ℝ) (_hβ : 0 < β) (hβ_small : β < 1 / 4) (hB : 0 ≤ B) :
-    let Q : (ℝ × ℝ × ℝ) → ℝ → ℝ := fun θ r ↦
-      if θ.1 * r ^ (3 : ℕ) = 0 then 0 else
-        ((observableMap θ.1 (input θ r)).fullCenterDisplacement 0 -
-          centerDriftCoefficient θ * r ^ 2) / (θ.1 * r ^ (3 : ℕ))
-    ∃ δ > 0, ∃ C > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ, |r| < δ →
-      ‖Q θ r‖ ≤ C := by
-  dsimp only
-  let K : Set (ℝ × ℝ × ℝ) := parameterSet β B
-  have hK : IsCompact K := by
-    exact parameterSet_isCompact β B
-  have hWregular : ∀ θ, θ ∈ K →
-      ContDiffAt ℝ 3 (Function.uncurry mixedCenterBracket) (θ, 0) := by
-    intro θ hθ
-    have hm := independentRadiusFirstMetricTriple_analyticAt θ
-    have hframe (i j : Fin 2) : AnalyticAt ℝ
+/-- The joint mixed center-bracket evaluator is equal
+to the joint canonical normal form, with the product coordinates preserved. -/
+theorem mixedCenterBracket_uncurry_eq_canonicalCenterBracket :
+    Function.uncurry mixedCenterBracket =
+      Function.uncurry canonicalCenterBracket := by
+  funext z
+  exact mixedCenterBracket_eq_canonicalCenterBracket z.1 z.2
+
+/-- The canonical quadratic germ transports to the
+mixed center bracket without changing either radius coefficient. -/
+theorem mixedCenterBracket_quadraticGerm
+    (θ : ℝ × ℝ × ℝ) :
+    HasQuadraticGerm (mixedCenterBracket θ) 0
+      (centerBracketCoefficient θ)
+      (canonicalCenterBracketQuadraticCoeff θ
+        (centerSecondDisplacementScaleLinearCoeff θ)
+        (centerSecondDisplacementScaleQuadraticCoeff θ)) := by
+  have hbracket : mixedCenterBracket θ = canonicalCenterBracket θ := by
+    funext r
+    exact mixedCenterBracket_eq_canonicalCenterBracket θ r
+  rw [hbracket]
+  exact canonicalCenterBracket_quadraticGerm_of_centerScale θ
+
+/-- Joint `C³` regularity of the canonical bracket
+transfers to the mixed bracket through the public normal-form equality. -/
+theorem mixedCenterBracket_contDiffAt_of_canonical
+    {z₀ : (ℝ × ℝ × ℝ) × ℝ}
+    (hregular : ContDiffAt ℝ 3
+      (Function.uncurry canonicalCenterBracket) z₀) :
+    ContDiffAt ℝ 3 (Function.uncurry mixedCenterBracket) z₀ := by
+  rw [mixedCenterBracket_uncurry_eq_canonicalCenterBracket]
+  exact hregular
+
+/-- The mixed bracket is jointly C³ in the parameter and radius at every zero-radius base
+point. -/
+theorem mixedCenterBracket_contDiffAt_of_independentRadius
+    (θ : ℝ × ℝ × ℝ) :
+    ContDiffAt ℝ 3 (Function.uncurry mixedCenterBracket) (θ, 0) := by
+  have hm := independentRadiusFirstMetricTriple_analyticAt θ
+  have hframe (i j : Fin 2) : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+        (EuclideanPlane.frame
+          (RealSymmetric2.lowVector
+            (independentRadiusFirstMetricTriple z).1
+            (independentRadiusFirstMetricTriple z).2.1
+            (independentRadiusFirstMetricTriple z).2.2)) i j) (θ, 0) := by
+    have houter := RealSymmetric2.analyticOnNhd_frame i j
+      ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
+    rw [← independentRadiusFirstMetricTriple_zero θ] at houter
+    have hcomp := houter.comp hm
+    apply hcomp.congr
+    filter_upwards [] with z
+    rfl
+  have hF00 := hframe 0 0
+  have hF01 := hframe 0 1
+  have hb : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.1.1) (θ, 0) :=
+    analyticAt_fst.comp analyticAt_fst
+  have hr : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.2) (θ, 0) := analyticAt_snd
+  have hp : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ (input z.1 z.2).2.1) (θ, 0) := by
+    change AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+        2 + z.1.2.1 * z.1.1 * z.2) (θ, 0)
+    have hp' : AnalyticAt ℝ
+        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.1.2.1) (θ, 0) :=
+      analyticAt_fst.comp (analyticAt_snd.comp analyticAt_fst)
+    have hpoly : AnalyticAt ℝ
         (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+          2 + z.1.2.1 * z.1.1 * z.2) (θ, 0) := by
+      have hconst : AnalyticAt ℝ
+          (fun _ : (ℝ × ℝ × ℝ) × ℝ ↦ (2 : ℝ)) (θ, 0) := analyticAt_const
+      have h := hconst.add ((hp'.mul hb).mul analyticAt_snd)
+      apply h.congr
+      filter_upwards [] with z
+      rfl
+    exact hpoly
+  have hL : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+        (independentRadiusFirstSpectral z).1) (θ, 0) :=
+    analyticAt_fst.comp (independentRadiusFirstSpectral_analyticAt θ)
+  have hH : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+        (independentRadiusFirstSpectral z).2) (θ, 0) :=
+    analyticAt_snd.comp (independentRadiusFirstSpectral_analyticAt θ)
+  have hQ : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+        (independentRadiusFirstGradient z).1) (θ, 0) :=
+    analyticAt_fst.comp (independentRadiusFirstGradient_analyticAt θ)
+  have hU : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+        (independentRadiusFirstGradient z).2) (θ, 0) :=
+    analyticAt_snd.comp (independentRadiusFirstGradient_analyticAt θ)
+  let den : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
+    1 + 2 * z.1.1 * z.2 + z.2 ^ 2
+  let beta' : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
+    z.2 * (independentRadiusFirstSpectral z).1 *
+        (independentRadiusFirstGradient z).1 *
+        (z.2 * (independentRadiusFirstSpectral z).1 *
+            (independentRadiusFirstGradient z).1 -
+          2 * z.1.1 * (independentRadiusFirstSpectral z).2 *
+            (independentRadiusFirstGradient z).2) +
+      (independentRadiusFirstSpectral z).2 *
+        (independentRadiusFirstGradient z).2 *
+        ((independentRadiusFirstSpectral z).2 *
+            (independentRadiusFirstGradient z).2 -
+          2 * z.1.1 * z.2 * (independentRadiusFirstSpectral z).1 *
+            (independentRadiusFirstGradient z).1)
+  have htwiceScale : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ 2 * z.1.1) (θ, 0) :=
+    analyticAt_const.mul hb
+  have hden : AnalyticAt ℝ den (θ, 0) := by
+    dsimp [den]
+    exact (analyticAt_const.add (htwiceScale.mul hr)).add (hr.pow 2)
+  have hbeta : AnalyticAt ℝ beta' (θ, 0) := by
+    dsimp [beta']
+    have hlow := (hr.mul hL).mul hQ
+    have hhigh := hH.mul hU
+    have hfirst := hlow.sub ((htwiceScale.mul hH).mul hU)
+    have hsecond := hhigh.sub (((htwiceScale.mul hr).mul hL).mul hQ)
+    exact (hlow.mul hfirst).add (hhigh.mul hsecond)
+  have hden0 : den (θ, 0) ≠ 0 := by
+    simp [den]
+  have hbeta0 : beta' (θ, 0) ≠ 0 := by
+    simp [beta', independentRadiusFirstSpectral_zero θ,
+      independentRadiusFirstGradient_zero θ]
+  let alpha : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
+    (-(1 / 3 : ℝ)) *
+      ((independentRadiusFirstSpectral z).1 *
+          (independentRadiusFirstGradient z).1 ^ 2 +
+        (independentRadiusFirstSpectral z).2 *
+          (independentRadiusFirstGradient z).2 ^ 2) / beta' z
+  have halpha : AnalyticAt ℝ alpha (θ, 0) := by
+    dsimp [alpha]
+    have hnum := (hL.mul (hQ.pow 2)).add (hH.mul (hU.pow 2))
+    exact (analyticAt_const.mul hnum).div hbeta hbeta0
+  let u0 : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
+    (-(2 / 3 : ℝ) * ((input z.1 z.2).2.1 + 1)) / den z
+  have hu0 : AnalyticAt ℝ u0 (θ, 0) := by
+    dsimp [u0]
+    have hplus : AnalyticAt ℝ
+        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ (input z.1 z.2).2.1 + 1) (θ, 0) :=
+      hp.add analyticAt_const
+    have hscale : AnalyticAt ℝ
+        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+          (-(2 / 3 : ℝ)) * ((input z.1 z.2).2.1 + 1)) (θ, 0) := by
+      have hconst : AnalyticAt ℝ
+          (fun _ : (ℝ × ℝ × ℝ) × ℝ ↦ (-(2 / 3 : ℝ))) (θ, 0) :=
+        analyticAt_const
+      have h := hconst.mul hplus
+      exact h
+    exact hscale.div hden hden0
+  let u10 : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
+    alpha z * (z.2 * (independentRadiusFirstSpectral z).1 *
+      (independentRadiusFirstGradient z).1)
+  let u11 : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
+    alpha z * ((independentRadiusFirstSpectral z).2 *
+      (independentRadiusFirstGradient z).2)
+  have hu10 : AnalyticAt ℝ u10 (θ, 0) := by
+    dsimp [u10]
+    exact halpha.mul (((hr.mul hL).mul hQ))
+  have hu11 : AnalyticAt ℝ u11 (θ, 0) := by
+    dsimp [u11]
+    exact halpha.mul (hH.mul hU)
+  have hsum := (hF00.mul hu11).add (hF01.mul hu10)
+  have hscaled : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
+        2 * ((EuclideanPlane.frame
+          (RealSymmetric2.lowVector
+            (independentRadiusFirstMetricTriple z).1
+            (independentRadiusFirstMetricTriple z).2.1
+            (independentRadiusFirstMetricTriple z).2.2)) 0 0 * u11 z +
           (EuclideanPlane.frame
             (RealSymmetric2.lowVector
               (independentRadiusFirstMetricTriple z).1
               (independentRadiusFirstMetricTriple z).2.1
-              (independentRadiusFirstMetricTriple z).2.2)) i j) (θ, 0) := by
-      have houter := RealSymmetric2.analyticOnNhd_frame i j
-        ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
-      rw [← independentRadiusFirstMetricTriple_zero θ] at houter
-      have hcomp := houter.comp hm
-      apply hcomp.congr
-      filter_upwards [] with z
-      rfl
-    have hF00 := hframe 0 0
-    have hF01 := hframe 0 1
-    have hb : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.1.1) (θ, 0) :=
-      analyticAt_fst.comp analyticAt_fst
-    have hr : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.2) (θ, 0) := analyticAt_snd
-    have hp : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ (input z.1 z.2).2.1) (θ, 0) := by
-      change AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-          2 + z.1.2.1 * z.1.1 * z.2) (θ, 0)
-      have hp' : AnalyticAt ℝ
-          (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.1.2.1) (θ, 0) :=
-        analyticAt_fst.comp (analyticAt_snd.comp analyticAt_fst)
-      have hb' : AnalyticAt ℝ
-          (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ z.1.1) (θ, 0) :=
-        analyticAt_fst.comp analyticAt_fst
-      have hpoly : AnalyticAt ℝ
-          (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-            2 + z.1.2.1 * z.1.1 * z.2) (θ, 0) := by
-        have hconst : AnalyticAt ℝ
-            (fun _ : (ℝ × ℝ × ℝ) × ℝ ↦ (2 : ℝ)) (θ, 0) := analyticAt_const
-        have h := hconst.add ((hp'.mul hb').mul analyticAt_snd)
-        apply h.congr
-        filter_upwards [] with z
-        rfl
-      exact hpoly
-    have hL : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-          (independentRadiusFirstSpectral z).1) (θ, 0) :=
-      analyticAt_fst.comp (independentRadiusFirstSpectral_analyticAt θ)
-    have hH : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-          (independentRadiusFirstSpectral z).2) (θ, 0) :=
-      analyticAt_snd.comp (independentRadiusFirstSpectral_analyticAt θ)
-    have hQ : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-          (independentRadiusFirstGradient z).1) (θ, 0) :=
-      analyticAt_fst.comp (independentRadiusFirstGradient_analyticAt θ)
-    have hU : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-          (independentRadiusFirstGradient z).2) (θ, 0) :=
-      analyticAt_snd.comp (independentRadiusFirstGradient_analyticAt θ)
-    let den : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
-      1 + 2 * z.1.1 * z.2 + z.2 ^ 2
-    let beta' : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
-      z.2 * (independentRadiusFirstSpectral z).1 *
-          (independentRadiusFirstGradient z).1 *
-          (z.2 * (independentRadiusFirstSpectral z).1 *
-              (independentRadiusFirstGradient z).1 -
-            2 * z.1.1 * (independentRadiusFirstSpectral z).2 *
-              (independentRadiusFirstGradient z).2) +
-        (independentRadiusFirstSpectral z).2 *
-          (independentRadiusFirstGradient z).2 *
-          ((independentRadiusFirstSpectral z).2 *
-              (independentRadiusFirstGradient z).2 -
-            2 * z.1.1 * z.2 * (independentRadiusFirstSpectral z).1 *
-              (independentRadiusFirstGradient z).1)
-    have hden : AnalyticAt ℝ den (θ, 0) := by
-      dsimp [den]
-      fun_prop
-    have hbeta : AnalyticAt ℝ beta' (θ, 0) := by
-      dsimp [beta']
-      fun_prop
-    have hden0 : den (θ, 0) ≠ 0 := by
-      simp [den]
-    have hbeta0 : beta' (θ, 0) ≠ 0 := by
-      simp [beta', independentRadiusFirstSpectral_zero θ,
-        independentRadiusFirstGradient_zero θ]
-    let alpha : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
-      (-(1 / 3 : ℝ)) *
-        ((independentRadiusFirstSpectral z).1 *
-            (independentRadiusFirstGradient z).1 ^ 2 +
-          (independentRadiusFirstSpectral z).2 *
-            (independentRadiusFirstGradient z).2 ^ 2) / beta' z
-    have halpha : AnalyticAt ℝ alpha (θ, 0) := by
-      dsimp [alpha]
-      have hnum := (hL.mul (hQ.pow 2)).add (hH.mul (hU.pow 2))
-      exact (analyticAt_const.mul hnum).div hbeta hbeta0
-    let u0 : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
-      (-(2 / 3 : ℝ) * ((input z.1 z.2).2.1 + 1)) / den z
-    have hu0 : AnalyticAt ℝ u0 (θ, 0) := by
-      dsimp [u0]
-      have hplus : AnalyticAt ℝ
-          (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ (input z.1 z.2).2.1 + 1) (θ, 0) :=
-        hp.add analyticAt_const
-      have hscale : AnalyticAt ℝ
-          (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-            (-(2 / 3 : ℝ)) * ((input z.1 z.2).2.1 + 1)) (θ, 0) := by
-        have hconst : AnalyticAt ℝ
-            (fun _ : (ℝ × ℝ × ℝ) × ℝ ↦ (-(2 / 3 : ℝ))) (θ, 0) :=
-          analyticAt_const
-        have h := hconst.mul hplus
-        exact h
-      exact hscale.div hden hden0
-    let u10 : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
-      alpha z * (z.2 * (independentRadiusFirstSpectral z).1 *
-        (independentRadiusFirstGradient z).1)
-    let u11 : ((ℝ × ℝ × ℝ) × ℝ) → ℝ := fun z ↦
-      alpha z * ((independentRadiusFirstSpectral z).2 *
-        (independentRadiusFirstGradient z).2)
-    have hu10 : AnalyticAt ℝ u10 (θ, 0) := by
-      dsimp [u10]
-      exact halpha.mul (((hr.mul hL).mul hQ))
-    have hu11 : AnalyticAt ℝ u11 (θ, 0) := by
-      dsimp [u11]
-      exact halpha.mul (hH.mul hU)
-    have hsum := (hF00.mul hu11).add (hF01.mul hu10)
-    have hscaled : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦
-          2 * ((EuclideanPlane.frame
-            (RealSymmetric2.lowVector
-              (independentRadiusFirstMetricTriple z).1
-              (independentRadiusFirstMetricTriple z).2.1
-              (independentRadiusFirstMetricTriple z).2.2)) 0 0 * u11 z +
-            (EuclideanPlane.frame
-              (RealSymmetric2.lowVector
-                (independentRadiusFirstMetricTriple z).1
-                (independentRadiusFirstMetricTriple z).2.1
-                (independentRadiusFirstMetricTriple z).2.2)) 0 1 * u10 z)) (θ, 0) := by
-      exact analyticAt_const.mul hsum
-    have hbracket := hu0.neg.add hscaled
-    have hbracket' : AnalyticAt ℝ
-        (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ mixedCenterBracket z.1 z.2) (θ, 0) := by
-      apply hbracket.congr
-      filter_upwards [] with z
-      simp [u0, u10, u11, mixedCenterBracket, input]
-      ring
-    exact hbracket'.contDiffAt (n := 3)
-  have hquadratic : ∀ θ, θ ∈ K →
-      HasQuadraticGerm (mixedCenterBracket θ) 0
-        (centerBracketCoefficient θ)
-        (canonicalCenterBracketQuadraticCoeff θ
-          (centerSecondDisplacementScaleLinearCoeff θ)
-          (centerSecondDisplacementScaleQuadraticCoeff θ)) := by
-    intro θ hθ
-    have h := canonicalCenterBracket_quadraticGerm_of_centerScale θ
-    have heq : mixedCenterBracket θ = canonicalCenterBracket θ := by
-      funext r
-      exact mixedCenterBracket_eq_canonicalCenterBracket θ r
-    rw [heq]
-    exact h
-  have hW : IndependentRadiusTruncatedGerm mixedCenterBracket K 2
+              (independentRadiusFirstMetricTriple z).2.2)) 0 1 * u10 z)) (θ, 0) := by
+    exact analyticAt_const.mul hsum
+  have hbracket := hu0.neg.add hscaled
+  have hbracket' : AnalyticAt ℝ
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ mixedCenterBracket z.1 z.2) (θ, 0) := by
+    apply hbracket.congr
+    filter_upwards [] with z
+    simp [u0, u10, u11, mixedCenterBracket, input]
+    ring
+  exact hbracket'.contDiffAt (n := 3)
+
+/-- Signed raw-frame data transport the physical center
+residual to the mixed bracket residual before denominator clearing. -/
+theorem centerResidual_eq_scaledBracket_of_signedFrame
+    {θ : ℝ × ℝ × ℝ} {r : ℝ}
+    (horth :
+      canonicalFirstFrame θ r * (canonicalFirstFrame θ r).transpose = 1)
+    (hbranch :
+      (CenterRaw.firstFrame θ.1 (input θ r) = canonicalFirstFrame θ r ∧
+        (CenterRaw.secondStep θ.1 (input θ r)).2.2 =
+          r • canonicalSecondNormalizedDisplacement θ r) ∨
+      (CenterRaw.firstFrame θ.1 (input θ r) = -canonicalFirstFrame θ r ∧
+        (CenterRaw.secondStep θ.1 (input θ r)).2.2 =
+          r • (-canonicalSecondNormalizedDisplacement θ r)))
+    (hfirst :
+      (CenterRaw.firstStep θ.1 (input θ r)).2.2 =
+        r • canonicalFirstNormalizedDisplacement θ r) :
+    physicalCenterResidual θ r =
+      (θ.1 * r) * (mixedCenterBracket θ r - centerBracketCoefficient θ * r) := by
+  have hcanonical :=
+    centerResidual_eq_mul_bracketResidual_of_signedFrame
+      horth hbranch hfirst
+  rw [mixedCenterBracket_eq_canonicalCenterBracket]
+  exact hcanonical
+
+/-- The punctured raw projection tube exposes the
+coordinate-zero full-center displacement in the mixed canonical bracket
+coordinates without retaining an existential certificate. -/
+theorem mixedRaw_fullCenterDisplacement_coord_zero_eq_mixedCenterBracket
+    (θ : ℝ × ℝ × ℝ) (r : ℝ)
+    (hdomain : mixedRawProjectionDomain θ r) :
+    (observableMap θ.1 (input θ r)).fullCenterDisplacement 0 =
+      (θ.1 * r) * mixedCenterBracket θ r := by
+  obtain ⟨certificate, hcertificate⟩ :=
+    mixedRawBracketCertificate_of_projectionTube θ r (Or.inr hdomain)
+  have hraw := certificate.fullCenterDisplacement_coord_zero_eq_mul_bracket
+  rw [hcertificate] at hraw
+  exact hraw
+
+/-- The punctured raw projection tube transports the
+physical center residual to the mixed canonical bracket remainder. -/
+theorem mixedRaw_centerResidual_eq_mixedCenterBracketResidual
+    (θ : ℝ × ℝ × ℝ) (r : ℝ)
+    (hdomain : mixedRawProjectionDomain θ r) :
+    physicalCenterResidual θ r =
+      (θ.1 * r) * (mixedCenterBracket θ r - centerBracketCoefficient θ * r) := by
+  obtain ⟨certificate, hcertificate⟩ :=
+    mixedRawBracketCertificate_of_projectionTube θ r (Or.inr hdomain)
+  have hres := certificate.centerResidual_eq_controlRadius_mul_bracketResidual
+  rw [hcertificate] at hres
+  simpa only [physicalCenterResidual] using hres
+
+/-- A punctured mixed bracket kernel identity gives the
+denominator-cleared physical center residual in cubic form. -/
+theorem mixedRaw_centerResidual_eq_cubicKernel
+    {K : (ℝ × ℝ × ℝ) → ℝ → ℝ}
+    (θ : ℝ × ℝ × ℝ) (r : ℝ)
+    (hdomain : mixedRawProjectionDomain θ r)
+    (hkernel : mixedCenterBracket θ r - centerBracketCoefficient θ * r =
+      r ^ 2 * K θ r) :
+    physicalCenterResidual θ r = (θ.1 * r ^ 3) • K θ r := by
+  obtain ⟨certificate, hcertificate⟩ :=
+    mixedRawBracketCertificate_of_projectionTube θ r (Or.inr hdomain)
+  have hkernel' : certificate.bracket 0 - centerBracketCoefficient θ * r =
+      r ^ 2 * K θ r := by
+    rw [hcertificate]
+    exact hkernel
+  exact certificate.centerResidual_eq_cubicKernel hkernel'
+
+/-- A parameter-set projection tube and a mixed bracket
+kernel identity transport the center residual through both removable branches. -/
+theorem centerResidual_eq_cubicKernel_of_projectionTube
+    {β B radius : ℝ}
+    {K : (ℝ × ℝ × ℝ) → ℝ → ℝ}
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0)
+    (hcover : ∀ θ, θ ∈ parameterSet β B → ∀ r : ℝ, |r| < radius →
+      r = 0 ∨ mixedRawProjectionDomain θ r)
+    (hkernel : ∀ θ r, θ ∈ parameterSet β B → |r| < radius →
+      mixedCenterBracket θ r - centerBracketCoefficient θ * r = r ^ 2 * K θ r)
+    {θ : ℝ × ℝ × ℝ} {r : ℝ}
+    (hθ : θ ∈ parameterSet β B) (hr : |r| < radius) :
+    physicalCenterResidual θ r = physicalCenterCubicWeight θ r • K θ r := by
+  let P : (ℝ × ℝ × ℝ) → ℝ → Prop :=
+    fun η s ↦ η ∈ parameterSet β B ∧ |s| < radius
+  have hcover' : ∀ η s, P η s →
+      η.1 = 0 ∨ s = 0 ∨
+        ∃ certificate : CenterRaw.BracketCertificate η.1 s (input η s),
+          certificate.bracket 0 = mixedCenterBracket η s := by
+    intro η s hP
+    rcases hP with ⟨hη, hs⟩
+    by_cases hηzero : η.1 = 0
+    · exact Or.inl hηzero
+    by_cases hszero : s = 0
+    · exact Or.inr (Or.inl hszero)
+    rcases hcover η hη s hs with hszero' | hdomain
+    · exact Or.inr (Or.inl hszero')
+    · obtain ⟨certificate, hcertificate⟩ :=
+        mixedRawBracketCertificate_of_projectionTube η s (Or.inr hdomain)
+      exact Or.inr (Or.inr ⟨certificate, hcertificate⟩)
+  have hkernel' : ∀ η s, P η s → η.1 ≠ 0 → s ≠ 0 →
+      mixedCenterBracket η s - centerBracketCoefficient η * s = s ^ 2 * K η s := by
+    intro η s hP hη hs
+    exact hkernel η s hP.1 hP.2
+  exact centerResidual_eq_cubicKernel_of_bracketCertificateCover
+    (fun η s _ hη ↦ hscale η s hη) hcover' hkernel' ⟨hθ, hr⟩
+
+/-- Canonical joint regularity and the transported
+quadratic germ produce the truncated mixed bracket germ on a compact set. -/
+theorem mixedCenterBracket_truncatedGerm_of_canonicalRegularity
+    {K : Set (ℝ × ℝ × ℝ)}
+    (hregular : ∀ θ, θ ∈ K →
+      ContDiffAt ℝ 3 (Function.uncurry canonicalCenterBracket) (θ, 0)) :
+    IndependentRadiusTruncatedGerm mixedCenterBracket K 2
       (fun n θ ↦ (![0, centerBracketCoefficient θ] : Fin 2 → ℝ) n) := by
-    exact WeightedCenterBracket.truncatedGerm_of_coordZero_quadraticGerm
-      hWregular hquadratic
-  obtain ⟨δ₀, hδ₀, htube⟩ :=
-    mixedRawProjectionDomain_uniformTube β B hβ_small hB
-  have hcertificate : ∀ θ, θ ∈ K → ∀ r : ℝ, |r| < δ₀ →
+  apply WeightedCenterBracket.truncatedGerm_of_coordZero_quadraticGerm
+    (W := mixedCenterBracket)
+  · intro θ hθ
+    exact mixedCenterBracket_contDiffAt_of_canonical (hregular θ hθ)
+  · intro θ hθ
+    exact mixedCenterBracket_quadraticGerm θ
+
+/-- On a raw projection tube, zero-scale vanishing and the mixed-bracket remainder law
+identify the filled residual quotient with the supplied kernel. -/
+theorem centerResidualKernelFilledQuotient_eq_kernel_of_projectionTube
+    {β B radius : ℝ}
+    {K : (ℝ × ℝ × ℝ) → ℝ → ℝ}
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0)
+    (hcover : ∀ θ, θ ∈ parameterSet β B → ∀ r : ℝ, |r| < radius →
+      r = 0 ∨ mixedRawProjectionDomain θ r)
+    (hkernel : ∀ θ r, θ ∈ parameterSet β B → |r| < radius →
+      mixedCenterBracket θ r - centerBracketCoefficient θ * r = r ^ 2 * K θ r)
+    {θ : ℝ × ℝ × ℝ} (hθ : θ ∈ parameterSet β B)
+    {r : ℝ} (hr : |r| < radius) :
+    centerResidualKernelFilledQuotient K θ r = K θ r := by
+  by_cases hweight : physicalCenterCubicWeight θ r = 0
+  · simp only [centerResidualKernelFilledQuotient, hweight, if_pos]
+  · have hres := centerResidual_eq_cubicKernel_of_projectionTube hscale hcover hkernel hθ hr
+    have hweight' : θ.1 * r ^ (3 : ℕ) ≠ 0 := hweight
+    simp only [centerResidualKernelFilledQuotient, hweight, if_false,
+      centerBracketZeroFilledQuotient, hweight', hres, physicalCenterCubicWeight, smul_eq_mul]
+    exact mul_div_cancel_left₀ _ hweight'
+
+/-- A raw projection tube with zero-scale vanishing and a continuous mixed-bracket kernel
+gives a certificate whose quotient recovers that kernel. -/
+@[expose]
+noncomputable def CenterResidualSourceCertificate.of_projectionTube
+    {β B radius : ℝ}
+    (K : (ℝ × ℝ × ℝ) → ℝ → ℝ)
+    (hradius : 0 < radius)
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0)
+    (hcover : ∀ θ, θ ∈ parameterSet β B → ∀ r : ℝ, |r| < radius →
+      r = 0 ∨ mixedRawProjectionDomain θ r)
+    (hkernel : ∀ θ r, θ ∈ parameterSet β B → |r| < radius →
+      mixedCenterBracket θ r - centerBracketCoefficient θ * r = r ^ 2 * K θ r)
+    (hK : ContinuousOn
+      (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ K z.1 z.2)
+      (parameterSet β B ×ˢ Set.Icc (-radius) radius)) :
+    CenterResidualSourceCertificate β B
+      (centerResidualKernelFilledQuotient K) :=
+  { kernel := K
+    radius := radius
+    radius_pos := hradius
+    scale_zero := centerResidual_source_scale_zero_of_scaleZero hscale
+    punctured_factorization :=
+      centerResidual_source_punctured_factorization_of_scaleZero K hscale
+    kernel_continuous := hK
+    quotient_eq_kernel :=
+      fun _θ hθ _r hr ↦ centerResidualKernelFilledQuotient_eq_kernel_of_projectionTube
+        hscale hcover hkernel hθ hr }
+
+/-- On any parameter set, the mixed center bracket has a uniform order-two truncated radius
+germ with zero constant term and the center-bracket linear coefficient. -/
+theorem mixedCenterBracket_truncatedGerm_of_independentRadius
+    {K : Set (ℝ × ℝ × ℝ)} :
+    IndependentRadiusTruncatedGerm mixedCenterBracket K 2
+      (fun n θ ↦ (![0, centerBracketCoefficient θ] : Fin 2 → ℝ) n) := by
+  apply mixedCenterBracket_truncatedGerm_of_canonicalRegularity
+  intro θ hθ
+  have hmixed := mixedCenterBracket_contDiffAt_of_independentRadius θ
+  rw [mixedCenterBracket_uncurry_eq_canonicalCenterBracket] at hmixed
+  exact hmixed
+
+/-- For β < 1 / 4 and B ≥ 0, one positive radius gives a raw bracket witness with the
+mixed-bracket first coordinate at every point of the parameter tube. -/
+theorem mixedRawBracketCertificate_of_uniformProjectionTube
+    (β B : ℝ) (hβ_small : β < 1 / 4) (hB : 0 ≤ B) :
+    ∃ δ₀ > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ, |r| < δ₀ →
       ∃ certificate : CenterRaw.BracketCertificate θ.1 r (input θ r),
         certificate.bracket 0 = mixedCenterBracket θ r := by
-    intro θ hθ r hr
-    exact mixedRawBracketCertificate_of_projectionTube θ r (htube θ hθ r hr)
+  obtain ⟨δ₀, hδ₀, htube⟩ :=
+    mixedRawProjectionDomain_uniformTube β B hβ_small hB
+  refine ⟨δ₀, hδ₀, ?_⟩
+  intro θ hθ r hr
+  exact mixedRawBracketCertificate_of_projectionTube θ r (htube θ hθ r hr)
+
+/-- On the uniform projection tube, the zero-control-scale
+branch of the physical center residual vanishes, with the radius-zero case included. -/
+theorem mixedCenterResidual_zeroScale_of_uniformProjectionTube
+    (β B : ℝ) (hβ_small : β < 1 / 4) (hB : 0 ≤ B) :
+    ∃ δ₀ > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ, |r| < δ₀ →
+      θ.1 = 0 → physicalCenterResidual θ r = 0 := by
+  obtain ⟨δ₀, hδ₀, htube⟩ :=
+    mixedRawProjectionDomain_uniformTube β B hβ_small hB
+  refine ⟨δ₀, hδ₀, ?_⟩
+  intro θ hθ r hr hscale
+  by_cases hrzero : r = 0
+  · subst r
+    exact (centerResidual_zeroRadius θ : physicalCenterResidual θ 0 = 0)
+  · have hbranch := htube θ hθ r hr
+    rcases hbranch with hrzero' | hdomain
+    · exact (hrzero hrzero').elim
+    · obtain ⟨certificate, _hcertificate⟩ :=
+        mixedRawBracketCertificate_of_projectionTube θ r (Or.inr hdomain)
+      have hdisplacement :=
+        certificate.fullCenterDisplacement_coord_zero_eq_mul_bracket
+      simpa [physicalCenterResidual, centerDriftCoefficient, hscale]
+        using hdisplacement
+
+/-- The independent-radius mixed bracket germ and the uniform
+projection tube together give the zero-filled physical center-residual quotient bound. -/
+theorem mixedCenterResidual_zeroFilledQuotient_uniformBound
+    (β B : ℝ) (hβ_small : β < 1 / 4) (hB : 0 ≤ B) :
+    ∃ δ > 0, ∃ C > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ, |r| < δ →
+      ‖centerBracketZeroFilledQuotient physicalCenterResidual θ r‖ ≤ C := by
+  have hK : IsCompact (parameterSet β B) := parameterSet_isCompact β B
+  have hW := mixedCenterBracket_truncatedGerm_of_independentRadius
+    (K := parameterSet β B)
+  obtain ⟨δ₀, hδ₀, hcertificate⟩ :=
+    mixedRawBracketCertificate_of_uniformProjectionTube β B hβ_small hB
   obtain ⟨C, hC, δ, hδ, hbound⟩ :=
     centerResidual_zeroFilledQuotient_uniformBound_of_bracketGerm
       hK hW δ₀ hδ₀ hcertificate
-  refine ⟨δ, hδ, C, hC, ?_⟩
+  exact ⟨δ, hδ, C, hC, hbound⟩
+
+/-- For β < 1 / 4 and B ≥ 0, on a common open parameter-radius tube the center displacement
+minus quadratic drift is bounded in norm by a constant times the absolute control scale and
+cubed absolute radius. -/
+theorem mixedCenterResidual_uniformBound_of_uniformProjectionTube_zeroScale
+    (β B : ℝ) (hβ_small : β < 1 / 4) (hB : 0 ≤ B) :
+    ∃ C > 0, ∃ δ > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ, |r| < δ →
+      ‖(observableMap θ.1 (input θ r)).fullCenterDisplacement 0 -
+        centerDriftCoefficient θ * r ^ (2 : ℕ)‖ ≤
+      C * |θ.1| * |r| ^ (3 : ℝ) := by
+  obtain ⟨δ₀, hδ₀, hscale⟩ :=
+    mixedCenterResidual_zeroScale_of_uniformProjectionTube β B hβ_small hB
+  obtain ⟨δ, hδ, C, hC, hQ⟩ :=
+    mixedCenterResidual_zeroFilledQuotient_uniformBound β B hβ_small hB
+  refine ⟨C, hC, min δ δ₀, lt_min hδ hδ₀, ?_⟩
   intro θ hθ r hr
-  simpa [centerBracketZeroFilledQuotient, physicalCenterResidual] using
-    hbound θ hθ r hr
+  have hrδ : |r| < δ := (lt_min_iff.mp hr).1
+  have hrδ₀ : |r| < δ₀ := (lt_min_iff.mp hr).2
+  have hfactor :=
+    centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on_radius
+      (parameterSet β B) δ₀
+      (fun η hη s hs hηzero ↦ hscale η hη s hs hηzero)
+      θ hθ r hrδ₀
+  have hfactor' :
+      (observableMap θ.1 (input θ r)).fullCenterDisplacement 0 -
+          centerDriftCoefficient θ * r ^ (2 : ℕ) =
+        (θ.1 * r ^ (3 : ℕ)) •
+          centerBracketZeroFilledQuotient physicalCenterResidual θ r := by
+    simpa only [physicalCenterResidual, physicalCenterCubicWeight] using hfactor
+  rw [hfactor', norm_smul, Real.norm_eq_abs, abs_mul, abs_pow]
+  have hnonneg : 0 ≤ |θ.1| * |r| ^ (3 : ℕ) := by positivity
+  calc
+    (|θ.1| * |r| ^ (3 : ℕ)) *
+        ‖centerBracketZeroFilledQuotient physicalCenterResidual θ r‖ ≤
+        (|θ.1| * |r| ^ (3 : ℕ)) * C :=
+      mul_le_mul_of_nonneg_left (hQ θ hθ r hrδ) hnonneg
+    _ = C * |θ.1| * |r| ^ (3 : ℕ) := by ring
+    _ = C * |θ.1| * |r| ^ (3 : ℝ) := by
+      have hpow : |r| ^ (3 : ℝ) = |r| ^ (3 : ℕ) := by
+        norm_num [Real.rpow_natCast]
+      rw [hpow]
+
+/-- For β < 1 / 4 and B ≥ 0, global zero-scale vanishing gives a uniform bound by the
+absolute control scale times the cubed absolute radius for the center displacement minus
+quadratic drift on a common tube. -/
+theorem mixedCenterResidual_uniformBound_of_uniformProjectionTube
+    (β B : ℝ) (hβ_small : β < 1 / 4) (hB : 0 ≤ B)
+    (hscale : ∀ θ r, θ.1 = 0 → physicalCenterResidual θ r = 0) :
+    ∃ C > 0, ∃ δ > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ, |r| < δ →
+      ‖(observableMap θ.1 (input θ r)).fullCenterDisplacement 0 -
+        centerDriftCoefficient θ * r ^ (2 : ℕ)‖ ≤
+      C * |θ.1| * |r| ^ (3 : ℝ) := by
+  let Q : (ℝ × ℝ × ℝ) → ℝ → ℝ :=
+    centerBracketZeroFilledQuotient physicalCenterResidual
+  have hfactor : ∀ θ r,
+      physicalCenterResidual θ r =
+        physicalCenterCubicWeight θ r • Q θ r := by
+    intro θ r
+    exact centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_of_scaleZero
+      hscale θ r
+  obtain ⟨δ, hδ, C, hC, hQ⟩ :=
+    mixedCenterResidual_zeroFilledQuotient_uniformBound β B hβ_small hB
+  have hQ' : ∃ C > 0, ∃ δ > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ,
+      |r| < δ → ‖Q θ r‖ ≤ C := by
+    exact ⟨C, hC, δ, hδ, hQ⟩
+  have hbound := centerResidual_uniformBound_of_cubicFactorization
+    (K := parameterSet β B) (Q := Q) hfactor hQ'
+  simpa only [Q, physicalCenterResidual] using hbound
 
 /-- The unscaled physical center residual has the prescribed mixed-variable cubic
     bound. -/
@@ -862,8 +1161,8 @@ lemma unscaledCenterResidual_uniformBound (β B : ℝ) (hβ : 0 < β)
           centerDriftCoefficient θ * r ^ 2) / (θ.1 * r ^ (3 : ℕ))
     have hQ : ∃ δ > 0, ∃ C > 0, ∀ θ ∈ parameterSet β B, ∀ r : ℝ, |r| < δ →
         ‖Q θ r‖ ≤ C := by
-      simpa only [Q] using
-        mixedCenterResidual_zeroFilledQuotient_uniformBound β B hβ hβ_small hB
+      simpa only [Q, centerBracketZeroFilledQuotient, physicalCenterResidual] using
+        mixedCenterResidual_zeroFilledQuotient_uniformBound β B hβ_small hB
     -- Specialize the common projection domain at zero control scale.  Its radius
     -- tube is intersected with the quotient tube before the branch assembly.
     let θzero : ℝ × ℝ × ℝ := (0, 0, 0)

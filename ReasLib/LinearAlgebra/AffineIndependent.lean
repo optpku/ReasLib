@@ -6,7 +6,11 @@ Authors: Ziyu Wang, Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
 
 module
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.AffineSpace.Basis
+public import Mathlib.Data.Real.Basic
 
 /-!
 # Affine independence and homogeneous coordinates
@@ -28,6 +32,7 @@ set with size one more than the dimension of its affine span.
   (2014), Chapter 3.
 * R. Tyrrell Rockafellar, *Convex Analysis* (1970), Section 17.
 -/
+
 
 open scoped Affine BigOperators
 
@@ -249,3 +254,151 @@ theorem affineIndependent_iff_not_mem_affineSpan_image_others [Finite ι] (p : �
         ι p h_not_mem
 
 end FiniteAffineIndependent
+
+/-- A nonempty affinely independent family in a real affine space gives an affine basis of
+its span by lifting each point to that span. -/
+noncomputable def AffineIndependent.affineBasisOnSpan {ι V P : Type*} [Nonempty ι] [AddCommGroup V]
+    [Module ℝ V] [AffineSpace V P] {b : ι → P} (hb : AffineIndependent Real b) :
+    AffineBasis ι Real (affineSpan Real (Set.range b)) := by
+  classical
+  let s : AffineSubspace Real P := affineSpan Real (Set.range b)
+  let b' : ι → affineSpan Real (Set.range b) := fun i =>
+    ⟨b i, subset_affineSpan Real (Set.range b) ⟨i, rfl⟩⟩
+  have hb' : AffineIndependent Real b' := by
+    have hinj : Function.Injective (s.subtype) := AffineSubspace.subtype_injective s
+    have : AffineIndependent Real (s.subtype ∘ b') := by
+      change AffineIndependent Real b
+      exact hb
+    exact (AffineMap.affineIndependent_iff (f := s.subtype) hinj).1 this
+  have hrange :
+      (((↑) : affineSpan Real (Set.range b) → P) ⁻¹' Set.range b) = Set.range b' := by
+    ext z
+    constructor
+    · intro hz
+      rcases hz with ⟨i, hi⟩
+      refine ⟨i, ?_⟩
+      apply Subtype.ext
+      simpa [b'] using hi
+    · rintro ⟨i, rfl⟩
+      exact ⟨i, rfl⟩
+  have htot : affineSpan Real (Set.range b') = ⊤ := by
+    simpa [hrange] using (affineSpan_coe_preimage_eq_top (k := Real) (A := Set.range b))
+  exact ⟨b', hb', htot⟩
+
+/-- The span basis evaluates at each index to the corresponding original point lifted to the
+affine span. -/
+theorem AffineIndependent.affineBasisOnSpan_apply {ι V P : Type*} [Nonempty ι]
+    [AddCommGroup V] [Module ℝ V] [AffineSpace V P] {b : ι → P}
+    (hb : AffineIndependent ℝ b) (i : ι) :
+    hb.affineBasisOnSpan i = ⟨b i, subset_affineSpan ℝ (Set.range b) ⟨i, rfl⟩⟩ :=
+  rfl
+
+/-- An affinely dependent finite family in a real module admits a nonzero coefficient
+family whose total mass and weighted vector sum both vanish. -/
+lemma exists_affine_relation_of_not_affineIndependent {ι E : Type*} [Fintype ι]
+    [AddCommGroup E] [Module ℝ E]
+    {p : ι → E} (h : ¬ AffineIndependent ℝ p) :
+    ∃ μ : ι → Real,
+      (∑ i, μ i = 0) ∧ (∑ i, μ i • p i = 0) ∧ (∃ i, μ i ≠ 0) := by
+  classical
+  by_contra hcontra
+  have hprop :
+      ∀ μ : ι → Real,
+        (∑ i, μ i = 0) →
+        Finset.univ.weightedVSub p μ = (0 : E) →
+        ∀ i, μ i = 0 := by
+    intro μ hsum hvs
+    have hcomb : ∑ i, μ i • p i = (0 : E) := by
+      have hcomb' :
+          Finset.univ.weightedVSub p μ = ∑ i, μ i • p i := by
+        simpa using
+          (Finset.weightedVSub_eq_linear_combination (s := Finset.univ)
+            (p := p) (w := μ) hsum)
+      calc
+        ∑ i, μ i • p i = Finset.univ.weightedVSub p μ := by
+          symm
+          exact hcomb'
+        _ = 0 := hvs
+    by_contra hnot
+    have hne : ∃ i, μ i ≠ 0 := by
+      by_contra hne
+      have hne' : ∀ i, μ i = 0 := by
+        simpa [not_exists] using hne
+      exact hnot hne'
+    exact hcontra ⟨μ, hsum, hcomb, hne⟩
+  have h_aff : AffineIndependent ℝ p := by
+    exact (affineIndependent_iff_of_fintype (k := ℝ) (p := p)).2 hprop
+  exact h h_aff
+
+/-- Linear independence of the lifted points `(1, p i)` from affine independence of `p`. -/
+lemma AffineIndependent.linearIndependent_finCons_one {n d : Nat}
+    {p : Fin (d + 1) → Fin n → ℝ} (hp : AffineIndependent ℝ p) :
+    LinearIndependent ℝ (fun i => (Fin.cases (1 : ℝ) (p i) : Fin (n + 1) → ℝ)) := by
+  classical
+  let lift1 : (Fin n → ℝ) → Fin (n + 1) → ℝ := fun x => Fin.cases (1 : ℝ) x
+  have hp' := (affineIndependent_iff (k := ℝ) (p := p)).1 hp
+  refine (linearIndependent_iff' (R := ℝ) (v := fun i => lift1 (p i))).2 ?_
+  intro s g hsum
+  have hsum0' : (∑ i ∈ s, g i • lift1 (p i)) 0 = 0 := by
+    simpa using congrArg (fun v => v 0) hsum
+  have hsum0 : s.sum g = 0 := by
+    simp [lift1] at hsum0'
+    simpa using hsum0'
+  have hsumP : ∑ i ∈ s, g i • p i = 0 := by
+    ext j
+    have hsumj : (∑ i ∈ s, g i • lift1 (p i)) (Fin.succ j) = 0 := by
+      simpa using congrArg (fun v => v (Fin.succ j)) hsum
+    simp [lift1] at hsumj
+    simpa using hsumj
+  exact hp' s g hsum0 hsumP
+
+/-- For any `x ∈ C`, there are `d+1` affinely independent points of `C` with `x` as the first vertex,
+where `d` is the finrank of the direction of `affineSpan ℝ C`. -/
+lemma exists_affineIndependent_through_point
+    {V P : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] [AffineSpace V P] {C : Set P} {x : P} (hx : x ∈ C) :
+    let d := Module.finrank ℝ (affineSpan ℝ C).direction
+    ∃ p : Fin (d + 1) → P, p 0 = x ∧ (∀ i, p i ∈ C) ∧
+      AffineIndependent ℝ p := by
+  classical
+  intro d
+  let s : Set V := (fun y => y -ᵥ x) '' C
+  have hdir : (affineSpan ℝ C).direction = Submodule.span ℝ s := by
+    simpa [direction_affineSpan] using!
+      (vectorSpan_eq_span_vsub_set_right (k := ℝ) (s := C) (p := x) hx)
+  -- equality of finranks
+  have hfinrank : Module.finrank ℝ ↥(Submodule.span ℝ s) =
+      Module.finrank ℝ ↥(affineSpan ℝ C).direction := by
+    have hlin : ↥(Submodule.span ℝ s) ≃ₗ[ℝ] ↥(affineSpan ℝ C).direction :=
+      LinearEquiv.ofEq (Submodule.span ℝ s) (affineSpan ℝ C).direction hdir.symm
+    simpa using (LinearEquiv.finrank_eq hlin)
+  -- choose a spanning linearly independent family of vsub vectors
+  obtain ⟨f, hfmem, _hfspan, hlin⟩ :=
+    (Submodule.exists_fun_fin_finrank_span_eq (K := ℝ) s)
+  -- reindex to `Fin d`
+  let g : Fin d → V := fun i => f (Fin.cast hfinrank.symm i)
+  have hgmem : ∀ i, g i ∈ s := by
+    intro i
+    simpa [g] using hfmem (Fin.cast hfinrank.symm i)
+  have hlin_g : LinearIndependent ℝ g :=
+    hlin.comp (Fin.cast hfinrank.symm) (Fin.cast_injective _)
+  -- pick points in C whose differences are g
+  have hmem : ∀ i, ∃ y ∈ C, g i = y -ᵥ x := by
+    intro i
+    rcases hgmem i with ⟨y, hyC, hy⟩
+    exact ⟨y, hyC, hy.symm⟩
+  choose q hqC hqeq using hmem
+  -- build the vertex family
+  let p : Fin (d + 1) → P := Fin.cases x q
+  have hp0 : p 0 = x := by simp [p]
+  have hpC : ∀ i, p i ∈ C := by
+    intro i
+    cases i using Fin.cases with
+    | zero => simpa [p] using hx
+    | succ i => simpa [p] using hqC i
+  refine ⟨p, hp0, hpC, (affineIndependent_iff_linearIndependent_tail_vsub ℝ p).2 ?_⟩
+  have htail : (fun i : Fin d => p i.succ -ᵥ p 0) = g := by
+    funext i
+    simpa [p] using (hqeq i).symm
+  rw [htail]
+  exact hlin_g

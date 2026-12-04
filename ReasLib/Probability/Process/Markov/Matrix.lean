@@ -101,4 +101,19 @@ lemma markovRealization_integral_comp_transition_eq
   exact (integral_map hXn.aemeasurable
     (Measurable.of_discrete : Measurable g).aestronglyMeasurable).symm
 
+open scoped ENNReal in
+/-- A realization of the powers of `discreteMatrixKernel p` makes `p`
+row-stochastic. -/
+lemma stochasticMatrix_of_markovProcessRealization
+    {p : E → E → ℝ≥0∞} (P : E → ProbabilityMeasure Ω) (X : ℕ → Ω → E)
+    [IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X] :
+    IsStochasticMatrix p := by
+  have hReal : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X :=
+    inferInstance
+  have hMarkov : IsMarkovKernel (discreteMatrixKernel p) := by
+    simpa only [pow_one] using hReal.semigroup.isMarkovKernel 1
+  intro x
+  simpa only [discreteMatrixKernel_univ] using
+    (@IsMarkovKernel.isProbabilityMeasure _ _ _ _ _ hMarkov x).measure_univ
+
 end ProbabilityTheory

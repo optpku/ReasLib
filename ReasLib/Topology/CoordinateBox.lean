@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Bases
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Sequences
 
 /-!
 # Coordinate open boxes in finite real products
@@ -122,6 +124,54 @@ public lemma isOpen_eq_iUnion_countable (n : ℕ)
             exact ⟨⟨k, hk⟩, hx⟩
           · rintro ⟨⟨k, hk⟩, hx⟩
             exact ⟨k, hk, hx⟩
+
+open scoped Topology
+
+private theorem abs_le_set_eq_Icc {n : Nat} (M : Fin n → Real) :
+    {q : Fin n → Real | ∀ j, |q j| ≤ M j} = Set.Icc (-M) M := by
+  ext q
+  change (∀ j, |q j| ≤ M j) ↔ (∀ j, -M j ≤ q j) ∧ (∀ j, q j ≤ M j)
+  exact ⟨fun h => ⟨fun j => (abs_le.mp (h j)).1, fun j => (abs_le.mp (h j)).2⟩,
+    fun h j => abs_le.mpr ⟨h.1 j, h.2 j⟩⟩
+
+/-- The coordinate box given by the absolute bounds `|q j| ≤ M j` is closed. -/
+public theorem isClosed_abs_le
+    {n : Nat} (M : Fin n → Real) :
+    IsClosed {q : Fin n → Real | ∀ j : Fin n, |q j| ≤ M j} := by
+  rw [abs_le_set_eq_Icc]
+  exact isClosed_Icc
+
+/-- The coordinate box given by the absolute bounds `|q j| ≤ M j` is bounded. -/
+public theorem isBounded_abs_le
+    {n : Nat} (M : Fin n → Real) :
+    Bornology.IsBounded {q : Fin n → Real | ∀ j : Fin n, |q j| ≤ M j} := by
+  rw [abs_le_set_eq_Icc]
+  exact isCompact_Icc.isBounded
+
+/-- If a convergent sequence eventually lies in an absolute coordinate box, its limit
+satisfies the same coordinate bounds. -/
+public theorem abs_le_of_tendsto_eventually
+    {n : Nat} {q : Fin n → Real} {qSeq : ℕ → Fin n → Real} {M : Fin n → Real}
+    (hq : Filter.Tendsto qSeq Filter.atTop (nhds q))
+    (hEventually :
+      ∀ᶠ i in Filter.atTop, qSeq i ∈ {p : Fin n → Real | ∀ j : Fin n, |p j| ≤ M j}) :
+    ∀ j : Fin n, |q j| ≤ M j := by
+  exact (isClosed_abs_le M).mem_of_tendsto hq hEventually
+
+/-- A sequence in a finite real coordinate space with uniform absolute bounds in each
+coordinate has a convergent subsequence indexed by a strictly increasing map. -/
+public theorem exists_tendsto_subseq_of_abs_le
+    {n : Nat} (qSeq : ℕ → Fin n → Real) {M : Fin n → Real}
+    (hMnonneg : ∀ j : Fin n, 0 ≤ M j)
+    (hbound : ∀ i : ℕ, ∀ j : Fin n, |qSeq i j| ≤ M j) :
+    ∃ φ : ℕ → ℕ, ∃ q : Fin n → Real,
+      StrictMono φ ∧
+      Filter.Tendsto (fun k : ℕ => qSeq (φ k)) Filter.atTop (nhds q) := by
+  have hmem (i : ℕ) : qSeq i ∈ Set.Icc (-M) M := by
+    rw [← abs_le_set_eq_Icc]
+    exact hbound i
+  obtain ⟨q, _, φ, hφ, hq⟩ := isCompact_Icc.tendsto_subseq hmem
+  exact ⟨φ, q, hφ, hq⟩
 
 end CoordinateBox
 

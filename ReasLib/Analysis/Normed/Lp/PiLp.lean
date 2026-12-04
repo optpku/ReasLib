@@ -13,6 +13,9 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import ReasLib.Analysis.MetricSpace.Sequence
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Analysis.Real.Sqrt
+public import ReasLib.Data.Real.Positive
+public import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Norms and metrics on finite ℓᵖ products
@@ -492,6 +495,14 @@ lemma taxicabMetric_eq_sum_abs_sub (n : ℕ) (x y : Fin n → ℝ) :
 lemma l2Distance_eq_sqrt_sum_sq (n : ℕ) (x y : Fin n → ℝ) :
     l2Distance n x y = Real.sqrt (∑ i, |x i - y i| ^ 2) := rfl
 
+/-- The coordinate Euclidean distance is the square root of the self-dot product
+of the difference vector. -/
+lemma l2Distance_eq_sqrt_dotProduct (n : ℕ) (x y : Fin n → ℝ) :
+    l2Distance n x y = Real.sqrt (dotProduct (x - y) (x - y)) := by
+  rw [l2Distance_eq_sqrt_sum_sq, dotProduct]
+  congr 1
+  exact Finset.sum_congr rfl fun i _ => by rw [sq_abs, pow_two]; rfl
+
 /-- The supremum coordinate distance is the real supremum of the range of absolute differences. -/
 lemma supNormMetric_eq_sSup_range (n : ℕ) (x y : Fin n → ℝ) :
     supNormMetric n x y = sSup (Set.range (fun i => |x i - y i|)) := rfl
@@ -574,6 +585,28 @@ theorem compositeWeightedL2Norm_def (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, 
   rw [compositeWeightedL2Norm, PiLp.norm_eq_of_L2]
   congr 1
   exact Finset.sum_congr rfl fun i _ => rescaledComponentNormSq ω u i
+
+/-- For a finite dependent family with constant positive weight, its squared weighted L² norm
+is the weight times its squared canonical L² norm. -/
+theorem compositeWeightedL2Norm_const_sq
+    (c : PosReal) (x : ∀ i, E i) :
+    compositeWeightedL2Norm (fun _ : ι ↦ c) x ^ (2 : ℕ) =
+      (c : ℝ) * ‖WithLp.toLp 2 x‖ ^ (2 : ℕ) := by
+  have hsum : 0 ≤ ∑ i, (c : ℝ) * ‖x i‖ ^ (2 : ℕ) :=
+    Finset.sum_nonneg fun i _ ↦ mul_nonneg c.2.le (sq_nonneg ‖x i‖)
+  rw [compositeWeightedL2Norm_def, Real.sq_sqrt hsum, ← Finset.mul_sum,
+    PiLp.norm_sq_eq_of_L2]
+
+/-- Half the squared weighted L² distance with reciprocal constant weight σ⁻¹ is the
+squared canonical L² distance multiplied by 1 / (2 * σ). -/
+theorem half_weighted_sqnorm_eq_initial_lyapunov
+    (σ : PosReal) (y0 yStar : ∀ i, E i) :
+    (1 / 2 : ℝ) *
+        compositeWeightedL2Norm (fun _ : ι ↦ σ⁻¹) (y0 - yStar) ^ (2 : ℕ) =
+      (1 / (2 * (σ : ℝ))) * ‖WithLp.toLp 2 (y0 - yStar)‖ ^ (2 : ℕ) := by
+  rw [compositeWeightedL2Norm_const_sq, PosReal.coe_inv]
+  have hσ : (σ : ℝ) ≠ 0 := ne_of_gt σ.2
+  field_simp [hσ]
 
 /-- The weighted L² norm of the inverse rescaling of a canonical L² vector equals its norm. -/
 theorem compositeWeightedL2Norm_linearEquivToPiLp_symm_eq

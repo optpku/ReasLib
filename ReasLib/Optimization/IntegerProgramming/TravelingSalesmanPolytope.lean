@@ -6,6 +6,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+public import ReasLib.Analysis.Convex.BinaryWeights
 public import ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
 public import ReasLib.Combinatorics.SimpleGraph.IncidentFinset
 public import ReasLib.Optimization.IntegerProgramming.HamiltonianPathPolytope
@@ -91,6 +92,68 @@ theorem travelingSalesmanPolytope_eq_convexHull (n : ℕ) :
     travelingSalesmanPolytope n =
       convexHull ℝ (Set.range fun σ : Equiv.Perm (Fin n) ↦ hamiltonian_tour_incidence_vector σ) :=
   rfl
+
+namespace TravelingSalesmanPolytope
+
+/-- The traveling-salesman binary master projection consists of the weighted sums of
+Hamiltonian-tour incidence vectors with normalized binary weights on the permutations of `Fin n`. -/
+def binaryMasterProjection (n : ℕ) :
+    Set (complete_graph_edges n → ℝ) :=
+  {x |
+    ∃ lam : Equiv.Perm (Fin n) → ℝ,
+      IsBinaryWeights lam ∧
+        x = ∑ σ, lam σ • hamiltonian_tour_incidence_vector σ}
+
+/-- Membership in `binaryMasterProjection n` is exactly the existence of a
+binary multiplier family summing to `1` whose weighted sum equals `x`. -/
+theorem mem_binaryMasterProjection_iff
+    {n : ℕ} {x : complete_graph_edges n → ℝ} :
+    x ∈ binaryMasterProjection n ↔
+      ∃ lam : Equiv.Perm (Fin n) → ℝ,
+        IsBinaryWeights lam ∧
+          x = ∑ σ, lam σ • hamiltonian_tour_incidence_vector σ :=
+  Iff.rfl
+
+/-- Restricting traveling-salesman master weights to zero or one makes the projection
+equal to the set of Hamiltonian-tour incidence vectors. -/
+theorem binaryMasterProjection_eq_tourRange
+    (n : ℕ) :
+    binaryMasterProjection n =
+      Set.range (fun σ : Equiv.Perm (Fin n) ↦ hamiltonian_tour_incidence_vector σ) := by
+  ext x
+  constructor
+  · intro hx
+    rcases hx with ⟨lam, hbin, rfl⟩
+    -- Binary master weights collapse the weighted tour sum to a single Hamiltonian tour vector.
+    rcases
+        IsBinaryWeights.exists_sum_smul_eq
+          (fun σ : Equiv.Perm (Fin n) ↦ hamiltonian_tour_incidence_vector σ) hbin with
+      ⟨σ, hσ⟩
+    exact ⟨σ, hσ.symm⟩
+  · rintro ⟨σ, rfl⟩
+    classical
+    refine ⟨fun τ : Equiv.Perm (Fin n) ↦ if τ = σ then 1 else 0, ?_, ?_⟩
+    · -- The reverse inclusion uses the one-hot binary master family at `σ`.
+      exact isBinaryWeights_single σ
+    · -- The one-hot weighted sum evaluates to the chosen Hamiltonian tour vector.
+      symm
+      rw [Finset.sum_eq_single σ]
+      · simp
+      · intro τ hτ hτσ
+        simp [hτσ]
+      · intro hσ
+        exact False.elim (hσ (by simp))
+
+/-- The convex hull of the traveling-salesman binary master projection is the traveling salesman
+polytope. -/
+theorem convexHull_binaryMasterProjection_eq
+    (n : ℕ) :
+    convexHull ℝ (binaryMasterProjection n) =
+      travelingSalesmanPolytope n := by
+  rw [binaryMasterProjection_eq_tourRange,
+    travelingSalesmanPolytope_eq_convexHull]
+
+end TravelingSalesmanPolytope
 
 /-- The real edge vectors on the complete graph on `Fin n` whose incident-edge sum at every
 vertex equals `2`. -/

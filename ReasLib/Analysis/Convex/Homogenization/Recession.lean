@@ -10,6 +10,8 @@ public import ReasLib.Analysis.Convex.Homogenization.Euclidean
 public import ReasLib.Analysis.Convex.RecessionCone.Topology
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
+import Mathlib.Analysis.Convex.Cone.Closure
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
 /-!
 # Recession directions in homogenization
@@ -184,3 +186,69 @@ theorem recessionCone_closed_and_limits_and_closure_cone {n : Nat}
       exact
         seq_limits_subset_recessionCone (C := C) hCne hCclosed hCconv hy
   · exact closure_cone_eq_union_recession hCne hCclosed hCconv
+
+namespace EuclideanSpace
+
+/-- Points in the closure of the height-one cone over a nonempty closed convex set
+have nonnegative first coordinate. -/
+lemma headCoord_nonneg_of_mem_closure_heightOneCone
+    {C : Set (EuclideanSpace ℝ (Fin n))} (hCne : C.Nonempty) (hCclosed : IsClosed C)
+    (hCconv : Convex ℝ C) (v : EuclideanSpace ℝ (Fin (1 + n)))
+    (hv : v ∈ closure (heightOneCone C : Set _)) : 0 ≤ headCoord v := by
+  rw [closure_cone_eq_union_recession hCne hCclosed hCconv] at hv
+  rcases hv with hv | hv
+  · exact ((mem_K_iff_first_tail n C hCconv v).mp hv).1.le
+  · exact hv.1.symm.le
+
+/-- Closing the base set of a height-one cone leaves the closure of the cone unchanged. -/
+lemma closure_heightOneCone_closure (C0 : Set (EuclideanSpace ℝ (Fin n))) :
+    closure (heightOneCone C0 : Set (EuclideanSpace ℝ (Fin (1 + n)))) =
+      closure (heightOneCone (closure C0) : Set (EuclideanSpace ℝ (Fin (1 + n)))) := by
+  apply subset_antisymm
+  · apply closure_mono
+    exact ConvexCone.hull_min fun _ hv => ConvexCone.subset_hull ⟨hv.1, subset_closure hv.2⟩
+  · have hcont : Continuous (liftHeightOne (n := n)) := by
+      unfold liftHeightOne
+      exact (appendAffineEquiv 1 n).continuous_of_finiteDimensional.comp
+        (continuous_const.prodMk continuous_id)
+    have himage : liftHeightOne '' C0 ⊆ (heightOneCone C0 : Set _) := by
+      rintro _ ⟨x, hx, rfl⟩
+      exact ConvexCone.subset_hull
+        ⟨headCoord_liftHeightOne x, by simpa only [tailCoords_liftHeightOne] using hx⟩
+    have hslice : {v | headCoord v = 1 ∧ tailCoords v ∈ closure C0} ⊆
+        (heightOneCone C0).closure := by
+      intro v hv
+      rw [ConvexCone.coe_closure]
+      apply closure_mono himage
+      apply image_closure_subset_closure_image hcont
+      exact ⟨tailCoords v, hv.2, eq_of_headCoord_tailCoords_eq n _ _
+        ((headCoord_liftHeightOne _).trans hv.1.symm) (tailCoords_liftHeightOne _)⟩
+    have hcone : heightOneCone (closure C0) ≤ (heightOneCone C0).closure :=
+      ConvexCone.hull_min hslice
+    have hsubset : (heightOneCone (closure C0) : Set (EuclideanSpace ℝ (Fin (1 + n)))) ⊆
+        closure (heightOneCone C0 : Set _) := by
+      rw [← ConvexCone.coe_closure]
+      exact hcone
+    simpa only [closure_closure] using closure_mono hsubset
+
+/-- The tails of points at height one in the closure of the height-one cone over
+a convex set form the closure of the base set. -/
+lemma closure_eq_tail_slice_one_closure_heightOneCone
+    {C0 : Set (EuclideanSpace ℝ (Fin n))} (hC0conv : Convex ℝ C0) :
+    closure C0 =
+      {x | ∃ v, v ∈ closure (heightOneCone C0 : Set _) ∧ headCoord v = 1 ∧ tailCoords v = x} := by
+  rw [closure_heightOneCone_closure C0]
+  ext x
+  constructor
+  · intro hx
+    exact ⟨liftHeightOne x, subset_closure (ConvexCone.subset_hull
+      ⟨headCoord_liftHeightOne x, by simpa only [tailCoords_liftHeightOne] using hx⟩),
+      headCoord_liftHeightOne x, tailCoords_liftHeightOne x⟩
+  · rintro ⟨v, hv, hhead, htail⟩
+    have hpos : 0 < headCoord v := by simp [hhead]
+    have hcone := mem_K_of_mem_closure_K_first_pos isClosed_closure hC0conv.closure v hv hpos
+    have hmem : tailCoords v ∈ headCoord v • closure C0 :=
+      ((mem_K_iff_first_tail n (closure C0) hC0conv.closure v).mp hcone).2
+    simpa only [hhead, htail, one_smul] using hmem
+
+end EuclideanSpace

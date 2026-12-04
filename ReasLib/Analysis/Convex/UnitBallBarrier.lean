@@ -12,6 +12,9 @@ public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.Analysis.Convex.Mul
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Analysis.Convex.Strong
+public import ReasLib.Analysis.Convex.FunctionOn
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Tactic.Linarith
 
 /-!
 # Negative square-root functions on unit balls
@@ -349,3 +352,101 @@ public theorem negative_sqrt_one_sub_norm_sq_extension_conjugate_eq
     exact hvalue
 
 end
+
+/-- Convexity of `t ↦ -sqrt (1 - t)` on `(-∞, 1)`. -/
+private lemma convexOn_neg_sqrt_one_sub :
+    ConvexOn ℝ (Set.Iio (1 : ℝ)) (fun t => -Real.sqrt (1 - t)) := by
+  have hconcave :
+      ConcaveOn ℝ (Set.Ici (0 : ℝ)) (fun t : ℝ => Real.sqrt t) :=
+    (Real.strictConcaveOn_sqrt).concaveOn
+  have hconv0 :
+      ConvexOn ℝ (Set.Ici (0 : ℝ)) (fun t : ℝ => -Real.sqrt t) :=
+    (neg_convexOn_iff).2 hconcave
+  have hconvIic :
+      ConvexOn ℝ (Set.Iic (1 : ℝ)) (fun t => -Real.sqrt (1 - t)) := by
+    have h :
+        ConvexOn ℝ (Set.Iic (1 : ℝ))
+          ((fun t : ℝ => -Real.sqrt t) ∘ (AffineMap.lineMap (1 : ℝ) (0 : ℝ))) := by
+      simpa [Set.preimage, Set.Ici, Set.Iic, AffineMap.lineMap_apply_ring] using
+        (ConvexOn.comp_affineMap (g := AffineMap.lineMap (1 : ℝ) (0 : ℝ))
+          (s := Set.Ici (0 : ℝ)) hconv0)
+    refine h.congr ?_
+    intro t ht
+    simp [Function.comp, AffineMap.lineMap_apply_ring]
+  exact hconvIic.subset Set.Iio_subset_Iic_self (convex_Iio (1 : ℝ))
+
+/-- Monotonicity of `t ↦ -sqrt (1 - t)` on `(-∞, 1)`. -/
+private lemma monotoneOn_neg_sqrt_one_sub :
+    MonotoneOn (fun t => -Real.sqrt (1 - t)) (Set.Iio (1 : ℝ)) := by
+  intro x hx y hy hxy
+  have hle : 1 - y ≤ 1 - x := by linarith
+  have hsqrt : Real.sqrt (1 - y) ≤ Real.sqrt (1 - x) :=
+    Real.sqrt_le_sqrt hle
+  linarith
+
+/-- Convexity of `x ↦ -sqrt(1 - ‖x‖^2)` on the open unit ball. -/
+theorem convexOn_neg_sqrt_one_sub_norm_sq {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    ConvexOn ℝ {x : E | ‖x‖ < 1}
+      (fun x => -Real.sqrt (1 - ‖x‖ ^ (2 : ℕ))) := by
+  classical
+  set C : Set E := {x | ‖x‖ < 1} with hC
+  set f : E → ℝ := fun x => ‖x‖ ^ (2 : ℕ) with hf
+  set g : ℝ → ℝ := fun t => -Real.sqrt (1 - t) with hg
+  have hconv_C : Convex ℝ C := by
+    have hball : Convex ℝ (Metric.ball (0 : E) (1 : ℝ)) :=
+      convex_ball (0 : E) (1 : ℝ)
+    simpa [hC, Metric.ball, dist_eq_norm] using hball
+  have hconv_f_univ : ConvexOn ℝ (Set.univ : Set E) f := by
+    exact convexOn_univ_norm.pow (fun x _ => norm_nonneg x) 2
+  have hconv_f : ConvexOn ℝ C f :=
+    hconv_f_univ.subset (by intro x hx; exact Set.mem_univ x) hconv_C
+  have hconv_g : ConvexOn ℝ (Set.Iio (1 : ℝ)) g := by
+    simpa [hg] using (convexOn_neg_sqrt_one_sub)
+  have hmono_g : MonotoneOn g (Set.Iio (1 : ℝ)) := by
+    simpa [hg] using (monotoneOn_neg_sqrt_one_sub)
+  refine ⟨hconv_C, ?_⟩
+  intro x hx y hy a b ha hb hab
+  have hx_lt : ‖x‖ < 1 := by simpa [hC] using hx
+  have hy_lt : ‖y‖ < 1 := by simpa [hC] using hy
+  have hx_mem : f x ∈ Set.Iio (1 : ℝ) := by
+    have hx' : ‖x‖ ^ (2 : ℕ) < (1 : ℝ) := by
+      have h0 : 0 ≤ ‖x‖ := norm_nonneg _
+      simpa using (pow_lt_one₀ (a := ‖x‖) h0 hx_lt (n := 2) (by decide))
+    simpa [hf] using hx'
+  have hy_mem : f y ∈ Set.Iio (1 : ℝ) := by
+    have hy' : ‖y‖ ^ (2 : ℕ) < (1 : ℝ) := by
+      have h0 : 0 ≤ ‖y‖ := norm_nonneg _
+      simpa using (pow_lt_one₀ (a := ‖y‖) h0 hy_lt (n := 2) (by decide))
+    simpa [hf] using hy'
+  have hcomb_mem : a • f x + b • f y ∈ Set.Iio (1 : ℝ) :=
+    (convex_Iio (1 : ℝ)) hx_mem hy_mem ha hb hab
+  have hfa_le : f (a • x + b • y) ≤ a • f x + b • f y :=
+    hconv_f.2 hx hy ha hb hab
+  have hfa_mem : f (a • x + b • y) ∈ Set.Iio (1 : ℝ) := by
+    have hcomb_lt : a • f x + b • f y < (1 : ℝ) := by
+      simpa using hcomb_mem
+    exact lt_of_le_of_lt hfa_le hcomb_lt
+  have hmono_ineq : g (f (a • x + b • y)) ≤ g (a • f x + b • f y) :=
+    hmono_g hfa_mem hcomb_mem hfa_le
+  have hconv_ineq :
+      g (a • f x + b • f y) ≤ a • g (f x) + b • g (f y) :=
+    hconv_g.2 hx_mem hy_mem ha hb hab
+  have hle := hmono_ineq.trans hconv_ineq
+  simpa [hf, hg] using hle
+
+/-- The profile `x ↦ -sqrt (1 - ‖x‖ ^ 2)`, extended by `⊤` for `‖x‖ ≥ 1`,
+is convex on the real coordinate space. -/
+theorem convexFunction_negativeSqrt_openUnitBall {n : Nat} :
+    ConvexFunction (fun x : (Fin n → Real) =>
+      if ‖x‖ < 1 then ((-Real.sqrt (1 - ‖x‖ ^ 2) : ℝ) : EReal) else (⊤ : EReal)) := by
+  classical
+  set C : Set (Fin n → ℝ) := {x | ‖x‖ < 1} with hC
+  set g : (Fin n → ℝ) → ℝ := fun x => -Real.sqrt (1 - ‖x‖ ^ (2 : ℕ)) with hg
+  have hconv : ConvexOn ℝ C g := by
+    simpa [hC, hg] using (convexOn_neg_sqrt_one_sub_norm_sq (E := Fin n → ℝ))
+  have hconvFun :
+      ConvexFunctionOn Set.univ (fun x : Fin n → ℝ =>
+        if x ∈ C then (g x : EReal) else (⊤ : EReal)) :=
+    convexFunctionOn_univ_if_top (C := C) (g := g) hconv
+  simpa [ConvexFunction, hC, hg] using hconvFun

@@ -6,10 +6,13 @@ Authors: Xuanzhi Ren
 
 module
 
+public import Mathlib.MeasureTheory.Measure.Count
+public import Mathlib.Probability.Kernel.Irreducible
 public import ReasLib.Probability.Process.Markov.Recurrence
 public import ReasLib.Probability.RandomWalk.Lattice
 public import ReasLib.Probability.PMF.Uniform
 import ReasLib.Probability.Distributions.Rademacher
+import ReasLib.Probability.Process.Markov.IrreducibleRecurrence
 import Mathlib.Analysis.PSeries
 import ReasLib.Analysis.SpecialFunctions.CentralBinomial
 import Mathlib.Tactic.FieldSimp
@@ -106,6 +109,32 @@ theorem latticeWalk_isRecurrent_of_tsum_origin_eq_top
       rw [latticeKernelPow_row_eq_translate ν n x, ← Kernel.translate_apply,
         Kernel.translate_apply_singleton, sub_self]
     _ = ⊤ := hOrigin
+
+/-- In dimension `D ≥ 3`, a nonrecurrent realization of the powers of the lattice
+convolution kernel with step law `ν` is a transient Markov chain for
+`latticeConvolutionStepMatrix ν` if the kernel is irreducible with respect to counting measure. -/
+theorem latticeWalk_isTransient_of_not_isRecurrent
+    {Ω : Type u} [MeasurableSpace Ω] {D : ℕ}
+    (_hD : 3 ≤ D)
+    (ν : PMF (LatticePoint D))
+    (P : LatticePoint D → ProbabilityMeasure Ω) (X : ℕ → Ω → LatticePoint D)
+    [IsMarkovProcessRealization
+      (fun n : ℕ ↦ discreteMatrixKernel (latticeConvolutionStepMatrix ν) ^ n) P X]
+    [Kernel.IsIrreducible
+      (Measure.count : Measure (LatticePoint D))
+      (discreteMatrixKernel (latticeConvolutionStepMatrix ν))]
+    (hnotrec : ¬ IsRecurrentMarkovChain P X) :
+    IsTransientMarkovChain (latticeConvolutionStepMatrix ν) P X := by
+  have htransient :
+      ∀ x : LatticePoint D, IsTransientState P X x := by
+    rcases
+        recurrent_or_transient_of_matrixKernel_irreducible
+          (p := latticeConvolutionStepMatrix ν) (P := P) (X := X) with
+      hrec | hstates
+    · exact False.elim (hnotrec hrec)
+    · exact hstates
+  exact isTransientMarkovChain_of_forall_isTransientState
+    (p := latticeConvolutionStepMatrix ν) (P := P) (X := X) htransient
 
 section
 

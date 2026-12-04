@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Ziyu Wang
 -/
 module
+
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -157,6 +158,22 @@ theorem exists_pos_strongConvexOn_iff_quadratic_jensen_bound :
     intro x y hx hy α hα
     simpa [le_sub_iff_add_le, mul_assoc, mul_left_comm, mul_comm] using
       hbound x hx y hy α hα
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Strong convexity of `f` on `S` with some strictly positive modulus `c` is equivalent to
+uniform convexity of `f` on `S` with quadratic modulus `r ↦ (c / 2) * r ^ 2` for some `c > 0`. -/
+theorem exists_pos_strongConvexOn_iff_uniformConvexOn (S : Set E) (f : E → ℝ) :
+    (∃ c > 0, StrongConvexOn S c f) ↔
+      ∃ c > 0, UniformConvexOn S (fun r ↦ c / 2 * r ^ (2 : ℕ)) f := by
+  rfl
+
+/-- Strong concavity of `f` on `S` with some strictly positive modulus `c` is equivalent to
+uniform concavity of `f` on `S` with quadratic modulus `r ↦ (c / 2) * r ^ 2` for some `c > 0`. -/
+theorem exists_pos_strongConcaveOn_iff_uniformConcaveOn (S : Set E) (f : E → ℝ) :
+    (∃ c > 0, StrongConcaveOn S c f) ↔
+      ∃ c > 0, UniformConcaveOn S (fun r ↦ c / 2 * r ^ (2 : ℕ)) f := by
+  rfl
 
 end Normed
 
@@ -356,6 +373,22 @@ theorem strongConvexOn_iff_gradient_monotone
           μ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gradientWithin f Q x - gradientWithin f Q y) (x - y) := by
           exact gradientMonotoneOn_shifted_iff_strong_pairing (μ := μ) (f := f) hQ hf_diff
 
+open scoped Gradient in
+/-- A differentiable globally `η`-strongly convex function has an `η`-strongly monotone
+gradient. -/
+theorem StrongConvexOn.gradientStrongMonotone_univ {f : E → ℝ} {η : ℝ}
+    (hStrong : StrongConvexOn Set.univ η f)
+    (h_hasGradient : ∀ x : E, HasGradientAt f (∇ f x) x) :
+    ∀ x z : E,
+      inner ℝ (x - z) (∇ f x - ∇ f z) ≥ η * ‖x - z‖ ^ 2 := by
+  have hf_diff : DifferentiableOn ℝ f Set.univ :=
+    fun x _ ↦ (h_hasGradient x).differentiableAt.differentiableWithinAt
+  intro x z
+  have hmono := (strongConvexOn_iff_gradient_monotone convex_univ hf_diff).mp hStrong
+    (Set.mem_univ x) (Set.mem_univ z)
+  rw [gradientWithin_univ, real_inner_comm (x - z) (∇ f x - ∇ f z)] at hmono
+  exact hmono
+
 /-- For a function differentiable on a convex set in a real Hilbert space,
 `μ`-strong convexity, `μ`-strong monotonicity of the within-set gradient, and the
 single-weight quadratic Jensen inequality are equivalent. -/
@@ -429,6 +462,44 @@ theorem StrongConvexOn.firstOrder_of_hasFDerivAt {x y : E} {fx' : E →L[ℝ] �
   rw [inner_sub_right, real_inner_self_eq_norm_sq] at h
   rw [norm_sub_sq_real, real_inner_comm x y]
   nlinarith [h]
+
+/-- For a strongly convex function of positive modulus `m`, the gap from a point `x` to
+any point `y` in the domain is at most the squared operator norm of the derivative at `x`
+divided by `2 * m`. -/
+theorem StrongConvexOn.sub_le_norm_sq_div_of_hasFDerivAt {x y : E} {fx' : E →L[ℝ] ℝ}
+    (hsc : StrongConvexOn s m f) (hm : 0 < m) (hfx : HasFDerivAt f fx' x)
+    (hx : x ∈ s) (hy : y ∈ s) :
+    f x - f y ≤ ‖fx'‖ ^ 2 / (2 * m) := by
+  have hSupport := hsc.firstOrder_of_hasFDerivAt hfx hx hy
+  have hDirection : -fx' (y - x) ≤ ‖fx'‖ * ‖y - x‖ := by
+    calc
+      -fx' (y - x) ≤ ‖fx' (y - x)‖ := by rw [Real.norm_eq_abs]; exact neg_le_abs _
+      _ ≤ ‖fx'‖ * ‖y - x‖ := fx'.le_opNorm _
+  calc
+    f x - f y ≤ ‖fx'‖ * ‖y - x‖ - m / 2 * ‖y - x‖ ^ 2 := by
+      linarith [hSupport, hDirection]
+    _ ≤ ‖fx'‖ ^ 2 / (2 * m) := by
+      apply (le_div_iff₀ (show 0 < 2 * m by positivity)).2
+      nlinarith [sq_nonneg (‖fx'‖ - m * ‖y - x‖)]
+
+open scoped Gradient in
+/-- On a complete real inner product space, if `f` is strongly convex with positive modulus
+`m`, differentiable at `x`, and globally minimized at `xStar`, then the objective gap
+`f x - f xStar` is at most `(1 / m) * ‖∇ f x‖²`. -/
+theorem StrongConvexOn.sub_globalMin_le_inv_mul_norm_gradient_sq [CompleteSpace E]
+    (f : E → ℝ) (m : ℝ) (x xStar : E)
+    (hm : 0 < m) (hStrong : StrongConvexOn Set.univ m f)
+    (hx : DifferentiableAt ℝ f x) (hMin : IsMinOn f Set.univ xStar) :
+    f x - f xStar ≤ (1 / m) * ‖∇ f x‖ ^ (2 : ℕ) := by
+  have hNorm : ‖fderiv ℝ f x‖ = ‖∇ f x‖ := by
+    rw [← toDual_gradient, LinearIsometryEquiv.norm_map]
+  have hCoeff : 1 / (2 * m) ≤ 1 / m :=
+    one_div_le_one_div_of_le hm (by linarith)
+  calc
+    f x - f xStar ≤ ‖fderiv ℝ f x‖ ^ 2 / (2 * m) :=
+      hStrong.sub_le_norm_sq_div_of_hasFDerivAt hm hx.hasFDerivAt (mem_univ _) (mem_univ _)
+    _ = (1 / (2 * m)) * ‖∇ f x‖ ^ 2 := by rw [hNorm, div_eq_mul_inv, one_div, mul_comm]
+    _ ≤ (1 / m) * ‖∇ f x‖ ^ 2 := mul_le_mul_of_nonneg_right hCoeff (sq_nonneg _)
 
 section
 

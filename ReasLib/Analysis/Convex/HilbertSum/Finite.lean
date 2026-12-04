@@ -176,9 +176,9 @@ private theorem convexOn_effectiveDomain_of_strictlyConvex
     · -- Distinct points satisfy the strict Jensen inequality, hence also the weak one.
       exact le_of_lt (hg.ineq hx hy hxy hα0 hα1)
 
-section Hilbert
+section NormedSpace
 
-variable [∀ i, InnerProductSpace ℝ (H i)]
+variable [∀ i, NormedSpace ℝ (H i)]
 
 /-- Coordinatewise convexity implies convexity of the finite direct sum on
 its effective domain. -/
@@ -236,6 +236,33 @@ private theorem directSumFunction_convexOn_effectiveDomain_of_forall_convexOn
       _ = (α : EReal) * (directSumFunction f x : EReal) +
             βE * (directSumFunction f y : EReal) := by
             rw [directSumFunction_apply, directSumFunction_apply]
+
+/-- If each coordinate function belongs to `Γ₀`, then their finite direct sum again belongs to
+`Γ₀` on the finite `lp` sum of real normed spaces. -/
+theorem directSumFunction_mem_gammaZero_of_forall_mem_gammaZero
+    (f : ∀ i, H i → Set.Ioi (⊥ : EReal))
+    (hf : ∀ i, f i ∈ Γ₀(H i)) :
+    directSumFunction f ∈ Γ₀(lp H 2) := by
+  rw [mem_gammaZero_iff]
+  constructor
+  · have hlsc : ∀ i, LowerSemicontinuous (fun x : H i ↦ (f i x : EReal)) := by
+      intro i
+      exact (mem_gammaZero_iff.mp (hf i)).1
+    -- Lower semicontinuity is preserved by summing the coordinate functions over the finite index set.
+    exact directSumFunction_lowerSemicontinuous (f := f) hlsc
+  · have hproper : ∀ i, IsProperExtendedRealFunction (fun x : H i ↦ (f i x : EReal)) := by
+      intro i
+      exact isProper_of_mem_gammaZero (hf i)
+    have hconv : ∀ i, IsConvexOn (f i) (effectiveDomain (f i)) := by
+      intro i
+      exact (mem_gammaZero_iff.mp (hf i)).2
+    exact directSumFunction_convexOn_effectiveDomain_of_forall_convexOn f hproper hconv
+
+end NormedSpace
+
+section Hilbert
+
+variable [∀ i, InnerProductSpace ℝ (H i)]
 
 /-- Convexity of the finite direct sum transfers to each coordinate
 function by freezing the remaining coordinates at a proper base point. -/
@@ -580,27 +607,6 @@ theorem directSumFunction_convexOn_effectiveDomain_and_strictlyConvex_iff
       -- One strict coordinate inequality plus weak inequalities elsewhere gives strictness globally.
       exact directSumFunction_strictlyConvex_of_forall_strictlyConvex
         (f := f) hproper hstrict
-
-/-- If each coordinate function belongs to `Γ₀`, then their finite direct sum again belongs to
-`Γ₀` on the Hilbert direct sum. -/
-theorem directSumFunction_mem_gammaZero_of_forall_mem_gammaZero
-    (f : ∀ i, H i → Set.Ioi (⊥ : EReal))
-    (hf : ∀ i, f i ∈ Γ₀(H i)) :
-    directSumFunction f ∈ Γ₀(lp H 2) := by
-  rw [mem_gammaZero_iff]
-  constructor
-  · have hlsc : ∀ i, LowerSemicontinuous (fun x : H i ↦ (f i x : EReal)) := by
-      intro i
-      exact (mem_gammaZero_iff.mp (hf i)).1
-    -- Lower semicontinuity is preserved by summing the coordinate functions over the finite index set.
-    exact directSumFunction_lowerSemicontinuous (f := f) hlsc
-  · have hproper : ∀ i, IsProperExtendedRealFunction (fun x : H i ↦ (f i x : EReal)) := by
-      intro i
-      exact isProper_of_mem_gammaZero (hf i)
-    have hconv : ∀ i, IsConvexOn (f i) (effectiveDomain (f i)) := by
-      intro i
-      exact (mem_gammaZero_iff.mp (hf i)).2
-    exact directSumFunction_convexOn_effectiveDomain_of_forall_convexOn f hproper hconv
 
 end Hilbert
 

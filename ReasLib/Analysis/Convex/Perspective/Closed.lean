@@ -7,16 +7,20 @@ Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
+public import ReasLib.Analysis.Convex.FunctionClosure
 public import ReasLib.Analysis.Convex.GammaZero
 public import ReasLib.Analysis.Convex.Perspective
 public import ReasLib.Analysis.Convex.RecessionFunction
 public import ReasLib.Analysis.InnerProductSpace.Affine
 public import ReasLib.Topology.Semicontinuity.Envelope
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import ReasLib.Analysis.Convex.RecessionCone.Closure
 import ReasLib.Analysis.Convex.RecessionFunction.Epigraph
+import ReasLib.Analysis.Convex.RecessionFunction.Sublinear
+import ReasLib.Data.EReal.PositiveScaling
 import ReasLib.Topology.Semicontinuity.EReal
 import ReasLib.Topology.Semicontinuity.EnvelopeEpigraph
 
@@ -155,7 +159,142 @@ theorem mem_closedPerspective_domain_of_mem_smul
     exact ⟨Or.inl (EReal.coe_ne_bot ξ), Or.inl (EReal.coe_nonneg.mpr hξ_pos.le),
       Or.inl (EReal.coe_ne_top ξ), Or.inr (ne_of_lt (mem_effectiveDomain_iff.mp hx))⟩
 
+/-- The closed perspective of an extended-real-valued function uses the ordinary perspective
+at positive scale, the recession function at zero, and positive infinity at negative scale. -/
+noncomputable def closedPerspectiveOfEReal (f : H → EReal) : ℝ × H → EReal :=
+  fun p ↦
+    if 0 < p.1 then (p.1 : EReal) * f (p.1⁻¹ • p.2)
+    else if p.1 = 0 then recessionFunctionEReal f p.2
+    else ⊤
+
+/-- At positive scale, the closed perspective evaluates the ordinary perspective formula. -/
+theorem closedPerspectiveOfEReal_apply_of_pos (f : H → EReal) {lam : ℝ} {x : H}
+    (hlam : 0 < lam) :
+    closedPerspectiveOfEReal f (lam, x) = (lam : EReal) * f (lam⁻¹ • x) := by
+  simp [closedPerspectiveOfEReal, hlam]
+
+/-- At zero scale, the closed perspective evaluates the recession function. -/
+@[simp] theorem closedPerspectiveOfEReal_apply_zero (f : H → EReal) (x : H) :
+    closedPerspectiveOfEReal f (0, x) = recessionFunctionEReal f x := by
+  simp [closedPerspectiveOfEReal]
+
+/-- At negative scale, the closed perspective is positive infinity. -/
+theorem closedPerspectiveOfEReal_apply_of_neg (f : H → EReal) {lam : ℝ} {x : H}
+    (hlam : lam < 0) : closedPerspectiveOfEReal f (lam, x) = ⊤ := by
+  simp [closedPerspectiveOfEReal, hlam.not_gt, hlam.ne]
+
+/-- Coercing an input with nonempty effective domain from `]-∞,+∞]` to `EReal` preserves
+the values of its closed perspective. -/
+theorem closedPerspectiveOfEReal_eq_closedPerspectiveEReal
+    (f : H → Set.Ioi (⊥ : EReal)) (hdom : (effectiveDomain f).Nonempty) (p : ℝ × H) :
+    closedPerspectiveOfEReal (fun x ↦ (f x : EReal)) p = closedPerspectiveEReal f hdom p := by
+  rcases p with ⟨lam, x⟩
+  rcases lt_trichotomy lam 0 with hneg | rfl | hpos
+  · rw [closedPerspectiveOfEReal_apply_of_neg _ hneg,
+      closedPerspectiveEReal_apply_of_ne_zero _ _ hneg.ne,
+      perspective_apply_of_nonpos _ hneg.le]
+  · rw [closedPerspectiveOfEReal_apply_zero, closedPerspectiveEReal_apply_zero,
+      recession_apply, recessionFunctionEReal]
+    congr 1
+    ext r
+    change (∃ y ∈ effective_domain (fun z ↦ (f z : EReal)),
+      r = (f (y + x) : EReal) - f y) ↔
+      r ∈ (fun y : H ↦ (f (y + x) : EReal) - (f y : EReal)) ''
+        effective_domain (fun z ↦ (f z : EReal))
+    simp only [Set.mem_image, eq_comm]
+  · rw [closedPerspectiveOfEReal_apply_of_pos _ hpos,
+      closedPerspectiveEReal_apply_of_ne_zero _ _ hpos.ne',
+      perspective_apply_of_pos _ hpos]
+
+/-- At scale one, the closed perspective recovers the original function. -/
+@[simp] theorem closedPerspectiveOfEReal_apply_one (f : H → EReal) (x : H) :
+    closedPerspectiveOfEReal f (1, x) = f x := by
+  rw [closedPerspectiveOfEReal_apply_of_pos _ zero_lt_one]
+  simp
+
+/-- Projecting the scale-one slice of the closed perspective epigraph onto vector and
+height coordinates gives the real-height epigraph of `f`. -/
+theorem image_closedPerspective_scale_one (f : H → EReal) :
+    (fun q : (ℝ × H) × ℝ ↦ (q.1.2, q.2)) ''
+        (realEpigraph (closedPerspectiveOfEReal f) ∩ {q | q.1.1 = (1 : ℝ)}) =
+      realEpigraph f := by
+  ext p
+  constructor
+  · rintro ⟨⟨⟨lam, y⟩, r⟩, ⟨hq, hlam⟩, rfl⟩
+    change lam = 1 at hlam
+    subst lam
+    simpa only [mem_realEpigraph, closedPerspectiveOfEReal_apply_one] using hq
+  · rintro hp
+    rcases p with ⟨x, μ⟩
+    refine ⟨((1, x), μ), ⟨?_, rfl⟩, rfl⟩
+    simpa only [mem_realEpigraph, closedPerspectiveOfEReal_apply_one] using hp
+
+/-- Projecting the height-one slice of the closed perspective epigraph onto vector and
+scale coordinates gives its unit sublevel set in that coordinate order. -/
+theorem image_closedPerspective_height_one (f : H → EReal) :
+    (fun q : (ℝ × H) × ℝ ↦ (q.1.2, q.1.1)) ''
+        (realEpigraph (closedPerspectiveOfEReal f) ∩ {q | q.2 = (1 : ℝ)}) =
+      realSublevelSet (fun p : H × ℝ ↦ closedPerspectiveOfEReal f (p.2, p.1)) 1 := by
+  ext p
+  constructor
+  · rintro ⟨⟨⟨t, y⟩, μ⟩, ⟨hq, hμ⟩, rfl⟩
+    change μ = 1 at hμ
+    subst μ
+    exact hq
+  · intro hp
+    exact ⟨((p.2, p.1), 1), ⟨hp, rfl⟩, rfl⟩
+
+/-- Every real-height epigraph point of the closed perspective has nonnegative scale. -/
+theorem scale_nonneg_of_mem_closedPerspective_epigraph {f : H → EReal}
+    {q : (ℝ × H) × ℝ} (hq : q ∈ realEpigraph (closedPerspectiveOfEReal f)) :
+    0 ≤ q.1.1 := by
+  rcases q with ⟨⟨lam, x⟩, μ⟩
+  by_contra! hneg
+  exact (not_top_le_coe μ) (by
+    simpa only [mem_realEpigraph, closedPerspectiveOfEReal_apply_of_neg _ hneg] using hq)
+
+/-- For nonnegative `f` with `f 0 = 0`, the closed perspective is nonnegative at every
+nonnegative scale. -/
+theorem closedPerspective_nonneg {f : H → EReal}
+    (hf_nonneg : ∀ x, 0 ≤ f x) (hf0 : f 0 = 0) {lam : ℝ} {x : H} (hlam : 0 ≤ lam) :
+    0 ≤ closedPerspectiveOfEReal f (lam, x) := by
+  rcases hlam.eq_or_lt with hl | hl
+  · rw [← hl, closedPerspectiveOfEReal_apply_zero]
+    exact recessionFunctionEReal_nonneg_of_nonneg_zero hf_nonneg hf0 x
+  · rw [closedPerspectiveOfEReal_apply_of_pos _ hl]
+    exact EReal.mul_nonneg (EReal.coe_nonneg.mpr hl.le) (hf_nonneg _)
+
 end RealVectorSpace
+
+/-- Dividing the scale and vector by a positive epigraph height of the closed perspective
+puts the resulting point in the unit sublevel set, for nonnegative closed convex `f` with
+`f 0 = 0`. -/
+theorem closedPerspective_div_le_one {n : ℕ} {f : (Fin n → ℝ) → EReal}
+    (hf_nonneg : ∀ x, 0 ≤ f x) (hf_closed : ClosedConvexFunction f) (hf0 : f 0 = 0)
+    {lam μ : ℝ} {x : Fin n → ℝ} (hμ : 0 < μ)
+    (hle : closedPerspectiveOfEReal f (lam, x) ≤ (μ : EReal)) :
+    closedPerspectiveOfEReal f (lam / μ, μ⁻¹ • x) ≤ (1 : EReal) := by
+  have hscaled := (EReal.mulPosOrderIso μ⁻¹ (inv_pos.mpr hμ)).monotone hle
+  have hright : (↑(μ⁻¹) : EReal) * (μ : EReal) = 1 := by
+    rw [← EReal.coe_mul, inv_mul_cancel₀ hμ.ne', EReal.coe_one]
+  rw [EReal.mulPosOrderIso_apply, EReal.mulPosOrderIso_apply, hright] at hscaled
+  rcases lt_trichotomy lam 0 with hneg | rfl | hpos
+  · rw [closedPerspectiveOfEReal_apply_of_neg _ hneg] at hle
+    exact (not_top_le_coe μ hle).elim
+  · rw [zero_div, closedPerspectiveOfEReal_apply_zero,
+      PositivelyHomogeneous.map_smul_of_pos
+        (recessionFunctionEReal_posHom_of_nonneg_closedConvex_zero hf_nonneg hf_closed hf0)
+        (inv_pos.mpr hμ), EReal.real_smul_def]
+    simpa only [closedPerspectiveOfEReal_apply_zero] using hscaled
+  · rw [closedPerspectiveOfEReal_apply_of_pos _ (div_pos hpos hμ)]
+    have harg : (lam / μ)⁻¹ • (μ⁻¹ • x) = lam⁻¹ • x := by
+      rw [smul_smul]
+      congr 1
+      rw [inv_div]
+      field_simp
+    rw [harg, div_eq_mul_inv, EReal.coe_mul, mul_comm (lam : EReal), mul_assoc]
+    simpa only [closedPerspectiveOfEReal_apply_of_pos _ hpos] using hscaled
+
 
 /-- Every effective-domain point gives a point of the real-height epigraph with ordinate
 equal to the finite function value. -/

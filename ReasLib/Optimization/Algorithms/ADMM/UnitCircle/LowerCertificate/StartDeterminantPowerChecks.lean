@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
 -/
 
 module
@@ -58,6 +57,15 @@ computed from its weighted first-kind Chebyshev expansion agree with the scaled 
 power numerators. -/
 theorem startPowerCoefficients16To23 : ∀ i : Fin 8,
     startLeftCoefficient (i.val + 16) = startRightCoefficient (i.val + 16) := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
+/-- At degrees 24 through 31, the integer power coefficients of the start determinant
+computed from its weighted first-kind Chebyshev expansion agree with the scaled stored
+power numerators. -/
+theorem startPowerCoefficients24To31 : ∀ i : Fin 8,
+    startLeftCoefficient (i.val + 24) = startRightCoefficient (i.val + 24) := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
@@ -791,6 +799,25 @@ theorem startPowerCoefficients352To359 : ∀ i : Fin 8,
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 5000000 in
+/-- At degrees 360 through 367, exact integer computation of the start determinant's
+weighted first-kind Chebyshev power coefficients through the certified two-level cache
+gives the scaled stored power numerators. -/
+theorem startCachedPowerCoefficients360To367 : ∀ i : Fin 8,
+    startCachedLeftCoefficient (i.val + 360) =
+      startRightCoefficient (i.val + 360) := by
+  decide +kernel
+
+/-- At degrees 360 through 367, the direct integer power coefficients of the start
+determinant's weighted first-kind Chebyshev expansion agree with the scaled stored
+power numerators by correctness of the two-level cache. -/
+theorem startPowerCoefficients360To367 : ∀ i : Fin 8,
+    startLeftCoefficient (i.val + 360) = startRightCoefficient (i.val + 360) := by
+  intro i
+  exact (startCachedLeftCoefficient_eq (i.val + 360)).symm.trans
+    (startCachedPowerCoefficients360To367 i)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 /-- At degrees 368 through 375, exact integer computation of the start determinant's
 weighted first-kind Chebyshev power coefficients through the certified two-level cache
 gives the scaled stored power numerators. -/
@@ -1084,5 +1111,206 @@ theorem startPowerCoefficient512 : ∀ i : Fin 1,
   intro i
   exact (startCachedLeftCoefficient_eq (i.val + 512)).symm.trans
     (startCachedPowerCoefficient512 i)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
+/-- The integer power coefficients of the start determinant's weighted first-kind
+Chebyshev expansion equal the scaled stored power numerators at degrees 0 through 512. -/
+theorem startPowerCoefficients_eq : ∀ i : Fin 513,
+    startLeftCoefficient i = startRightCoefficient i := by
+  intro i
+  by_cases h0 : i.val < 8
+  · simpa only [Nat.add_zero] using startPowerCoefficients0To7 ⟨i.val, h0⟩
+  by_cases h1 : i.val < 16
+  · have he := startPowerCoefficients8To15 ⟨i.val - 8, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 8 ≤ i.val by omega)] using he
+  by_cases h2 : i.val < 24
+  · have he := startPowerCoefficients16To23 ⟨i.val - 16, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 16 ≤ i.val by omega)] using he
+  by_cases h3 : i.val < 32
+  · have he := startPowerCoefficients24To31 ⟨i.val - 24, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 24 ≤ i.val by omega)] using he
+  by_cases h4 : i.val < 40
+  · have he := startPowerCoefficients32To39 ⟨i.val - 32, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 32 ≤ i.val by omega)] using he
+  by_cases h5 : i.val < 48
+  · have he := startPowerCoefficients40To47 ⟨i.val - 40, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 40 ≤ i.val by omega)] using he
+  by_cases h6 : i.val < 56
+  · have he := startPowerCoefficients48To55 ⟨i.val - 48, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 48 ≤ i.val by omega)] using he
+  by_cases h7 : i.val < 64
+  · have he := startPowerCoefficients56To63 ⟨i.val - 56, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 56 ≤ i.val by omega)] using he
+  by_cases h8 : i.val < 72
+  · have he := startPowerCoefficients64To71 ⟨i.val - 64, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 64 ≤ i.val by omega)] using he
+  by_cases h9 : i.val < 80
+  · have he := startPowerCoefficients72To79 ⟨i.val - 72, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 72 ≤ i.val by omega)] using he
+  by_cases h10 : i.val < 88
+  · have he := startPowerCoefficients80To87 ⟨i.val - 80, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 80 ≤ i.val by omega)] using he
+  by_cases h11 : i.val < 96
+  · have he := startPowerCoefficients88To95 ⟨i.val - 88, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 88 ≤ i.val by omega)] using he
+  by_cases h12 : i.val < 104
+  · have he := startPowerCoefficients96To103 ⟨i.val - 96, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 96 ≤ i.val by omega)] using he
+  by_cases h13 : i.val < 112
+  · have he := startPowerCoefficients104To111 ⟨i.val - 104, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 104 ≤ i.val by omega)] using he
+  by_cases h14 : i.val < 120
+  · have he := startPowerCoefficients112To119 ⟨i.val - 112, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 112 ≤ i.val by omega)] using he
+  by_cases h15 : i.val < 128
+  · have he := startPowerCoefficients120To127 ⟨i.val - 120, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 120 ≤ i.val by omega)] using he
+  by_cases h16 : i.val < 136
+  · have he := startPowerCoefficients128To135 ⟨i.val - 128, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 128 ≤ i.val by omega)] using he
+  by_cases h17 : i.val < 144
+  · have he := startPowerCoefficients136To143 ⟨i.val - 136, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 136 ≤ i.val by omega)] using he
+  by_cases h18 : i.val < 152
+  · have he := startPowerCoefficients144To151 ⟨i.val - 144, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 144 ≤ i.val by omega)] using he
+  by_cases h19 : i.val < 160
+  · have he := startPowerCoefficients152To159 ⟨i.val - 152, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 152 ≤ i.val by omega)] using he
+  by_cases h20 : i.val < 168
+  · have he := startPowerCoefficients160To167 ⟨i.val - 160, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 160 ≤ i.val by omega)] using he
+  by_cases h21 : i.val < 176
+  · have he := startPowerCoefficients168To175 ⟨i.val - 168, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 168 ≤ i.val by omega)] using he
+  by_cases h22 : i.val < 184
+  · have he := startPowerCoefficients176To183 ⟨i.val - 176, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 176 ≤ i.val by omega)] using he
+  by_cases h23 : i.val < 192
+  · have he := startPowerCoefficients184To191 ⟨i.val - 184, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 184 ≤ i.val by omega)] using he
+  by_cases h24 : i.val < 200
+  · have he := startPowerCoefficients192To199 ⟨i.val - 192, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 192 ≤ i.val by omega)] using he
+  by_cases h25 : i.val < 208
+  · have he := startPowerCoefficients200To207 ⟨i.val - 200, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 200 ≤ i.val by omega)] using he
+  by_cases h26 : i.val < 216
+  · have he := startPowerCoefficients208To215 ⟨i.val - 208, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 208 ≤ i.val by omega)] using he
+  by_cases h27 : i.val < 224
+  · have he := startPowerCoefficients216To223 ⟨i.val - 216, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 216 ≤ i.val by omega)] using he
+  by_cases h28 : i.val < 232
+  · have he := startPowerCoefficients224To231 ⟨i.val - 224, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 224 ≤ i.val by omega)] using he
+  by_cases h29 : i.val < 240
+  · have he := startPowerCoefficients232To239 ⟨i.val - 232, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 232 ≤ i.val by omega)] using he
+  by_cases h30 : i.val < 248
+  · have he := startPowerCoefficients240To247 ⟨i.val - 240, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 240 ≤ i.val by omega)] using he
+  by_cases h31 : i.val < 256
+  · have he := startPowerCoefficients248To255 ⟨i.val - 248, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 248 ≤ i.val by omega)] using he
+  by_cases h32 : i.val < 264
+  · have he := startPowerCoefficients256To263 ⟨i.val - 256, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 256 ≤ i.val by omega)] using he
+  by_cases h33 : i.val < 272
+  · have he := startPowerCoefficients264To271 ⟨i.val - 264, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 264 ≤ i.val by omega)] using he
+  by_cases h34 : i.val < 280
+  · have he := startPowerCoefficients272To279 ⟨i.val - 272, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 272 ≤ i.val by omega)] using he
+  by_cases h35 : i.val < 288
+  · have he := startPowerCoefficients280To287 ⟨i.val - 280, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 280 ≤ i.val by omega)] using he
+  by_cases h36 : i.val < 296
+  · have he := startPowerCoefficients288To295 ⟨i.val - 288, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 288 ≤ i.val by omega)] using he
+  by_cases h37 : i.val < 304
+  · have he := startPowerCoefficients296To303 ⟨i.val - 296, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 296 ≤ i.val by omega)] using he
+  by_cases h38 : i.val < 312
+  · have he := startPowerCoefficients304To311 ⟨i.val - 304, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 304 ≤ i.val by omega)] using he
+  by_cases h39 : i.val < 320
+  · have he := startPowerCoefficients312To319 ⟨i.val - 312, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 312 ≤ i.val by omega)] using he
+  by_cases h40 : i.val < 328
+  · have he := startPowerCoefficients320To327 ⟨i.val - 320, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 320 ≤ i.val by omega)] using he
+  by_cases h41 : i.val < 336
+  · have he := startPowerCoefficients328To335 ⟨i.val - 328, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 328 ≤ i.val by omega)] using he
+  by_cases h42 : i.val < 344
+  · have he := startPowerCoefficients336To343 ⟨i.val - 336, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 336 ≤ i.val by omega)] using he
+  by_cases h43 : i.val < 352
+  · have he := startPowerCoefficients344To351 ⟨i.val - 344, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 344 ≤ i.val by omega)] using he
+  by_cases h44 : i.val < 360
+  · have he := startPowerCoefficients352To359 ⟨i.val - 352, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 352 ≤ i.val by omega)] using he
+  by_cases h45 : i.val < 368
+  · have he := startPowerCoefficients360To367 ⟨i.val - 360, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 360 ≤ i.val by omega)] using he
+  by_cases h46 : i.val < 376
+  · have he := startPowerCoefficients368To375 ⟨i.val - 368, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 368 ≤ i.val by omega)] using he
+  by_cases h47 : i.val < 384
+  · have he := startPowerCoefficients376To383 ⟨i.val - 376, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 376 ≤ i.val by omega)] using he
+  by_cases h48 : i.val < 392
+  · have he := startPowerCoefficients384To391 ⟨i.val - 384, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 384 ≤ i.val by omega)] using he
+  by_cases h49 : i.val < 400
+  · have he := startPowerCoefficients392To399 ⟨i.val - 392, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 392 ≤ i.val by omega)] using he
+  by_cases h50 : i.val < 408
+  · have he := startPowerCoefficients400To407 ⟨i.val - 400, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 400 ≤ i.val by omega)] using he
+  by_cases h51 : i.val < 416
+  · have he := startPowerCoefficients408To415 ⟨i.val - 408, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 408 ≤ i.val by omega)] using he
+  by_cases h52 : i.val < 424
+  · have he := startPowerCoefficients416To423 ⟨i.val - 416, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 416 ≤ i.val by omega)] using he
+  by_cases h53 : i.val < 432
+  · have he := startPowerCoefficients424To431 ⟨i.val - 424, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 424 ≤ i.val by omega)] using he
+  by_cases h54 : i.val < 440
+  · have he := startPowerCoefficients432To439 ⟨i.val - 432, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 432 ≤ i.val by omega)] using he
+  by_cases h55 : i.val < 448
+  · have he := startPowerCoefficients440To447 ⟨i.val - 440, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 440 ≤ i.val by omega)] using he
+  by_cases h56 : i.val < 456
+  · have he := startPowerCoefficients448To455 ⟨i.val - 448, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 448 ≤ i.val by omega)] using he
+  by_cases h57 : i.val < 464
+  · have he := startPowerCoefficients456To463 ⟨i.val - 456, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 456 ≤ i.val by omega)] using he
+  by_cases h58 : i.val < 472
+  · have he := startPowerCoefficients464To471 ⟨i.val - 464, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 464 ≤ i.val by omega)] using he
+  by_cases h59 : i.val < 480
+  · have he := startPowerCoefficients472To479 ⟨i.val - 472, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 472 ≤ i.val by omega)] using he
+  by_cases h60 : i.val < 488
+  · have he := startPowerCoefficients480To487 ⟨i.val - 480, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 480 ≤ i.val by omega)] using he
+  by_cases h61 : i.val < 496
+  · have he := startPowerCoefficients488To495 ⟨i.val - 488, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 488 ≤ i.val by omega)] using he
+  by_cases h62 : i.val < 504
+  · have he := startPowerCoefficients496To503 ⟨i.val - 496, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 496 ≤ i.val by omega)] using he
+  by_cases h63 : i.val < 512
+  · have he := startPowerCoefficients504To511 ⟨i.val - 504, by omega⟩
+    simpa only [Nat.sub_add_cancel (show 504 ≤ i.val by omega)] using he
+  have he := startPowerCoefficient512 ⟨i.val - 512, by omega⟩
+  simpa only [Nat.sub_add_cancel (show 512 ≤ i.val by omega)] using he
 
 end ADMM.UnitCircle.LowerCertificate.DeterminantPolynomial

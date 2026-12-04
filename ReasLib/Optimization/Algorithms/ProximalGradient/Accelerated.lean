@@ -7,7 +7,7 @@ Authors: ReasBook Team
 module
 
 public import ReasLib.Algebra.Order.WeightedPotential
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Descent
 public import ReasLib.Optimization.Algorithms.Acceleration
 import all ReasLib.Optimization.Algorithms.Internal.ObjectiveGap

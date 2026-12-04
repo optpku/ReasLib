@@ -9,8 +9,10 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.LiminfLimsup
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.SplitIfs
+import Mathlib.Analysis.Normed.Group.Continuity
 
 /-!
 # Root rates of convergence
@@ -120,6 +122,48 @@ theorem rRate_eq_limsup (p : RRateOrder) (x : ℕ → E) (xStar : E) :
         (fun k ↦ Real.rpow (‖x k - xStar‖) (rRateExponent p k))
         atTop := rfl
 
+/-- For a sequence converging to `xStar`, the `R`-rate is nonnegative at every
+admissible order. The powered norm errors are nonnegative and eventually bounded above. -/
+theorem rRate_nonneg_of_tendsto
+    {x : ℕ → E} {xStar : E} (p : RRateOrder)
+    (hxTendsto : Tendsto x atTop (nhds xStar)) :
+    0 ≤ rRate p x xStar := by
+  have hxNorm :
+      Tendsto (fun k : ℕ ↦ ‖x k - xStar‖) atTop (nhds 0) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero] at hxTendsto
+    exact hxTendsto
+  have hrootBound :
+      Filter.IsBoundedUnder
+        (fun a b : ℝ ↦ a ≤ b)
+        atTop
+        (fun k : ℕ ↦ Real.rpow (‖x k - xStar‖) (rRateExponent p k)) := by
+    change
+      ∃ b : ℝ,
+        ∀ᶠ k in atTop, Real.rpow (‖x k - xStar‖) (rRateExponent p k) ≤ b
+    refine ⟨1, ?_⟩
+    have hltOne : ∀ᶠ k in atTop, ‖x k - xStar‖ < 1 :=
+      hxNorm.eventually (Iio_mem_nhds zero_lt_one)
+    filter_upwards [hltOne] with k hk
+    exact Real.rpow_le_one (norm_nonneg _) hk.le (rRateExponent_nonneg p k)
+  -- Rewrite to the defining limsup and use the pointwise nonnegativity of the root terms.
+  rw [rRate_eq_limsup]
+  refine le_limsup_of_le hrootBound ?_
+  · intro a ha
+    rcases ha.exists with ⟨n, hn⟩
+    exact le_trans (Real.rpow_nonneg (norm_nonneg _) _) hn
+
+/-- A constant sequence at `xStar` has zero `R`-rate at every admissible order. -/
+theorem rRate_const (p : RRateOrder) (xStar : E) :
+    rRate p (fun _ : ℕ ↦ xStar) xStar = 0 := by
+  rw [rRate_eq_limsup]
+  have hzero :
+      (fun k : ℕ ↦ Real.rpow ‖xStar - xStar‖ (rRateExponent p k)) =
+        fun _ : ℕ ↦ (0 : ℝ) := by
+    funext k
+    rw [sub_self, norm_zero]
+    exact Real.zero_rpow (rRateExponent_pos p k).ne'
+  rw [hzero, Filter.limsup_const]
+
 /-- A sequence is `R`-superlinearly convergent to `xStar` when it converges to `xStar` and
 its order-1 `R`-rate is zero. -/
 def rSuperlinearConvergenceTo (x : ℕ → E) (xStar : E) : Prop :=
@@ -154,6 +198,39 @@ theorem linearlyConvergesTo_iff (x : ℕ → E) (xStar : E) :
           q ∈ Set.Ioo (0 : ℝ) 1 ∧
           ∀ k : ℕ, ‖x k - xStar‖ ≤ C * q ^ k :=
   Iff.rfl
+
+/-- A global geometric error bound with nonnegative coefficient `C` and factor
+`q ∈ Set.Ioo 0 1` gives linear convergence to `xStar`. -/
+theorem LinearlyConvergesTo.of_geometric_bound {x : ℕ → E} {xStar : E} {C q : ℝ}
+    (hC : 0 ≤ C) (hq : q ∈ Set.Ioo 0 1) (hx : ∀ k, ‖x k - xStar‖ ≤ C * q ^ k) :
+    LinearlyConvergesTo x xStar :=
+  (linearlyConvergesTo_iff x xStar).2 ⟨C, q, hC, hq, hx⟩
+
+/-- A sequence with a global geometric bound on its norm errors converges to its reference
+point and has summable norm errors. -/
+theorem linearlyConvergesTo_tendsto_and_summableErrorNorm
+    {x : ℕ → E} {xStar : E}
+    (hlinear : LinearlyConvergesTo x xStar) :
+    Tendsto x atTop (nhds xStar) ∧ Summable (fun k ↦ ‖x k - xStar‖) := by
+  rcases (linearlyConvergesTo_iff x xStar).1 hlinear with ⟨C, q, _, hq, hbound⟩
+  have hq_nonneg : 0 ≤ q := le_of_lt hq.1
+  have hgeomSummable : Summable (fun k : ℕ ↦ C * q ^ k) := by
+    exact (summable_geometric_of_lt_one hq_nonneg hq.2).mul_left C
+  have hgeomTendsto : Tendsto (fun k : ℕ ↦ C * q ^ k) atTop (nhds 0) := by
+    -- The geometric majorant tends to zero because `0 ≤ q < 1`.
+    have hpowTendsto : Tendsto (fun k : ℕ ↦ q ^ k) atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one hq_nonneg hq.2
+    simpa using (tendsto_const_nhds.mul hpowTendsto)
+  have herrTendsto : Tendsto (fun k ↦ ‖x k - xStar‖) atTop (nhds 0) := by
+    -- Squeeze the error norms between `0` and the geometric majorant.
+    exact
+      squeeze_zero' (Eventually.of_forall fun k ↦ norm_nonneg _) (Eventually.of_forall hbound)
+        hgeomTendsto
+  constructor
+  · -- Convergence in norm is exactly convergence to `xStar`.
+    exact (tendsto_iff_norm_sub_tendsto_zero).2 herrTendsto
+  · -- The same geometric majorant also makes the error norms summable.
+    exact Summable.of_nonneg_of_le (fun k ↦ norm_nonneg _) hbound hgeomSummable
 
 /-- At-least-linear `R`-convergence means convergence to `xStar` with `R₁ < 1`.
 This includes both the strict `R`-linear case `0 < R₁ < 1` and the faster case `R₁ = 0`. -/

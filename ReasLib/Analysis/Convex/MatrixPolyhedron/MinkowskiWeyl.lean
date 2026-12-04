@@ -447,3 +447,38 @@ lemma existsFlattenedRationalVertexPresentationCompatibleWithIntegralRays
   -- Replace only the cone summand, retaining the rational vertex family.
   rw [← hcone_eq]
   exact hrepr
+
+/-- If finitely many given rays generate the homogeneous directions of each block, every feasible block has a finite vertex presentation with exactly that ray cone. -/
+lemma matrixPolyhedron_eq_convexHull_add_givenRayHull_of_nonempty
+    {n k : ℕ}
+    (m : Fin k → ℕ)
+    (A : ∀ i : Fin k, Matrix (Fin (m i)) (Fin n) ℝ)
+    (b : ∀ i : Fin k, Fin (m i) → ℝ)
+    (R : Fin k → Finset (Fin n → ℝ))
+    (hR :
+      ∀ i : Fin k,
+        primal_feasible_region (A i) 0 =
+          (PointedCone.hull ℝ (R i : Set (Fin n → ℝ)) :
+            Set (Fin n → ℝ)))
+    {i : Fin k}
+    (hPi : (primal_feasible_region (A i) (b i)).Nonempty) :
+    ∃ Vi : Finset (Fin n → ℝ),
+      primal_feasible_region (A i) (b i) =
+        convexHull ℝ (Vi : Set (Fin n → ℝ)) +
+          (PointedCone.hull ℝ (R i : Set (Fin n → ℝ)) :
+            Set (Fin n → ℝ)) := by
+  classical
+  obtain ⟨Q, hQ, q, rays, hsum⟩ :=
+    is_polyhedron_iff_eq_polytope_add_finitely_generated_cone.mp ⟨m i, A i, b i, rfl⟩
+  obtain ⟨p, vertices, rfl⟩ := Set.IsPolytope.exists_fin_convexHull Q hQ
+  have hrec := polyhedron_recessionCone_eq_finitely_generated_cone
+    (A i) (b i) vertices rays hPi hsum
+  have hhom : recessionCone ℝ (primal_feasible_region (A i) (b i)) =
+      primal_feasible_region (A i) 0 :=
+    polyhedron_recessionCone_eq_homogeneous_solution_set (A i) (b i) hPi
+  refine ⟨Finset.univ.image vertices, ?_⟩
+  have hverts : (↑(Finset.univ.image vertices) : Set (Fin n → ℝ)) = Set.range vertices := by
+    ext x
+    simp
+  rw [hverts, ← hR i, ← hhom, hrec]
+  exact hsum

@@ -7,6 +7,7 @@ Authors: Zichen Wang, Wanli Ma, Yuhao Jiang, Zaiwen Wen
 module
 
 public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
 public import ReasLib.Analysis.Convex.FiniteCombination
 import Mathlib.Data.Fintype.EquivFin
@@ -626,3 +627,17 @@ theorem convexHull_iUnion_eq_finite_convexCombinations {I : Type*}
     exact ReasLib.Analysis.Convex.mem_convexHull_iff_exists_fin.mpr
       ⟨m, y, w, fun i => Set.mem_iUnion.mpr ⟨f i, hyC i⟩, hw0, hw1, hxsum.symm⟩
 end
+
+/-- If `w` are nonnegative and sum to `1`, then `∑ i, w i • x i` is a convex combination
+in the sense of `IsConvexCombination`. -/
+theorem isConvexCombination_of_isConvexWeights (n m : Nat) (x : Fin m → Fin n → Real)
+    (w : Fin m → Real) (hw : w ∈ stdSimplex ℝ (Fin m)) :
+    IsConvexCombination n m x (∑ i, w i • x i) := by
+  exact ⟨w, hw.1, hw.2, rfl⟩
+
+/-- Convex weights force at least one summand. -/
+lemma one_le_of_IsConvexWeights {m : Nat} {w : Fin m → Real} (hw : w ∈ stdSimplex ℝ (Fin m)) :
+    1 ≤ m := by
+  cases m with
+  | zero => simp [stdSimplex_of_isEmpty_index] at hw
+  | succ m => exact Nat.succ_le_succ (Nat.zero_le m)

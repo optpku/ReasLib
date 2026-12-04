@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/BFGSMinimumQOrder_Liu_2026/README.md (formalization contributor).
 -/
 
 module
@@ -11,8 +10,10 @@ public import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
+import ReasLib.Analysis.Matrix.EuclideanAction
 
 /-!
 # Inverse bounds for real matrices
@@ -295,5 +296,69 @@ theorem norm_nonsing_inv_sub_one_le
     _ ≤ (1 / (1 - θ)) * θ :=
       mul_le_mul h_inverse_norm hA_close (norm_nonneg _) h_reciprocal_nonneg
     _ = θ / (1 - θ) := by ring
+
+/-- If the Euclidean quadratic form of a real square matrix `A` is bounded below by
+`μ * ‖u‖²` for every vector `u` and `μ > 0`, then `A` is a unit and its inverse has
+Euclidean operator norm at most `1 / μ`. -/
+theorem isUnit_and_inv_opNorm_le_of_quadratic_lower
+    (A : Matrix (ι) (ι) ℝ) (μ : ℝ) (hμ : 0 < μ)
+    (hLower :
+      ∀ u : EuclideanSpace ℝ ι, μ * ‖u‖ ^ (2 : ℕ) ≤ inner ℝ (Matrix.toEuclideanLin A u) u) :
+    IsUnit A ∧ ‖A⁻¹‖ ≤ 1 / μ := by
+  have hKernelZero :
+      ∀ z : ι → ℝ, A.mulVec z = 0 → z = 0 := by
+    intro z hz
+    by_contra hz_ne
+    let u : EuclideanSpace ℝ ι := WithLp.toLp 2 z
+    have hu_ne : u ≠ 0 := by
+      simpa [u] using hz_ne
+    have hu_norm_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
+    have hLeftPos : 0 < μ * ‖u‖ ^ (2 : ℕ) := by
+      positivity
+    have hAu_zero : Matrix.toEuclideanLin A u = 0 := by
+      apply WithLp.ofLp_injective
+      simpa [u, Matrix.ofLp_toEuclideanCLM]
+        using hz
+    have hInnerZero : inner ℝ (Matrix.toEuclideanLin A u) u = 0 := by
+      simp [hAu_zero]
+    have hLoweru := hLower u
+    linarith
+  have hInjective : Function.Injective A.mulVec := by
+    intro x y hxy
+    apply sub_eq_zero.mp
+    apply hKernelZero
+    simpa [Matrix.mulVec_sub, hxy]
+  have hAUnit : IsUnit A := (Matrix.mulVec_injective_iff_isUnit).mp hInjective
+  have hdet : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp hAUnit
+  have hInvApply :
+      ∀ v : EuclideanSpace ℝ ι, ‖Matrix.toEuclideanLin (A⁻¹) v‖ ≤ (1 / μ) * ‖v‖ := by
+    intro v
+    let u : EuclideanSpace ℝ ι := Matrix.toEuclideanLin (A⁻¹) v
+    by_cases hu : u = 0
+    · simp [u, hu, hμ.le]
+      positivity
+    have hu_norm_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu
+    have hAu : Matrix.toEuclideanLin A u = v := by
+      dsimp [u]
+      rw [Matrix.toEuclideanLin_mul_apply, Matrix.mul_nonsing_inv A hdet,
+        Matrix.toEuclideanLin, Matrix.toLpLin_one, LinearMap.id_apply]
+    have hBound :
+        μ * ‖u‖ ^ (2 : ℕ) ≤ ‖v‖ * ‖u‖ := by
+      calc
+        μ * ‖u‖ ^ (2 : ℕ) ≤ inner ℝ (Matrix.toEuclideanLin A u) u := hLower u
+        _ = inner ℝ v u := by rw [hAu]
+        _ ≤ ‖v‖ * ‖u‖ := real_inner_le_norm _ _
+    have hLinear : μ * ‖u‖ ≤ ‖v‖ := by
+      nlinarith
+    have hDiv : ‖u‖ ≤ ‖v‖ / μ := by
+      exact (le_div_iff₀ hμ).2 (by nlinarith)
+    simpa [u, div_eq_mul_inv, mul_comm] using hDiv
+  refine ⟨hAUnit, ?_⟩
+  rw [← Matrix.l2_opNorm_toEuclideanCLM (A⁻¹)]
+  exact
+    ContinuousLinearMap.opNorm_le_bound
+      ((Matrix.toEuclideanCLM :
+        Matrix (ι) (ι) ℝ ≃⋆ₐ[ℝ] EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι) (A⁻¹))
+      (by positivity) hInvApply
 
 end Matrix

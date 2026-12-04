@@ -9,9 +9,6 @@ module
 public import ReasLib.Probability.Process.PathSpace.Borel
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
-import ReasLib.MeasureTheory.Measure.Uniqueness
-import Mathlib.MeasureTheory.Constructions.Cylinders
-
 /-!
 # Finite-dimensional marginals of continuous path laws
 
@@ -25,6 +22,9 @@ in the weak topologies, since the tuple evaluation is continuous.
 
 * Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
 -/
+
+import ReasLib.MeasureTheory.Measure.Uniqueness
+import Mathlib.MeasureTheory.Constructions.Cylinders
 
 public section
 

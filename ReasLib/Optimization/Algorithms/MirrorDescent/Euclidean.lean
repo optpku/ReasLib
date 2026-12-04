@@ -14,6 +14,8 @@ public import ReasLib.Optimization.Algorithms.MirrorDescent.RealIteration
 public import ReasLib.Optimization.Proximal.Indicator
 public import ReasLib.Analysis.Calculus.Gradient.Quadratic
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
+public import ReasLib.Optimization.Algorithms.Subgradient.Projected
+import ReasLib.Analysis.Optimization.Bregman.Quadratic
 
 /-!
 # Euclidean mirror descent
@@ -230,6 +232,27 @@ theorem mdHalfSqStepIffProjection (C : Set F) (hC_nonempty : C.Nonempty) (hC_clo
     subst xNext
     exact (mdHalfSqStepIffDistStep C x g _ t).mpr
       (projectionPoint_isMinOn C hC_nonempty hC_closed hC_convex (x - t • g))
+
+/-- On a nonempty closed convex set, the admissible projected-subgradient iterates
+from a feasible point form a mirror-descent trajectory for the half-squared norm,
+with the same subgradients and stepsizes. -/
+theorem projectedSubgradient_isMirrorDescentTrajectory
+    (f : F → ℝ) (C : Set F) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)
+    (hC_convex : Convex ℝ C) (g : ℕ → C → F) (t : ℕ → ℝ) (x0 : C)
+    (h : projected_subgradient_method_is_admissible f C hC_nonempty hC_closed hC_convex g t x0) :
+    is_mirror_descent_trajectory f (fun z : F ↦ ‖z‖ ^ (2 : ℕ) / 2) C
+      (projected_subgradient_method_iterate C hC_nonempty hC_closed hC_convex g t x0)
+      (fun k ↦ g k (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k))
+      t := by
+  let iterates := projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0
+  intro k
+  -- Feasibility follows from the subtype recursion at both the current and the next iterate.
+  refine ⟨⟨(iterates k).property, mem_subdifferential_domain_halfSquaredNorm (iterates k : F)⟩,
+    (h k).1, (h k).2, ?_⟩
+  -- The ambient successor equation gives exactly the projection in the mirror-descent step.
+  exact (mdHalfSqStepIffProjection C hC_nonempty hC_closed hC_convex
+    (iterates k) (g k (iterates k)) (iterates (k + 1)) (t k) (iterates (k + 1)).property).2
+      (projected_subgradient_method_iterate_succ C hC_nonempty hC_closed hC_convex g t x0 k)
 
 end RealEuclidean
 

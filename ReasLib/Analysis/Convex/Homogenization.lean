@@ -41,6 +41,20 @@ variable {n : ℕ}
 def homogenized_point (x : Fin n → ℝ) : Fin (n + 1) → ℝ :=
   Fin.cons 1 x
 
+/-- The homogenized lift preserves affine combinations whose two coefficients sum to one. -/
+lemma homogenizedPoint_affineCombination
+    {a b : ℝ}
+    {x y : Fin n → ℝ}
+    (hab : a + b = 1) :
+    homogenized_point (a • x + b • y) =
+      a • homogenized_point x + b • homogenized_point y := by
+  -- Compare the zeroth coordinate and the original coordinates separately.
+  ext j
+  refine Fin.cases ?_ ?_ j
+  · simp [homogenized_point, hab]
+  · intro i
+    simp [homogenized_point]
+
 /-- The conic hull used by the Lovasz-Schrijver lift, presented as nonnegative multiples of
 homogenized points from `conv(P)`. -/
 def homogenized_cone (P : Set (Fin n → ℝ)) : Set (Fin (n + 1) → ℝ) :=
@@ -54,6 +68,16 @@ theorem mem_homogenized_cone_iff
     y ∈ homogenized_cone P ↔
       ∃ t : ℝ, 0 ≤ t ∧ ∃ x ∈ convexHull ℝ P, y = t • homogenized_point x :=
   Iff.rfl
+
+/-- Any point of `Q` gives a zero vector in the homogenized cone by taking scalar `0`. -/
+lemma zero_mem_homogenizedCone_of_mem
+    {Q : Set (Fin n → ℝ)}
+    {x : Fin n → ℝ}
+    (hx : x ∈ Q) :
+    (0 : Fin (n + 1) → ℝ) ∈ homogenized_cone Q := by
+  rw [mem_homogenized_cone_iff]
+  refine ⟨0, le_rfl, x, subset_convexHull ℝ Q hx, ?_⟩
+  simp
 
 /-- A point of `conv(P)` gives a homogenized point in `homogenized_cone P`. -/
 theorem homogenized_point_mem_homogenized_cone
@@ -140,6 +164,18 @@ lemma homogenizedCone_mono
   rw [mem_homogenized_cone_iff] at hy ⊢
   rcases hy with ⟨t, ht, x, hx, rfl⟩
   exact ⟨t, ht, x, convexHull_mono hPQ hx, rfl⟩
+
+/-- A point of the homogenized cone of `P` is its first coordinate times the
+homogenized lift of a point of the convex hull of `P`. -/
+theorem exists_convexHull_eq_top_smul_of_mem_homogenizedCone
+    {P : Set (Fin n → ℝ)}
+    {y : Fin (n + 1) → ℝ}
+    (hy : y ∈ homogenized_cone P) :
+    ∃ x : Fin n → ℝ, x ∈ convexHull ℝ P ∧ y = y 0 • homogenized_point x := by
+  rw [mem_homogenized_cone_iff] at hy
+  rcases hy with ⟨t, ht, x, hxHull, rfl⟩
+  refine ⟨x, hxHull, ?_⟩
+  simp [homogenized_point]
 
 /-- A homogenized cone point with positive first coordinate can be
 dehomogenized back to a point of the original convex set. -/

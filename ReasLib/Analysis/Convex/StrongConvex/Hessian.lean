@@ -4,12 +4,15 @@ module
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
 -/
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 public import ReasLib.Analysis.Convex.StrongConvex.FirstOrder
 import ReasLib.Analysis.Calculus.Gradient.LineDeriv
+import ReasLib.Analysis.Calculus.IteratedDeriv
+import ReasLib.Analysis.Convex.Hessian.SecondDerivative
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Tactic.FinCases
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.Topology
@@ -541,3 +544,133 @@ theorem strongConvexOnWith_normSeminorm_iff_hessian_lower_bound
   have h :=
     strongConvexOn_iff_hessian_lower_bound hμ hQ_conv hQ_int hf_cont hf_C2
   simpa [strongConvexOnWith_normSeminorm_iff, hμ] using h
+
+section
+
+variable {S : Set E}
+
+/-- Subtracting a multiple of the squared norm preserves twice continuous differentiability
+on the domain. -/
+private lemma contDiffOn_sub_half_mul_norm_sq
+    (hC2 : ContDiffOn ℝ 2 f S) (m : ℝ) :
+    ContDiffOn ℝ 2 (fun z : E ↦ f z - (m / 2) * ‖z‖ ^ (2 : ℕ)) S := by
+  have hquad : ContDiffOn ℝ 2 (fun z : E ↦ ‖z‖ ^ (2 : ℕ) * (m / 2 : ℝ)) S := by
+    simpa using
+      ((((contDiff_norm_sq ℝ :
+          ContDiff ℝ 2 fun z : E ↦ ‖z‖ ^ (2 : ℕ)).smul_const (m / 2 : ℝ)).contDiffOn :
+        ContDiffOn ℝ 2 (fun z : E ↦ ‖z‖ ^ (2 : ℕ) • (m / 2 : ℝ)) S))
+  refine hC2.sub ?_
+  simpa [mul_comm] using hquad
+
+/-- Along the affine line `t ↦ x + t • u`, the second derivative at zero of the
+quadratic `(m / 2) * ‖x + t • u‖^2` is `m * ‖u‖^2`. -/
+private lemma deriv2_half_mul_norm_sq_line
+    (m : ℝ) (x u : E) :
+    (deriv^[2]) (fun t : ℝ ↦ (m / 2) * ‖x + t • u‖ ^ (2 : ℕ)) 0 =
+      m * ‖u‖ ^ (2 : ℕ) := by
+  let q : ℝ → ℝ := fun t ↦ (m / 2) * ‖x + t • u‖ ^ (2 : ℕ)
+  have hray : ∀ t : ℝ, HasDerivAt (fun s : ℝ ↦ x + s • u) u t := by
+    intro t
+    -- The restriction uses the affine line through `x` with direction `u`.
+    simpa [one_smul] using ((hasDerivAt_id' t).smul_const u).const_add x
+  have hnormSq : ∀ t : ℝ,
+      HasDerivAt (fun s : ℝ ↦ ‖x + s • u‖ ^ (2 : ℕ))
+        (2 * inner ℝ (x + t • u) u) t := by
+    intro t
+    simpa using (hray t).norm_sq
+  have hqDeriv : ∀ t : ℝ,
+      HasDerivAt q ((m / 2) * (2 * inner ℝ (x + t • u) u)) t := by
+    intro t
+    simpa [q, mul_assoc, mul_left_comm, mul_comm] using (hnormSq t).const_mul (m / 2 : ℝ)
+  have hqDerivEq :
+      deriv q = fun t : ℝ ↦ (m / 2) * (2 * inner ℝ (x + t • u) u) := by
+    funext t
+    exact (hqDeriv t).deriv
+  have hinner : ∀ t : ℝ,
+      HasDerivAt (fun s : ℝ ↦ inner ℝ (x + s • u) u) (‖u‖ ^ (2 : ℕ)) t := by
+    intro t
+    -- Differentiating the inner product kills the constant term and leaves `inner u u`.
+    simpa [real_inner_self_eq_norm_sq] using
+      (hray t).inner ℝ (hasDerivAt_const t u)
+  have hqSecond :
+      HasDerivAt (deriv q) (((m / 2) * 2) * ‖u‖ ^ (2 : ℕ)) 0 := by
+    rw [hqDerivEq]
+    simpa [mul_assoc, mul_left_comm, mul_comm] using
+      (hinner 0).const_mul ((m / 2) * 2 : ℝ)
+  -- The first derivative is affine in `t`, so the second derivative is the constant Hessian term.
+  simpa [q, Function.iterate_succ_apply] using hqSecond.deriv
+
+/-- Subtracting `(m / 2) * ‖·‖^2` subtracts `m * ‖u‖^2` from the second Fréchet derivative
+evaluated twice in direction `u` at a point of the open domain. -/
+private lemma iteratedFDeriv_diag_sub_half_mul_norm_sq
+    (hS_open : IsOpen S) (hC2 : ContDiffOn ℝ 2 f S)
+    {m : ℝ} {x : E} (hx : x ∈ S) (u : E) :
+    (iteratedFDeriv ℝ 2 (fun z : E ↦ f z - (m / 2) * ‖z‖ ^ (2 : ℕ)) x) ![u, u] =
+      (iteratedFDeriv ℝ 2 f x) ![u, u] - m * ‖u‖ ^ (2 : ℕ) := by
+  let q : E → ℝ := fun z ↦ (m / 2) * ‖z‖ ^ (2 : ℕ)
+  have hq : ContDiff ℝ 2 q :=
+    contDiff_const.mul (contDiff_norm_sq ℝ)
+  have hqAt : ContDiffAt ℝ 2 q (x + (0 : ℝ) • u) := hq.contDiffAt
+  have hvec : (fun _ : Fin 2 ↦ u) = ![u, u] := by
+    funext i
+    fin_cases i <;> rfl
+  have hqDiag : iteratedFDeriv ℝ 2 q x ![u, u] = m * ‖u‖ ^ (2 : ℕ) := by
+    calc
+      iteratedFDeriv ℝ 2 q x ![u, u] =
+          iteratedDeriv 2 (fun t : ℝ ↦ q (x + t • u)) 0 := by
+        simpa only [zero_smul, add_zero, hvec] using
+          (ReasLib.iteratedDeriv_comp_add_smul (n := 2) (x := x) (h := u) (t := 0) hqAt).symm
+      _ = m * ‖u‖ ^ (2 : ℕ) := by
+        simpa only [q, iteratedDeriv_eq_iterate] using deriv2_half_mul_norm_sq_line m x u
+  change iteratedFDeriv ℝ 2 (f - q) x ![u, u] = _
+  rw [iteratedFDeriv_sub_apply (hC2.contDiffAt (hS_open.mem_nhds hx)) hq.contDiffAt,
+    ContinuousMultilinearMap.sub_apply, hqDiag]
+
+/-- On an open convex set, a twice continuously differentiable function is strongly convex
+with modulus `m` if and only if its second derivative in each direction `u` is bounded below
+by `m * ‖u‖^2` at every point. This holds for every real `m`. -/
+theorem strongConvexOn_iff_iteratedFDeriv_lower_bound
+    (hS_open : IsOpen S) (hS_convex : Convex ℝ S) (hC2 : ContDiffOn ℝ 2 f S)
+    (m : ℝ) :
+    StrongConvexOn S m f ↔
+      ∀ x ∈ S, ∀ u : E, m * ‖u‖ ^ (2 : ℕ) ≤ (iteratedFDeriv ℝ 2 f x) ![u, u] := by
+  rw [strongConvexOn_iff_convex,
+    convexOn_iff_iteratedFDeriv_nonneg hS_open hS_convex (contDiffOn_sub_half_mul_norm_sq hC2 m)]
+  constructor
+  · intro h x hx u
+    have hdiag := h x hx u
+    rw [iteratedFDeriv_diag_sub_half_mul_norm_sq hS_open hC2 hx u] at hdiag
+    exact sub_nonneg.mp hdiag
+  · intro h x hx u
+    rw [iteratedFDeriv_diag_sub_half_mul_norm_sq hS_open hC2 hx u]
+    exact sub_nonneg.mpr (h x hx u)
+
+/-- A twice continuously differentiable function on an open convex set has a positive
+strong-convexity modulus if and only if its Hessian quadratic form is uniformly positive
+definite, with the same positive lower bound multiplying the squared norm of every direction. -/
+theorem exists_strongConvexOn_iff_iteratedFDeriv_uniformly_pos
+    (hS_open : IsOpen S) (hS_convex : Convex ℝ S) (hC2 : ContDiffOn ℝ 2 f S) :
+    (∃ m > 0, StrongConvexOn S m f) ↔
+      ∃ m > 0, ∀ x ∈ S, ∀ u : E,
+        m * ‖u‖ ^ (2 : ℕ) ≤ (iteratedFDeriv ℝ 2 f x) ![u, u] := by
+  constructor
+  · rintro ⟨m, hm, hstrong⟩
+    exact ⟨m, hm, (strongConvexOn_iff_iteratedFDeriv_lower_bound hS_open hS_convex hC2 m).mp hstrong⟩
+  · rintro ⟨m, hm, hbound⟩
+    exact ⟨m, hm, (strongConvexOn_iff_iteratedFDeriv_lower_bound hS_open hS_convex hC2 m).mpr hbound⟩
+
+/-- The gradient of a twice continuously differentiable real-valued function on an open convex
+set is strongly monotone if and only if its Hessian quadratic form is uniformly positive
+definite. A single positive constant times the squared norm bounds the quadratic form from
+below in every direction at every point of the set. -/
+theorem innerStrongMonotoneOn_gradient_iff_iteratedFDeriv_uniformly_pos
+    (hS_open : IsOpen S) (hS_convex : Convex ℝ S) (hC2 : ContDiffOn ℝ 2 f S) :
+    InnerStrongMonotoneOn (fun x : S ↦ gradient f x) Set.univ ↔
+      ∃ c > 0, ∀ x ∈ S, ∀ u : E,
+        c * ‖u‖ ^ (2 : ℕ) ≤ (iteratedFDeriv ℝ 2 f x) ![u, u] := by
+  have hDiff : DifferentiableOn ℝ f S := hC2.differentiableOn two_ne_zero
+  exact (exists_strongConvexOn_iff_innerStrongMonotoneOn_gradient (D := S) (S := S) (f := f)
+    hS_open Set.Subset.rfl hS_convex hDiff).symm.trans
+      (exists_strongConvexOn_iff_iteratedFDeriv_uniformly_pos hS_open hS_convex hC2)
+
+end

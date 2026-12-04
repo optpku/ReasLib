@@ -441,7 +441,7 @@ private lemma survivalRestrictedResidualLIntegral_le
           params.multiplierBound) oracle.noiseLevel
           (Base.initialStepBound h params) (Base.errorStepConstant h params)) :=
         ENNReal.ofReal_le_ofReal hrealSum
-  have huniform := setLIntegral_uniform_le_sum (ℙ := ℙ) K hK S
+  have huniform := setLIntegral_le_uniformAverage (ℙ := ℙ) K hK S
     (fun output ↦ ENNReal.ofReal
       (KKT.residual f c (point run output) (multiplier run output) ^ 2))
   have hcard : (Finset.Icc 1 (K - 1)).card = K - 1 := by

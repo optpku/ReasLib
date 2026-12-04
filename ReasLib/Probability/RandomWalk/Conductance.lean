@@ -10,6 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Basic.ENNReal.Inv
 public import ReasLib.Probability.TransitionMatrix
 
+public import Mathlib.Combinatorics.SimpleGraph.Maps
 /-!
 # Conductances for weighted random walks
 
@@ -110,5 +111,40 @@ theorem simpleGraphWeights_symmetric (G : SimpleGraph E) :
 weights are the indicator of adjacency in `G`. -/
 abbrev IsSimpleRandomWalk (p : E → E → ℝ≥0∞) (G : SimpleGraph E) : Prop :=
   IsRandomWalkWithWeights p (simpleGraphWeights G)
+
+/-- The unit edge weights on an induced graph are exactly the ambient
+unit edge weights evaluated on the underlying vertices. -/
+theorem simpleGraphWeights_induce_apply
+    {s : Set E} (G : SimpleGraph E) (y z : s) :
+    simpleGraphWeights (SimpleGraph.induce s G) y z = simpleGraphWeights G y.1 z.1 := by
+  -- Proof comment: induced adjacency is definitionally the ambient adjacency restricted to the
+  -- subtype carrier.
+  classical
+  simp [simpleGraphWeights]
+
+/-- Unit edge weights are pointwise monotone under passage to a simple subgraph. -/
+theorem simpleGraphWeights_le_of_isSubgraph {V : Type u}
+    (G H : SimpleGraph V) (hHG : H ≤ G) :
+    ∀ x y : V, simpleGraphWeights H x y ≤ simpleGraphWeights G x y := by
+  intro x y
+  -- Proof comment: split on adjacency in the smaller graph `H`; if it is present, `hHG` moves it
+  -- to `G`, and if it is absent the left-hand unit weight is already `0`.
+  by_cases hxyH : H.Adj x y
+  · have hxyG : G.Adj x y := hHG hxyH
+    simp [simpleGraphWeights, hxyH, hxyG]
+  · by_cases hxyG : G.Adj x y
+    · simp [simpleGraphWeights, hxyH, hxyG]
+    · simp [simpleGraphWeights, hxyH, hxyG]
+
+/-- Reindexing a finite conductance family along an equivalence preserves
+the row conductance at corresponding vertices. -/
+theorem conductance_comp_equiv
+    {α β : Type*} [Fintype α] [Fintype β]
+    (e : α ≃ β) (D : β → β → ℝ≥0∞) (u : α) :
+    conductance (fun a b ↦ D (e a) (e b)) u = conductance D (e u) := by
+  -- Proof comment: the row sum is unchanged after reindexing the finite target type by `e`.
+  unfold conductance
+  rw [tsum_fintype, tsum_fintype]
+  simpa using Equiv.sum_comp e (fun b : β ↦ D (e u) b)
 
 end ProbabilityTheory

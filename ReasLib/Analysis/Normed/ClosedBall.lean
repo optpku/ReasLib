@@ -14,6 +14,8 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Normed.Affine.AddTorsor
+import Mathlib.Tactic.Positivity
 
 /-!
 # Closed balls and thickenings in normed spaces
@@ -269,10 +271,10 @@ lemma translate_smul_unitBall_subset_translate_smul_unitBall (n : Nat)
   have hz'' : z ∈ Metric.closedBall x ε := hsubset hz'
   simpa [hball_x_big] using hz''
 
-/-- A norm minimizer on the intersection of a set in the Euclidean plane with a closed ball
-centered at zero also minimizes the norm on the entire set. -/
+/-- A norm minimizer on the intersection of a set with a closed ball centered at zero
+also minimizes the norm on the entire set. -/
 theorem Set.norm_le_of_min_on_closedBall_inter
-    {S : Set (EuclideanSpace ℝ (Fin 2))} {r : ℝ} {u : EuclideanSpace ℝ (Fin 2)}
+    {E : Type*} [NormedAddCommGroup E] {S : Set E} {r : ℝ} {u : E}
     (hu : u ∈ Metric.closedBall 0 r ∩ S)
     (hu_min : ∀ v ∈ Metric.closedBall 0 r ∩ S, ‖u‖ ≤ ‖v‖) :
     ∀ v ∈ S, ‖u‖ ≤ ‖v‖ := by
@@ -416,3 +418,138 @@ theorem Metric.singleton_add_smul_subset_closedBall
     _ ≤ r * R := by
       rw [abs_of_nonneg hr]
       gcongr
+
+/-- If `‖x₁ - x₂‖ ≤ 2ε`, then the midpoint lies in both `ε`-thickenings of `{x₁}` and `{x₂}`. -/
+private lemma midpoint_mem_add_smul_unitBall_of_norm_sub_le {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {x₁ x₂ : E} {ε : Real}
+    (hε : 0 ≤ ε) (h : ‖x₁ - x₂‖ ≤ 2 * ε) :
+    ∃ z : E,
+      z ∈ ({x₁} + (ε • Metric.closedBall (0 : E) 1)) ∧
+        z ∈ ({x₂} + (ε • Metric.closedBall (0 : E) 1)) := by
+  classical
+  let z : E := midpoint Real x₁ x₂
+  refine ⟨z, ?_, ?_⟩
+  · refine ⟨x₁, by simp, z - x₁, ?_, add_sub_cancel x₁ z⟩
+    have hdist : dist z x₁ ≤ ε := by
+      have hdist12 : dist x₁ x₂ ≤ 2 * ε := by simpa [dist_eq_norm] using h
+      calc
+        dist z x₁ = (1 / 2 : Real) * dist x₁ x₂ := by
+          simp [z, dist_midpoint_left, one_div]
+        _ ≤ (1 / 2 : Real) * (2 * ε) :=
+          mul_le_mul_of_nonneg_left hdist12 (by positivity)
+        _ = ε := by ring
+    have hzmem : z - x₁ ∈ Metric.closedBall (0 : E) ε := by
+      have : ‖z - x₁‖ ≤ ε := by
+        simpa [dist_eq_norm] using hdist
+      exact (mem_closedBall_zero_iff (a := z - x₁) (r := ε)).2 this
+    simpa [smul_unitClosedBall_of_nonneg hε] using hzmem
+  · refine ⟨x₂, by simp, z - x₂, ?_, add_sub_cancel x₂ z⟩
+    have hdist : dist z x₂ ≤ ε := by
+      have hdist12 : dist x₁ x₂ ≤ 2 * ε := by simpa [dist_eq_norm] using h
+      calc
+        dist z x₂ = (1 / 2 : Real) * dist x₁ x₂ := by
+          simp [z, dist_midpoint_right, one_div]
+        _ ≤ (1 / 2 : Real) * (2 * ε) :=
+          mul_le_mul_of_nonneg_left hdist12 (by positivity)
+        _ = ε := by ring
+    have hzmem : z - x₂ ∈ Metric.closedBall (0 : E) ε := by
+      have : ‖z - x₂‖ ≤ ε := by
+        simpa [dist_eq_norm] using hdist
+      exact (mem_closedBall_zero_iff (a := z - x₂) (r := ε)).2 this
+    simpa [smul_unitClosedBall_of_nonneg hε] using hzmem
+
+/-- Two nonempty sets in a real normed space have disjoint thickenings of a common
+positive radius exactly when the infimum of their pairwise distances is positive. -/
+lemma exists_disjoint_thickenings_iff_sInf_norm_sub_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (C₁ C₂ : Set E) (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty) :
+    (∃ ε : Real, 0 < ε ∧
+        let B : Set E := {x : E | ‖x‖ ≤ (1 : Real)}
+        Disjoint (C₁ + (ε • B)) (C₂ + (ε • B))) ↔
+      0 < sInf (Set.image2 (fun x₁ x₂ : E => ‖x₁ - x₂‖) C₁ C₂) := by
+  classical
+  let B : Set E := {x : E | ‖x‖ ≤ (1 : Real)}
+  have hB : {x : E | ‖x‖ ≤ (1 : Real)} = Metric.closedBall (0 : E) 1 := by
+    ext x
+    exact mem_closedBall_zero_iff.symm
+  let D : Set Real := Set.image2 (fun x₁ x₂ : E => ‖x₁ - x₂‖) C₁ C₂
+  have hDne : D.Nonempty := by
+    rcases hC₁ne with ⟨x₁, hx₁⟩
+    rcases hC₂ne with ⟨x₂, hx₂⟩
+    exact ⟨‖x₁ - x₂‖, x₁, hx₁, x₂, hx₂, rfl⟩
+  have hDbdd : BddBelow D := by
+    refine ⟨0, ?_⟩
+    intro d hd
+    rcases hd with ⟨x₁, hx₁, x₂, hx₂, rfl⟩
+    exact norm_nonneg (x₁ - x₂)
+  constructor
+  · rintro ⟨ε, hεpos, hdisj⟩
+    have hεnonneg : 0 ≤ ε := le_of_lt hεpos
+    have hLower : ∀ d ∈ D, 2 * ε ≤ d := by
+      intro d hd
+      rcases hd with ⟨x₁, hx₁, x₂, hx₂, rfl⟩
+      have hlt : 2 * ε < ‖x₁ - x₂‖ := by
+        by_contra hle
+        have hle' : ‖x₁ - x₂‖ ≤ 2 * ε := le_of_not_gt hle
+        -- Midpoint lies in both thickenings, contradicting disjointness.
+        rcases midpoint_mem_add_smul_unitBall_of_norm_sub_le (x₁ := x₁) (x₂ := x₂)
+            (ε := ε) hεnonneg hle' with ⟨z, hz₁, hz₂⟩
+        have hz₁' : z ∈ C₁ + (ε • B) := by
+          rw [← hB] at hz₁
+          rcases hz₁ with ⟨x, hx, u, hu, rfl⟩
+          have hx' : x = x₁ := by
+            simpa [Set.mem_singleton_iff] using hx
+          subst x
+          exact ⟨x₁, hx₁, u, hu, rfl⟩
+        have hz₂' : z ∈ C₂ + (ε • B) := by
+          rw [← hB] at hz₂
+          rcases hz₂ with ⟨x, hx, u, hu, rfl⟩
+          have hx' : x = x₂ := by
+            simpa [Set.mem_singleton_iff] using hx
+          subst x
+          exact ⟨x₂, hx₂, u, hu, rfl⟩
+        exact (Set.disjoint_left.1 hdisj hz₁' hz₂')
+      exact le_of_lt hlt
+    have hle : 2 * ε ≤ sInf D := le_csInf hDne hLower
+    have hpos : 0 < 2 * ε := by nlinarith
+    have : 0 < sInf D := lt_of_lt_of_le hpos hle
+    simpa [D] using this
+  · intro hpos
+    have hDpos : 0 < sInf D := by simpa [D] using hpos
+    -- Take `ε = (sInf D) / 4`.
+    refine ⟨(sInf D) / 4, by nlinarith [hDpos], ?_⟩
+    · -- Show disjointness by contradiction: an intersection gives a too-small distance.
+      have hεpos : 0 < (sInf D) / 4 := by
+        have : 0 < sInf D := hDpos
+        nlinarith
+      have hεnonneg : 0 ≤ (sInf D) / 4 := le_of_lt hεpos
+      refine Set.disjoint_left.2 ?_
+      intro z hz₁ hz₂
+      rcases hz₁ with ⟨x₁, hx₁, u, hu, rfl⟩
+      rcases hz₂ with ⟨x₂, hx₂, v, hv, hvEq⟩
+      -- `x₁ - x₂` has norm at most `‖v‖ + ‖u‖ ≤ 2ε`.
+      have hu' : ‖u‖ ≤ (sInf D) / 4 := by
+        have hu0 : u ∈ Metric.closedBall (0 : E) ((sInf D) / 4) := by
+          simpa only [B, hB, smul_unitClosedBall_of_nonneg hεnonneg] using hu
+        simpa using (mem_closedBall_zero_iff.1 hu0)
+      have hv' : ‖v‖ ≤ (sInf D) / 4 := by
+        have hv0 : v ∈ Metric.closedBall (0 : E) ((sInf D) / 4) := by
+          simpa only [B, hB, smul_unitClosedBall_of_nonneg hεnonneg] using hv
+        simpa using (mem_closedBall_zero_iff.1 hv0)
+      have hdist_le : ‖x₁ - x₂‖ ≤ 2 * ((sInf D) / 4) := by
+        have hEq : x₁ + u = x₂ + v := by
+          simpa [add_assoc, add_comm, add_left_comm] using hvEq.symm
+        have : x₁ - x₂ = v - u := by
+          have h' := congrArg (fun t : E => t - x₂ - u) hEq
+          simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h'
+        -- use triangle inequality on `v - u`.
+        calc
+          ‖x₁ - x₂‖ = ‖v - u‖ := by simp [this]
+          _ ≤ ‖v‖ + ‖u‖ := norm_sub_le _ _
+          _ ≤ (sInf D) / 4 + (sInf D) / 4 := add_le_add hv' hu'
+          _ = 2 * ((sInf D) / 4) := by ring
+      have hmem : ‖x₁ - x₂‖ ∈ D := ⟨x₁, hx₁, x₂, hx₂, rfl⟩
+      have hcsInf : sInf D ≤ ‖x₁ - x₂‖ := csInf_le hDbdd hmem
+      have : sInf D ≤ (sInf D) / 2 := by
+        have : sInf D ≤ 2 * ((sInf D) / 4) := le_trans hcsInf hdist_le
+        nlinarith
+      exact (not_le_of_gt hDpos) (by nlinarith)

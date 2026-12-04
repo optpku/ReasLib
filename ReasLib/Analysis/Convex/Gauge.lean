@@ -6,8 +6,10 @@ Authors: ReasBook Team
 
 module
 
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Analysis.Convex.EGauge
 public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.Data.NNReal.Basic
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import ReasLib.Analysis.Convex.EffectiveDomain
 import Mathlib.Tactic.FieldSimp
@@ -128,6 +130,14 @@ theorem exists_pos_smul_mem_of_zero_mem_interior
   have hK_nonempty : {t : ℝ | 0 < t ∧ r ∈ t • K}.Nonempty := hK_abs.gauge_set_nonempty
   simpa [Set.nonempty_def] using hK_nonempty
 
+/-- If `0` lies in the interior of a convex set, then the set is absorbing. -/
+theorem Convex.nonneg_smul_cover_of_zero_mem_interior {n : ℕ} {C : Set (Fin n → ℝ)} (_hCconv : Convex ℝ C)
+    (hC0 : (0 : Fin n → ℝ) ∈ interior C) :
+    ∀ x : Fin n → ℝ, ∃ lam : ℝ, 0 ≤ lam ∧ x ∈ (fun y => lam • y) '' C := by
+  intro x
+  obtain ⟨r, hr, hx⟩ := exists_pos_smul_mem_of_zero_mem_interior hC0 x
+  exact ⟨r, hr.le, Set.mem_smul_set.mp hx⟩
+
 /-- For a convex set containing the origin in its interior, its gauge is less
 than one exactly at the points of the set's interior. -/
 theorem gauge_lt_one_iff_mem_interior_of_convex_of_zero_mem_interior
@@ -145,6 +155,14 @@ theorem gauge_le_one_iff_mem_of_isClosed_of_convex_of_zero_mem_interior
     gauge K r ≤ 1 ↔ r ∈ K := by
   have hK_nhds : K ∈ nhds (0 : Fin p → ℝ) := mem_interior_iff_mem_nhds.1 hK_zero
   rw [gauge_le_one_iff_mem_closure hK_convex hK_nhds, hK_closed.closure_eq]
+
+/-- A closed convex set containing the origin in its interior is the unit
+sublevel set of its real gauge. -/
+theorem gauge_unitBall_eq {n : ℕ} {C : Set (Fin n → ℝ)} (hC_closed : IsClosed C)
+    (hC_conv : Convex ℝ C) (hC0 : (0 : Fin n → ℝ) ∈ interior C) :
+    {x | gauge C x ≤ 1} = C :=
+  Set.ext fun _ =>
+    gauge_le_one_iff_mem_of_isClosed_of_convex_of_zero_mem_interior hC_closed hC_conv hC0
 
 noncomputable section
 
@@ -715,5 +733,38 @@ theorem minkowskiGauge_dom_eq_univ_and_continuous
     simp only [mem_effective_domain, Set.mem_univ, iff_true]
     exact EReal.coe_lt_top (gauge C x)
   · exact continuous_coe_real_ereal.comp (continuous_gauge hC hnhds)
+
+end
+
+public section
+
+variable {q : ℕ}
+
+/-- For a convex set `K` with `0` in its interior, the gauge of a finite nonnegative weighted
+sum of vectors is bounded above by the same weighted sum of the pointwise gauges. -/
+lemma gauge_le_finsupp_sum
+    {K : Set (Fin q → ℝ)}
+    (hK_convex : Convex ℝ K)
+    (hK_zero : (0 : (Fin q → ℝ)) ∈ interior K)
+    (y : (Fin q → ℝ) →₀ NNReal) :
+    gauge K (y.sum (fun r a ↦ (a : ℝ) • r)) ≤
+      y.sum (fun r a ↦ gauge K r * (a : ℝ)) := by
+  have hK_abs : Absorbent ℝ K :=
+    absorbent_nhds_zero (mem_interior_iff_mem_nhds.1 hK_zero)
+  -- Rewrite the finitely supported sum as a `Finset` sum so `gauge_sum_le` applies directly.
+  calc
+    gauge K (y.sum (fun r a ↦ (a : ℝ) • r)) =
+        gauge K (y.support.sum (fun r ↦ (y r : ℝ) • r)) := by
+          rw [Finsupp.sum]
+    _ ≤ y.support.sum (fun r ↦ gauge K ((y r : ℝ) • r)) :=
+          gauge_sum_le (s := K) hK_convex hK_abs y.support (fun r ↦ (y r : ℝ) • r)
+    _ = y.support.sum (fun r ↦ gauge K r * (y r : ℝ)) := by
+          refine Finset.sum_congr rfl ?_
+          intro r _
+          have hr_nonneg : 0 ≤ (y r : ℝ) := (y r).2
+          simpa [smul_eq_mul, mul_comm] using
+            (gauge_smul_of_nonneg (s := K) (a := (y r : ℝ)) hr_nonneg r)
+    _ = y.sum (fun r a ↦ gauge K r * (a : ℝ)) := by
+          rw [Finsupp.sum]
 
 end

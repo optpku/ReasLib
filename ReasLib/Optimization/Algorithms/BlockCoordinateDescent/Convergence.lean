@@ -14,8 +14,8 @@ public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.ClosedGraph
 public import ReasLib.Analysis.KurdykaLojasiewicz.Convergence
 public import ReasLib.Analysis.KurdykaLojasiewicz.Uniform
-public import ReasLib.MergeRecovery.Analysis.MetricSpace.Sequence
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Analysis.MetricSpace.ConnectedClusterSet
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Algorithms.BlockCoordinateDescent.Scheme
 
 /-!

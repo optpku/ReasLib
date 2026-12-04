@@ -6,6 +6,7 @@ Authors: ReasBook Team
 
 module
 
+import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Real.Basic
@@ -69,4 +70,37 @@ theorem appendRow_mulVec_le_zero_iff
     · simpa [Matrix.mulVec, appendRow_apply_castSucc] using hA j
     · simpa [Matrix.mulVec, appendRow_apply_last] using ha
 
+/-- Multiplying a matrix with appended row `r` by `x` appends the dot product
+`r ⬝ᵥ x` to the original matrix-vector product. -/
+theorem snoc_mulVec
+    {m : ℕ} {ι R : Type*} [Fintype ι] [NonUnitalNonAssocSemiring R]
+    (A : Matrix (Fin m) ι R) (r x : ι → R) :
+    (Fin.snoc A r) *ᵥ x = Fin.snoc (A *ᵥ x) (r ⬝ᵥ x) := by
+  funext i
+  cases i using Fin.lastCases with
+  | last => simp only [Matrix.mulVec, Fin.snoc_last]
+  | cast i => simp only [Matrix.mulVec, Fin.snoc_castSucc]
+
+/-- Multiplying a row vector by a matrix with appended row `r` adds the last
+multiplier times `r` to the contribution of the original rows. -/
+theorem vecMul_snoc
+    {m : ℕ} {ι R : Type*} [NonUnitalNonAssocSemiring R]
+    (u : Fin (m + 1) → R) (A : Matrix (Fin m) ι R) (r : ι → R) :
+    u ᵥ* (Fin.snoc A r) =
+      (fun i ↦ u i.castSucc) ᵥ* A + u (Fin.last m) • r := by
+  funext j
+  simp only [Matrix.vecMul, dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  rw [Fin.sum_univ_castSucc]
+  simp only [Fin.snoc_castSucc, Fin.snoc_last]
+
 end Matrix
+
+/-- The dot product with an appended right coordinate is the original dot product
+plus the product of the final coordinates. -/
+theorem dotProduct_snoc_right
+    {m : ℕ} {R : Type*} [AddCommMonoid R] [Mul R]
+    (u : Fin (m + 1) → R) (b : Fin m → R) (t : R) :
+    u ⬝ᵥ Fin.snoc b t = (fun i ↦ u i.castSucc) ⬝ᵥ b + u (Fin.last m) * t := by
+  simp only [dotProduct]
+  rw [Fin.sum_univ_castSucc]
+  simp only [Fin.snoc_castSucc, Fin.snoc_last]

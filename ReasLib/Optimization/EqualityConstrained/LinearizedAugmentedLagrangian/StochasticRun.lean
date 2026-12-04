@@ -4,7 +4,6 @@ module
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
 -/
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -15,6 +14,7 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.PositivePenaltyParameters
 public import ReasLib.Optimization.Algorithms.SPIDER
 
+import ReasLib.Probability.Independence.MeasurePreserving
 /-!
 # Stochastic linearized augmented Lagrangian trajectories
 
@@ -477,9 +477,9 @@ theorem IsAdmissiblePrefix.isAE
 omit [MeasurableSpace Ω] in
 /-- The raw SPIDER estimate commutes with a common
 reindexing of all sample-space-dependent inputs. -/
-private lemma rawEstimate_comp_right
+private lemma rawEstimate_comp_right {Ω' : Type*}
     (point : ℕ → Ω → EuclideanSpace ℝ (Fin n))
-    (sample : ℕ → ℕ → Ω → Ξ) (redirect : Ω → Ω) (k : ℕ) (ω : Ω) :
+    (sample : ℕ → ℕ → Ω → Ξ) (redirect : Ω' → Ω) (k : ℕ) (ω : Ω') :
     SPIDER.rawEstimate oracle
         (fun j ω' ↦ point j (redirect ω'))
         (fun j i ω' ↦ sample j i (redirect ω')) Q B b k ω =
@@ -629,6 +629,340 @@ theorem IsAdmissiblePrefix.pointsInRegion
     (h_admissible : run.IsAdmissiblePrefix K) : run.PointsInRegion K := by
   intro k hk ω
   exact h_admissible k hk ω (left_mem_segment ℝ _ _)
+
+section
+
+universe w
+
+variable {Ω' : Type w} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
+
+/-- Pull back all oracle samples of a stochastic run
+along a map of probability spaces. -/
+@[expose] def pullSample
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k j : ℕ) (ω : Ω') : Ξ :=
+  run.sample k j (φ ω)
+
+/-- Pull back all primal iterates of a stochastic run
+along a map of probability spaces. -/
+@[expose] def pullPoint
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') : EuclideanSpace ℝ (Fin n) :=
+  run.point k (φ ω)
+
+/-- Pull back all multiplier iterates of a stochastic
+run along a map of probability spaces. -/
+@[expose] def pullMultiplier
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') : EuclideanSpace ℝ (Fin m) :=
+  run.multiplier k (φ ω)
+
+/-- Pull back all primal steps of a stochastic run
+along a map of probability spaces. -/
+@[expose] def pullStep
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') : EuclideanSpace ℝ (Fin n) :=
+  run.step k (φ ω)
+
+omit [MeasurableSpace Ω'] in
+/-- The recursive raw estimate formed from pulled
+sequences is the pullback of the original raw estimate. -/
+private lemma rawEstimate_pullback
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') :
+    SPIDER.rawEstimate oracle (pullPoint run φ) (pullSample run φ)
+        Q B b k ω =
+      SPIDER.rawEstimate oracle run.point run.sample Q B b k (φ ω) := by
+  exact rawEstimate_comp_right run.point run.sample φ k ω
+
+omit [MeasurableSpace Ω'] in
+/-- The projected estimator formed from pulled
+sequences is the pullback of the original projected estimator. -/
+private lemma estimate_pullback
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') :
+    SPIDER.estimate h.gradientBound oracle (pullPoint run φ) (pullSample run φ)
+        Q B b k ω =
+      SPIDER.estimate h.gradientBound oracle run.point run.sample Q B b k (φ ω) := by
+  rw [SPIDER.estimate_apply, SPIDER.estimate_apply,
+    rawEstimate_pullback run φ k ω]
+
+omit [IsProbabilityMeasure P'] in
+/-- Pulled oracle samples retain the oracle law. -/
+private lemma pullSample_hasLaw
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) (k j : ℕ) :
+    ProbabilityTheory.HasLaw (pullSample run φ k j) ν P' := by
+  unfold pullSample
+  simpa only [Function.comp_def] using
+    (run.hasLaw_sample k j).comp hφ.hasLaw
+
+/-- Pulled oracle samples remain mutually
+independent. -/
+private lemma pullSample_iIndepFun
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) :
+    ProbabilityTheory.iIndepFun
+      (fun ki : ℕ × ℕ ↦ pullSample run φ ki.1 ki.2) P' := by
+  have hMeasurable : AEMeasurable
+      (fun (ω : Ω) (ki : ℕ × ℕ) ↦ run.sample ki.1 ki.2 ω) P := by
+    apply aemeasurable_pi_lambda
+    intro ki
+    exact (run.hasLaw_sample ki.1 ki.2).aemeasurable
+  exact run.independent_sample.comp_measurePreserving hφ hMeasurable
+
+/-- The pulled pre-batch state remains independent
+of its pulled fresh sample batch. -/
+private lemma pullPreBatchState_indep_sample
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) (k : ℕ) :
+    ProbabilityTheory.IndepFun
+      (fun ω ↦
+        (pullPoint run φ k ω, pullPoint run φ (k - 1) ω,
+          pullMultiplier run φ k ω,
+          if k = 0 then 0 else
+            SPIDER.rawEstimate oracle (pullPoint run φ) (pullSample run φ)
+              Q B b (k - 1) ω))
+      (fun ω j ↦ pullSample run φ k j ω) P' := by
+  let U : Ω →
+      EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ×
+        EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin n) :=
+    fun ω ↦
+      (run.point k ω, run.point (k - 1) ω, run.multiplier k ω,
+        if k = 0 then 0 else
+          SPIDER.rawEstimate oracle run.point run.sample Q B b (k - 1) ω)
+  let V : Ω → (ℕ → Ξ) := fun ω j ↦ run.sample k j ω
+  have hU : AEMeasurable U P := by
+    have hpointCurrent := run.aemeasurable_point k
+    have hpointPrevious := run.aemeasurable_point (k - 1)
+    have hmultiplier := run.aemeasurable_multiplier k
+    have hraw : AEMeasurable
+        (fun ω ↦ if k = 0 then 0 else
+          SPIDER.rawEstimate oracle run.point run.sample Q B b (k - 1) ω) P := by
+      by_cases hk : k = 0
+      · simp only [hk, if_true]
+        exact aemeasurable_const
+      · simp only [hk, if_false]
+        exact run.aemeasurable_rawEstimate (k - 1)
+    exact hpointCurrent.prodMk
+      (hpointPrevious.prodMk (hmultiplier.prodMk hraw))
+  have hV : AEMeasurable V P := by
+    apply aemeasurable_pi_lambda
+    intro j
+    exact (run.hasLaw_sample k j).aemeasurable
+  have hIndep : ProbabilityTheory.IndepFun U V P := by
+    exact run.independent_preBatchState_sample k
+  have hPull := hIndep.comp_measurePreserving hφ hU hV
+  simpa only [U, V, pullPoint, pullMultiplier, pullSample,
+    rawEstimate_pullback] using hPull
+
+omit [IsProbabilityMeasure P'] in
+/-- Pulled raw estimates are almost everywhere
+measurable. -/
+private lemma pullRawEstimate_aemeasurable
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) (k : ℕ) :
+    AEMeasurable
+      (SPIDER.rawEstimate oracle (pullPoint run φ) (pullSample run φ) Q B b k)
+      P' := by
+  have hcomp := (run.aemeasurable_rawEstimate k).comp_quasiMeasurePreserving
+    hφ.quasiMeasurePreserving
+  have heq : SPIDER.rawEstimate oracle (pullPoint run φ) (pullSample run φ)
+      Q B b k = fun ω ↦
+        SPIDER.rawEstimate oracle run.point run.sample Q B b k (φ ω) := by
+    funext ω
+    exact rawEstimate_pullback run φ k ω
+  rwa [heq]
+
+omit [IsProbabilityMeasure P'] in
+/-- Pulled primal iterates are almost everywhere
+measurable. -/
+private lemma pullPoint_aemeasurable
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) (k : ℕ) :
+    AEMeasurable (pullPoint run φ k) P' := by
+  exact (run.aemeasurable_point k).comp_quasiMeasurePreserving
+    hφ.quasiMeasurePreserving
+
+omit [IsProbabilityMeasure P'] in
+/-- Pulled multiplier iterates are almost everywhere
+measurable. -/
+private lemma pullMultiplier_aemeasurable
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) (k : ℕ) :
+    AEMeasurable (pullMultiplier run φ k) P' := by
+  exact (run.aemeasurable_multiplier k).comp_quasiMeasurePreserving
+    hφ.quasiMeasurePreserving
+
+omit [IsProbabilityMeasure P'] in
+/-- Pulled primal steps are almost everywhere
+measurable. -/
+private lemma pullStep_aemeasurable
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) (k : ℕ) :
+    AEMeasurable (pullStep run φ k) P' := by
+  exact (run.aemeasurable_step k).comp_quasiMeasurePreserving
+    hφ.quasiMeasurePreserving
+
+omit [MeasurableSpace Ω'] in
+/-- A pulled run starts at the same prescribed
+primal point. -/
+private lemma pullPoint_zero
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (ω : Ω') :
+    pullPoint run φ 0 ω = x₀ := by
+  exact run.point_zero (φ ω)
+
+omit [MeasurableSpace Ω'] in
+/-- A pulled run starts at the same prescribed
+multiplier. -/
+private lemma pullMultiplier_zero
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (ω : Ω') :
+    pullMultiplier run φ 0 ω = multiplier₀ := by
+  exact run.multiplier_zero (φ ω)
+
+omit [MeasurableSpace Ω'] in
+/-- Every pulled step minimizes the same pathwise
+quadratic model as its source step. -/
+private lemma pullStep_minimizes
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') :
+    IsMinOn (stepModelWithGradient c
+      (SPIDER.estimate h.gradientBound oracle (pullPoint run φ)
+        (pullSample run φ) Q B b k ω)
+      ((@PositivePenaltyParameters.penalty _ coeff params))
+      ((@PositivePenaltyParameters.proximal _ coeff params))
+      (pullPoint run φ k ω) (pullMultiplier run φ k ω))
+      Set.univ (pullStep run φ k ω) := by
+  simpa only [pullPoint, pullMultiplier, pullStep,
+    estimate_pullback] using run.minimizes_step k (φ ω)
+
+omit [MeasurableSpace Ω'] in
+/-- Pulled primal iterates obey the original
+pathwise point update. -/
+private lemma pullPoint_succ
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') :
+    pullPoint run φ (k + 1) ω =
+      pullPoint run φ k ω + pullStep run φ k ω := by
+  exact run.point_succ k (φ ω)
+
+omit [MeasurableSpace Ω'] in
+/-- Pulled multiplier iterates obey the original
+pathwise multiplier update. -/
+private lemma pullMultiplier_succ
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (k : ℕ) (ω : Ω') :
+    pullMultiplier run φ (k + 1) ω = pullMultiplier run φ k ω +
+      (@PositivePenaltyParameters.penalty _ coeff params) • c (pullPoint run φ (k + 1) ω) := by
+  exact run.multiplier_succ k (φ ω)
+
+/-- A stochastic run can be transported to any
+probability space mapping measure-preservingly to its original space. -/
+noncomputable def pullback
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) :
+    Trajectory (coeff := coeff) h oracle P' x₀ multiplier₀ params Q B b :=
+  { sample := pullSample run φ
+    point := pullPoint run φ
+    multiplier := pullMultiplier run φ
+    step := pullStep run φ
+    hasLaw_sample := pullSample_hasLaw run φ hφ
+    independent_sample := pullSample_iIndepFun run φ hφ
+    independent_preBatchState_sample := pullPreBatchState_indep_sample run φ hφ
+    aemeasurable_rawEstimate := pullRawEstimate_aemeasurable run φ hφ
+    aemeasurable_point := pullPoint_aemeasurable run φ hφ
+    aemeasurable_multiplier := pullMultiplier_aemeasurable run φ hφ
+    aemeasurable_step := pullStep_aemeasurable run φ hφ
+    point_zero := pullPoint_zero run φ
+    multiplier_zero := pullMultiplier_zero run φ
+    minimizes_step := pullStep_minimizes run φ
+    point_succ := pullPoint_succ run φ
+    multiplier_succ := pullMultiplier_succ run φ }
+
+/-- The sample projection of a pulled stochastic run
+is the pulled sample sequence. -/
+@[simp] theorem pullback_sample
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) :
+    (pullback run φ hφ).sample = pullSample run φ := by
+  rfl
+
+/-- The point projection of a pulled stochastic run
+is the pulled point sequence. -/
+@[simp] theorem pullback_point
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) :
+    (pullback run φ hφ).point = pullPoint run φ := by
+  rfl
+
+/-- The multiplier projection of a pulled stochastic
+run is the pulled multiplier sequence. -/
+@[simp] theorem pullback_multiplier
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) :
+    (pullback run φ hφ).multiplier = pullMultiplier run φ := by
+  rfl
+
+/-- The step projection of a pulled stochastic run
+is the pulled step sequence. -/
+@[simp] theorem pullback_step
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) :
+    (pullback run φ hφ).step = pullStep run φ := by
+  rfl
+
+/-- The complete observable trajectory of a
+stochastic run records its samples, points, multipliers, and steps. -/
+abbrev Observable (Ξ : Type u) (n m : ℕ) :=
+  (ℕ → ℕ → Ξ) ×
+    (ℕ → EuclideanSpace ℝ (Fin n)) ×
+    (ℕ → EuclideanSpace ℝ (Fin m)) ×
+    (ℕ → EuclideanSpace ℝ (Fin n))
+
+/-- Package every random component of one stochastic
+run into its complete trajectory observable. -/
+@[expose] def observable
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (ω : Ω) : Observable Ξ n m :=
+  (fun k j ↦ run.sample k j ω,
+    fun k ↦ run.point k ω,
+    fun k ↦ run.multiplier k ω,
+    fun k ↦ run.step k ω)
+
+/-- The complete trajectory observable of a
+stochastic run is almost everywhere measurable. -/
+lemma aemeasurable_observable
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b) :
+    AEMeasurable run.observable P := by
+  have hsample : AEMeasurable
+      (fun ω k j ↦ run.sample k j ω) P := by
+    apply aemeasurable_pi_lambda
+    intro k
+    apply aemeasurable_pi_lambda
+    intro j
+    exact (run.hasLaw_sample k j).aemeasurable
+  have hpoint : AEMeasurable (fun ω k ↦ run.point k ω) P := by
+    apply aemeasurable_pi_lambda
+    exact run.aemeasurable_point
+  have hmultiplier : AEMeasurable (fun ω k ↦ run.multiplier k ω) P := by
+    apply aemeasurable_pi_lambda
+    exact run.aemeasurable_multiplier
+  have hstep : AEMeasurable (fun ω k ↦ run.step k ω) P := by
+    apply aemeasurable_pi_lambda
+    exact run.aemeasurable_step
+  exact hsample.prodMk (hpoint.prodMk (hmultiplier.prodMk hstep))
+
+/-- The full observable of a pulled-back trajectory is obtained by precomposing
+the original observable with the measure-preserving map. -/
+@[simp] theorem observable_pullback
+    (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b)
+    (φ : Ω' → Ω) (hφ : MeasurePreserving φ P' P) (ω : Ω') :
+    (run.pullback φ hφ).observable ω = run.observable (φ ω) := by
+  rfl
+
+end
 
 end Trajectory
 

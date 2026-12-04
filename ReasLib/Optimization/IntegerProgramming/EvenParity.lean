@@ -319,4 +319,41 @@ theorem evenParityOptimizer_spec
       rw [hOptSum, hChosen, hxSum]
       exact hMin
 
+/-- The objective with coefficients `c` evaluated at `evenParityOptimizer (-c) j`
+equals the sum of the positive coefficients of `c` when their support has even
+cardinality. For odd cardinality, the value is that sum minus `|c j|` for the
+supplied coordinate `j`. -/
+lemma evenParityOptimizer_neg_value {n : ℕ} (c : Fin n → ℝ) (j : Fin n) :
+    let P : Finset (Fin n) := Finset.univ.filter fun i ↦ 0 < c i
+    c ⬝ᵥ evenParityOptimizer (-c) j =
+      if Even P.card then P.sum c else P.sum c - |c j| := by
+  classical
+  let P : Finset (Fin n) := Finset.univ.filter fun i ↦ 0 < c i
+  let xopt := evenParityOptimizer (-c) j
+  have hDotNeg :
+      (-c) ⬝ᵥ xopt = Finset.sum (evenParitySupport (-c) j) (-c) := by
+    rw [dotProduct_eq_sum_one_coordinates (-c)
+        (evenParityOptimizer_mem_zero_one_cube (-c) j),
+      evenParityOptimizer_one_coordinates (-c) j]
+  have hIndexSum :
+      Finset.sum (evenParitySupport (-c) j) (-c) =
+        if Even P.card then -(P.sum c) else -(P.sum c) + |c j| := by
+    simpa [P, Finset.sum_neg_distrib, abs_neg] using
+      evenParitySupport_sum_eq (-c) j
+  have hNegDot : (-c) ⬝ᵥ xopt = -(c ⬝ᵥ xopt) :=
+    _root_.neg_dotProduct c xopt
+  have hOptNeg :
+      (-c) ⬝ᵥ xopt = if Even P.card then -(P.sum c) else -(P.sum c) + |c j| := by
+    rw [hDotNeg]
+    exact hIndexSum
+  by_cases hEvenP : Even P.card
+  · have hneg : (-c) ⬝ᵥ xopt = -(P.sum c) := by simpa [hEvenP] using hOptNeg
+    have hneg' : -(c ⬝ᵥ xopt) = -(P.sum c) := by simpa [hNegDot] using hneg
+    have hEq : c ⬝ᵥ xopt = P.sum c := by linarith
+    simpa [P, xopt, hEvenP] using hEq
+  · have hneg : (-c) ⬝ᵥ xopt = -(P.sum c) + |c j| := by simpa [hEvenP] using hOptNeg
+    have hneg' : -(c ⬝ᵥ xopt) = -(P.sum c) + |c j| := by simpa [hNegDot] using hneg
+    have hEq : c ⬝ᵥ xopt = P.sum c - |c j| := by linarith
+    simpa [P, xopt, hEvenP] using hEq
+
 end ReasLib.Optimization.IntegerProgramming

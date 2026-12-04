@@ -9,6 +9,10 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Matrix.EuclideanAction
 /-!
 # Hessian updates for quasi-Newton methods
 
@@ -35,6 +39,18 @@ universe u
 
 namespace BFGS
 
+/-- The damped BFGS modified secant vector is the weighted sum `α • y + β • c` of
+the secant vector `y` and a comparison vector `c`, with independent real weights. -/
+@[expose] def modifiedSecantVector {E : Type*} [Add E] [SMul ℝ E]
+    (α β : ℝ) (y comparison : E) : E :=
+  α • y + β • comparison
+
+/-- The modified secant vector unfolds to the sum of the scaled secant and comparison vectors. -/
+@[simp] theorem modifiedSecantVector_eq {E : Type*} [Add E] [SMul ℝ E]
+    (α β : ℝ) (y comparison : E) :
+    modifiedSecantVector α β y comparison = α • y + β • comparison :=
+  rfl
+
 section Update
 
 variable {ι : Type u} [Fintype ι]
@@ -54,6 +70,141 @@ theorem update_def [DecidableEq ι] (B : Matrix ι ι ℝ) (s y : EuclideanSpace
         (dotProduct s y)⁻¹ • Matrix.vecMulVec y y := by
   -- Unfolding exposes exactly the advertised rank-two formula.
   rfl
+
+/-- The Hessian BFGS update adds the secant outer product and subtracts the normalized
+Hessian sandwich, with denominators `yᵀs` and `sᵀBs`, respectively. -/
+theorem update_eq_rankTwoForm [DecidableEq ι] (B : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) :
+    update B s y =
+      B + (dotProduct y s)⁻¹ • Matrix.vecMulVec y y -
+        (dotProduct s (Matrix.toEuclideanLin B s))⁻¹ • (B * Matrix.vecMulVec s s * B) := by
+  rw [update_def, dotProduct_comm s y]
+  change B - _ + _ = B + _ - (dotProduct s (Matrix.mulVec B s))⁻¹ • _
+  abel
+
+section CoordinateFormulas
+
+variable [DecidableEq ι]
+
+/-- Evaluating the Hessian-side BFGS sandwich on
+`s` collapses to the secant scalar times `B s`. -/
+private lemma bfgsSandwich_mulVec_secant
+    (B : Matrix ι ι ℝ) (s : EuclideanSpace ℝ ι) :
+    Matrix.toEuclideanLin (B * Matrix.vecMulVec s s * B) s =
+      dotProduct s (Matrix.toEuclideanLin B s) • Matrix.toEuclideanLin B s := by
+  -- Evaluate both rank-one multiplications before rewriting the remaining scalar with
+  -- `dotProduct_mulVec`.
+  rw [Matrix.toEuclideanLin, Matrix.toLpLin_apply]
+  simp [Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, Matrix.vecMulVec_mulVec,
+    Matrix.dotProduct_mulVec, dotProduct_comm, Matrix.toLpLin_apply]
+
+/-- The BFGS Hessian update sends `s` to `y` when both `yᵀs` and `sᵀBs` are nonzero. -/
+theorem update_secant_of_denoms_ne
+    (B : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι)
+    (hys : dotProduct y s ≠ 0) (hBs : dotProduct s (Matrix.toEuclideanLin B s) ≠ 0) :
+    Matrix.toEuclideanLin (update B s y) s = y := by
+  have hyTerm :
+      Matrix.toEuclideanLin ((dotProduct y s)⁻¹ • Matrix.vecMulVec y y) s = y := by
+    -- The secant rank-one term sends `s` exactly to `y`.
+    calc
+      Matrix.toEuclideanLin ((dotProduct y s)⁻¹ • Matrix.vecMulVec y y) s
+          = (dotProduct y s)⁻¹ • Matrix.toEuclideanLin (Matrix.vecMulVec y y) s := by
+              simp
+      _ = (dotProduct y s)⁻¹ • (dotProduct y s • y) := by
+            rw [Matrix.toEuclideanLin, Matrix.toLpLin_apply]
+            simp [Matrix.vecMulVec_mulVec, dotProduct_comm]
+      _ = y := by
+            simp [hys]
+  have hSandwichTerm :
+      Matrix.toEuclideanLin
+        ((dotProduct s (Matrix.toEuclideanLin B s))⁻¹ • (B * Matrix.vecMulVec s s * B)) s =
+      Matrix.toEuclideanLin B s := by
+    -- The Hessian-side correction contributes one copy of `B s`.
+    calc
+      Matrix.toEuclideanLin
+          ((dotProduct s (Matrix.toEuclideanLin B s))⁻¹ • (B * Matrix.vecMulVec s s * B)) s
+          = (dotProduct s (Matrix.toEuclideanLin B s))⁻¹ •
+              Matrix.toEuclideanLin (B * Matrix.vecMulVec s s * B) s := by
+                simp
+      _ = (dotProduct s (Matrix.toEuclideanLin B s))⁻¹ •
+            (dotProduct s (Matrix.toEuclideanLin B s) • Matrix.toEuclideanLin B s) := by
+              rw [bfgsSandwich_mulVec_secant]
+      _ = Matrix.toEuclideanLin B s := by
+            have hcancel :
+                (dotProduct s (Matrix.toEuclideanLin B s))⁻¹ *
+                    dotProduct s (Matrix.toEuclideanLin B s) = 1 := by
+              field_simp [hBs]
+            rw [smul_smul, hcancel, one_smul]
+  -- Evaluate both correction terms on `s`; the two secant cancellations then telescope.
+  calc
+    Matrix.toEuclideanLin (update B s y) s
+        = Matrix.toEuclideanLin B s +
+            Matrix.toEuclideanLin ((dotProduct y s)⁻¹ • Matrix.vecMulVec y y) s -
+            Matrix.toEuclideanLin
+              ((dotProduct s (Matrix.toEuclideanLin B s))⁻¹ •
+                (B * Matrix.vecMulVec s s * B)) s := by
+              simp [update_eq_rankTwoForm, sub_eq_add_neg]
+    _ = Matrix.toEuclideanLin B s + y - Matrix.toEuclideanLin B s := by
+          rw [hyTerm, hSandwichTerm]
+    _ = y := by
+          abel
+
+/-- If `B` is symmetric, `s = α • d`, and `B d = -g`, then the Hessian sandwich
+is the self outer product of `g` scaled by `α²`. -/
+private lemma bfgsSearchDirection_sandwich_eq_gradientRankOne
+    {B : Matrix ι ι ℝ} {s g d : EuclideanSpace ℝ ι} {α : ℝ}
+    (hB : Matrix.IsSymm B) (hsd : s = α • d)
+    (hBd : Matrix.toEuclideanLin B d = -g) :
+    B * Matrix.vecMulVec s s * B = (α ^ 2) • Matrix.vecMulVec g g := by
+  have hBs : Matrix.toEuclideanLin B s = (-α) • g := by
+    rw [hsd]
+    simpa [smul_neg] using congrArg (fun v : EuclideanSpace ℝ ι ↦ α • v) hBd
+  calc
+    B * Matrix.vecMulVec s s * B
+        = Matrix.vecMulVec (Matrix.toEuclideanLin B s) (Matrix.toEuclideanLin B s) := by
+            rw [hB.mul_vecMulVec_self_mul s]
+    _ = Matrix.vecMulVec ((-α) • g) ((-α) • g) := by rw [hBs]
+    _ = ((-α) * (-α)) • Matrix.vecMulVec g g := by
+          ext i j
+          simp [Matrix.vecMulVec_apply]
+          ring
+    _ = (α ^ 2) • Matrix.vecMulVec g g := by
+          congr 1
+          ring
+
+/-- For symmetric `B` with `s = α • d`, `α ≠ 0`, and `B d = -g`, the Hessian BFGS
+update adds normalized self outer products of the gradient `g` and the secant vector `y`. -/
+theorem update_eq_searchDirectionForm
+    (B : Matrix ι ι ℝ) (s y g d : EuclideanSpace ℝ ι) (α : ℝ)
+    (hB : Matrix.IsSymm B) (hsd : s = α • d) (hα : α ≠ 0)
+    (hBd : Matrix.toEuclideanLin B d = -g) :
+    update B s y =
+      B + (dotProduct g d)⁻¹ • Matrix.vecMulVec g g +
+        (α * dotProduct y d)⁻¹ • Matrix.vecMulVec y y := by
+  have hBs : Matrix.toEuclideanLin B s = (-α) • g := by
+    -- Rewrite `B s` through the previous search direction `d`.
+    rw [hsd]
+    simpa [smul_neg] using congrArg (fun v : EuclideanSpace ℝ ι ↦ α • v) hBd
+  have hys : dotProduct y s = α * dotProduct y d := by
+    -- Replace `s` with `α d` in the secant denominator.
+    rw [hsd]
+    simp [dotProduct_smul]
+  have hBsDen : dotProduct s (Matrix.toEuclideanLin B s) = -(α ^ 2 * dotProduct g d) := by
+    -- The Hessian-side denominator becomes `-α² (gᵀ d)`.
+    rw [hsd]
+    simp [hBd, dotProduct_smul, dotProduct_comm]
+    ring
+  rw [update_eq_rankTwoForm, hys, hBsDen,
+    bfgsSearchDirection_sandwich_eq_gradientRankOne hB hsd hBd]
+  by_cases hgd : dotProduct g d = 0
+  · -- If `gᵀ d = 0`, the gradient rank-one term vanishes by totalized inversion.
+    simp [hgd]
+  · -- Otherwise cancel the nonzero scalars entrywise.
+    ext i j
+    simp [Matrix.vecMulVec_apply]
+    field_simp [hgd, hα]
+    ring
+
+end CoordinateFormulas
 
 /-- The BFGS rank-two update acts through the old Hessian image and the two secant vectors. -/
 theorem update_toLpLin_apply [DecidableEq ι]

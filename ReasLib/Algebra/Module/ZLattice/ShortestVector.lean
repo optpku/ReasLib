@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.Algebra.Module.ZLattice.Basic
+import ReasLib.Analysis.Normed.ClosedBall
 
 /-!
 # Shortest nonzero vectors in integer spans
@@ -79,3 +81,24 @@ theorem IsShortestNonzeroVector.norm_le
   hu.2.2 v hv hv_ne
 
 end Submodule
+
+/-- The integer span of a real basis with a finite index type and a supplied index contains
+a shortest nonzero vector in the ambient norm when the ambient space is proper. -/
+theorem Module.Basis.exists_isShortestNonzeroVector
+    {ι : Type*} [Finite ι] [NormedSpace ℝ E] [ProperSpace E]
+    (b : Basis ι ℝ E) (i : ι) :
+    ∃ u, (Submodule.span ℤ (Set.range b)).IsShortestNonzeroVector u := by
+  let Λ := Submodule.span ℤ (Set.range b)
+  let nonzeroVectors : Set E := {v | v ∈ Λ ∧ v ≠ 0}
+  let ball := Metric.closedBall (0 : E) ‖b i‖
+  have hNonempty : (ball ∩ nonzeroVectors).Nonempty := by
+    refine ⟨b i, ?_, Submodule.subset_span (Set.mem_range_self i), b.ne_zero i⟩
+    simp [ball, Metric.mem_closedBall, dist_zero_right]
+  have hFinite : (ball ∩ nonzeroVectors).Finite :=
+    (ZSpan.setFinite_inter b (s := ball) Metric.isBounded_closedBall).subset
+      fun _ hv ↦ ⟨hv.1, hv.2.1⟩
+  obtain ⟨u, hu, hMin⟩ :=
+    Set.exists_min_image (ball ∩ nonzeroVectors) (fun v ↦ ‖v‖) hFinite hNonempty
+  refine ⟨u, hu.2.1, hu.2.2, ?_⟩
+  intro v hv hv_ne
+  exact Set.norm_le_of_min_on_closedBall_inter hu hMin v ⟨hv, hv_ne⟩

@@ -87,3 +87,20 @@ theorem positive_constraint_violation_norm_le
   -- Compare the two nonnegative norms through their squares.
   rw [positive_constraint_violation_def]
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hSq
+
+namespace ReasLib.Optimization.Constraints
+
+/-- The negative part of a Euclidean vector, taken separately in each real coordinate. -/
+noncomputable def coordinateNegPart {ι : Type*} (v : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
+  WithLp.toLp 2 fun i ↦ (v i)⁻
+
+/-- The coordinatewise negative-part operation on Euclidean space as a `NegPart` value. -/
+@[reducible] noncomputable def euclideanNegPart {ι : Type*} : NegPart (EuclideanSpace ℝ ι) where
+  negPart := coordinateNegPart
+
+/-- Each coordinate of the negative part of a Euclidean vector is the scalar negative part. -/
+@[simp] theorem coordinateNegPart_apply {ι : Type*} (v : EuclideanSpace ℝ ι) (i : ι) :
+    coordinateNegPart v i = (v i)⁻ :=
+  rfl
+
+end ReasLib.Optimization.Constraints

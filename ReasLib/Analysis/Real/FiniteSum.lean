@@ -230,6 +230,132 @@ theorem sq_weighted_four_sum_le
         (max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) + (e₀ ^ 2 + e₁ ^ 2)) := by
       exact mul_le_mul_of_nonneg_left hsquares (by norm_num)
 
+/-- Split a strict inequality for a real sum by lowering one component. -/
+lemma exists_sum_eq_lower_one {m : Nat} (hm : 0 < m) {r : Fin m → Real} {α : Real} :
+    (Finset.univ.sum (fun i => r i) > α) →
+      ∃ i0 : Fin m,
+        ∃ a : Fin m → Real,
+          a i0 < r i0 ∧
+          (∀ i ≠ i0, a i = r i) ∧
+          (Finset.univ.sum (fun i => a i) = α) := by
+  classical
+  intro hgt
+  let i0 : Fin m := ⟨0, hm⟩
+  let a : Fin m → Real :=
+    fun i => if h : i = i0 then α - (Finset.univ.erase i0).sum (fun j => r j) else r i
+  refine ⟨i0, a, ?_, ?_, ?_⟩
+  · have hsum :
+        Finset.univ.sum (fun i => r i) =
+          r i0 + (Finset.univ.erase i0).sum (fun j => r j) := by
+      symm
+      exact
+        (Finset.add_sum_erase (s := Finset.univ) (f := fun i => r i) (a := i0) (by simp))
+    have hlt : α - (Finset.univ.erase i0).sum (fun j => r j) < r i0 := by
+      have : α < r i0 + (Finset.univ.erase i0).sum (fun j => r j) := by
+        linarith [hsum, hgt]
+      linarith
+    simpa [a] using hlt
+  · intro i hi
+    have hne : i ≠ i0 := by
+      exact hi
+    simp [a, hne]
+  · have hsum_a :
+        Finset.univ.sum (fun i => a i) =
+          a i0 + (Finset.univ.erase i0).sum (fun i => a i) := by
+      symm
+      exact
+        (Finset.add_sum_erase (s := Finset.univ) (f := fun i => a i) (a := i0) (by simp))
+    have hsum_erase :
+        (Finset.univ.erase i0).sum (fun i => a i) =
+          (Finset.univ.erase i0).sum (fun i => r i) := by
+      refine Finset.sum_congr rfl ?_
+      intro i hi
+      have hne : i ≠ i0 := (Finset.mem_erase.mp hi).1
+      simp [a, hne]
+    calc
+      Finset.univ.sum (fun i => a i) =
+          a i0 + (Finset.univ.erase i0).sum (fun i => a i) := hsum_a
+      _ = a i0 + (Finset.univ.erase i0).sum (fun i => r i) := by
+        simp [hsum_erase]
+      _ = (α - (Finset.univ.erase i0).sum (fun j => r j)) +
+            (Finset.univ.erase i0).sum (fun i => r i) := by
+        simp [a]
+      _ = α := by
+        linarith
+
+/-- Split a strict sum inequality into strictly lower components with the same total. -/
+lemma exists_sum_eq_of_lt_sum {m : Nat} (hm : 0 < m) {r : Fin m → Real} {α : Real}
+    (hgt : Finset.univ.sum (fun i => r i) > α) :
+    ∃ a : Fin m → Real, (∀ i, a i < r i) ∧ Finset.univ.sum (fun i => a i) = α := by
+  classical
+  set gap : Real := Finset.univ.sum (fun i => r i) - α
+  have hgap : 0 < gap := by
+    dsimp [gap]
+    linarith
+  have hmpos : (0 : Real) < (m : Real) := by
+    exact_mod_cast hm
+  set ε : Real := gap / ((m : Real) + 1)
+  have hεpos : 0 < ε := by
+    have hdenom : 0 < (m : Real) + 1 := by linarith
+    exact div_pos hgap hdenom
+  let r' : Fin m → Real := fun i => r i - ε
+  have hsum_r' :
+      Finset.univ.sum (fun i => r' i) =
+        Finset.univ.sum (fun i => r i) - (m : Real) * ε := by
+    simp [r', sub_eq_add_neg, Finset.sum_add_distrib, Finset.sum_const]
+  have hmul_lt : (m : Real) * ε < gap := by
+    have hdenom : 0 < (m : Real) + 1 := by linarith
+    have hdiv_lt_one : (m : Real) / ((m : Real) + 1) < (1 : Real) := by
+      have hm_lt : (m : Real) < (m : Real) + 1 := by linarith
+      exact (div_lt_one hdenom).2 hm_lt
+    have hmul :
+        (m : Real) * ε = gap * ((m : Real) / ((m : Real) + 1)) := by
+      dsimp [ε]
+      calc
+        (m : Real) * (gap / ((m : Real) + 1)) =
+            (m : Real) * gap / ((m : Real) + 1) := by
+              simp [mul_div_assoc]
+        _ = gap * (m : Real) / ((m : Real) + 1) := by
+              simp [mul_comm]
+        _ = gap * ((m : Real) / ((m : Real) + 1)) := by
+              simp [mul_div_assoc]
+    have hmul_lt' : gap * ((m : Real) / ((m : Real) + 1)) < gap * 1 := by
+      exact (mul_lt_mul_of_pos_left hdiv_lt_one hgap)
+    simpa [hmul] using hmul_lt'
+  have hsum_r'_gt : Finset.univ.sum (fun i => r' i) > α := by
+    dsimp [gap] at hmul_lt
+    linarith [hsum_r', hmul_lt]
+  rcases exists_sum_eq_lower_one (m := m) (hm := hm) (r := r') (α := α) hsum_r'_gt with
+    ⟨i0, a, ha_lt, ha_eq, ha_sum⟩
+  refine ⟨a, ?_, ha_sum⟩
+  intro i
+  by_cases h : i = i0
+  · have hlt : a i < r' i := by
+      simpa [h] using ha_lt
+    have hlt' : r' i < r i := by
+      dsimp [r']
+      linarith [hεpos]
+    exact lt_of_lt_of_le hlt (le_of_lt hlt')
+  · have hEq : a i = r' i := ha_eq i h
+    have hlt : r' i < r i := by
+      dsimp [r']
+      linarith [hεpos]
+    simpa [hEq] using hlt
+
+/-- A strict gap at one component plus slack bounds on the others yields a strict sum. -/
+lemma sum_lt_sum_of_slack_lt_gap {ι : Type*} [Fintype ι] [DecidableEq ι] {β b ε : ι → Real} {i0 : ι}
+    (_hgt : β i0 > b i0)
+    (hslack : ∀ i ≠ i0, β i ≥ b i - ε i)
+    (hε : (Finset.univ.erase i0).sum (fun i => ε i) < β i0 - b i0) :
+    Finset.univ.sum (fun i => β i) > Finset.univ.sum (fun i => b i) := by
+  have hrest : (Finset.univ.erase i0).sum (fun i => b i - ε i) ≤
+      (Finset.univ.erase i0).sum β :=
+    Finset.sum_le_sum fun i hi => hslack i (Finset.mem_erase.mp hi).1
+  rw [Finset.sum_sub_distrib] at hrest
+  rw [← Finset.add_sum_erase Finset.univ b (Finset.mem_univ i0),
+    ← Finset.add_sum_erase Finset.univ β (Finset.mem_univ i0)]
+  linarith
+
 end Real
 
 end

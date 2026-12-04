@@ -889,3 +889,67 @@ lemma active_constraint_face_subset_of_extreme_mem_strict_point
     field_simp [hε_ne]
     ring
   exact hH_extreme.right_mem_of_mem_openSegment hwF hyF hxH hx_open
+
+namespace RationalMatrixPolyhedron
+
+variable {m n : ℕ}
+
+/-- The row indices of `A x ≤ b` that are tight at every point of `F` after casting to `ℝ`. -/
+@[expose] def activeRowIndices
+    (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (F : Set (Fin n → ℝ)) : Set (Fin m) :=
+  {i | ∀ ⦃x : Fin n → ℝ⦄, x ∈ F → ((A.map (Rat.castHom ℝ)) *ᵥ x) i = (b i : ℝ)}
+
+/-- The active rows of the rational system `A x ≤ b` along `F`, viewed as a rational family
+indexed by the active inequalities. -/
+@[expose] def activeRows
+    (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (F : Set (Fin n → ℝ)) :
+    activeRowIndices A b F → Fin n → ℚ :=
+  fun i ↦ A i.1
+
+/-- An index belongs to the active-row set exactly when its inequality is tight throughout `F`. -/
+theorem mem_activeRowIndices_iff
+    {A : Matrix (Fin m) (Fin n) ℚ} {b : Fin m → ℚ} {F : Set (Fin n → ℝ)}
+    {i : Fin m} :
+    i ∈ activeRowIndices A b F ↔
+      ∀ ⦃x : Fin n → ℝ⦄, x ∈ F → (A.map (Rat.castHom ℝ) *ᵥ x) i = (b i : ℝ) :=
+  Iff.rfl
+
+/-- Each row of the active-row matrix is the corresponding row of the rational matrix `A`. -/
+theorem activeRows_apply
+    (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (F : Set (Fin n → ℝ))
+    (i : activeRowIndices A b F) (j : Fin n) :
+    activeRows A b F i j = A i.1 j :=
+  rfl
+
+/-- At each point of `F`, the active-row matrix evaluates to the restriction of the
+right-hand side after casting to `ℝ`. -/
+theorem activeRows_mulVec_eq
+    (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (F : Set (Fin n → ℝ))
+    {xStar : Fin n → ℝ} (hxStarF : xStar ∈ F) :
+    (Matrix.map (activeRows A b F) (Rat.castHom ℝ)) *ᵥ xStar =
+      (fun i : activeRowIndices A b F ↦ (b i.1 : ℝ)) := by
+  ext i
+  exact mem_activeRowIndices_iff.mp i.property hxStarF
+
+/-- The active row set on any set is unchanged by uniform positive
+scaling of the whole system. -/
+lemma activeRowIndices_pnat_inv_smul_eq
+    (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (F : Set (Fin n → ℝ)) (k : ℕ+) :
+    activeRowIndices (((k : ℚ)⁻¹) • A) (((k : ℚ)⁻¹) • b) F =
+      activeRowIndices A b F := by
+  ext i
+  simp only [mem_activeRowIndices_iff]
+  constructor
+  · intro hi x hxF
+    -- Rewrite the scaled active-row equality and cancel the common positive factor.
+    have hix := hi hxF
+    rw [pnat_inv_smul_mulVec_apply, pnat_inv_smul_rhs_apply] at hix
+    have hk_ne : (((k : ℚ)⁻¹ : ℝ)) ≠ 0 := by positivity
+    exact mul_left_cancel₀ hk_ne hix
+  · intro hi x hxF
+    -- The same normalization works in the reverse direction.
+    have hix := hi hxF
+    rw [pnat_inv_smul_mulVec_apply, pnat_inv_smul_rhs_apply]
+    rw [hix]
+
+end RationalMatrixPolyhedron

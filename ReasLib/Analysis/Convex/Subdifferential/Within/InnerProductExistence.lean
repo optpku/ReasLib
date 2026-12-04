@@ -10,6 +10,7 @@ module
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Existence
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 
+import Mathlib.Analysis.Convex.Continuous
 /-!
 # Existence of vector subgradients within a set
 
@@ -25,7 +26,8 @@ subdifferential is nonempty everywhere.
 section
 
 open Set InnerProductSpace
-/- Riesz transports an interior continuous-dual support to a vector support. -/
+/-- A convex function continuous at an interior point of its domain has a vector subgradient
+there, obtained from a continuous-dual support by the Riesz correspondence. -/
 theorem ConvexOn.innerProductSubdifferentialWithinAt_nonempty {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     {f : E → ℝ} {s : Set E} {x : E} (hf : ConvexOn ℝ s f)
@@ -36,3 +38,15 @@ theorem ConvexOn.innerProductSubdifferentialWithinAt_nonempty {E : Type*}
   change toDualMap ℝ E ((toDual ℝ E).symm p) ∈ subdifferentialWithinAt f s x
   rw [← toDual_apply_eq_toDualMap_apply, (toDual ℝ E).apply_symm_apply]
   exact hp
+
+/-- A real-valued convex function on the whole of a finite-dimensional real inner product space
+has a vector subgradient at every point. -/
+theorem ConvexOn.innerProductSubdifferentialAt_nonempty {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf : ConvexOn ℝ univ f) (x : E) :
+    (innerProductSubdifferentialAt f x).Nonempty := by
+  have hcontinuous : ContinuousOn f univ := by
+    simpa only [interior_univ] using hf.continuousOn_interior
+  have hc : ContinuousAt f x := (continuousOn_univ.mp hcontinuous).continuousAt
+  rw [← innerProductSubdifferentialWithinAt_univ]
+  exact hf.innerProductSubdifferentialWithinAt_nonempty hc (by simp)

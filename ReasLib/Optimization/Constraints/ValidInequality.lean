@@ -6,6 +6,8 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+public import ReasLib.Analysis.Convex.RecessionCone.Set
+import Mathlib.Tactic.FieldSimp
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
@@ -96,7 +98,29 @@ theorem valid_ge_inequality_iff_is_valid_inequality_neg
   rw [is_valid_inequality_iff]
   simp only [neg_dotProduct, neg_le_neg_iff]
 
+/-- A valid inequality on `P` remains valid on every subset `Q ⊆ P`. -/
+lemma is_valid_inequality.mono
+    {ι : Type*} [Fintype ι]
+    {P Q : Set (ι → ℝ)}
+    {c : ι → ℝ}
+    {δ : ℝ}
+    (hvalid : is_valid_inequality P c δ)
+    (hQP : Q ⊆ P) :
+    is_valid_inequality Q c δ := by
+  rw [is_valid_inequality_iff] at hvalid ⊢
+  intro x hxQ
+  exact hvalid (hQP hxQ)
+
 namespace is_valid_inequality
+
+/-- The all-ones inequality with right-hand side one is valid on `Q` if and only if
+every vector in `Q` has coordinate sum at most one. -/
+theorem ones_le_one_iff
+    {n : ℕ} {Q : Set (Fin n → ℝ)} :
+    is_valid_inequality Q (1 : Fin n → ℝ) 1 ↔
+      ∀ ⦃x : Fin n → ℝ⦄, x ∈ Q → ∑ j : Fin n, x j ≤ 1 := by
+  rw [is_valid_inequality_iff]
+  simp only [one_dotProduct]
 
 /-- On a set `P` in the nonnegative orthant, decreasing the coefficients pointwise
 and increasing the right-hand side preserves validity. -/
@@ -137,3 +161,36 @@ theorem union_min_max
       (hvalid2.weaken_of_nonneg hS2_nonneg hmin (le_max_right α0_1 α0_2)) hx2
 
 end is_valid_inequality
+
+variable {n : ℕ} in
+/-- A valid linear inequality on a nonempty set has nonpositive slope along every
+recession direction of that set. -/
+lemma validIneq_nonpositive_on_recessionCone
+    {Q : Set (Fin n → ℝ)}
+    {c r : Fin n → ℝ}
+    {δ : ℝ}
+    (hQ_nonempty : Q.Nonempty)
+    (hvalid : is_valid_inequality Q c δ)
+    (hr : r ∈ recessionCone ℝ Q) :
+    c ⬝ᵥ r ≤ 0 := by
+  obtain ⟨x0, hx0Q⟩ := hQ_nonempty
+  rw [mem_recessionCone_iff] at hr
+  -- If the recession slope were positive, a long enough recession step would violate validity.
+  by_contra hnot
+  have hslope_pos : 0 < c ⬝ᵥ r := lt_of_not_ge hnot
+  let a : ℝ := (δ - c ⬝ᵥ x0 + 1) / (c ⬝ᵥ r)
+  have ha_nonneg : 0 ≤ a := by
+    dsimp [a]
+    have hx0_valid : c ⬝ᵥ x0 ≤ δ := (is_valid_inequality_iff.mp hvalid) hx0Q
+    refine div_nonneg ?_ hslope_pos.le
+    linarith
+  have hxa : x0 + a • r ∈ Q := hr hx0Q a ha_nonneg
+  have hvalid_a : c ⬝ᵥ (x0 + a • r) ≤ δ := (is_valid_inequality_iff.mp hvalid) hxa
+  have hdot :
+      c ⬝ᵥ (x0 + a • r) = c ⬝ᵥ x0 + a * (c ⬝ᵥ r) := by
+    simp [dotProduct_add, dotProduct_smul]
+  have ha_mul : a * (c ⬝ᵥ r) = δ - c ⬝ᵥ x0 + 1 := by
+    dsimp [a]
+    field_simp [hslope_pos.ne']
+  rw [hdot, ha_mul] at hvalid_a
+  linarith

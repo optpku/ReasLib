@@ -7,7 +7,7 @@ Authors: ReasBook Team
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
 /-!
@@ -58,6 +58,16 @@ theorem HasOneSidedDirectionalDerivAt.oneSidedDirectionalDeriv_eq
   simp only [HasOneSidedDirectionalDerivAt, oneSidedDirectionalDeriv] at hF ⊢
   -- Recover the derivative value from the existing `HasDerivWithinAt` witness on `Set.Ici 0`.
   exact hF.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ))
+
+/-- A two-sided line derivative of `F` at `x` in direction `h` also computes the right
+directional derivative along the ray `x + t • h`. -/
+theorem HasLineDerivAt.oneSidedDirectionalDeriv_eq
+    {F : X → Y} {v : Y} {x h : X} (hF : HasLineDerivAt ℝ F v x h) :
+    oneSidedDirectionalDeriv F x h = v := by
+  have hslice : HasDerivAt (fun t : ℝ ↦ F (x + t • h)) v 0 := hF
+  have hright : HasOneSidedDirectionalDerivAt F v x h :=
+    hslice.hasDerivWithinAt (s := Set.Ici 0)
+  exact hright.oneSidedDirectionalDeriv_eq
 
 end
 

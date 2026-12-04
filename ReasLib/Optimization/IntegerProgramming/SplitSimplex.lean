@@ -7,6 +7,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
+public import ReasLib.Optimization.IntegerProgramming.SplitRank
 
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Convex.Combination
@@ -1472,5 +1473,33 @@ theorem convexHull_mixedIntegerSet_ssubset_iteratedSplitClosure
   · simpa only [iteratedSplitClosure, polyhedron] using
       IntegerCoordinateSet.convex_iterate_splitClosure (↑integerIndices : Set (Fin 3))
         (convex_primal_feasible_region constraintMatrix rhs) k
+
+/-- The inequality `y ≤ 0` has no finite mixed split rank for the simplex with integer
+coordinates `{x₁, x₂}` and continuous coordinate `y`. -/
+theorem y_nonpositive_has_no_finite_split_rank
+    (k : ℕ) :
+    ¬ is_split_rank_of_inequality
+        (IntegerCoordinateSet.splitClosure integerIndices)
+        polyhedron
+        mixedIntegerSet
+        ![(0 : ℝ), 0, 1]
+        0
+        k := by
+  intro hk
+  let w : Fin 3 → ℝ := ![(1 / 2 : ℝ), (1 / 2 : ℝ), (1 / 2 : ℝ) / (3 : ℝ) ^ k]
+  have hw_mem :
+      w ∈
+        (IntegerCoordinateSet.splitClosure integerIndices)^[k]
+          polyhedron := by
+    simpa [w, iteratedSplitClosure] using
+      witness_mem_iteratedSplitClosure k
+  have hvalid : (![(0 : ℝ), 0, 1] : Fin 3 → ℝ) ⬝ᵥ w ≤ 0 :=
+    is_valid_inequality_iff.mp hk.valid_on_iterate hw_mem
+  have hdot : (![(0 : ℝ), 0, 1] : Fin 3 → ℝ) ⬝ᵥ w = (1 / 2 : ℝ) / (3 : ℝ) ^ k := by
+    simp [w, dotProduct, Fin.sum_univ_three]
+  have hpos : 0 < (1 / 2 : ℝ) / (3 : ℝ) ^ k := by
+    positivity
+  rw [hdot] at hvalid
+  linarith
 
 end ReasLib.Optimization.IntegerProgramming.SplitSimplex

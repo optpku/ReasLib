@@ -7,6 +7,7 @@ Authors: the contributors to this file
 module
 
 import Mathlib.Algebra.CharP.Invertible
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 public import Mathlib.Data.Fintype.EquivFin
@@ -14,6 +15,8 @@ public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.Geometry.Convex.Cone.DualFinite
 public import Mathlib.Geometry.Convex.Cone.Face.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Constructions
 public import ReasLib.Analysis.Convex.MinimalFace
 public import ReasLib.Analysis.Convex.RecessionCone.Set
 public import ReasLib.Optimization.LinearProgramming
@@ -54,6 +57,92 @@ theorem is_polyhedron_iff {P : Set (Fin n → ℝ)} :
         P = primal_feasible_region A b := by
   rfl
 
+/-- Reindexing the coordinates of a finite matrix feasible region permutes the columns of
+the constraint matrix and leaves the right-hand side fixed. -/
+theorem primal_feasible_region.image_funCongrLeft
+    {n k m : ℕ}
+    (e : Fin n ≃ Fin k)
+    (A : Matrix (Fin m) (Fin k) ℝ)
+    (b : Fin m → ℝ) :
+    (LinearEquiv.funCongrLeft ℝ ℝ e '' primal_feasible_region A b) =
+      primal_feasible_region (fun i j ↦ A i (e j)) b := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    -- Reindex the coordinates in the defining inequalities once and keep the same rows.
+    intro i
+    have hrow :
+        (((fun i j ↦ A i (e j)) *ᵥ (LinearEquiv.funCongrLeft ℝ ℝ e x)) i) =
+          (A *ᵥ x) i := by
+      have hsum :
+          ∑ j : Fin n, A i (e j) * x (e j) = ∑ j : Fin k, A i j * x j := by
+        simpa using Equiv.sum_comp e (fun j : Fin k ↦ A i j * x j)
+      simpa [Matrix.mulVec, dotProduct, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
+        using hsum
+    exact hrow.symm ▸ hx i
+  · intro hy
+    refine ⟨(LinearEquiv.funCongrLeft ℝ ℝ e).symm y, ?_, ?_⟩
+    · -- The inverse reindexing satisfies exactly the original row inequalities.
+      intro i
+      have hrow :
+          ((A *ᵥ ((LinearEquiv.funCongrLeft ℝ ℝ e).symm y)) i) =
+            (((fun i j ↦ A i (e j)) *ᵥ y) i) := by
+        have hsum :
+            ∑ j : Fin k, A i j * y (e.symm j) = ∑ j : Fin n, A i (e j) * y j := by
+          simpa using (Equiv.sum_comp e (fun j : Fin k ↦ A i j * y (e.symm j))).symm
+        simpa [Matrix.mulVec, dotProduct, LinearEquiv.funCongrLeft_symm,
+          LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply] using hsum
+      exact hrow ▸ hy i
+    · ext j
+      simp [LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
+
+/-- Stacking two matrix systems with `Fin.append` presents the
+intersection of the corresponding polyhedra. -/
+private theorem polyhedronLeSet_inter_eq_append
+    {m p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (C : Matrix (Fin p) (Fin n) ℝ)
+    (d : Fin p → ℝ) :
+    primal_feasible_region A b ∩ primal_feasible_region C d =
+      primal_feasible_region (Fin.append A C) (Fin.append b d) := by
+  ext x
+  constructor
+  · rintro ⟨hxA, hxC⟩
+    rw [mem_primal_feasible_region_iff A b x] at hxA
+    rw [mem_primal_feasible_region_iff C d x] at hxC
+    rw [mem_primal_feasible_region_iff]
+    -- Each block of the appended system is discharged by the matching input polyhedron.
+    intro i
+    refine Fin.addCases ?_ ?_ i
+    · intro i
+      simpa [Matrix.mulVec] using hxA i
+    · intro i
+      simpa [Matrix.mulVec] using hxC i
+  · intro hx
+    rw [mem_primal_feasible_region_iff] at hx
+    refine ⟨?_, ?_⟩
+    · -- Restrict the stacked system to the first block of rows.
+      rw [mem_primal_feasible_region_iff]
+      intro i
+      simpa [Matrix.mulVec] using hx (Fin.castAdd p i)
+    · -- Restrict the stacked system to the second block of rows.
+      rw [mem_primal_feasible_region_iff]
+      intro i
+      simpa [Matrix.mulVec] using hx (Fin.natAdd m i)
+
+/-- The intersection of two polyhedra is a polyhedron. -/
+theorem is_polyhedron.inter
+    {P Q : Set (Fin n → ℝ)}
+    (hP : is_polyhedron P)
+    (hQ : is_polyhedron Q) :
+    is_polyhedron (P ∩ Q) := by
+  rcases is_polyhedron_iff.mp hP with ⟨m, A, b, rfl⟩
+  rcases is_polyhedron_iff.mp hQ with ⟨p, C, d, rfl⟩
+  -- Present both polyhedra by matrices and then stack the rows.
+  refine (is_polyhedron_iff).2 ⟨m + p, Fin.append A C, Fin.append b d, ?_⟩
+  exact polyhedronLeSet_inter_eq_append A b C d
+
 /-- The empty set in `ℝ^n` is a polyhedron, cut out by the infeasible inequality `0 ≤ -1`. -/
 lemma is_polyhedron.empty : is_polyhedron (∅ : Set (Fin n → ℝ)) := by
   refine is_polyhedron_iff.mpr ⟨1, 0, fun _ ↦ -1, ?_⟩
@@ -72,6 +161,49 @@ lemma is_polyhedron.convex
     Convex ℝ P := by
   rcases is_polyhedron_iff.mp hP with ⟨m, A, b, rfl⟩
   exact convex_primal_feasible_region A b
+
+/-- Every polyhedron defined by a finite system of real linear inequalities is closed. -/
+lemma is_polyhedron.isClosed {P : Set (Fin n → ℝ)} (hP : is_polyhedron P) :
+    IsClosed P := by
+  rcases is_polyhedron_iff.mp hP with ⟨m, A, b, rfl⟩
+  -- The defining region is the intersection of its closed row halfspaces.
+  rw [show primal_feasible_region A b =
+      ⋂ i : Fin m, {x : Fin n → ℝ | (A *ᵥ x) i ≤ b i} by
+    ext x
+    rw [mem_primal_feasible_region_iff]
+    simp only [Set.mem_iInter, Set.mem_setOf_eq, Pi.le_def]]
+  refine isClosed_iInter fun i ↦ isClosed_le ?_ continuous_const
+  exact (continuous_apply i).comp A.mulVecLin.continuous_of_finiteDimensional
+
+/-- The solution set of a finite real matrix inequality `A *ᵥ x ≤ b` is closed. -/
+lemma isClosed_primal_feasible_region {m k : ℕ}
+    (A : Matrix (Fin m) (Fin k) ℝ) (b : Fin m → ℝ) :
+    IsClosed (primal_feasible_region A b) :=
+  (is_polyhedron_iff.mpr ⟨m, A, b, rfl⟩).isClosed
+
+/-- Translating a finite real polyhedron by any vector preserves polyhedrality. -/
+lemma is_polyhedron.translate (xbar : Fin n → ℝ) {P : Set (Fin n → ℝ)}
+    (hP : is_polyhedron P) :
+    is_polyhedron ((fun z : Fin n → ℝ ↦ xbar + z) '' P) := by
+  rcases is_polyhedron_iff.mp hP with ⟨m, A, b, rfl⟩
+  refine is_polyhedron_iff.mpr ⟨m, A, fun i ↦ b i + (A *ᵥ xbar) i, ?_⟩
+  ext x
+  rw [mem_primal_feasible_region_iff]
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    have hzle := (mem_primal_feasible_region_iff A b z).mp hz
+    rw [Matrix.mulVec_add]
+    intro i
+    simpa only [Pi.add_apply, add_comm ((A *ᵥ xbar) i)] using
+      add_le_add_right (hzle i) ((A *ᵥ xbar) i)
+  · intro hx
+    have hsum : xbar + (x - xbar) = x := by rw [add_comm, sub_add_cancel]
+    refine ⟨x - xbar, (mem_primal_feasible_region_iff A b _).mpr ?_, hsum⟩
+    rw [← hsum, Matrix.mulVec_add] at hx
+    intro i
+    have hi := hx i
+    change (A *ᵥ xbar) i + (A *ᵥ (x - xbar)) i ≤ b i + (A *ᵥ xbar) i at hi
+    linarith
 
 /-- A set of real coordinate vectors is a rational polyhedron if it is cut out by
 finitely many linear inequalities with rational coefficients and a rational right-hand side. -/
@@ -387,3 +519,27 @@ theorem minimalFace_eq_linealitySpace_of_polyhedralCone
     exact IsMinimalFaceOf.minimal ℝ hF
       hLinealityMinimal.nonempty hLinealityMinimal.isExtreme hlineality_subset
   exact Set.Subset.antisymm hF_subset hlineality_subset
+
+/-- The empty subset of `ℝ^k` is a rational polyhedron. -/
+lemma is_rational_polyhedron_empty
+    {k : ℕ} :
+    is_rational_polyhedron (∅ : Set (Fin k → ℝ)) := by
+  -- The inconsistent single inequality `0 ≤ -1` cuts out the empty set.
+  refine ⟨1, 0, fun _ : Fin 1 ↦ (-1 : ℚ), ?_⟩
+  ext x
+  constructor
+  · intro hx
+    exact False.elim hx
+  · intro hx
+    have hx0 : (0 : ℝ) ≤ -1 := by
+      simpa [primal_feasible_region] using hx 0
+    linarith
+
+/-- Every rational polyhedron is, in particular, a polyhedron. -/
+lemma is_polyhedron_of_is_rational_polyhedron
+    {k : ℕ} {Q : Set (Fin k → ℝ)}
+    (hQ : is_rational_polyhedron Q) :
+    is_polyhedron Q := by
+  rcases hQ with ⟨m, A, b, rfl⟩
+  -- Forget the coefficient field restriction and keep the same inequality system over `ℝ`.
+  exact ⟨m, A.map (Rat.castHom ℝ), fun i ↦ (b i : ℝ), rfl⟩

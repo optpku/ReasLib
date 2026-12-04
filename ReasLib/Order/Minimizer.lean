@@ -14,8 +14,66 @@ public import Mathlib.Order.Filter.Extr
 
 The sets of points at which a function into a preorder attains its minimum on the whole ambient
 type or on a feasible set, together with their characterizations by `IsMinOn` and by pointwise
-comparison.
+comparison. Strict minimizers are feasible points whose objective values are strictly smaller
+than those of all distinct feasible points.
 -/
+
+section StrictMinOn
+
+variable {α : Type*} {β : Type*} [Preorder β]
+
+/-- A strict minimizer of `f` on `s` is a point of `s` whose value is strictly smaller than that
+of every distinct point of `s`. -/
+public class IsStrictMinOn (f : α → β) (s : Set α) (a : α) : Prop where
+  mem : a ∈ s
+  objective_lt (x : α) (_ : x ∈ s) (_ : x ≠ a) : f a < f x
+
+/-- A point strictly minimizes `f` on `s` exactly when it belongs to `s` and its objective value
+is strictly smaller than that of every distinct point of `s`. -/
+public theorem isStrictMinOn_iff
+    (f : α → β) (s : Set α) (a : α) :
+    IsStrictMinOn f s a ↔ a ∈ s ∧ ∀ x : α, x ∈ s → x ≠ a → f a < f x := by
+  constructor
+  · intro h
+    exact ⟨h.mem, h.objective_lt⟩
+  · rintro ⟨ha, hlt⟩
+    exact ⟨ha, hlt⟩
+
+/-- A strict minimizer on `s` is, in particular, a minimizer on `s`. -/
+public theorem IsStrictMinOn.isMinOn
+    {f : α → β} {s : Set α} {a : α} (h : IsStrictMinOn f s a) :
+    IsMinOn f s a := by
+  rw [isMinOn_iff]
+  intro x hx
+  by_cases hxa : x = a
+  · simp [hxa]
+  · exact le_of_lt (h.objective_lt x hx hxa)
+
+/-- On `Set.univ`, a point strictly minimizes `f` exactly when its objective value is strictly
+smaller than that of every distinct point. -/
+public theorem isStrictMinOn_univ_iff
+    (f : α → β) (a : α) :
+    IsStrictMinOn f Set.univ a ↔ ∀ x : α, x ≠ a → f a < f x := by
+  rw [isStrictMinOn_iff]
+  simp
+
+/-- The sole point of a singleton strictly minimizes any objective on that singleton. -/
+public instance IsStrictMinOn.instSingleton (f : α → β) (a : α) :
+    IsStrictMinOn f ({a} : Set α) a where
+  mem := Set.mem_singleton a
+  objective_lt _ hx hne := (hne (Set.mem_singleton_iff.mp hx)).elim
+
+end StrictMinOn
+
+/-- A global minimizer of a function into a linear order has strictly smaller objective value
+than any nonminimizer. -/
+public theorem IsMinOn.lt_of_not_isMinOn_univ
+    {X Y : Type*} [LinearOrder Y] {f : X → Y} {x xStar : X}
+    (hxStar : IsMinOn f Set.univ xStar) (hx : ¬ IsMinOn f Set.univ x) :
+    f xStar < f x := by
+  apply lt_of_not_ge
+  intro hle
+  exact hx (isMinOn_univ_iff.mpr fun y ↦ hle.trans (isMinOn_univ_iff.mp hxStar y))
 
 universe u v
 
@@ -35,6 +93,55 @@ public theorem mem_unconstrained_problem_solutions_iff_forall_le {f : E → α} 
     x ∈ unconstrained_problem_solutions f ↔ ∀ y, f x ≤ f y := by
   rw [mem_unconstrained_problem_solutions_iff]
   simpa using (isMinOn_univ_iff (f := f) (a := x))
+
+/-- Transporting an objective along an equivalence preserves and reflects its global minimizers. -/
+public theorem mem_unconstrained_problem_solutions_comp_equiv_iff {D : Type*}
+    (f : E → α) (e : D ≃ E) (x : D) :
+    x ∈ unconstrained_problem_solutions (f ∘ e) ↔ e x ∈ unconstrained_problem_solutions f := by
+  rw [mem_unconstrained_problem_solutions_iff_forall_le,
+    mem_unconstrained_problem_solutions_iff_forall_le]
+  exact e.forall_congr_right (q := fun y ↦ f (e x) ≤ f y)
+
+section AttainedInfimum
+
+variable {β : Type*} [ConditionallyCompleteLinearOrder β]
+
+/-- When `f` attains a global minimum, its infimum is a lower bound for every value of `f`. -/
+public theorem iInf_le_of_nonempty_solutions
+    (f : E → β) (h_solution : (unconstrained_problem_solutions f).Nonempty) (z : E) :
+    iInf f ≤ f z := by
+  obtain ⟨x, hx⟩ := h_solution
+  have hmin := mem_unconstrained_problem_solutions_iff.mp hx
+  have h_lower : BddBelow (Set.range f) := ⟨f x, by
+    rintro _ ⟨y, rfl⟩
+    exact isMinOn_univ_iff.mp hmin y⟩
+  exact ciInf_le h_lower z
+
+/-- When `f` attains a global minimum, its minimizers are exactly the points whose value
+equals the infimum of `f`. -/
+public theorem mem_unconstrained_problem_solutions_iff_eq_iInf
+    (f : E → β) (h_solution : (unconstrained_problem_solutions f).Nonempty) (x : E) :
+    x ∈ unconstrained_problem_solutions f ↔ f x = iInf f := by
+  rw [mem_unconstrained_problem_solutions_iff]
+  constructor
+  · intro hx
+    have hrange : Set.range (fun y : (Set.univ : Set E) ↦ f y) = Set.range f := by
+      ext a
+      constructor
+      · rintro ⟨y, rfl⟩
+        exact ⟨y.val, rfl⟩
+      · rintro ⟨y, rfl⟩
+        exact ⟨⟨y, Set.mem_univ y⟩, rfl⟩
+    have hinf := hx.iInf_eq (Set.mem_univ x)
+    rw [iInf, hrange] at hinf
+    exact hinf.symm
+  · intro hx
+    rw [isMinOn_univ_iff]
+    intro y
+    rw [hx]
+    exact iInf_le_of_nonempty_solutions f h_solution y
+
+end AttainedInfimum
 
 /-- The set of feasible points that minimize `f` over `C`. -/
 @[expose] public def constrained_problem_solutions (f : E → α) (C : Set E) : Set E :=
@@ -69,6 +176,14 @@ public theorem isMinOn_univ_of_isMinOn_sublevel
   · exact hmin hz
   · have hlt : a < G z := lt_of_not_ge hz
     exact le_trans hy hlt.le
+
+/-- The objective value at a feasible minimizer is a least element of the image of
+the feasible set in any preorder. -/
+public theorem IsMinOn.isLeast_image {f : E → α} {s : Set E} {a : E}
+    (ha : a ∈ s) (hmin : IsMinOn f s a) : IsLeast (f '' s) (f a) := by
+  refine ⟨⟨a, ha, rfl⟩, ?_⟩
+  rintro _ ⟨x, hx, rfl⟩
+  exact (isMinOn_iff.mp hmin) x hx
 
 /-- A minimizer of `f` that belongs to `C` realizes the infimum of `f '' C` in a
 complete infimum semilattice. -/

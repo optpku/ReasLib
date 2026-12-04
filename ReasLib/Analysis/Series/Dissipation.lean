@@ -7,6 +7,7 @@ Authors: Qiming Dai, Chenyi Li, Wanli Ma, Zichen Wang
 module
 
 public import ReasLib.Analysis.Series.SummationByParts
+public import ReasLib.Topology.Sequences
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
@@ -211,6 +212,31 @@ public theorem Real.exists_tendsto_of_summable_affine_error
     exact div_mul_cancel₀ _ hPk_pos.ne'
   refine ⟨((⨅ k, ψ k) * ∏' i, (1 + δ i)) - 1, ?_⟩
   simpa using hφ_add_one.sub_const 1
+
+/-- A nonnegative real sequence subject to affine one-step control by independently summable
+nonnegative multiplicative and additive errors tends to zero if a subsequence tends to zero. -/
+public theorem Real.tendsto_zero_of_subsequence_of_summable_affine_error
+    {a u v : ℕ → ℝ}
+    (ha_nonneg : ∀ n, 0 ≤ a n)
+    (hu_nonneg : ∀ n, 0 ≤ u n)
+    (hv_nonneg : ∀ n, 0 ≤ v n)
+    (hrec : ∀ n, a (n + 1) ≤ (1 + u n) * a n + v n)
+    (hu_sum : Summable u)
+    (hv_sum : Summable v)
+    (hsub : HasSubsequenceTendstoTo a 0) :
+    Tendsto a atTop (nhds 0) := by
+  let δ : ℕ → ℝ := fun k ↦ u k + v k
+  have hδ_nonneg (k : ℕ) : 0 ≤ δ k := add_nonneg (hu_nonneg k) (hv_nonneg k)
+  have hδrec (k : ℕ) : a (k + 1) ≤ (1 + δ k) * a k + δ k := by
+    have hu_le : u k ≤ δ k := le_add_of_nonneg_right (hv_nonneg k)
+    have hv_le : v k ≤ δ k := le_add_of_nonneg_left (hu_nonneg k)
+    exact (hrec k).trans <| add_le_add
+      (mul_le_mul_of_nonneg_right (add_le_add_right hu_le 1) (ha_nonneg k)) hv_le
+  obtain ⟨l, hl⟩ := Real.exists_tendsto_of_summable_affine_error
+    ha_nonneg hδ_nonneg hδrec (hu_sum.add hv_sum)
+  obtain ⟨σ, hσ, hσzero⟩ := hsub.exists_subseq_tendsto
+  have heq : l = 0 := tendsto_nhds_unique (hl.comp hσ.tendsto_atTop) hσzero
+  rwa [heq] at hl
 
 /-- A nonnegative energy whose increases are bounded by summable nonnegative errors
 tends to zero if it does so along a strictly monotone subsequence. -/

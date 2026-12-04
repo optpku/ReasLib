@@ -118,19 +118,6 @@ with the second vector. -/
     gramBilin A x y = inner ℝ ((A.transpose * A).toEuclideanLin x) y :=
   rfl
 
-/-- Injectivity of `A.toEuclideanLin` implies injectivity of the raw
-matrix action `A.mulVec`. -/
-private theorem mulVec_injective_of_toEuclideanLin_injective
-    (A : Matrix (Fin m) (Fin n) ℝ)
-    (hA : Function.Injective A.toEuclideanLin) :
-    Function.Injective A.mulVec := by
-  intro x y hxy
-  have hxy' : A.toEuclideanLin (WithLp.toLp 2 x) = A.toEuclideanLin (WithLp.toLp 2 y) := by
-    simpa only [toEuclideanLin, toLpLin_toLp, toLin'_apply] using
-      congrArg (WithLp.toLp 2) hxy
-  have hEq := hA hxy'
-  simpa using congrArg WithLp.ofLp hEq
-
 /-- The Gram operator attached to `Aᵀ A` is self-adjoint. -/
 private theorem gramMatrix_toEuclideanLin_adjoint_eq
     (A : Matrix (Fin m) (Fin n) ℝ) :

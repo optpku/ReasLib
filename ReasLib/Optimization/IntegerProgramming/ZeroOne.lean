@@ -144,6 +144,30 @@ theorem exists_natCast_eq_of_binaryCoords {n : ℕ} {x : Fin n → ℝ}
   · funext i
     exact (natCast_ite_zero_one_eq_of_zeroOne (hbin i)).symm
 
+/-- A real `0/1` vector can be recast as an integer `0/1` vector
+without changing its real coordinates. -/
+lemma exists_intCast_eq_of_binaryCoords
+    {n : ℕ}
+    (z : Fin n → ℝ)
+    (hz : ∀ i, z i = 0 ∨ z i = 1) :
+    ∃ w : Fin n → ℤ, ∀ i, (w i : ℝ) = z i := by
+  obtain ⟨y, _, hy⟩ := exists_natCast_eq_of_binaryCoords hz
+  refine ⟨fun i ↦ (y i : ℤ), fun i ↦ ?_⟩
+  simpa only [Int.cast_natCast] using (congrFun hy i).symm
+
+/-- An integer whose real cast lies in `[0,1]` is either `0` or `1`. -/
+lemma int_eq_zero_or_one_of_cast_mem_unit
+    (z : ℤ)
+    (hz_nonneg : 0 ≤ (z : ℝ))
+    (hz_le_one : (z : ℝ) ≤ 1) :
+    z = 0 ∨ z = 1 := by
+  -- Move the interval bounds back to `ℤ` and close the two-point interval arithmetically.
+  have hz_nonneg' : 0 ≤ z := by
+    exact_mod_cast hz_nonneg
+  have hz_le_one' : z ≤ 1 := by
+    exact_mod_cast hz_le_one
+  omega
+
 end ReasLib.Optimization.IntegerProgramming
 
 end

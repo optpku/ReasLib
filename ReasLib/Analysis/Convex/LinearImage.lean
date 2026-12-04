@@ -8,8 +8,12 @@ module
 
 public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.Convex.PartialInfimum
+public import ReasLib.Analysis.Convex.ProperFunctionOn
+public import Mathlib.Topology.Instances.Real.Lemmas
 public import ReasLib.LinearAlgebra.CoordinateProjection
 import Mathlib.LinearAlgebra.Prod
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # Linear images and inverse images of convex functions
@@ -189,3 +193,184 @@ theorem imageUnderLinearMap_eq_inverseImage_under_symm {n m : Nat}
       have hz' : z = h (A.symm y) := by simpa using hz
       exact (exists_eq_of_linearEquiv_fiber (A := A) (h := h) y z).2 hz'
   simp [imageUnderLinearMap, inverseImageUnderLinearMap, hset, sInf_singleton]
+
+/-- The epigraph of the fiber infimum is nonempty if the original epigraph is nonempty. -/
+lemma nonempty_epigraph_linearMap_infimum {n m : Nat}
+    {h : (Fin n → Real) → EReal}
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real))
+    (hne : Set.Nonempty (epigraph (Set.univ : Set (Fin n → Real)) h)) :
+    Set.Nonempty
+      (epigraph (Set.univ : Set (Fin m → Real))
+        (fun y => sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x })) := by
+  classical
+  rcases hne with ⟨⟨x, μ⟩, hx⟩
+  refine ⟨(A x, μ), ?_⟩
+  have hxle : h x ≤ (μ : EReal) := (mem_epigraph_univ_iff (f := h)).1 hx
+  have hxmem :
+      h x ∈ { z : EReal | ∃ x' : Fin n → Real, A x' = A x ∧ z = h x' } := by
+    exact ⟨x, rfl, rfl⟩
+  have hle :
+      sInf { z : EReal | ∃ x' : Fin n → Real, A x' = A x ∧ z = h x' } ≤ h x :=
+    sInf_le hxmem
+  have hle' :
+      sInf { z : EReal | ∃ x' : Fin n → Real, A x' = A x ∧ z = h x' } ≤ (μ : EReal) :=
+    le_trans hle hxle
+  exact (mem_epigraph_univ_iff
+    (f := fun y => sInf { z : EReal | ∃ x' : Fin n → Real, A x' = y ∧ z = h x' })).2 hle'
+
+/-- The lifted linear map on product spaces sending `(x, μ)` to `(A x, μ)`. -/
+def linearMap_prod {n m : Nat} (A : (Fin n → Real) →ₗ[Real] (Fin m → Real)) :
+    (Fin n → Real) × Real →ₗ[Real] (Fin m → Real) × Real :=
+  A.prodMap LinearMap.id
+
+/-- The product lift applies the linear map to the base point and leaves the height fixed. -/
+@[simp] theorem linearMap_prod_apply {n m : Nat}
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (p : (Fin n → ℝ) × ℝ) :
+    linearMap_prod A p = (A p.1, p.2) :=
+  rfl
+
+open scoped Topology
+
+/-- Precomposition with a surjective linear map preserves proper convexity on `Set.univ`. -/
+lemma properConvexFunctionOn_precomp_linearMap_surjective {n m : Nat}
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real))
+    (hA : Function.Surjective A)
+    {f : (Fin m → Real) → EReal}
+    (hf : ProperConvexFunctionOn (Set.univ : Set (Fin m → Real)) f) :
+    ProperConvexFunctionOn (Set.univ : Set (Fin n → Real)) (fun x => f (A x)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact convexFunctionOn_precomp_linearMap (A := A) (g := f) hf.1
+  · rcases hf.2.1 with ⟨⟨y, μ⟩, hy⟩
+    rcases hA y with ⟨x, rfl⟩
+    refine ⟨(x, μ), ?_⟩
+    have hy' : f (A x) ≤ (μ : EReal) :=
+      (mem_epigraph_univ_iff (f := f)).1 hy
+    exact (mem_epigraph_univ_iff (f := fun x => f (A x))).2 hy'
+  · intro x hx
+    exact hf.2.2 (A x) (by simp)
+
+/-- The image of the epigraph under the lifted linear map. -/
+lemma image_epigraph_linearMap_eq {n m : Nat}
+    {h : (Fin n → Real) → EReal}
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real)) :
+    (linearMap_prod A) '' epigraph (Set.univ : Set (Fin n → Real)) h =
+      {p : (Fin m → Real) × Real |
+        ∃ x : Fin n → Real, A x = p.1 ∧ h x ≤ (p.2 : EReal)} := by
+  classical
+  ext p
+  constructor
+  · rintro ⟨⟨x, μ⟩, hx, rfl⟩
+    have hxle : h x ≤ (μ : EReal) := (mem_epigraph_univ_iff (f := h)).1 hx
+    exact ⟨x, rfl, hxle⟩
+  · rintro ⟨x, hxA, hxle⟩
+    refine ⟨(x, p.2), ?_, ?_⟩
+    · exact (mem_epigraph_univ_iff (f := h)).2 hxle
+    · ext <;> simp [linearMap_prod, hxA]
+
+/-- The projected epigraph is contained in the epigraph of the fiber infimum. -/
+lemma image_epigraph_linearMap_subset_epigraph_infimum {n m : Nat}
+    {h : (Fin n → Real) → EReal}
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real)) :
+    (linearMap_prod A) '' epigraph (Set.univ : Set (Fin n → Real)) h ⊆
+      epigraph (Set.univ : Set (Fin m → Real))
+        (fun y => sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x }) := by
+  intro p hp
+  rw [image_epigraph_linearMap_eq A] at hp
+  obtain ⟨x, hx, hle⟩ := hp
+  apply (mem_epigraph_univ_iff (f := imageUnderLinearMap A h)).2
+  rw [imageUnderLinearMap_eq_fiberInfimum]
+  exact (fiberInfimum_le_of_eq A h hx).trans hle
+
+/-- If the fiber infimum is not `⊤`, then the fiber is nonempty. -/
+private lemma exists_preimage_of_sInf_ne_top {n m : Nat} {h : (Fin n → Real) → EReal}
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real)) {y : Fin m → Real}
+    (hy :
+      sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x } ≠ (⊤ : EReal)) :
+    ∃ x : Fin n → Real, A x = y := by
+  classical
+  by_contra hne
+  have hset :
+      { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x } = ∅ := by
+    apply Set.eq_empty_iff_forall_notMem.2
+    intro z hz
+    rcases hz with ⟨x, hx, rfl⟩
+    exact hne ⟨x, hx⟩
+  have htop :
+      sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x } = (⊤ : EReal) := by
+    simp [hset]
+  exact hy htop
+
+/-- If the fiber infimum is strictly below a real bound, there is a fiber point at or below that bound. -/
+private lemma exists_preimage_of_sInf_lt {n m : Nat} {h : (Fin n → Real) → EReal}
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real)) {y : Fin m → Real} {μ : Real}
+    (hμ :
+      sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x } < (μ : EReal)) :
+    ∃ x : Fin n → Real, A x = y ∧ h x ≤ (μ : EReal) := by
+  rcases (sInf_lt_iff).1 hμ with ⟨z, hz, hzlt⟩
+  rcases hz with ⟨x, hx, rfl⟩
+  exact ⟨x, hx, le_of_lt hzlt⟩
+
+/-- Closed image of the epigraph identifies the epigraph of the fiber infimum. -/
+lemma epigraph_infimum_eq_image_of_closed_image {n m : Nat}
+    {h : (Fin n → Real) → EReal}
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real))
+    (hclosed :
+      IsClosed ((linearMap_prod A) '' epigraph (Set.univ : Set (Fin n → Real)) h)) :
+    epigraph (Set.univ : Set (Fin m → Real))
+        (fun y => sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x }) =
+      (linearMap_prod A) '' epigraph (Set.univ : Set (Fin n → Real)) h := by
+  classical
+  apply Set.Subset.antisymm
+  · intro p hp
+    rcases p with ⟨y, μ⟩
+    have hle :
+        sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x } ≤ (μ : EReal) :=
+      (mem_epigraph_univ_iff
+        (f := fun y => sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x })).1 hp
+    have hseq :
+        ∀ k : ℕ,
+          (y, μ + 1 / ((k : ℝ) + 1)) ∈
+            (linearMap_prod A) '' epigraph (Set.univ : Set (Fin n → Real)) h := by
+      intro k
+      have hpos : 0 < (1 / ((k : ℝ) + 1)) := by
+        have hden : 0 < (k : ℝ) + 1 := by nlinarith
+        exact one_div_pos.2 hden
+      have hμlt_real : μ < μ + 1 / ((k : ℝ) + 1) := by linarith
+      have hμlt :
+          (μ : EReal) < (μ + 1 / ((k : ℝ) + 1) : ℝ) :=
+        (EReal.coe_lt_coe_iff).2 hμlt_real
+      have hlt :
+          sInf { z : EReal | ∃ x : Fin n → Real, A x = y ∧ z = h x } <
+            (μ + 1 / ((k : ℝ) + 1) : ℝ) :=
+        lt_of_le_of_lt hle hμlt
+      obtain ⟨x, hxA, hxle⟩ := exists_preimage_of_sInf_lt (A := A) (h := h) hlt
+      refine ⟨(x, μ + 1 / ((k : ℝ) + 1)), ?_, ?_⟩
+      · exact (mem_epigraph_univ_iff (f := h)).2 hxle
+      · ext <;> simp [linearMap_prod, hxA]
+    have htend :
+        Filter.Tendsto (fun k : ℕ => (y, μ + 1 / ((k : ℝ) + 1))) Filter.atTop
+          (𝓝 (y, μ)) := by
+      refine (Prod.tendsto_iff
+        (seq := fun k : ℕ => (y, μ + 1 / ((k : ℝ) + 1)))
+        (p := (y, μ))).2 ?_
+      constructor
+      · exact
+          (tendsto_const_nhds : Filter.Tendsto (fun _ : ℕ => y) Filter.atTop (𝓝 y))
+      · have hconst :
+            Filter.Tendsto (fun _ : ℕ => μ) Filter.atTop (𝓝 μ) := tendsto_const_nhds
+        have hdiv :
+            Filter.Tendsto (fun k : ℕ => (1 : ℝ) / ((k : ℝ) + 1))
+              Filter.atTop (𝓝 (0 : ℝ)) :=
+          tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+        have hsum := hconst.add hdiv
+        simpa [add_zero] using hsum
+    have hmem :
+        ∀ᶠ k : ℕ in Filter.atTop,
+          (y, μ + 1 / ((k : ℝ) + 1)) ∈
+            (linearMap_prod A) '' epigraph (Set.univ : Set (Fin n → Real)) h :=
+      Filter.Eventually.of_forall hseq
+    have hmem' :
+        (y, μ) ∈ (linearMap_prod A) '' epigraph (Set.univ : Set (Fin n → Real)) h :=
+      hclosed.mem_of_tendsto htend hmem
+    exact hmem'
+  · exact image_epigraph_linearMap_subset_epigraph_infimum (A := A)

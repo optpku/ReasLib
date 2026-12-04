@@ -249,4 +249,118 @@ end BranchFeasibleSet
 
 end MilpBranchAndBound
 
+/-- A branch-and-bound node for a problem with one integer variable records optional lower and
+upper integer bounds on that variable. -/
+structure SingleIntegerBranchNode where
+  lowerBound : Option ℤ
+  upperBound : Option ℤ
+
+namespace SingleIntegerBranchNode
+
+/-- The root node has no branching bounds on the unique integer variable. -/
+@[expose] def root : SingleIntegerBranchNode :=
+  ⟨none, none⟩
+
+/-- The node imposing the equality branch `z = t`. -/
+@[expose] def fixed (t : ℤ) : SingleIntegerBranchNode :=
+  ⟨some t, some t⟩
+
+/-- The node imposing the split branch `z ≤ t`. -/
+@[expose] def leftSplit (t : ℤ) : SingleIntegerBranchNode :=
+  ⟨none, some t⟩
+
+/-- The node imposing the split branch `t ≤ z`. -/
+@[expose] def rightSplit (t : ℤ) : SingleIntegerBranchNode :=
+  ⟨some t, none⟩
+
+/-- The real value `x` is feasible for the node bounds when it satisfies the recorded lower and
+upper integer restrictions. -/
+@[expose] def Allows (N : SingleIntegerBranchNode) (x : ℝ) : Prop :=
+  (match N.lowerBound with
+    | some lb => (lb : ℝ) ≤ x
+    | none => True) ∧
+    (match N.upperBound with
+      | some ub => x ≤ (ub : ℝ)
+      | none => True)
+
+/-- The left child created by variable branching at a fractional LP value `x` refines the
+inherited interval by imposing the additional bound `z ≤ ⌊x⌋`. -/
+@[expose] noncomputable def leftChild (N : SingleIntegerBranchNode) (x : ℝ) : SingleIntegerBranchNode :=
+  ⟨N.lowerBound,
+    some <| match N.upperBound with
+      | some ub => min ub (Int.floor x)
+      | none => Int.floor x⟩
+
+/-- The right child created by variable branching at a fractional LP value `x` refines the
+inherited interval by imposing the additional bound `⌈x⌉ ≤ z`. -/
+@[expose] noncomputable def rightChild (N : SingleIntegerBranchNode) (x : ℝ) : SingleIntegerBranchNode :=
+  ⟨some <| match N.lowerBound with
+      | some lb => max lb (Int.ceil x)
+      | none => Int.ceil x,
+    N.upperBound⟩
+
+/-- The unrestricted root node allows every real value. -/
+@[simp] theorem allows_root (x : ℝ) : root.Allows x := by
+  simp [root, Allows]
+
+/-- The equality node for `t` allows exactly the real value `t`. -/
+@[simp] theorem allows_fixed_iff (t : ℤ) (x : ℝ) : (fixed t).Allows x ↔ x = t := by
+  constructor
+  · rintro ⟨hl, hu⟩
+    exact le_antisymm hu hl
+  · intro hx
+    simp [fixed, Allows, hx]
+
+/-- The node with upper bound `t` allows exactly the values at most `t`. -/
+@[simp] theorem allows_leftSplit_iff (t : ℤ) (x : ℝ) : (leftSplit t).Allows x ↔ x ≤ t := by
+  simp [leftSplit, Allows]
+
+/-- The node with lower bound `t` allows exactly the values at least `t`. -/
+@[simp] theorem allows_rightSplit_iff (t : ℤ) (x : ℝ) : (rightSplit t).Allows x ↔ t ≤ x := by
+  simp [rightSplit, Allows]
+
+/-- The left child inherits the lower bound from its parent. -/
+@[simp] theorem leftChild_lowerBound (N : SingleIntegerBranchNode) (x : ℝ) :
+    (N.leftChild x).lowerBound = N.lowerBound :=
+  rfl
+
+/-- The upper bound of the left child is the floor cut tightened by any inherited upper bound. -/
+@[simp] theorem leftChild_upperBound (N : SingleIntegerBranchNode) (x : ℝ) :
+    (N.leftChild x).upperBound =
+      some
+        (match N.upperBound with
+        | some ub => min ub (Int.floor x)
+        | none => Int.floor x) :=
+  rfl
+
+/-- The lower bound of the right child is the ceiling cut tightened by any inherited lower bound. -/
+@[simp] theorem rightChild_lowerBound (N : SingleIntegerBranchNode) (x : ℝ) :
+    (N.rightChild x).lowerBound =
+      some
+        (match N.lowerBound with
+        | some lb => max lb (Int.ceil x)
+        | none => Int.ceil x) :=
+  rfl
+
+/-- The right child inherits the upper bound from its parent. -/
+@[simp] theorem rightChild_upperBound (N : SingleIntegerBranchNode) (x : ℝ) :
+    (N.rightChild x).upperBound = N.upperBound :=
+  rfl
+
+/-- A value is allowed in the left child exactly when the parent allows it and
+it lies at or below the floor cut. -/
+@[simp] theorem allows_leftChild_iff (N : SingleIntegerBranchNode) (x z : ℝ) :
+    (N.leftChild x).Allows z ↔ N.Allows z ∧ z ≤ Int.floor x := by
+  cases h : N.upperBound <;>
+    simp [Allows, leftChild, h, and_assoc, and_left_comm, and_comm]
+
+/-- A value is allowed in the right child exactly when the parent allows it and
+it lies at or above the ceiling cut. -/
+@[simp] theorem allows_rightChild_iff (N : SingleIntegerBranchNode) (x z : ℝ) :
+    (N.rightChild x).Allows z ↔ N.Allows z ∧ Int.ceil x ≤ z := by
+  cases h : N.lowerBound <;>
+    simp [Allows, rightChild, h, and_assoc, and_left_comm, and_comm]
+
+end SingleIntegerBranchNode
+
 end

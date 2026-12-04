@@ -11,6 +11,8 @@ public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Ring
 
 /-!
 # Histories and storage for finite-memory ADMM
@@ -126,6 +128,15 @@ theorem lagCoefficient_apply {ℓ : ℕ} (lagMinus lagPlus : Block → Fin ℓ �
       ∑ d : Fin ℓ, if j ≤ d then (lagMinus b d : ℝ) - lagPlus b d else 0 := by
   -- The displayed tail sum is the definition of the signed lag coefficient.
   rfl
+
+/-- For memory two, the first coefficient is the sum of both signed lag differences,
+and the second coefficient is the second signed lag difference. -/
+theorem lagCoefficient_two (lagMinus lagPlus : Block → Fin 2 → NNReal) (b : Block) :
+    let δ (d : Fin 2) : ℝ := (lagMinus b d : ℝ) - lagPlus b d
+    (lagCoefficient lagMinus lagPlus b 0, lagCoefficient lagMinus lagPlus b 1) =
+      (δ 0 + δ 1, δ 1) := by
+  simp [lagCoefficient_apply, Fin.sum_univ_two, show ¬ (1 : Fin 2) ≤ 0 by decide]
+  ring
 
 /-- The ADMM finite-memory supply on a newest-first history of `ℓ + 2` state pairs. -/
 def supply {ℓ : ℕ} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

@@ -12,6 +12,7 @@ public import ReasLib.Analysis.Calculus.Gradient.Monotonicity
 public import ReasLib.Analysis.Calculus.Gradient.LineDeriv
 public import ReasLib.LinearAlgebra.AffineMap
 public import ReasLib.Analysis.Convex.UniformConvexity
+public import ReasLib.Analysis.InnerProductSpace.MonotoneOperator
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
@@ -146,6 +147,59 @@ theorem strictConvexOn_iff_gradientStrictMonotoneOn (J : H → ℝ) {C : Set H}
     (hC : Convex ℝ C) (hJ : ∀ x ∈ C, DifferentiableAt ℝ J x) :
     StrictConvexOn ℝ C J ↔ GradientStrictMonotoneOn J C := by
   simpa only [gradientStrictMonotoneOn_iff] using strictConvexOn_iff_inner_gradient_sub_pos J hC hJ
+
+/-- A monotone ambient gradient on a convex set gives an affine lower support at
+every feasible base point when the function is Fréchet differentiable at each feasible point. -/
+theorem GradientMonotoneOn.lower_tangent_plane {f : H → ℝ} {S : Set H}
+    (hmono : GradientMonotoneOn f S) (hS : Convex ℝ S)
+    (hf : ∀ x ∈ S, DifferentiableAt ℝ f x) {x y : H} (hx : x ∈ S) (hy : y ∈ S) :
+    f y ≥ f x + inner ℝ (gradient f x) (y - x) := by
+  have hconv := (convexOn_iff_gradientMonotoneOn f hS hf).2 hmono
+  simpa only [InnerProductSpace.toDual_apply_apply] using
+    hconv.firstOrder_of_hasFDerivAt (hf x hx).hasGradientAt.hasFDerivAt hx hy
+
+/-- A strictly monotone ambient gradient on a convex set gives strict affine lower support
+at distinct feasible points when the function is Fréchet differentiable at each feasible point. -/
+theorem GradientStrictMonotoneOn.strict_lower_tangent_plane {f : H → ℝ} {S : Set H}
+    (hmono : GradientStrictMonotoneOn f S) (hS : Convex ℝ S)
+    (hf : ∀ x ∈ S, DifferentiableAt ℝ f x) {x y : H}
+    (hx : x ∈ S) (hy : y ∈ S) (hyx : y ≠ x) :
+    f y > f x + inner ℝ (gradient f x) (y - x) := by
+  have hstrict := (strictConvexOn_iff_gradientStrictMonotoneOn f hS hf).2 hmono
+  exact hstrict.gradient_support_of_differentiableAt (hf x hx) hx hy hyx
+
+/-- A function differentiable on an open set `D` is convex on a convex subset `S` exactly
+when its ambient gradient, restricted to the subtype `S`, is monotone. -/
+theorem convexOn_iff_innerMonotoneOn_gradient {D S : Set H} {f : H → ℝ}
+    (hD_open : IsOpen D) (hSD : S ⊆ D) (hS_convex : Convex ℝ S)
+    (hf : DifferentiableOn ℝ f D) :
+    ConvexOn ℝ S f ↔ InnerMonotoneOn (fun x : S ↦ gradient f x) Set.univ := by
+  have hdiff (x : H) (hx : x ∈ S) : DifferentiableAt ℝ f x :=
+    (hf x (hSD hx)).differentiableAt (hD_open.mem_nhds (hSD hx))
+  refine (convexOn_iff_gradientMonotoneOn f hS_convex hdiff).trans ?_
+  rw [gradientMonotoneOn_iff, innerMonotoneOn_iff]
+  constructor
+  · intro h x y _ _
+    exact h x.property y.property
+  · intro h x y hx hy
+    exact h (x := ⟨x, hx⟩) (y := ⟨y, hy⟩) (Set.mem_univ _) (Set.mem_univ _)
+
+/-- A function differentiable on an open set `D` is strictly convex on a convex subset
+`S` exactly when its ambient gradient is strictly monotone on the subtype `S`. -/
+theorem strictConvexOn_iff_innerStrictMonotoneOn_gradient {D S : Set H} {f : H → ℝ}
+    (hD_open : IsOpen D) (hSD : S ⊆ D) (hS_convex : Convex ℝ S)
+    (hf : DifferentiableOn ℝ f D) :
+    StrictConvexOn ℝ S f ↔ InnerStrictMonotoneOn (fun x : S ↦ gradient f x) Set.univ := by
+  have hdiff (x : H) (hx : x ∈ S) : DifferentiableAt ℝ f x :=
+    (hf x (hSD hx)).differentiableAt (hD_open.mem_nhds (hSD hx))
+  refine (strictConvexOn_iff_gradientStrictMonotoneOn f hS_convex hdiff).trans ?_
+  rw [gradientStrictMonotoneOn_iff, innerStrictMonotoneOn_iff]
+  constructor
+  · intro h x y _ _ hxy
+    exact h x.property y.property (fun heq ↦ hxy (Subtype.ext heq))
+  · intro h x y hx hy hxy
+    exact h (x := ⟨x, hx⟩) (y := ⟨y, hy⟩) (Set.mem_univ _) (Set.mem_univ _)
+      (fun heq ↦ hxy (congrArg Subtype.val heq))
 
 /-- For a real-valued function Fréchet differentiable on a convex set, convexity is equivalent
 to nonnegative gradient-difference pairings for all pairs of points, and strict convexity

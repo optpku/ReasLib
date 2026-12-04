@@ -2,13 +2,15 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
 -/
 
 module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import ReasLib.MeasureTheory.Function.L2
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
@@ -34,7 +36,7 @@ sets of finite measure.
 public section
 
 open Filter Set
-open scoped ENNReal NNReal
+open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory
 
@@ -545,6 +547,39 @@ theorem norm_rpow {r : ℝ} (hf : UniformIntegrable f (ENNReal.ofReal r) μ) (hr
   · rw [hnorm _ (hf.aestronglyMeasurable i), ENNReal.coe_rpow_of_nonneg C hr.le]
     exact ENNReal.rpow_le_rpow (hC i) hr.le
 
+/-- An almost everywhere strongly measurable family is uniformly integrable at a positive
+exponent `r` if the pointwise `r`-th powers of its norms are uniformly integrable at exponent
+one. The small-set and global seminorm bounds transfer by taking the `r`-th root. -/
+theorem of_norm_rpow {r : ℝ} (hf : UniformIntegrable (fun i x ↦ ‖f i x‖ ^ r) 1 μ)
+    (hr : 0 < r) (hfm : ∀ i, AEStronglyMeasurable (f i) μ) :
+    UniformIntegrable f (ENNReal.ofReal r) μ := by
+  have hr_inv : 0 ≤ r⁻¹ := (inv_pos.mpr hr).le
+  have hnorm (g : α → β) :
+      (eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 μ) ^ r⁻¹ = eLpNorm g (ENNReal.ofReal r) μ := by
+    rw [show eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 μ = eLpNorm g (ENNReal.ofReal r) μ ^ r by
+      simpa only [one_mul] using eLpNorm_norm_rpow (p := 1) (μ := μ) g hr]
+    rw [← ENNReal.rpow_mul, mul_inv_cancel₀ hr.ne', ENNReal.rpow_one]
+  obtain ⟨C, hC⟩ := hf.2.2
+  refine ⟨hfm, ?_, C ^ r⁻¹, fun i ↦ ?_⟩
+  · intro ε hε
+    obtain ⟨δ, hδ, hbound⟩ := hf.unifIntegrable (Real.rpow_pos_of_pos hε r)
+    refine ⟨δ, hδ, fun i s hs hμs ↦ ?_⟩
+    have hindicator :
+        s.indicator (fun x ↦ ‖f i x‖ ^ r) = fun x ↦ ‖s.indicator (f i) x‖ ^ r := by
+      funext x
+      by_cases hx : x ∈ s <;> simp [hx, Real.zero_rpow hr.ne']
+    calc
+      eLpNorm (s.indicator (f i)) (ENNReal.ofReal r) μ =
+          eLpNorm (s.indicator (fun x ↦ ‖f i x‖ ^ r)) 1 μ ^ r⁻¹ := by
+        rw [hindicator, hnorm]
+      _ ≤ (ENNReal.ofReal (ε ^ r)) ^ r⁻¹ :=
+        ENNReal.rpow_le_rpow (hbound i s hs hμs) hr_inv
+      _ = ENNReal.ofReal ε := by
+        rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg hε.le _) hr_inv,
+          ← Real.rpow_mul hε.le, mul_inv_cancel₀ hr.ne', Real.rpow_one]
+  · rw [← hnorm (f i), ENNReal.coe_rpow_of_nonneg C hr_inv]
+    exact ENNReal.rpow_le_rpow (hC i) hr_inv
+
 /-- The pointwise sum of two uniformly integrable families with the same index is uniformly
 integrable for `1 ≤ p`. Minkowski's inequality combines their small-set and global bounds. -/
 theorem add (hf : UniformIntegrable f p μ) (hg : UniformIntegrable g p μ) (hp : 1 ≤ p) :
@@ -580,6 +615,24 @@ theorem of_ae_norm_le [NormedAddCommGroup γ] {g : κ → α → γ}
     exact (eLpNorm_mono_ae (hg j).restrict (ae_restrict_of_ae hi)).trans (hbound i s hμs)
   · obtain ⟨i, hi⟩ := hdom j
     exact (eLpNorm_mono_ae (hg j) hi).trans (hC i)
+
+/-- Applying a measurable set indicator to each member of a uniformly integrable family
+preserves uniform integrability at the same exponent, even when the sets vary with the index. -/
+theorem indicator_family {s : ι → Set α}
+    (hf : UniformIntegrable f p μ) (hs : ∀ i, MeasurableSet (s i)) :
+    UniformIntegrable (fun i ↦ (s i).indicator (f i)) p μ := by
+  refine hf.of_ae_norm_le (fun i ↦ (hf.aestronglyMeasurable i).indicator (hs i)) fun i ↦ ?_
+  refine ⟨i, Filter.Eventually.of_forall fun x ↦ ?_⟩
+  by_cases hx : x ∈ s i <;> simp [hx]
+
+/-- Restricting the measure to a set preserves uniform integrability at the same exponent. -/
+theorem restrict (hf : UniformIntegrable f p μ) (s : Set α) :
+    UniformIntegrable f p (μ.restrict s) := by
+  refine ⟨fun i ↦ (hf.aestronglyMeasurable i).mono_measure Measure.restrict_le_self,
+    hf.unifIntegrable.restrict s, ?_⟩
+  rcases hf.2.2 with ⟨C, hC⟩
+  refine ⟨C, fun i ↦ ?_⟩
+  exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans (hC i)
 
 end UniformIntegrable
 
@@ -641,5 +694,91 @@ theorem of_abs_dominated_set (μ : Measure Ω) {F G : Set (Ω → ℝ)}
 end UniformIntegrable
 
 end FamilyOperations
+
+/-- On a set of finite measure, a uniformly integrable sequence of integrable real-valued
+functions converging almost everywhere on that set to an integrable function has convergent
+set integrals, with limit the set integral of the limiting function. -/
+theorem tendsto_setIntegral_of_uniformIntegrable
+    {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
+    {f : ℕ → Ω → ℝ} {g : Ω → ℝ} {s : Set Ω}
+    (hμs : μ s < ⊤) (hf_UI : UniformIntegrable f 1 μ) (hfi : ∀ n, Integrable (f n) μ)
+    (hg : Integrable g μ)
+    (hfg :
+      ∀ᵐ ω ∂(μ.restrict s), Filter.Tendsto (fun n ↦ f n ω) Filter.atTop (nhds (g ω))) :
+    Filter.Tendsto (fun n ↦ ∫ ω, f n ω ∂(μ.restrict s)) Filter.atTop
+      (nhds (∫ ω, g ω ∂(μ.restrict s))) := by
+  have hfinite : IsFiniteMeasure (μ.restrict s) := isFiniteMeasure_restrict.mpr hμs.ne
+  have hf_UI_restrict := hf_UI.restrict s
+  have hg_mem : MemLp g 1 (μ.restrict s) :=
+    memLp_one_iff_integrable.2 hg.restrict
+  have hLp :
+      Filter.Tendsto (fun n ↦ eLpNorm (f n - g) 1 (μ.restrict s)) Filter.atTop (nhds 0) :=
+    @MeasureTheory.tendsto_Lp_finite_of_tendsto_ae Ω ℝ mΩ (μ.restrict s) _ 1 hfinite
+      le_rfl (by simp) f g
+      (fun n ↦ (hfi n).aestronglyMeasurable.mono_measure Measure.restrict_le_self)
+      hg_mem hf_UI_restrict.unifIntegrable hfg
+  -- Once the restricted family converges in `L¹`, the restricted integrals converge as well.
+  exact MeasureTheory.tendsto_integral_of_L1' g hg.restrict.aestronglyMeasurable
+    (Filter.Eventually.of_forall fun n ↦ (hfi n).restrict) hLp
+section IntegralConvergence
+
+variable {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-- Convergence in L¹ implies convergence of integrals over any fixed set. -/
+lemma tendsto_restrictedIntegral_of_tendsto_L1
+    {f : ℕ → Ω → ℝ} {g : Ω → ℝ} {s : Set Ω}
+    (hg : Integrable g μ) (hfi : ∀ n, Integrable (f n) μ)
+    (hL1 : Tendsto (fun n ↦ eLpNorm (fun ω ↦ f n ω - g ω) 1 μ) atTop (𝓝 0)) :
+    Tendsto (fun n ↦ ∫ ω in s, f n ω ∂μ) atTop (𝓝 (∫ ω in s, g ω ∂μ)) := by
+  have hL1_restrict :
+      Tendsto (fun n ↦ eLpNorm (fun ω ↦ f n ω - g ω) 1 (μ.restrict s)) atTop (𝓝 0) := by
+    -- Proof comment: restricting the measure can only decrease the `L¹` seminorm of the
+    -- difference, so the restricted seminorm still tends to zero.
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hL1 ?_ ?_
+    · intro n
+      exact bot_le
+    · intro n
+      exact eLpNorm_mono_measure _ Measure.restrict_le_self
+  -- Proof comment: after transferring the `L¹` convergence to `μ.restrict s`, continuity of the
+  -- integral on `L¹` yields convergence of the restricted integrals.
+  exact tendsto_integral_of_L1' g hg.restrict.aestronglyMeasurable
+    (Filter.Eventually.of_forall fun n ↦ (hfi n).restrict) hL1_restrict
+
+/-- A family with integrable squares and a common upper bound on their integrals is
+uniformly integrable in L¹ over a finite measure. -/
+lemma uniformIntegrable_one_of_integrable_sq_bdd [IsFiniteMeasure μ]
+    {ι : Type*} {f : ι → Ω → ℝ}
+    (hf_meas : ∀ i, AEStronglyMeasurable (f i) μ)
+    (hf_sq : ∀ i, Integrable (fun ω ↦ (f i ω) ^ 2) μ)
+    {B : ℝ} (_hB_nonneg : 0 ≤ B)
+    (hB : ∀ i, ∫ ω, (f i ω) ^ 2 ∂μ ≤ B) :
+    UniformIntegrable f 1 μ := by
+  have hLp (i : ι) : MemLp (f i) 2 μ :=
+    (memLp_two_iff_integrable_sq (hf_meas i)).2 (hf_sq i)
+  refine uniformIntegrable_of_bounded_memLp_family_of_one_lt μ (p := 2)
+    (by norm_num) (by simpa using hLp) ⟨(Real.sqrt B).toNNReal, ?_⟩
+  intro i
+  rw [show ENNReal.ofReal (2 : ℝ) = 2 by norm_num]
+  exact eLpNorm_two_le_of_integral_sq_le μ (hLp i) (hB i)
+
+/-- For a uniformly integrable sequence over a finite measure, almost-sure convergence
+implies convergence of the integrals. -/
+lemma tendsto_integral_of_uniformIntegrable_of_tendsto_ae
+    [IsFiniteMeasure μ] {f : ℕ → Ω → ℝ} {g : Ω → ℝ}
+    (hf_meas : ∀ n, AEStronglyMeasurable (f n) μ)
+    (hUI : UniformIntegrable f 1 μ)
+    (hfg : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atTop (𝓝 (g ω))) :
+    Tendsto (fun n ↦ (∫ ω, f n ω ∂μ)) atTop (𝓝 (∫ ω, g ω ∂μ)) := by
+  have hg_int : Integrable g μ := hUI.integrable_of_ae_tendsto hfg
+  have hL1 :
+      Tendsto (fun n ↦ eLpNorm (f n - g) 1 μ) atTop (𝓝 0) :=
+    tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top hf_meas
+      (memLp_one_iff_integrable.2 hg_int) hUI.2.1 hfg
+  -- Proof comment: once the difference tends to zero in `L¹`, continuity of the Bochner integral
+  -- gives convergence of expectations.
+  exact tendsto_integral_of_L1' g hg_int.aestronglyMeasurable
+    (Filter.Eventually.of_forall fun n ↦ (hUI.memLp n).integrable le_rfl) hL1
+
+end IntegralConvergence
 
 end MeasureTheory

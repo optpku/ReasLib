@@ -7,6 +7,8 @@ Authors: Xuanzhi Ren
 module
 
 public import Mathlib.Probability.Martingale.Centering
+public import ReasLib.Probability.Martingale.Basic
+import Mathlib.Tactic.Ring
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 
@@ -402,6 +404,134 @@ theorem integral_squareVariation_eq_variance [IsProbabilityMeasure μ]
     _ = Var[fun ω ↦ X n ω - X 0 ω; μ] := by
       symm
       exact hX.variance_increment_eq_sub_secondMoment hXsq n
+
+/-- For a square-integrable discrete-time martingale on a probability space, the expected
+square variation at time `n` equals the second moment at time `n` minus the second moment
+at time zero. -/
+theorem integral_squareVariation_eq_sub_secondMoment [IsProbabilityMeasure μ]
+    (hX : Martingale X ℱ μ) (hXsq : ∀ n, Integrable (fun ω ↦ X n ω ^ 2) μ) (n : ℕ) :
+    μ[squareVariation X ℱ μ n] = μ[fun ω ↦ X n ω ^ 2] - μ[fun ω ↦ X 0 ω ^ 2] :=
+  (integral_squareVariation_eq_variance hX hXsq n).trans
+    (hX.variance_increment_eq_sub_secondMoment hXsq n)
+
+open scoped NNReal
+
+/-- For a real martingale with almost surely uniformly bounded increments on a
+probability space, subtracting the initial value leaves the square variation unchanged almost
+surely at each time. -/
+lemma squareVariation_centered_ae_eq [SigmaFiniteFiltration μ ℱ]
+    [IsProbabilityMeasure μ] (hX : Martingale X ℱ μ)
+    {R : ℝ≥0} (hbdd : ∀ᵐ ω ∂μ, ∀ n, |X (n + 1) ω - X n ω| ≤ R) :
+    ∀ n, ⟨centeredProcess X⟩[ℱ, μ] n =ᵐ[μ] ⟨X⟩[ℱ, μ] n := by
+  intro n
+  let Y : ℕ → Ω → ℝ := centeredProcess X
+  have hY2 : ∀ k, Integrable (fun ω ↦ (Y k ω) ^ 2) μ := by
+    intro k
+    -- the centered deterministic-time stages are in `L²`, hence their squares are
+    -- integrable.
+    exact (memLp_two_iff_integrable_sq
+      (((Martingale.centered (μ := μ) (ℱ := ℱ) hX).stronglyMeasurable k).mono
+        (ℱ.le k)).aestronglyMeasurable).1
+      (Martingale.memLp_two_centered_of_bdd_difference (μ := μ) (ℱ := ℱ) hX hbdd k)
+  have hStep :
+      ∀ i,
+        μ[(fun ω ↦ (Y (i + 1) ω) ^ 2 - (Y i ω) ^ 2) | ℱ i] =ᵐ[μ]
+          μ[(fun ω ↦ (X (i + 1) ω) ^ 2 - (X i ω) ^ 2) | ℱ i] := by
+    intro i
+    let increment : Ω → ℝ := fun ω ↦ X (i + 1) ω - X i ω
+    let cross : Ω → ℝ := fun ω ↦ X 0 ω * increment ω
+    let centeredDiff : Ω → ℝ := fun ω ↦ (Y (i + 1) ω) ^ 2 - (Y i ω) ^ 2
+    let originalDiff : Ω → ℝ := fun ω ↦ (X (i + 1) ω) ^ 2 - (X i ω) ^ 2
+    have hIncrementInt : Integrable increment μ :=
+      (hX.integrable (i + 1)).sub (hX.integrable i)
+    have hCrossInt : Integrable cross μ := by
+      -- the cross term is the integrable initial value times a bounded increment.
+      refine (hX.integrable 0).mul_bdd (c := R)
+        (((hX.stronglyMeasurable (i + 1)).mono (ℱ.le (i + 1))).sub
+          ((hX.stronglyMeasurable i).mono (ℱ.le i))).aestronglyMeasurable ?_
+      filter_upwards [ae_all_iff.1 hbdd i] with ω hω
+      simpa [increment, Real.norm_eq_abs] using hω
+    have hCenteredDiffInt : Integrable centeredDiff μ :=
+      (hY2 (i + 1)).sub (hY2 i)
+    have hOriginalRewrite : originalDiff = centeredDiff + (2 : ℝ) • cross := by
+      funext ω
+      simp [originalDiff, centeredDiff, cross, increment, Y, centeredProcess]
+      ring
+    have hOriginalDiffInt : Integrable originalDiff μ := by
+      rw [hOriginalRewrite]
+      exact hCenteredDiffInt.add (hCrossInt.const_mul (2 : ℝ))
+    have hIncrementZero :
+        μ[increment | ℱ i] =ᵐ[μ] 0 := by
+      -- martingale increments have zero conditional expectation.
+      calc
+        μ[increment | ℱ i] =ᵐ[μ] μ[X (i + 1) | ℱ i] - μ[X i | ℱ i] := by
+          simpa [increment] using! condExp_sub (hX.integrable (i + 1)) (hX.integrable i) (ℱ i)
+        _ =ᵐ[μ] X i - X i := by
+          simpa using
+            (hX.condExp_ae_eq (Nat.le_succ i)).sub (hX.condExp_ae_eq (le_rfl : i ≤ i))
+        _ = 0 := by
+          simp
+    have hCrossZero :
+        μ[cross | ℱ i] =ᵐ[μ] 0 := by
+      -- the fixed initial value can be pulled out of the conditional expectation,
+      -- leaving the zero-mean martingale increment.
+      calc
+        μ[cross | ℱ i] =ᵐ[μ] X 0 * μ[increment | ℱ i] := by
+          simpa [cross] using!
+            condExp_mul_of_stronglyMeasurable_left
+              ((hX.stronglyMeasurable 0).mono (ℱ.mono (Nat.zero_le i))) hCrossInt hIncrementInt
+        _ =ᵐ[μ] X 0 * 0 := hIncrementZero.mono fun _ hω ↦ by simp [hω]
+        _ = 0 := by
+          simp
+    have hCenteredRewrite : centeredDiff = originalDiff - (2 : ℝ) • cross := by
+      funext ω
+      simp [originalDiff, centeredDiff, cross, increment, Y, centeredProcess]
+      ring
+    calc
+      μ[(fun ω ↦ (Y (i + 1) ω) ^ 2 - (Y i ω) ^ 2) | ℱ i] =ᵐ[μ]
+          μ[centeredDiff | ℱ i] := by
+            rfl
+      _ =ᵐ[μ] μ[originalDiff - (2 : ℝ) • cross | ℱ i] := by
+            exact condExp_congr_ae (Filter.Eventually.of_forall fun ω ↦ by
+              simp [hCenteredRewrite])
+      _ =ᵐ[μ] μ[originalDiff | ℱ i] - μ[(2 : ℝ) • cross | ℱ i] := by
+            exact condExp_sub hOriginalDiffInt ((hCrossInt).const_mul (2 : ℝ)) (ℱ i)
+      _ =ᵐ[μ] μ[originalDiff | ℱ i] - (2 : ℝ) • μ[cross | ℱ i] := by
+            exact Filter.EventuallyEq.rfl.sub (condExp_smul (2 : ℝ) cross (ℱ i))
+      _ =ᵐ[μ] μ[originalDiff | ℱ i] - (2 : ℝ) • 0 := by
+            exact (Filter.EventuallyEq.rfl.sub (hCrossZero.const_smul (2 : ℝ)))
+      _ =ᵐ[μ] μ[(fun ω ↦ (X (i + 1) ω) ^ 2 - (X i ω) ^ 2) | ℱ i] := by
+            simp [originalDiff]
+  -- Compare the conditional expectations of the squared-process increments.
+  simpa [predictablePart, Finset.sum_apply] using!
+    eventuallyEq_sum (s := Finset.range n) fun i _ ↦ hStep i
+
+/-- For a real martingale with almost surely uniformly bounded increments on a
+probability space, the square-variation paths of the original and centered processes are almost
+surely bounded above on the same event. -/
+lemma bddAbove_squareVariation_centered_ae_iff [SigmaFiniteFiltration μ ℱ]
+    [IsProbabilityMeasure μ] (hX : Martingale X ℱ μ)
+    {R : ℝ≥0} (hbdd : ∀ᵐ ω ∂μ, ∀ n, |X (n + 1) ω - X n ω| ≤ R) :
+    ∀ᵐ ω ∂μ,
+      BddAbove (Set.range fun n ↦ ⟨centeredProcess X⟩[ℱ, μ] n ω) ↔
+        BddAbove (Set.range fun n ↦ ⟨X⟩[ℱ, μ] n ω) := by
+  have hEq :
+      ∀ᵐ ω ∂μ, ∀ n, ⟨centeredProcess X⟩[ℱ, μ] n ω = ⟨X⟩[ℱ, μ] n ω := by
+    -- upgrade the stagewise almost-everywhere equality to a single full-measure
+    -- event where all deterministic times agree simultaneously.
+    exact ae_all_iff.2 fun n ↦ squareVariation_centered_ae_eq (μ := μ) (ℱ := ℱ) hX hbdd n
+  filter_upwards [hEq] with ω hω
+  have hRange :
+      Set.range (fun n ↦ ⟨centeredProcess X⟩[ℱ, μ] n ω) =
+        Set.range fun n ↦ ⟨X⟩[ℱ, μ] n ω := by
+    -- once the pointwise stage values match, the two ranges are literally equal.
+    ext x
+    constructor
+    · rintro ⟨n, rfl⟩
+      exact ⟨n, by simpa using (hω n).symm⟩
+    · rintro ⟨n, rfl⟩
+      exact ⟨n, by simpa using hω n⟩
+  simp [hRange]
 
 end ProbabilityTheory
 

@@ -4,13 +4,13 @@ module
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: TropicalFatFish/ReasBook-integer-programming@d380aaa277a7a97379616d8bd2809e751c1052f4:ReasBook/Books/IntegerProgramming_Conforti_2014/README.md (Confirmed formalization attribution).
 Attribution scope: project formalization contributors, confirmed by the submitter on 2026-11-04.
 -/
 
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Optimization.Constraints.ExposedFace
 public import ReasLib.Optimization.LinearProgramming.ImplicitEquality
+public import ReasLib.Optimization.LinearProgramming.RowRestriction
 public import Mathlib.Data.Set.Card
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 import ReasLib.LinearAlgebra.Dual.Kernel
@@ -19,6 +19,10 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.PolytopeFaces
+public import ReasLib.Analysis.Convex.MatrixPolyhedron.ExposedFace
+import ReasLib.Analysis.Convex.MatrixPolyhedron.FacetCharacterization
+import Mathlib.Data.Fintype.Powerset
 
 /-!
 # Counting facets and exposed faces by matrix rows
@@ -341,5 +345,189 @@ lemma facetCount_le_rowCount
     _ ≤ m := by
           simpa using
             (Fintype.card_subtype_le fun j : Fin m ↦ j ∈ remaining_inequality_indices A b)
+
+/-- A nonempty exposed face of a feasible region is determined by the nonimplicit rows that
+are tight at every point of the face. -/
+lemma exposedFace_eq_activeConstraintFace_remainingRows
+    {m k : ℕ}
+    {P F : Set (Fin k → ℝ)}
+    {A : Matrix (Fin m) (Fin k) ℝ}
+    {b : Fin m → ℝ}
+    (hP_eq : P = primal_feasible_region A b)
+    (hF : IsExposed ℝ P F)
+    (hF_nonempty : F.Nonempty) :
+    F =
+      active_constraint_face A b
+        {i : Fin m |
+          i ∈ remaining_inequality_indices A b ∧
+            ∀ x ∈ F, (Matrix.mulVec A x) i = b i} := by
+  classical
+  subst hP_eq
+  obtain ⟨I, hI⟩ := exists_eq_active_constraint_face_of_isExposed A b F hF hF_nonempty
+  ext x
+  constructor
+  · intro hxF
+    have hxI : x ∈ active_constraint_face A b I := by
+      simpa [hI] using hxF
+    have hxP : x ∈ primal_feasible_region A b :=
+      mem_polyhedron_of_mem_active_constraint_face hxI
+    -- Every point of the face satisfies the canonical remaining-row equalities and stays feasible
+    -- on the inactive rows.
+    refine (mem_active_constraint_face_iff).2 ?_
+    constructor
+    · intro i hi
+      exact hi.2 x hxF
+    · intro i hi
+      exact ((mem_primal_feasible_region_iff A b x).1 hxP) i
+  · intro hxActive
+    have hxP : x ∈ primal_feasible_region A b :=
+      mem_polyhedron_of_mem_active_constraint_face hxActive
+    have hxI : x ∈ active_constraint_face A b I := by
+      -- Rows outside the remaining subsystem are implicit equalities and hold throughout the
+      -- feasible region.
+      refine (mem_active_constraint_face_iff).2 ?_
+      constructor
+      · intro i hiI
+        by_cases hi_remaining : i ∈ remaining_inequality_indices A b
+        · have hi_active :
+            i ∈
+              {j : Fin m |
+                j ∈ remaining_inequality_indices A b ∧
+                  ∀ y ∈ F, (Matrix.mulVec A y) j = b j} := by
+            refine ⟨hi_remaining, ?_⟩
+            intro y hyF
+            have hyI : y ∈ active_constraint_face A b I := by
+              simpa [hI] using hyF
+            exact (mem_active_constraint_face_iff.mp hyI).1 i hiI
+          exact (mem_active_constraint_face_iff.mp hxActive).1 i hi_active
+        · have hi_implicit : is_implicit_equality A b i := by
+            by_contra hi_not_implicit
+            exact hi_remaining ((mem_remaining_inequality_indices_iff A b i).2 hi_not_implicit)
+          exact hi_implicit hxP
+      · intro i hiI
+        exact ((mem_primal_feasible_region_iff A b x).1 hxP) i
+    simpa [hI] using hxI
+
+/-- The number of nonempty exposed faces of a feasible region is at most two to the power
+of the number of its nonimplicit rows. -/
+lemma faceCount_le_two_pow_remainingRows
+    {m k : ℕ}
+    {P : Set (Fin k → ℝ)}
+    {A : Matrix (Fin m) (Fin k) ℝ}
+    {b : Fin m → ℝ}
+    (hP_eq : P = primal_feasible_region A b) :
+    faceCount P ≤ 2 ^ (remaining_inequality_indices A b).ncard := by
+  classical
+  subst hP_eq
+  let rowsType := {i // i ∈ remaining_inequality_indices A b}
+  let countedFaces : Set (Set (Fin k → ℝ)) :=
+    {F | IsExposed ℝ (primal_feasible_region A b) F ∧ F.Nonempty}
+  let faceRowsSet : Set (Fin k → ℝ) → Set rowsType :=
+    fun F ↦ {i | ∀ x ∈ F, (Matrix.mulVec A x) i.1 = b i.1}
+  let faceRows : Set (Fin k → ℝ) → Finset rowsType :=
+    fun F ↦ (faceRowsSet F).toFinite.toFinset
+  let faceRowsAmbient : Set (Fin k → ℝ) → Set (Fin m) :=
+    fun F ↦
+      {i : Fin m |
+        i ∈ remaining_inequality_indices A b ∧
+          ∀ x ∈ F, (Matrix.mulVec A x) i = b i}
+  have hfaceRows_inj : Set.InjOn faceRows countedFaces := by
+    intro F₁ hF₁ F₂ hF₂ hEq
+    rcases hF₁ with ⟨hF₁_exposed, hF₁_nonempty⟩
+    rcases hF₂ with ⟨hF₂_exposed, hF₂_nonempty⟩
+    have hRowsSubtypeEq : faceRowsSet F₁ = faceRowsSet F₂ := by
+      ext i
+      have hi_mem :
+          i ∈ faceRows F₁ ↔ i ∈ faceRows F₂ := by
+        simpa [faceRows] using congrArg (fun s : Finset rowsType ↦ i ∈ s) hEq
+      simpa [faceRows, faceRowsSet] using hi_mem
+    have hRowsAmbientEq : faceRowsAmbient F₁ = faceRowsAmbient F₂ := by
+      ext i
+      constructor
+      · intro hi
+        refine ⟨hi.1, ?_⟩
+        have hiSubtype : (⟨i, hi.1⟩ : rowsType) ∈ faceRowsSet F₁ := hi.2
+        have hiSubtype' : (⟨i, hi.1⟩ : rowsType) ∈ faceRowsSet F₂ := by
+          rw [← hRowsSubtypeEq]
+          exact hiSubtype
+        exact hiSubtype'
+      · intro hi
+        refine ⟨hi.1, ?_⟩
+        have hiSubtype : (⟨i, hi.1⟩ : rowsType) ∈ faceRowsSet F₂ := hi.2
+        have hiSubtype' : (⟨i, hi.1⟩ : rowsType) ∈ faceRowsSet F₁ := by
+          rw [hRowsSubtypeEq]
+          exact hiSubtype
+        exact hiSubtype'
+    have hF₁_eq :
+        F₁ = active_constraint_face A b (faceRowsAmbient F₁) :=
+      exposedFace_eq_activeConstraintFace_remainingRows rfl hF₁_exposed hF₁_nonempty
+    have hF₂_eq :
+        F₂ = active_constraint_face A b (faceRowsAmbient F₂) :=
+      exposedFace_eq_activeConstraintFace_remainingRows rfl hF₂_exposed hF₂_nonempty
+    calc
+      F₁ = active_constraint_face A b (faceRowsAmbient F₁) := hF₁_eq
+      _ = active_constraint_face A b (faceRowsAmbient F₂) := by rw [hRowsAmbientEq]
+      _ = F₂ := hF₂_eq.symm
+  -- Compare the finite counted face family with the full powerset of the remaining-row type.
+  have huniv_card :
+      (Set.univ : Set (Finset rowsType)).ncard =
+        2 ^ (remaining_inequality_indices A b).ncard := by
+    calc
+      (Set.univ : Set (Finset rowsType)).ncard = Fintype.card (Finset rowsType) := by
+            rw [Set.ncard_univ, Nat.card_eq_fintype_card]
+      _ = 2 ^ Fintype.card rowsType := by
+            rw [Fintype.card_finset]
+      _ = 2 ^ (remaining_inequality_indices A b).ncard := by
+            have hrows_card : Fintype.card rowsType = (remaining_inequality_indices A b).ncard := by
+              simpa [rowsType] using
+                (Set.fintypeCard_eq_ncard (s := remaining_inequality_indices A b))
+            rw [hrows_card]
+  calc
+    faceCount (primal_feasible_region A b) = countedFaces.ncard := by rfl
+    _ ≤ (Set.univ : Set (Finset rowsType)).ncard := by
+          exact
+            Set.ncard_le_ncard_of_injOn
+              faceRows
+              (by intro F hF; simp)
+              hfaceRows_inj
+              (Set.toFinite _)
+    _ ≤ 2 ^ (remaining_inequality_indices A b).ncard := by
+          rw [huniv_card]
+
+/-- If a feasible region is nonempty and every nonimplicit row is irredundant, the number of
+nonimplicit rows is at most the number of facets. -/
+lemma remainingRows_ncard_le_facetCount
+    {m k : ℕ}
+    {P : Set (Fin k → ℝ)}
+    {A : Matrix (Fin m) (Fin k) ℝ}
+    {b : Fin m → ℝ}
+    (hP_eq : P = primal_feasible_region A b)
+    (hP_nonempty : P.Nonempty)
+    (hminimal :
+      ∀ i : Fin m, ¬ is_implicit_equality A b i → is_irredundant_row A b i) :
+    (remaining_inequality_indices A b).ncard ≤
+      {F : Set (Fin k → ℝ) | IsFacetOf P F}.ncard := by
+  classical
+  subst hP_eq
+  have hfacets :
+      {F : Set (Fin k → ℝ) | is_facet (primal_feasible_region A b) F} =
+        {F : Set (Fin k → ℝ) | IsFacetOf (primal_feasible_region A b) F} := by
+    ext F
+    constructor
+    · intro hF
+      have hfacet : is_facet (primal_feasible_region A b) F := hF
+      have hexposed := (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).1
+      obtain ⟨hn, hdim⟩ :=
+        (is_facet_iff_nonempty_finrank_direction_affineSpan_add_one_eq
+          A b hP_nonempty F hexposed).1 hfacet
+      exact isFacetOf_iff.mpr ⟨hn, hexposed, hdim⟩
+    · intro hF
+      obtain ⟨hn, hexposed, hdim⟩ := isFacetOf_iff.mp hF
+      exact (is_facet_iff_nonempty_finrank_direction_affineSpan_add_one_eq
+        A b hP_nonempty F hexposed).2 ⟨hn, hdim⟩
+  have heq := ncard_facets_eq_card_nonimplicit_rows_of_minimal_representation A b
+    hP_nonempty hminimal
+  rw [hfacets, Set.fintypeCard_eq_ncard] at heq
+  exact heq.symm.le
 
 end MatrixPolyhedron

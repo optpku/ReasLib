@@ -368,6 +368,17 @@ theorem eventual_period_residue_cocycle
     simpa [hsub_eq] using hsub
   exact hreturn
 
+/-- For an aperiodic discrete Markov kernel irreducible with respect to counting measure,
+the transition mass between any two states is positive at every sufficiently large time. -/
+theorem eventually_pos_transition_of_aperiodic (haperiodic : IsAperiodic κ) (x y : E) :
+    ∃ N : ℕ, ∀ n ≥ N, 0 < (κ ^ n) x ({y} : Set E) := by
+  obtain ⟨L, hL, hresidue⟩ := exists_eventual_period_residue κ x y
+  have hperiod : statePeriod κ x = 1 := haperiodic x
+  have hLzero : L = 0 := Nat.lt_one_iff.mp (hperiod ▸ hL)
+  obtain ⟨N, hN⟩ := (hasEventualPeriodResidue_iff κ x y L).1 hresidue
+  exact ⟨N, fun n hn ↦ by
+    simpa [hperiod, hLzero, mem_positiveTransitionStepSet_iff] using hN n hn⟩
+
 end
 
 /-- A discrete Markov kernel irreducible with respect to counting measure is aperiodic

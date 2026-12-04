@@ -48,6 +48,13 @@ null set outside of which all time coordinates agree simultaneously. -/
 def AreIndistinguishable (μ : Measure Ω) (X Y : I → Ω → E) : Prop :=
   ∃ N : Set Ω, MeasurableSet N ∧ μ N = 0 ∧ ∀ t : I, {ω | X t ω ≠ Y t ω} ⊆ N
 
+/-- Two processes are indistinguishable up to `T` if there is one measurable null set
+outside which they agree at every time `t ≤ T`. -/
+@[expose, reducible]
+def AreIndistinguishableUpTo [LE I] (μ : Measure Ω) (T : I) (X Y : I → Ω → E) : Prop :=
+  ∃ N : Set Ω, MeasurableSet N ∧ μ N = 0 ∧
+    ∀ ⦃t : I⦄, t ≤ T → {ω | X t ω ≠ Y t ω} ⊆ N
+
 /-- Indistinguishable processes are modifications of one another. At each fixed time,
 the disagreement set is contained in the common measurable null set and hence is null. -/
 theorem areModifications_of_areIndistinguishable

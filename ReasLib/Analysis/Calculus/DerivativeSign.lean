@@ -135,3 +135,13 @@ public lemma HasDerivAt.exists_right_lt_of_neg {φ : ℝ → ℝ} {φ' : ℝ}
     rw [hsignτ]
     exact sign_neg (by linarith)
   exact sub_neg.mp hψneg
+
+/-- A real function that vanishes at zero and has negative derivative there is strictly
+negative on some interval `(0, δ)` with `δ > 0`. -/
+public lemma exists_posInterval_lt_zero_of_hasDerivAt_neg_zero {g : ℝ → ℝ} {g' : ℝ}
+    (hg : HasDerivAt g g' 0) (hg' : g' < 0) (h0 : g 0 = 0) :
+    ∃ δ > 0, ∀ α : ℝ, 0 < α → α < δ → g α < 0 := by
+  obtain ⟨δ, hδ, hlt⟩ := hg.exists_right_lt_of_neg hg'
+  refine ⟨δ, hδ, ?_⟩
+  intro α hα hαδ
+  simpa only [h0] using hlt hα hαδ

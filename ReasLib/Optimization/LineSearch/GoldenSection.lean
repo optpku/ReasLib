@@ -8,6 +8,8 @@ module
 
 public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Golden-section search
@@ -188,5 +190,96 @@ def searchInterval {φ : ℝ → ℝ} (A : GoldenSectionRun φ) (k : ℕ) : Set 
   Set.Icc (A.a k) (A.b k)
 
 end GoldenSectionRun
+
+noncomputable section
+
+/-- The left `0.618`-method trial point on `[-1, 1]`. -/
+@[expose]
+def goldenLeftProbe : ℝ :=
+  2 - Real.sqrt 5
+
+/-- The right `0.618`-method trial point on `[-1, 1]`. -/
+@[expose]
+def goldenRightProbe : ℝ :=
+  Real.sqrt 5 - 2
+
+/-- The left admissible retained interval after the first `0.618` step on `[-1, 1]`. -/
+@[expose]
+def goldenLeftInterval : Set ℝ :=
+  Set.Icc (-1 : ℝ) goldenRightProbe
+
+/-- The right admissible retained interval after the first `0.618` step on `[-1, 1]`. -/
+@[expose]
+def goldenRightInterval : Set ℝ :=
+  Set.Icc goldenLeftProbe (1 : ℝ)
+
+/-- The `0.618`-method trial points are negatives of one another. -/
+theorem goldenLeftProbe_eq_neg_rightProbe :
+    goldenLeftProbe = -goldenRightProbe := by
+  dsimp [goldenLeftProbe, goldenRightProbe]
+  rw [neg_sub]
+
+/-- The right `0.618`-method trial point lies in the nonnegative ray. -/
+theorem goldenRightProbe_nonneg :
+    0 ≤ goldenRightProbe := by
+  dsimp [goldenRightProbe]
+  refine sub_nonneg.mpr ?_
+  rw [Real.le_sqrt (by norm_num) (by norm_num)]
+  norm_num
+
+/-- The right `0.618`-method trial point lies to the left of `1`. -/
+theorem goldenRightProbe_le_one :
+    goldenRightProbe ≤ 1 := by
+  dsimp [goldenRightProbe]
+  have hs : Real.sqrt 5 ≤ (3 : ℝ) := by
+    rw [Real.sqrt_le_iff]
+    norm_num
+  have hs' : Real.sqrt 5 - 2 ≤ (1 : ℝ) := by
+    linarith
+  exact hs'
+
+/-- The left `0.618`-method trial point lies to the right of `-1`. -/
+theorem neg_one_le_goldenLeftProbe :
+    (-1 : ℝ) ≤ goldenLeftProbe := by
+  rw [goldenLeftProbe_eq_neg_rightProbe]
+  simpa using neg_le_neg goldenRightProbe_le_one
+
+/-- The left `0.618`-method trial point lies in the nonpositive ray. -/
+theorem goldenLeftProbe_nonpos :
+    goldenLeftProbe ≤ 0 := by
+  rw [goldenLeftProbe_eq_neg_rightProbe]
+  exact neg_nonpos.mpr goldenRightProbe_nonneg
+
+/-- `0` belongs to the left retained `0.618` interval. -/
+theorem zero_mem_goldenLeftInterval :
+    (0 : ℝ) ∈ goldenLeftInterval := by
+  exact ⟨by norm_num, goldenRightProbe_nonneg⟩
+
+/-- `0` belongs to the right retained `0.618` interval. -/
+theorem zero_mem_goldenRightInterval :
+    (0 : ℝ) ∈ goldenRightInterval := by
+  exact ⟨goldenLeftProbe_nonpos, by norm_num⟩
+
+/-- The left retained `0.618` interval remains inside the initial interval `[-1, 1]`. -/
+theorem goldenLeftInterval_subset :
+    goldenLeftInterval ⊆ Set.Icc (-1 : ℝ) 1 := by
+  intro x hx
+  exact ⟨hx.1, le_trans hx.2 goldenRightProbe_le_one⟩
+
+/-- The right retained `0.618` interval remains inside the initial interval `[-1, 1]`. -/
+theorem goldenRightInterval_subset :
+    goldenRightInterval ⊆ Set.Icc (-1 : ℝ) 1 := by
+  intro x hx
+  exact ⟨le_trans neg_one_le_goldenLeftProbe hx.1, hx.2⟩
+
+/-- Equal objective values at probes `l` and `r` allow either candidate closed interval
+to be retained under the two non-strict golden-section comparisons. -/
+theorem goldenRetainedInterval_iff_of_eq (f : ℝ → ℝ) (a b l r : ℝ) (I : Set ℝ)
+    (h : f l = f r) :
+    ((f l ≤ f r ∧ I = Set.Icc a r) ∨ (f r ≤ f l ∧ I = Set.Icc l b)) ↔
+      I = Set.Icc a r ∨ I = Set.Icc l b := by
+  simp [h]
+
+end
 
 end LineSearch

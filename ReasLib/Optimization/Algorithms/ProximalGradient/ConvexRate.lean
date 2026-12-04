@@ -9,7 +9,7 @@ module
 public import ReasLib.Algebra.Order.WeightedPotential
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Convex.FirstOrder
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Proximal.RealValued.Optimality
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Descent
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth

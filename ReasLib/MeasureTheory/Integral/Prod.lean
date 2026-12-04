@@ -27,7 +27,31 @@ absolute value.
 
 @[expose] public section
 
+open scoped ENNReal
+
 namespace MeasureTheory
+
+/-- Pulling a measurable nonnegative integrand back along the right coordinate
+preserves its lower integral against the corresponding product measures. Only the
+right measure must be s-finite. -/
+theorem lintegral_prod_map_right
+    {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
+    (μ : Measure α) {ν : Measure β} [SFinite ν] (g : β → γ) (hg : Measurable g)
+    (F : α × γ → ℝ≥0∞) (hF : Measurable F) :
+    (∫⁻ z, F z ∂μ.prod (ν.map g)) =
+      ∫⁻ z, F (z.1, g z.2) ∂μ.prod ν := by
+  have hcomp : Measurable (fun z : α × β ↦ F (z.1, g z.2)) :=
+    hF.comp (measurable_fst.prodMk (hg.comp measurable_snd))
+  calc
+    (∫⁻ z, F z ∂μ.prod (ν.map g)) =
+        ∫⁻ x, ∫⁻ y, F (x, y) ∂ν.map g ∂μ :=
+      lintegral_prod F hF.aemeasurable
+    _ = ∫⁻ x, ∫⁻ y, F (x, g y) ∂ν ∂μ := by
+      apply lintegral_congr
+      intro x
+      exact lintegral_map (hF.comp measurable_prodMk_left) hg
+    _ = ∫⁻ z, F (z.1, g z.2) ∂μ.prod ν :=
+      (lintegral_prod _ hcomp.aemeasurable).symm
 
 /-- An integrable real-valued function on the Lebesgue plane has almost everywhere
 integrable sections in both variables and integrable iterated-integral functions. -/

@@ -169,6 +169,23 @@ theorem AffineMap.lineMap_sub_lineMap (x y : X) (s t : ℝ) :
   simp only [AffineMap.lineMap_apply_module', sub_smul]
   abel
 
+/-- For weights with nonzero sum, weighting the displacements from their affine interpolant
+and evaluating a linear functional gives the second weight times the evaluation on `x - z`. -/
+theorem LinearMap.weighted_sub_apply_lineMap (g : X →ₗ[ℝ] ℝ) (a b : ℝ)
+    (hab : a + b ≠ 0) (x y z : X) :
+    let m := AffineMap.lineMap y z (b / (a + b))
+    a * g (y - m) + b * g (x - m) = b * g (x - z) := by
+  intro m
+  have hm : g m = b / (a + b) * (g z - g y) + g y := by
+    simp only [m, AffineMap.lineMap_apply_module', map_add, map_smul, map_sub, smul_eq_mul]
+  have hweight : (a + b) * (b / (a + b)) = b := by
+    rw [mul_comm, div_mul_cancel₀ _ hab]
+  simp only [map_sub, hm]
+  calc
+    _ = a * g y + b * g x - ((a + b) * (b / (a + b)) * (g z - g y) +
+          (a + b) * g y) := by ring
+    _ = _ := by rw [hweight]; ring
+
 section
 
 open scoped BigOperators

@@ -135,4 +135,94 @@ theorem convex_polar (C : Set E) : Convex ℝ (polar (E := E) C) := by
       add_le_add (mul_le_mul_of_nonneg_left h₁ ha) (mul_le_mul_of_nonneg_left h₂ hb)
     _ = 1 := by simpa only [mul_one] using hab
 
+/-- Polar sets are intersections of half-spaces `{φ | φ x ≤ 1}`. -/
+lemma polar_eq_iInter_halfspaces (C : Set E) :
+    polar (E := E) C = ⋂ x : E, ⋂ (_ : x ∈ C), {φ : Module.Dual ℝ E | φ x ≤ 1} := by
+  classical
+  ext φ
+  constructor
+  · intro hφ
+    refine Set.mem_iInter.2 (fun x => Set.mem_iInter.2 (fun hx => ?_))
+    exact (mem_polar_iff (E := E) (C := C) (φ := φ)).1 hφ x hx
+  · intro hφ
+    refine (mem_polar_iff (E := E) (C := C) (φ := φ)).2 ?_
+    intro x hx
+    exact (Set.mem_iInter.1 (Set.mem_iInter.1 hφ x) hx)
+
+/-- The algebraic polar of any set is convex and contains zero. -/
+theorem convex_polar_and_zero_mem (C : Set E) :
+    Convex ℝ (polar C) ∧ (0 : Module.Dual ℝ E) ∈ polar C := by
+  refine ⟨convex_polar C, mem_polar_iff.2 ?_⟩
+  intro x hx
+  simp
+
+/-- If `C` satisfies the bipolar identity, then `x ∈ r • C` is equivalent to `φ x ≤ r` for all
+`φ ∈ polar C` (for `r > 0`). -/
+lemma mem_smul_iff_forall_polar_le
+    {C : Set E} (hCpolar : {x : E | ∀ φ ∈ polar (E := E) C, φ x ≤ 1} = C) {r : ℝ} (hr : 0 < r)
+    {x : E} :
+    x ∈ r • C ↔ ∀ φ ∈ polar (E := E) C, φ x ≤ r := by
+  have hr0 : r ≠ 0 := ne_of_gt hr
+  -- Move membership to `(1/r) • x ∈ C`.
+  have hxC : x ∈ r • C ↔ (1 / r) • x ∈ C :=
+    by simpa only [one_div] using
+      (Set.mem_smul_set_iff_inv_smul_mem₀ hr0 C x : x ∈ r • C ↔ r⁻¹ • x ∈ C)
+  -- Unfold the bipolar set equality at `(1/r) • x`.
+  have hbip :
+      (1 / r) • x ∈ C ↔ ∀ φ ∈ polar (E := E) C, φ ((1 / r) • x) ≤ 1 := by
+    constructor
+    · intro hxC
+      have : (1 / r) • x ∈ {x : E | ∀ φ ∈ polar (E := E) C, φ x ≤ 1} := by
+        simpa [hCpolar] using hxC
+      simpa [Set.mem_setOf_eq] using this
+    · intro hxP
+      have : (1 / r) • x ∈ {x : E | ∀ φ ∈ polar (E := E) C, φ x ≤ 1} := by
+        simpa [Set.mem_setOf_eq] using hxP
+      simpa [hCpolar] using this
+  -- Convert `φ ((1/r) • x) ≤ 1` to `φ x ≤ r`.
+  constructor
+  · intro hx
+    have hx' : (1 / r) • x ∈ C := (hxC.1 hx)
+    have hall : ∀ φ ∈ polar (E := E) C, φ ((1 / r) • x) ≤ 1 := (hbip.1 hx')
+    intro φ hφ
+    have hdiv : (φ x) / r ≤ 1 := by
+      simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc, smul_eq_mul] using
+        (hall φ hφ)
+    have : φ x ≤ 1 * r := (_root_.div_le_iff₀ hr).1 hdiv
+    simpa [one_mul] using this
+  · intro hall
+    have hall' : ∀ φ ∈ polar (E := E) C, φ ((1 / r) • x) ≤ 1 := by
+      intro φ hφ
+      have hdiv : (φ x) / r ≤ 1 := by
+        have : φ x ≤ (1 : ℝ) * r := by simpa [one_mul] using hall φ hφ
+        have : (φ x) / r ≤ (1 : ℝ) := (_root_.div_le_iff₀ hr).2 this
+        simpa using this
+      simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc, smul_eq_mul] using hdiv
+    have hx' : (1 / r) • x ∈ C := (hbip.2 hall')
+    exact (hxC.2 hx')
+
+/-- Membership in `r • polar C` is equivalent to a uniform bound `φ x ≤ r` on `C` (for `r > 0`). -/
+lemma mem_smul_polar_iff_forall_le (C : Set E) {r : ℝ} (hr : 0 < r)
+    {φ : Module.Dual ℝ E} :
+    φ ∈ r • polar (E := E) C ↔ ∀ x ∈ C, φ x ≤ r := by
+  constructor
+  · rintro ⟨ψ, hψ, rfl⟩ x hx
+    have hψx : ψ x ≤ 1 := (mem_polar_iff (E := E) (C := C) (φ := ψ)).1 hψ x hx
+    have hmul : r * ψ x ≤ r * (1 : ℝ) :=
+      mul_le_mul_of_nonneg_left hψx (le_of_lt hr)
+    simpa [smul_eq_mul, mul_assoc, mul_one] using hmul
+  · intro h
+    have hr0 : r ≠ 0 := ne_of_gt hr
+    have hpol : (1 / r) • φ ∈ polar (E := E) C := by
+      refine (mem_polar_iff (E := E) (C := C) (φ := (1 / r) • φ)).2 ?_
+      intro x hx
+      have hx' : φ x ≤ r := h x hx
+      have : (φ x) / r ≤ 1 := by
+        have : φ x ≤ (1 : ℝ) * r := by simpa [one_mul] using hx'
+        have : (φ x) / r ≤ (1 : ℝ) := (_root_.div_le_iff₀ hr).2 this
+        simpa using this
+      simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc, smul_eq_mul] using this
+    refine ⟨(1 / r) • φ, hpol, ?_⟩
+    simp [smul_smul, div_eq_mul_inv, hr0]
+
 end

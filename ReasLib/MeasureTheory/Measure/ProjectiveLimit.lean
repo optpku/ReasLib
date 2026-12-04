@@ -37,6 +37,12 @@ namespace MeasureTheory
 variable {I : Type u} {Ω : I → Type v}
 variable [∀ i, MeasurableSpace (Ω i)]
 
+/-- A measure on a dependent product is a projective limit of its finite restriction marginals. -/
+lemma Measure.isProjectiveLimit_restrict (ν : Measure ((i : I) → Ω i)) :
+    IsProjectiveLimit ν (fun J : Finset I ↦ ν.map J.restrict) := by
+  intro J
+  rfl
+
 /-- Every coordinate space is nonempty because its singleton marginal is
 a probability measure. -/
 private lemma coordinateNonempty

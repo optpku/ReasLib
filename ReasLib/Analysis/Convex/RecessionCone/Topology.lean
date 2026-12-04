@@ -209,3 +209,11 @@ theorem recessionCone_eq_asymptoticCone {C : Set E}
   · intro hy x hx t ht
     simpa only [vadd_eq_add, add_comm] using
       hCconv.smul_vadd_mem_of_isClosed_of_mem_asymptoticCone hCclosed ht hy hx
+
+/-- A ray in a convex set gives a recession direction of its closure. -/
+lemma mem_recessionCone_closure_of_exists_ray {n : ℕ} {K : Set (Fin n → ℝ)} {d : Fin n → ℝ}
+    (hKconv : Convex ℝ K) (hRay : ∃ x0 ∈ K, ∀ t : ℝ, 0 ≤ t → x0 + t • d ∈ K) :
+    d ∈ Set.rayRecessionCone ℝ (closure K) := by
+  obtain ⟨x0, hx0, hray⟩ := hRay
+  exact halfline_mem_recessionCone ⟨x0, subset_closure hx0⟩ isClosed_closure hKconv.closure
+    (fun t ht => subset_closure (hray t ht))

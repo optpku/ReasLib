@@ -44,4 +44,19 @@ lemma sum_eq_card_filter_of_binary
     _ = ((S.filter fun i ↦ x i ≠ 0).card : ℝ) :=
       (Finset.natCast_card_filter (fun i : ι ↦ x i ≠ 0) S).symm
 
+/-- The sum of values that are zero or one on a finite set equals the cast cardinality of the
+subset where the value is one. -/
+lemma sum_eq_card_filter_eq_one_of_binary
+    {R : Type*} [AddCommMonoidWithOne R] [DecidableEq R]
+    (s : Finset ι) (f : ι → R) (hf : ∀ i ∈ s, f i = 0 ∨ f i = 1) :
+    s.sum f = ((s.filter fun i ↦ f i = 1).card : R) := by
+  calc
+    s.sum f = s.sum (fun i ↦ if f i = 1 then 1 else 0) := by
+      refine Finset.sum_congr rfl ?_
+      intro i hi
+      split
+      next h => exact h
+      next h => exact (hf i hi).resolve_right h
+    _ = _ := Finset.sum_boole (fun i ↦ f i = 1) s
+
 end Finset

@@ -7,6 +7,7 @@ Authors: ReasBook Team
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
+public import ReasLib.Analysis.Normed.VectorNorm
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
@@ -85,6 +86,52 @@ public theorem norm_eq_sqrt_dotProduct_mulVec_of_posDef
     (Q.toInnerProductSpace hQ.posSemidef) x
   rw [Matrix.inner_eq_dotProduct_mulVec_of_posDef Q hQ x x] at h_norm
   exact h_norm
+
+/-- The ellipsoid function of a real square matrix maps each vector to the square root of its
+quadratic form. For a positive definite matrix this is a vector norm. -/
+@[expose] public def ellipsoidNorm (A : Matrix (Fin n) (Fin n) ℝ) :
+    (Fin n → ℝ) → ℝ :=
+  fun x ↦ Real.sqrt (x ⬝ᵥ (A *ᵥ x))
+
+/-- The ellipsoid norm is given by `sqrt (xᵀ A x)`. -/
+public theorem ellipsoidNorm_eq_sqrt_dotProduct_mulVec (A : Matrix (Fin n) (Fin n) ℝ)
+    (x : Fin n → ℝ) : ellipsoidNorm A x = Real.sqrt (x ⬝ᵥ (A *ᵥ x)) :=
+  rfl
+
+/-- With `hA : A.PosDef`, the ellipsoid norm is a vector norm on `ℝ^n`. -/
+public theorem ellipsoidNorm_isVectorNorm (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.PosDef) :
+    IsVectorNorm (ellipsoidNorm A) := by
+  have hnorm (x : Fin n → ℝ) : ellipsoidNorm A x = A.qNorm hA x :=
+    (norm_eq_sqrt_dotProduct_mulVec_of_posDef A hA x).symm
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro x
+    -- Nonnegativity is inherited from the canonical norm attached to `A`.
+    rw [hnorm x]
+    exact
+      (@norm_nonneg (Fin n → ℝ)
+        ((A.toNormedAddCommGroup hA).toNormedAddGroup.toSeminormedAddGroup) x)
+  · intro x
+    -- Zero detection is inherited from the canonical norm attached to `A`.
+    rw [hnorm x]
+    exact
+      (@norm_eq_zero (Fin n → ℝ) ((A.toNormedAddCommGroup hA).toNormedAddGroup) x)
+  · intro a x
+    -- Absolute homogeneity follows directly from the quadratic-form formula.
+    calc
+      ellipsoidNorm A (a • x)
+          = Real.sqrt (a ^ 2 * (x ⬝ᵥ (A *ᵥ x))) := by
+              simp only [ellipsoidNorm, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct,
+                smul_eq_mul, pow_two, mul_assoc]
+      _ = Real.sqrt (a ^ 2) * Real.sqrt (x ⬝ᵥ (A *ᵥ x)) := by
+            rw [Real.sqrt_mul (sq_nonneg a)]
+      _ = |a| * ellipsoidNorm A x := by
+            rw [Real.sqrt_sq_eq_abs, ellipsoidNorm]
+  · intro x y
+    -- The triangle inequality is inherited from the canonical norm attached to `A`.
+    rw [hnorm (x + y), hnorm x, hnorm y]
+    exact
+      (@norm_add_le (Fin n → ℝ)
+        ((A.toNormedAddCommGroup hA).toNormedAddGroup.toSeminormedAddGroup) x y)
 
 /-- The square of the norm induced by a positive definite real matrix equals
 its quadratic form. -/

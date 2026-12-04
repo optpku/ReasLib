@@ -6,6 +6,7 @@ Authors: Chenyi Li, Ziyu Wang, Yuxuan Wu, Junda Ying,
 -/
 module
 public import ReasLib.Analysis.Calculus.LSmooth
+public import ReasLib.Analysis.Normed.Dual
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -241,3 +242,28 @@ theorem ContDiff.descentLemma {d : ℕ} {h : EuclideanSpace ℝ (Fin d) → ℝ}
     h u ≤ h v + inner ℝ (u - v) (gradient h v) + ((Lh : ℝ) / 2) * ‖u - v‖ ^ 2 := by
   -- The Hilbert-space bound applies because `C¹` regularity gives differentiability.
   exact ReasLib.Analysis.Calculus.differentiable_le_quadratic_model hSmooth.differentiable_one hLip u v
+
+/-- An ambient derivative that is Lipschitz on a convex set in the algebraic dual norm gives a
+quadratic upper model with coefficient `L / 2` at each feasible base point in a finite-dimensional
+real normed space. -/
+theorem fderiv_upper_bound_of_dual_lipschitz {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {Q : Set E} (hQ_convex : Convex ℝ Q)
+    {f : E → ℝ} (hf_diff : ∀ x ∈ Q, DifferentiableAt ℝ f x) {L : ℝ} (hL : 0 < L)
+    (hgrad_lipschitz :
+      forall x, x ∈ Q -> forall y, y ∈ Q ->
+        Module.Dual.unitSphereSup ((fderiv ℝ f x).toLinearMap - (fderiv ℝ f y).toLinearMap) <=
+          L * norm (x - y)) :
+    forall x, x ∈ Q -> forall y, y ∈ Q ->
+      f y <= f x + ((fderiv Real f x).toLinearMap) (y - x) +
+        (L / 2) * norm (y - x) ^ 2 := by
+  let K : NNReal := ⟨L, hL.le⟩
+  have hsmooth : is_l_smooth_on f Q K := by
+    refine is_l_smooth_on_iff.mpr ⟨hf_diff, ?_⟩
+    intro x hx y hy
+    have h := hgrad_lipschitz x hx y hy
+    change Module.Dual.unitSphereSup
+      (fderiv ℝ f x - fderiv ℝ f y).toLinearMap ≤ L * ‖x - y‖ at h
+    rw [Module.Dual.unitSphereSup_eq_dualNorm, dualNorm_coeStrongDual_eq_norm] at h
+    exact h
+  intro x hx y hy
+  exact hsmooth.upper_bound hQ_convex hx hy

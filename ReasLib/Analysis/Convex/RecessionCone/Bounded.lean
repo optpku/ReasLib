@@ -14,6 +14,8 @@ import ReasLib.Analysis.Convex.RecessionCone.BoundedSum
 import Mathlib.Analysis.Normed.Affine.AsymptoticCone
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.MetricSpace.Sequences
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 /-!
 # Boundedness and recession directions
@@ -250,3 +252,64 @@ theorem isBounded_iff_translationRecessionCone_eq_singleton_zero
     exact hy_ne hy_zero
 
 end Set
+
+/-- Every recession direction of a nonempty bounded set in a real normed space is zero. -/
+lemma recessionCone_subset_singleton_of_bounded {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E}
+    (hCne : C.Nonempty) (hCbdd : Bornology.IsBounded C) :
+    Set.rayRecessionCone ℝ C ⊆ {0} := by
+  intro y hy
+  by_contra hy0
+  rcases hCne with ⟨x0, hx0⟩
+  have hypos : 0 < ‖y‖ := norm_pos_iff.mpr (by simpa only [Set.mem_singleton_iff] using hy0)
+  rcases hCbdd.subset_closedBall (0 : E) with ⟨R, hR⟩
+  have hx0R : ‖x0‖ ≤ R := by
+    have hx0mem : x0 ∈ Metric.closedBall (0 : E) R := hR hx0
+    simpa [Metric.mem_closedBall, dist_eq_norm] using hx0mem
+  have hRnonneg : 0 ≤ R := le_trans (norm_nonneg _) hx0R
+  set t : ℝ := (R + ‖x0‖ + 1) / ‖y‖
+  have ht_nonneg : 0 ≤ t := by
+    have hnum : 0 ≤ R + ‖x0‖ + 1 := by
+      linarith [hRnonneg, norm_nonneg x0]
+    exact div_nonneg hnum (le_of_lt hypos)
+  have hx_t : x0 + t • y ∈ C := (Set.mem_rayRecessionCone_iff (R := ℝ)).mp hy hx0 t ht_nonneg
+  have hx_t_R : ‖x0 + t • y‖ ≤ R := by
+    have hx_t_mem : x0 + t • y ∈ Metric.closedBall (0 : E) R := hR hx_t
+    simpa [Metric.mem_closedBall, dist_eq_norm] using hx_t_mem
+  have htriangle : ‖t • y‖ ≤ ‖x0 + t • y‖ + ‖x0‖ := by
+    simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
+      (norm_sub_le (x0 + t • y) x0)
+  have hnorm_bound : ‖t • y‖ ≤ R + ‖x0‖ := by
+    linarith [htriangle, hx_t_R]
+  have hnorm_t : ‖t • y‖ = t * ‖y‖ := by
+    calc
+      ‖t • y‖ = ‖t‖ * ‖y‖ := norm_smul _ _
+      _ = t * ‖y‖ := by
+            simp [Real.norm_eq_abs, abs_of_nonneg ht_nonneg]
+  have hbound : t * ‖y‖ ≤ R + ‖x0‖ := by
+    simpa [hnorm_t] using hnorm_bound
+  have ht_eq : t * ‖y‖ = R + ‖x0‖ + 1 := by
+    have hyne : ‖y‖ ≠ 0 := ne_of_gt hypos
+    calc
+      t * ‖y‖ = ((R + ‖x0‖ + 1) / ‖y‖) * ‖y‖ := by simp [t]
+      _ = R + ‖x0‖ + 1 := by
+            field_simp [hyne]
+  have : (R + ‖x0‖ + 1 : ℝ) ≤ R + ‖x0‖ := by
+    simpa [ht_eq] using hbound
+  linarith
+
+/-- A nonempty closed convex set in a finite-dimensional real normed space is bounded
+if and only if its ray recession cone consists of zero alone. -/
+theorem Set.isBounded_iff_rayRecessionCone_eq_singleton_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {C : Set E} (hCne : C.Nonempty) (hCclosed : IsClosed C) (hCconv : Convex ℝ C) :
+    Bornology.IsBounded C ↔ Set.rayRecessionCone ℝ C = {0} := by
+  constructor
+  · intro hb
+    exact Set.Subset.antisymm (recessionCone_subset_singleton_of_bounded hCne hb)
+      (Set.singleton_subset_iff.mpr Set.zero_mem_rayRecessionCone)
+  · intro hcone
+    by_contra hb
+    obtain ⟨d, hd0, hd⟩ :=
+      exists_nonzero_mem_recessionCone_of_unbounded hCne hCclosed hCconv hb
+    rw [hcone, Set.mem_singleton_iff] at hd
+    exact hd0 hd

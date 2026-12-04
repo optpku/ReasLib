@@ -6,9 +6,12 @@ Authors: ReasBook Team
 
 module
 
+public import ReasLib.Algebra.Module.RelaxedIteration
 public import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
 public import ReasLib.Analysis.InnerProductSpace.Opial
+public import ReasLib.Analysis.Normed.AveragedMap
 public import ReasLib.Analysis.Normed.Fejer
+import ReasLib.Analysis.Convex.WeakClosed
 import ReasLib.Analysis.InnerProductSpace.Demiclosed
 import ReasLib.Analysis.InnerProductSpace.Fejer
 import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
@@ -20,6 +23,7 @@ public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -830,7 +834,7 @@ variable {D : Set H}
 -- `D` keeps the step inside `D`.
 /-- The Krasnosel'skii-Mann step stays in a convex set when the
 relaxation parameter lies in `[0, 1]`. -/
-private theorem convexOrbit_step_mem
+theorem convexOrbit_step_mem
     (hD_convex : Convex ℝ D) (T : D → D) (relax : ℕ → ℝ)
     (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1) (x : D) (n : ℕ) :
     (1 - relax n) • (x : H) + relax n • (T x : H) ∈ D := by
@@ -1087,9 +1091,10 @@ private theorem convexOrbit_sqdist_add_weighted_sum_le
       rw [Finset.sum_range_succ]
       nlinarith [ih, hstep]
 
-/-- Every weighted partial sum of squared residuals is bounded by the
-initial squared distance to a fixed point. -/
-private theorem convexOrbit_weighted_residual_sum_le
+/-- For a nonexpansive self-map of a convex set with relaxation parameters in `[0, 1]`,
+each partial sum of squared residuals weighted by `λₙ (1 - λₙ)` is bounded by the
+initial squared distance to any fixed point. -/
+theorem convexOrbit_weighted_residual_sum_le
     (hD_convex : Convex ℝ D) (T : D → D) (hT : LipschitzWith 1 T)
     (relax : ℕ → ℝ) (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1) (x₀ : D)
     (y : fixedPoints T) (N : ℕ) :
@@ -1109,7 +1114,7 @@ private theorem convexOrbit_weighted_residual_sum_le
 
 /-- For a nonexpansive map and relaxation in `[0, 1]`, the Krasnosel'skii-Mann residual norm
 at the next iterate is bounded by the current residual norm. -/
-private theorem convexOrbit_residual_norm_step_le
+theorem convexOrbit_residual_norm_step_le
     (hD_convex : Convex ℝ D) (T : D → D) (hT : LipschitzWith 1 T)
     (relax : ℕ → ℝ) (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1) (x₀ : D) (n : ℕ) :
     ‖(T (convexOrbit hD_convex T relax hrelax x₀ (n + 1)) : H) -
@@ -1257,6 +1262,75 @@ theorem convexOrbit_residual_tendsto_zero
     exact hlim'
   -- Norm convergence of the residuals is equivalent to strong convergence to `0`.
   simpa [residual] using (tendsto_zero_iff_norm_tendsto_zero).mpr hnorm
+
+/-- Every weak subsequential limit of the Krasnosel'skii-Mann orbit in a closed convex
+set belongs to that set. -/
+private theorem convexOrbit_weak_subseq_limit_mem_domain
+    (hD_closed : IsClosed D) (hD_convex : Convex ℝ D) (T : D → D)
+    (relax : ℕ → ℝ) (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1) (x₀ : D)
+    {z : H}
+    (hz : HasSubsequenceTendstoTo
+      (fun n ↦ toWeakSpace ℝ H (convexOrbit hD_convex T relax hrelax x₀ n : H))
+      (toWeakSpace ℝ H z)) :
+    z ∈ D :=
+  hD_closed.mem_of_weak_subseq_tendsto hD_convex
+    (fun n ↦ (convexOrbit hD_convex T relax hrelax x₀ n).2) hz
+
+variable [CompleteSpace H]
+
+/-- For a nonexpansive self-map of a closed convex set with a fixed point, every weak
+subsequential limit of the Krasnosel'skii-Mann orbit belongs to the ambient image of the
+fixed-point set when the admissible relaxation weights have divergent partial sums. -/
+private theorem convexOrbit_weak_subseq_limit_mem_fixedPoints_image
+    (hD_closed : IsClosed D) (hD_convex : Convex ℝ D) (T : D → D)
+    (hT : LipschitzWith 1 T) (hfix : (fixedPoints T).Nonempty)
+    (relax : ℕ → ℝ) (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1)
+    (hdiv :
+      Tendsto (fun N ↦ ∑ n ∈ Finset.range N, relax n * (1 - relax n)) atTop atTop)
+    (x₀ : D) {z : H}
+    (hz : HasSubsequenceTendstoTo
+      (fun n ↦ toWeakSpace ℝ H (convexOrbit hD_convex T relax hrelax x₀ n : H))
+      (toWeakSpace ℝ H z)) :
+    z ∈ Subtype.val '' fixedPoints T := by
+  obtain ⟨φ, hφ, hφz⟩ := hz.exists_subseq_tendsto
+  let zD : D := ⟨z, convexOrbit_weak_subseq_limit_mem_domain hD_closed hD_convex T
+    relax hrelax x₀ hz⟩
+  let xSub : ℕ → D := fun n ↦ convexOrbit hD_convex T relax hrelax x₀ (φ n)
+  have hT_ambient : LipschitzWith 1 (fun x : D ↦ (T x : H)) := by
+    refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
+    simpa only [Subtype.dist_eq] using hT.dist_le_mul x y
+  have hweak : Tendsto (fun n ↦ toWeakSpace ℝ H (xSub n : H)) atTop
+      (𝓝 (toWeakSpace ℝ H (zD : H))) := hφz
+  have hres := convexOrbit_residual_tendsto_zero hD_convex T hT hfix relax hrelax hdiv x₀
+  have hres_sub : Tendsto (fun n ↦ (xSub n : H) - (T (xSub n) : H)) atTop
+      (𝓝 (0 : H)) := by
+    simpa only [Function.comp_def, neg_sub, neg_zero, xSub] using
+      (hres.comp hφ.tendsto_atTop).neg
+  have hfixed : (T zD : H) = (zD : H) :=
+    hT_ambient.fixedPoint_of_weak_tendsto_of_residual_tendsto_zero hweak hres_sub
+  exact ⟨zD, Function.mem_fixedPoints_iff.mpr (Subtype.ext hfixed), rfl⟩
+
+/-- In a real Hilbert space, the Krasnosel'skii-Mann orbit of a nonexpansive self-map
+of a closed convex set with a fixed point converges weakly to a fixed point if
+`λₙ ∈ [0, 1]` and the partial sums of `λₙ (1 - λₙ)` diverge to infinity. -/
+theorem convexOrbit_tendsto_weakly_to_fixedPoint
+    (hD_closed : IsClosed D) (hD_convex : Convex ℝ D) (T : D → D) (hT : LipschitzWith 1 T)
+    (hfix : (fixedPoints T).Nonempty)
+    (relax : ℕ → ℝ) (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1)
+    (hdiv :
+      Tendsto (fun N ↦ ∑ n ∈ Finset.range N, relax n * (1 - relax n)) atTop atTop)
+    (x₀ : D) :
+    ∃ z ∈ fixedPoints T,
+      Tendsto
+        (fun n ↦ toWeakSpace ℝ H (convexOrbit hD_convex T relax hrelax x₀ n : H))
+        atTop (𝓝 (toWeakSpace ℝ H (z : H))) := by
+  have hfejer := convexOrbit_fejerMonotone hD_convex T hT relax hrelax x₀
+  obtain ⟨_, ⟨z, hz, rfl⟩, hweak⟩ :=
+    IsFejerMonotoneWithRespectTo.exists_tendsto_weakly_of_cluster_mem
+      (hfix.image Subtype.val) (fun n ↦ (convexOrbit hD_convex T relax hrelax x₀ n : H))
+      hfejer (fun _ ↦ convexOrbit_weak_subseq_limit_mem_fixedPoints_image
+        hD_closed hD_convex T hT hfix relax hrelax hdiv x₀)
+  exact ⟨z, hz, hweak⟩
 
 end
 
@@ -1634,6 +1708,307 @@ theorem relaxedOrbit_tendsto_weakly_to_fixedPoint_of_firm
   -- The weak convergence criterion applies once Fejér monotonicity and the cluster-point criterion hold.
   exact IsFejerMonotoneWithRespectTo.exists_tendsto_weakly_of_cluster_mem
     hfix (relaxedOperatorIteration (fun _ ↦ T) relax x0) hfejer hcluster
+
+end
+
+section
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+variable {α : ℝ} {T : H → H}
+variable (hT : Averaged α T)
+variable (lam : ℕ → ℝ) (hlam : ∀ n, lam n ∈ Set.Icc (0 : ℝ) (1 / α))
+
+/-- The affine companion of `T` is `x ↦ (1 - 1 / α) • x + (1 / α) • T x`. -/
+private noncomputable def averagedCompanion (α : ℝ) (T : H → H) : H → H :=
+  fun x ↦ (1 - 1 / α) • x + (1 / α) • T x
+
+/-- The affine companion acts on the subtype of points in the whole space. -/
+private noncomputable def averagedCompanionSelfMap
+    (α : ℝ) (T : H → H) : {x : H // x ∈ (Set.univ : Set H)} → {x : H // x ∈ (Set.univ : Set H)} :=
+  fun x ↦ ⟨averagedCompanion α T x, by simp⟩
+
+/-- The companion relaxation at index `n` is `α * lam n`. -/
+private noncomputable def scaledRelaxation (α : ℝ) (lam : ℕ → ℝ) : ℕ → ℝ :=
+  fun n ↦ α * lam n
+
+/-- The affine companion of an averaged map is nonexpansive on the whole-space subtype. -/
+private theorem averagedCompanionSelfMap_lipschitz
+    (hT : Averaged α T) :
+    LipschitzWith 1 (averagedCompanionSelfMap α T) := by
+  have hα := AveragedWith.mem_Ioo (averaged_iff_averagedWith_univ.mp hT)
+  have hR : LipschitzWith 1 (fun x : (Set.univ : Set H) ↦ averagedCompanion α T x) :=
+    (averagedWith_iff_lipschitz_transform hα).mp (averaged_iff_averagedWith_univ.mp hT)
+  exact hR.subtype_mk (fun x ↦ Set.mem_univ (averagedCompanion α T x))
+
+/-- Multiplying the affine companion displacement by nonzero `α` gives the original
+residual `T x - x`. -/
+private theorem smul_sub_averagedCompanion_eq_residual
+    (hα0 : α ≠ 0) (x : H) :
+    α • (averagedCompanion α T x - x) = T x - x := by
+  -- Expanding the companion shows that the only remaining scalar on `x` is `-1`.
+  dsimp [averagedCompanion]
+  rw [smul_sub, smul_add, smul_smul, smul_smul]
+  have hleft : α * (1 - 1 / α) = α - 1 := by
+    field_simp [hα0]
+  have hright : α * (1 / α) = 1 := by
+    field_simp [hα0]
+  rw [hleft, hright, one_smul]
+  have hx : (α - 1) • x + -(α • x) = -x := by
+    have hcoef : (α - 1) • x + -(α • x) = ((α - 1) + -α) • x := by
+      simpa [neg_smul] using (add_smul (α - 1) (-α) x).symm
+    rw [hcoef]
+    ring_nf
+    simp
+  rw [sub_eq_add_neg, add_assoc, add_left_comm ((α - 1) • x)]
+  rw [hx]
+  simp [sub_eq_add_neg]
+
+/-- For nonzero `α`, the affine companion fixes exactly the points fixed by `T`. -/
+private theorem averagedCompanion_eq_self_iff
+    (hα0 : α ≠ 0) (x : H) :
+    averagedCompanion α T x = x ↔ T x = x := by
+  constructor
+  · intro hx
+    -- The residual identity turns a fixed point of the companion into a zero residual for `T`.
+    have hres : T x - x = α • (averagedCompanion α T x - x) := by
+      symm
+      exact smul_sub_averagedCompanion_eq_residual (α := α) (T := T) hα0 x
+    rw [hx, sub_self, smul_zero] at hres
+    simpa [sub_eq_zero] using hres
+  · intro hx
+    -- Substituting `T x = x` collapses the affine combination back to `x`.
+    calc
+      averagedCompanion α T x = (1 - 1 / α) • x + (1 / α) • x := by
+        dsimp [averagedCompanion]
+        rw [hx]
+      _ = ((1 - 1 / α) + 1 / α) • x := by rw [← add_smul]
+      _ = x := by ring_nf; simp
+
+/-- Scaling a relaxation in `[0, 1 / α]` by the averaging parameter gives a weight in `[0, 1]`. -/
+private theorem scaledRelaxation_mem_Icc
+    (α : ℝ) (lam : ℕ → ℝ)
+    (hT : Averaged α T)
+    (hlam : ∀ n, lam n ∈ Set.Icc (0 : ℝ) (1 / α)) :
+    ∀ n, scaledRelaxation α lam n ∈ Set.Icc (0 : ℝ) 1 := by
+  have hα : α ∈ Set.Ioo (0 : ℝ) 1 := AveragedWith.mem_Ioo (averaged_iff_averagedWith_univ.mp hT)
+  intro n
+  rcases hlam n with ⟨hlnonneg, hlupper⟩
+  constructor
+  · -- Positivity of `α` keeps the rescaled parameter nonnegative.
+    simpa [scaledRelaxation] using mul_nonneg hα.1.le hlnonneg
+  · -- The upper bound `λₙ ≤ 1 / α` becomes `α λₙ ≤ 1`.
+    have hbound : α * lam n ≤ α * (1 / α) := by
+      exact mul_le_mul_of_nonneg_left hlupper hα.1.le
+    have hinv : α * (1 / α) = 1 := by
+      field_simp [ne_of_gt hα.1]
+    calc
+      scaledRelaxation α lam n = α * lam n := rfl
+      _ ≤ α * (1 / α) := hbound
+      _ = 1 := hinv
+
+/-- The ambient image of the companion fixed-point set equals the fixed-point set of `T`. -/
+private theorem image_fixedPoints_averagedCompanionSelfMap_eq
+    (hT : Averaged α T) :
+    Subtype.val '' fixedPoints (averagedCompanionSelfMap α T) = fixedPoints T := by
+  have hα0 : α ≠ 0 := ne_of_gt (AveragedWith.mem_Ioo (averaged_iff_averagedWith_univ.mp hT)).1
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    rw [Function.mem_fixedPoints_iff] at hx
+    rw [Function.mem_fixedPoints_iff]
+    -- Taking subtype values identifies the fixed-point equation with the ambient companion one.
+    exact (averagedCompanion_eq_self_iff (α := α) (T := T) hα0 x).mp (congrArg Subtype.val hx)
+  · intro hy
+    rw [Function.mem_fixedPoints_iff] at hy
+    refine ⟨⟨y, Set.mem_univ y⟩, ?_, rfl⟩
+    rw [Function.mem_fixedPoints_iff]
+    -- The converse direction repackages an ambient fixed point as a subtype fixed point.
+    apply Subtype.ext
+    exact (averagedCompanion_eq_self_iff (α := α) (T := T) hα0 y).mpr hy
+
+/-- For `μₙ = α λₙ`, divergence of the partial sums of `λₙ (1 - α λₙ)`
+implies divergence of those of `μₙ (1 - μₙ)`. -/
+private theorem scaledRelaxation_divergence
+    (hT : Averaged α T)
+    (hdiv :
+      Tendsto
+        (fun N ↦ Finset.sum (Finset.range N) (fun n ↦ lam n * (1 - α * lam n)))
+        atTop atTop) :
+    Tendsto
+      (fun N ↦
+        Finset.sum (Finset.range N)
+          (fun n ↦ scaledRelaxation α lam n * (1 - scaledRelaxation α lam n)))
+      atTop atTop := by
+  have hα : 0 < α := (AveragedWith.mem_Ioo (averaged_iff_averagedWith_univ.mp hT)).1
+  -- Each rescaled partial sum is just `α` times the original one.
+  convert Tendsto.const_mul_atTop hα hdiv using 1
+  ext N
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl ?_
+  intro n hn
+  simp [scaledRelaxation]
+  ring
+
+/-- The relaxed orbit of `T` agrees with the ambient orbit of its affine companion
+with weights `α * lam n`. -/
+private theorem relaxedOrbit_eq_convexOrbit_averaged
+    (x₀ : H) :
+    _root_.relaxedOperatorIteration (fun _ ↦ T) lam x₀ =
+      fun n ↦
+        (convexOrbit convex_univ
+          (averagedCompanionSelfMap α T) (scaledRelaxation α lam)
+          (scaledRelaxation_mem_Icc α lam hT hlam) ⟨x₀, by simp⟩ n : H) := by
+  have hα0 : α ≠ 0 := ne_of_gt (AveragedWith.mem_Ioo (averaged_iff_averagedWith_univ.mp hT)).1
+  let x₀u : {x : H // x ∈ (Set.univ : Set H)} := ⟨x₀, Set.mem_univ x₀⟩
+  funext n
+  induction n with
+  | zero =>
+      -- Both recursions start from the same initial point.
+      rw [_root_.relaxedOperatorIteration_zero, convexOrbit_zero]
+  | succ n ihn =>
+      rw [_root_.relaxedOperatorIteration_succ, convexOrbit_succ]
+      dsimp only
+      rw [ihn]
+      congr 1
+      let xₙ : H :=
+        (convexOrbit convex_univ
+          (averagedCompanionSelfMap α T) (scaledRelaxation α lam)
+          (scaledRelaxation_mem_Icc α lam hT hlam) x₀u n : H)
+      change
+        lam n • (T xₙ - xₙ) =
+          scaledRelaxation α lam n • (averagedCompanion α T xₙ - xₙ)
+      calc
+        lam n • (T xₙ - xₙ) = lam n • (α • (averagedCompanion α T xₙ - xₙ)) := by
+          rw [smul_sub_averagedCompanion_eq_residual (α := α) (T := T) hα0 xₙ]
+        _ = scaledRelaxation α lam n • (averagedCompanion α T xₙ - xₙ) := by
+          simp [scaledRelaxation, smul_smul, mul_comm]
+
+include hT hlam
+
+/-- For an `α`-averaged self-map of a real inner product space and relaxation parameters
+`λₙ ∈ [0, 1 / α]`, the relaxed iteration `xₙ₊₁ = xₙ + λₙ • (T xₙ - xₙ)` is Fejér
+monotone with respect to the fixed-point set of `T`. -/
+theorem relaxedOrbit_fejerMonotone_of_averaged
+    (x₀ : H) :
+    IsFejerMonotoneWithRespectTo
+      (_root_.relaxedOperatorIteration (fun _ ↦ T) lam x₀) (fixedPoints T) := by
+  let x₀u : {x : H // x ∈ (Set.univ : Set H)} := ⟨x₀, Set.mem_univ x₀⟩
+  let KM : ℕ → {x : H // x ∈ (Set.univ : Set H)} :=
+    convexOrbit convex_univ
+      (averagedCompanionSelfMap α T) (scaledRelaxation α lam)
+      (scaledRelaxation_mem_Icc α lam hT hlam) x₀u
+  have hKM :=
+    convexOrbit_fejerMonotone convex_univ
+      (averagedCompanionSelfMap α T) (averagedCompanionSelfMap_lipschitz (α := α) (T := T) hT)
+      (scaledRelaxation α lam) (scaledRelaxation_mem_Icc α lam hT hlam) x₀u
+  have hFejKM :
+      IsFejerMonotoneWithRespectTo (fun n ↦ (KM n : H)) (fixedPoints T) := by
+    simpa [KM, image_fixedPoints_averagedCompanionSelfMap_eq (α := α) (T := T) hT] using hKM
+  simpa [KM, relaxedOrbit_eq_convexOrbit_averaged
+      (hT := hT) (lam := lam) (hlam := hlam) x₀] using hFejKM
+
+/-- For an `α`-averaged self-map `T` of a real inner product space with a fixed point,
+the relaxed residuals `T xₙ - xₙ` converge in norm to zero if `λₙ ∈ [0, 1 / α]`
+and the partial sums of `λₙ (1 - α λₙ)` diverge to infinity. -/
+theorem relaxedOrbit_residual_tendsto_zero_of_averaged
+    (hFix : (fixedPoints T).Nonempty)
+    (hdiv :
+      Tendsto
+        (fun N ↦ Finset.sum (Finset.range N) (fun n ↦ lam n * (1 - α * lam n)))
+        atTop atTop)
+    (x₀ : H) :
+    Tendsto
+      (fun n ↦
+        T (_root_.relaxedOperatorIteration (fun _ ↦ T) lam x₀ n) -
+          _root_.relaxedOperatorIteration (fun _ ↦ T) lam x₀ n)
+      atTop (𝓝 (0 : H)) := by
+  let x₀u : {x : H // x ∈ (Set.univ : Set H)} := ⟨x₀, Set.mem_univ x₀⟩
+  have hα0 : α ≠ 0 := ne_of_gt (AveragedWith.mem_Ioo (averaged_iff_averagedWith_univ.mp hT)).1
+  rcases hFix with ⟨z, hz⟩
+  have hzComp : ⟨z, Set.mem_univ z⟩ ∈ fixedPoints (averagedCompanionSelfMap α T) := by
+    rw [Function.mem_fixedPoints_iff]
+    apply Subtype.ext
+    rw [Function.mem_fixedPoints_iff] at hz
+    exact (averagedCompanion_eq_self_iff (α := α) (T := T) hα0 z).mpr hz
+  have hKM :=
+    convexOrbit_residual_tendsto_zero convex_univ
+      (averagedCompanionSelfMap α T) (averagedCompanionSelfMap_lipschitz (α := α) (T := T) hT)
+      ⟨⟨z, Set.mem_univ z⟩, hzComp⟩
+      (scaledRelaxation α lam) (scaledRelaxation_mem_Icc α lam hT hlam)
+      (scaledRelaxation_divergence (α := α) (lam := lam) hT hdiv) x₀u
+  let KM : ℕ → {x : H // x ∈ (Set.univ : Set H)} :=
+    convexOrbit convex_univ
+      (averagedCompanionSelfMap α T) (scaledRelaxation α lam)
+      (scaledRelaxation_mem_Icc α lam hT hlam) x₀u
+  have hScaled :
+      Tendsto
+        (fun n ↦
+          α • (((averagedCompanionSelfMap α T) (KM n) : H) - (KM n : H)))
+        atTop (𝓝 (0 : H)) := by
+    simpa [KM] using hKM.const_smul α
+  have hResidualKM :
+      Tendsto (fun n ↦ T (KM n : H) - (KM n : H)) atTop (𝓝 (0 : H)) := by
+    simpa [KM, averagedCompanionSelfMap,
+      smul_sub_averagedCompanion_eq_residual (α := α) (T := T) hα0] using hScaled
+  simpa [KM, relaxedOrbit_eq_convexOrbit_averaged
+      (hT := hT) (lam := lam) (hlam := hlam) x₀] using hResidualKM
+
+omit hT hlam
+
+end
+
+section
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+variable {α : ℝ} {T : H → H}
+variable (hT : Averaged α T)
+variable (lam : ℕ → ℝ) (hlam : ∀ n, lam n ∈ Set.Icc (0 : ℝ) (1 / α))
+
+include hT hlam
+
+/-- In a real Hilbert space, the full relaxed orbit of an `α`-averaged self-map `T`
+with a fixed point converges weakly to a fixed point of `T` if `λₙ ∈ [0, 1 / α]`
+and the partial sums of `λₙ (1 - α λₙ)` diverge to infinity. -/
+theorem relaxedOrbit_tendsto_weakly_to_fixedPoint_of_averaged
+    (hFix : (fixedPoints T).Nonempty)
+    (hdiv :
+      Tendsto
+        (fun N ↦ Finset.sum (Finset.range N) (fun n ↦ lam n * (1 - α * lam n)))
+        atTop atTop)
+    (x₀ : H) :
+    ∃ z ∈ fixedPoints T,
+      Tendsto
+        (fun n ↦ toWeakSpace ℝ H (_root_.relaxedOperatorIteration (fun _ ↦ T) lam x₀ n))
+        atTop (𝓝 (toWeakSpace ℝ H z)) := by
+  let x₀u : {x : H // x ∈ (Set.univ : Set H)} := ⟨x₀, Set.mem_univ x₀⟩
+  have hα0 : α ≠ 0 := ne_of_gt (AveragedWith.mem_Ioo (averaged_iff_averagedWith_univ.mp hT)).1
+  rcases hFix with ⟨z, hz⟩
+  let KM : ℕ → {x : H // x ∈ (Set.univ : Set H)} :=
+    convexOrbit convex_univ
+      (averagedCompanionSelfMap α T) (scaledRelaxation α lam)
+      (scaledRelaxation_mem_Icc α lam hT hlam) x₀u
+  have hzComp : ⟨z, Set.mem_univ z⟩ ∈ fixedPoints (averagedCompanionSelfMap α T) := by
+    rw [Function.mem_fixedPoints_iff]
+    apply Subtype.ext
+    rw [Function.mem_fixedPoints_iff] at hz
+    exact (averagedCompanion_eq_self_iff (α := α) (T := T) hα0 z).mpr hz
+  rcases
+      convexOrbit_tendsto_weakly_to_fixedPoint isClosed_univ convex_univ
+        (averagedCompanionSelfMap α T) (averagedCompanionSelfMap_lipschitz (α := α) (T := T) hT)
+        ⟨⟨z, Set.mem_univ z⟩, hzComp⟩
+        (scaledRelaxation α lam) (scaledRelaxation_mem_Icc α lam hT hlam)
+        (scaledRelaxation_divergence (α := α) (lam := lam) hT hdiv) x₀u
+    with ⟨w, hw, hlim⟩
+  have hwT : (w : H) ∈ fixedPoints T := by
+    rw [Function.mem_fixedPoints_iff]
+    rw [Function.mem_fixedPoints_iff] at hw
+    exact (averagedCompanion_eq_self_iff (α := α) (T := T) hα0 (w : H)).mp
+      (congrArg Subtype.val hw)
+  refine ⟨w, hwT, ?_⟩
+  simpa [KM, relaxedOrbit_eq_convexOrbit_averaged
+      (hT := hT) (lam := lam) (hlam := hlam) x₀] using hlim
+
+omit hT hlam
 
 end
 
