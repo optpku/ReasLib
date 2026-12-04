@@ -155,11 +155,11 @@ private lemma labelSubgraph_isMatching_of_lineGraphColoring {K : Type*} (C : G.l
       · change v ∈ s(v, w)
         simp [hadj.ne]
     have hk₀ : C e₀ = k := by
-      rw [labelSubgraph_adj_iff] at hw₀
+      rw [labelSubgraph_adj_iff (fun e : G.edgeSet ↦ C e)] at hw₀
       rcases hw₀ with ⟨_, hk₀⟩
       exact hk₀
     have hk : C e = k := by
-      rw [labelSubgraph_adj_iff] at hw
+      rw [labelSubgraph_adj_iff (fun e : G.edgeSet ↦ C e)] at hw
       rcases hw with ⟨_, hk⟩
       exact hk
     exact False.elim ((C.valid hLine) (hk₀.trans hk.symm))

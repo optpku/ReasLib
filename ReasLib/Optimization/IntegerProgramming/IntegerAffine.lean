@@ -43,7 +43,8 @@ translation vector. -/
 theorem ofIntegerMatrix_apply {d : ℕ} (c : Fin d → ℤ) (M : Matrix (Fin d) (Fin d) ℤ)
     (x : Fin d → ℝ) :
     ofIntegerMatrix c M x = (fun i j ↦ (M i j : ℝ)) *ᵥ x + (fun i ↦ (c i : ℝ)) := by
-  simp [ofIntegerMatrix, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
+  simp [ofIntegerMatrix]
+  rfl
 
 /-- In two coordinates, each output is the sum of the two matrix-entry products and the
 corresponding translation coordinate. -/

@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Analysis.Calculus.Gateaux.LineDeriv
 public import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr

@@ -7,6 +7,7 @@ Authors: Chenyi Li, Wanli Ma, Zichen Wang
 module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 

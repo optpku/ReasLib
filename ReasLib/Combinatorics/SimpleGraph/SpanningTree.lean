@@ -52,7 +52,10 @@ theorem IsTreeOnAmbient.card_edgeSet_add_one_eq_card_verts [Finite V] {T : G.Sub
 private theorem coe_induce_eq_spanningCoe_induce (T : G.Subgraph) (S : Set V) :
     (T.induce S).coe = T.spanningCoe.induce S := by
   ext u v
-  simp [Subgraph.spanningCoe]
+  have hu : (u : V) ∈ S := by simpa only [Subgraph.induce_verts] using u.property
+  have hv : (v : V) ∈ S := by simpa only [Subgraph.induce_verts] using v.property
+  simp [Subgraph.spanningCoe, SimpleGraph.induce, hu, hv]
+  rfl
 
 /-- Inducing a subgraph or inducing its spanning coercion gives the same
 edge cardinality. -/
