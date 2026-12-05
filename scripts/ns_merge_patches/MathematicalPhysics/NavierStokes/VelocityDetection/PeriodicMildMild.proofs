@@ -11,3 +11,5 @@
       exact congrArg (heat ν s) (extend_shortCurve hS hT hST g hr).symm
     · exact ReasLib.integral_timeLag_congr t.property.2 fun s _ hr =>
         (short_driftKernel hS hT hST W (evolution hT hν W g) ν s hr).symm
+50:77-58	integrableOn_source	ReasLib.integrableOn_timeLag (K := fun s J => heat ν s J)
+    (continuous_heat_joint (a := a) ν) (continuous_extend hT g) 0 t t

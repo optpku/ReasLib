@@ -108,4 +108,14 @@ theorem duhamelIntegral_congr_of_nonneg {X E : Type*}
   rw [uIcc_of_le ht] at hr
   exact h (t - r) (sub_nonneg.mpr hr.2) (F r)
 
+/-- A jointly continuous time-lag kernel applied to a continuous forcing
+curve is integrable over a bounded half-open interval. -/
+theorem integrableOn_timeLag {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] {K : ℝ → X → E} {F : ℝ → X}
+    (hK : Continuous (uncurry K)) (hF : Continuous F) (a b t : ℝ) :
+    IntegrableOn (fun s => K s (F (t - s))) (Ioc a b) := by
+  have hp : Continuous (fun s : ℝ => (s, F (t - s))) :=
+    continuous_id.prodMk (hF.comp (continuous_const.sub continuous_id))
+  exact (hK.comp hp).integrableOn_Ioc
+
 end ReasLib

@@ -49,15 +49,9 @@ def lowerCurve (hab : a ≤ b) (q : TimeCurve T b) : TimeCurve T a :=
     extend hT (lowerCurve hab q) r = restrict hab (extend hT q r) := rfl
 
 theorem integrableOn_source (hT : 0 ≤ T) (g : TimeCurve T a) (ν t : ℝ) :
-    IntegrableOn (fun s => heat ν s (extend hT g (t - s))) (Ioc (0 : ℝ) t) := by
-  have hc : Continuous (fun s : ℝ => heat ν s (extend hT g (t - s))) :=
-    by
-      change Continuous ((fun p : ℝ × E a => heat ν p.1 p.2) ∘
-        (fun s : ℝ => (s, extend hT g (t - s))))
-      apply Continuous.comp
-      · exact continuous_heat_joint (a := a) ν
-      · exact continuous_id.prodMk ((continuous_extend hT g).comp (continuous_const.sub continuous_id))
-  exact hc.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+    IntegrableOn (fun s => heat ν s (extend hT g (t - s))) (Ioc (0 : ℝ) t) :=
+  ReasLib.integrableOn_timeLag (K := fun s J => heat ν s J)
+    (continuous_heat_joint (a := a) ν) (continuous_extend hT g) 0 t t
 
 theorem integrableOn_drift (hT : 0 ≤ T) (hν : 0 < ν)
     (W : Fin 2 → TimeCurve T a) (q : TimeCurve T a) {t : ℝ} (ht : t ∈ Icc 0 T) :
