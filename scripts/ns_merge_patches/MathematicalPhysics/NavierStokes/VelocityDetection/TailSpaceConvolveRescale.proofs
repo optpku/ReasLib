@@ -1,0 +1,5 @@
+bfb8817a4e7be68f77d1c665ce8d25ea52c6c39cacec920fa3bfba7089b7f630 ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.GaussianMoment
+19:63-27	convolve_rescale	by
+    change (∫ X, rescale k r X • translate ((-1 : ℝ) • X) J) = _
+    simpa only [neg_one_smul, average] using
+      ReasLib.integral_rescale_smul k (fun X => translate X J) hr

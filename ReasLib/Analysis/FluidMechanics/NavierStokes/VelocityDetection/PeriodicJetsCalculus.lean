@@ -2,6 +2,7 @@
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.SmoothExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicJets
 import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.GaussianMoment
 
 namespace OAI
 
@@ -290,15 +291,11 @@ open HeatKernels
 
 theorem convolve_rescale {n a : ℕ} {k : Coord n → ℝ} (hk : Integrable k)
     {r : ℝ} (hr : 0 < r) (J : compatibleJets n a) :
-    convolve (integrable_rescale hk hr) J = average k (-r) J := by
-  have hh := Measure.integral_comp_smul_of_nonneg volume
-    (fun X : Coord n => k (r⁻¹ • X) • translate (-X) J) r (hR := hr.le)
-  simp only [Coord, Module.finrank_pi, Fintype.card_fin, inv_smul_smul₀ hr.ne',
-    ← neg_smul] at hh
-  change (∫ X, rescale k r X • translate ((-1 : ℝ) • X) J) = _
-  simp only [rescale, neg_one_smul, mul_smul]
-  rw [integral_smul]
-  exact hh.symm
+    convolve (integrable_rescale hk hr) J = average k (-r) J :=
+  by
+    change (∫ X, rescale k r X • translate ((-1 : ℝ) • X) J) = _
+    simpa only [neg_one_smul, average] using
+      ReasLib.integral_rescale_smul k (fun X => translate X J) hr
 
 def heat {a : ℕ} (ν t : ℝ) : compatibleJets 2 a →L[ℝ] compatibleJets 2 a :=
   averageL (integrable_normal 2) (-Real.sqrt (2 * ν * t))

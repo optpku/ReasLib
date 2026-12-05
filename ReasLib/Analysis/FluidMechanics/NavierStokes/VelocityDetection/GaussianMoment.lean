@@ -2,6 +2,7 @@
 in openai/math, revision adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.Calculus.DirectionalMoment
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.HeatKernelsNormalEqKernel
+import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.HeatKernelsContDiffKernel
 
 /-! # Gaussian first moments against differentiable test functions -/
 
@@ -25,5 +26,17 @@ theorem integral_momentKernel_mul {u du : Coord 2 → ℝ} {s : ℝ} {i : Fin 2}
   have htest (y : Coord 2) : fderiv ℝ u y (Pi.single i 1) = s * du y := by
     rw [← partialD_eq_fderiv i hu, hdu]
   exact integral_moment_of_fderiv hg hu hgrad htest hm hn hd
+
+/-- A positive rescaling of a kernel can be transferred to the argument of
+a Banach-valued function under the integral. -/
+theorem integral_rescale_smul {n : ℕ} {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (k : Coord n → ℝ)
+    (u : Coord n → E) {r : ℝ} (hr : 0 < r) :
+    (∫ X, rescale k r X • u (-X)) = ∫ Y, k Y • u (-r • Y) := by
+  have h := Measure.integral_comp_smul_of_nonneg volume
+    (fun X : Coord n => k (r⁻¹ • X) • u (-X)) r (hR := hr.le)
+  simp only [Coord, Module.finrank_pi, Fintype.card_fin, inv_smul_smul₀ hr.ne',
+    ← neg_smul] at h
+  simpa only [rescale, mul_smul, integral_smul] using h.symm
 
 end ReasLib
