@@ -6,3 +6,9 @@ f5c6ba03281f72bc78fb0d04ba657c9a0a2508a1d8df878d1190521592a1e6d0 ReasLib.Analysi
           (by simpa using (norm_le_pi_norm J ⟨k.succ, Fin.cons i w⟩))
 82:80-96	gradient_tendstoUniformly	ReasLib.tendstoUniformly_of_norm_sub_bound (fun J X => gradient J k w X) n
     (fun u v X => gradient_sub u v k w X) (fun u X => norm_gradient_le u k w X) hF
+149:71-160	entry_eq_wordPartial	SpatialCalculus.coordinateJet_eq_wordPartial (@wordPartial n)
+    wordPartial_nil wordPartial_cons (fun k hk w X => realLift (entry J k hk w) X)
+    (fun k hk w i => funext fun X => (entry_partialD J k hk w i X).symm) k hk w
+164:66-176	contDiff_entry	SpatialCalculus.contDiff_of_coordinateJet (fun k hk w X => realLift (entry J k hk w) X)
+    (fun k hk w => (realLift (entry J k hk w)).continuous)
+    (fun k hk w X => entry_hasFDerivAt J k hk w X) r k hkr w

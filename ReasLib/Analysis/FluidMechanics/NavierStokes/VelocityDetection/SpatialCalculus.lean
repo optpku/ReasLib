@@ -12,6 +12,46 @@ open MeasureTheory
 abbrev partialD {n : ℕ} (i : Fin n) (f : Coord n → ℝ) : Coord n → ℝ :=
   spatialD i (fun _ => f) 0
 
+/-- A jet whose successive entries give the coordinate derivatives is determined by its value. -/
+theorem coordinateJet_eq_wordPartial {n a : ℕ}
+    (D : ∀ {k : ℕ}, (Fin k → Fin n) → (Coord n → ℝ) → Coord n → ℝ)
+    (hzero : ∀ (w : Fin 0 → Fin n) f, D w f = f)
+    (hcons : ∀ {k : ℕ} i (w : Fin k → Fin n) f,
+      D (Fin.cons i w) f = partialD i (D w f))
+    (J : ∀ k, k ≤ a → (Fin k → Fin n) → Coord n → ℝ)
+    (hstep : ∀ k (hk : k < a) w i,
+      J (k + 1) hk (Fin.cons i w) = partialD i (J k hk.le w))
+    (k : ℕ) (hk : k ≤ a) (w : Fin k → Fin n) :
+    J k hk w = D w (J 0 (Nat.zero_le a) Fin.elim0) := by
+  induction k with
+  | zero =>
+    have hw : w = Fin.elim0 := by ext i; exact Fin.elim0 i
+    subst w
+    rw [hzero]
+  | succ k ih =>
+    have hka : k < a := hk
+    rw [← Fin.cons_self_tail w, hcons, hstep k hka, ih hka.le (Fin.tail w)]
+
+/-- Continuous jet entries are as smooth as the number of remaining derivative levels. -/
+theorem contDiff_of_coordinateJet {n a : ℕ}
+    (J : ∀ k, k ≤ a → (Fin k → Fin n) → Coord n → ℝ)
+    (hc : ∀ k (hk : k ≤ a) w, Continuous (J k hk w))
+    (hd : ∀ k (hk : k < a) w X, HasFDerivAt (J k hk.le w)
+      (∑ i : Fin n, J (k + 1) hk (Fin.cons i w) X •
+        (ContinuousLinearMap.proj i : Coord n →L[ℝ] ℝ)) X)
+    (r k : ℕ) (hkr : k + r ≤ a) (w : Fin k → Fin n) :
+    ContDiff ℝ r (J k (by omega) w) := by
+  induction r generalizing k with
+  | zero => exact contDiff_zero.mpr (hc k (by omega) w)
+  | succ r ih =>
+    have hka : k < a := by omega
+    rw [Nat.cast_add, Nat.cast_one, contDiff_succ_iff_hasFDerivAt]
+    refine ⟨fun X => ∑ i : Fin n, J (k + 1) hka (Fin.cons i w) X •
+      (ContinuousLinearMap.proj i : Coord n →L[ℝ] ℝ), ?_, hd k hka w⟩
+    apply ContDiff.sum
+    intro i _
+    exact (ih (k + 1) (by omega) (Fin.cons i w)).smul contDiff_const
+
 theorem partialD_eq_fderiv {n : ℕ} (i : Fin n) {f : Coord n → ℝ}
     (hf : Differentiable ℝ f) (X : Coord n) :
     partialD i f X = fderiv ℝ f X (Pi.single i 1) := spatialD_eq_fderiv i 0 X (hf X)

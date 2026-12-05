@@ -125,34 +125,17 @@ theorem entry_partialD {n a : ℕ} (J : compatibleJets n a) (k : ℕ) (hk : k < 
 
 theorem entry_eq_wordPartial {n a : ℕ} (J : compatibleJets n a) (k : ℕ)
     (hk : k ≤ a) (w : Fin k → Fin n) :
-    (fun X => realLift (entry J k hk w) X) = wordPartial w (value J) := by
-  induction k with
-  | zero =>
-    have hw : w = Fin.elim0 := by ext x; exact Fin.elim0 x
-    subst w
-    rfl
-  | succ k ih =>
-    have hka : k < a := by omega
-    rw [← Fin.cons_self_tail w, wordPartial_cons]
-    rw [← ih hka.le (Fin.tail w)]
-    funext X
-    exact (entry_partialD J k hka (Fin.tail w) (w 0) X).symm
+    (fun X => realLift (entry J k hk w) X) = wordPartial w (value J) :=
+  SpatialCalculus.coordinateJet_eq_wordPartial (@wordPartial n)
+    wordPartial_nil wordPartial_cons (fun k hk w X => realLift (entry J k hk w) X)
+    (fun k hk w i => funext fun X => (entry_partialD J k hk w i X).symm) k hk w
 
 theorem contDiff_entry {n a : ℕ} (J : compatibleJets n a) (r k : ℕ)
     (hkr : k + r ≤ a) (w : Fin k → Fin n) :
-    ContDiff ℝ r (fun X => realLift (entry J k (by omega) w) X) := by
-  induction r generalizing k with
-  | zero =>
-    rw [Nat.cast_zero, contDiff_zero]
-    exact (realLift (entry J k (by omega) w)).continuous
-  | succ r ih =>
-    have hka : k < a := by omega
-    rw [Nat.cast_add, Nat.cast_one, contDiff_succ_iff_hasFDerivAt]
-    refine ⟨gradient J.val ⟨k, hka⟩ w, ?_, entry_hasFDerivAt J k hka w⟩
-    apply ContDiff.sum
-    intro i _
-    have hh := ih (k + 1) (by omega) (Fin.cons i w)
-    exact hh.smul contDiff_const
+    ContDiff ℝ r (fun X => realLift (entry J k (by omega) w) X) :=
+  SpatialCalculus.contDiff_of_coordinateJet (fun k hk w X => realLift (entry J k hk w) X)
+    (fun k hk w => (realLift (entry J k hk w)).continuous)
+    (fun k hk w X => entry_hasFDerivAt J k hk w X) r k hkr w
 
 theorem contDiff_value {n a : ℕ} (J : compatibleJets n a) : ContDiff ℝ a (value J) :=
   contDiff_entry J a 0 (by omega) Fin.elim0
