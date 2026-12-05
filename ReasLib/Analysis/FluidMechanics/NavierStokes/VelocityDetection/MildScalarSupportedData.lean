@@ -95,14 +95,13 @@ def finiteSolution {T : ℝ} (hT : 0 ≤ T) (a : ℕ) : TimeCurve T a :=
 
 theorem finiteSolution_agree {S T t : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T)
     (htS : t ∈ Icc 0 S) (htT : t ∈ Icc 0 T) (a : ℕ) :
-    finiteSolution hν W g hS a ⟨t,htS⟩ = finiteSolution hν W g hT a ⟨t,htT⟩ := by
-  rcases le_total S T with hST | hTS
-  · have hh := congrArg (fun q : TimeCurve S a => q ⟨t,htS⟩)
-      (short_finiteSolution hν W g hS hT hST a)
-    exact hh.symm
-  · have hh := congrArg (fun q : TimeCurve T a => q ⟨t,htT⟩)
-      (short_finiteSolution hν W g hT hS hTS a)
-    exact hh
+    finiteSolution hν W g hS a ⟨t,htS⟩ = finiteSolution hν W g hT a ⟨t,htT⟩ :=
+  by
+    apply ReasLib.value_eq_of_agree_on_shorter_interval
+      (fun _ hI r => finiteSolution hν W g hI a r) _ hS hT htS htT
+    intro A B hA hB hAB r hrA hrB
+    exact (congrArg (fun q : TimeCurve A a => q ⟨r, hrA⟩)
+      (short_finiteSolution hν W g hA hB hAB a)).symm
 
 def globalJets (a : ℕ) (t : ℝ) : E a :=
   finiteSolution hν W g (show 0 ≤ max t 0 + 1 by positivity) a

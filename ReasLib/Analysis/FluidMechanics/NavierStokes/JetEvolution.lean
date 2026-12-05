@@ -121,4 +121,17 @@ theorem smul_map_sum_smul {ι E F : Type*} [Fintype ι]
     c • L (∑ i, w i • v i) = ∑ i, (w i * c) • L (v i) := by
   simp only [map_sum, map_smul, Finset.smul_sum, smul_smul, mul_comm]
 
+/-- Agreement under restriction to a shorter interval implies agreement at
+each time in the intersection of two finite intervals. -/
+theorem value_eq_of_agree_on_shorter_interval {E : Type*}
+    (F : (T : ℝ) → 0 ≤ T → Icc 0 T → E)
+    (h : ∀ {S T} (hS : 0 ≤ S) (hT : 0 ≤ T), S ≤ T →
+      ∀ (t : ℝ) (htS : t ∈ Icc 0 S) (htT : t ∈ Icc 0 T),
+        F S hS ⟨t, htS⟩ = F T hT ⟨t, htT⟩)
+    {S T t : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T)
+    (htS : t ∈ Icc 0 S) (htT : t ∈ Icc 0 T) :
+    F S hS ⟨t, htS⟩ = F T hT ⟨t, htT⟩ :=
+  (le_total S T).elim (fun hST => h hS hT hST t htS htT)
+    (fun hTS => (h hT hS hTS t htT htS).symm)
+
 end ReasLib
