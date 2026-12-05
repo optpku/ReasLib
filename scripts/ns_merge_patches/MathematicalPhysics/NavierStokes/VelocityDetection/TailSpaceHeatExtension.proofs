@@ -15,4 +15,5 @@
 98:67-102	extendedDuhamel_eq	ReasLib.duhamelIntegral_congr_of_nonneg (K := heatExtension ν)
     (L := fun s J => heat ν s (restrict (by omega : a ≤ a + 2) J))
     (F := F) ht (fun s hs J => heatExtension_of_nonneg ν hs J)
-205:27-224	hasDerivAt_of_evaluations	ReasLib.hasDerivAt_of_separatingEvaluations evaluate value_injective hG hd t
+205:27-224	hasDerivAt_of_evaluations	ReasLib.hasDerivAt_of_separatingEvaluations (E := ↥(compatibleJets 2 a))
+    (evaluate (n := 2) (a := a)) value_injective hG hd t

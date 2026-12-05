@@ -176,7 +176,8 @@ theorem hasDerivAt_of_evaluations {a : ℕ} {F G : ℝ → compatibleJets 2 a}
     (hG : Continuous G)
     (hd : ∀ t X, HasDerivAt (fun s => value (F s) X) (value (G t) X) t) (t : ℝ) :
     HasDerivAt F (G t) t :=
-  ReasLib.hasDerivAt_of_separatingEvaluations evaluate value_injective hG hd t
+  ReasLib.hasDerivAt_of_separatingEvaluations (E := ↥(compatibleJets 2 a))
+    (evaluate (n := 2) (a := a)) value_injective hG hd t
 
 end VelocityDetection.TailSpace.Jets
 end

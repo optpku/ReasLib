@@ -67,6 +67,15 @@ theorem partialD_eq_of_hasFDerivAt_proj_sum {n : ℕ} {f : Coord n → ℝ}
   classical
   simp [ContinuousLinearMap.proj_apply, Pi.single_apply]
 
+/-- The derivative along a coordinate-space affine line is the Fréchet
+derivative applied to the line's direction. -/
+theorem hasDerivAt_comp_add_smul {n : ℕ} {f : Coord n → ℝ}
+    {L : Coord n →L[ℝ] ℝ} {X v : Coord n} {t : ℝ}
+    (h : HasFDerivAt f L (X + t • v)) :
+    HasDerivAt (fun r : ℝ => f (X + r • v)) (L v) t := by
+  simpa only [one_smul, Function.comp_def, id_eq] using
+    h.comp_hasDerivAt t (((hasDerivAt_id t).smul_const v).const_add X)
+
 theorem continuous_partialD {n : ℕ} (i : Fin n) {f : Coord n → ℝ}
     (hf : ContDiff ℝ 1 f) : Continuous (partialD i f) := by
   have heq : partialD i f = fun X => fderiv ℝ f X (Pi.single i 1) :=

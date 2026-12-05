@@ -14,16 +14,15 @@ open SpatialCalculus HeatKernels
 
 theorem hasDerivAt_translate {n a : ℕ} (J : compatibleJets n (a + 1)) (v : Coord n) (s : ℝ) :
     HasDerivAt (fun r : ℝ => translate (r • v) (restrict (Nat.le_succ a) J))
-      (translate (s • v) (directional v J)) s := by
-  apply hasDerivAt_of_values
-    ((continuous_translate (directional v J)).comp (continuous_id.smul continuous_const))
-  intro t X
-  change HasDerivAt (fun r => value J (X + r • v))
-    (value (directional v J) (X + t • v)) t
-  rw [value_directional]
-  have hh := (hasFDerivAt_value J (X + t • v)).comp_hasDerivAt t
-    (((hasDerivAt_id t).smul_const v).const_add X)
-  simpa only [one_smul, comp_def, id_eq] using hh
+      (translate (s • v) (directional v J)) s :=
+  by
+    apply hasDerivAt_of_values
+      ((continuous_translate (directional v J)).comp (continuous_id.smul continuous_const))
+    intro t X
+    change HasDerivAt (fun r => value J (X + r • v))
+      (value (directional v J) (X + t • v)) t
+    rw [value_directional]
+    exact SpatialCalculus.hasDerivAt_comp_add_smul (hasFDerivAt_value J (X + t • v))
 
 theorem partialD_scaled_value {a : ℕ} (J : compatibleJets 2 (a + 1))
     (X : Coord 2) (s : ℝ) (i : Fin 2) (Y : Coord 2) :

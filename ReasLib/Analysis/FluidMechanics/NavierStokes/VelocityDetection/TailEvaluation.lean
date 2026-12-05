@@ -27,7 +27,7 @@ theorem continuous_uncurry_value {a : ℕ} {J : ℝ → compatibleJets 2 a}
 theorem hasDerivAt_value_curve {a : ℕ} {J : ℝ → compatibleJets 2 a}
     {J' : compatibleJets 2 a} {t : ℝ} (hJ : HasDerivAt J J' t) (X : Coord 2) :
     HasDerivAt (fun r => value (J r) X) (value J' X) t :=
-  (evaluate X).hasFDerivAt.comp_hasDerivAt t hJ
+  (evaluate (n := 2) (a := a) X).hasFDerivAt.comp_hasDerivAt t hJ
 
 theorem contDiff_uncurry_value (a : ℕ) {J : ℝ → compatibleJets 2 a}
     (hJ : ContDiff ℝ a J) : ContDiff ℝ a (fun p : ℝ × Coord 2 => value (J p.1) p.2) :=

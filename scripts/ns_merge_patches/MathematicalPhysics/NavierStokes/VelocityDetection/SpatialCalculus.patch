@@ -41,7 +41,7 @@
 +    intro i _
 +    exact (ih (k + 1) (by omega) (Fin.cons i w)).smul contDiff_const
 +
-@@ -16,0 +57,11 @@
+@@ -16,0 +57,20 @@
 +
 +/-- If the Fréchet derivative is expressed as a sum of coordinate projections,
 +the `i`th partial derivative is its `i`th coefficient. -/
@@ -53,3 +53,12 @@
 +  rw [spatialD_eq_fderiv (q := fun _ => f) i 0 X hf.differentiableAt, hf.fderiv]
 +  classical
 +  simp [ContinuousLinearMap.proj_apply, Pi.single_apply]
++
++/-- The derivative along a coordinate-space affine line is the Fréchet
++derivative applied to the line's direction. -/
++theorem hasDerivAt_comp_add_smul {n : ℕ} {f : Coord n → ℝ}
++    {L : Coord n →L[ℝ] ℝ} {X v : Coord n} {t : ℝ}
++    (h : HasFDerivAt f L (X + t • v)) :
++    HasDerivAt (fun r : ℝ => f (X + r • v)) (L v) t := by
++  simpa only [one_smul, Function.comp_def, id_eq] using
++    h.comp_hasDerivAt t (((hasDerivAt_id t).smul_const v).const_add X)
