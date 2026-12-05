@@ -39,4 +39,16 @@ theorem integral_rescale_smul {n : ℕ} {E : Type*}
     ← neg_smul] at h
   simpa only [rescale, mul_smul, integral_smul] using h.symm
 
+/-- The derivative of the heat kernel acts as a Gaussian first moment at
+the corresponding scale. -/
+theorem integral_partialD_kernel_smul {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
+    (i : Fin 2) (u : Coord 2 → E) :
+    (∫ X, partialD i (kernel ν t) X • u (-X)) =
+      -(Real.sqrt (2 * ν * t))⁻¹ •
+        ∫ Y, momentKernel i Y • u (-Real.sqrt (2 * ν * t) • Y) := by
+  have hr : 0 < Real.sqrt (2 * ν * t) := Real.sqrt_pos.mpr (by positivity)
+  rw [partialD_kernel_rescale hν ht]
+  simp only [mul_smul, integral_smul, integral_rescale_smul _ _ hr]
+
 end ReasLib

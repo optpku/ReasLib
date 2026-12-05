@@ -1,7 +1,11 @@
-93c888f4400bf69d0a3880f8819e94a735d987d026ff18fe74bf6e94b81fe4d6 ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+93c888f4400bf69d0a3880f8819e94a735d987d026ff18fe74bf6e94b81fe4d6 ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.GaussianMoment
 18:71-26	continuous_average_joint	ReasLib.continuous_linearFamily_of_bound (X := ℝ)
     (E := ↥(compatibleJets n a)) (F := ↥(compatibleJets n a))
     (fun s => averageL (n := n) (a := a) hk s)
     (integral_nonneg (fun Y => norm_nonneg (k Y)))
     (fun s J => norm_average_le (n := n) (a := a) hk s J)
     (continuous_average (n := n) (a := a) hk)
+31:60-38	heatDerivative_eq_average	by
+    change (∫ X, SpatialCalculus.partialD i (kernel ν t) X • translate ((-1 : ℝ) • X) J) = _
+    simpa only [neg_one_smul, average] using
+      ReasLib.integral_partialD_kernel_smul hν ht i (fun X => translate X J)

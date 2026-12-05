@@ -11,3 +11,7 @@
     change (∫ X, rescale k r X • translate ((-1 : ℝ) • X) J) = _
     simpa only [neg_one_smul, average] using
       ReasLib.integral_rescale_smul k (fun X => translate X J) hr
+365:60-372	heatDerivative_eq_average	by
+    change (∫ X, SpatialCalculus.partialD i (kernel ν t) X • translate ((-1 : ℝ) • X) J) = _
+    simpa only [neg_one_smul, average] using
+      ReasLib.integral_partialD_kernel_smul hν ht i (fun X => translate X J)
