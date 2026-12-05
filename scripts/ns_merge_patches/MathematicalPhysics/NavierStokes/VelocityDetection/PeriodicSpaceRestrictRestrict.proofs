@@ -1,4 +1,4 @@
-36738c3058c31d08a91c9c7663b00ab70c7a663f83603be0b2e4dd323994ee73 ReasLib.Analysis.Calculus.Deriv.AffineExtension ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel ReasLib.MeasureTheory.Integral.Parametric
+36738c3058c31d08a91c9c7663b00ab70c7a663f83603be0b2e4dd323994ee73 ReasLib.Analysis.Calculus.Deriv.AffineExtension ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel ReasLib.MeasureTheory.Integral.Parametric ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 230:80-259	hasDerivAt_heatExtension	ReasLib.hasDerivAt_affineExtension (d := fun r => ν • heat ν r (laplaceJet J))
     (fun _ h => heatExtension_of_nonpos hν.le h J)
     (fun _ h => heatExtension_of_nonneg ν h J)
@@ -36,3 +36,10 @@
 268:67-272	extendedDuhamel_eq	ReasLib.duhamelIntegral_congr_of_nonneg (K := heatExtension ν)
     (L := fun s J => heat ν s (restrict (by omega : a ≤ a + 2) J))
     (F := F) ht (fun s hs J => heatExtension_of_nonneg ν hs J)
+41:78-49	normal_translate_directional	by
+    let L : compatibleJets 2 a →ₗᵢ[ℝ] compatibleJets 2 a := translateLI (s • Y)
+    change normal 2 Y • L (∑ i : Fin 2, Y i • differentiate i J) =
+      ∑ i : Fin 2, (Y i * normal 2 Y) • L (differentiate i J)
+    simpa only [LinearIsometry.coe_toLinearMap] using
+      ReasLib.smul_map_sum_smul L.toLinearMap (normal 2 Y)
+        (fun i : Fin 2 => Y i) (fun i => differentiate i J)

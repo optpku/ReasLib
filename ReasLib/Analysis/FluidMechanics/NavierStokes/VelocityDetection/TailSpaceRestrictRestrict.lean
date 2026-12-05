@@ -3,6 +3,7 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceI
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.IntegrableSumNormed
 import ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
 import ReasLib.MeasureTheory.Integral.Parametric
+import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 
 namespace OAI
 
@@ -43,15 +44,14 @@ theorem heatGradient_restrict {a : ℕ} {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
 private theorem normal_translate_directional {a : ℕ} (J : compatibleJets 2 (a + 1))
     (s : ℝ) (Y : Coord 2) :
     normal 2 Y • translate (s • Y) (directional Y J) =
-      ∑ i : Fin 2, momentKernel i Y • translate (s • Y) (differentiate i J) := by
-  change normal 2 Y • translateLI (s • Y) (∑ i : Fin 2, Y i • differentiate i J) = _
-  rw [map_sum, Finset.smul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [map_smul, smul_smul]
-  change (normal 2 Y * Y i) • translate (s • Y) (differentiate i J) = _
-  rw [mul_comm]
-  rfl
+      ∑ i : Fin 2, momentKernel i Y • translate (s • Y) (differentiate i J) :=
+  by
+    let L : compatibleJets 2 a →ₗᵢ[ℝ] compatibleJets 2 a := translateLI (s • Y)
+    change normal 2 Y • L (∑ i : Fin 2, Y i • differentiate i J) =
+      ∑ i : Fin 2, (Y i * normal 2 Y) • L (differentiate i J)
+    simpa only [LinearIsometry.coe_toLinearMap] using
+      ReasLib.smul_map_sum_smul L.toLinearMap (normal 2 Y)
+        (fun i : Fin 2 => Y i) (fun i => differentiate i J)
 
 private def normalAverageDerivative {a : ℕ} (J : compatibleJets 2 (a + 1))
     (r : ℝ) (Y : Coord 2) : compatibleJets 2 a :=

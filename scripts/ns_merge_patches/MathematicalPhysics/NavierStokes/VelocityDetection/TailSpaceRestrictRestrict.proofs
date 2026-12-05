@@ -1,4 +1,4 @@
-a191300d3d4c9ff24c13a916861e58f29f74c11acb263d505414278340664b27 ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange ReasLib.MeasureTheory.Integral.Parametric
+a191300d3d4c9ff24c13a916861e58f29f74c11acb263d505414278340664b27 ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange ReasLib.MeasureTheory.Integral.Parametric ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 141:40-157	hasDerivAt_heat	ReasLib.hasDerivAt_heatTimeChange (hasDerivAt_average_normal_laplace J) hν ht
 162:43-178	hasDerivWithinAt_heat_zero	by
     simpa only [heat_zero] using
@@ -20,3 +20,10 @@ a191300d3d4c9ff24c13a916861e58f29f74c11acb263d505414278340664b27 ReasLib.Analysi
 64:80-73	norm_normalAverageDerivative	ReasLib.norm_sum_smul_le_sum_norm_mul (fun i => momentKernel i Y)
     (fun i => translate (r • Y) (differentiate i J))
     (fun i => by rw [norm_translate]; exact norm_differentiate_le i J)
+43:78-51	normal_translate_directional	by
+    let L : compatibleJets 2 a →ₗᵢ[ℝ] compatibleJets 2 a := translateLI (s • Y)
+    change normal 2 Y • L (∑ i : Fin 2, Y i • differentiate i J) =
+      ∑ i : Fin 2, (Y i * normal 2 Y) • L (differentiate i J)
+    simpa only [LinearIsometry.coe_toLinearMap] using
+      ReasLib.smul_map_sum_smul L.toLinearMap (normal 2 Y)
+        (fun i : Fin 2 => Y i) (fun i => differentiate i J)

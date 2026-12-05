@@ -113,4 +113,12 @@ theorem continuous_linearFamily_of_bound {X E F : Type*} [TopologicalSpace X]
   have h := AddMonoidHomClass.lipschitz_of_bound (A x) C (hb x)
   rwa [Real.toNNReal_of_nonneg hC] at h
 
+/-- A scalar weight can be absorbed into the coefficients of a finite linear
+combination before applying a linear map. -/
+theorem smul_map_sum_smul {ι E F : Type*} [Fintype ι]
+    [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
+    (L : E →ₗ[ℝ] F) (c : ℝ) (w : ι → ℝ) (v : ι → E) :
+    c • L (∑ i, w i • v i) = ∑ i, (w i * c) • L (v i) := by
+  simp only [map_sum, map_smul, Finset.smul_sum, smul_smul, mul_comm]
+
 end ReasLib
