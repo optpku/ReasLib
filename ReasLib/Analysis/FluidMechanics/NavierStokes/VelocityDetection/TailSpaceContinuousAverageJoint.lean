@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/TailSpaceContinuousAverageJoint.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceConvolveRescale
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceHeatDerivative
+import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 
 namespace OAI
 
@@ -16,15 +17,13 @@ open scoped Topology ContDiff ZeroAtInfty BigOperators
 open HeatKernels SpatialCalculus
 
 theorem continuous_average_joint {n a : ℕ} {k : Coord n → ℝ} (hk : Integrable k) :
-    Continuous (fun p : ℝ × compatibleJets n a => average k p.1 p.2) := by
-  apply continuous_prod_of_continuous_lipschitzWith' _
-    ⟨∫ Y, ‖k Y‖, integral_nonneg (fun _ => norm_nonneg _)⟩
-  · intro s
-    have hh := AddMonoidHomClass.lipschitz_of_bound (averageL (a := a) hk s)
-      (∫ Y, ‖k Y‖) (norm_average_le (a := a) hk s)
-    rw [Real.toNNReal_of_nonneg (integral_nonneg (fun Y => norm_nonneg (k Y)))] at hh
-    exact hh
-  · exact continuous_average hk
+    Continuous (fun p : ℝ × compatibleJets n a => average k p.1 p.2) :=
+  ReasLib.continuous_linearFamily_of_bound (X := ℝ)
+    (E := ↥(compatibleJets n a)) (F := ↥(compatibleJets n a))
+    (fun s => averageL (n := n) (a := a) hk s)
+    (integral_nonneg (fun Y => norm_nonneg (k Y)))
+    (fun s J => norm_average_le (n := n) (a := a) hk s J)
+    (continuous_average (n := n) (a := a) hk)
 
 theorem heatDerivative_eq_average {a : ℕ} {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
     (i : Fin 2) (J : compatibleJets 2 a) :

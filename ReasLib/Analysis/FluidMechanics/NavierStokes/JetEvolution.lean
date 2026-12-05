@@ -101,4 +101,16 @@ theorem tendstoUniformly_of_norm_sub_bound {E H X ι : Type*}
       mul_lt_mul_of_pos_left (by simpa only [dist_eq_norm] using hj) hn
     _ = ε := mul_div_cancel₀ ε (ne_of_gt hn)
 
+/-- A pointwise continuous family of real continuous linear maps with one
+uniform norm bound is jointly continuous in the parameter and the input. -/
+theorem continuous_linearFamily_of_bound {X E F : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : X → E →L[ℝ] F) {C : ℝ} (hC : 0 ≤ C)
+    (hb : ∀ x v, ‖A x v‖ ≤ C * ‖v‖) (hc : ∀ v, Continuous (fun x => A x v)) :
+    Continuous (fun p : X × E => A p.1 p.2) := by
+  apply continuous_prod_of_continuous_lipschitzWith' _ ⟨C, hC⟩ _ hc
+  intro x
+  have h := AddMonoidHomClass.lipschitz_of_bound (A x) C (hb x)
+  rwa [Real.toNNReal_of_nonneg hC] at h
+
 end ReasLib
