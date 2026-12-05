@@ -118,4 +118,15 @@ theorem integrableOn_timeLag {X E : Type*} [TopologicalSpace X]
     continuous_id.prodMk (hF.comp (continuous_const.sub continuous_id))
   exact (hK.comp hp).integrableOn_Ioc
 
+/-- Two integrable contributions can be combined before integration if
+their sum agrees pointwise with the combined source on the integration set. -/
+theorem setIntegral_add_eq_of_eqOn {α E : Type*} [MeasurableSpace α]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {μ : Measure α} {s : Set α} {f g h : α → E} (hs : MeasurableSet s)
+    (hf : IntegrableOn f s μ) (hg : IntegrableOn g s μ)
+    (hh : ∀ x ∈ s, f x + g x = h x) :
+    (∫ x in s, f x ∂μ) + (∫ x in s, g x ∂μ) = ∫ x in s, h x ∂μ := by
+  rw [← integral_add hf hg]
+  exact setIntegral_congr_fun hs hh
+
 end ReasLib

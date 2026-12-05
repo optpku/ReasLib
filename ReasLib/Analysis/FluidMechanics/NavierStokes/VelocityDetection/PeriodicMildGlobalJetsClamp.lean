@@ -3,6 +3,7 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicMi
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicMildTimeDerivative
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicSpaceContinuousProduct
 import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
 
 namespace OAI
 
@@ -102,16 +103,14 @@ private theorem combined_integrands (a : ℕ) {t s : ℝ} (ht : 0 ≤ t)
 
 theorem globalJets_integral (a : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     globalJets hν W g a t =
-      ∫ s in Ioc (0:ℝ) t, heat ν s (pdeSource hν W g a (t-s)) := by
-  have he := globalJets_mild hν W g a ht
-  have hiS := integrableOn_source ht (g.curve t a) ν t
-  have hiD := integrableOn_drift ht hν (fun i => (W i).curve t a)
-    (finiteSolution hν W g ht a) (show t ∈ Icc 0 t from ⟨ht,le_rfl⟩)
-  rw [← integral_add hiS hiD] at he
-  refine he.trans ?_
-  apply setIntegral_congr_fun measurableSet_Ioc
-  intro s hs
-  exact combined_integrands hν W g a ht hs
+      ∫ s in Ioc (0:ℝ) t, heat ν s (pdeSource hν W g a (t-s)) :=
+  by
+    have hiS := integrableOn_source ht (g.curve t a) ν t
+    have hiD := integrableOn_drift ht hν (fun i => (W i).curve t a)
+      (finiteSolution hν W g ht a) (show t ∈ Icc 0 t from ⟨ht, le_rfl⟩)
+    exact (globalJets_mild hν W g a ht).trans
+      (ReasLib.setIntegral_add_eq_of_eqOn measurableSet_Ioc hiS hiD
+        (fun s hs => combined_integrands hν W g a ht hs))
 
 end VelocityDetection.PeriodicMild
 end
