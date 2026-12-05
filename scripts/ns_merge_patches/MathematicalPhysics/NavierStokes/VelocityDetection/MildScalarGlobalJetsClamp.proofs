@@ -14,3 +14,6 @@
     exact (globalJets_mild hν W g a ht).trans
       (ReasLib.setIntegral_add_eq_of_eqOn measurableSet_Ioc hiS hiD
         (fun s hs => combined_integrands hν W g a ht hs))
+137:61-142	globalJets_integral_time	(globalJets_integral hν W g a ht).trans
+    (ReasLib.setIntegral_timeLag_eq_intervalIntegral
+      (fun s r => heat ν s (pdeSource hν W g a r)) ht)

@@ -124,12 +124,10 @@ variable {ν : ℝ} (hν : 0 < ν) (W : Fin 2 → PeriodicData) (g : PeriodicDat
 
 theorem globalJets_integral_time (a : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     globalJets hν W g a t =
-      ∫ r in (0:ℝ)..t, heat ν (t-r) (pdeSource hν W g a r) := by
-  rw [globalJets_integral hν W g a ht]
-  rw [← intervalIntegral.integral_of_le ht]
-  have hh := intervalIntegral.integral_comp_sub_left
-    (f := fun r : ℝ => heat ν (t-r) (pdeSource hν W g a r)) (a := 0) (b := t) t
-  simpa only [sub_sub_cancel, sub_self, sub_zero] using hh
+      ∫ r in (0:ℝ)..t, heat ν (t-r) (pdeSource hν W g a r) :=
+  (globalJets_integral hν W g a ht).trans
+    (ReasLib.setIntegral_timeLag_eq_intervalIntegral
+      (fun s r => heat ν s (pdeSource hν W g a r)) ht)
 
 @[simp] theorem globalJets_zero (a : ℕ) : globalJets hν W g a 0 = 0 := by
   rw [globalJets_integral_time hν W g a (le_refl 0), intervalIntegral.integral_same]

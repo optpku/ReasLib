@@ -129,4 +129,15 @@ theorem setIntegral_add_eq_of_eqOn {α E : Type*} [MeasurableSpace α]
   rw [← integral_add hf hg]
   exact setIntegral_congr_fun hs hh
 
+/-- Reflection about the midpoint interchanges elapsed and forcing time
+in a Volterra integral on a nonnegative interval. -/
+theorem setIntegral_timeLag_eq_intervalIntegral {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (K : ℝ → ℝ → E)
+    {t : ℝ} (ht : 0 ≤ t) :
+    (∫ s in Ioc (0 : ℝ) t, K s (t - s)) = ∫ r in (0 : ℝ)..t, K (t - r) r := by
+  rw [← intervalIntegral.integral_of_le ht]
+  simpa only [sub_sub_cancel, sub_self, sub_zero] using
+    (intervalIntegral.integral_comp_sub_left (f := fun r => K (t - r) r)
+      (a := 0) (b := t) t)
+
 end ReasLib
