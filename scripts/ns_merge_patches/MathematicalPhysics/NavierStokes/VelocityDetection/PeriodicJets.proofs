@@ -1,4 +1,4 @@
-f5c6ba03281f72bc78fb0d04ba657c9a0a2508a1d8df878d1190521592a1e6d0 ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+f5c6ba03281f72bc78fb0d04ba657c9a0a2508a1d8df878d1190521592a1e6d0 ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution ReasLib.MeasureTheory.Integral.Parametric
 62:41-78	norm_gradient_le	by
     apply ReasLib.norm_sum_smul_projections_le (fun i => realLift (J ⟨k.succ, Fin.cons i w⟩) X)
     intro i
@@ -12,3 +12,15 @@ f5c6ba03281f72bc78fb0d04ba657c9a0a2508a1d8df878d1190521592a1e6d0 ReasLib.Analysi
 164:66-176	contDiff_entry	SpatialCalculus.contDiff_of_coordinateJet (fun k hk w X => realLift (entry J k hk w) X)
     (fun k hk w => (realLift (entry J k hk w)).continuous)
     (fun k hk w X => entry_hasFDerivAt J k hk w X) r k hkr w
+140:63-145	entry_partialD	SpatialCalculus.partialD_eq_of_hasFDerivAt_proj_sum (entry_hasFDerivAt J k hk w X) i
+276:54-287	integrable_average	by
+    let : SecondCountableTopologyEither (Coord n) (compatibleJets n a) :=
+      secondCountableTopologyEither_of_left _ _
+    exact hk.smul_bdd ‖J‖ ((continuous_translate J).comp (continuous_id.const_smul s)).aestronglyMeasurable
+      (ae_of_all _ fun Y => (norm_translate (s • Y) J).le)
+294:43-299	norm_average_le	by
+    let : SecondCountableTopologyEither (Coord n) (compatibleJets n a) :=
+      secondCountableTopologyEither_of_left _ _
+    exact norm_integral_smul_le_of_ae_norm_le _hk
+      ((continuous_translate J).comp (continuous_id.const_smul s)).aestronglyMeasurable
+      (ae_of_all _ fun Y => (norm_translate (s • Y) J).le)

@@ -64,16 +64,10 @@ private theorem normalAverageDerivative_integrable {a : ℕ}
 
 private theorem norm_normalAverageDerivative {a : ℕ} (J : compatibleJets 2 (a + 1))
     (Y : Coord 2) (r : ℝ) :
-    ‖normalAverageDerivative J r Y‖ ≤ (∑ i : Fin 2, ‖momentKernel i Y‖) * ‖J‖ := by
-  calc
-    ‖normalAverageDerivative J r Y‖ ≤
-        ∑ i : Fin 2, ‖momentKernel i Y • translate (r • Y) (differentiate i J)‖ := norm_sum_le _ _
-    _ ≤ ∑ i : Fin 2, ‖momentKernel i Y‖ * ‖J‖ := by
-      apply Finset.sum_le_sum
-      intro i _
-      rw [norm_smul, norm_translate]
-      exact mul_le_mul_of_nonneg_left (norm_differentiate_le i J) (norm_nonneg _)
-    _ = _ := (Finset.sum_mul ..).symm
+    ‖normalAverageDerivative J r Y‖ ≤ (∑ i : Fin 2, ‖momentKernel i Y‖) * ‖J‖ :=
+  ReasLib.norm_sum_smul_le_sum_norm_mul (fun i => momentKernel i Y)
+    (fun i => translate (r • Y) (differentiate i J))
+    (fun i => by rw [norm_translate]; exact norm_differentiate_le i J)
 
 private theorem hasDerivAt_normal_integrand {a : ℕ} (J : compatibleJets 2 (a + 1))
     (Y : Coord 2) (r : ℝ) :

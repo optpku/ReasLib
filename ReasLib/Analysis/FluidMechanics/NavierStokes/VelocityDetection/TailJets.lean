@@ -2,6 +2,7 @@
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.SpatialCalculus
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceToC0
 import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+import ReasLib.MeasureTheory.Integral.Parametric
 
 namespace OAI
 
@@ -121,12 +122,8 @@ theorem entry_hasFDerivAt {n a : ℕ} (J : compatibleJets n a) (k : ℕ) (hk : k
 theorem entry_partialD {n a : ℕ} (J : compatibleJets n a) (k : ℕ) (hk : k < a)
     (w : Fin k → Fin n) (i : Fin n) (X : Coord n) :
     SpatialCalculus.partialD i (fun Y => (entry J k hk.le w).val.1 Y) X =
-      (entry J (k + 1) (by omega) (Fin.cons i w)).val.1 X := by
-  rw [SpatialCalculus.partialD_eq_fderiv i
-    (fun Y => (entry_hasFDerivAt J k hk w Y).differentiableAt),
-    (entry_hasFDerivAt J k hk w X).fderiv]
-  classical
-  simp [gradient, entry, ContinuousLinearMap.proj_apply, Pi.single_apply]
+      (entry J (k + 1) (by omega) (Fin.cons i w)).val.1 X :=
+  SpatialCalculus.partialD_eq_of_hasFDerivAt_proj_sum (entry_hasFDerivAt J k hk w X) i
 
 theorem entry_eq_wordPartial {n a : ℕ} (J : compatibleJets n a) (k : ℕ)
     (hk : k ≤ a) (w : Fin k → Fin n) :
@@ -362,30 +359,25 @@ def evaluate {n a : ℕ} (X : Coord n) : compatibleJets n a →L[ℝ] ℝ :=
 
 theorem integrable_average {n a : ℕ} {k : Coord n → ℝ} (hk : Integrable k)
     (s : ℝ) (J : compatibleJets n a) :
-    Integrable (fun Y => k Y • translate (s • Y) J) := by
-  let : SecondCountableTopologyEither (Coord n) (compatibleJets n a) :=
-    secondCountableTopologyEither_of_left _ _
-  have hs : Continuous (fun Y : Coord n => s • Y) := continuous_id.const_smul s
-  have ht : Continuous (fun Y : Coord n => translate (s • Y) J) :=
-    (continuous_translate J).comp hs
-  have hm : AEStronglyMeasurable (fun Y : Coord n => translate (s • Y) J) volume :=
-    ht.aestronglyMeasurable
-  apply (hk.norm.mul_const ‖J‖).mono'
-  · exact hk.aestronglyMeasurable.smul hm
-  · filter_upwards [] with Y
-    simp only [norm_smul, norm_translate, le_refl]
+    Integrable (fun Y => k Y • translate (s • Y) J) :=
+  by
+    let : SecondCountableTopologyEither (Coord n) (compatibleJets n a) :=
+      secondCountableTopologyEither_of_left _ _
+    exact hk.smul_bdd ‖J‖ ((continuous_translate J).comp (continuous_id.const_smul s)).aestronglyMeasurable
+      (ae_of_all _ fun Y => (norm_translate (s • Y) J).le)
 
 def average {n a : ℕ} (k : Coord n → ℝ) (s : ℝ) (J : compatibleJets n a) :
     compatibleJets n a := ∫ Y, k Y • translate (s • Y) J
 
 theorem norm_average_le {n a : ℕ} {k : Coord n → ℝ} (_hk : Integrable k)
     (s : ℝ) (J : compatibleJets n a) :
-    ‖average k s J‖ ≤ (∫ Y, ‖k Y‖) * ‖J‖ := by
-  calc
-    ‖average k s J‖ ≤ ∫ Y, ‖k Y • translate (s • Y) J‖ := norm_integral_le_integral_norm _
-    _ = (∫ Y, ‖k Y‖) * ‖J‖ := by
-      simp only [norm_smul, norm_translate]
-      exact integral_mul_const ‖J‖ (fun Y => ‖k Y‖)
+    ‖average k s J‖ ≤ (∫ Y, ‖k Y‖) * ‖J‖ :=
+  by
+    let : SecondCountableTopologyEither (Coord n) (compatibleJets n a) :=
+      secondCountableTopologyEither_of_left _ _
+    exact norm_integral_smul_le_of_ae_norm_le _hk
+      ((continuous_translate J).comp (continuous_id.const_smul s)).aestronglyMeasurable
+      (ae_of_all _ fun Y => (norm_translate (s • Y) J).le)
 
 theorem value_average {n a : ℕ} {k : Coord n → ℝ} (hk : Integrable k)
     (s : ℝ) (J : compatibleJets n a) (X : Coord n) :

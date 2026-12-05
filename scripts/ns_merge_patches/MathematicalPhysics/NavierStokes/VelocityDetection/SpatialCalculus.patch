@@ -1,7 +1,6 @@
 --- a/ReasPool/openai/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/SpatialCalculus.lean
 +++ b/ReasPool/openai/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/SpatialCalculus.lean
-@@ -12,0 +13,40 @@
-+
+@@ -13,0 +14,40 @@
 +/-- A jet whose successive entries give the coordinate derivatives is determined by its value. -/
 +theorem coordinateJet_eq_wordPartial {n a : ℕ}
 +    (D : ∀ {k : ℕ}, (Fin k → Fin n) → (Coord n → ℝ) → Coord n → ℝ)
@@ -41,3 +40,16 @@
 +    apply ContDiff.sum
 +    intro i _
 +    exact (ih (k + 1) (by omega) (Fin.cons i w)).smul contDiff_const
++
+@@ -16,0 +57,11 @@
++
++/-- If the Fréchet derivative is expressed as a sum of coordinate projections,
++the `i`th partial derivative is its `i`th coefficient. -/
++theorem partialD_eq_of_hasFDerivAt_proj_sum {n : ℕ} {f : Coord n → ℝ}
++    {X : Coord n} {c : Fin n → ℝ}
++    (hf : HasFDerivAt f (∑ j, c j • (ContinuousLinearMap.proj j : Coord n →L[ℝ] ℝ)) X)
++    (i : Fin n) : partialD i f X = c i := by
++  change spatialD i (fun _ => f) 0 X = c i
++  rw [spatialD_eq_fderiv (q := fun _ => f) i 0 X hf.differentiableAt, hf.fderiv]
++  classical
++  simp [ContinuousLinearMap.proj_apply, Pi.single_apply]

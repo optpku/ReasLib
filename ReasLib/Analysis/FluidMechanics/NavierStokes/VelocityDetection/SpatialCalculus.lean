@@ -56,6 +56,17 @@ theorem partialD_eq_fderiv {n : ℕ} (i : Fin n) {f : Coord n → ℝ}
     (hf : Differentiable ℝ f) (X : Coord n) :
     partialD i f X = fderiv ℝ f X (Pi.single i 1) := spatialD_eq_fderiv i 0 X (hf X)
 
+/-- If the Fréchet derivative is expressed as a sum of coordinate projections,
+the `i`th partial derivative is its `i`th coefficient. -/
+theorem partialD_eq_of_hasFDerivAt_proj_sum {n : ℕ} {f : Coord n → ℝ}
+    {X : Coord n} {c : Fin n → ℝ}
+    (hf : HasFDerivAt f (∑ j, c j • (ContinuousLinearMap.proj j : Coord n →L[ℝ] ℝ)) X)
+    (i : Fin n) : partialD i f X = c i := by
+  change spatialD i (fun _ => f) 0 X = c i
+  rw [spatialD_eq_fderiv (q := fun _ => f) i 0 X hf.differentiableAt, hf.fderiv]
+  classical
+  simp [ContinuousLinearMap.proj_apply, Pi.single_apply]
+
 theorem continuous_partialD {n : ℕ} (i : Fin n) {f : Coord n → ℝ}
     (hf : ContDiff ℝ 1 f) : Continuous (partialD i f) := by
   have heq : partialD i f = fun X => fderiv ℝ f X (Pi.single i 1) :=

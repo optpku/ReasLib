@@ -1,0 +1,9 @@
+b5a8657b279702eebc5b41e24765dd995f23471f138945c4307976a6f653b708 ReasLib.MeasureTheory.Integral.Parametric
+24:56-30	integrand_integrable	hw.smul_bdd C ((hf.comp (continuous_const.sub continuous_id)).aestronglyMeasurable)
+    (ae_of_all _ fun y => hC (x - y))
+35:59-48	norm_convolve_le	by
+    rw [mul_comm C]
+    simpa only [convolve, Real.norm_eq_abs] using
+      norm_integral_smul_le_of_ae_norm_le (u := fun y => f (x - y)) hw
+        ((hf.comp (continuous_const.sub continuous_id)).aestronglyMeasurable)
+        (ae_of_all _ fun y => hC (x - y))

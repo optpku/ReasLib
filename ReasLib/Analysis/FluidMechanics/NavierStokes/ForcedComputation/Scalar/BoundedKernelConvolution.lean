@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/BoundedKernelConvolution.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.BoundedSpatialJets
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import ReasLib.MeasureTheory.Integral.Parametric
 
 namespace OAI
 
@@ -22,31 +23,20 @@ def convolve (μ : Measure E) (w : E → ℝ) (f : E → F) (x : E) : F :=
 omit [NormedSpace ℝ E] [CompleteSpace F] in
 theorem integrand_integrable (μ : Measure E) (w : E → ℝ) (f : E → F)
     (hw : Integrable w μ) (hf : Continuous f) (C : ℝ) (hC : ∀ x, ‖f x‖ ≤ C)
-    (x : E) : Integrable (fun y => w y • f (x - y)) μ := by
-  apply (hw.norm.mul_const C).mono'
-  · exact hw.aestronglyMeasurable.smul
-      ((hf.comp (continuous_const.sub continuous_id)).aestronglyMeasurable)
-  · exact ae_of_all _ fun y => by
-      rw [norm_smul]
-      exact mul_le_mul_of_nonneg_left (hC (x - y)) (norm_nonneg _)
+    (x : E) : Integrable (fun y => w y • f (x - y)) μ :=
+  hw.smul_bdd C ((hf.comp (continuous_const.sub continuous_id)).aestronglyMeasurable)
+    (ae_of_all _ fun y => hC (x - y))
 
 omit [NormedSpace ℝ E] [CompleteSpace F] in
 theorem norm_convolve_le (μ : Measure E) (w : E → ℝ) (f : E → F)
     (hw : Integrable w μ) (hf : Continuous f) (C : ℝ) (hC : ∀ x, ‖f x‖ ≤ C)
-    (x : E) : ‖convolve E F μ w f x‖ ≤ C * ∫ y, |w y| ∂μ := by
-  have hi := integrand_integrable E F μ w f hw hf C hC x
-  calc
-    _ ≤ ∫ y, ‖w y • f (x - y)‖ ∂μ := norm_integral_le_integral_norm _
-    _ ≤ ∫ y, ‖w y‖ * C ∂μ := by
-      apply integral_mono hi.norm (hw.norm.mul_const C)
-      intro y
-      change ‖w y • f (x - y)‖ ≤ ‖w y‖ * C
-      rw [norm_smul]
-      exact mul_le_mul_of_nonneg_left (hC (x - y)) (norm_nonneg _)
-    _ = C * ∫ y, |w y| ∂μ := by
-      rw [integral_mul_const]
-      simp only [Real.norm_eq_abs]
-      ring
+    (x : E) : ‖convolve E F μ w f x‖ ≤ C * ∫ y, |w y| ∂μ :=
+  by
+    rw [mul_comm C]
+    simpa only [convolve, Real.norm_eq_abs] using
+      norm_integral_smul_le_of_ae_norm_le (u := fun y => f (x - y)) hw
+        ((hf.comp (continuous_const.sub continuous_id)).aestronglyMeasurable)
+        (ae_of_all _ fun y => hC (x - y))
 
 omit [CompleteSpace F] in
 /-- Dominated differentiation transfers a spatial derivative to the bounded input function. -/

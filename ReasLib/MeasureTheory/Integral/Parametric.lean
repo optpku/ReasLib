@@ -113,4 +113,19 @@ public theorem hasDerivAt_integral_sum_of_dominated {X E ι : Type*} [Measurable
   rw [integral_finsetSum Finset.univ (fun i _ => hD i)] at h
   exact h.2
 
+/-- An integrable scalar weight times an almost everywhere bounded, measurable vector
+has integral norm at most the L¹ norm of the weight times the vector bound. -/
+public theorem norm_integral_smul_le_of_ae_norm_le {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {w : α → ℝ} {u : α → E} {C : ℝ}
+    (hw : Integrable w μ) (hu : AEStronglyMeasurable u μ) (hb : ∀ᵐ x ∂μ, ‖u x‖ ≤ C) :
+    ‖∫ x, w x • u x ∂μ‖ ≤ (∫ x, ‖w x‖ ∂μ) * C := by
+  have hint := hw.smul_bdd C hu hb
+  calc
+    _ ≤ ∫ x, ‖w x • u x‖ ∂μ := norm_integral_le_integral_norm _
+    _ ≤ ∫ x, ‖w x‖ * C ∂μ := by
+      apply integral_mono_ae hint.norm (hw.norm.mul_const C)
+      filter_upwards [hb] with x hx
+      exact (norm_smul _ _).trans_le (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
+    _ = _ := integral_mul_const C _
+
 end MeasureTheory

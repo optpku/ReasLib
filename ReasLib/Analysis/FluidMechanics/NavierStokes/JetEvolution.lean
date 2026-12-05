@@ -58,22 +58,30 @@ theorem contDiff_jet_evolution {ι : Type*} [Fintype ι] {E : ℕ → Type*}
     exact ⟨_, (ContinuousLinearMap.smulRightL ℝ ℝ (E a) 1).contDiff.comp hgen,
       fun t => (hd a t).hasFDerivAt⟩
 
+/-- A weighted sum of vectors of norm at most `C` is bounded by the sum of the
+norms of the weights times `C`. -/
+theorem norm_sum_smul_le_sum_norm_mul {ι E : Type*} [Fintype ι]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (w : ι → ℝ) (v : ι → E) {C : ℝ}
+    (hv : ∀ i, ‖v i‖ ≤ C) : ‖∑ i, w i • v i‖ ≤ (∑ i, ‖w i‖) * C := by
+  calc
+    _ ≤ ∑ i, ‖w i • v i‖ := norm_sum_le _ _
+    _ ≤ ∑ i, ‖w i‖ * C := Finset.sum_le_sum fun i _ =>
+      (norm_smul _ _).trans_le (mul_le_mul_of_nonneg_left (hv i) (norm_nonneg _))
+    _ = _ := (Finset.sum_mul ..).symm
+
 /-- A coordinate derivative with coefficients bounded by B has norm at most n B. -/
 theorem norm_sum_smul_projections_le {n : ℕ} (c : Fin n → ℝ) {B : ℝ}
     (hc : ∀ i, ‖c i‖ ≤ B) :
-    ‖∑ i, c i • (ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)‖ ≤ n * B := by
-  apply (norm_sum_le _ _).trans
-  calc
-    _ ≤ ∑ _i : Fin n, B := by
-      apply Finset.sum_le_sum
-      intro i _
-      rw [norm_smul]
-      have hp : ‖(ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)‖ ≤ 1 := by
-        apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-        intro v
-        simpa using norm_le_pi_norm v i
-      exact (mul_le_mul_of_nonneg_left hp (norm_nonneg _)).trans (by simpa using hc i)
-    _ = n * B := by simp
+    ‖∑ i, c i • (ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)‖ ≤ n * B :=
+  by
+    have hp (i : Fin n) : ‖(ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)‖ ≤ 1 := by
+      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+      intro v
+      simpa using norm_le_pi_norm v i
+    calc
+      _ ≤ (∑ i, ‖c i‖) * 1 := norm_sum_smul_le_sum_norm_mul c _ hp
+      _ ≤ ∑ _i : Fin n, B := by simpa only [mul_one] using Finset.sum_le_sum (fun i _ => hc i)
+      _ = n * B := by simp
 
 /-- A uniform bound on the differences of jet evaluations gives uniform convergence in space. -/
 theorem tendstoUniformly_of_norm_sub_bound {E H X ι : Type*}
